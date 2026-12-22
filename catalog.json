@@ -87,6 +87,21 @@
       "name_zh": "风荷载（国标 GB 50009）",
       "description": "Height variation factor and characteristic wind load of the Chinese load code GB 50009 from the basic wind pressure and the ground roughness category."
     },
+    "fits-tolerances": {
+      "name": "Fits, tolerances and dimension chains",
+      "name_zh": "公差配合与尺寸链",
+      "description": "Clearance and interference of hole and shaft fits, what temperature does to them, and tolerance stack-ups by the worst-case and statistical methods."
+    },
+    "shafts": {
+      "name": "Shafts and shaft-hub connections",
+      "name_zh": "轴与轴毂连接",
+      "description": "Power, torque and speed, torsion and twist, combined bending and torsion of solid and hollow shafts, and the keys that pass the torque to the hub."
+    },
+    "rolling-bearings": {
+      "name": "Rolling bearings",
+      "name_zh": "滚动轴承",
+      "description": "Rating life of ball and roller bearings to ISO 281, equivalent load of a duty cycle, and the load rating a bearing needs for a required life."
+    },
     "steel-sections": {
       "name": "Steel materials and section properties",
       "name_zh": "钢材与截面性质",
@@ -199,11 +214,23 @@
     }
   },
   "counts": {
-    "available": 925,
+    "available": 936,
     "hosted": 96,
     "planned": 0
   },
   "engine_changes": [
+    {
+      "date": "2026-12-22",
+      "summary": "A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm or rad/s were always right.",
+      "reason": "The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an error.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 451,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "summary": "Inputs that count things (bolts, shear planes, friction surfaces) can be declared as whole numbers; a fractional value is refused. describe_calculation shows whole_number on such inputs. Dimensionless outputs are always reported with the unit 1; fourteen piping calculations returned an empty unit string for ratios and Mach numbers.",
@@ -19423,7 +19450,7 @@
           "description": "Twist per metre of length under the torque.",
           "unit": "deg/m",
           "symbol": "θ'",
-          "symbol_latex": "\\mathrm{\\theta'}"
+          "symbol_latex": "\\theta'"
         }
       ],
       "intermediates": [
@@ -137204,7 +137231,7 @@
       "group": "wind-gb",
       "slug": "l-4004-gb-terrain-factor",
       "guidance": "Use this for the terrain factor η that multiplies μ_z for a building on a hill, an escarpment, in a valley, at a gorge entrance or offshore. For hills and escarpments give the windward slope, the height of the hill, the height of the point above the local ground and, away from the crest, the horizontal distance to it. Where the code gives a range the upper end is returned with the lower; choose within it for the site. The factor goes on μ_z in mechanical/L-4005 and mechanical/L-4006.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -137814,7 +137841,7 @@
       "group": "wind-gb",
       "slug": "l-4108-gb-local-coefficient-area",
       "guidance": "Use this to get the local shape coefficient μ_s1 for a cladding element or its support. Give the zone value from Table 8.3.3 for walls and roofs, or choose a projecting part (−2.0) or another building (1.25 μ_s). For purlins, girts and curtain wall frames, which are not loaded directly, give the tributary area to apply the reduction of 8.3.4. Add the internal pressure with mechanical/L-4109.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -137998,7 +138025,7 @@
       "group": "wind-gb",
       "slug": "l-4109-gb-internal-pressure",
       "guidance": "Use this for the internal pressure to combine with the external local coefficient of cladding. An enclosed building takes ±0.2. If one wall has a dominant opening that stays open in a storm, give its opening ratio and the external μ_s1 at the opening. Give the external coefficient of the surface to get the net coefficients for both signs of the internal pressure.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -138733,7 +138760,7 @@
       "group": "wind-gb",
       "slug": "l-4204-gb-fundamental-period",
       "guidance": "Use this for a first estimate of the fundamental period of a chimney, tower or tall building, for example to decide whether wind vibration matters or to get f_1 for mechanical/L-4201. Choose the structure type and give the dimensions it asks for. Where the code gives a range both ends are returned. For final design the period should come from a dynamic analysis.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -139022,7 +139049,7 @@
       "group": "snow-gb",
       "slug": "l-5202-gb-roof-snow-load",
       "guidance": "Use this for the characteristic snow load on a roof to Chinese codes. Give the basic snow pressure of the site and either μ_r or the roof shape and slope. For light or long-span roofs that are sensitive to snow give the 100-year snow pressure; for mountain sites without local data choose mountain. The snow zone gives the quasi-permanent factor. City snow pressures are not included.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -139201,7 +139228,7 @@
       "group": "snow-gb",
       "slug": "l-5203-gb-snow-distribution",
       "guidance": "Use this for the roof snow distribution coefficient μ_r of single-pitch, duopitch and arch roofs, uniform and non-uniform. Give the slope of a pitched roof, or the rise and span of an arch. Steep roofs from 60° carry no snow where it can slide off. Multiply by the basic snow pressure in mechanical/L-5202; other roof shapes are other items of Table 7.2.1.",
-      "updated": "2026-12-22T05:19:14+00:00",
+      "updated": "2026-12-22T05:06:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -139218,6 +139245,2866 @@
         }
       ],
       "featured_case": "L-5203-V3"
+    },
+    {
+      "id": "mechanical/M-1003",
+      "name": "Fit of a hole and a shaft: clearance, interference and type of fit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limits of size, largest and smallest clearance or interference, variation of the fit and type of fit (clearance, transition or interference) for a hole and shaft whose limit deviations are known, by the definitions of ISO 286-1. The deviations of a tolerance class such as H7 or g6 are inputs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal (basic) size shared by the hole and the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "hole_upper_deviation",
+          "description": "Upper limit deviation of the hole, with its sign (H7 at 40 mm: +0.025 mm).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ES",
+          "unit": "mm",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{ES}"
+        },
+        {
+          "name": "hole_lower_deviation",
+          "description": "Lower limit deviation of the hole, with its sign (0 for an H hole).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "EI",
+          "unit": "mm",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "EI"
+        },
+        {
+          "name": "shaft_upper_deviation",
+          "description": "Upper limit deviation of the shaft, with its sign (0 for an h shaft).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "es",
+          "unit": "mm",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{es}"
+        },
+        {
+          "name": "shaft_lower_deviation",
+          "description": "Lower limit deviation of the shaft, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ei",
+          "unit": "mm",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{ei}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_clearance",
+          "description": "Largest clearance; negative when even the loosest pair interferes.",
+          "unit": "mm",
+          "symbol": "S_max",
+          "symbol_latex": "S_{\\max}"
+        },
+        {
+          "name": "min_clearance",
+          "description": "Smallest clearance; negative when the tightest pair interferes.",
+          "unit": "mm",
+          "symbol": "S_min",
+          "symbol_latex": "S_{min}"
+        },
+        {
+          "name": "max_interference",
+          "description": "Largest interference, when there is one.",
+          "unit": "mm",
+          "symbol": "U_max",
+          "symbol_latex": "U_{max}"
+        },
+        {
+          "name": "min_interference",
+          "description": "Smallest interference, for an interference fit.",
+          "unit": "mm",
+          "symbol": "U_min",
+          "symbol_latex": "U_{min}"
+        },
+        {
+          "name": "fit_type",
+          "description": "1 clearance fit, 2 transition fit, 3 interference fit.",
+          "unit": "1"
+        },
+        {
+          "name": "fit_variation",
+          "description": "Variation of the fit: sum of the two tolerances.",
+          "unit": "mm",
+          "symbol": "T_f",
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "hole_max_size",
+          "description": "Largest permitted hole.",
+          "unit": "mm",
+          "symbol": "D_max",
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "hole_min_size",
+          "description": "Smallest permitted hole.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "shaft_max_size",
+          "description": "Largest permitted shaft.",
+          "unit": "mm",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "shaft_min_size",
+          "description": "Smallest permitted shaft.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hole_tolerance",
+          "description": "Tolerance of the hole.",
+          "unit": "mm",
+          "symbol": "T_h",
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "shaft_tolerance",
+          "description": "Tolerance of the shaft.",
+          "unit": "mm",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_max = ES − ei",
+          "latex": "S_{max} = ES - ei"
+        },
+        {
+          "text": "S_min = EI − es",
+          "latex": "S_{min} = EI - es"
+        },
+        {
+          "text": "U_max = −S_min, U_min = −S_max",
+          "latex": "U_{max} = -S_{min}, \\quad U_{min} = -S_{max}"
+        },
+        {
+          "text": "T_f = (ES − EI) + (es − ei)",
+          "latex": "T_f = (ES - EI) + (es - ei)"
+        },
+        {
+          "text": "D_max = D + ES, D_min = D + EI, d_max = D + es, d_min = D + ei",
+          "latex": "D_{max} = D + ES,\\ D_{min} = D + EI,\\ d_{max} = D + es,\\ d_{min} = D + ei"
+        }
+      ],
+      "assumptions": [
+        "Both parts are at the reference temperature of 20 °C.",
+        "Form errors stay inside the limits of size (envelope requirement)."
+      ],
+      "limitations": [
+        "Does not look up the deviations of a tolerance class; take them from ISO 286-2 or GB/T 1800.2.",
+        "The extreme values are rare when both parts are made around the middle of their tolerance; see mechanical/M-1011 for a statistical estimate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "hole_deviations_in_order",
+          "severity": "hard",
+          "description": "The upper deviation of the hole must not be below its lower deviation (ES ≥ EI).",
+          "hint": "Check the signs: for a P7 hole both deviations are negative and ES is the one nearer zero."
+        },
+        {
+          "id": "shaft_deviations_in_order",
+          "severity": "hard",
+          "description": "The upper deviation of the shaft must not be below its lower deviation (es ≥ ei).",
+          "hint": "Check the signs: for a g6 shaft both deviations are negative and es is the one nearer zero."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ISO 286-1:1988, ISO system of limits and fits - Part 1: Bases of tolerances, deviations and fits",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 919 (Part 1):1993",
+          "section": "4.3 to 4.10 (definitions); B.3 (worked limits of size)",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.919.1.1993.pdf",
+          "note": "Limits of size are the nominal size plus the limit deviations. Minimum clearance is the smallest hole minus the largest shaft, maximum clearance the largest hole minus the smallest shaft; a negative difference is an interference. The variation of a fit is the sum of the two tolerances. ISO 286-1:2010 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1014",
+        "mechanical/M-1010",
+        "mechanical/M-1011",
+        "mechanical/B-57"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1003.yaml"
+      },
+      "name_zh": "孔轴配合计算：极限间隙、极限过盈与配合类别（ISO 286-1）",
+      "keywords": [
+        "ISO 286",
+        "GB/T 1800",
+        "limits and fits",
+        "clearance fit",
+        "transition fit",
+        "interference fit",
+        "hole and shaft tolerance",
+        "H7/g6",
+        "配合",
+        "极限间隙",
+        "极限过盈",
+        "间隙配合",
+        "过渡配合",
+        "过盈配合",
+        "孔轴公差",
+        "配合公差",
+        "press fit",
+        "is the fit always tight",
+        "H7/p6",
+        "最大间隙",
+        "最小过盈"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1003-fit-clearance-interference",
+      "guidance": "Use this when the limit deviations of a hole and a shaft are known, from a tolerance table or a drawing, and the question is how loose or tight the parts can be. It returns the limits of size, the extreme clearances or interferences and the type of fit. Enter each deviation with its sign. It does not look up classes such as H7 or g6. For the fit in a warm machine go on with mechanical/M-1014.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1003-V1"
+    },
+    {
+      "id": "mechanical/M-1010",
+      "name": "Tolerance stack-up of a dimension chain, worst case",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest, smallest and nominal value of the closing dimension (gap, protrusion, end play) of a chain of toleranced dimensions when every part sits at its most unfavourable limit, so that all parts are interchangeable. Symmetric and one-sided tolerances and dimensions at an angle are handled.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "links",
+          "description": "Component dimensions of the chain, one row each. Go once around the loop from one side of the gap to the other: dimensions that make the gap larger get the coefficient +1, those that make it smaller −1.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "nominal",
+              "description": "Nominal size of the component dimension.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "mm",
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "upper_deviation",
+              "description": "Upper deviation from the nominal, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ES_i",
+              "unit": "mm",
+              "symbol_latex": "\\mathrm{ES}_{i}"
+            },
+            {
+              "name": "lower_deviation",
+              "description": "Lower deviation from the nominal, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "EI_i",
+              "unit": "mm",
+              "symbol_latex": "\\mathrm{EI}_{i}"
+            },
+            {
+              "name": "coefficient",
+              "description": "Sensitivity of the closing dimension: +1 or −1 for a linear chain, another value for a dimension at an angle (its cosine) or through a lever.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_i",
+              "unit": "1",
+              "range": {
+                "hard_min": -1000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "c_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "min_allowed",
+          "description": "Smallest closing dimension that still works (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_L",
+          "unit": "mm",
+          "symbol_latex": "X_{L}"
+        },
+        {
+          "name": "max_allowed",
+          "description": "Largest closing dimension that still works (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_U",
+          "unit": "mm",
+          "symbol_latex": "X_{U}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closing_max",
+          "description": "Largest closing dimension.",
+          "unit": "mm",
+          "symbol": "X_max",
+          "symbol_latex": "X_{\\max}"
+        },
+        {
+          "name": "closing_min",
+          "description": "Smallest closing dimension.",
+          "unit": "mm",
+          "symbol": "X_min",
+          "symbol_latex": "X_{\\min}"
+        },
+        {
+          "name": "closing_nominal",
+          "description": "Closing dimension at the nominal sizes.",
+          "unit": "mm",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "closing_upper_deviation",
+          "description": "Upper deviation from the nominal closing dimension.",
+          "unit": "mm",
+          "symbol": "ES_0",
+          "symbol_latex": "\\mathrm{ES}_{0}"
+        },
+        {
+          "name": "closing_lower_deviation",
+          "description": "Lower deviation from the nominal closing dimension.",
+          "unit": "mm",
+          "symbol": "EI_0",
+          "symbol_latex": "\\mathrm{EI}_{0}"
+        },
+        {
+          "name": "closing_tolerance",
+          "description": "Tolerance of the closing dimension.",
+          "unit": "mm",
+          "symbol": "T_0",
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "margin_at_min",
+          "description": "Distance to min_allowed; negative when it is not met.",
+          "unit": "mm"
+        },
+        {
+          "name": "margin_at_max",
+          "description": "Distance to max_allowed; negative when it is not met.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_share",
+          "description": "Share of the largest single contribution in T_0.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X_0 = Σ c_i·x_i",
+          "latex": "X_0 = \\sum c_i\\, x_i"
+        },
+        {
+          "text": "T_0 = Σ |c_i|·(ES_i − EI_i)",
+          "latex": "T_0 = \\sum |c_i|\\, (ES_i - EI_i)"
+        },
+        {
+          "text": "X_max, X_min = Σ c_i·(x_i + (ES_i + EI_i)/2) ± T_0/2",
+          "latex": "X_{max},\\, X_{min} = \\sum c_i \\left( x_i + \\frac{ES_i + EI_i}{2} \\right) \\pm \\frac{T_0}{2}"
+        }
+      ],
+      "assumptions": [
+        "Every part is inside its limits. The chain is linear in the component dimensions."
+      ],
+      "limitations": [
+        "Geometrical tolerances, clearances in joints and elastic deflection count only if they are entered as rows of their own (nominal 0).",
+        "For chains with many links the worst case is very unlikely and leads to tight tolerances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Linear tolerance stack-up: closing dimension as a signed sum of the component dimensions",
+          "license_status": "own_derivation",
+          "note": "X = Σ c_i·x_i. Each x_i lies between its limits, so X is largest when every term is largest. Written out from the geometry of the chain; no table or coefficient of a standard is used."
+        }
+      ],
+      "related": [
+        "mechanical/M-1011",
+        "mechanical/M-1003",
+        "mechanical/M-1014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1010.yaml"
+      },
+      "name_zh": "尺寸链计算：极值法（完全互换）",
+      "keywords": [
+        "tolerance stack-up",
+        "tolerance stack",
+        "tolerance analysis",
+        "dimension chain",
+        "worst case tolerance",
+        "arithmetic tolerance",
+        "gap analysis",
+        "尺寸链",
+        "极值法",
+        "完全互换法",
+        "封闭环",
+        "公差叠加",
+        "公差累积",
+        "公差分析",
+        "零件叠起来"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1010-tolerance-stack-worst-case",
+      "guidance": "Use this for a gap, end play or protrusion that results from several toleranced dimensions, when every assembly must fit without selection. Go once around the loop from one side of the gap to the other and list each dimension with +1 if it opens the gap and −1 if it closes it. Give the allowed range of the gap to see the margins. For long chains in series production compare with the statistical method, mechanical/M-1011.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1010-V2"
+    },
+    {
+      "id": "mechanical/M-1011",
+      "name": "Tolerance stack-up of a dimension chain, statistical (RSS)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tolerance, mean and limits of the closing dimension of a chain of toleranced dimensions by the root-sum-square method, T_0 = C·√(Σ c_i²·T_i²), next to the worst-case tolerance. With limits for the closing dimension it also gives the expected share of assemblies outside them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "links",
+          "description": "Component dimensions of the chain, one row each. Go once around the loop from one side of the gap to the other: dimensions that make the gap larger get the coefficient +1, those that make it smaller −1.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "nominal",
+              "description": "Nominal size of the component dimension.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "mm",
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "upper_deviation",
+              "description": "Upper deviation from the nominal, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ES_i",
+              "unit": "mm",
+              "symbol_latex": "\\mathrm{ES}_{i}"
+            },
+            {
+              "name": "lower_deviation",
+              "description": "Lower deviation from the nominal, with its sign.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "EI_i",
+              "unit": "mm",
+              "symbol_latex": "\\mathrm{EI}_{i}"
+            },
+            {
+              "name": "coefficient",
+              "description": "Sensitivity of the closing dimension: +1 or −1 for a linear chain, another value for a dimension at an angle (its cosine) or through a lever.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c_i",
+              "unit": "1",
+              "range": {
+                "hard_min": -1000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1000.0,
+                "unit": "1"
+              },
+              "symbol_latex": "c_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "correction_factor",
+          "description": "Factor on the root-sum-square tolerance for parts that are not normally distributed or not centred. 1 is the plain RSS; larger values are more cautious.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1",
+            "reason": "below 1 the parts would have to be better than their tolerance asks"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "plain root-sum-square: every dimension normal, centred, tolerance = ±3σ",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "min_allowed",
+          "description": "Smallest closing dimension that still works (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_L",
+          "unit": "mm",
+          "symbol_latex": "X_{L}"
+        },
+        {
+          "name": "max_allowed",
+          "description": "Largest closing dimension that still works (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_U",
+          "unit": "mm",
+          "symbol_latex": "X_{U}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closing_tolerance",
+          "description": "Statistical tolerance of the closing dimension (±3σ width).",
+          "unit": "mm",
+          "symbol": "T_0",
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "closing_mean",
+          "description": "Mean closing dimension (all parts at mid-tolerance).",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "closing_max",
+          "description": "Mean plus half the statistical tolerance.",
+          "unit": "mm",
+          "symbol": "X_max",
+          "symbol_latex": "X_{\\max}"
+        },
+        {
+          "name": "closing_min",
+          "description": "Mean minus half the statistical tolerance.",
+          "unit": "mm",
+          "symbol": "X_min",
+          "symbol_latex": "X_{\\min}"
+        },
+        {
+          "name": "closing_nominal",
+          "description": "Closing dimension at the nominal sizes.",
+          "unit": "mm",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "standard_deviation",
+          "description": "Standard deviation of the closing dimension.",
+          "unit": "mm",
+          "symbol": "σ_0",
+          "symbol_latex": "\\sigma_{0}"
+        },
+        {
+          "name": "reject_rate",
+          "description": "Expected share of assemblies outside the allowed limits.",
+          "unit": "percent",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "worst_case_tolerance",
+          "description": "Worst-case tolerance, for comparison.",
+          "unit": "mm",
+          "symbol": "T_wc",
+          "symbol_latex": "T_{wc}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_share",
+          "description": "Largest single share in the variance.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X_m = Σ c_i·(x_i + (ES_i + EI_i)/2)",
+          "latex": "X_m = \\sum c_i \\left( x_i + \\frac{ES_i + EI_i}{2} \\right)"
+        },
+        {
+          "text": "T_i = ES_i − EI_i",
+          "latex": "T_i = ES_i - EI_i"
+        },
+        {
+          "text": "T_0 = C·√(Σ (c_i·T_i)²)",
+          "latex": "T_0 = C \\sqrt{\\sum (c_i\\, T_i)^2}"
+        },
+        {
+          "text": "σ_0 = T_0/6",
+          "latex": "\\sigma_0 = \\frac{T_0}{6}"
+        },
+        {
+          "text": "X_max, X_min = X_m ± T_0/2",
+          "latex": "X_{max},\\, X_{min} = X_m \\pm \\frac{T_0}{2}"
+        },
+        {
+          "text": "p = Φ((X_L − X_m)/σ_0) + Φ((X_m − X_U)/σ_0)",
+          "latex": "p = \\Phi\\!\\left( \\frac{X_L - X_m}{\\sigma_0} \\right) + \\Phi\\!\\left( \\frac{X_m - X_U}{\\sigma_0} \\right)"
+        },
+        {
+          "text": "T_wc = Σ |c_i|·T_i",
+          "latex": "T_{wc} = \\sum |c_i|\\, T_i"
+        }
+      ],
+      "assumptions": [
+        "The dimensions are independent, each centred in its tolerance and normally distributed with the tolerance equal to six standard deviations.",
+        "The closing dimension is normally distributed."
+      ],
+      "limitations": [
+        "A process that runs off centre can give many more rejects than computed; check the process capability of the dimensions with the largest share.",
+        "With C = 1 about 0.27 % of assemblies fall outside X_min to X_max."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Linear tolerance stack-up: closing dimension as a signed sum of the component dimensions",
+          "license_status": "own_derivation",
+          "note": "X = Σ c_i·x_i. Each x_i lies between its limits, so X is largest when every term is largest. Written out from the geometry of the chain; no table or coefficient of a standard is used."
+        },
+        {
+          "title": "Variance of a linear combination of independent variables; normal distribution",
+          "license_status": "public_domain",
+          "note": "σ_0² = Σ c_i²·σ_i² for independent dimensions. With each tolerance equal to ±3σ_i this is the root-sum-square rule T_0 = √(Σ c_i²·T_i²). Shares outside given limits follow from the normal distribution."
+        }
+      ],
+      "related": [
+        "mechanical/M-1010",
+        "mechanical/M-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1011.yaml"
+      },
+      "name_zh": "尺寸链计算：统计法（RSS）与不合格率",
+      "keywords": [
+        "RSS tolerance",
+        "root sum square",
+        "statistical tolerancing",
+        "tolerance stack-up",
+        "tolerance analysis",
+        "dimension chain",
+        "reject rate",
+        "尺寸链",
+        "统计公差",
+        "概率法",
+        "大数互换法",
+        "均方根法",
+        "封闭环公差",
+        "公差叠加",
+        "公差分析",
+        "不合格率",
+        "零件叠起来",
+        "公差累积"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1011-tolerance-stack-rss",
+      "guidance": "Use this for a dimension chain in series production, where it is very unlikely that all parts sit at their worst limit together. The input is the same table as for the worst case. Give the allowed range of the closing dimension to get the expected reject rate. The plain root-sum-square assumes centred processes with the tolerance at ±3σ; raise the correction factor when that is not assured.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1011-V2"
+    },
+    {
+      "id": "mechanical/M-1014",
+      "name": "Fit at operating temperature: change of clearance or interference",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Clearance or interference of a hole and shaft at operating temperature from the values at 20 °C, the expansion coefficients of the two materials and their temperatures. Shows whether a running fit seizes or a press fit loosens when the parts warm up or cool down.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal (basic) size shared by the hole and the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "max_clearance",
+          "description": "Largest clearance at the reference temperature; enter an interference as a negative value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_max",
+          "unit": "mm",
+          "symbol_latex": "S_{\\max}"
+        },
+        {
+          "name": "min_clearance",
+          "description": "Smallest clearance at the reference temperature; enter an interference as a negative value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_min",
+          "unit": "mm",
+          "symbol_latex": "S_{min}"
+        },
+        {
+          "name": "hole_expansion_coefficient",
+          "description": "Mean linear expansion coefficient of the part with the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_h",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0003,
+            "soft_min": 1e-06,
+            "soft_max": 4e-05,
+            "unit": "1/K",
+            "reason": "metals lie between about 1e-6 and 4e-5 1/K, plastics up to about 2e-4 1/K"
+          },
+          "symbol_latex": "\\alpha_h"
+        },
+        {
+          "name": "shaft_expansion_coefficient",
+          "description": "Mean linear expansion coefficient of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_s",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.0003,
+            "soft_min": 1e-06,
+            "soft_max": 4e-05,
+            "unit": "1/K",
+            "reason": "metals lie between about 1e-6 and 4e-5 1/K, plastics up to about 2e-4 1/K"
+          },
+          "symbol_latex": "\\alpha_{s}"
+        },
+        {
+          "name": "hole_temperature",
+          "description": "Mean temperature of the part with the hole in operation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "shaft_temperature",
+          "description": "Mean temperature of the shaft in operation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature at which the given clearances apply.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_ref",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "reference temperature of the ISO system of limits and fits",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{ref}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_clearance_operating",
+          "description": "Largest clearance in operation; negative = interference.",
+          "unit": "mm",
+          "symbol": "S_max,t",
+          "symbol_latex": "S_{max,t}"
+        },
+        {
+          "name": "min_clearance_operating",
+          "description": "Smallest clearance in operation; negative = interference.",
+          "unit": "mm",
+          "symbol": "S_min,t",
+          "symbol_latex": "S_{min,t}"
+        },
+        {
+          "name": "clearance_change",
+          "description": "Change of the clearance; positive = looser.",
+          "unit": "mm",
+          "symbol": "ΔS",
+          "symbol_latex": "\\Delta S"
+        },
+        {
+          "name": "fit_type_operating",
+          "description": "1 clearance fit, 2 transition fit, 3 interference fit, in operation.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hole_growth",
+          "description": "Growth of the hole diameter.",
+          "unit": "mm",
+          "symbol": "ΔD_h",
+          "symbol_latex": "\\Delta D_h"
+        },
+        {
+          "name": "shaft_growth",
+          "description": "Growth of the shaft diameter.",
+          "unit": "mm",
+          "symbol": "ΔD_s",
+          "symbol_latex": "\\Delta D_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔD_h = D·α_h·(t_h − t_ref)",
+          "latex": "\\Delta D_h = D\\, \\alpha_h\\, (t_h - t_{ref})"
+        },
+        {
+          "text": "ΔD_s = D·α_s·(t_s − t_ref)",
+          "latex": "\\Delta D_s = D\\, \\alpha_s\\, (t_s - t_{ref})"
+        },
+        {
+          "text": "ΔS = ΔD_h − ΔD_s",
+          "latex": "\\Delta S = \\Delta D_h - \\Delta D_s"
+        },
+        {
+          "text": "S_max,t = S_max + ΔS, S_min,t = S_min + ΔS",
+          "latex": "S_{max,t} = S_{max} + \\Delta S, \\quad S_{min,t} = S_{min} + \\Delta S"
+        }
+      ],
+      "assumptions": [
+        "Each part has one uniform temperature and expands freely.",
+        "The expansion coefficients are mean values between the reference and the operating temperature."
+      ],
+      "limitations": [
+        "Elastic deformation of an interference fit, centrifugal growth and pressure are not included.",
+        "In a part with a temperature gradient the hole can shrink instead of grow; use a thermal analysis."
+      ],
+      "applicability_checks": [
+        {
+          "id": "clearances_in_order",
+          "severity": "hard",
+          "description": "The largest clearance must not be below the smallest one (S_max ≥ S_min).",
+          "hint": "An interference is a negative clearance: 0.02 to 0.05 mm interference is S_max = -0.02 mm, S_min = -0.05 mm."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Linear thermal expansion of two mating cylinders",
+          "license_status": "public_domain",
+          "note": "Each diameter grows by D·α·(t − t_ref); the clearance changes by the difference. Elementary."
+        },
+        {
+          "title": "ISO 286-1:1988, ISO system of limits and fits - Part 1",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 919 (Part 1):1993",
+          "section": "7 (reference temperature)",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.919.1.1993.pdf",
+          "note": "Dimensions of the ISO system of limits and fits are given at 20 °C, as laid down in ISO 1."
+        }
+      ],
+      "related": [
+        "mechanical/M-1003",
+        "mechanical/P-111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1014.yaml"
+      },
+      "name_zh": "工作温度下的配合间隙与过盈",
+      "keywords": [
+        "thermal expansion of a fit",
+        "clearance at temperature",
+        "interference loss",
+        "dissimilar materials",
+        "aluminium housing",
+        "ISO 1 reference temperature",
+        "温度对配合的影响",
+        "热膨胀",
+        "工作温度间隙",
+        "过盈量损失",
+        "异种材料配合",
+        "housing and bearing of different materials",
+        "铝壳体",
+        "钢轴承",
+        "受热松动",
+        "会不会松"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1014-fit-at-temperature",
+      "guidance": "Use this when hole and shaft are of different materials or run at different temperatures: a steel bearing ring in an aluminium housing, a bronze bush, a hot impeller. Take the clearances at 20 °C from mechanical/M-1003, with an interference as a negative clearance, and give the expansion coefficients and temperatures. A warning appears when the type of fit changes. Check the cold start as well as the hot condition.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1014-V1"
+    },
+    {
+      "id": "mechanical/M-2001",
+      "name": "Power, torque and speed of a shaft",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Any one of power, torque and rotational speed from the other two, P = T·ω. In kW, N·m and rpm this is T = 9550·P/n; in hp, lbf·in and rpm T = 63 025·P/n. Any units can be mixed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Transmitted power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "torque",
+          "description": "Torque in the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "speed",
+          "description": "Rotational speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque",
+          "description": "Torque in the shaft.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "power",
+          "description": "Transmitted power.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "speed",
+          "description": "Rotational speed.",
+          "unit": "rpm",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "angular_velocity",
+          "description": "Angular velocity.",
+          "unit": "rad/s",
+          "symbol": "ω",
+          "symbol_latex": "ω"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = T·ω",
+          "latex": "P = T\\, \\omega"
+        },
+        {
+          "text": "ω = 2π·n/60",
+          "latex": "\\omega = \\frac{2 \\pi n}{60}"
+        },
+        {
+          "text": "T [N·m] = 9549.3·P [kW]/n [rpm]",
+          "latex": "T = 9549.3\\, \\frac{P}{n} \\quad (\\text{N·m, kW, rpm})"
+        }
+      ],
+      "assumptions": [
+        "Steady speed; the torque is the mean torque."
+      ],
+      "limitations": [
+        "Starting, braking and shock torques are higher than the mean; apply a service factor for design.",
+        "Losses are not included: use the power at the shaft considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eq. (1)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "T = 9550·P/n (kW, rpm, N·m) and T = 63 025·P/n (hp, rpm, lbf·in)."
+        }
+      ],
+      "related": [
+        "mechanical/M-2005",
+        "mechanical/M-2006",
+        "mechanical/M-2205",
+        "mechanical/P-338"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2001.yaml"
+      },
+      "name_zh": "功率、扭矩与转速换算",
+      "keywords": [
+        "power torque speed",
+        "torque from power",
+        "T = 9550 P/n",
+        "horsepower to torque",
+        "motor torque",
+        "shaft torque",
+        "rpm",
+        "功率扭矩转速",
+        "扭矩换算",
+        "电机扭矩",
+        "9550",
+        "转矩计算"
+      ],
+      "group": "shafts",
+      "slug": "m-2001-power-torque-speed",
+      "guidance": "Use this first in any drive calculation: give two of power, torque and speed in any units and get the third. The torque is the mean torque at that shaft; behind a gearbox use the speed and power of the shaft in question. For the stress in the shaft go on with mechanical/M-2005, or with mechanical/M-2006 when the shaft also bends.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2001-V1"
+    },
+    {
+      "id": "mechanical/M-2005",
+      "name": "Shaft in torsion: shear stress, angle of twist and required diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear stress at the surface, twist per metre and total angle of twist of a solid or hollow round shaft under torque. With an allowable shear stress or an allowable twist it also gives the utilization and the outside diameter needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque in the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the shaft at the section checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "length",
+          "description": "Length over which the torque acts (optional; needed for the total twist).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the shaft material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1000.0,
+            "soft_max": 200000.0,
+            "unit": "MPa",
+            "reason": "plastics are near 1 GPa, tungsten near 160 GPa"
+          },
+          "default": {
+            "value": 79300.0,
+            "reason": "steel, 79.3 GPa (NASA RP-1123, equation 32)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress, with the safety factor already in it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{allow}"
+        },
+        {
+          "name": "allowable_twist_rate",
+          "description": "Allowable twist per length (optional), for example 0.25 deg/m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ'_allow",
+          "unit": "deg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "deg/m"
+          },
+          "symbol_latex": "\\theta'_{allow}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stress",
+          "description": "Nominal shear stress at the surface.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "twist_rate",
+          "description": "Twist per length.",
+          "unit": "deg/m",
+          "symbol": "θ'",
+          "symbol_latex": "\\theta'"
+        },
+        {
+          "name": "twist_angle",
+          "description": "Angle of twist over the length, when it is given.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "required_diameter",
+          "description": "Outside diameter for the given limits, same bore ratio.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "stress_utilization",
+          "description": "Shear stress over the allowable one.",
+          "unit": "1",
+          "symbol": "u_τ",
+          "symbol_latex": "u_{\\tau}"
+        },
+        {
+          "name": "twist_utilization",
+          "description": "Twist per length over the allowable one.",
+          "unit": "1",
+          "symbol": "u_θ",
+          "symbol_latex": "u_{\\theta}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "polar_moment",
+          "description": "Polar second moment of area.",
+          "unit": "mm**4",
+          "symbol": "I_p",
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "polar_section_modulus",
+          "description": "Polar section modulus.",
+          "unit": "mm**3",
+          "symbol": "Z_p",
+          "symbol_latex": "Z_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_p = π·(d⁴ − d_i⁴)/32",
+          "latex": "I_p = \\frac{\\pi (d^4 - d_i^4)}{32}"
+        },
+        {
+          "text": "Z_p = 2·I_p/d",
+          "latex": "Z_p = \\frac{2 I_p}{d}"
+        },
+        {
+          "text": "τ = T/Z_p",
+          "latex": "\\tau = \\frac{T}{Z_p}"
+        },
+        {
+          "text": "θ' = T/(G·I_p), θ = θ'·L",
+          "latex": "\\theta' = \\frac{T}{G I_p}, \\quad \\theta = \\theta' L"
+        },
+        {
+          "text": "k = d_i/d",
+          "latex": "k = \\frac{d_i}{d}"
+        },
+        {
+          "text": "d_req ≥ [16·T/(π·(1 − k⁴)·τ_allow)]^(1/3)",
+          "latex": "d_{req} \\ge \\left( \\frac{16\\, T}{\\pi (1 - k^4)\\, \\tau_{allow}} \\right)^{1/3}"
+        },
+        {
+          "text": "d_req ≥ [32·T/(π·(1 − k⁴)·G·θ'_allow)]^(1/4)",
+          "latex": "d_{req} \\ge \\left( \\frac{32\\, T}{\\pi (1 - k^4)\\, G\\, \\theta'_{allow}} \\right)^{1/4}"
+        }
+      ],
+      "assumptions": [
+        "Round section, linear elastic, torque constant along the length."
+      ],
+      "limitations": [
+        "Nominal stress: no stress concentration at shoulders, keyways or cross holes.",
+        "Bending and fatigue are not included; see mechanical/M-2006 for bending with torsion.",
+        "A thin-walled tube can buckle in torsion; this is not checked."
+      ],
+      "applicability_checks": [
+        {
+          "id": "bore_smaller_than_shaft",
+          "severity": "hard",
+          "description": "The bore must be smaller than the outside diameter (d_i < d)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eqs. (2), (3) and (32)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "τ = 16·T/(π·d³·(1 − k⁴)); θ = 584·T·L/(d⁴·G) in degrees for a solid shaft, where 584 is 32·180/π² rounded; G = 79.3 GPa for steel; the 1° in 20 diameters or 3.05 m rule."
+        }
+      ],
+      "related": [
+        "mechanical/M-2001",
+        "mechanical/M-2006",
+        "mechanical/M-2205",
+        "mechanical/G-3509"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2005.yaml"
+      },
+      "name_zh": "实心与空心轴的扭转切应力、扭转角与所需轴径",
+      "keywords": [
+        "shaft torsion",
+        "torsional stress",
+        "angle of twist",
+        "torsional stiffness",
+        "hollow shaft",
+        "shaft diameter",
+        "轴的扭转",
+        "扭转强度",
+        "扭转角",
+        "扭转刚度",
+        "空心轴",
+        "轴径计算",
+        "扭转切应力",
+        "shaft diameter for a torque",
+        "按扭矩选轴径",
+        "传动轴直径",
+        "轴径"
+      ],
+      "group": "shafts",
+      "slug": "m-2005-shaft-torsion-twist",
+      "guidance": "Use this for a round shaft, solid or hollow, that mainly carries torque: it gives the shear stress, the twist, and the diameter needed for an allowable stress or twist. Long, slender drives are often sized by twist rather than stress, so give both limits. The stress is nominal; shoulders and keyways raise it. With bending as well use mechanical/M-2006.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2005-V1"
+    },
+    {
+      "id": "mechanical/M-2006",
+      "name": "Shaft under bending, torsion and axial force: equivalent stress and required diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending, axial and shear stress of a solid or hollow round shaft under steady load, combined into one equivalent stress by the distortion energy or maximum shear criterion, or with a factor α on the torque. With an allowable stress it gives the utilization and the diameter needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bending_moment",
+          "description": "Bending moment at the section; for two planes the resultant √(M_x² + M_y²).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "torque",
+          "description": "Torque at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force; the sign does not matter because bending gives both signs of stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the shaft at the section checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "criterion",
+          "description": "von_mises: distortion energy, for ductile steel. tresca: maximum shear stress, more cautious. torque_factor: √(M² + (α·T)²) with your own α.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "von_mises",
+            "tresca",
+            "torque_factor"
+          ],
+          "default": {
+            "value": "von_mises",
+            "reason": "distortion energy, as in NASA RP-1123"
+          }
+        },
+        {
+          "name": "torque_factor",
+          "description": "Factor α on the torque, only for the criterion torque_factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable normal stress, for example yield strength over the safety factor (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{allow}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_stress",
+          "description": "Equivalent stress at the surface.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "utilization",
+          "description": "Equivalent stress over the allowable stress.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "required_diameter",
+          "description": "Outside diameter for the allowable stress, same bore ratio.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress (magnitude).",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Torsional shear stress.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "equivalent_moment",
+          "description": "Bending moment that alone gives the equivalent stress.",
+          "unit": "N*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "torque_factor_used",
+          "description": "Factor on the torque that was used.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k = d_i/d",
+          "latex": "k = \\frac{d_i}{d}"
+        },
+        {
+          "text": "Z = π·d³·(1 − k⁴)/32",
+          "latex": "Z = \\frac{\\pi d^3 (1 - k^4)}{32}"
+        },
+        {
+          "text": "A = π·d²·(1 − k²)/4",
+          "latex": "A = \\frac{\\pi d^2 (1 - k^2)}{4}"
+        },
+        {
+          "text": "σ_b = M/Z, σ_a = |F|/A, τ = T/(2Z)",
+          "latex": "\\sigma_b = \\frac{M}{Z}, \\quad \\sigma_a = \\frac{|F|}{A}, \\quad \\tau = \\frac{T}{2 Z}"
+        },
+        {
+          "text": "σ_eq = √((σ_b + σ_a)² + (α·T/Z)²)",
+          "latex": "\\sigma_{eq} = \\sqrt{(\\sigma_b + \\sigma_a)^2 + \\left( \\frac{\\alpha\\, T}{Z} \\right)^2}"
+        },
+        {
+          "text": "α = √3/2 (von Mises), 1 (Tresca)",
+          "latex": "\\alpha = \\frac{\\sqrt{3}}{2}\\ \\text{(von Mises)}, \\quad 1\\ \\text{(Tresca)}"
+        },
+        {
+          "text": "M_e = σ_eq·Z",
+          "latex": "M_e = \\sigma_{eq}\\, Z"
+        }
+      ],
+      "assumptions": [
+        "Steady loads on a ductile material, linear elastic, nominal stresses.",
+        "Transverse shear is neglected; it is zero where the bending stress is largest."
+      ],
+      "limitations": [
+        "Not a fatigue check: in a rotating shaft the bending stress alternates and notches govern.",
+        "Column buckling under an axial compression is not checked.",
+        "For brittle materials multiply the loads by the stress concentration factors and use the tensile strength."
+      ],
+      "applicability_checks": [
+        {
+          "id": "bore_smaller_than_shaft",
+          "severity": "hard",
+          "description": "The bore must be smaller than the outside diameter (d_i < d)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eqs. (3) to (6)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "σ_ef = 32/(π·d³)·B·{[M + F·d·(1 + k²)/8]² + ¾·T²}^½ with B = 1/(1 − k⁴), and the diameter that keeps it at the yield strength over the safety factor. Recommends safety factors of 1.3 to 6, and not below 1.5 without special reasons."
+        },
+        {
+          "title": "Maximum shear stress criterion for plane bending and torsion",
+          "license_status": "public_domain",
+          "note": "σ_eq = √(σ² + 4τ²). With σ = M/Z and τ = T/(2Z) this is √(M² + T²)/Z, a factor α = 1 on the torque; the distortion energy criterion √(σ² + 3τ²) is α = √3/2. The form √(M² + (α·T)²) with a smaller α for a steady torque is used in Chinese machine design texts; no value of α is suggested here because none was read in a source that can be cited."
+        }
+      ],
+      "related": [
+        "mechanical/M-2001",
+        "mechanical/M-2005",
+        "mechanical/V-7103",
+        "mechanical/M-2205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2006.yaml"
+      },
+      "name_zh": "轴的弯扭合成：当量应力与所需轴径",
+      "keywords": [
+        "shaft design",
+        "combined bending and torsion",
+        "equivalent bending moment",
+        "von Mises shaft",
+        "shaft diameter",
+        "static strength of a shaft",
+        "弯扭合成",
+        "当量弯矩",
+        "当量应力",
+        "轴的强度校核",
+        "轴径计算",
+        "第三强度理论",
+        "第四强度理论",
+        "shaft strength check",
+        "同时受弯矩和扭矩",
+        "轴径"
+      ],
+      "group": "shafts",
+      "slug": "m-2006-shaft-bending-torsion",
+      "guidance": "Use this for the static strength of a shaft section under bending and torsion, with an axial force if there is one: it gives the stresses, one equivalent stress and the diameter needed. Combine the moments of two planes first. Choose the distortion energy criterion for ductile steel. A rotating shaft sees the bending stress alternate, so this checks yielding under the peak load only; fatigue needs its own check.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2006-V1"
+    },
+    {
+      "id": "mechanical/M-2205",
+      "name": "Parallel key: bearing pressure, shear stress and torque capacity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean bearing pressure on the flank and shear stress of a parallel key that transmits a torque between shaft and hub. With allowable values it gives the utilization, the torque the key can carry and the key length needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque carried by the key connection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shaft_diameter",
+          "description": "Shaft diameter at the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "key_width",
+          "description": "Width of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "key_height",
+          "description": "Height of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "key_length",
+          "description": "Overall length of the key, rounded ends included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "key_ends",
+          "description": "Shape of the key ends: both_round, one_round or square.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "both_round",
+            "one_round",
+            "square"
+          ],
+          "default": {
+            "value": "both_round",
+            "reason": "usual key in an end-milled keyway, and the shortest bearing length"
+          }
+        },
+        {
+          "name": "contact_height",
+          "description": "Height of key flank that bears, the smaller of the parts in the shaft and in the hub, less chamfers (optional; half the key height when omitted).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "key_count",
+          "description": "Number of keys around the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one key",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{k}"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable bearing pressure of the weakest of key, shaft and hub (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{allow}}"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the key (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{allow}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bearing_pressure",
+          "description": "Mean pressure on the key flank.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress in the key.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "pressure_utilization",
+          "description": "Pressure over the allowable one.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear stress over the allowable one.",
+          "unit": "1",
+          "symbol": "u_τ",
+          "symbol_latex": "u_{\\tau}"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Torque at which the first given limit is reached.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{\\max}"
+        },
+        {
+          "name": "required_key_length",
+          "description": "Overall key length for the given limits.",
+          "unit": "mm",
+          "symbol": "l_req",
+          "symbol_latex": "l_{\\mathrm{req}}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force at the shaft surface.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bearing_length",
+          "description": "Length of straight flank.",
+          "unit": "mm",
+          "symbol": "l_e",
+          "symbol_latex": "l_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_t = 2·T/d",
+          "latex": "F_t = \\frac{2 T}{d}"
+        },
+        {
+          "text": "l_e = l − b (both ends round), l − b/2 (one), l (square)",
+          "latex": "l_e = l - b,\\ \\ l - \\frac{b}{2},\\ \\ l \\quad \\text{(both, one, no round ends)}"
+        },
+        {
+          "text": "h_c = h/2 when not given",
+          "latex": "h_c = \\frac{h}{2} \\quad \\text{(when not given)}"
+        },
+        {
+          "text": "p = F_t/(h_c·l_e·n_k)",
+          "latex": "p = \\frac{F_t}{h_c\\, l_e\\, n_k}"
+        },
+        {
+          "text": "τ = F_t/(b·l_e·n_k)",
+          "latex": "\\tau = \\frac{F_t}{b\\, l_e\\, n_k}"
+        }
+      ],
+      "assumptions": [
+        "Pressure and shear are uniform along the key; friction of the fit between hub and shaft carries nothing.",
+        "The force acts at the shaft surface."
+      ],
+      "limitations": [
+        "Does not choose the key size for a shaft diameter; take b and h from ISO 773, DIN 6885 or GB/T 1096.",
+        "Simple method: load distribution along the key, alternating torque and number of load peaks are not considered.",
+        "The keyway also weakens the shaft; check its fatigue strength separately."
+      ],
+      "applicability_checks": [
+        {
+          "id": "key_narrower_than_shaft",
+          "severity": "hard",
+          "description": "The key must be narrower than the shaft (b < d)."
+        },
+        {
+          "id": "usual_key_width",
+          "severity": "soft",
+          "description": "The keys of IS 2048 table 3 are between 0.2 and 0.4 of the shaft diameter wide.",
+          "hint": "Check that the width, the height and the shaft diameter are not mixed up."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Equilibrium of a parallel key between shaft and hub",
+          "license_status": "own_derivation",
+          "note": "The tangential force at the shaft surface F = 2T/d is carried by uniform pressure on the flank of the key and by uniform shear over its width. Statics only; no allowable value is suggested."
+        },
+        {
+          "title": "IS 2048:1983, Specification for parallel keys and keyways",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "section": "Fig. 1 (types of key), table 3 (shaft diameters)",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.2048.1983.pdf",
+          "note": "Read for the shapes of the key ends and the usual range of key width. The key size is an input."
+        }
+      ],
+      "related": [
+        "mechanical/M-2001",
+        "mechanical/M-2005",
+        "mechanical/M-2006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2205.yaml"
+      },
+      "name_zh": "平键的挤压与剪切强度、可传扭矩与所需键长",
+      "keywords": [
+        "parallel key",
+        "keyway",
+        "feather key",
+        "key bearing stress",
+        "key shear",
+        "key length",
+        "shaft hub connection",
+        "平键",
+        "键连接",
+        "键的挤压强度",
+        "键的剪切强度",
+        "键长计算",
+        "键槽",
+        "轴毂连接"
+      ],
+      "group": "shafts",
+      "slug": "m-2205-parallel-key-strength",
+      "guidance": "Use this to check a parallel key between shaft and hub, or to find its length. Give the torque, the shaft diameter and the key size from the standard; enter the overall key length and the shape of its ends. The bearing pressure is judged against the weakest of key, shaft and hub, which is often a cast hub. The method is the simple one with uniform pressure; use reduced allowable values for shock or alternating torque.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2205-V1"
+    },
+    {
+      "id": "mechanical/M-3101",
+      "name": "Rolling bearing basic rating life L10",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic rating life L10 of a ball or roller bearing from its dynamic load rating and the equivalent load, L10 = (C/P)^p, in million revolutions, in operating hours at a constant speed and, for a wheel bearing, in distance travelled. L10 is the life that 90 % of the bearings reach.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "ball: ball bearings (exponent 3). roller: cylindrical, tapered, spherical and needle roller bearings (exponent 10/3).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ball",
+            "roller"
+          ]
+        },
+        {
+          "name": "dynamic_load_rating",
+          "description": "Basic dynamic load rating C from the bearing catalogue.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load of the bearing, P = X·F_r + Y·F_a (the radial load itself when there is no axial load).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of rotation, needed for the life in hours (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "wheel_diameter",
+          "description": "Rolling diameter of the wheel on the bearing, for the life as a distance (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "static_load_rating",
+          "description": "Basic static load rating C_0 (optional; only used to flag loads above it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "basic_life_hours",
+          "description": "Basic rating life in hours, when the speed is given.",
+          "unit": "h",
+          "symbol": "L_10h",
+          "symbol_latex": "L_{10h}"
+        },
+        {
+          "name": "basic_life",
+          "description": "Basic rating life in million revolutions (1 = 10⁶ revolutions).",
+          "unit": "1",
+          "symbol": "L_10",
+          "symbol_latex": "L_{10}"
+        },
+        {
+          "name": "basic_life_distance",
+          "description": "Basic rating life as distance travelled by the wheel.",
+          "unit": "km",
+          "symbol": "L_10s",
+          "symbol_latex": "L_{10s}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Load rating over equivalent load.",
+          "unit": "1",
+          "symbol": "C/P",
+          "symbol_latex": "C/P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_10 = (C/P)^p, p = 3 (ball), 10/3 (roller)",
+          "latex": "L_{10} = \\left( \\frac{C}{P} \\right)^{p}, \\quad p = 3\\ \\text{(ball)},\\ \\frac{10}{3}\\ \\text{(roller)}"
+        },
+        {
+          "text": "L_10h = 10⁶·L_10/(60·n)",
+          "latex": "L_{10h} = \\frac{10^6\\, L_{10}}{60\\, n}"
+        },
+        {
+          "text": "L_10s = 10⁶·L_10·π·D_w",
+          "latex": "L_{10s} = 10^6\\, L_{10}\\, \\pi\\, D_w"
+        }
+      ],
+      "assumptions": [
+        "Constant load and speed; for a load spectrum use mechanical/M-3106 first.",
+        "Good lubrication, no contamination, no misalignment, normal temperature."
+      ],
+      "limitations": [
+        "10 % of the bearings are expected to fail before L10; this is not a life for one given bearing.",
+        "Lubrication and contamination can change the real life by a factor of ten either way; ISO 281 covers them with the modified life.",
+        "Very light loads let the rolling elements skid; bearing makers give a minimum load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "5.3, 6.3, 7.3 and 8.3",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "L_10 = (C/P)³ for ball bearings and (C/P)^(10/3) for roller bearings, in million revolutions; the user should consult the maker when P exceeds 0.5·C (or C_0r for radial ball bearings). ISO 281:2007 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3106",
+        "mechanical/M-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-3101.yaml"
+      },
+      "name_zh": "滚动轴承基本额定寿命 L10（ISO 281）",
+      "keywords": [
+        "ISO 281",
+        "GB/T 6391",
+        "bearing life",
+        "L10 life",
+        "L10h",
+        "rating life",
+        "dynamic load rating",
+        "rolling bearing",
+        "ball bearing life",
+        "roller bearing life",
+        "轴承寿命",
+        "滚动轴承",
+        "基本额定寿命",
+        "额定动载荷",
+        "轴承小时寿命"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3101-bearing-life-l10",
+      "guidance": "Use this when the bearing is chosen and its life is asked: take C from the catalogue and the equivalent load P of the bearing. Add the speed for the life in hours, or the wheel diameter for the life in kilometres. For a duty cycle find the equivalent load with mechanical/M-3106 first; to size a bearing for a required life use mechanical/M-3107. L10 is the life nine bearings in ten reach.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3101-V1"
+    },
+    {
+      "id": "mechanical/M-3106",
+      "name": "Rolling bearing: equivalent load and life under varying load and speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Constant load and mean speed that give a rolling bearing the same fatigue life as a duty cycle of steps with different loads, speeds and time shares. With the dynamic load rating it also gives the basic rating life of the duty cycle in hours.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "ball: ball bearings (exponent 3). roller: cylindrical, tapered, spherical and needle roller bearings (exponent 10/3).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ball",
+            "roller"
+          ]
+        },
+        {
+          "name": "steps",
+          "description": "Duty cycle, one row per step.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Dynamic equivalent load P = X·F_r + Y·F_a during the step.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "P_{i}"
+            },
+            {
+              "name": "speed",
+              "description": "Speed during the step; 0 for standstill.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "rpm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "rpm"
+              },
+              "symbol_latex": "n_{i}"
+            },
+            {
+              "name": "time_share",
+              "description": "Share of the operating time; percentages, fractions or hours per cycle all work because only the proportions count.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "q_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "dynamic_load_rating",
+          "description": "Basic dynamic load rating C from the catalogue (optional; gives the life).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_load",
+          "description": "Constant load with the same fatigue effect.",
+          "unit": "kN",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "mean_speed",
+          "description": "Mean speed over the whole time, standstill included.",
+          "unit": "rpm",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "basic_life_hours",
+          "description": "Basic rating life of the duty cycle, when C is given.",
+          "unit": "h",
+          "symbol": "L_10h",
+          "symbol_latex": "L_{10h}"
+        },
+        {
+          "name": "basic_life",
+          "description": "Basic rating life in million revolutions, when C is given.",
+          "unit": "1",
+          "symbol": "L_10",
+          "symbol_latex": "L_{10}"
+        },
+        {
+          "name": "largest_damage_share",
+          "description": "Share of the most damaging step in the fatigue damage.",
+          "unit": "percent"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_m = (Σ P_i^p·n_i·q_i / Σ n_i·q_i)^(1/p)",
+          "latex": "P_m = \\left( \\frac{\\sum P_i^{\\,p}\\, n_i\\, q_i}{\\sum n_i\\, q_i} \\right)^{1/p}"
+        },
+        {
+          "text": "n_m = Σ n_i·q_i / Σ q_i",
+          "latex": "n_m = \\frac{\\sum n_i\\, q_i}{\\sum q_i}"
+        },
+        {
+          "text": "p = 3 (ball), 10/3 (roller)",
+          "latex": "p = 3\\ \\text{(ball)},\\ \\frac{10}{3}\\ \\text{(roller)}"
+        },
+        {
+          "text": "L_10 = (C/P_m)^p, L_10h = 10⁶·L_10/(60·n_m)",
+          "latex": "L_{10} = \\left( \\frac{C}{P_m} \\right)^{p}, \\quad L_{10h} = \\frac{10^6\\, L_{10}}{60\\, n_m}"
+        }
+      ],
+      "assumptions": [
+        "Damage adds up linearly and does not depend on the order of the steps.",
+        "Each step has a constant load and speed."
+      ],
+      "limitations": [
+        "Within a step the load ratio F_a/F_r, and with it X and Y, must be constant.",
+        "A load that oscillates within one revolution or an oscillating bearing is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Linear damage accumulation (Palmgren-Miner) applied to the bearing life equation",
+          "license_status": "own_derivation",
+          "note": "In step i the bearing makes N_i ∝ n_i·q_i revolutions and uses up N_i/L_i of its life with L_i = (C/P_i)^p. The constant load that uses up the same life in the same number of revolutions is P_m = (Σ P_i^p·n_i·q_i / Σ n_i·q_i)^(1/p). C cancels out."
+        },
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "5.3.1 and 7.3.1",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "Life exponents 3 and 10/3. ISO 281:2007 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3101",
+        "mechanical/M-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-3106.yaml"
+      },
+      "name_zh": "变载荷变转速下滚动轴承的当量载荷与寿命",
+      "keywords": [
+        "equivalent mean load",
+        "variable load bearing",
+        "duty cycle",
+        "load spectrum",
+        "varying speed",
+        "bearing life",
+        "cubic mean load",
+        "ISO 281",
+        "变载荷轴承",
+        "当量动载荷",
+        "平均当量载荷",
+        "载荷谱",
+        "变转速",
+        "轴承寿命"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3106-bearing-variable-load",
+      "guidance": "Use this when load or speed change during operation: list the steps of the duty cycle with load, speed and time share. It returns the constant load and mean speed that wear the bearing out at the same rate, and with C the life in hours. High loads dominate because damage grows with the third power of the load or more; the largest damage share shows which step to look at.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3106-V1"
+    },
+    {
+      "id": "mechanical/M-3107",
+      "name": "Rolling bearing selection: dynamic load rating for a required life",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dynamic load rating C a ball or roller bearing needs to reach a required life in hours or revolutions under a given equivalent load, at 90 % or a higher reliability. With the C of a catalogue bearing it also gives the life that bearing reaches.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "ball: ball bearings (exponent 3). roller: cylindrical, tapered, spherical and needle roller bearings (exponent 10/3).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ball",
+            "roller"
+          ]
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load of the bearing, P = X·F_r + Y·F_a (the radial load itself when there is no axial load).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "required_hours",
+          "description": "Required life in operating hours. Give this or revolutions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "required_revolutions",
+          "description": "Required life in million revolutions (1 = 10⁶ revolutions). Give this or hours.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_req",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "L_{req}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of rotation; needed with required_hours.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "reliability",
+          "description": "Share of bearings that must reach the life, in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "percent",
+          "range": {
+            "hard_min": 90.0,
+            "hard_min_exclusive": false,
+            "hard_max": 99.0,
+            "unit": "percent",
+            "reason": "the table of reliability factors runs from 90 to 99 %"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "basic rating life is defined for 90 %",
+            "unit": "percent"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "dynamic_load_rating",
+          "description": "Load rating C of a chosen bearing, to check it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_load_rating",
+          "description": "Dynamic load rating needed.",
+          "unit": "kN",
+          "symbol": "C_req",
+          "symbol_latex": "C_{\\mathrm{req}}"
+        },
+        {
+          "name": "required_load_ratio",
+          "description": "Load rating needed over the load.",
+          "unit": "1",
+          "symbol": "C_req/P",
+          "symbol_latex": "C_{req}/P"
+        },
+        {
+          "name": "life_hours_at_reliability",
+          "description": "Life of the chosen bearing in hours.",
+          "unit": "h",
+          "symbol": "L_nh",
+          "symbol_latex": "L_{nh}"
+        },
+        {
+          "name": "life_at_reliability",
+          "description": "Life of the chosen bearing in million revolutions.",
+          "unit": "1",
+          "symbol": "L_n",
+          "symbol_latex": "L_n"
+        },
+        {
+          "name": "life_ratio",
+          "description": "Life of the chosen bearing over the required life.",
+          "unit": "1",
+          "symbol": "L_n/L_req",
+          "symbol_latex": "L_n/L_{req}"
+        },
+        {
+          "name": "required_basic_life",
+          "description": "Basic rating life needed, million revolutions.",
+          "unit": "1",
+          "symbol": "L_10",
+          "symbol_latex": "L_{10}"
+        },
+        {
+          "name": "reliability_factor",
+          "description": "Life adjustment factor for reliability.",
+          "unit": "1",
+          "symbol": "a_1",
+          "symbol_latex": "a_{1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_req = 60·n·L_h/10⁶",
+          "latex": "L_{req} = \\frac{60\\, n\\, L_h}{10^6}"
+        },
+        {
+          "text": "a_1 = [ln(100/S)/ln(100/90)]^(1/e), e = 1.5",
+          "latex": "a_1 = \\left( \\frac{\\ln(100/S)}{\\ln(100/90)} \\right)^{1/e}, \\quad e = 1.5"
+        },
+        {
+          "text": "L_10 = L_req/a_1",
+          "latex": "L_{10} = \\frac{L_{req}}{a_1}"
+        },
+        {
+          "text": "C_req = P·L_10^(1/p), p = 3 (ball), 10/3 (roller)",
+          "latex": "C_{req} = P\\, L_{10}^{\\,1/p}, \\quad p = 3\\ \\text{(ball)},\\ \\frac{10}{3}\\ \\text{(roller)}"
+        },
+        {
+          "text": "L_n = a_1·(C/P)^p",
+          "latex": "L_n = a_1 \\left( \\frac{C}{P} \\right)^{p}"
+        }
+      ],
+      "assumptions": [
+        "Constant load and speed; for a load spectrum use P_m and n_m of mechanical/M-3106.",
+        "Conventional material, lubrication and cleanliness (no further life modification)."
+      ],
+      "limitations": [
+        "The reliability factors are those of ISO 281:1990; the 2007 edition revised them.",
+        "Check the static load rating, the limiting speed and the minimum load of the bearing as well."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "5.3, 7.3; amendment 2, table 1 and equation (A.1)",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "Life equations and a_1 = [ln(100/S)/ln(100/90)]^(1/e) with the Weibull exponent e = 1.5, which gives the tabulated 0.62, 0.53, 0.44, 0.33 and 0.21 for 95, 96, 97, 98 and 99 %. ISO 281:2007 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3101",
+        "mechanical/M-3106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3107.yaml"
+      },
+      "name_zh": "滚动轴承选型：按寿命求所需额定动载荷",
+      "keywords": [
+        "bearing selection",
+        "required dynamic load rating",
+        "bearing sizing",
+        "reliability factor a1",
+        "ISO 281",
+        "L10h",
+        "rolling bearing",
+        "轴承选型",
+        "所需额定动载荷",
+        "轴承寿命",
+        "可靠度系数 a1",
+        "滚动轴承"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3107-bearing-selection",
+      "guidance": "Use this to pick a bearing: give the equivalent load and the life the machine needs, in hours with the speed or in revolutions, and choose a catalogue bearing with at least the returned load rating. Ask for more than 90 % reliability when a failure is costly. Enter the C of the bearing you chose to see the life it reaches. Static load, limiting speed and shaft size still have to be checked.",
+      "updated": "2026-12-22T05:39:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 451,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/451"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3107-V2"
     },
     {
       "id": "mechanical/P-101",
@@ -157407,7 +160294,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "\\sigma_{\\mathrm{allow}}"
+          "symbol_latex": "\\sigma_{allow}"
         },
         {
           "name": "stages",

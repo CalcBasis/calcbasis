@@ -1,0 +1,31 @@
+---
+/** Rolling bearing from the front and in section. The rolling elements under the load carry it.
+ *  Slots: P (load on the bearing), n (speed of the inner ring). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const balls = Array.from({ length: 9 }, (_, i) => {
+  const a = Math.PI / 2 + (i * 2 * Math.PI) / 9;
+  return { x: +(140 + 65 * Math.cos(a)).toFixed(1), y: +(122 + 65 * Math.sin(a)).toFixed(1), loaded: i === 0 || i === 1 || i === 8 };
+});
+---
+<svg class="fig" viewBox="0 0 440 248" role="img" aria-label="Rolling bearing from the front and in section: the shaft turns with the inner ring and presses down, so the rolling elements at the bottom carry the load.">
+  <Defs />
+  <circle cx="140" cy="122" r="98" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="140" cy="122" r="78" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="140" cy="122" r="52" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="140" cy="122" r="36" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {balls.map((b) => <circle cx={b.x} cy={b.y} r="13" fill={b.loaded ? '#f3ddd3' : '#ffffff'} stroke={b.loaded ? '#b93a0a' : '#14232b'} stroke-width="1.5" />)}
+  <line x1="140" y1="112" x2="140" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.n && <path d="M117 113 A25 25 0 0 1 163 113" fill="none" stroke="#3a4a52" stroke-width="1.5" marker-end="url(#ah)" />}
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="316" y="24" width="44" height="20" fill="url(#hatch)" /><rect x="316" y="70" width="44" height="16" fill="url(#hatch)" />
+    <rect x="316" y="158" width="44" height="16" fill="url(#hatch)" /><rect x="316" y="200" width="44" height="20" fill="url(#hatch)" />
+    <circle cx="338" cy="57" r="16" fill="#ffffff" /><circle cx="338" cy="187" r="16" fill="#f3ddd3" stroke="#b93a0a" />
+    <path d="M292 86 H384 M292 158 H384" fill="none" />
+  </g>
+  <line x1="284" y1="122" x2="392" y2="122" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g class="sym"><Sym s={l.P} x={148} y={146} /><Sym s={l.n} x={130} y={136} anchor="end" /></g>
+  <g class="note"><text x="140" y="240" text-anchor="middle">loaded elements at the bottom</text><text x="338" y="240" text-anchor="middle">section</text></g>
+</svg>

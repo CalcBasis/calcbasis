@@ -129,6 +129,9 @@ def test_schema_2_fields_for_the_website():
         "exchanger-mechanical",
         "vessel-openings",
         "vessel-flanges",
+        "fits-tolerances",
+        "shafts",
+        "rolling-bearings",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -899,6 +902,17 @@ def test_published_slugs_never_change():
         "mechanical/L-4204": "l-4204-gb-fundamental-period",
         "mechanical/L-5202": "l-5202-gb-roof-snow-load",
         "mechanical/L-5203": "l-5203-gb-snow-distribution",
+        "mechanical/M-1003": "m-1003-fit-clearance-interference",
+        "mechanical/M-1010": "m-1010-tolerance-stack-worst-case",
+        "mechanical/M-1011": "m-1011-tolerance-stack-rss",
+        "mechanical/M-1014": "m-1014-fit-at-temperature",
+        "mechanical/M-2001": "m-2001-power-torque-speed",
+        "mechanical/M-2005": "m-2005-shaft-torsion-twist",
+        "mechanical/M-2006": "m-2006-shaft-bending-torsion",
+        "mechanical/M-2205": "m-2205-parallel-key-strength",
+        "mechanical/M-3101": "m-3101-bearing-life-l10",
+        "mechanical/M-3106": "m-3106-bearing-variable-load",
+        "mechanical/M-3107": "m-3107-bearing-selection",
         "mechanical/P-101": "p-101-steel-pipe-dimensions",
         "mechanical/P-102": "p-102-stainless-pipe-dimensions",
         "mechanical/P-105": "p-105-pipe-section-properties",

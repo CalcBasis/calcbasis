@@ -16,6 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-22
 
+- **Engine** · A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm or rad/s were always right. Reason: The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an error. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-5007` 1.0.0 · added · First release.
@@ -46,6 +47,17 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-4204` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-5202` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-5203` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
+- `mechanical/M-1003` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-1010` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-1011` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-1014` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-2001` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-2005` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-2006` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-2205` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-3101` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-3106` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-3107` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 
 ## 2026-12-21
 

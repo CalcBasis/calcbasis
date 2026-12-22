@@ -12,7 +12,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
-  | 'wind-profile';
+  | 'wind-profile'
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -1162,5 +1163,60 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pipe-section', title: 'Tube cross section',
     labels: { D: 'd_o', t: 's' },
     caption: 'The temperature falls from the hotter fluid through its film, any deposit, the tube wall, the deposit and the film on the other side. The wall temperatures given are those of the metal surfaces.',
+  },
+  'mechanical/M-1003': {
+    figure: 'fit-zones', title: 'Tolerance zones of the hole and the shaft',
+    labels: { D: 'D', ES: 'ES', EI: 'EI', es: 'es', ei: 'ei', Smax: 'S_max', Smin: 'S_min' },
+    caption: 'Drawn for a clearance fit. Deviations are measured from the zero line, which stands for the nominal size D, and are positive upwards. When the zone of the shaft reaches above the zone of the hole, a clearance turns negative and becomes an interference.',
+  },
+  'mechanical/M-1010': {
+    figure: 'dimension-chain', title: 'Dimensions that add up to a gap',
+    labels: { X: 'X_0' },
+    caption: 'The gap X_0 is what the other dimensions leave over. A dimension that opens the gap when it grows has the coefficient +1, one that closes it −1. In the worst case every tolerance adds to that of the gap in full.',
+  },
+  'mechanical/M-1011': {
+    figure: 'dimension-chain', title: 'Dimensions that add up to a gap',
+    labels: { X: 'X_0' },
+    caption: 'The gap X_0 is what the other dimensions leave over. It is unlikely that all parts are at their worst limit in the same assembly, so the tolerances are added as squares and most gaps fall in a narrower band.',
+  },
+  'mechanical/M-1014': {
+    figure: 'fit-zones', title: 'Clearances at the operating temperature',
+    labels: { D: 'D', Smax: 'S_max,t', Smin: 'S_min,t' },
+    caption: 'Each part grows in proportion to its diameter, its expansion coefficient and its own temperature rise. A hole that grows more than the shaft moves the two zones apart; a shaft that grows more moves them together.',
+  },
+  'mechanical/M-2001': {
+    figure: 'shaft-loads', title: 'Torque and speed of a shaft',
+    labels: { T: 'T', n: 'n' },
+    caption: 'The power passed on by a shaft is its torque T times its angular velocity. At the same power, a shaft that turns more slowly carries more torque.',
+  },
+  'mechanical/M-2005': {
+    figure: 'shaft-loads', title: 'Shaft in torsion',
+    labels: { T: 'T', L: 'L', th: 'θ', d: 'd', di: 'd_i' },
+    caption: 'The torque T twists the ends of the length L by the angle θ: a line along the surface turns into a helix. The shear stress is largest at the outside diameter d, so a bore d_i costs little strength.',
+  },
+  'mechanical/M-2006': {
+    figure: 'shaft-loads', title: 'Shaft in bending and torsion',
+    labels: { T: 'T', M: 'M', F: 'F', d: 'd', di: 'd_i' },
+    caption: 'The bending moment M and the axial force F give a normal stress, the torque T a shear stress. All are largest at the surface, where they are combined into one equivalent stress.',
+  },
+  'mechanical/M-2205': {
+    figure: 'keyed-joint', title: 'Parallel key between shaft and hub',
+    labels: { T: 'T', d: 'd', b: 'b', h: 'h', l: 'l', p: 'p' },
+    caption: 'The torque T presses the flanks of the key against the keyways of shaft and hub (pressure p) and shears the key across its width b. Rounded ends do not bear: they shorten the length l that counts.',
+  },
+  'mechanical/M-3101': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under load',
+    labels: { P: 'P', n: 'n' },
+    caption: 'Each point of the ring passes under the loaded rolling elements again and again. The life is the number of revolutions before the first sign of fatigue, and it falls with the third power of the load P for balls and more steeply for rollers.',
+  },
+  'mechanical/M-3106': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under a changing load',
+    labels: { P: 'P_m', n: 'n_m' },
+    caption: 'P_m is the constant load that would use up the bearing as fast as the real sequence of loads. Because fatigue grows so steeply with load, short heavy periods count for more than long light ones.',
+  },
+  'mechanical/M-3107': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under load',
+    labels: { P: 'P', n: 'n' },
+    caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
   },
 };

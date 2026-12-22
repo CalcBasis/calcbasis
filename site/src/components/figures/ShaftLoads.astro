@@ -1,0 +1,31 @@
+---
+/** A shaft between two couplings and its cross section.
+ *  Slots: T (torque), M (bending moment), F (axial force), n (speed), L (length), th (angle of twist), d, di (diameters). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A shaft loaded at its ends, seen from the side, and its round cross section with the diameters marked.">
+  <Defs />
+  <rect x="70" y="92" width="196" height="52" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  {l.di && <g stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4"><line x1="70" y1="106" x2="266" y2="106" /><line x1="70" y1="130" x2="266" y2="130" /></g>}
+  <line x1="24" y1="118" x2="312" y2="118" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none">
+    <path d="M92 158 C76 150 76 86 92 76" marker-end="url(#af)" />
+    <path d="M244 76 C260 86 260 150 244 158" marker-end="url(#af)" />
+    {l.M && <path d="M52 162 C32 146 32 90 52 74" marker-end="url(#af)" />}
+    {l.M && <path d="M284 162 C304 146 304 90 284 74" marker-end="url(#af)" />}
+  </g>
+  {l.F && <line x1="266" y1="118" x2="324" y2="118" stroke="#1f6f8b" stroke-width="2.5" marker-end="url(#ah)" />}
+  {l.th && <g fill="none"><line x1="92" y1="112" x2="244" y2="112" stroke="#9aa7ac" stroke-width="1" /><path d="M92 112 C140 112 190 104 244 98" stroke="#1f6f8b" stroke-width="2" /></g>}
+  <circle cx="372" cy="118" r="38" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  {l.di && <circle cx="372" cy="118" r="17" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <g><line x1="70" y1="144" x2="70" y2="206" /><line x1="266" y1="144" x2="266" y2="206" /><line x1="70" y1="198" x2="266" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d && <g><line x1="334" y1="118" x2="334" y2="186" /><line x1="410" y1="118" x2="410" y2="186" /><line x1="334" y1="178" x2="410" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.di && <g><line x1="355" y1="118" x2="355" y2="58" /><line x1="389" y1="118" x2="389" y2="58" /><line x1="355" y1="66" x2="389" y2="66" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.n && <path d="M338 70 A58 58 0 0 1 406 70" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.T} x={98} y={72} /><Sym s={l.T} x={238} y={72} anchor="end" /><Sym s={l.M} x={32} y={72} anchor="end" /><Sym s={l.M} x={304} y={72} /><Sym s={l.F} x={312} y={138} anchor="middle" /><Sym s={l.th} x={196} y={86} /><Sym s={l.L} x={168} y={192} anchor="middle" /><Sym s={l.d} x={372} y={198} anchor="middle" /><Sym s={l.di} x={372} y={52} anchor="middle" /><Sym s={l.n} x={372} y={48} anchor="middle" /></g>
+</svg>
