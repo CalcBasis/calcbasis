@@ -1179,6 +1179,42 @@ _PLANNED = (
         keywords=('intermediate stiffener distortional buckling', 'groove stiffener chi d', 'EN 1993-1-3 5.5.3.3', 'stiffened flange sheeting', '冷弯 中间加劲肋 畸变屈曲', '中间加劲 折减厚度'),
         related=('mechanical/G-7004', 'mechanical/G-7007', 'mechanical/G-5004'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5006',
+        name='Effective section properties of a class 4 I-section (EN 1993-1-5 4.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'A_eff, the centroid shift e_N and W_eff of a welded or rolled I-section with unequal flanges by EN 1993-1-5 4.3 and 4.4: flange outstands and web reduced by ρ of (4.2) and (4.3) for axial compression, and for major-axis bending with the top flange compressed, using ψ of the web from the effective compression flange and the gross web.'
+        ),
+        methods=('EN 1993-1-5:2006 incl. AC:2009 4.3, 4.4 (4.1) to (4.3), tables 4.1 and 4.2',),
+        keywords=('class 4 effective section', 'effective area A eff e N', 'effective section modulus W eff', 'EN 1993-1-5 4.3', '欧标 第4类截面 有效截面', '有效面积 形心偏移 eN'),
+        related=('mechanical/G-5004', 'mechanical/G-5005', 'mechanical/G-5007', 'mechanical/G-1410'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7006',
+        name='Effective section of a lipped C section (EN 1993-1-3 5.5)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'A_eff with the centroid shift e_N for axial compression, and I_eff and W_eff for major-axis bending, of a cold-formed lipped channel by EN 1993-1-3 5.5: local buckling of web, flanges and lips by EN 1993-1-5, distortional buckling of the edge stiffeners by 5.5.3.2 with the reduced thickness t_red.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.2, 5.5.3.2; EN 1993-1-5 4.3, 4.4',),
+        keywords=('lipped channel effective section', 'cold-formed C section A eff W eff', 'EN 1993-1-3 5.5', 'effective section modulus purlin', '冷弯 卷边槽钢 有效截面', 'C型钢 有效截面模量'),
+        related=('mechanical/G-7004', 'mechanical/G-7003', 'mechanical/G-7007', 'mechanical/G-7010'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7307',
+        name='Compression flange of trapezoidal sheeting with intermediate stiffeners (EN 1993-1-3 5.5.3.4.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11',),
+        keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
+        related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

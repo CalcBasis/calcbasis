@@ -11510,6 +11510,496 @@
       ]
     },
     {
+      "id": "mechanical/G-5006",
+      "name": "Effective section properties of a class 4 I-section (EN 1993-1-5 4.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "A_eff, the centroid shift e_N and W_eff of a welded or rolled I-section with unequal flanges by EN 1993-1-5 4.3 and 4.4: flange outstands and web reduced by ρ of (4.2) and (4.3) for axial compression, and for major-axis bending with the top flange compressed, using ψ of the web from the effective compression flange and the gross web.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y (flanges and web).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "top_flange_width",
+          "description": "Width b_1 of the top (compression) flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness t_f1 of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{f1}}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width b_2 of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness t_f2 of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{f2}}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth h_w between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{w}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "fillet",
+          "description": "Root radius r (rolled) or weld leg (welded) taken off the flat widths.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "flat widths up to the web face",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "axial_force",
+          "description": "N_Ed for the additional moment N_Ed·e_N (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "symbol_latex": "N_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "A_eff for uniform compression.",
+          "unit": "mm**2",
+          "symbol": "A_eff",
+          "symbol_latex": "A_{\\mathrm{eff}}"
+        },
+        {
+          "name": "centroid_shift",
+          "description": "e_N of the centroid of A_eff, positive towards the top flange.",
+          "unit": "mm",
+          "symbol": "e_N",
+          "symbol_latex": "e_{N}"
+        },
+        {
+          "name": "effective_inertia",
+          "description": "I_eff for bending (top flange compressed).",
+          "unit": "mm**4",
+          "symbol": "I_eff",
+          "symbol_latex": "I_{\\mathrm{eff}}"
+        },
+        {
+          "name": "effective_modulus_compression",
+          "description": "W_eff at the compressed extreme fibre.",
+          "unit": "mm**3",
+          "symbol": "W_eff,c",
+          "symbol_latex": "W_{eff,c}"
+        },
+        {
+          "name": "effective_modulus_tension",
+          "description": "W_eff at the tension extreme fibre.",
+          "unit": "mm**3",
+          "symbol": "W_eff,t",
+          "symbol_latex": "W_{eff,t}"
+        },
+        {
+          "name": "effective_modulus_flange",
+          "description": "W_eff at the compression flange mid-plane (4.3(5)).",
+          "unit": "mm**3",
+          "symbol": "W_eff,f",
+          "symbol_latex": "W_{eff,f}"
+        },
+        {
+          "name": "additional_moment",
+          "description": "ΔM = N_Ed·|e_N| (4.3(3)).",
+          "unit": "kN*m",
+          "symbol": "ΔM",
+          "symbol_latex": "\\Delta M"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gross_area",
+          "description": "Gross area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "gross_inertia",
+          "description": "Gross I_y.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "gross_centroid",
+          "description": "Gross centroid height from the bottom.",
+          "unit": "mm",
+          "symbol": "z_G",
+          "symbol_latex": "z_G"
+        },
+        {
+          "name": "effective_neutral_axis",
+          "description": "Neutral axis height of the bending effective section.",
+          "unit": "mm",
+          "symbol": "z_eff",
+          "symbol_latex": "z_{eff}"
+        },
+        {
+          "name": "top_flange_reduction",
+          "description": "ρ of the top flange outstands.",
+          "unit": "1",
+          "symbol": "ρ_f1",
+          "symbol_latex": "\\rho_{f1}"
+        },
+        {
+          "name": "bottom_flange_reduction",
+          "description": "ρ of the bottom flange outstands (compression).",
+          "unit": "1",
+          "symbol": "ρ_f2",
+          "symbol_latex": "\\rho_{f2}"
+        },
+        {
+          "name": "web_reduction_axial",
+          "description": "ρ of the web in compression (ψ = 1).",
+          "unit": "1",
+          "symbol": "ρ_w,N",
+          "symbol_latex": "\\rho_{w,N}"
+        },
+        {
+          "name": "web_stress_ratio",
+          "description": "ψ of the web in bending (4.4(3)).",
+          "unit": "1",
+          "symbol": "ψ_w",
+          "symbol_latex": "\\psi_w"
+        },
+        {
+          "name": "web_buckling_factor",
+          "description": "k_σ of the web in bending (table 4.1).",
+          "unit": "1",
+          "symbol": "k_σ,w",
+          "symbol_latex": "k_{\\sigma,w}"
+        },
+        {
+          "name": "web_reduction_bending",
+          "description": "ρ of the web in bending.",
+          "unit": "1",
+          "symbol": "ρ_w,M",
+          "symbol_latex": "\\rho_{w,M}"
+        },
+        {
+          "name": "web_hole_bending",
+          "description": "Ineffective web length in bending.",
+          "unit": "mm",
+          "symbol": "h_hole",
+          "symbol_latex": "h_{hole}"
+        },
+        {
+          "name": "web_compression_edge_width",
+          "description": "b_e1 next to the compression flange.",
+          "unit": "mm",
+          "symbol": "b_e1",
+          "symbol_latex": "b_{\\mathrm{e1}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c = (b − t_w)/2 − r; h_flat = h_w − 2r",
+          "latex": "c = (b - t_w)/2 - r, \\quad h_{flat} = h_w - 2r"
+        },
+        {
+          "text": "flange: k_σ = 0.43, ρ of (4.3); web N: k_σ = 4, ρ of (4.2)",
+          "latex": "\\text{flange: } k_\\sigma = 0.43,\\ \\rho \\text{ of (4.3)}; \\quad \\text{web } N\\text{: } k_\\sigma = 4,\\ \\rho \\text{ of (4.2)}"
+        },
+        {
+          "text": "A_eff = ΣA − 2(1 − ρ_f)c·t_f − (1 − ρ_w,N)h_flat·t_w",
+          "latex": "A_{eff} = \\textstyle\\sum A - 2(1 - \\rho_f) c\\, t_f - (1 - \\rho_{w,N}) h_{flat} t_w"
+        },
+        {
+          "text": "e_N = z(A_eff) − z_G; ΔM = N_Ed·e_N",
+          "latex": "e_N = z(A_{eff}) - z_G, \\quad \\Delta M = N_{Ed}\\, e_N"
+        },
+        {
+          "text": "web M: ψ from effective top flange + gross web",
+          "latex": "\\text{web } M\\text{: } \\psi \\text{ from effective top flange and gross web}"
+        },
+        {
+          "text": "b_c = h_flat/(1 − ψ); b_eff = ρ·b_c",
+          "latex": "b_c = \\frac{h_{flat}}{1 - \\psi}, \\quad b_{eff} = \\rho\\, b_c"
+        },
+        {
+          "text": "b_e1 = 0.4b_eff (ψ < 0) or 2b_eff/(5 − ψ)",
+          "latex": "b_{e1} = 0.4 b_{eff} \\ (\\psi < 0) \\text{ or } \\frac{2 b_{eff}}{5 - \\psi}"
+        },
+        {
+          "text": "W_eff = I_eff/z_max; at flange mid-plane for flange stress",
+          "latex": "W_{eff} = I_{eff}/z_{max}; \\text{ at the flange mid-plane for flange stress}"
+        }
+      ],
+      "assumptions": [
+        "Flat widths: flange outstand c = (b − t_w)/2 − r and web h_w − 2r, with r the root radius or weld leg, as the open classification calculations use them (EN 1993-1-1 table 5.2).",
+        "Flanges are uniformly compressed (ψ = 1); no shear lag (b_eff of section 3 not applied).",
+        "The web split under axial force is b_e1 = b_e2 = 0.5b_eff, so the hole is at mid flat height; in bending the hole starts b_e1 below the top end of the flat web part.",
+        "Section properties are worked out from rectangles by statics (own derivation); corner fillets are not counted as area."
+      ],
+      "limitations": [
+        "Major-axis bending with the top flange compressed only; for hogging enter the section upside down.",
+        "One step of 4.4(3); λ̄_p,red with σ_com,Ed (4.4(4)), the combined N + M section of the NOTE to 4.3(4) and hybrid girders (4.3(6)) are not covered.",
+        "Longitudinally stiffened plates (4.5) are G-5007."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3(2) to (5), figures 4.1 and 4.2; 4.4(1) to (3), (4.1) to (4.3), tables 4.1 and 4.2",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 15 to 18). A_eff is found for uniform axial compression alone, and the shift e_N of its centroid gives an additional moment (4.3(3)); W_eff for bending alone (4.3(4)); flange stresses use the elastic modulus at the flange mid-plane (4.3(5)). A_c,eff = ρ·A_c (4.1); ρ = 1 for λ̄_p ≤ 0.5 + √(0.085 − 0.055ψ), else (λ̄_p − 0.055(3 + ψ))/λ̄_p² ≤ 1 for internal elements (4.2); ρ = 1 for λ̄_p ≤ 0.748, else (λ̄_p − 0.188)/λ̄_p² ≤ 1 for outstands (4.3); λ̄_p = (b/t)/(28.4ε√k_σ), ε = √(235/f_y), k_σ and the split b_e1/b_e2 from tables 4.1 and 4.2. ψ of the flanges from the gross section; ψ of the web from a stress distribution with the effective compression flange and the gross web (4.4(3)). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5005",
+        "mechanical/G-5007",
+        "mechanical/G-1410"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "class 4 effective section",
+        "effective area A eff e N",
+        "effective section modulus W eff",
+        "EN 1993-1-5 4.3",
+        "欧标 第4类截面 有效截面",
+        "有效面积 形心偏移 eN"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5006-en-class4-effective-section",
+      "guidance": "Use this for a Eurocode 3 class 4 I-section, welded or rolled, with equal or unequal flanges: it gives A_eff and the centroid shift e_N for axial compression and I_eff and W_eff for major-axis bending by EN 1993-1-5 4.3 and 4.4, with the ρ of each flange and the web. It is part of the hosted service.",
+      "updated": "2026-12-22T05:30:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f833663afe8e8cf5",
+      "featured_case": "G-5006-V1",
+      "featured_cases": [
+        {
+          "id": "G-5006-V1",
+          "title": "Doubly symmetric plate girder 1500×8 web, 300×12 flanges, S355",
+          "kind": "hand_calculation",
+          "source": "c = (300 − 8)/2 − 5 = 141 mm, c/t = 11.75: ρ_f = 0.9769; web 1490/8, ψ = 1: ρ_w,N = 0.2346; A_eff = 9919.9 mm², e_N = 0 by symmetry. Bending: ψ = -0.9917, k_σ = 23.667, ρ = 0.5633; I_eff = 5.773e+09 mm⁴, W_eff,c = 6.947e+06 mm³.",
+          "inputs": {
+            "yield_strength": "355 MPa",
+            "top_flange_width": "300 mm",
+            "top_flange_thickness": "12 mm",
+            "bottom_flange_width": "300 mm",
+            "bottom_flange_thickness": "12 mm",
+            "web_depth": "1500 mm",
+            "web_thickness": "8 mm",
+            "fillet": "5 mm",
+            "axial_force": "1000 kN"
+          },
+          "expect": {
+            "warnings": [
+              "effective_section"
+            ],
+            "results": {
+              "effective_area": {
+                "value": 9919.95,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "centroid_shift": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "effective_inertia": {
+                "value": 5772730000.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "effective_modulus_compression": {
+                "value": 6946940.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "effective_modulus_tension": {
+                "value": 8329760.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "effective_modulus_flange": {
+                "value": 6997470.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "additional_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "gross_area": {
+                "value": 19200.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "gross_inertia": {
+                "value": 6365150000.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "gross_centroid": {
+                "value": 762.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "effective_neutral_axis": {
+                "value": 693.025,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "top_flange_reduction": {
+                "value": 0.976912,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bottom_flange_reduction": {
+                "value": 0.976912,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_reduction_axial": {
+                "value": 0.234581,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_stress_ratio": {
+                "value": -0.991742,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_buckling_factor": {
+                "value": 23.6672,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_reduction_bending": {
+                "value": 0.563317,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_hole_bending": {
+                "value": 326.678,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_compression_edge_width": {
+                "value": 168.564,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-5007",
       "name": "Plate and column type buckling of a compressed plate panel (EN 1993-1-5 4.5)",
       "version": "1.0.0",
@@ -13730,7 +14220,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7004-en-edge-stiffener-distortional",
       "guidance": "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service.",
-      "updated": "2026-12-22T04:19:48+00:00",
+      "updated": "2026-12-22T04:45:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14301,7 +14791,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7005-en-intermediate-stiffener-distortional",
       "guidance": "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service.",
-      "updated": "2026-12-22T04:19:48+00:00",
+      "updated": "2026-12-22T04:45:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14404,6 +14894,1013 @@
               "first_critical_stress": {
                 "value": 208.194,
                 "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "iterations": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7006",
+      "name": "Effective section of a lipped C section (EN 1993-1-3 5.5)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "A_eff with the centroid shift e_N for axial compression, and I_eff and W_eff for major-axis bending, of a cold-formed lipped channel by EN 1993-1-3 5.5: local buckling of web, flanges and lips by EN 1993-1-5, distortional buckling of the edge stiffeners by 5.5.3.2 with the reduced thickness t_red.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Basic yield strength f_yb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth h between flange midlines (notional, sharp corners).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b between web and lip midlines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lip_width",
+          "description": "Lip length c from the flange midline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "iterate",
+          "description": "Refine χ_d by the iteration of 5.5.3.2(10) (yes or no).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "optional step 3 of 5.5.3.2(3)"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "ν.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "A_eff for uniform compression.",
+          "unit": "mm**2",
+          "symbol": "A_eff",
+          "symbol_latex": "A_{\\mathrm{eff}}"
+        },
+        {
+          "name": "centroid_shift",
+          "description": "e_N of the centroid of A_eff, positive towards the lips.",
+          "unit": "mm",
+          "symbol": "e_N",
+          "symbol_latex": "e_{N}"
+        },
+        {
+          "name": "effective_inertia",
+          "description": "I_eff,y for bending, top flange compressed.",
+          "unit": "mm**4",
+          "symbol": "I_eff,y",
+          "symbol_latex": "I_{eff,y}"
+        },
+        {
+          "name": "effective_modulus_compression",
+          "description": "W_eff,y at the compression flange midline.",
+          "unit": "mm**3",
+          "symbol": "W_eff,c",
+          "symbol_latex": "W_{eff,c}"
+        },
+        {
+          "name": "effective_modulus_tension",
+          "description": "W_eff,y at the tension flange midline.",
+          "unit": "mm**3",
+          "symbol": "W_eff,t",
+          "symbol_latex": "W_{eff,t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gross_area",
+          "description": "Gross area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "gross_inertia",
+          "description": "Gross I_y.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "gross_centroid_x",
+          "description": "Gross centroid distance from the web.",
+          "unit": "mm",
+          "symbol": "x_G",
+          "symbol_latex": "x_G"
+        },
+        {
+          "name": "neutral_axis_shift",
+          "description": "Shift of the bending neutral axis towards the tension flange (negative).",
+          "unit": "mm",
+          "symbol": "z_M",
+          "symbol_latex": "z_M"
+        },
+        {
+          "name": "web_reduction_axial",
+          "description": "ρ of the web in compression (ψ = 1).",
+          "unit": "1",
+          "symbol": "ρ_w,N",
+          "symbol_latex": "\\rho_{w,N}"
+        },
+        {
+          "name": "chi_d_axial",
+          "description": "χ_d of the edge stiffeners in compression (k_f = 1).",
+          "unit": "1",
+          "symbol": "χ_d,N",
+          "symbol_latex": "\\chi_{d,N}"
+        },
+        {
+          "name": "reduced_thickness_axial",
+          "description": "t_red of the stiffeners in compression.",
+          "unit": "mm",
+          "symbol": "t_red,N",
+          "symbol_latex": "t_{red,N}"
+        },
+        {
+          "name": "chi_d_bending",
+          "description": "χ_d of the compressed edge stiffener in bending (k_f = 0).",
+          "unit": "1",
+          "symbol": "χ_d,M",
+          "symbol_latex": "\\chi_{d,M}"
+        },
+        {
+          "name": "reduced_thickness_bending",
+          "description": "t_red of the stiffener in bending.",
+          "unit": "mm",
+          "symbol": "t_red,M",
+          "symbol_latex": "t_{red,M}"
+        },
+        {
+          "name": "web_stress_ratio",
+          "description": "ψ of the web in bending (5.5.2(3)).",
+          "unit": "1",
+          "symbol": "ψ_w",
+          "symbol_latex": "\\psi_w"
+        },
+        {
+          "name": "web_reduction_bending",
+          "description": "ρ of the web in bending.",
+          "unit": "1",
+          "symbol": "ρ_w,M",
+          "symbol_latex": "\\rho_{w,M}"
+        },
+        {
+          "name": "web_hole_bending",
+          "description": "Ineffective web length in bending.",
+          "unit": "mm",
+          "symbol": "h_hole",
+          "symbol_latex": "h_{hole}"
+        },
+        {
+          "name": "flange_effective_width_axial",
+          "description": "b_e1 + b_e2 of each flange in compression.",
+          "unit": "mm",
+          "symbol": "b_eff,f",
+          "symbol_latex": "b_{eff,f}"
+        },
+        {
+          "name": "lip_effective_width_axial",
+          "description": "c_eff of each lip in compression.",
+          "unit": "mm",
+          "symbol": "c_eff",
+          "symbol_latex": "c_{\\mathrm{eff}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "web N: k_σ = 4, ρ of (4.2); b_e1 = b_e2 = 0.5ρh",
+          "latex": "\\text{web } N\\text{: } k_\\sigma = 4,\\ \\rho \\text{ of (4.2)}, \\quad b_{e1} = b_{e2} = 0.5\\rho h"
+        },
+        {
+          "text": "flange + lip: 5.5.3.2 with K_1 (5.10b)",
+          "latex": "\\text{flange and lip: 5.5.3.2 with } K_1 \\text{ of (5.10b)}"
+        },
+        {
+          "text": "k_f = 1 (compression), k_f = 0 (bending)",
+          "latex": "k_f = 1 \\text{ (compression)}, \\quad k_f = 0 \\text{ (bending)}"
+        },
+        {
+          "text": "χ_d of (5.12); t_red = χ_d·t on b_e2 and c_eff",
+          "latex": "\\chi_d \\text{ of (5.12)}, \\quad t_{red} = \\chi_d t \\text{ on } b_{e2}, c_{eff}"
+        },
+        {
+          "text": "A_eff = t(ρh + 2b_e1) + 2t_red(b_e2 + c_eff)",
+          "latex": "A_{eff} = t(\\rho h + 2 b_{e1}) + 2 t_{red}(b_{e2} + c_{eff})"
+        },
+        {
+          "text": "e_N = x(A_eff) − x_G",
+          "latex": "e_N = x(A_{eff}) - x_G"
+        },
+        {
+          "text": "web M: ψ from effective top flange + gross web",
+          "latex": "\\text{web } M\\text{: } \\psi \\text{ from effective top flange and gross web}"
+        },
+        {
+          "text": "b_c = h/(1 − ψ); b_e1 = 0.4ρb_c",
+          "latex": "b_c = h/(1 - \\psi), \\quad b_{e1} = 0.4 \\rho\\, b_c"
+        },
+        {
+          "text": "W_eff = I_eff/z at the flange midlines",
+          "latex": "W_{eff} = I_{eff}/z \\text{ at the flange midlines}"
+        }
+      ],
+      "assumptions": [
+        "Centreline dimensions with sharp corners are used as the notional flat widths; rounded corners (5.1, G-7001) are not deducted.",
+        "The section is symmetric about the major axis (equal flanges and lips at 90°).",
+        "t_red = χ_d·t (σ_com,Ed = f_yb/γ_M0) is applied to b_e2 and c_eff of the stiffener; the iteration of 5.5.3.2(10) updates b_e2, c_eff and K.",
+        "Section properties are from the midlines of the effective parts by statics (own derivation); W_eff is referred to the flange midlines."
+      ],
+      "limitations": [
+        "Plain C, Z and Σ sections, minor-axis bending and combined N + M effective sections are not covered.",
+        "Overall member buckling (6.2) is a separate check (G-7010)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.5.2(1) to (3); 5.5.3.1 (5.10b), (5.12); 5.5.3.2 (5.13a) to (5.17), figure 5.8; 2(3) for γ_M0",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 27 to 33). Effective widths of plane elements by EN 1993-1-5 with the notional flat widths (5.5.2(1), (2)); ψ of the flanges from the gross section and ψ of the web from the effective compression flange and the gross web (5.5.2(3)); edge stiffeners by 5.5.3.2 with K_1 of (5.10b), k_f = 1 for a symmetric section in compression and 0 with the other flange in tension, χ_d of (5.12) and t_red = t·A_s,red/A_s (5.5.3.2(12)). Method cited; text not reproduced."
+        },
+        {
+          "title": "EN 1993-1-5:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3(3), (4); 4.4(2) (4.2), table 4.1",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 15 to 17): A_eff for axial compression alone with the centroid shift e_N, W_eff for bending alone; ρ of internal elements (4.2) with k_σ and the split b_e1 = 0.4b_eff (ψ < 0) or 2b_eff/(5 − ψ) of table 4.1."
+        }
+      ],
+      "related": [
+        "mechanical/G-7004",
+        "mechanical/G-7003",
+        "mechanical/G-7007",
+        "mechanical/G-7010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "lipped channel effective section",
+        "cold-formed C section A eff W eff",
+        "EN 1993-1-3 5.5",
+        "effective section modulus purlin",
+        "冷弯 卷边槽钢 有效截面",
+        "C型钢 有效截面模量"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7006-en-lipped-channel-section",
+      "guidance": "Use this for the effective section of a cold-formed lipped C section (purlin, stud) to Eurocode 3 Part 1-3: from h, b, c and t it gives A_eff and e_N for compression and I_eff and W_eff for major-axis bending, with local buckling of each element and distortional buckling of the lips (t_red). It is part of the hosted service.",
+      "updated": "2026-12-22T06:11:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6b59c75899b2cf17",
+      "featured_case": "G-7006-V1",
+      "featured_cases": [
+        {
+          "id": "G-7006-V1",
+          "title": "C200×70×20×1.5, S350GD, with iteration",
+          "kind": "hand_calculation",
+          "source": "Compression: ρ_w = 0.3223, χ_d = 0.5982, c_eff = 20.000; A_eff = 287.58 mm², e_N = 4.787 mm. Bending: χ_d = 0.6659 (k_f = 0), ψ_w = -0.8739; I_eff = 3.0292e+06 mm⁴, W_eff,c = 26974 mm³.",
+          "inputs": {
+            "yield_strength": "350 MPa",
+            "thickness": "1.5 mm",
+            "web_depth": "200 mm",
+            "flange_width": "70 mm",
+            "lip_width": "20 mm"
+          },
+          "expect": {
+            "warnings": [
+              "distortional_reduction"
+            ],
+            "results": {
+              "effective_area": {
+                "value": 287.576,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "centroid_shift": {
+                "value": 4.7867,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "effective_inertia": {
+                "value": 3029210.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "effective_modulus_compression": {
+                "value": 26974.2,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "effective_modulus_tension": {
+                "value": 34540.6,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "gross_area": {
+                "value": 570.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "gross_inertia": {
+                "value": 3588040.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "gross_centroid_x": {
+                "value": 20.2632,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "neutral_axis_shift": {
+                "value": -12.3001,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_reduction_axial": {
+                "value": 0.322261,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_d_axial": {
+                "value": 0.598227,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduced_thickness_axial": {
+                "value": 0.89734,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "chi_d_bending": {
+                "value": 0.665923,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduced_thickness_bending": {
+                "value": 0.998884,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_stress_ratio": {
+                "value": -0.873922,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_reduction_bending": {
+                "value": 0.721537,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_hole_bending": {
+                "value": 29.7198,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_effective_width_axial": {
+                "value": 64.6566,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "lip_effective_width_axial": {
+                "value": 20.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7307",
+      "name": "Compression flange of trapezoidal sheeting with intermediate stiffeners (EN 1993-1-3 5.5.3.4.2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Basic yield strength f_yb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stiffeners",
+          "description": "one central stiffener or two symmetric stiffeners in the flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "one",
+            "two"
+          ],
+          "default": {
+            "value": "one",
+            "reason": "one central groove"
+          }
+        },
+        {
+          "name": "flat_width",
+          "description": "Notional flat width b_p (one) or outer b_p,1 (two), figure 5.11.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p}"
+        },
+        {
+          "name": "central_flat_width",
+          "description": "Central flat width b_p,2 (two stiffeners).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_p,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p,2}"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Developed width b_s around the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{s}"
+        },
+        {
+          "name": "stiffener_overall_width",
+          "description": "Overall width b_r of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{r}"
+        },
+        {
+          "name": "stiffener_offset",
+          "description": "Distance e_s from the flange midline to the centroid of the stiffener width b_s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "stiffener_own_inertia",
+          "description": "Second moment of area I_s0 of b_s about its own centroid, parallel to the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s0",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{s0}}"
+        },
+        {
+          "name": "rotational_restraint",
+          "description": "k_w = 1.0 (pinned) or from the webs by (5.24) to (5.28) (webs).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "pinned",
+            "webs"
+          ],
+          "default": {
+            "value": "pinned",
+            "reason": "5.5.3.4.2(2) for axial compression and (6)"
+          }
+        },
+        {
+          "name": "web_slant_height",
+          "description": "Slant height s_w of the web (figure 5.1(c)), for webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{w}"
+        },
+        {
+          "name": "iterate",
+          "description": "Refine χ_d by the iteration of 5.5.3.3(9) (yes or no).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the iteration is optional"
+          }
+        },
+        {
+          "name": "design_stress",
+          "description": "σ_com,ser at the stiffener for (5.29).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_com",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{com}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value recommended in EN 1993-1-3 2(3)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chi_d",
+          "description": "Distortional reduction factor χ_d (5.12).",
+          "unit": "1",
+          "symbol": "χ_d",
+          "symbol_latex": "χ_{d}"
+        },
+        {
+          "name": "reduced_area",
+          "description": "A_s,red (5.29).",
+          "unit": "mm**2",
+          "symbol": "A_s,red",
+          "symbol_latex": "A_{s,\\mathrm{red}}"
+        },
+        {
+          "name": "reduced_thickness",
+          "description": "t_red = t·A_s,red/A_s.",
+          "unit": "mm",
+          "symbol": "t_red",
+          "symbol_latex": "t_{\\mathrm{red}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffener_area",
+          "description": "A_s with the 0.5b_eff strips.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "I_s with the 15t strips.",
+          "unit": "mm**4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "critical_stress",
+          "description": "σ_cr,s (5.22) or (5.23a).",
+          "unit": "MPa",
+          "symbol": "σ_cr,s",
+          "symbol_latex": "\\sigma_{\\mathrm{cr},s}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "λ̄_d.",
+          "unit": "1",
+          "symbol": "λ̄_d",
+          "symbol_latex": "\\mathrm{λ̄}_{d}"
+        },
+        {
+          "name": "rotational_factor",
+          "description": "k_w.",
+          "unit": "1",
+          "symbol": "k_w",
+          "symbol_latex": "k_{w}"
+        },
+        {
+          "name": "rotational_factor_basic",
+          "description": "k_wo (5.26) or (5.28).",
+          "unit": "1",
+          "symbol": "k_wo",
+          "symbol_latex": "k_{\\mathrm{wo}}"
+        },
+        {
+          "name": "buckling_wavelength",
+          "description": "l_b (5.25) or (5.27).",
+          "unit": "mm",
+          "symbol": "l_b",
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "outer_reduction",
+          "description": "ρ of b_p or b_p,1.",
+          "unit": "1",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_{1}"
+        },
+        {
+          "name": "central_reduction",
+          "description": "ρ of b_p or b_p,2.",
+          "unit": "1",
+          "symbol": "ρ_2",
+          "symbol_latex": "\\rho_{2}"
+        },
+        {
+          "name": "first_chi_d",
+          "description": "χ_d before iteration.",
+          "unit": "1",
+          "symbol": "χ_d,1",
+          "symbol_latex": "χ_{d,1}"
+        },
+        {
+          "name": "iterations",
+          "description": "Number of iterations.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_s = t(0.5b_eff,1 + 0.5b_eff,2 + b_s); I_s with 15t strips",
+          "latex": "A_s = t(0.5 b_{eff,1} + 0.5 b_{eff,2} + b_s); \\quad I_s \\text{ with } 15t \\text{ strips}"
+        },
+        {
+          "text": "one: σ_cr,s = 4.2k_w·E/A_s",
+          "latex": "\\text{one: } \\sigma_{cr,s} = \\frac{4.2 k_w E}{A_s}"
+        },
+        {
+          "text": "    ·√(I_s·t³/(4b_p²(2b_p + 3b_s)))",
+          "latex": "\\quad \\cdot \\sqrt{\\frac{I_s t^3}{4 b_p^2 (2 b_p + 3 b_s)}}"
+        },
+        {
+          "text": "two: σ_cr,s = 4.2k_w·E/A_s",
+          "latex": "\\text{two: } \\sigma_{cr,s} = \\frac{4.2 k_w E}{A_s}"
+        },
+        {
+          "text": "    ·√(I_s·t³/(8b_1²(3b_e − 4b_1)))",
+          "latex": "\\quad \\cdot \\sqrt{\\frac{I_s t^3}{8 b_1^2 (3 b_e - 4 b_1)}}"
+        },
+        {
+          "text": "k_w = k_wo (l_b/s_w ≥ 2)",
+          "latex": "k_w = k_{wo} \\quad (l_b/s_w \\ge 2)"
+        },
+        {
+          "text": "k_w = k_wo − (k_wo − 1)[2l_b/s_w − (l_b/s_w)²]",
+          "latex": "k_w = k_{wo} - (k_{wo} - 1)\\left[2 l_b/s_w - (l_b/s_w)^2\\right]"
+        },
+        {
+          "text": "χ_d of (5.12); A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com",
+          "latex": "\\chi_d \\text{ of (5.12)}; \\quad A_{s,red} = \\chi_d A_s \\frac{f_{yb}/\\gamma_{M0}}{\\sigma_{com}}"
+        },
+        {
+          "text": "t_red = t·A_s,red/A_s",
+          "latex": "t_{red} = t\\, A_{s,red}/A_s"
+        }
+      ],
+      "assumptions": [
+        "b_eff of the flat parts by EN 1993-1-5 (4.2) with ψ = 1 (5.5.2); the strips are 0.5b_eff for A_s and 15t (two stiffeners: min(15t, 0.5b_p,2) on the central side) for I_s, as figure 5.11 shows.",
+        "I_s is assembled from the user's stiffener geometry (b_s, e_s, I_s0) and the strips at the flange midline by the parallel axis rule (own derivation).",
+        "The webs are unstiffened (5.5.3.4.2(9)); σ_com defaults to f_yb/γ_M0."
+      ],
+      "limitations": [
+        "Three or more stiffeners ((5.23b), (5.23c) with Annex E of EN 1993-1-5), the wide groove rule below (5.22), stiffened webs (5.5.3.4.3) and their interaction (5.5.3.4.4) are not covered.",
+        "The webs' effective widths and the full sheet section properties are not formed here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.5.3.4.2 (1) to (11), (5.22), (5.23a), (5.24a), (5.24b), (5.25) to (5.29), figure 5.11; 5.5.3.1(7) (5.12); 5.5.3.3(9) (5.20); 2(3) for γ_M0",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 33, 36 to 38). The effective flange is the reduced areas A_s,red with strips 0.5b_eff (or 15t) next to each stiffener; A_s with the 0.5b_eff strips and I_s with 15t strips (min(15t, 0.5b_p,2) on the central side of two stiffeners), figure 5.11. One central stiffener: σ_cr,s = 4.2k_w·E/A_s·√(I_s·t³/(4b_p²(2b_p + 3b_s))) (5.22); two symmetric stiffeners: 4.2k_w·E/A_s·√(I_s·t³/(8b_1²(3b_e − 4b_1))) (5.23a), b_e = 2b_p,1 + b_p,2 + 2b_s, b_1 = b_p,1 + 0.5b_r. k_w = 1.0 in axial compression or conservatively (6); otherwise k_w = k_wo for l_b/s_w ≥ 2 (5.24a), else k_wo − (k_wo − 1)[2l_b/s_w − (l_b/s_w)²] (5.24b); l_b = 3.07·∜(I_s·b_p²(2b_p + 3b_s)/t³) (5.25), k_wo = √((s_w + 2b_d)/(s_w + 0.5b_d)), b_d = 2b_p + b_s (5.26); two stiffeners l_b = 3.65·∜(I_s·b_1²(3b_e − 4b_1)/t³) (5.27), k_wo = √((2b_e + s_w)(3b_e − 4b_1)/(b_1(4b_e − 6b_1) + s_w(3b_e − 4b_1))) (5.28). χ_d by 5.5.3.1(7) for unstiffened webs (9); A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com,ser ≤ A_s (5.29), t_red = t·A_s,red/A_s (11). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7005",
+        "mechanical/G-7308",
+        "mechanical/G-7004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "trapezoidal sheeting flange stiffener",
+        "profiled sheet distortional buckling",
+        "EN 1993-1-3 5.5.3.4",
+        "k_w rotational restraint sheeting",
+        "压型钢板 中间加劲 畸变屈曲",
+        "梯形压型板 受压翼缘 有效截面"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7307-en-sheeting-flange-stiffeners",
+      "guidance": "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service.",
+      "updated": "2026-12-22T06:17:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "df7a32ea81f227a3",
+      "featured_case": "G-7307-V1",
+      "featured_cases": [
+        {
+          "id": "G-7307-V1",
+          "title": "One central V-groove, k_w = 1.0, step 2 only",
+          "kind": "hand_calculation",
+          "source": "A_s with 0.5b_eff strips = 37.159 mm²; I_s with 15t strips = 162.56 mm⁴; (5.22) σ_cr,s = 155.39 MPa; χ_d = 0.4398; A_s,red = 16.342 mm², t_red = 0.3298 mm.",
+          "inputs": {
+            "yield_strength": "350 MPa",
+            "thickness": "0.75 mm",
+            "flat_width": "50 mm",
+            "stiffener_width": "20 mm",
+            "stiffener_overall_width": "14.142136 mm",
+            "stiffener_offset": "3.535534 mm",
+            "stiffener_own_inertia": "62.5 mm**4"
+          },
+          "expect": {
+            "warnings": [
+              "distortional_reduction"
+            ],
+            "results": {
+              "chi_d": {
+                "value": 0.439773,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduced_area": {
+                "value": 16.3415,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "reduced_thickness": {
+                "value": 0.32983,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "stiffener_area": {
+                "value": 37.1591,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "stiffener_inertia": {
+                "value": 162.556,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "critical_stress": {
+                "value": 155.395,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "distortional_slenderness": {
+                "value": 1.50078,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotational_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "outer_reduction": {
+                "value": 0.590909,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "central_reduction": {
+                "value": 0.590909,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "first_chi_d": {
+                "value": 0.439773,
+                "unit": "1",
                 "rel_tol": 1e-05
               },
               "iterations": {

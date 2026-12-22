@@ -2455,6 +2455,27 @@ PIPING = {
             "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service."
         ),
     },
+    "mechanical/G-5006": {
+        "group": "steel-plates",
+        "slug": "g-5006-en-class4-effective-section",
+        "guidance": (
+            "Use this for a Eurocode 3 class 4 I-section, welded or rolled, with equal or unequal flanges: it gives A_eff and the centroid shift e_N for axial compression and I_eff and W_eff for major-axis bending by EN 1993-1-5 4.3 and 4.4, with the ρ of each flange and the web. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7006": {
+        "group": "steel-cold-formed",
+        "slug": "g-7006-en-lipped-channel-section",
+        "guidance": (
+            "Use this for the effective section of a cold-formed lipped C section (purlin, stud) to Eurocode 3 Part 1-3: from h, b, c and t it gives A_eff and e_N for compression and I_eff and W_eff for major-axis bending, with local buckling of each element and distortional buckling of the lips (t_red). It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7307": {
+        "group": "steel-cold-formed",
+        "slug": "g-7307-en-sheeting-flange-stiffeners",
+        "guidance": (
+            "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
