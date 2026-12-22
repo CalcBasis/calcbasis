@@ -297,6 +297,41 @@
       "name_zh": "临界转速与轴系振动",
       "description": "Bending critical speeds of shafts with and without disks, combined by the Rayleigh and Dunkerley methods, and torsional natural frequencies of drive trains."
     },
+    "separation-basics": {
+      "name": "Settling and gas velocity",
+      "name_zh": "沉降与允许气速",
+      "description": "How fast droplets and particles fall, the gas velocity that carries them along, and the Souders-Brown K value."
+    },
+    "gas-liquid-separators": {
+      "name": "Gas-liquid separators",
+      "name_zh": "气液分离器",
+      "description": "Diameter of vertical separators, settling and levels in horizontal ones, residence time of the liquid and size of the nozzles."
+    },
+    "liquid-liquid-separators": {
+      "name": "Liquid-liquid separators",
+      "name_zh": "液液分离器",
+      "description": "Settling of droplets in another liquid, size of horizontal decanters, and the overflow leg that holds the interface."
+    },
+    "mixing-agitators": {
+      "name": "Mixing and agitators",
+      "name_zh": "搅拌与混合",
+      "description": "Power, torque and pumping rate of impellers, the speed that suspends solids, and the scale-up of stirred tanks."
+    },
+    "cyclones": {
+      "name": "Cyclones",
+      "name_zh": "旋风分离器",
+      "description": "Cut size, collection efficiency and pressure loss of gas cyclones."
+    },
+    "particle-beds": {
+      "name": "Fixed and fluidized beds",
+      "name_zh": "固定床与流化床",
+      "description": "Pressure loss of packed beds and the velocities at which a bed of particles starts to float and is blown out."
+    },
+    "surge-expansion-vessels": {
+      "name": "Surge and expansion vessels",
+      "name_zh": "缓冲与膨胀容器",
+      "description": "Volume of surge drums from a schedule of flows and of closed expansion tanks in hot water systems."
+    },
     "steel-sections": {
       "name": "Steel materials and section properties",
       "name_zh": "钢材与截面性质",
@@ -409,7 +444,7 @@
     }
   },
   "counts": {
-    "available": 1497,
+    "available": 1518,
     "hosted": 113,
     "planned": 0
   },
@@ -354601,6 +354636,5584 @@
         }
       ],
       "featured_case": "P-920-V2"
+    },
+    {
+      "id": "mechanical/S-1001",
+      "name": "Terminal settling velocity of a droplet or particle",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How fast a single round droplet or particle falls or rises in a still gas or liquid. The drag formula covers slow (Stokes), intermediate and fast (Newton) flow without choosing a range by hand. With the Reynolds number, the drag coefficient and the comparison with Stokes' law.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the droplet or particle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "particle_density",
+          "description": "Density of the droplet or particle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_p"
+        },
+        {
+          "name": "fluid_density",
+          "description": "Density of the gas or liquid around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "fluid_viscosity",
+          "description": "Dynamic viscosity of the gas or liquid around it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "terminal_velocity",
+          "description": "Steady velocity in the still fluid.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the particle; Stokes' law holds well below 1.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag coefficient at that velocity.",
+          "unit": "1",
+          "symbol": "C_D",
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "stokes_velocity",
+          "description": "Velocity that Stokes' law would give.",
+          "unit": "m/s",
+          "symbol": "w_S",
+          "symbol_latex": "w_{S}"
+        },
+        {
+          "name": "stokes_ratio",
+          "description": "Velocity over the one from Stokes' law.",
+          "unit": "1",
+          "symbol": "x_S",
+          "symbol_latex": "x_{S}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = √[4·g·d·|ρ_p − ρ|/(3·C_D·ρ)]",
+          "latex": "w = \\sqrt{\\frac{4\\, g\\, d\\, |\\rho_p - \\rho|}{3\\, C_D\\, \\rho}}"
+        },
+        {
+          "text": "Re = ρ·w·d/μ",
+          "latex": "Re = \\frac{\\rho\\, w\\, d}{\\mu}"
+        },
+        {
+          "text": "C_D = 24/Re·(1 + 0.152·Re^0.677) + 0.417/(1 + 5070·Re^−0.94)",
+          "latex": "C_D = \\frac{24}{Re} \\left( 1 + 0.152\\, Re^{0.677} \\right) + \\frac{0.417}{1 + 5070\\, Re^{-0.94}}"
+        },
+        {
+          "text": "w_S = g·d²·|ρ_p − ρ|/(18·μ), x_S = w/w_S",
+          "latex": "w_S = \\frac{g\\, d^2\\, |\\rho_p - \\rho|}{18\\, \\mu}, \\quad x_S = \\frac{w}{w_S}"
+        }
+      ],
+      "assumptions": [
+        "A single smooth, rigid sphere in still fluid, far from walls and other particles, at its steady velocity."
+      ],
+      "limitations": [
+        "Large drops flatten and break up; gas bubbles and clean drops in liquid can move faster than rigid spheres (mechanical/S-3001).",
+        "Crowded particles hinder each other and settle more slowly.",
+        "Reynolds numbers up to 200,000."
+      ],
+      "applicability_checks": [
+        {
+          "id": "density_difference",
+          "severity": "hard",
+          "description": "The particle and the fluid must have different densities",
+          "hint": "With equal densities the particle floats in place; check the two densities."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Clift and Gauvin (1970) drag coefficient of a smooth sphere, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.drag, function Clift_Gauvin",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which gives a range up to a Reynolds number of 200,000. The original paper was not read. The same documentation quotes example 7-1 of the GPSA handbook, used as a verification case."
+        },
+        {
+          "title": "Fundamentals of Air Pollution Engineering",
+          "license_status": "method_cited",
+          "publisher": "R. C. Flagan and J. H. Seinfeld; California Institute of Technology",
+          "year": 1988,
+          "section": "Sections 5.1 and 5.3.4: drag coefficient and settling of a sphere outside Stokes' law",
+          "url": "https://authors.library.caltech.edu/25069/1/AirPollution88.pdf",
+          "note": "Read for the force balance on a settling sphere and the limits of Stokes' law."
+        }
+      ],
+      "related": [
+        "mechanical/S-1005",
+        "mechanical/S-1003",
+        "mechanical/S-2101",
+        "mechanical/S-3001",
+        "mechanical/F-7003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-1001.yaml"
+      },
+      "name_zh": "液滴与颗粒的终端沉降速度",
+      "keywords": [
+        "terminal velocity",
+        "settling velocity",
+        "Stokes law",
+        "drag coefficient sphere",
+        "droplet settling",
+        "particle settling",
+        "Newton regime",
+        "沉降速度",
+        "终端速度",
+        "斯托克斯公式",
+        "阻力系数",
+        "液滴沉降",
+        "颗粒沉降",
+        "dust falling in air",
+        "粉尘下落速度",
+        "颗粒下沉多快",
+        "水滴在气体里"
+      ],
+      "group": "separation-basics",
+      "slug": "s-1001-terminal-velocity",
+      "guidance": "Use this for any question of whether droplets, dust or grains fall out: compare the velocity with that of the gas or liquid. Stokes' law alone overrates the velocity of droplets above about 50 µm in gas. For droplets of one liquid in another see mechanical/S-3001.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-1001-V1"
+    },
+    {
+      "id": "mechanical/S-1003",
+      "name": "Allowable gas velocity by the Souders-Brown equation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest gas velocity in a separator or drum before droplets are carried along, from the K value and the two densities. The K value is yours, or that of a wire mesh pad as a function of pressure after York.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown K value of the separator. Guide values: mesh pad about 0.1 m/s, vane pack 0.15 to 0.25 m/s. Give this or absolute_pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.3,
+            "unit": "m/s",
+            "reason": "mesh pads and vane packs work below about 0.25 m/s"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure in the vessel, to get the K value of a mesh pad. Give this or k_factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0689476,
+            "hard_min_exclusive": false,
+            "hard_max": 379.2,
+            "unit": "bar",
+            "reason": "the correlation covers 1 to 5500 psi absolute"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "orientation",
+          "description": "Vessel position; it changes only the K value found from the pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": {
+            "value": "vertical",
+            "reason": "the K value of the correlation is that of a vertical vessel"
+          }
+        },
+        {
+          "name": "design_share",
+          "description": "Share of the K value used in the design. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no extra margin",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_velocity",
+          "description": "Highest gas velocity over the free cross-section.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used, before the design share.",
+          "unit": "m/s",
+          "symbol": "K_u",
+          "symbol_latex": "K_{u}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Gas mass flow per cross-section at that velocity.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_g",
+          "symbol_latex": "G_{g}"
+        },
+        {
+          "name": "momentum",
+          "description": "Momentum ρ·v² of the gas at that velocity.",
+          "unit": "Pa",
+          "symbol": "J",
+          "symbol_latex": "J"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "density_term",
+          "description": "Root of the density ratio.",
+          "unit": "1",
+          "symbol": "r_ρ",
+          "symbol_latex": "r_\\rho"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_max = x_d·K_u·√[(ρ_l − ρ_g)/ρ_g]",
+          "latex": "v_{max} = x_d\\, K_u \\sqrt{\\frac{\\rho_l - \\rho_g}{\\rho_g}}"
+        },
+        {
+          "text": "K_u = K, or from the absolute pressure P in psi:",
+          "latex": "K_u = K \\ \\text{or from the absolute pressure} \\ P \\ \\text{in psi}"
+        },
+        {
+          "text": "K_u = 0.3048·(0.1821 + 0.0029·P + 0.0460·ln P) for P < 15",
+          "latex": "K_u = 0.3048\\, (0.1821 + 0.0029\\, P + 0.0460 \\ln P) \\quad (P < 15)"
+        },
+        {
+          "text": "K_u = 0.3048·0.35 for 15 ≤ P ≤ 40",
+          "latex": "K_u = 0.3048 \\cdot 0.35 \\quad (15 \\le P \\le 40)"
+        },
+        {
+          "text": "K_u = 0.3048·(0.430 − 0.023·ln P) for P > 40",
+          "latex": "K_u = 0.3048\\, (0.430 - 0.023 \\ln P) \\quad (P > 40)"
+        },
+        {
+          "text": "K_u is 1.25 times larger in a horizontal vessel",
+          "latex": "\\text{horizontal vessel:} \\ 1.25\\, K_u"
+        },
+        {
+          "text": "G_g = ρ_g·v_max, J = ρ_g·v_max²",
+          "latex": "G_g = \\rho_g\\, v_{max}, \\quad J = \\rho_g\\, v_{max}^2"
+        }
+      ],
+      "assumptions": [
+        "The gas spreads evenly over the cross-section."
+      ],
+      "limitations": [
+        "The K value from the pressure is for a wire mesh pad. An empty drum needs a smaller one: find it from the droplet size with mechanical/S-1001 or mechanical/S-1005.",
+        "Foaming, waxy or viscous liquids need a lower K value; follow the maker of the pad."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "York demister K values as a function of pressure, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.separator, functions K_separator_demister_York and v_Souders_Brown",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which cites Svrcek and Monnery, Design two-phase separators within the right limits (Chemical Engineering Progress, October 1993). That paper was not read."
+        },
+        {
+          "title": "PEH: Oil and Gas Separators (Petroleum Engineering Handbook, online)",
+          "license_status": "method_cited",
+          "publisher": "Society of Petroleum Engineers, PetroWiki",
+          "url": "https://petrowiki.spe.org/PEH:Oil_and_Gas_Separators",
+          "note": "Read for the guide values in the text: K about 0.1 m/s for mesh pads and 0.15 to 0.25 m/s for vane packs, inlet momentum about 1,000 Pa for a plain pipe and 9 kPa for vane inlets."
+        }
+      ],
+      "related": [
+        "mechanical/S-2001",
+        "mechanical/S-1005",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-1003.yaml"
+      },
+      "name_zh": "Souders-Brown 公式的允许气速",
+      "keywords": [
+        "Souders-Brown",
+        "K factor separator",
+        "allowable gas velocity",
+        "mesh pad K value",
+        "demister velocity",
+        "vapor velocity drum",
+        "允许气速",
+        "K 值",
+        "除沫器气速",
+        "分离器气速",
+        "wire mesh mist eliminator",
+        "丝网除沫器",
+        "捕雾器"
+      ],
+      "group": "separation-basics",
+      "slug": "s-1003-souders-brown-velocity",
+      "guidance": "Use this for the gas velocity in knock-out drums, separators and columns with a mesh pad or vane pack. Take the K value from the maker when you have it; the pressure curve is for a mesh pad. The vessel diameter follows in mechanical/S-2001.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-1003-V1"
+    },
+    {
+      "id": "mechanical/S-1005",
+      "name": "Smallest droplet that settles against a gas velocity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cut size of gravity separation: the droplet whose fall just matches the upward gas velocity. Larger droplets drop out, smaller ones leave with the gas. With the Souders-Brown K value that belongs to the velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_velocity",
+          "description": "Upward velocity of the gas, over the free cross-section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas (air at 20 °C: 0.018 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "droplet_diameter",
+          "description": "Droplet that just hangs in the gas; larger ones fall.",
+          "unit": "um",
+          "symbol": "d_c",
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown K value of this velocity.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of that droplet.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag coefficient of that droplet.",
+          "unit": "1",
+          "symbol": "C_D",
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "stokes_diameter",
+          "description": "Diameter that Stokes' law would give.",
+          "unit": "um",
+          "symbol": "d_S",
+          "symbol_latex": "d_{S}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_D(Re)/Re = 4·g·μ_g·(ρ_l − ρ_g)/(3·ρ_g²·v_g³), solved for Re",
+          "latex": "\\frac{C_D(Re)}{Re} = \\frac{4\\, g\\, \\mu_g (\\rho_l - \\rho_g)}{3\\, \\rho_g^2\\, v_g^3}"
+        },
+        {
+          "text": "d_c = Re·μ_g/(ρ_g·v_g)",
+          "latex": "d_c = \\frac{Re\\, \\mu_g}{\\rho_g\\, v_g}"
+        },
+        {
+          "text": "C_D = 24/Re·(1 + 0.152·Re^0.677) + 0.417/(1 + 5070·Re^−0.94)",
+          "latex": "C_D = \\frac{24}{Re} \\left( 1 + 0.152\\, Re^{0.677} \\right) + \\frac{0.417}{1 + 5070\\, Re^{-0.94}}"
+        },
+        {
+          "text": "K = v_g·√[ρ_g/(ρ_l − ρ_g)]",
+          "latex": "K = v_g \\sqrt{\\frac{\\rho_g}{\\rho_l - \\rho_g}}"
+        },
+        {
+          "text": "d_S = √[18·μ_g·v_g/(g·(ρ_l − ρ_g))]",
+          "latex": "d_S = \\sqrt{\\frac{18\\, \\mu_g\\, v_g}{g (\\rho_l - \\rho_g)}}"
+        }
+      ],
+      "assumptions": [
+        "Vertical upward flow with the same velocity everywhere; round droplets that settle one by one."
+      ],
+      "limitations": [
+        "Uneven flow behind an inlet lets larger droplets escape.",
+        "In a horizontal vessel the gas crosses the path of the droplets; use mechanical/S-2101 there."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Clift and Gauvin (1970) drag coefficient of a smooth sphere, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.drag, function Clift_Gauvin",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which gives a range up to a Reynolds number of 200,000. The original paper was not read. The same documentation quotes example 7-1 of the GPSA handbook, used as a verification case."
+        },
+        {
+          "title": "Fundamentals of Air Pollution Engineering",
+          "license_status": "method_cited",
+          "publisher": "R. C. Flagan and J. H. Seinfeld; California Institute of Technology",
+          "year": 1988,
+          "section": "Sections 5.1 and 5.3.4: drag coefficient and settling of a sphere outside Stokes' law",
+          "url": "https://authors.library.caltech.edu/25069/1/AirPollution88.pdf",
+          "note": "Read for the force balance on a settling sphere and the limits of Stokes' law."
+        }
+      ],
+      "related": [
+        "mechanical/S-1001",
+        "mechanical/S-1003",
+        "mechanical/S-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-1005.yaml"
+      },
+      "name_zh": "给定气速下能沉降的最小液滴",
+      "keywords": [
+        "droplet cut size",
+        "smallest droplet separated",
+        "droplet carryover",
+        "entrained droplet size",
+        "critical droplet diameter",
+        "最小液滴直径",
+        "可分离液滴",
+        "液滴夹带",
+        "分离粒径",
+        "mist carried over",
+        "带液粒径",
+        "雾沫夹带"
+      ],
+      "group": "separation-basics",
+      "slug": "s-1005-smallest-settling-droplet",
+      "guidance": "Use this to see what a K value or a gas velocity means in droplet size, for example for a drum without a mesh pad. The other way round, from droplet to velocity, is mechanical/S-1001.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-1005-V1"
+    },
+    {
+      "id": "mechanical/S-1103",
+      "name": "Vessel size for a liquid residence time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid volume that a residence or hold-up time asks for, and the diameter and length of the cylindrical shell that holds it at the chosen filling. Give a length-to-diameter ratio, or a diameter to get the length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow through the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "residence_time",
+          "description": "Time the liquid has to stay in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fill_share",
+          "description": "Share of the shell volume that is filled with liquid at the level the time counts for. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "half full, a common normal level",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length of the shell over its diameter. Not used if the diameter is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "common range 3 to 5",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "vessel_diameter",
+          "description": "Inside diameter, if it is fixed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquid_volume",
+          "description": "Liquid held at the chosen filling.",
+          "unit": "m**3",
+          "symbol": "V_l",
+          "symbol_latex": "V_l"
+        },
+        {
+          "name": "shell_volume",
+          "description": "Volume of the cylindrical shell.",
+          "unit": "m**3",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length or height of the shell between the tangent lines.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shape_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_L",
+          "symbol_latex": "x_{L}"
+        },
+        {
+          "name": "minute_height",
+          "description": "Height one minute of flow takes up in an upright vessel.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_l = Q_l·t, V_s = V_l/f",
+          "latex": "V_l = Q_l\\, t, \\quad V_s = \\frac{V_l}{f}"
+        },
+        {
+          "text": "D = [4·V_s/(π·λ)]^(1/3), or D = D_g",
+          "latex": "D = \\left( \\frac{4\\, V_s}{\\pi\\, \\lambda} \\right)^{1/3} \\ \\text{or} \\ D = D_g"
+        },
+        {
+          "text": "L = 4·V_s/(π·D²), x_L = L/D",
+          "latex": "L = \\frac{4\\, V_s}{\\pi D^2}, \\quad x_L = \\frac{L}{D}"
+        },
+        {
+          "text": "h_1 = 4·Q_l·(1 min)/(π·D²)",
+          "latex": "h_1 = \\frac{4\\, Q_l \\cdot 1\\ \\mathrm{min}}{\\pi D^2}"
+        }
+      ],
+      "assumptions": [
+        "Only the cylindrical shell counts; the heads are a reserve.",
+        "All of the liquid takes part in the flow."
+      ],
+      "limitations": [
+        "The time itself comes from your process or company standard.",
+        "In a horizontal vessel the filling is a share of the cross-section, not of the height; mechanical/S-2102 links the two.",
+        "Dead corners shorten the real residence time."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-2102",
+        "mechanical/S-7001",
+        "mechanical/V-1012",
+        "mechanical/V-1013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-1103.yaml"
+      },
+      "name_zh": "按液体停留时间定容器尺寸",
+      "keywords": [
+        "residence time vessel",
+        "hold-up time",
+        "holdup volume",
+        "retention time drum size",
+        "length to diameter ratio",
+        "停留时间",
+        "持液量",
+        "缓冲时间",
+        "容器尺寸",
+        "长径比",
+        "reflux drum size",
+        "回流罐",
+        "持液时间"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-1103-residence-time-vessel",
+      "guidance": "Use this for the first size of a drum whose size is set by the liquid: reflux drums, feed drums, separators with much liquid. Then check the gas side with mechanical/S-2001 or mechanical/S-2101 and take the larger vessel.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-1103-V1"
+    },
+    {
+      "id": "mechanical/S-1201",
+      "name": "Vessel nozzle size from the momentum limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest inside diameter of an inlet or outlet nozzle that keeps the momentum ρ·v² of the mixture, and if you wish its velocity, below a limit. Checks a chosen nozzle as well.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the nozzle; 0 for a liquid nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no gas",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow; 0 for a gas nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no liquid",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "momentum_limit",
+          "description": "Highest ρ·v² allowed, in Pa (= kg/(m·s²)). Guide values for inlets: about 1000 Pa for a plain pipe, 9000 Pa for a vane inlet; the maker of the inlet device gives the value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J_max",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "J_{\\max}"
+        },
+        {
+          "name": "velocity_limit",
+          "description": "Highest velocity allowed, if there is one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_lim",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{\\mathrm{lim}}"
+        },
+        {
+          "name": "nozzle_diameter",
+          "description": "Inside diameter of a chosen nozzle, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest inside diameter.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "allowable_velocity",
+          "description": "Velocity at the governing limit.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        },
+        {
+          "name": "mixture_density",
+          "description": "Density of the mixture without slip.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_m",
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the chosen nozzle.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "momentum",
+          "description": "Momentum in the chosen nozzle.",
+          "unit": "Pa",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "utilization",
+          "description": "Velocity over the allowable velocity.",
+          "unit": "1",
+          "symbol": "x_v",
+          "symbol_latex": "x_v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ρ_m = (Q_g·ρ_g + Q_l·ρ_l)/(Q_g + Q_l)",
+          "latex": "\\rho_m = \\frac{\\rho_g Q_g + \\rho_l Q_l}{Q_g + Q_l}"
+        },
+        {
+          "text": "v_max = √(J_max/ρ_m), at most v_lim",
+          "latex": "v_{max} = \\min\\left( \\sqrt{\\frac{J_{max}}{\\rho_m}},\\, v_{\\mathrm{lim}} \\right)"
+        },
+        {
+          "text": "d_min = √[4·(Q_g + Q_l)/(π·v_max)]",
+          "latex": "d_{min} = \\sqrt{\\frac{4 (Q_g + Q_l)}{\\pi\\, v_{max}}}"
+        },
+        {
+          "text": "v = 4·(Q_g + Q_l)/(π·d_n²), J = ρ_m·v², x_v = v/v_max",
+          "latex": "v = \\frac{4 (Q_g + Q_l)}{\\pi\\, d_n^2}, \\quad J = \\rho_m\\, v^2, \\quad x_v = \\frac{v}{v_{max}}"
+        }
+      ],
+      "assumptions": [
+        "Gas and liquid move with the same velocity."
+      ],
+      "limitations": [
+        "The limit is a rule of thumb that keeps the inlet from shattering droplets; it is not a strength or erosion check (mechanical/P-430)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "PEH: Oil and Gas Separators (Petroleum Engineering Handbook, online)",
+          "license_status": "method_cited",
+          "publisher": "Society of Petroleum Engineers, PetroWiki",
+          "url": "https://petrowiki.spe.org/PEH:Oil_and_Gas_Separators",
+          "note": "Read for the guide values in the text: K about 0.1 m/s for mesh pads and 0.15 to 0.25 m/s for vane packs, inlet momentum about 1,000 Pa for a plain pipe and 9 kPa for vane inlets."
+        }
+      ],
+      "related": [
+        "mechanical/S-1003",
+        "mechanical/S-2001",
+        "mechanical/P-430"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-1201.yaml"
+      },
+      "name_zh": "按动量 ρv² 限值定容器接管口径",
+      "keywords": [
+        "nozzle sizing separator",
+        "inlet momentum",
+        "rho v squared",
+        "inlet device momentum limit",
+        "vessel nozzle velocity",
+        "接管口径",
+        "进口动量",
+        "ρv² 限值",
+        "入口装置",
+        "分离器进口接管",
+        "nozzle velocity limit vessel",
+        "分离器管口",
+        "进料管口"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-1201-nozzle-momentum-limit",
+      "guidance": "Use this for the inlet, gas outlet and liquid outlet of separators and drums. A smaller momentum at the inlet keeps large droplets whole, which makes the separation behind it easier. Pressure loss in the pipe itself is a separate check.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-1201-V1"
+    },
+    {
+      "id": "mechanical/S-2001",
+      "name": "Diameter of a vertical gas-liquid separator",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest inside diameter of an upright separator or knock-out drum for a gas flow, from the K value and the densities. For a given diameter it returns the gas velocity, the K value reached and the highest gas flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown K value (mesh pad about 0.1 m/s; see mechanical/S-1003).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.3,
+            "unit": "m/s",
+            "reason": "mesh pads and vane packs work below about 0.25 m/s"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "design_share",
+          "description": "Share of the K value used in the design. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no extra margin",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{d}"
+        },
+        {
+          "name": "free_share",
+          "description": "Share of the cross-section open to the gas, below 1 with a support ring or a downcomer. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the whole cross-section is free",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{A}"
+        },
+        {
+          "name": "vessel_diameter",
+          "description": "Inside diameter of a chosen vessel, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest inside diameter.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "minimum_area",
+          "description": "Smallest cross-section of the vessel.",
+          "unit": "m**2",
+          "symbol": "A_min",
+          "symbol_latex": "A_{min}"
+        },
+        {
+          "name": "allowable_velocity",
+          "description": "Highest gas velocity.",
+          "unit": "m/s",
+          "symbol": "v_max",
+          "symbol_latex": "v_{max}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity in the chosen vessel.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "k_actual",
+          "description": "K value reached in the chosen vessel.",
+          "unit": "m/s",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "utilization",
+          "description": "Gas velocity over the allowable velocity.",
+          "unit": "1",
+          "symbol": "x_v",
+          "symbol_latex": "x_v"
+        },
+        {
+          "name": "maximum_gas_flow",
+          "description": "Highest gas flow of the chosen vessel.",
+          "unit": "m**3/h",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_max = x_d·K·√[(ρ_l − ρ_g)/ρ_g]",
+          "latex": "v_{max} = x_d\\, K \\sqrt{\\frac{\\rho_l - \\rho_g}{\\rho_g}}"
+        },
+        {
+          "text": "A_min = Q_g/(x_A·v_max), D_min = √(4·A_min/π)",
+          "latex": "A_{min} = \\frac{Q_g}{x_A\\, v_{max}}, \\quad D_{min} = \\sqrt{\\frac{4\\, A_{min}}{\\pi}}"
+        },
+        {
+          "text": "v = 4·Q_g/(π·x_A·D²), K_a = v·√[ρ_g/(ρ_l − ρ_g)]",
+          "latex": "v = \\frac{4\\, Q_g}{\\pi\\, x_A D^2}, \\quad K_a = v \\sqrt{\\frac{\\rho_g}{\\rho_l - \\rho_g}}"
+        },
+        {
+          "text": "x_v = v/v_max, Q_max = x_A·π/4·D²·v_max",
+          "latex": "x_v = \\frac{v}{v_{max}}, \\quad Q_{max} = \\frac{\\pi}{4}\\, x_A D^2\\, v_{max}"
+        }
+      ],
+      "assumptions": [
+        "The gas flows straight up and evenly over the free cross-section."
+      ],
+      "limitations": [
+        "The height, the liquid hold-up and the nozzles are separate steps: mechanical/S-1103 and mechanical/S-1201.",
+        "Use the largest gas flow at the lowest pressure of all operating cases."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "York demister K values as a function of pressure, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.separator, functions K_separator_demister_York and v_Souders_Brown",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which cites Svrcek and Monnery, Design two-phase separators within the right limits (Chemical Engineering Progress, October 1993). That paper was not read."
+        },
+        {
+          "title": "PEH: Oil and Gas Separators (Petroleum Engineering Handbook, online)",
+          "license_status": "method_cited",
+          "publisher": "Society of Petroleum Engineers, PetroWiki",
+          "url": "https://petrowiki.spe.org/PEH:Oil_and_Gas_Separators",
+          "note": "Read for the guide values in the text: K about 0.1 m/s for mesh pads and 0.15 to 0.25 m/s for vane packs, inlet momentum about 1,000 Pa for a plain pipe and 9 kPa for vane inlets."
+        }
+      ],
+      "related": [
+        "mechanical/S-1003",
+        "mechanical/S-1005",
+        "mechanical/S-1103",
+        "mechanical/S-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-2001.yaml"
+      },
+      "name_zh": "立式气液分离器直径",
+      "keywords": [
+        "vertical separator diameter",
+        "knock-out drum diameter",
+        "KO drum sizing",
+        "two-phase separator",
+        "scrubber diameter",
+        "flash drum diameter",
+        "立式分离器直径",
+        "气液分离器",
+        "分液罐直径",
+        "闪蒸罐直径",
+        "suction scrubber",
+        "压缩机入口分液罐",
+        "洗涤罐直径"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2001-vertical-separator-diameter",
+      "guidance": "Use this for upright knock-out drums, flash drums and scrubbers. Round the diameter up to a standard head size and check it again. The K value for a mesh pad comes from mechanical/S-1003.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-2001-V1"
+    },
+    {
+      "id": "mechanical/S-2101",
+      "name": "Droplet settling in the gas space of a horizontal separator",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Whether droplets of a chosen size fall from the top of a horizontal vessel into the liquid before the gas reaches the outlet. With the length needed, the smallest droplet caught and the highest gas flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas (air at 20 °C: 0.018 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "droplet_diameter",
+          "description": "Droplets that have to settle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "vessel_diameter",
+          "description": "Inside diameter of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest liquid level, from the lowest point inside the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{l}"
+        },
+        {
+          "name": "settling_length",
+          "description": "Length between the inlet and the gas outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time_ratio",
+          "description": "Time of the gas in the vessel over the fall time; above 1 the droplets settle.",
+          "unit": "1",
+          "symbol": "S_t",
+          "symbol_latex": "S_{t}"
+        },
+        {
+          "name": "settling_time",
+          "description": "Time a droplet needs from the top to the liquid.",
+          "unit": "s",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "gas_residence_time",
+          "description": "Time the gas stays between inlet and outlet.",
+          "unit": "s",
+          "symbol": "t_g",
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "length_needed",
+          "description": "Length at which the droplets just settle.",
+          "unit": "mm",
+          "symbol": "L_n",
+          "symbol_latex": "L_n"
+        },
+        {
+          "name": "smallest_droplet",
+          "description": "Smallest droplet that still settles.",
+          "unit": "um",
+          "symbol": "d_c",
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "maximum_gas_flow",
+          "description": "Gas flow at which the droplets just settle.",
+          "unit": "m**3/h",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Velocity of the gas above the liquid.",
+          "unit": "m/s",
+          "symbol": "v_g",
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "settling_velocity",
+          "description": "Falling velocity of the droplet.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "gas_area",
+          "description": "Cross-section of the gas space.",
+          "unit": "m**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_g = π·D²/4 − A_seg(D, h_l), v_g = Q_g/A_g",
+          "latex": "A_g = \\frac{\\pi D^2}{4} - A_{seg}(D, h_l), \\quad v_g = \\frac{Q_g}{A_g}"
+        },
+        {
+          "text": "w = √[4·g·d·(ρ_l − ρ_g)/(3·C_D·ρ_g)], C_D as in mechanical/S-1001",
+          "latex": "w = \\sqrt{\\frac{4\\, g\\, d (\\rho_l - \\rho_g)}{3\\, C_D\\, \\rho_g}}"
+        },
+        {
+          "text": "t_d = (D − h_l)/w, t_g = L_s/v_g, S_t = t_g/t_d",
+          "latex": "t_d = \\frac{D - h_l}{w}, \\quad t_g = \\frac{L_s}{v_g}"
+        },
+        {
+          "text": "L_n = v_g·t_d, Q_max = S_t·Q_g",
+          "latex": "S_t = \\frac{t_g}{t_d}, \\quad L_n = v_g\\, t_d, \\quad Q_{max} = S_t\\, Q_g"
+        },
+        {
+          "text": "d_c: the droplet with w = (D − h_l)/t_g",
+          "latex": "d_c: \\ w(d_c) = \\frac{D - h_l}{t_g}"
+        }
+      ],
+      "assumptions": [
+        "The gas flows evenly through the space above the liquid and carries the droplets along while they fall.",
+        "The droplets start at the top of the vessel."
+      ],
+      "limitations": [
+        "Waves and droplets torn off the liquid surface by fast gas are not covered.",
+        "Emergency liquid that builds up during a release raises the level: use the highest level."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "Clift and Gauvin (1970) drag coefficient of a smooth sphere, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.drag, function Clift_Gauvin",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which gives a range up to a Reynolds number of 200,000. The original paper was not read. The same documentation quotes example 7-1 of the GPSA handbook, used as a verification case."
+        },
+        {
+          "title": "Fundamentals of Air Pollution Engineering",
+          "license_status": "method_cited",
+          "publisher": "R. C. Flagan and J. H. Seinfeld; California Institute of Technology",
+          "year": 1988,
+          "section": "Sections 5.1 and 5.3.4: drag coefficient and settling of a sphere outside Stokes' law",
+          "url": "https://authors.library.caltech.edu/25069/1/AirPollution88.pdf",
+          "note": "Read for the force balance on a settling sphere and the limits of Stokes' law."
+        }
+      ],
+      "related": [
+        "mechanical/S-1001",
+        "mechanical/S-2102",
+        "mechanical/S-1201",
+        "mechanical/V-1012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-2101.yaml"
+      },
+      "name_zh": "卧式分离器气相空间的液滴沉降",
+      "keywords": [
+        "horizontal separator",
+        "gas space settling",
+        "droplet settling time",
+        "horizontal knock-out drum",
+        "flare knock-out drum",
+        "卧式分离器",
+        "气相空间",
+        "液滴沉降时间",
+        "卧式分液罐",
+        "火炬分液罐",
+        "drum too short for droplets",
+        "分液罐长度"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2101-horizontal-droplet-settling",
+      "guidance": "Use this for horizontal knock-out drums and separators without internals. If the droplets do not settle, a larger diameter helps more than a longer vessel once the liquid level is high. The liquid side is in mechanical/S-2102.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-2101-V1"
+    },
+    {
+      "id": "mechanical/S-2102",
+      "name": "Gas and liquid space in a horizontal separator",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How a liquid level splits the round cross-section of a horizontal vessel: area shares, velocities and residence times of gas and liquid. Or the level that gives the liquid the residence time it needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vessel_diameter",
+          "description": "Inside diameter of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "vessel_length",
+          "description": "Length the liquid flows through, between the tangent lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Liquid level from the lowest point inside. Give this or residence_time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{l}"
+        },
+        {
+          "name": "residence_time",
+          "description": "Time the liquid has to stay. Give this or liquid_level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "level",
+          "description": "Liquid level.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "level_share",
+          "description": "Level over diameter.",
+          "unit": "1",
+          "symbol": "x_h",
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "liquid_area_share",
+          "description": "Share of the cross-section filled with liquid.",
+          "unit": "1",
+          "symbol": "x_A",
+          "symbol_latex": "x_{A}"
+        },
+        {
+          "name": "liquid_residence_time",
+          "description": "Time the liquid stays.",
+          "unit": "min",
+          "symbol": "t_l",
+          "symbol_latex": "t_{l}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_g",
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "gas_residence_time",
+          "description": "Time the gas stays.",
+          "unit": "s",
+          "symbol": "t_g",
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "liquid_velocity",
+          "description": "Velocity of the liquid.",
+          "unit": "m/s",
+          "symbol": "v_l",
+          "symbol_latex": "v_{l}"
+        },
+        {
+          "name": "surface_width",
+          "description": "Width of the liquid surface.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid in the shell.",
+          "unit": "m**3",
+          "symbol": "V_l",
+          "symbol_latex": "V_l"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_l = R²·arccos((R − h)/R) − (R − h)·√(2·R·h − h²), R = D/2",
+          "latex": "A_l = R^2 \\arccos\\frac{R - h}{R} - (R - h) \\sqrt{2 R h - h^2}, \\quad R = \\frac{D}{2}"
+        },
+        {
+          "text": "A_l = Q_l·t_r/L if the time is given, solved for h",
+          "latex": "A_l = \\frac{Q_l\\, t_r}{L} \\ \\text{if the time is given}"
+        },
+        {
+          "text": "x_h = h/D, x_A = 4·A_l/(π·D²)",
+          "latex": "x_h = \\frac{h}{D}, \\quad x_A = \\frac{4\\, A_l}{\\pi D^2}"
+        },
+        {
+          "text": "t_l = A_l·L/Q_l, v_l = Q_l/A_l, V_l = A_l·L",
+          "latex": "t_l = \\frac{A_l L}{Q_l}, \\quad v_l = \\frac{Q_l}{A_l}, \\quad V_l = A_l L"
+        },
+        {
+          "text": "v_g = Q_g/(π·D²/4 − A_l), t_g = L/v_g",
+          "latex": "v_g = \\frac{Q_g}{\\pi D^2 / 4 - A_l}, \\quad t_g = \\frac{L}{v_g}"
+        },
+        {
+          "text": "b = 2·√[h·(D − h)]",
+          "latex": "b = 2 \\sqrt{h (D - h)}"
+        }
+      ],
+      "assumptions": [
+        "Level vessel; the heads are left out, which is on the safe side for the times."
+      ],
+      "limitations": [
+        "With heads and exact volumes use mechanical/V-1012.",
+        "The droplet check of the gas space is mechanical/S-2101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-2101",
+        "mechanical/S-1103",
+        "mechanical/V-1012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-2102.yaml"
+      },
+      "name_zh": "卧式分离器的气液截面分配与停留时间",
+      "keywords": [
+        "horizontal vessel liquid area",
+        "segment area separator",
+        "liquid level fraction",
+        "half full separator",
+        "liquid residence time horizontal",
+        "卧式分离器液位",
+        "弓形面积",
+        "气液截面分配",
+        "液相停留时间",
+        "gas space above liquid",
+        "气相截面积",
+        "液位占比"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2102-horizontal-vessel-split",
+      "guidance": "Use this to turn a residence time into a liquid level, or to see what is left for the gas at the high level. The share of the area is not the share of the height, except at half full.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-2102-V1"
+    },
+    {
+      "id": "mechanical/S-3001",
+      "name": "Settling velocity of droplets in another liquid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How fast droplets of one liquid sink or rise in another one, as oil in water or water in oil, by Stokes' law. With the viscosity of the droplet it also gives the faster velocity of a clean drop with a moving surface (Hadamard-Rybczynski).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "droplet_diameter",
+          "description": "Diameter of the droplets; 150 µm is common in decanter design.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "droplet_density",
+          "description": "Density of the droplets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{d}"
+        },
+        {
+          "name": "continuous_density",
+          "description": "Density of the liquid around them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "continuous_viscosity",
+          "description": "Dynamic viscosity of the liquid around them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_c",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_c"
+        },
+        {
+          "name": "droplet_viscosity",
+          "description": "Dynamic viscosity of the droplets, for the drop with a moving surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_d",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "settling_velocity",
+          "description": "Velocity of the droplets by Stokes' law; use this for sizing.",
+          "unit": "m/s",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        },
+        {
+          "name": "mobile_velocity",
+          "description": "Velocity of a clean drop with a moving surface.",
+          "unit": "m/s",
+          "symbol": "u_m",
+          "symbol_latex": "u_{m}"
+        },
+        {
+          "name": "mobile_factor",
+          "description": "Gain from the moving surface, 1 to 1.5.",
+          "unit": "1",
+          "symbol": "k_m",
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the droplet.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "meter_time",
+          "description": "Time for one metre.",
+          "unit": "min",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_d = g·d²·|ρ_d − ρ_c|/(18·μ_c)",
+          "latex": "u_d = \\frac{g\\, d^2\\, |\\rho_d - \\rho_c|}{18\\, \\mu_c}"
+        },
+        {
+          "text": "Re = ρ_c·u_d·d/μ_c",
+          "latex": "Re = \\frac{\\rho_c\\, u_d\\, d}{\\mu_c}"
+        },
+        {
+          "text": "k_m = 3·(μ_c + μ_d)/(2·μ_c + 3·μ_d), u_m = k_m·u_d",
+          "latex": "k_m = \\frac{3 (\\mu_c + \\mu_d)}{2 \\mu_c + 3 \\mu_d}, \\quad u_m = k_m\\, u_d"
+        },
+        {
+          "text": "t_1 = 1 m/u_d",
+          "latex": "t_1 = \\frac{1\\ \\mathrm{m}}{u_d}"
+        }
+      ],
+      "assumptions": [
+        "Single round droplets in slow flow (Reynolds number below about 1), far from walls."
+      ],
+      "limitations": [
+        "Small droplets and drops with surfactants or dirt on them behave like rigid balls: do not count on the faster velocity.",
+        "Emulsions settle far more slowly; test a sample."
+      ],
+      "applicability_checks": [
+        {
+          "id": "density_difference",
+          "severity": "hard",
+          "description": "The two liquids must have different densities",
+          "hint": "Liquids of equal density do not separate by gravity; check the two densities."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lecture on the design of decanters (liquid-liquid separators)",
+          "license_status": "method_cited",
+          "publisher": "Al-Mustaqbal University",
+          "year": 2024,
+          "section": "Vertical and horizontal decanter, two worked examples",
+          "url": "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_4232530.pdf",
+          "note": "Read for the method (150 µm droplets, at most 4 mm/s, dispersion band of 10 % of the height) and the worked numbers. The lecture rounds the settling velocity to 1.2 mm/s."
+        },
+        {
+          "title": "NPTEL lecture on settling of drops (course 103103033), Module 5, Lecture 3",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 5.3.1 and 5.3.2: rigid sphere and Hadamard-Rybczynski",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103033/module5/lecture3.pdf",
+          "note": "Read for the relation and for the remark that small drops settle like rigid spheres."
+        }
+      ],
+      "related": [
+        "mechanical/S-3002",
+        "mechanical/S-3004",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-3001.yaml"
+      },
+      "name_zh": "液滴在另一液体中的沉降或上浮速度",
+      "keywords": [
+        "oil droplet rise velocity",
+        "water droplet settling in oil",
+        "liquid-liquid settling",
+        "Hadamard-Rybczynski",
+        "droplet in liquid Stokes",
+        "油滴上浮速度",
+        "水滴沉降",
+        "液液分离",
+        "油水分离",
+        "液滴在液体中沉降",
+        "oil water settling speed",
+        "油中水滴",
+        "水中油滴"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3001-liquid-droplet-settling",
+      "guidance": "Use this for oil droplets in water, water droplets in fuel and similar pairs. Count on the slower velocity of the rigid ball for sizing. The size of the vessel follows in mechanical/S-3002.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-3001-V1"
+    },
+    {
+      "id": "mechanical/S-3002",
+      "name": "Horizontal liquid-liquid separator (decanter) size",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter and length of a horizontal decanter in which the droplets of one liquid reach the interface before the other liquid leaves. With the time in the dispersion band and the residence time of both liquids.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "continuous_flow",
+          "description": "Flow of the continuous liquid, from which the droplets must settle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_c",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "dispersed_flow",
+          "description": "Flow of the liquid that arrives as droplets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_d",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "continuous_density",
+          "description": "Density of the continuous liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "dispersed_density",
+          "description": "Density of the droplets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{d}"
+        },
+        {
+          "name": "continuous_viscosity",
+          "description": "Dynamic viscosity of the continuous liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_c",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_c"
+        },
+        {
+          "name": "droplet_diameter",
+          "description": "Droplets that have to settle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "usual design value for decanters",
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "velocity_cap",
+          "description": "Highest settling velocity to count on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_max",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/s"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "usual cap that allows for eddies and uneven flow",
+            "unit": "mm/s"
+          },
+          "symbol_latex": "u_{max}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length over diameter. Not used if the diameter is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "common ratio for horizontal decanters",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "interface_share",
+          "description": "Height of the interface over the diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1",
+            "reason": "near the wall the interface is too narrow"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "interface in the middle, where it is widest",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "band_share",
+          "description": "Thickness of the dispersion band over the diameter. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "usual assumption of 10 %",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "vessel_diameter",
+          "description": "Inside diameter, if it is fixed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length between inlet and outlet.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shape_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_L",
+          "symbol_latex": "x_{L}"
+        },
+        {
+          "name": "interface_area",
+          "description": "Area of the interface needed.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "settling_velocity",
+          "description": "Velocity of the droplets by Stokes' law.",
+          "unit": "m/s",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Velocity used, at most the cap.",
+          "unit": "m/s",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "band_time",
+          "description": "Time of the droplets in the dispersion band.",
+          "unit": "min",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "continuous_residence_time",
+          "description": "Time the continuous liquid stays.",
+          "unit": "min",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "dispersed_residence_time",
+          "description": "Time the other liquid stays.",
+          "unit": "min",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_d = g·d²·|ρ_d − ρ_c|/(18·μ_c), u = min(u_d, u_max)",
+          "latex": "u_d = \\frac{g\\, d^2\\, |\\rho_d - \\rho_c|}{18\\, \\mu_c}, \\quad u = \\min(u_d, u_{max})"
+        },
+        {
+          "text": "A_i = Q_c/u",
+          "latex": "A_i = \\frac{Q_c}{u}"
+        },
+        {
+          "text": "b/D = 2·√[x_h·(1 − x_h)]",
+          "latex": "\\frac{b}{D} = 2 \\sqrt{x_h (1 - x_h)}"
+        },
+        {
+          "text": "D = √[A_i/(λ·b/D)], or D = D_g; L = A_i/(b/D·D), x_L = L/D",
+          "latex": "D = \\sqrt{\\frac{A_i}{\\lambda\\, b / D}} \\ \\text{or} \\ D = D_g, \\quad L = \\frac{A_i}{b}, \\quad x_L = \\frac{L}{D}"
+        },
+        {
+          "text": "t_b = x_b·D/u",
+          "latex": "t_b = \\frac{x_b\\, D}{u}"
+        },
+        {
+          "text": "t_c and t_d: share of the shell below or above the interface over the flow",
+          "latex": "t_c = \\frac{A_c L}{Q_c}, \\quad t_d = \\frac{A_d L}{Q_d}, \\quad A_c + A_d = \\frac{\\pi D^2}{4}"
+        }
+      ],
+      "assumptions": [
+        "The vessel is full of liquid; the lighter liquid is on top.",
+        "The continuous liquid spreads evenly over the interface."
+      ],
+      "limitations": [
+        "The droplet size is a design assumption. Pumps and valves make finer droplets, and coalescence can govern instead of settling: test with the real liquids.",
+        "The outlet heights that hold the interface are in mechanical/S-3004."
+      ],
+      "applicability_checks": [
+        {
+          "id": "density_difference",
+          "severity": "hard",
+          "description": "The two liquids must have different densities",
+          "hint": "Liquids of equal density do not separate by gravity; check the two densities."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lecture on the design of decanters (liquid-liquid separators)",
+          "license_status": "method_cited",
+          "publisher": "Al-Mustaqbal University",
+          "year": 2024,
+          "section": "Vertical and horizontal decanter, two worked examples",
+          "url": "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_4232530.pdf",
+          "note": "Read for the method (150 µm droplets, at most 4 mm/s, dispersion band of 10 % of the height) and the worked numbers. The lecture rounds the settling velocity to 1.2 mm/s."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3004",
+        "mechanical/S-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-3002.yaml"
+      },
+      "name_zh": "卧式液液分离器（倾析器）尺寸",
+      "keywords": [
+        "decanter design",
+        "liquid-liquid separator",
+        "oil water separator",
+        "horizontal decanter",
+        "interface area",
+        "dispersion band",
+        "倾析器",
+        "液液分离器",
+        "油水分离器",
+        "卧式液液分离",
+        "界面面积",
+        "phase separator for two liquids",
+        "分层器",
+        "油水分层罐"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3002-horizontal-decanter-size",
+      "guidance": "Use this for the first size of a horizontal decanter or oil-water separator. Try both liquids as the continuous one if you do not know which forms the droplets, and take the larger vessel. The overflow that holds the interface is in mechanical/S-3004.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-3002-V1"
+    },
+    {
+      "id": "mechanical/S-3004",
+      "name": "Interface level and heavy liquid overflow leg of a decanter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height of the overflow leg of the heavy liquid that holds the interface of a decanter where you want it, or the interface that a given leg produces. With how far the interface moves when the leg is changed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "light_density",
+          "description": "Density of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_1",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "heavy_density",
+          "description": "Density of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_2",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "light_overflow_height",
+          "description": "Height of the light liquid overflow above the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{1}"
+        },
+        {
+          "name": "interface_height",
+          "description": "Wanted height of the interface. Give this or heavy_overflow_height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{3}"
+        },
+        {
+          "name": "heavy_overflow_height",
+          "description": "Height of the heavy liquid overflow. Give this or interface_height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{2}"
+        },
+        {
+          "name": "leg_head_loss",
+          "description": "Friction loss in the leg, as head of heavy liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "wide leg with little friction",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "overflow_height",
+          "description": "Height of the heavy liquid overflow above the bottom.",
+          "unit": "mm",
+          "symbol": "H_o",
+          "symbol_latex": "H_{o}"
+        },
+        {
+          "name": "interface_level",
+          "description": "Height of the interface above the bottom.",
+          "unit": "mm",
+          "symbol": "H_i",
+          "symbol_latex": "H_i"
+        },
+        {
+          "name": "light_layer",
+          "description": "Thickness of the light liquid.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "overflow_difference",
+          "description": "How far the heavy overflow lies below the light one.",
+          "unit": "mm",
+          "symbol": "ΔH",
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "interface_shift",
+          "description": "Movement of the interface per unit of movement of the leg.",
+          "unit": "1",
+          "symbol": "k_i",
+          "symbol_latex": "k_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H_o = H_i + (H_1 − H_i)·ρ_1/ρ_2 − h_f, with H_i = H_3",
+          "latex": "H_o = H_i + (H_1 - H_i) \\frac{\\rho_1}{\\rho_2} - h_f, \\quad H_i = H_3"
+        },
+        {
+          "text": "H_i = (H_o + h_f − H_1·ρ_1/ρ_2)/(1 − ρ_1/ρ_2), with H_o = H_2",
+          "latex": "H_i = \\frac{H_o + h_f - H_1\\, \\rho_1 / \\rho_2}{1 - \\rho_1 / \\rho_2}, \\quad H_o = H_2"
+        },
+        {
+          "text": "h_1 = H_1 − H_i, ΔH = H_1 − H_o",
+          "latex": "h_1 = H_1 - H_i, \\quad \\Delta H = H_1 - H_o"
+        },
+        {
+          "text": "k_i = 1/(1 − ρ_1/ρ_2)",
+          "latex": "k_i = \\frac{1}{1 - \\rho_1 / \\rho_2}"
+        }
+      ],
+      "assumptions": [
+        "Both overflows are open to the same pressure and the leg is vented, so that it does not siphon.",
+        "The liquids are at rest; the crest over the weirs is part of the heights."
+      ],
+      "limitations": [
+        "At start-up fill the vessel with heavy liquid first, or the light liquid leaves through the leg.",
+        "A small density difference makes the interface very sensitive: make the leg adjustable or control the level."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lecture on the design of decanters (liquid-liquid separators)",
+          "license_status": "method_cited",
+          "publisher": "Al-Mustaqbal University",
+          "year": 2024,
+          "section": "Vertical and horizontal decanter, two worked examples",
+          "url": "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_4232530.pdf",
+          "note": "Read for the method (150 µm droplets, at most 4 mm/s, dispersion band of 10 % of the height) and the worked numbers. The lecture rounds the settling velocity to 1.2 mm/s."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-3004.yaml"
+      },
+      "name_zh": "倾析器的界面高度与重相溢流管",
+      "keywords": [
+        "interface level decanter",
+        "heavy phase leg",
+        "overflow leg height",
+        "liquid-liquid interface",
+        "siphon take-off",
+        "weir leg",
+        "界面高度",
+        "重相溢流管",
+        "液封高度",
+        "油水界面",
+        "interface moves in the decanter",
+        "界面不稳",
+        "水封高度"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3004-interface-overflow-leg",
+      "guidance": "Use this to set the height of the overflow leg of a decanter, or to find why the interface sits where it does. If one millimetre at the leg moves the interface by centimetres, use an adjustable leg or a level control.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-3004-V1"
+    },
+    {
+      "id": "mechanical/S-5001",
+      "name": "Agitator power, torque and Reynolds number",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Power and torque that an impeller in a stirred tank takes, from its power number, speed and diameter. With the Reynolds number that tells whether the power number is constant, the tip speed and the power per volume.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power_number",
+          "description": "Power number of one impeller. In turbulent flow with baffles about 0.3 for a fluid foil, 0.6 for a propeller, 1.27 for a pitched blade turbine, 4 for flat blades and 5 for a disc (Rushton) turbine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "density",
+          "description": "Density of the liquid or slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "impeller_count",
+          "description": "Number of equal impellers on the shaft, far enough apart.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one impeller",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid in the tank, for the power per volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "power",
+          "description": "Power given to the liquid.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "torque",
+          "description": "Torque at the impeller shaft.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the impeller.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Speed of the blade tips.",
+          "unit": "m/s",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "specific_power",
+          "description": "Power per volume.",
+          "unit": "kW/m**3",
+          "symbol": "P_V",
+          "symbol_latex": "P_{V}"
+        },
+        {
+          "name": "mass_power",
+          "description": "Power per mass.",
+          "unit": "W/kg",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = z·N_p·ρ·N³·D⁵",
+          "latex": "P = z\\, N_p\\, \\rho\\, N^3 D^5"
+        },
+        {
+          "text": "T = P/(2·π·N)",
+          "latex": "T = \\frac{P}{2 \\pi N}"
+        },
+        {
+          "text": "Re = ρ·N·D²/μ",
+          "latex": "Re = \\frac{\\rho\\, N D^2}{\\mu}"
+        },
+        {
+          "text": "u_t = π·N·D",
+          "latex": "u_t = \\pi N D"
+        },
+        {
+          "text": "P_V = P/V, ε = P/(ρ·V)",
+          "latex": "P_V = \\frac{P}{V}, \\quad \\varepsilon = \\frac{P}{\\rho V}"
+        }
+      ],
+      "assumptions": [
+        "Baffled tank, liquid without gas, steady speed.",
+        "Several impellers stand at least about one diameter apart, so that each takes its full power."
+      ],
+      "limitations": [
+        "The motor also has to carry the losses of gearbox and seal and needs a reserve.",
+        "Gas under the impeller lowers the power; without baffles a vortex forms and the power number is smaller."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Savannah River Site report on tank mixing (tr2004153), equation 2 and table 1",
+          "license_status": "method_cited",
+          "publisher": "Savannah River Site",
+          "url": "https://sti.srs.gov/fulltext/tr2004153/tr2004153.pdf",
+          "note": "Read for the definition of the power number and its turbulent values: fluid foil 0.3, propeller 0.6, pitched blade turbine 1.27, flat blade impeller 4.0, flat blade disc impeller 5.0."
+        },
+        {
+          "title": "Presentation on impeller power and flow by R. Grenville",
+          "license_status": "method_cited",
+          "publisher": "Institution of Chemical Engineers",
+          "url": "https://www.icheme.org/media/9459/richard-grenville.pdf",
+          "note": "Read for the definitions of power, torque and flow number, for Fl = 0.77·Po^0.33 of axial impellers and for Fl = 0.63 of Rushton turbines."
+        },
+        {
+          "title": "Mixing, agitation and agitator scale-up (study guide)",
+          "license_status": "method_cited",
+          "publisher": "OpenExamPrep",
+          "url": "https://open-exam-prep.com/study-guides/pe-chemical/advanced-fluid-dynamics/mixing-agitation-scaleup",
+          "note": "Read for the scale-up rules and its worked examples, which are used as verification cases."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-5004",
+        "mechanical/S-5006",
+        "mechanical/S-5011",
+        "mechanical/V-9603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-5001.yaml"
+      },
+      "name_zh": "搅拌功率、扭矩与搅拌雷诺数",
+      "keywords": [
+        "agitator power",
+        "mixer power",
+        "power number",
+        "impeller Reynolds number",
+        "stirred tank power",
+        "Rushton turbine",
+        "mixing power per volume",
+        "搅拌功率",
+        "功率准数",
+        "搅拌雷诺数",
+        "桨叶功率",
+        "搅拌扭矩",
+        "stirrer torque",
+        "搅拌器功率",
+        "反应釜搅拌"
+      ],
+      "group": "mixing-agitators",
+      "slug": "s-5001-agitator-power",
+      "guidance": "Use this to size the drive of a stirred tank or to judge an existing mixer by its power per volume. Take the power number from the maker of the impeller when you can. For a tank of another size see mechanical/S-5011.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-5001-V1"
+    },
+    {
+      "id": "mechanical/S-5004",
+      "name": "Pumping rate and turnover time of an agitator",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow that an impeller moves, from its flow number, speed and diameter, with the mean velocity in the tank, the tip speed and the time in which the contents pass the impeller once.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow_number",
+          "description": "Flow number of the impeller. In turbulent flow about 0.63 to 0.72 for a disc (Rushton) turbine, 0.79 for a pitched blade turbine and 0.55 for a hydrofoil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{Q}"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "tank_diameter",
+          "description": "Inside diameter of the tank, for the mean velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T_{k}"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid in the tank, for the turnover time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pumping_rate",
+          "description": "Flow through the impeller.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Speed of the blade tips.",
+          "unit": "m/s",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "bulk_velocity",
+          "description": "Pumping rate over the cross-section of the tank.",
+          "unit": "m/s",
+          "symbol": "v_b",
+          "symbol_latex": "v_{b}"
+        },
+        {
+          "name": "turnover_time",
+          "description": "Time in which the contents pass the impeller once.",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "turnovers",
+          "description": "Turnovers per minute.",
+          "unit": "1/min",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = N_Q·N·D³",
+          "latex": "Q = N_Q\\, N D^3"
+        },
+        {
+          "text": "u_t = π·N·D",
+          "latex": "u_t = \\pi N D"
+        },
+        {
+          "text": "v_b = 4·Q/(π·T_k²)",
+          "latex": "v_b = \\frac{4\\, Q}{\\pi\\, T_k^2}"
+        },
+        {
+          "text": "t_c = V/Q, n_c = 1/t_c",
+          "latex": "t_c = \\frac{V}{Q}, \\quad n_c = \\frac{1}{t_c}"
+        }
+      ],
+      "assumptions": [
+        "Turbulent flow in a baffled tank, so that the flow number is constant."
+      ],
+      "limitations": [
+        "The liquid the jet drags along is not counted; the total circulation is larger.",
+        "One turnover does not mean mixed: blending takes several."
+      ],
+      "applicability_checks": [
+        {
+          "id": "impeller_fits",
+          "severity": "hard",
+          "description": "The impeller must be smaller than the tank",
+          "hint": "Check whether the two diameters were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Presentation on impeller power and flow by R. Grenville",
+          "license_status": "method_cited",
+          "publisher": "Institution of Chemical Engineers",
+          "url": "https://www.icheme.org/media/9459/richard-grenville.pdf",
+          "note": "Read for the definitions of power, torque and flow number, for Fl = 0.77·Po^0.33 of axial impellers and for Fl = 0.63 of Rushton turbines."
+        },
+        {
+          "title": "Mixing, agitation and agitator scale-up (study guide)",
+          "license_status": "method_cited",
+          "publisher": "OpenExamPrep",
+          "url": "https://open-exam-prep.com/study-guides/pe-chemical/advanced-fluid-dynamics/mixing-agitation-scaleup",
+          "note": "Read for the scale-up rules and its worked examples, which are used as verification cases."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-5001",
+        "mechanical/S-5011",
+        "mechanical/S-5006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-5004.yaml"
+      },
+      "name_zh": "搅拌桨的排量与循环时间",
+      "keywords": [
+        "impeller pumping rate",
+        "flow number",
+        "pumping number",
+        "turnover time tank",
+        "agitator tip speed",
+        "bulk velocity mixing",
+        "排量准数",
+        "搅拌循环量",
+        "叶端线速度",
+        "循环时间",
+        "翻罐次数",
+        "tank turnover",
+        "搅拌循环",
+        "桨叶排液量"
+      ],
+      "group": "mixing-agitators",
+      "slug": "s-5004-impeller-pumping-rate",
+      "guidance": "Use this to compare impellers by the flow they move and to estimate how often the contents pass the impeller. The power for that flow is in mechanical/S-5001.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-5004-V1"
+    },
+    {
+      "id": "mechanical/S-5006",
+      "name": "Agitator speed that just suspends solids (Zwietering)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lowest impeller speed at which no particle rests on the bottom of a stirred tank for more than a second or two, by the correlation of Zwietering. With the power at that speed and the check of a chosen speed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "suspension_constant",
+          "description": "Constant S of the impeller and its position; typical values are 5 to 7. Take it from the maker or a chart for your impeller, its size and its height above the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 2.0,
+            "soft_max": 15.0,
+            "unit": "1",
+            "reason": "typical values are 5 to 7"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "impeller_diameter",
+          "description": "Diameter of the impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the solid particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "solid_density",
+          "description": "Density of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "solids_ratio",
+          "description": "Mass of solids over mass of liquid, for example 0.1 for 10 kg in 100 kg of liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "the correlation is used for moderate loads of solids"
+          },
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "power_number",
+          "description": "Power number of the impeller, for the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "speed",
+          "description": "Chosen speed, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "just_suspended_speed",
+          "description": "Lowest speed that keeps all solids moving.",
+          "unit": "rpm",
+          "symbol": "N_js",
+          "symbol_latex": "N_{js}"
+        },
+        {
+          "name": "tip_speed",
+          "description": "Speed of the blade tips at that speed.",
+          "unit": "m/s",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "power",
+          "description": "Power at that speed.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Chosen speed over the lowest speed.",
+          "unit": "1",
+          "symbol": "x_N",
+          "symbol_latex": "x_{N}"
+        },
+        {
+          "name": "slurry_density",
+          "description": "Density of the slurry.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_m",
+          "symbol_latex": "\\rho_m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the liquid.",
+          "unit": "mm**2/s",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_js = S·ν^0.1·d_p^0.2·[g·(ρ_s − ρ_l)/ρ_l]^0.45·(100·x_s)^0.13/D^0.85 (SI units, 1/s)",
+          "latex": "N_{js} = S\\, \\frac{\\nu^{0.1}\\, d_p^{0.2}}{D^{0.85}} \\left[ \\frac{g (\\rho_s - \\rho_l)}{\\rho_l} \\right]^{0.45} (100\\, x_s)^{0.13}"
+        },
+        {
+          "text": "ν = μ/ρ_l",
+          "latex": "\\nu = \\frac{\\mu}{\\rho_l}"
+        },
+        {
+          "text": "u_t = π·N_js·D",
+          "latex": "u_t = \\pi N_{js} D"
+        },
+        {
+          "text": "ρ_m = (1 + x_s)/(1/ρ_l + x_s/ρ_s)",
+          "latex": "\\rho_m = \\frac{1 + x_s}{1 / \\rho_l + x_s / \\rho_s}"
+        },
+        {
+          "text": "P = N_p·ρ_m·N_js³·D⁵",
+          "latex": "P = N_p\\, \\rho_m\\, N_{js}^3 D^5"
+        },
+        {
+          "text": "x_N = N/N_js",
+          "latex": "x_N = \\frac{N}{N_{js}}"
+        }
+      ],
+      "assumptions": [
+        "Baffled tank with turbulent flow; particles of about one size that settle freely."
+      ],
+      "limitations": [
+        "The result is no better than the constant S, which changes with impeller type, size and height above the bottom.",
+        "Just suspended is not evenly mixed: an even slurry needs a higher speed.",
+        "Treat it as a first estimate and confirm it with a test."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Just-suspended speed after Zwietering (1958), as restated in later open papers and reports",
+          "license_status": "method_cited",
+          "publisher": "Savannah River Site (sti.srs.gov, tr2004153); University of Alberta (mixed slurries with A310 impellers)",
+          "url": "https://sti.srs.gov/fulltext/tr2004153/tr2004153.pdf",
+          "note": "Both were read for the exponents. X as mass of solids per 100 mass of liquid follows the Alberta paper (https://sites.ualberta.ca/~jos/pbl/ces79p163pdf). The report gives 5 to 7 as typical values of S. The paper of 1958 was not read."
+        },
+        {
+          "title": "Savannah River Site report on tank mixing (tr2004153), equation 2 and table 1",
+          "license_status": "method_cited",
+          "publisher": "Savannah River Site",
+          "url": "https://sti.srs.gov/fulltext/tr2004153/tr2004153.pdf",
+          "note": "Read for the definition of the power number and its turbulent values: fluid foil 0.3, propeller 0.6, pitched blade turbine 1.27, flat blade impeller 4.0, flat blade disc impeller 5.0."
+        }
+      ],
+      "related": [
+        "mechanical/S-5001",
+        "mechanical/S-5011",
+        "mechanical/P-327"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-5006.yaml"
+      },
+      "name_zh": "固体刚好悬浮的搅拌转速（Zwietering）",
+      "keywords": [
+        "just suspended speed",
+        "Zwietering",
+        "solids suspension",
+        "off-bottom suspension",
+        "Njs",
+        "slurry agitator speed",
+        "固体悬浮",
+        "临界悬浮转速",
+        "悬浮转速",
+        "搅拌悬浮颗粒",
+        "完全离底悬浮",
+        "solids lying on the bottom",
+        "罐底沉积",
+        "浆料搅拌"
+      ],
+      "group": "mixing-agitators",
+      "slug": "s-5006-just-suspended-speed",
+      "guidance": "Use this for slurry tanks, crystallizers and dissolving tanks where nothing may lie on the bottom. The speed depends little on the amount and size of the solids and strongly on the impeller diameter. To take a test result to a larger tank use mechanical/S-5011.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-5006-V1"
+    },
+    {
+      "id": "mechanical/S-5011",
+      "name": "Scale-up of a stirred tank: speed and power",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed of a geometrically similar agitator of another size that keeps one quantity the same: power per volume, tip speed, blend time, Reynolds number or solids suspension. Shows how all the others change.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "impeller_diameter_1",
+          "description": "Impeller diameter of the known tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "impeller_diameter_2",
+          "description": "Impeller diameter of the new tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "speed_1",
+          "description": "Speed in the known tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_{1}"
+        },
+        {
+          "name": "criterion",
+          "description": "What stays the same: power per volume, tip speed, blend time (equal speed), Reynolds number, or the just suspended state of solids.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "power_per_volume",
+            "tip_speed",
+            "blend_time",
+            "reynolds",
+            "solids_suspension"
+          ],
+          "default": {
+            "value": "power_per_volume",
+            "reason": "the most common rule for turbulent blending and dispersion"
+          }
+        },
+        {
+          "name": "power_1",
+          "description": "Power in the known tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_1",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speed_2",
+          "description": "Speed in the new tank.",
+          "unit": "rpm",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        },
+        {
+          "name": "power_2",
+          "description": "Power in the new tank.",
+          "unit": "kW",
+          "symbol": "P_2",
+          "symbol_latex": "P_2"
+        },
+        {
+          "name": "scale_factor",
+          "description": "Scale of the lengths.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "volume_ratio",
+          "description": "Volume, new over known.",
+          "unit": "1",
+          "symbol": "r_V",
+          "symbol_latex": "r_{V}"
+        },
+        {
+          "name": "power_ratio",
+          "description": "Power, new over known.",
+          "unit": "1",
+          "symbol": "r_P",
+          "symbol_latex": "r_{P}"
+        },
+        {
+          "name": "specific_power_ratio",
+          "description": "Power per volume, new over known.",
+          "unit": "1",
+          "symbol": "r_PV",
+          "symbol_latex": "r_{PV}"
+        },
+        {
+          "name": "tip_speed_ratio",
+          "description": "Tip speed, new over known.",
+          "unit": "1",
+          "symbol": "r_u",
+          "symbol_latex": "r_{u}"
+        },
+        {
+          "name": "reynolds_ratio",
+          "description": "Reynolds number, new over known.",
+          "unit": "1",
+          "symbol": "r_Re",
+          "symbol_latex": "r_{Re}"
+        },
+        {
+          "name": "blend_time_ratio",
+          "description": "Blend time, new over known.",
+          "unit": "1",
+          "symbol": "r_t",
+          "symbol_latex": "r_{t}"
+        },
+        {
+          "name": "torque_ratio",
+          "description": "Torque, new over known.",
+          "unit": "1",
+          "symbol": "r_T",
+          "symbol_latex": "r_{T}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s = D_2/D_1, N_2 = N_1·s^(−x)",
+          "latex": "s = \\frac{D_2}{D_1}, \\quad N_2 = N_1\\, s^{-x}"
+        },
+        {
+          "text": "x = 2/3 for equal power per volume, 1 for equal tip speed, 0 for equal blend time",
+          "latex": "x = \\tfrac{2}{3}\\ (P/V), \\ 1\\ (\\text{tip speed}), \\ 0\\ (\\text{blend time})"
+        },
+        {
+          "text": "x = 2 for equal Reynolds number, 0.85 for just suspended solids",
+          "latex": "x = 2\\ (Re), \\ 0.85\\ (\\text{solids just suspended})"
+        },
+        {
+          "text": "r_V = s³, r_P = (N_2/N_1)³·s⁵, r_PV = r_P/s³",
+          "latex": "r_V = s^3, \\quad r_P = \\left( \\frac{N_2}{N_1} \\right)^3 s^5, \\quad r_{PV} = \\frac{r_P}{s^3}"
+        },
+        {
+          "text": "r_u = (N_2/N_1)·s, r_Re = (N_2/N_1)·s²",
+          "latex": "r_u = \\frac{N_2}{N_1}\\, s, \\quad r_{Re} = \\frac{N_2}{N_1}\\, s^2"
+        },
+        {
+          "text": "r_t = N_1/N_2, r_T = (N_2/N_1)²·s⁵",
+          "latex": "r_t = \\frac{N_1}{N_2}, \\quad r_T = \\left( \\frac{N_2}{N_1} \\right)^2 s^5"
+        },
+        {
+          "text": "P_2 = P_1·r_P",
+          "latex": "P_2 = P_1\\, r_P"
+        }
+      ],
+      "assumptions": [
+        "All lengths grow by the same factor, the liquid is the same and the flow is turbulent in both tanks, so that the power number and N·t of blending are constant."
+      ],
+      "limitations": [
+        "Only one quantity can stay the same; the wall area per volume and with it the heat transfer always fall.",
+        "Equal power per volume lengthens the blend time in the large tank."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mixing, agitation and agitator scale-up (study guide)",
+          "license_status": "method_cited",
+          "publisher": "OpenExamPrep",
+          "url": "https://open-exam-prep.com/study-guides/pe-chemical/advanced-fluid-dynamics/mixing-agitation-scaleup",
+          "note": "Read for the scale-up rules and its worked examples, which are used as verification cases."
+        },
+        {
+          "title": "Just-suspended speed after Zwietering (1958), as restated in later open papers and reports",
+          "license_status": "method_cited",
+          "publisher": "Savannah River Site (sti.srs.gov, tr2004153); University of Alberta (mixed slurries with A310 impellers)",
+          "url": "https://sti.srs.gov/fulltext/tr2004153/tr2004153.pdf",
+          "note": "Both were read for the exponents. X as mass of solids per 100 mass of liquid follows the Alberta paper (https://sites.ualberta.ca/~jos/pbl/ces79p163pdf). The report gives 5 to 7 as typical values of S. The paper of 1958 was not read."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-5001",
+        "mechanical/S-5004",
+        "mechanical/S-5006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-5011.yaml"
+      },
+      "name_zh": "搅拌槽几何相似放大",
+      "keywords": [
+        "agitator scale-up",
+        "mixing scale-up",
+        "constant power per volume",
+        "constant tip speed",
+        "pilot to plant mixer",
+        "similar tanks",
+        "搅拌放大",
+        "等功率放大",
+        "等叶端速度",
+        "中试放大",
+        "几何相似",
+        "pilot plant to production mixer",
+        "小试放大",
+        "生产釜转速"
+      ],
+      "group": "mixing-agitators",
+      "slug": "s-5011-stirred-tank-scale",
+      "guidance": "Use this to take a result from a pilot tank to the plant. Pick the quantity that matters for your process, then look at what the others do: equal blend time, for example, soon asks for a power no one can install.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-5011-V1"
+    },
+    {
+      "id": "mechanical/S-6001",
+      "name": "Cyclone cut size and collection efficiency (Lapple)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Particle size that a gas cyclone catches with 50 % efficiency, and the efficiency for a particle size of your choice, by the method of Lapple. Proportions default to the Lapple standard cyclone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow through the cyclone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "body_diameter",
+          "description": "Inside diameter of the cylindrical body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "particle_density",
+          "description": "Density of the particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_p"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas (air at 20 °C: 0.018 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "particle_diameter",
+          "description": "Particle size to get the efficiency for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "inlet_height_ratio",
+          "description": "Height of the inlet over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inlet_width_ratio",
+          "description": "Width of the inlet over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "body_length_ratio",
+          "description": "Length of the cylindrical body over its diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "cone_length_ratio",
+          "description": "Length of the cone over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "effective_turns",
+          "description": "Turns of the gas in the outer vortex, if known from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cut_diameter",
+          "description": "Particle size caught with 50 % efficiency.",
+          "unit": "um",
+          "symbol": "d_50",
+          "symbol_latex": "d_{50}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Share of particles of the given size that is caught.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Gas velocity in the inlet.",
+          "unit": "m/s",
+          "symbol": "v_i",
+          "symbol_latex": "v_{i}"
+        },
+        {
+          "name": "turns",
+          "description": "Effective turns used.",
+          "unit": "1",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_i = Q/(a·b·D²)",
+          "latex": "v_i = \\frac{Q}{a\\, b\\, D^2}"
+        },
+        {
+          "text": "N_e = (x_b + x_c/2)/a, or N_e = N_t",
+          "latex": "N_e = \\frac{x_b + x_c / 2}{a} \\ \\text{or} \\ N_e = N_t"
+        },
+        {
+          "text": "d_50 = √[9·μ·b·D/(2·π·N_e·v_i·(ρ_p − ρ_g))]",
+          "latex": "d_{50} = \\sqrt{\\frac{9\\, \\mu\\, b\\, D}{2 \\pi N_e\\, v_i (\\rho_p - \\rho_g)}}"
+        },
+        {
+          "text": "η = 1/[1 + (d_50/d_p)²]",
+          "latex": "\\eta = \\frac{1}{1 + (d_{50} / d_p)^2}"
+        }
+      ],
+      "assumptions": [
+        "Tangential inlet, gas out at the top, low dust load, round particles that follow Stokes' law."
+      ],
+      "limitations": [
+        "A simple method for a first size. Tests on real cyclones can differ by a good part of the cut size.",
+        "Air leaking in at the dust outlet ruins the efficiency.",
+        "For a dust with a size distribution add up the efficiency of each size class times its mass share."
+      ],
+      "applicability_checks": [
+        {
+          "id": "particle_denser",
+          "severity": "hard",
+          "description": "The particles must be denser than the gas",
+          "hint": "Check whether the two densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cyclones (lecture slides on the Lapple method)",
+          "license_status": "method_cited",
+          "publisher": "SlideShare",
+          "url": "https://www.slideshare.net/slideshow/cyclones-47222507/47222507",
+          "note": "Read for the effective turns, the cut diameter, the grade efficiency, the proportions of standard cyclones and the worked example (D = 1 m, 150 m³/min, cut diameter 5.79 µm)."
+        },
+        {
+          "title": "Cyclone design after Leith and Licht, with the table of standard proportions",
+          "license_status": "method_cited",
+          "publisher": "PowderProcess.net",
+          "url": "https://powderprocess.net/Equipments%20html/Cyclone_Design_Leith_Licht.html",
+          "note": "Read for the proportions of standard cyclones and for the pressure drop with 16·a·b/D_e² inlet velocity heads."
+        },
+        {
+          "title": "Velocity effects on operating parameters of series cyclones",
+          "license_status": "method_cited",
+          "publisher": "M. N. Gillum and S. E. Hughs, US Department of Agriculture; Transactions of the ASAE",
+          "year": 1983,
+          "url": "https://gaftp.epa.gov/ap42/ch09/s07/reference/bref11_c09s07_ch2_1996.pdf",
+          "note": "Read for the inlet velocity of 15.2 m/s, called the industry standard. The lecture slides use 20 m/s."
+        }
+      ],
+      "related": [
+        "mechanical/S-6002",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-6001.yaml"
+      },
+      "name_zh": "旋风分离器的切割粒径与效率（Lapple）",
+      "keywords": [
+        "cyclone separator",
+        "cyclone cut diameter",
+        "d50 cyclone",
+        "Lapple",
+        "cyclone efficiency",
+        "dust collector cyclone",
+        "旋风分离器",
+        "切割粒径",
+        "旋风除尘器",
+        "分级效率",
+        "除尘效率",
+        "cyclone catches dust",
+        "旋风除尘",
+        "除尘粒径"
+      ],
+      "group": "cyclones",
+      "slug": "s-6001-cyclone-cut-size",
+      "guidance": "Use this for a first size of a dust cyclone. A smaller body or several small cyclones side by side catch finer dust, at a higher pressure loss: check it with mechanical/S-6002. Guaranteed efficiencies come from the maker.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-6001-V1"
+    },
+    {
+      "id": "mechanical/S-6002",
+      "name": "Cyclone pressure loss (Shepherd-Lapple)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure that a gas cyclone takes, as a number of inlet velocity heads that follows from the inlet and outlet proportions, and the fan power it costs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow through the cyclone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "body_diameter",
+          "description": "Inside diameter of the cylindrical body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "inlet_height_ratio",
+          "description": "Height of the inlet over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inlet_width_ratio",
+          "description": "Width of the inlet over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "outlet_ratio",
+          "description": "Diameter of the gas outlet over the body diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Lapple standard cyclone",
+            "unit": "1"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "inlet_constant",
+          "description": "Constant of the inlet shape.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 16.0,
+            "reason": "tangential inlet",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{c}"
+        },
+        {
+          "name": "fan_efficiency",
+          "description": "Efficiency of fan and motor together. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "ordinary fan with its motor",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_loss",
+          "description": "Pressure loss of the cyclone.",
+          "unit": "Pa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "velocity_heads",
+          "description": "Pressure loss in inlet velocity heads.",
+          "unit": "1",
+          "symbol": "N_H",
+          "symbol_latex": "N_{H}"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Gas velocity in the inlet.",
+          "unit": "m/s",
+          "symbol": "v_i",
+          "symbol_latex": "v_{i}"
+        },
+        {
+          "name": "fan_power",
+          "description": "Fan power for this pressure loss.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_i = Q/(a·b·D²)",
+          "latex": "v_i = \\frac{Q}{a\\, b\\, D^2}"
+        },
+        {
+          "text": "N_H = K_c·a·b/e²",
+          "latex": "N_H = K_c\\, \\frac{a\\, b}{e^2}"
+        },
+        {
+          "text": "Δp = N_H·ρ_g·v_i²/2",
+          "latex": "\\Delta p = N_H\\, \\frac{\\rho_g\\, v_i^2}{2}"
+        },
+        {
+          "text": "P = Δp·Q/η_f",
+          "latex": "P = \\frac{\\Delta p\\, Q}{\\eta_f}"
+        }
+      ],
+      "assumptions": [
+        "Tangential inlet; clean gas or a low dust load."
+      ],
+      "limitations": [
+        "In a review of 98 cyclone designs this formula was within 30 % of the measured value in 45 % of the cases: allow a margin.",
+        "The length of body and cone has no influence in this formula, though it has some in reality."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cyclone design after Leith and Licht, with the table of standard proportions",
+          "license_status": "method_cited",
+          "publisher": "PowderProcess.net",
+          "url": "https://powderprocess.net/Equipments%20html/Cyclone_Design_Leith_Licht.html",
+          "note": "Read for the proportions of standard cyclones and for the pressure drop with 16·a·b/D_e² inlet velocity heads."
+        },
+        {
+          "title": "Cyclone performance and optimization, twelfth quarterly report (DOE/PC/79922-T5)",
+          "license_status": "method_cited",
+          "publisher": "US Department of Energy",
+          "year": 1990,
+          "section": "Tables 3 and 4: pressure drop models compared with tests on 98 cyclone designs",
+          "url": "https://www.osti.gov/servlets/purl/6273743",
+          "note": "Read for the scatter of the Shepherd-Lapple model."
+        },
+        {
+          "title": "Velocity effects on operating parameters of series cyclones",
+          "license_status": "method_cited",
+          "publisher": "M. N. Gillum and S. E. Hughs, US Department of Agriculture; Transactions of the ASAE",
+          "year": 1983,
+          "url": "https://gaftp.epa.gov/ap42/ch09/s07/reference/bref11_c09s07_ch2_1996.pdf",
+          "note": "Read for the inlet velocity of 15.2 m/s, called the industry standard. The lecture slides use 20 m/s."
+        }
+      ],
+      "related": [
+        "mechanical/S-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-6002.yaml"
+      },
+      "name_zh": "旋风分离器的阻力（Shepherd-Lapple）",
+      "keywords": [
+        "cyclone pressure loss",
+        "Shepherd-Lapple",
+        "inlet velocity heads",
+        "cyclone resistance",
+        "fan power cyclone",
+        "旋风分离器压降",
+        "旋风除尘器阻力",
+        "旋风阻力系数",
+        "dust cyclone fan",
+        "pressure a cyclone takes",
+        "旋风阻力",
+        "除尘器阻力"
+      ],
+      "group": "cyclones",
+      "slug": "s-6002-cyclone-pressure-loss",
+      "guidance": "Use this together with mechanical/S-6001 to weigh efficiency against fan power. The loss grows with the square of the flow and falls with the fourth power of the body size.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-6002-V1"
+    },
+    {
+      "id": "mechanical/S-6301",
+      "name": "Pressure loss through a fixed bed of particles (Ergun)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure loss of a gas or liquid that flows through a packed bed of catalyst, sand, adsorbent or filter medium, by the Ergun equation. With the share of friction, the time in the bed, and whether upward flow would lift it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "superficial_velocity",
+          "description": "Flow over the empty cross-section of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "bed_length",
+          "description": "Depth of the bed in the direction of flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "particle_diameter",
+          "description": "Diameter of the particles, or of the ball of equal volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Free volume over bed volume; about 0.4 for balls poured in.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "soft_min": 0.3,
+            "soft_max": 0.6,
+            "unit": "1",
+            "reason": "beds of poured particles have 0.35 to 0.5"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "density",
+          "description": "Density of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "sphericity",
+          "description": "Surface of the ball of equal volume over the surface of the particle. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "round particles",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "particle_density",
+          "description": "Density of the particles, to check whether upward flow lifts the bed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_loss",
+          "description": "Pressure loss over the bed.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "gradient",
+          "description": "Pressure loss per metre of bed.",
+          "unit": "kPa/m",
+          "symbol": "G_p",
+          "symbol_latex": "G_{p}"
+        },
+        {
+          "name": "viscous_share",
+          "description": "Share of the viscous term.",
+          "unit": "1",
+          "symbol": "x_μ",
+          "symbol_latex": "x_{\\mu}"
+        },
+        {
+          "name": "bed_reynolds",
+          "description": "Reynolds number of the bed.",
+          "unit": "1",
+          "symbol": "Re_b",
+          "symbol_latex": "Re_b"
+        },
+        {
+          "name": "contact_time",
+          "description": "Time of the fluid in the voids.",
+          "unit": "s",
+          "symbol": "t_v",
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "lift_ratio",
+          "description": "Pressure loss over the weight of the bed in the fluid; 1 lifts it.",
+          "unit": "1",
+          "symbol": "x_l",
+          "symbol_latex": "x_{l}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp/L = 150·μ·(1 − ε)²·u/(ε³·(φ·d)²) + 1.75·(1 − ε)·ρ·u²/(ε³·φ·d)",
+          "latex": "\\frac{\\Delta p}{L} = \\frac{150\\, \\mu (1 - \\varepsilon)^2 u}{\\varepsilon^3 (\\varphi d)^2} + \\frac{1.75\\, (1 - \\varepsilon)\\, \\rho\\, u^2}{\\varepsilon^3 \\varphi d}"
+        },
+        {
+          "text": "G_p = Δp/L",
+          "latex": "G_p = \\frac{\\Delta p}{L}"
+        },
+        {
+          "text": "Re_b = ρ·u·φ·d/[μ·(1 − ε)]",
+          "latex": "Re_b = \\frac{\\rho\\, u\\, \\varphi d}{\\mu (1 - \\varepsilon)}"
+        },
+        {
+          "text": "x_μ: first term over the sum",
+          "latex": "x_\\mu = \\frac{150\\, \\mu (1 - \\varepsilon)^2 u}{\\varepsilon^3 (\\varphi d)^2\\, G_p}"
+        },
+        {
+          "text": "t_v = ε·L/u",
+          "latex": "t_v = \\frac{\\varepsilon L}{u}"
+        },
+        {
+          "text": "x_l = G_p/[(1 − ε)·(ρ_p − ρ)·g]",
+          "latex": "x_l = \\frac{G_p}{(1 - \\varepsilon)(\\rho_p - \\rho)\\, g}"
+        }
+      ],
+      "assumptions": [
+        "Even bed, constant fluid density, vessel much wider than the particles."
+      ],
+      "limitations": [
+        "If a gas loses more than about a tenth of its absolute pressure, calculate in layers.",
+        "The void fraction acts with its third power: a small error matters. Dust and broken particles raise the loss with time.",
+        "Grids, supports and layers of balls add their own loss."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Ergun (1952) equation, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.packed_bed, function Ergun",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, whose example is used as a cross-check. The paper of 1952 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/S-6302",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-6301.yaml"
+      },
+      "name_zh": "固定床压降（Ergun 公式）",
+      "keywords": [
+        "Ergun equation",
+        "packed bed",
+        "fixed bed pressure loss",
+        "catalyst bed",
+        "adsorber bed",
+        "sand filter bed",
+        "porous bed flow",
+        "固定床压降",
+        "厄贡方程",
+        "填充床",
+        "催化剂床层",
+        "吸附床阻力",
+        "adsorber tower resistance",
+        "吸附塔阻力",
+        "填料层阻力"
+      ],
+      "group": "particle-beds",
+      "slug": "s-6301-fixed-bed-ergun",
+      "guidance": "Use this for catalyst beds, adsorbers, driers and sand filters. For upward flow give the particle density and see whether the bed stays at rest. The velocity at which it floats is in mechanical/S-6302.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-6301-V1"
+    },
+    {
+      "id": "mechanical/S-6302",
+      "name": "Minimum fluidization velocity (Wen and Yu)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity at which a bed of particles starts to float in an upward gas or liquid flow, by the correlation of Wen and Yu, and the velocity that blows single particles out. With the pressure loss of the fluidized bed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "particle_diameter",
+          "description": "Mean diameter of the particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "particle_density",
+          "description": "Density of the particles, with their closed pores.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_p"
+        },
+        {
+          "name": "fluid_density",
+          "description": "Density of the gas or liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "fluid_viscosity",
+          "description": "Dynamic viscosity of the gas or liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "bed_height",
+          "description": "Height of the bed when it just floats, for the pressure loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Free volume over bed volume when it just floats.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.45,
+            "reason": "usual for round particles",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "velocity",
+          "description": "Chosen velocity over the empty cross-section, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_velocity",
+          "description": "Velocity over the empty cross-section that just lifts the bed.",
+          "unit": "m/s",
+          "symbol": "u_mf",
+          "symbol_latex": "u_{\\mathrm{mf}}"
+        },
+        {
+          "name": "terminal_velocity",
+          "description": "Velocity that carries single particles away.",
+          "unit": "m/s",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "velocity_window",
+          "description": "Terminal velocity over the minimum velocity.",
+          "unit": "1",
+          "symbol": "x_w",
+          "symbol_latex": "x_{w}"
+        },
+        {
+          "name": "bed_pressure_loss",
+          "description": "Pressure loss of the floating bed.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "fluidization_number",
+          "description": "Chosen velocity over the minimum velocity.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "archimedes",
+          "description": "Archimedes number.",
+          "unit": "1",
+          "symbol": "Ar",
+          "symbol_latex": "Ar"
+        },
+        {
+          "name": "minimum_reynolds",
+          "description": "Reynolds number at the minimum velocity.",
+          "unit": "1",
+          "symbol": "Re_mf",
+          "symbol_latex": "Re_{mf}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Ar = ρ·(ρ_p − ρ)·g·d³/μ²",
+          "latex": "Ar = \\frac{\\rho (\\rho_p - \\rho)\\, g\\, d^3}{\\mu^2}"
+        },
+        {
+          "text": "Re_mf = √(33.7² + 0.0408·Ar) − 33.7",
+          "latex": "Re_{mf} = \\sqrt{33.7^2 + 0.0408\\, Ar} - 33.7"
+        },
+        {
+          "text": "u_mf = Re_mf·μ/(ρ·d)",
+          "latex": "u_{mf} = \\frac{Re_{mf}\\, \\mu}{\\rho\\, d}"
+        },
+        {
+          "text": "u_t: terminal velocity as in mechanical/S-1001, x_w = u_t/u_mf",
+          "latex": "x_w = \\frac{u_t}{u_{mf}}"
+        },
+        {
+          "text": "Δp = (1 − ε)·(ρ_p − ρ)·g·H",
+          "latex": "\\Delta p = (1 - \\varepsilon)(\\rho_p - \\rho)\\, g\\, H"
+        },
+        {
+          "text": "n_f = u/u_mf",
+          "latex": "n_f = \\frac{u}{u_{mf}}"
+        }
+      ],
+      "assumptions": [
+        "Particles of about one size and nearly round, in an even flow."
+      ],
+      "limitations": [
+        "Measured velocities of one test series were 7 to 13 % below this correlation; it can be off by more for odd shapes and wide size ranges.",
+        "Very fine, sticky powders do not fluidize evenly at all."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Determination and correlation of hydrodynamic variables in a three-phase fluidized bed (ORNL/MIT-219)",
+          "license_status": "method_cited",
+          "publisher": "Oak Ridge National Laboratory",
+          "year": 1975,
+          "section": "Equation 10, after Wen and Yu (1966)",
+          "url": "https://www.osti.gov/servlets/purl/7358606",
+          "note": "Read for the constants 33.7 and 0.0408."
+        },
+        {
+          "title": "Minimum fluidization velocity of lightweight aggregate, measured and calculated",
+          "license_status": "method_cited",
+          "publisher": "Annals of Faculty Engineering Hunedoara",
+          "year": 2015,
+          "section": "Tables 1 to 3",
+          "url": "https://annals.fih.upt.ro/pdf-full/2015/ANNALS-2015-1-38.pdf",
+          "note": "Read for measured velocities and those after Wen and Yu; the measured ones are 7 to 13 % lower."
+        },
+        {
+          "title": "Clift and Gauvin (1970) drag coefficient of a smooth sphere, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.drag, function Clift_Gauvin",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which gives a range up to a Reynolds number of 200,000. The original paper was not read. The same documentation quotes example 7-1 of the GPSA handbook, used as a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/S-6301",
+        "mechanical/S-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-6302.yaml"
+      },
+      "name_zh": "最小流化速度（Wen-Yu）",
+      "keywords": [
+        "fluidized bed",
+        "minimum fluidization velocity",
+        "Umf",
+        "Wen and Yu",
+        "Archimedes number",
+        "incipient fluidization",
+        "entrainment velocity bed",
+        "流化床",
+        "最小流化速度",
+        "临界流化速度",
+        "流化数",
+        "带出速度",
+        "backwash sand filter velocity",
+        "沸腾床",
+        "沙床流化",
+        "开始流化",
+        "滤池反洗"
+      ],
+      "group": "particle-beds",
+      "slug": "s-6302-minimum-fluidization-velocity",
+      "guidance": "Use this for the first design of a fluidized bed or for the backwash of a filter. Work between the minimum and the terminal velocity, often a few times the minimum. Confirm the minimum with a test on the real powder.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-6302-V1"
+    },
+    {
+      "id": "mechanical/S-7001",
+      "name": "Surge drum volume from a flow schedule",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume that a surge or buffer vessel needs so that it neither overflows nor runs empty while inflow and outflow differ. The schedule lists periods with their flows; one row is enough for a single upset.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "schedule",
+          "description": "Periods in order, each with its duration and the flows in and out.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "duration",
+              "description": "Length of the period.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "min",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "min"
+              },
+              "symbol_latex": "t_i"
+            },
+            {
+              "name": "inflow",
+              "description": "Flow into the vessel.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_in",
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/h"
+              },
+              "symbol_latex": "Q_{in}"
+            },
+            {
+              "name": "outflow",
+              "description": "Flow out of the vessel.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_out",
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/h"
+              },
+              "symbol_latex": "Q_{out}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "working_share",
+          "description": "Share of the vessel between the low and the high level. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "room for the alarms and trips below and above",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "working_volume",
+          "description": "Volume between the low and the high level.",
+          "unit": "m**3",
+          "symbol": "V_w",
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "vessel_volume",
+          "description": "Volume of the whole vessel.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "start_volume",
+          "description": "Working volume that must be there at the start.",
+          "unit": "m**3",
+          "symbol": "V_0",
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "net_change",
+          "description": "Change of the contents over the whole schedule.",
+          "unit": "m**3",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "schedule_time",
+          "description": "Length of the schedule.",
+          "unit": "min",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "surge_time",
+          "description": "Working volume over the mean inflow.",
+          "unit": "min",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_i = V_{i−1} + (Q_in − Q_out)·t_i, V before the first period = 0",
+          "latex": "V_i = V_{i-1} + (Q_{in,i} - Q_{out,i})\\, t_i"
+        },
+        {
+          "text": "V_w = max V_i − min V_i, with the start counted",
+          "latex": "V_w = \\max V_i - \\min V_i"
+        },
+        {
+          "text": "V = V_w/x_w, V_0 = −min V_i",
+          "latex": "V = \\frac{V_w}{x_w}, \\quad V_0 = -\\min V_i"
+        },
+        {
+          "text": "ΔV = V_n, t_s = Σ t_i",
+          "latex": "\\Delta V = V_n, \\quad t_s = \\sum t_i"
+        },
+        {
+          "text": "t_w = V_w·t_s/Σ(Q_in·t_i)",
+          "latex": "t_w = \\frac{V_w\\, t_s}{\\sum Q_{in,i}\\, t_i}"
+        }
+      ],
+      "assumptions": [
+        "The flows are constant within each period; the density does not change."
+      ],
+      "limitations": [
+        "The time an operator or a standby pump needs to react must be in the schedule.",
+        "The volume is for liquid; a surge vessel for gas follows from the pressure swing (mechanical/F-9303)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/S-1103",
+        "mechanical/P-331",
+        "mechanical/F-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/S-7001.yaml"
+      },
+      "name_zh": "按进出流量表定缓冲罐容积",
+      "keywords": [
+        "surge drum volume",
+        "buffer tank volume",
+        "surge capacity",
+        "equalization tank",
+        "flow fluctuation",
+        "batch to continuous",
+        "缓冲罐容积",
+        "调节池容积",
+        "进出流量波动",
+        "缓冲容量",
+        "中间罐",
+        "equalization volume",
+        "间歇反应釜 连续塔 缓冲",
+        "中间缓冲罐",
+        "调节池"
+      ],
+      "group": "surge-expansion-vessels",
+      "slug": "s-7001-surge-drum-volume",
+      "guidance": "Use this for drums between a batch and a continuous step, for equalization tanks and for upsets such as a pump that trips. List the worst day, not the mean one. If only a residence time is given use mechanical/S-1103.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-7001-V1"
+    },
+    {
+      "id": "mechanical/S-7002",
+      "name": "Closed expansion tank volume for hot water systems",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume of the closed expansion tank that takes up the growth of the water when a heating or cooling circuit warms up, without passing the pressure limit. For diaphragm tanks and for plain tanks with an air cushion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system_volume",
+          "description": "Water in the whole circuit when cold.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_s",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "fill_pressure",
+          "description": "Gauge pressure at the tank when cold; also the gas charge of a diaphragm tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "maximum_pressure",
+          "description": "Highest gauge pressure at the tank, a little below the safety valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature when the circuit is filled.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Highest mean temperature of the water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "expansion",
+          "description": "Volume gained over the cold volume, for glycol mixtures and other liquids. Replaces the value for water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.2,
+            "unit": "1",
+            "reason": "water gains about 4 % from 10 to 100 °C"
+          },
+          "symbol_latex": "e_{g}"
+        },
+        {
+          "name": "pipe_expansion",
+          "description": "Linear expansion coefficient of the pipes, to count their growth; 0 leaves it out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "um/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 30.0,
+            "unit": "um/(m*K)",
+            "reason": "steel has about 12, copper about 17"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "on the safe side",
+            "unit": "um/(m*K)"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "tank_type",
+          "description": "Tank with a diaphragm and charged to the fill pressure, or plain tank filled from atmospheric pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "diaphragm",
+            "air_cushion"
+          ],
+          "default": {
+            "value": "diaphragm",
+            "reason": "usual today"
+          }
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tank_volume",
+          "description": "Smallest total volume of the tank.",
+          "unit": "L",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "expansion_volume",
+          "description": "Water the tank has to take up.",
+          "unit": "L",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "net_expansion",
+          "description": "Expansion of the water less that of the pipes, over the cold volume.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "acceptance_share",
+          "description": "Share of the tank that can take up water.",
+          "unit": "1",
+          "symbol": "x_a",
+          "symbol_latex": "x_{a}"
+        },
+        {
+          "name": "tank_ratio",
+          "description": "Tank volume over system volume.",
+          "unit": "1",
+          "symbol": "x_t",
+          "symbol_latex": "x_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "e = ρ(t_1)/ρ(t_2) − 1 − 3·α·(t_2 − t_1), or e = e_g − 3·α·(t_2 − t_1)",
+          "latex": "e = \\frac{\\rho(t_1)}{\\rho(t_2)} - 1 - 3 \\alpha (t_2 - t_1) \\ \\text{or} \\ e = e_g - 3 \\alpha (t_2 - t_1)"
+        },
+        {
+          "text": "V_e = V_s·e",
+          "latex": "V_e = V_s\\, e"
+        },
+        {
+          "text": "x_a = 1 − (p_1 + p_a)/(p_2 + p_a) (diaphragm)",
+          "latex": "\\text{diaphragm:} \\ x_a = 1 - \\frac{p_1 + p_a}{p_2 + p_a}"
+        },
+        {
+          "text": "x_a = p_a/(p_1 + p_a) − p_a/(p_2 + p_a) (air cushion)",
+          "latex": "\\text{air cushion:} \\ x_a = \\frac{p_a}{p_1 + p_a} - \\frac{p_a}{p_2 + p_a}"
+        },
+        {
+          "text": "V_t = V_e/x_a, x_t = V_t/V_s",
+          "latex": "V_t = \\frac{V_e}{x_a}, \\quad x_t = \\frac{V_t}{V_s}"
+        }
+      ],
+      "assumptions": [
+        "The gas in the tank keeps its temperature (p·V constant).",
+        "The diaphragm tank is charged to the fill pressure before the water comes in, so it starts empty."
+      ],
+      "limitations": [
+        "Standards for heating systems ask for a water reserve in the cold tank and for margins to the safety valve; add them.",
+        "Above 100 °C the pressure must also keep the water from boiling at the highest point.",
+        "The diaphragm of the tank must be able to take up the expansion volume; see the data sheet."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "G. S. Kell, \"Density, thermal expansivity, and compressibility of liquid water from 0° to 150°C: correlations and tables for atmospheric pressure and saturation reviewed and expressed on 1968 temperature scale\", Journal of Chemical and Engineering Data, vol. 20, no. 1, pp. 97–105",
+          "license_status": "method_cited",
+          "year": 1975,
+          "note": "Density at 1 atm as a rational function of temperature. The coefficients were entered from the form in common use and checked against reference densities at 4, 20, 25 and 100 °C, not against the paper."
+        },
+        {
+          "title": "Expansion tank worksheet (Mathcad 11.2)",
+          "license_status": "method_cited",
+          "publisher": "PTC user community",
+          "url": "https://www.ptcusercommunity.com/sejnu66972/attachments/sejnu66972/PTCMathcad/176180/1/11.2%20Expansion%20Tank.pdf",
+          "note": "Its equations could not be read; its numbers for both kinds of tank are used as verification cases and agree with the relations derived here. The standards ASHRAE and EN 12828 were not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-122",
+        "mechanical/S-7001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-7002.yaml"
+      },
+      "name_zh": "热水系统闭式膨胀罐容积",
+      "keywords": [
+        "expansion tank",
+        "diaphragm expansion tank",
+        "compression tank",
+        "hydronic expansion",
+        "heating system expansion vessel",
+        "thermal expansion of water",
+        "膨胀罐",
+        "定压罐",
+        "隔膜式膨胀罐",
+        "闭式膨胀水箱",
+        "热水膨胀量",
+        "boiler expansion vessel",
+        "采暖膨胀罐",
+        "锅炉膨胀水箱"
+      ],
+      "group": "surge-expansion-vessels",
+      "slug": "s-7002-closed-expansion-tank",
+      "guidance": "Use this for heating, cooling and hot water circuits. A diaphragm tank is much smaller than a plain tank, because it starts empty at the fill pressure. For glycol mixtures give the expansion from the data sheet.",
+      "updated": "2026-12-22T14:56:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 493,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/493"
+            }
+          ]
+        }
+      ],
+      "featured_case": "S-7002-V1"
     },
     {
       "id": "mechanical/V-1001",
