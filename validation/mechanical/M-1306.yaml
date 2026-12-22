@@ -1,0 +1,184 @@
+calculation: mechanical/M-1306
+cases:
+- id: M-1306-P1
+  title: Shaft with three load levels, application example of NASA RP-1123
+  kind: published
+  source: 'NASA RP-1123, application example: SAE 1045, σ_f'' = 1227 MPa, corrected limit 125 MPa at 10⁶ cycles,
+    b = 0.165, 1/b = 6.05. Moments 2000, 1500 and 1000 N·m for 15 000, 35 000 and 50 000 cycles need d³ = 1.71 x
+    10⁻⁴ m³ for a safety factor of 2. The amplitudes are 32·M/(π·d³) = 119.1, 89.3 and 59.6 MPa, so the reserve
+    on stress must come back as 2. The report rounds the two exponents to 0.165 and 6.05, whose product is 0.998
+    instead of 1; that alone moves its d³ by 1.3 %, hence the wider tolerance.'
+  inputs:
+    spectrum:
+    - amplitude:
+        value: 119.13
+        unit: MPa
+      cycles: 15000
+    - amplitude:
+        value: 89.35
+        unit: MPa
+      cycles: 35000
+    - amplitude:
+        value: 59.57
+        unit: MPa
+      cycles: 50000
+    fatigue_limit:
+      value: 125
+      unit: MPa
+    strength_coefficient:
+      value: 1227
+      unit: MPa
+  expect:
+    results:
+      stress_reserve_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.015
+      slope:
+        value: 0.165
+        unit: '1'
+        rel_tol: 0.005
+      inverse_slope:
+        value: 6.05
+        unit: '1'
+        rel_tol: 0.005
+- id: M-1306-V1
+  title: Slope exponent 4, one level below the limit
+  kind: hand_calculation
+  source: σ_1 = 100 x (10⁶)^(1/4) = 3162.277660 MPa makes 1/b = 4. D = 0.1 x 2⁴ + 0.2 x 1.5⁴ + 1 x 0.5⁴ = 1.6 +
+    1.0125 + 0.0625 = 2.675; reserve 2.675^(−1/4) = 0.781932; σ_eq = (Σ n·σ⁴/Σ n)^(1/4) = 119.7692 MPa.
+  inputs:
+    spectrum:
+    - amplitude:
+        value: 200
+        unit: MPa
+      cycles: 100000.0
+    - amplitude:
+        value: 150
+        unit: MPa
+      cycles: 200000.0
+    - amplitude:
+        value: 50
+        unit: MPa
+      cycles: 1000000.0
+    fatigue_limit:
+      value: 100
+      unit: MPa
+    strength_coefficient:
+      value: 3162.27766017
+      unit: MPa
+  expect:
+    warnings:
+    - damage_above_one
+    results:
+      damage:
+        value: 2.675
+        unit: '1'
+        rel_tol: 1.0e-06
+      repeats_to_failure:
+        value: 0.373831776
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_reserve_factor:
+        value: 0.78193212
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 119.769189
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_damage_share:
+        value: 59.8130841
+        unit: percent
+        rel_tol: 1.0e-06
+      inverse_slope:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1306-V2
+  title: The same spectrum with a cut-off at the limit
+  kind: hand_calculation
+  source: 'The 50 MPa level does no damage: D = 1.6 + 1.0125 = 2.6125.'
+  inputs:
+    spectrum:
+    - amplitude:
+        value: 200
+        unit: MPa
+      cycles: 100000.0
+    - amplitude:
+        value: 150
+        unit: MPa
+      cycles: 200000.0
+    - amplitude:
+        value: 50
+        unit: MPa
+      cycles: 1000000.0
+    fatigue_limit:
+      value: 100
+      unit: MPa
+    strength_coefficient:
+      value: 3162.27766017
+      unit: MPa
+    below_limit: cut_off
+  expect:
+    warnings:
+    - damage_above_one
+    - cycles_ignored
+    results:
+      damage:
+        value: 2.6125
+        unit: '1'
+        rel_tol: 1.0e-06
+      repeats_to_failure:
+        value: 0.38277512
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1306-B1
+  title: Fatigue limit for exactly N_f cycles
+  kind: boundary
+  source: 'n = N_f at σ_a = σ_f uses up the life exactly: D = 1.'
+  inputs:
+    spectrum:
+    - amplitude:
+        value: 100
+        unit: MPa
+      cycles: 10000000.0
+    fatigue_limit:
+      value: 100
+      unit: MPa
+    strength_coefficient:
+      value: 900
+      unit: MPa
+    limit_cycles: 10000000.0
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_reserve_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1306-R1
+  title: Amplitude above the strength for one cycle
+  kind: reject
+  source: 950 MPa is above σ_1 = 900 MPa.
+  inputs:
+    spectrum:
+    - amplitude:
+        value: 950
+        unit: MPa
+      cycles: 1
+    fatigue_limit:
+      value: 100
+      unit: MPa
+    strength_coefficient:
+      value: 900
+      unit: MPa
+  expect_error: out_of_scope

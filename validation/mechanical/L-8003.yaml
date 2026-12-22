@@ -1,0 +1,69 @@
+calculation: mechanical/L-8003
+cases:
+- id: L-8003-V1
+  title: Intensity 8 (0.20g), frequent earthquake
+  kind: published
+  source: 'GB 55002 Table 4.2.2-1: 0.20g, frequent earthquake, αmax = 0.16.'
+  inputs:
+    design_acceleration: 0.20g
+    earthquake_level: frequent
+  expect:
+    no_warnings: true
+    results:
+      alpha_max:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8003-V2
+  title: Intensity 7 (0.15g), rare earthquake
+  kind: published
+  source: 'GB 55002 Table 4.2.2-1: 0.15g, rare earthquake, αmax = 0.72.'
+  inputs:
+    design_acceleration: 0.15g
+    earthquake_level: rare
+  expect:
+    results:
+      alpha_max:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8003-V3
+  title: Intensity 6, fortification earthquake
+  kind: published
+  source: 'GB 55002 Table 4.2.2-1: 0.05g, fortification earthquake, αmax = 0.12.'
+  inputs:
+    design_acceleration: 0.05g
+    earthquake_level: fortification
+  expect:
+    results:
+      alpha_max:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8003-B1
+  title: Default level is the frequent earthquake
+  kind: boundary
+  source: 'Without the level the frequent earthquake is used: 0.40g gives αmax = 0.32.'
+  inputs:
+    design_acceleration: 0.40g
+  expect:
+    results:
+      alpha_max:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      intensity:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8003-R1
+  title: Acceleration not in the table
+  kind: reject
+  source: 0.25g is not a design basic acceleration.
+  inputs:
+    design_acceleration: 0.25g
+  expect_error: invalid_value

@@ -189,16 +189,18 @@ def _convert(number: float, given, target) -> float:
     """Convert between units of the same dimension.
 
     Pint treats an angle as a pure number, so it reads "1500 1/min" or "25 Hz" as radians per time and
-    gives 239 rpm. A speed written that way means revolutions per time (1500 min⁻¹ = 25 Hz = 1500 rpm).
+    gives 239 rpm, and it reads 10 rad/s as 10 Hz. A speed in 1/min and every value in Hz counts whole
+    turns or cycles (1500 min⁻¹ = 25 Hz = 1500 rpm = 157.08 rad/s). Only 1/s next to rad/s stays
+    as it is, because angular frequencies are often written in 1/s.
     """
     ureg = get_ureg()
     if given.dimensionality == {"[time]": -1}:
-        angular = [any("radian" in name for name in ureg.get_base_units(unit)[1]._units) for unit in (given, target)]
-        turns = [any(name in _TURN_RATES for name in unit._units) for unit in (given, target)]
-        if turns[1] and not angular[0]:
-            number *= 2.0 * math.pi
-        elif turns[0] and not angular[1]:
-            number /= 2.0 * math.pi
+        radians = [any("radian" in name for name in ureg.get_base_units(unit)[1]._units) for unit in (given, target)]
+        cycles = [
+            any(name in _TURN_RATES or name.endswith("hertz") for name in unit._units) for unit in (given, target)
+        ]
+        if radians[0] != radians[1] and any(cycles):
+            number *= 2.0 * math.pi if radians[1] else 1.0 / (2.0 * math.pi)
     return float(ureg.Quantity(number, given).to(target).magnitude)
 
 

@@ -22,7 +22,10 @@ GB1503_G = Source(
     note="Read from the standard: table G.2, sketches 1, 2, 4, 5 and 6, with their thickness formulas, the "
     "limit on the jacket space and the weld throat of sketch 1. In the formula for the jacket space the "
     "standard prints a stress symbol it does not define; it is taken here as the allowable stress of the "
-    "closure material, which is our reading. The verification cases are separate arithmetic on these "
+    "closure material, which is our reading. The standard gives the formula as the allowed width of the jacket "
+    "space with R_j, the jacket inside radius, which itself contains the space; from version 1.1.0 the largest "
+    "space is found by solving the formula with R_j = R_s + j (rechecked on 2026-12-22 against sketch 5 of "
+    "table G.2, 2024 edition). The verification cases are separate arithmetic on these "
     "formulas; no published worked example was found to compare with. ASME VIII-1 appendix 9, which has "
     "comparable closure rules, was not read and is not covered. The standard's text is not reproduced here.",
 )
@@ -80,8 +83,13 @@ def _formula(v, ctx):
             t_j = _need(v, "jacket_shell_thickness", closure)
             r_j = r_s + j
             t_rc = RING_FACTOR * math.sqrt(p2 * r_s * j / (phi * s_c))
-            j_max = 2.0 * s_c * t_s**2 / (p2 * r_j) - (t_s + t_j) / 2.0
+            # j ≤ 2·[σ]·t_s²/(P_2·R_j) − (t_s + t_j)/2 with R_j = R_s + j: the largest j solves
+            # (j + c)·(R_s + j) = K, c = (t_s + t_j)/2, K = 2·[σ]·t_s²/P_2.
+            c_half, k_term = (t_s + t_j) / 2.0, 2.0 * s_c * t_s**2 / p2
+            b_term = r_s + c_half
+            j_max = (-b_term + math.sqrt(b_term**2 - 4.0 * (c_half * r_s - k_term))) / 2.0
             out["allowable_jacket_space"] = j_max
+            out["space_limit_at_design"] = k_term / r_j - c_half
             if j_max <= 0.0 or j > j_max * (1.0 + TOL):
                 ctx.warn(
                     "jacket_space_above_limit",
@@ -106,7 +114,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Jacket closure thickness (GB/T 150.3 annex G)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Required thickness of the closure that joins a full jacket to the inner vessel, to GB/T 150.3-2024 "
             "annex G table G.2: a radiused (flanged) closure, a knuckle closure and a flat ring closure, with "
@@ -201,9 +209,19 @@ register(
             Output("thickness_ratio", "Required over actual closure thickness; 1 or less passes.", "1", "t_rc/t_c"),
             Output(
                 "allowable_jacket_space",
-                "Largest jacket space the inner shell allows with a ring closure (types 2 to 5).",
+                "Largest jacket space the inner shell allows with a ring closure (types 2 to 5): the width at "
+                "which the standard's limit, evaluated with R_j = R_s + j, equals j. Independent of the "
+                "jacket_space entered.",
                 "mm",
                 "j_max",
+            ),
+            Output(
+                "space_limit_at_design",
+                "Right-hand side of the standard's limit evaluated at the jacket space entered; the jacket "
+                "space passes when it is not above this value (same verdict as j ≤ j_max).",
+                "mm",
+                "j_lim",
+                intermediate=True,
             ),
             Output(
                 "minimum_corner_radius",
@@ -222,7 +240,8 @@ register(
             "radiused:   t_rc = t_rj (at most 16 mm);   r ≥ 3·t_c;   Y ≥ 0.7·t_c (type 1) or 0.83·t_c (types 2, 4)",
             "knuckle:   t_rc = max(t_rj, 0.707·j·√(P_2/(φ·[σ]_c^t)));   r ≥ 3·t_c",
             "ring, type 1:   t_rc = max(2·t_rj, 0.707·j·√(P_2/(φ·[σ]_c^t)))",
-            "ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j_max = 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j",
+            "ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j ≤ 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j",
+            "j_max solves (j + (t_s + t_j)/2)·(R_s + j) = 2·[σ]_c^t·t_s²/P_2",
         ),
         assumptions=(
             "The closure carries jacket pressure only. Weight carried through the closure, external loads and "
