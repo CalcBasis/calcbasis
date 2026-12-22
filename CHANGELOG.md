@@ -165,6 +165,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/L-1003` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-1006` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
+- `mechanical/L-1207` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1209` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1211` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1212` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1213` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1216` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1217` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
 - `mechanical/L-2006` 1.1.0 · change · Heights above the gradient height z_g are refused in ASCE 7-22 as well as in 7-16. Reason: The first release kept K_z constant at 2.41 above z_g in ASCE 7-22, up to 3280 ft. That rule was written from memory; the public sources read on the 7-22 profile give the expression only up to z_g, and the constants α, z_g and 2.41 / 2.01 were confirmed against them. Effect on results: No change at or below z_g. ASCE 7-22 Exposure C above 2460 ft and Exposure D above 1935 ft now return out_of_scope instead of 2.41. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-2007` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-3001` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))

@@ -1,0 +1,101 @@
+calculation: mechanical/L-1212
+cases:
+- id: L-1212-V1
+  title: Purlin
+  kind: published
+  source: '4.2.12: 1.0 kN at the worst position.'
+  inputs:
+    member: roof_member
+  expect:
+    warnings:
+    - worst_position
+    results:
+      point_load:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1212-V2
+  title: 3.5 m canopy, strength
+  kind: published
+  source: 'One load per 1.0 m: four loads on 3.5 m (one per started metre).'
+  inputs:
+    member: canopy
+    width:
+      value: 3.5
+      unit: m
+  expect:
+    results:
+      number_of_loads:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_spacing:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1212-V3
+  title: 6 m canopy, overturning
+  kind: published
+  source: 'One load per 2.5 m (2.5–3.0 m): 6/2.5 → 3 loads.'
+  inputs:
+    member: canopy
+    canopy_check: overturning
+    width:
+      value: 6
+      unit: m
+  expect:
+    warnings:
+    - spacing_range
+    results:
+      number_of_loads:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_spacing:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1212-V4
+  title: Basement roof
+  kind: published
+  source: '4.2.13: not less than 5.0 kN/m².'
+  inputs:
+    member: basement_roof
+  expect:
+    warnings:
+    - site_loads
+    results:
+      construction_load:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-1212-B1
+  title: Canopy of exactly 2 m
+  kind: boundary
+  source: 2.0/1.0 = 2 loads.
+  inputs:
+    member: canopy
+    width:
+      value: 2
+      unit: m
+  expect:
+    results:
+      number_of_loads:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1212-R1
+  title: Unknown member
+  kind: reject
+  source: Members are roof_member, canopy, basement_roof.
+  inputs:
+    member: floor
+  expect_error: invalid_value
