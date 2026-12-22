@@ -1,0 +1,144 @@
+calculation: mechanical/F-2103
+cases:
+- id: F-2103-V1
+  title: Variable pump with a ring of 60 mm
+  kind: hand_calculation
+  source: 'Areas between two vanes integrated over the angle (Simpson) at the widest and narrowest place: 19.7772049 cm³.
+    Simple formula 2·20·3·(188.4956 - 22) = 19.979467 cm³.'
+  inputs:
+    design: unbalanced
+    vanes: 11
+    width: 20 mm
+    vane_thickness: 2 mm
+    ring_bore: 60 mm
+    eccentricity: 3 mm
+    speed: 1500 1/min
+    volumetric_efficiency: 0.92
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 19.7772049
+        unit: cm3/rev
+        rel_tol: 1.0e-07
+      simple_displacement:
+        value: 19.9794671
+        unit: cm3/rev
+        rel_tol: 1.0e-06
+      vane_stroke:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flow:
+        value: 27.2925428
+        unit: L/min
+        rel_tol: 1.0e-07
+- id: F-2103-V2
+  title: Spaces under the vanes pump as well
+  kind: hand_calculation
+  source: Without the volume of the vanes the integral gives 73.8538399 cm³.
+  inputs:
+    design: unbalanced
+    vanes: 9
+    width: 30 mm
+    vane_thickness: 2.5 mm
+    under_vane: pumping
+    ring_bore: 80 mm
+    eccentricity: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 73.8538399
+        unit: cm3/rev
+        rel_tol: 1.0e-07
+      simple_displacement:
+        value: 75.3982237
+        unit: cm3/rev
+        rel_tol: 1.0e-06
+- id: F-2103-P1
+  title: Balanced pump of the source, without vanes
+  kind: published
+  source: 'Mucchi and co-authors, equation 34: 2·π·(R² - r²) per unit of width. With the ratio √(1 + 1/(2π)) of the radii
+    it is r² per unit of width: 28² · 10 mm³ = 7.84 cm³.'
+  inputs:
+    design: balanced
+    vanes: 12
+    width: 10 mm
+    vane_thickness: 0 mm
+    large_radius: 30.145936299675 mm
+    small_radius: 28 mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 7.84
+        unit: cm3/rev
+        rel_tol: 1.0e-06
+- id: F-2103-V3
+  title: Balanced pump with 12 vanes of 1.8 mm
+  kind: hand_calculation
+  source: 2·25·[π·(32² - 28²) - 12·1.8·4]/1000 = 2·25·(753.98224 - 86.4)/1000 = 33.379112 cm³; at 1800 rpm 60.0824 L/min.
+  inputs:
+    design: balanced
+    vanes: 12
+    width: 25 mm
+    vane_thickness: 1.8 mm
+    large_radius: 32 mm
+    small_radius: 28 mm
+    speed: 1800 1/min
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 33.3791118
+        unit: cm3/rev
+        rel_tol: 1.0e-06
+      theoretical_flow:
+        value: 60.0824013
+        unit: L/min
+        rel_tol: 1.0e-06
+      vane_stroke:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-2103-B1
+  title: Fewest vanes
+  kind: boundary
+  source: 'Five vanes: integral 21.1480783 cm³, 7 % below the simple formula.'
+  inputs:
+    design: unbalanced
+    vanes: 5
+    width: 20 mm
+    vane_thickness: 0 mm
+    ring_bore: 60 mm
+    eccentricity: 3 mm
+  expect:
+    results:
+      displacement:
+        value: 21.1480783
+        unit: cm3/rev
+        rel_tol: 1.0e-07
+- id: F-2103-R1
+  title: Radii swapped
+  kind: reject
+  source: The large radius is smaller than the small one.
+  inputs:
+    design: balanced
+    vanes: 12
+    width: 25 mm
+    vane_thickness: 1.8 mm
+    large_radius: 28 mm
+    small_radius: 32 mm
+  expect_error: out_of_scope
+- id: F-2103-R2
+  title: No eccentricity given
+  kind: reject
+  source: The round ring needs its eccentricity.
+  inputs:
+    design: unbalanced
+    vanes: 9
+    width: 25 mm
+    vane_thickness: 1.8 mm
+    ring_bore: 60 mm
+  expect_error: missing_input

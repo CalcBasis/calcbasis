@@ -1227,3 +1227,56 @@ def test_regulator_spring_holds_the_new_balance():
     full = _run("F-9407", set_pressure="4 bar", inlet_pressure="150 bar", lowest_inlet_pressure="30 bar", **parts)
     empty = _run("F-9407", set_pressure=f"{full['outlet_without_flow']} bar", inlet_pressure="30 bar", **parts)
     assert empty["spring_force"] == pytest.approx(full["spring_force"])
+
+
+def test_vane_pump_comes_close_to_the_simple_formula_with_many_vanes():
+    pump = {"design": "unbalanced", "width": "20 mm", "vane_thickness": "0 mm", "ring_bore": "60 mm"}
+    gaps = []
+    for vanes in (7, 13, 41):
+        out = _run("F-2103", vanes=vanes, eccentricity="3 mm", **pump)
+        gaps.append(1.0 - out["displacement"] / out["simple_displacement"])
+    assert gaps[0] > gaps[1] > gaps[2] > 0.0
+    assert gaps[2] < 0.002
+
+
+def test_relief_valve_at_its_lowest_setting_just_closes():
+    valve = {"pressure_rise": "15 bar", "reseat_ratio": 0.85, "working_pressure": "160 bar"}
+    lowest = _run("F-4104", full_flow_pressure="250 bar", **valve)["least_full_flow_pressure"]
+    assert _run("F-4104", full_flow_pressure=f"{lowest} bar", **valve)["margin_to_reseat"] == pytest.approx(
+        0.0, abs=1e-9
+    )
+
+
+def test_directional_valve_loss_is_the_heat_of_both_paths():
+    curve = {"curve_flow": "50 L/min", "inlet_drop": "3 bar", "return_drop": "4 bar"}
+    for direction in ("extending", "retracting"):
+        out = _run("F-4301", pump_flow="35 L/min", area_ratio=1.6, direction=direction, **curve)
+        heat = (35.0 * out["inlet_loss"] + out["return_flow"] * out["return_loss"]) / 600.0
+        assert out["power_loss"] == pytest.approx(heat)
+
+
+def test_tube_with_the_needed_wall_is_used_fully():
+    tube = {"outside_diameter": "25 mm", "yield_strength": "235 MPa", "safety_factor": 2, "bend_radius": "60 mm"}
+    first = _run("F-5007", wall="3 mm", pressure="180 bar", **tube)
+    again = _run("F-5007", wall=f"{first['needed_wall']} mm", pressure="180 bar", **tube)
+    assert again["use"] == pytest.approx(1.0)
+
+
+def test_hose_loses_as_much_as_a_longer_hose_without_steps():
+    hose = {"flow": "80 L/min", "bore": "16 mm", "kinematic_viscosity": "25 mm**2/s"}
+    real = _run("F-5108", length="1.5 m", fitting_bore="12 mm", **hose)
+    longer = f"{1.5 + real['equivalent_length']} m"
+    smooth = _run("F-5108", length=longer, fitting_bore="16 mm", **hose)
+    assert smooth["total_loss"] == pytest.approx(real["total_loss"])
+
+
+def test_longest_air_tube_has_the_wanted_conductance():
+    tube = {"inside_diameter": "5 mm", "material": "steel"}
+    longest = _run("F-9208", length="1 m", wanted_conductance="1.2 L/(s*bar)", **tube)["longest_length"]
+    assert _run("F-9208", length=f"{longest} m", **tube)["conductance"] == pytest.approx(1.2)
+
+
+def test_air_tube_passes_less_when_longer_and_more_when_wider():
+    values = [_run("F-9208", inside_diameter=f"{d} mm", length="3 m")["conductance"] for d in (4, 6, 8)]
+    assert values == sorted(values)
+    assert _run("F-9208", inside_diameter="6 mm", length="6 m")["conductance"] < values[1]

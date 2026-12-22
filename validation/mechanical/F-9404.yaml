@@ -1,0 +1,112 @@
+calculation: mechanical/F-9404
+cases:
+- id: F-9404-P1
+  title: Printed rating of a 6 mm tube at 150 °F
+  kind: published
+  source: AutomationDirect prints 180 psi at 75 °F and 65 psi at 150 °F.
+  inputs:
+    outside_diameter: 6 mm
+    inside_diameter: 4 mm
+    cold_rating: 180 psi
+    cold_temperature: 75 degF
+    hot_rating: 65 psi
+    hot_temperature: 150 degF
+    pressure: 60 psi
+    temperature: 150 degF
+  expect:
+    no_warnings: true
+    results:
+      allowed_pressure:
+        value: 65.0
+        unit: psi
+        rel_tol: 1.0e-06
+      derating:
+        value: 0.361111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      use:
+        value: 0.923076923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9404-V1
+  title: Halfway between, bent too tightly
+  kind: hand_calculation
+  source: '112.5 °F lies halfway: 122.5 psi. 8.5 bar = 123.28 psi is above it. Stress 0.85·4/2 = 1.7 MPa. 10 mm of bend
+    against 12 mm. π·4²/4 mm² are 12.566 cm³ per metre.'
+  inputs:
+    outside_diameter: 6 mm
+    inside_diameter: 4 mm
+    cold_rating: 180 psi
+    cold_temperature: 75 degF
+    hot_rating: 65 psi
+    hot_temperature: 150 degF
+    pressure: 8.5 bar
+    temperature: 112.5 degF
+    bend_radius: 10 mm
+    least_bend_radius: 12 mm
+  expect:
+    warnings:
+    - bent_too_tightly
+    - pressure_too_high
+    results:
+      allowed_pressure:
+        value: 122.5
+        unit: psi
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 1.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_reserve:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_per_length:
+        value: 12.5663706
+        unit: cm**3/m
+        rel_tol: 1.0e-06
+      use:
+        value: 1.0063843
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9404-B1
+  title: Colder than the cold rating
+  kind: boundary
+  source: 'Below 75 °F the cold rating stays: no more than 180 psi.'
+  inputs:
+    outside_diameter: 6 mm
+    inside_diameter: 4 mm
+    cold_rating: 180 psi
+    cold_temperature: 75 degF
+    hot_rating: 65 psi
+    hot_temperature: 150 degF
+    pressure: 180 psi
+    temperature: 0 degC
+  expect:
+    results:
+      allowed_pressure:
+        value: 180.0
+        unit: psi
+        rel_tol: 1.0e-06
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      derating:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9404-R1
+  title: Hotter than the hot rating
+  kind: reject
+  source: 70 °C is above 150 °F = 65.6 °C.
+  inputs:
+    outside_diameter: 6 mm
+    inside_diameter: 4 mm
+    cold_rating: 180 psi
+    cold_temperature: 75 degF
+    hot_rating: 65 psi
+    hot_temperature: 150 degF
+    pressure: 3 bar
+    temperature: 70 degC
+  expect_error: out_of_scope

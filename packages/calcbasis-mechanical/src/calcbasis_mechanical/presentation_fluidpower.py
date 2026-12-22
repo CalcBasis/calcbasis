@@ -16,14 +16,14 @@ FLUID_POWER_GROUPS = {
         "name_zh": "液压泵与液压马达",
         "description": "Size, true displacement from a test, flow, torque, power and efficiency of positive-displacement pumps and hydraulic "
         "motors, starting under load, case drain, side load on the shaft, power limiters, the two together as a hydrostatic drive and its range, flow "
-        "ripple, progressing cavity pumps, motors in series and in parallel, high-low double pumps, pumps at variable speed, hand pumps, winches, braking and vehicle "
+        "ripple, progressing cavity pumps, vane pumps from their geometry, motors in series and in parallel, high-low double pumps, pumps at variable speed, hand pumps, winches, braking and vehicle "
         "drives, the motion of the pistons, the load on the gears and bearings of gear pumps, the pv value of pistons and slippers, charge pumps and loop flushing, the pressure settings of a closed loop, friction losses and the noise.",
     },
     "hydraulic-cylinders": {
         "name": "Hydraulic cylinders",
         "name_zh": "液压缸",
         "description": "Bore, port size, force, speed and return flow of single-rod hydraulic cylinders, the regenerative "
-        "connection, accelerating, cushioning, tilting, lifting and holding a load, impact at the end of the stroke, stick-slip at low speed, volume and mass, heads, flanges, wire rings and trunnions, stop tubes, wall and expansion of the "
+        "connection, friction and efficiency, accelerating, cushioning, tilting, lifting and holding a load, impact at the end of the stroke, stick-slip at low speed, volume and mass, heads, flanges, wire rings and trunnions, stop tubes, wall and expansion of the "
         "barrel, strength, bending and buckling of the rod, the joint of piston and rod, plunger, double-rod, tandem and "
         "telescopic cylinders with the strength of their sleeves, cylinders in series and pressure boosters.",
     },
@@ -31,7 +31,7 @@ FLUID_POWER_GROUPS = {
         "name": "Hydraulic valves, orifices and leakage",
         "name_zh": "液压阀、孔口与缝隙泄漏",
         "description": "Flow and pressure drop of orifices, also with thick oil, short holes, narrow bores and valves, speed control by throttling and its drift with the oil temperature, "
-        "openings of spools, notches and poppets, flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way, cartridge and hose burst valves, flow dividers and priority valves, the signal and ramp of proportional valves, losses at idle, the frequency response a servo valve needs, cavitation, pressure drop curves, leakage, friction and side force in narrow "
+        "openings of spools, notches and poppets, flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way, cartridge and hose burst valves, flow dividers and priority valves, the signal and ramp of proportional valves, opening and reseating of relief valves, the size of directional valves, passages of manifolds, losses at idle, the frequency response a servo valve needs, cavitation, pressure drop curves, leakage, friction and side force in narrow "
         "gaps, and the pressures that hold a load.",
     },
     "hydraulic-accumulators": {
@@ -56,7 +56,7 @@ FLUID_POWER_GROUPS = {
         "name": "Hydraulic lines and hoses",
         "name_zh": "液压管路与软管",
         "description": "Bore and pressure drop of hydraulic pipes, hoses and quick couplings, also with cold oil, the pressure that reaches the pump inlet, "
-        "the distance between tube clamps, the length of a hose, its change and swelling under pressure, its pressure rating and its reaction when it bursts, and the flow that flushes a pipe clean.",
+        "the wall of steel tubes, the narrow ends of hoses, the distance between tube clamps, the length of a hose, its change and swelling under pressure, its pressure rating and its reaction when it bursts, and the flow that flushes a pipe clean.",
     },
     "hydraulic-system-sizing": {
         "name": "Loads, pump flow and reservoir of hydraulic systems",
@@ -81,7 +81,7 @@ FLUID_POWER_GROUPS = {
         "name": "Compressed air supply and flow",
         "name_zh": "压缩空气供给与流量",
         "description": "Free and reference air flows, flow and size of pneumatic valves, also from a flow test, their coefficients C, b, S, Cv and Kv, pressure boosters, "
-        "parts in series and in parallel, pipe fittings, filters, regulators and lubricators, ring mains, blow nozzles, leaks, leak tests, size, power and yearly "
+        "parts in series and in parallel, plastic tubes, pipe fittings, filters, regulators and lubricators, ring mains, blow nozzles, leaks, leak tests, size, power and yearly "
         "cost of the compressor, receiver size, time and temperature of filling and emptying tanks, dew point, condensate, aftercoolers and dryers, heat recovery, and the effect of altitude.",
     },
     "vacuum-handling": {
@@ -419,6 +419,12 @@ FLUID_POWER_SYMBOLS = {
     "p_z1": r"p_{z,1}",
     "Δp_Q": r"\Delta p_Q",
     "Δp_max": r"\Delta p_{max}",
+    "d_min": r"d_{min}",
+    "p_a0": r"p_{a,0}",
+    "p_vmin": r"p_{v,min}",
+    "Δp_P": r"\Delta p_P",
+    "Δp_T": r"\Delta p_T",
+    "Δp_e": r"\Delta p_e",
 }
 
 FLUID_POWER = {
@@ -1421,6 +1427,23 @@ FLUID_POWER = {
             r"Q = V_g\, n\, \eta_v",
         ],
     },
+    "mechanical/F-2103": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2103-vane-pump-displacement",
+        "featured_case": "F-2103-V1",
+        "guidance": (
+            "Use this to find the size of a pump without a name plate from its worn parts, or to see how the flow "
+            "of a variable pump follows the offset of its ring. A measured flow is the better check, see "
+            "mechanical/F-2010."
+        ),
+        "formulas_latex": [
+            r"V_g = z b \left\{ 2 \left[ u \sqrt{\frac{D^2}{4} - u^2} + \frac{D^2}{4} \arcsin \frac{2u}{D} \right] - 2 s e \cos \frac{\pi}{z} \right\}, \quad u = e \sin \frac{\pi}{z}",
+            r"V_0 = 2 b e\, (\pi D - z s)",
+            r"\text{balanced:} \ V_g = V_0 = 2 b \left[ \pi (R^2 - r^2) - z s (R - r) \right]",
+            r"h = 2 e \quad \text{or} \quad h = R - r",
+            r"Q_t = V_g n, \quad Q = \eta_v Q_t",
+        ],
+    },
     "mechanical/F-2104": {
         "group": "hydraulic-pumps-motors",
         "slug": "f-2104-axial-piston-displacement",
@@ -1968,6 +1991,22 @@ FLUID_POWER = {
             r"Q_2 = \frac{Q_1}{i}",
             r"V_2 = \frac{\pi}{4}\, D_2^2\, s, \quad V_1 = i\, V_2",
             r"F = p_2\, \frac{\pi}{4}\, D_3^2",
+        ],
+    },
+    "mechanical/F-3014": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3014-cylinder-friction-efficiency",
+        "featured_case": "F-3014-V1",
+        "guidance": (
+            "Use this when a cylinder has to press with a known force at low pressure, or when you want to judge "
+            "worn or new seals. Push the empty cylinder and read the pressure: that gives the first value."
+        ),
+        "formulas_latex": [
+            r"F_R = F_0 + (F_t - F_0) \frac{p_1}{p_t}",
+            r"p_R = \frac{F_R}{A_1}, \quad p_i = \frac{F_0}{A_1}",
+            r"F_h = p_1 A_1 - p_2 A_2",
+            r"F = F_h - F_R, \quad \eta_m = 1 - \frac{F_R}{F_h}",
+            r"F_b = k_b F_R, \quad P_R = F_R\, v",
         ],
     },
     "mechanical/F-3015": {
@@ -2577,6 +2616,23 @@ FLUID_POWER = {
             r"\Delta p_S = p - p_{x0}, \quad x_S = \frac{p}{p_{x0}} - 1",
         ],
     },
+    "mechanical/F-4104": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4104-relief-valve-reseat",
+        "featured_case": "F-4104-V1",
+        "guidance": (
+            "Use this to choose the setting of the relief valve once the working pressure is known. Too close to "
+            "the working pressure the valve opens at every peak and may not close again; too far above, every "
+            "part has to carry more."
+        ),
+        "formulas_latex": [
+            r"p_o = p_v - \Delta p_o, \quad k_o = \frac{p_o}{p_v}",
+            r"p_r = k_r\, p_o, \quad \Delta p_c = p_v - p_r",
+            r"m_o = p_o - p_w, \quad m_r = p_r - p_w",
+            r"p_{v,min} = \frac{p_w}{k_r} + \Delta p_o",
+            r"P = p_v Q, \quad x = \frac{p_v}{p_N}",
+        ],
+    },
     "mechanical/F-4106": {
         "group": "hydraulic-valves-leakage",
         "slug": "f-4106-pressure-reducing-valve",
@@ -2770,6 +2826,24 @@ FLUID_POWER = {
             r"d: \ Q_1(d) = Q_1",
             r"x_Q = \frac{Q_2}{Q_1} - 1, \quad x_l = \frac{\mu_1}{\mu_2} - 1",
             r"Q_m = Q(d_m,\, \mu_1)",
+        ],
+    },
+    "mechanical/F-4301": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4301-directional-valve-size",
+        "featured_case": "F-4301-V1",
+        "guidance": (
+            "Use this for both directions of the cylinder: the way back is nearly always the worse one. If only "
+            "the return path is too narrow, a second valve or a pilot-operated check valve that dumps the return "
+            "flow is cheaper than the next size."
+        ),
+        "formulas_latex": [
+            r"\text{extending:} \ Q_T = \frac{Q_p}{\varphi}, \quad w = \frac{1}{\varphi}",
+            r"\text{retracting:} \ Q_T = \varphi\, Q_p, \quad w = \varphi",
+            r"Q_{max} = \max(Q_p, Q_T), \quad x = \frac{Q_{max}}{Q_g}",
+            r"\Delta p_1 = \Delta p_P \left( \frac{Q_p}{Q_N} \right)^2 \frac{\rho}{\rho_N}, \quad \Delta p_2 = \Delta p_T \left( \frac{Q_T}{Q_N} \right)^2 \frac{\rho}{\rho_N}",
+            r"\Delta p = \Delta p_1 + w\, \Delta p_2, \quad P = \Delta p\, Q_p",
+            r"Q_a = Q_p \sqrt{\frac{\Delta p_a}{\Delta p}}, \quad Q_n = Q_N \sqrt{\frac{\Delta p}{\Delta p_a}}",
         ],
     },
     "mechanical/F-4302": {
@@ -3042,6 +3116,22 @@ FLUID_POWER = {
             r"d_c = d \sqrt{\frac{t_c - t_p}{t_s - t_p}}, \quad d_o = d \sqrt{\frac{t_o - t_p}{t_s - t_p}}",
         ],
     },
+    "mechanical/F-4503": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4503-manifold-passage-loss",
+        "featured_case": "F-4503-V1",
+        "guidance": (
+            "Use this while you lay out a manifold: each sharp turn costs about as much as thirty bores of "
+            "straight hole. Lines outside the block are in mechanical/F-5003, their bore in mechanical/F-5002."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4 Q}{\pi d^2}, \quad Re = \frac{v\, d}{\nu}",
+            r"f = \frac{64}{Re} \ (Re \le 2300), \quad f = \frac{0.316}{Re^{0.25}} \ (Re > 2300)",
+            r"\Delta p_L = f\, \frac{L}{d} \cdot \frac{\rho v^2}{2}, \quad \Delta p_b = n K_b \frac{\rho v^2}{2}",
+            r"\Delta p = \Delta p_L + \Delta p_b + \sum K\, \frac{\rho v^2}{2}, \quad P = \Delta p\, Q",
+            r"d_{min} = d \sqrt{\frac{v}{v_a}}",
+        ],
+    },
     "mechanical/F-5002": {
         "group": "hydraulic-lines",
         "slug": "f-5002-hydraulic-line-bore",
@@ -3090,6 +3180,23 @@ FLUID_POWER = {
             r"\nu_{max} = \nu\, \frac{\Delta p_v}{\Delta p} \quad \text{(laminar)}",
             r"d_{min} = \sqrt[4]{\frac{128\, \nu\, \rho\, L\, Q}{\pi\, \Delta p_v}}",
             r"Re = \frac{4\, Q}{\pi\, d\, \nu}",
+        ],
+    },
+    "mechanical/F-5007": {
+        "group": "hydraulic-lines",
+        "slug": "f-5007-hydraulic-tube-wall",
+        "featured_case": "F-5007-V1",
+        "guidance": (
+            "Use this to choose the wall of a steel tube before you bend it. Fix the bore first with "
+            "mechanical/F-5002. For piping under a code take the formula of that code instead, such as "
+            "mechanical/P-206."
+        ),
+        "formulas_latex": [
+            r"t_0 = t\, (1 - c_1) - c_2, \quad D_i = D_a - 2 t",
+            r"t_b = t\, (1 - c_1)\, k - c_2, \quad k = \frac{R}{R + D_a / 2}",
+            r"p_a = \frac{R_e}{S \sqrt{3}} \left[ 1 - \left( 1 - \frac{2 t_b}{D_a} \right)^2 \right]",
+            r"x = \frac{p}{p_a}",
+            r"t_n = \frac{\dfrac{D_a}{2} \left[ 1 - \sqrt{1 - \dfrac{\sqrt{3}\, p\, S}{R_e}} \right] + c_2}{(1 - c_1)\, k}",
         ],
     },
     "mechanical/F-5011": {
@@ -3158,6 +3265,25 @@ FLUID_POWER = {
             r"\Delta L = L_h - a",
             r"\frac{\sin \beta}{\beta} = \frac{a}{L}",
             r"h = \frac{L (1 - \cos \beta)}{2 \beta}",
+        ],
+    },
+    "mechanical/F-5108": {
+        "group": "hydraulic-lines",
+        "slug": "f-5108-hose-fitting-loss",
+        "featured_case": "F-5108-V1",
+        "guidance": (
+            "Use this for short hoses with a high flow, such as between a pump and its first valve. If the ends "
+            "take most of the loss, a hose one size larger helps far more than a shorter one. Quick couplings are "
+            "in mechanical/F-5205."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4 Q}{\pi d^2}, \quad v_i = \frac{4 Q}{\pi d_i^2}",
+            r"f = \frac{64}{Re} \ (Re \le 2300), \quad f = \frac{0.316}{Re^{0.25}} \ (Re > 2300)",
+            r"\Delta p_h = f\, \frac{L}{d} \cdot \frac{\rho v^2}{2}",
+            r"m = \frac{d_i^2}{d^2}, \quad K = 0.5\, (1 - m) + (1 - m)^2",
+            r"\Delta p_e = n \left( K + K_e + f_i \frac{l_i}{d_i} \right) \frac{\rho v_i^2}{2}",
+            r"\Delta p = \Delta p_h + \Delta p_e, \quad x_e = \frac{\Delta p_e}{\Delta p}",
+            r"L_e = L\, \frac{\Delta p_e}{\Delta p_h}, \quad P = \Delta p\, Q, \quad x = \frac{\Delta p}{\Delta p_a}",
         ],
     },
     "mechanical/F-5109": {
@@ -4627,6 +4753,23 @@ FLUID_POWER = {
             r"Q = q \sqrt{\frac{293.15\,\text{K}}{T}}",
         ],
     },
+    "mechanical/F-9208": {
+        "group": "compressed-air",
+        "slug": "f-9208-air-tube-conductance",
+        "featured_case": "F-9208-V1",
+        "guidance": (
+            "Use this to see how much a long or thin tube takes from a valve. Combine the result with the valve "
+            "and the fittings in mechanical/F-9206, then size the valve with mechanical/F-9205."
+        ),
+        "formulas_latex": [
+            r"k = 2.35 \cdot 10^{-3}\, d^{-0.31} \ \text{(plastic)}, \quad k = 3.61 \cdot 10^{-3}\, d^{-0.31} \ \text{(steel)}",
+            r"C = \frac{\pi d^2}{2 \cdot 10^3 \sqrt{k \frac{L}{d} + 1}}",
+            r"b = 4.8 \cdot 10^2\, \frac{C}{d^2}",
+            r"Q = C\, p_1 \sqrt{\frac{293.15}{T}} \quad \left( \frac{p_2}{p_1} \le b \right)",
+            r"Q = C\, p_1 \sqrt{\frac{293.15}{T}} \left[ 1 - \left( \frac{p_2 / p_1 - b}{1 - b} \right)^2 \right]^m, \quad m = 0.58 - 0.1\, b",
+            r"L_{max} = \left[ \left( \frac{C_0}{C_w} \right)^2 - 1 \right] \frac{d}{k}, \quad C_0 = \frac{\pi d^2}{2 \cdot 10^3}",
+        ],
+    },
     "mechanical/F-9209": {
         "group": "compressed-air",
         "slug": "f-9209-blow-nozzle",
@@ -4875,6 +5018,22 @@ FLUID_POWER = {
             r"L_f = L_b + L_3 + k_x d + L_x",
             r"L_t = L + L_f, \quad k = \frac{L_t}{L}",
             r"\Delta p = p_L L_t, \quad x = \frac{\Delta p}{\Delta p_a}",
+        ],
+    },
+    "mechanical/F-9404": {
+        "group": "compressed-air",
+        "slug": "f-9404-air-tube-rating",
+        "featured_case": "F-9404-V1",
+        "guidance": (
+            "Use this for tubes near ovens, motors or in summer under a roof: at 60 °C a polyurethane tube may "
+            "carry less than half of its rating at room temperature."
+        ),
+        "formulas_latex": [
+            r"p_a = p_1 + (p_2 - p_1) \frac{T - T_1}{T_2 - T_1} \ (T > T_1), \quad p_a = p_1 \ (T \le T_1)",
+            r"x = \frac{p}{p_a}, \quad k_T = \frac{p_a}{p_1}",
+            r"\sigma = \frac{p\, d}{D - d}",
+            r"k_R = \frac{R}{R_{min}}",
+            r"V_1 = \frac{\pi d^2}{4}",
         ],
     },
     "mechanical/F-9405": {

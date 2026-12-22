@@ -1,0 +1,115 @@
+calculation: mechanical/F-3014
+cases:
+- id: F-3014-P1
+  title: Measured friction of two PTFE seals
+  kind: published
+  source: 'Deaconescu, 1.6 mm/s: 59.63 N at 0 bar, 265.44 N at 160 bar; at 80 bar the paper prints 184.66 N, 12 % above
+    the straight line.'
+  inputs:
+    bore: 60 mm
+    rod: 0 mm
+    pressure: 80 bar
+    idle_friction: 59.63 N
+    test_friction: 0.26544 kN
+    test_pressure: 160 bar
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.18466
+        unit: kN
+        rel_tol: 0.13
+- id: F-3014-V1
+  title: Cylinder 80/45 at 50 bar with back pressure
+  kind: hand_calculation
+  source: '300 + 1500·50/200 = 675.0 N. Areas 50.265482 and 34.361169 cm²: 10·(50·50.265482 - 5·34.361169) = 23414.6827
+    N.'
+  inputs:
+    bore: 80 mm
+    rod: 45 mm
+    pressure: 50 bar
+    back_pressure: 5 bar
+    idle_friction: 300 N
+    test_friction: 1.8 kN
+    test_pressure: 200 bar
+    speed: 0.2 m/s
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.675
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_pressure:
+        value: 1.34286983
+        unit: bar
+        rel_tol: 1.0e-06
+      idle_pressure:
+        value: 0.596831037
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_force:
+        value: 23.4146827
+        unit: kN
+        rel_tol: 1.0e-06
+      usable_force:
+        value: 22.7396827
+        unit: kN
+        rel_tol: 1.0e-06
+      mechanical_efficiency:
+        value: 0.971171935
+        unit: '1'
+        rel_tol: 1.0e-06
+      breakaway_friction:
+        value: 0.96525
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 0.135
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-3014-B1
+  title: Friction that does not grow
+  kind: boundary
+  source: 'With one value the friction stays 500 N: at 100 bar on 50 mm the efficiency is 1 - 500/19634.954.'
+  inputs:
+    bore: 50 mm
+    rod: 0 mm
+    pressure: 100 bar
+    idle_friction: 500 N
+    breakaway_ratio: 1
+  expect:
+    results:
+      friction:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      mechanical_efficiency:
+        value: 0.974535209
+        unit: '1'
+        rel_tol: 1.0e-06
+      breakaway_friction:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3014-R1
+  title: Friction eats up the force
+  kind: reject
+  source: 1 bar on 50 mm gives 196 N against 500 N of friction.
+  inputs:
+    bore: 50 mm
+    rod: 0 mm
+    pressure: 1 bar
+    idle_friction: 500 N
+  expect_error: out_of_scope
+- id: F-3014-R2
+  title: Second value without its pressure
+  kind: reject
+  source: test_friction needs test_pressure.
+  inputs:
+    bore: 50 mm
+    rod: 0 mm
+    pressure: 100 bar
+    idle_friction: 500 N
+    test_friction: 1 kN
+  expect_error: missing_input
