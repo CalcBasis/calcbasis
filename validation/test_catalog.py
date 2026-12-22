@@ -904,6 +904,8 @@ def test_published_slugs_never_change():
         "mechanical/G-7204": "g-7204-gb-cold-formed-sections",
         "mechanical/G-9206": "g-9206-steel-platform-sizing",
         "mechanical/G-9604": "g-9604-rolled-section-tolerances",
+        "mechanical/G-1106": "g-1106-high-strength-steel",
+        "mechanical/G-8415": "g-8415-composite-beam-fire",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

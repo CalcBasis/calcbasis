@@ -2751,6 +2751,20 @@ PIPING = {
             "Use this at goods inwards or when a connection depends on the real size of a rolled section. Enter the nominal sizes of a beam, channel or angle and, if you have them, the measured ones. It returns the allowed deviations of depth, width, squareness, web position, camber and mass by the Indian Standard IS 1852, and how much of them the bar uses. Sections ordered to ASTM, EN or GB standards follow those instead. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1106": {
+        "group": "steel-sections",
+        "slug": "g-1106-high-strength-steel",
+        "guidance": (
+            "Use this when a Eurocode design uses plate or strip above S460, such as S690QL or S700MC. It returns the nominal strengths for the thickness, the tension resistance with the net section rule for these steels, and the strength of a fillet weld when the filler metal is weaker than the plate. Grades up to S460 are in mechanical/G-1102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8415": {
+        "group": "steel-fire",
+        "slug": "g-8415-composite-beam-fire",
+        "guidance": (
+            "Use this to check a simply supported composite beam for R30 to R240 without a table or a finite element model. Enter the steel section, the slab, the protection and, for partial connection, the studs. It heats each flange and the web, reduces the hot layers of the slab, and returns the moment and shear resistance after the fire. The slab itself and hogging moments need their own check. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

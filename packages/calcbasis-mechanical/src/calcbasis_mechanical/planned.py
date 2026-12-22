@@ -1683,6 +1683,30 @@ _PLANNED = (
         keywords=('hot rolled section tolerances', 'rolling tolerance beam depth flange width', 'IS 1852 tolerance', 'camber and sweep tolerance rolled beam', 'flange out of square tolerance', 'mass tolerance rolled steel sections', '热轧型钢 尺寸偏差', '工字钢 截面高度 允许偏差', '翼缘斜度 弯曲度 偏差', '角钢 边宽 允许偏差'),
         related=('mechanical/G-9602', 'mechanical/G-9603', 'mechanical/G-4606'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1106',
+        name='High strength steel S500 to S700 (EN 1993-1-12)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal strength of steel grades S500 to S700 by thickness, tension resistance with the net section rule of EN 1993-1-12, and fillet weld strength with matched or undermatched filler metal.'
+        ),
+        methods=('EN 1993-1-12:2007 tables 1 and 2, 6.2.3, 4.5.3.2',),
+        keywords=('S690 yield strength', 'S700MC strength', 'high strength steel Eurocode', 'EN 1993-1-12', 'S690QL tension member net section', 'undermatched weld filler S690', '高强钢 S690 屈服强度', 'S700MC 强度', '高强钢 抗拉 低匹配焊缝'),
+        related=('mechanical/G-1102', 'mechanical/G-1110', 'mechanical/G-2002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8415',
+        name='Composite beam in fire (EN 1994-1-2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Sagging moment and shear resistance of a simply supported composite beam after 30 to 240 minutes of standard fire, with the temperatures of flanges and web, the hot layers of the slab and the shear studs, by EN 1994-1-2. For bare, sprayed or boxed steel beams under a solid slab or a slab on profiled sheeting.'
+        ),
+        methods=('EN 1994-1-2:2005 4.3.4.2, Annex D.4 and E.1',),
+        keywords=('composite beam fire resistance', 'EN 1994-1-2 moment resistance', 'Eurocode 4 fire design beam', 'shear stud resistance in fire', 'unprotected composite beam R30', 'concrete slab temperature in fire', '组合梁 抗火', '组合梁 耐火极限 欧标', '栓钉 高温 承载力'),
+        related=('mechanical/G-8403', 'mechanical/G-8404', 'mechanical/G-8405', 'mechanical/G-8408'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
