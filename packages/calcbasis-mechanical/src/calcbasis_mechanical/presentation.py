@@ -2877,6 +2877,27 @@ PIPING = {
             "Use this to find which steel of another standard is nearest to yours, for example which American grade compares with S355 or Q355. Give the thickness, because the yield strength falls with it. The note names the grades. It compares strength only, so check toughness and weldability before you replace a steel. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1316": {
+        "group": "steel-sections",
+        "slug": "g-1316-japanese-h-sections",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a Japanese H section, named by its real sizes, for example H400x200x8x13. Many Chinese and Korean H sections have the same sizes, but check the fillet. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1317": {
+        "group": "steel-sections",
+        "slug": "g-1317-australian-ub-uc-pfc",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an Australian universal beam, universal column or parallel flange channel, named as in the trade, for example 310UB40.4. For British shapes use mechanical/G-1312. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7406": {
+        "group": "steel-stainless",
+        "slug": "g-7406-continuous-strength-method",
+        "guidance": (
+            "Use this when a stocky cross-section should be allowed to go past its plastic moment or its yield force, most of all in stainless steel. You need the elastic local buckling stress of the whole section, which mechanical/G-7108 can give. Member buckling is a separate check. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

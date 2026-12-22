@@ -2115,6 +2115,42 @@ _PLANNED = (
         keywords=('equivalent steel grade', 'Q355 equivalent S355', 'A572 grade 50 equivalent', 'S275 equivalent ASTM', 'steel grade comparison chart', 'SN490 equivalent', '钢材牌号 对照', 'Q355 对应 国外 牌号', 'S355 相当于 国标', '各国钢材 近似牌号'),
         related=('mechanical/G-1101', 'mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1316',
+        name='Japanese H sections (JIS): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 63 Japanese H sections, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('JIS H beam dimensions', 'H400x200x8x13 section properties', 'JIS G 3192 H section table', 'H-300x300x10x15', 'Japanese wide flange shapes', '日标 H 型钢', '日本 H 型钢 截面特性', 'JIS H 型钢 尺寸表'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1317',
+        name='Australian sections UB, UC and PFC: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 28 Australian universal beams, 13 universal columns and 10 parallel flange channels, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('Australian universal beam dimensions', '310UB40.4 section properties', 'Australian universal column table', '200UC46.2', 'AS/NZS 3679.1 sections', '澳标 型钢 UB UC', '澳大利亚 工字钢 截面特性', '澳标 槽钢 PFC'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7406',
+        name='Continuous strength method (CSM): cross-section strength with strain hardening',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Compression and bending strength of I-sections and square or rectangular hollow sections from the strain that local buckling allows, with strain hardening. For carbon steel, stainless steel and aluminium.'
+        ),
+        methods=('Continuous strength method, Gardner and others',),
+        keywords=('continuous strength method', 'CSM cross-section resistance', 'strain hardening bending resistance', 'deformation based design steel', 'stainless steel CSM moment', 'base curve local slenderness strain', '连续强度法', '应变硬化 截面承载力', '不锈钢 连续强度法 受弯'),
+        related=('mechanical/G-7108', 'mechanical/G-7401'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
