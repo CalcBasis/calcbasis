@@ -1,0 +1,393 @@
+calculation: mechanical/M-7209
+cases:
+- id: M-7209-V1
+  title: Hoist with four falls
+  kind: hand_calculation
+  source: Motion followed in 4000 time steps, work added up.
+  inputs:
+    load_mass:
+      value: 5200.0
+      unit: kg
+    drum_diameter:
+      value: 315.0
+      unit: mm
+    rope_falls: 4
+    gear_ratio: 40.0
+    efficiency:
+      value: 85.0
+      unit: percent
+    brake_torque:
+      value: 100.0
+      unit: N*m
+    required_safety: 1.6
+    lowering_speed:
+      value: 8.0
+      unit: m/min
+    fast_inertia:
+      value: 0.12
+      unit: kg*m**2
+    brake_delay:
+      value: 0.15
+      unit: s
+    stops_per_hour:
+      value: 60.0
+      unit: 1/h
+  expect:
+    no_warnings: true
+    results:
+      load_torque:
+        value: 42.6681212
+        unit: N*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 2.3436701
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_brake_safety:
+        value: 2.3436701
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_without_friction:
+        value: 1.99211959
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 2.00791159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 12.748645
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_torque_needed:
+        value: 68.268994
+        unit: N*m
+        rel_tol: 1.0e-06
+      shaft_speed:
+        value: 1293.4497
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 1785.21127
+        unit: rpm
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 0.5552599
+        unit: s
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 61.0910854
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deceleration:
+        value: 0.454093392
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 1.04630464
+        unit: '1'
+        rel_tol: 1.0e-06
+      brake_work:
+        value: 3.78810384
+        unit: kJ
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 63.1350641
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-7209-V2
+  title: Two brakes, no delay
+  kind: hand_calculation
+  source: Motion followed in 4000 time steps, work added up.
+  inputs:
+    load_mass:
+      value: 20000.0
+      unit: kg
+    drum_diameter:
+      value: 500.0
+      unit: mm
+    rope_falls: 2
+    gear_ratio: 60.0
+    efficiency:
+      value: 88.0
+      unit: percent
+    brake_torque:
+      value: 700.0
+      unit: N*m
+    brakes: 2
+    required_safety: 1.75
+    lowering_speed:
+      value: 10.0
+      unit: m/min
+    fast_inertia:
+      value: 1.5
+      unit: kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      load_torque:
+        value: 359.577167
+        unit: N*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 3.8934619
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_brake_safety:
+        value: 1.94673095
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_without_friction:
+        value: 3.42624648
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 24.516625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_torque_needed:
+        value: 314.630021
+        unit: N*m
+        rel_tol: 1.0e-06
+      shaft_speed:
+        value: 763.943727
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 763.943727
+        unit: rpm
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 0.121211403
+        unit: s
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 10.1009502
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deceleration:
+        value: 1.37500815
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 1.14021181
+        unit: '1'
+        rel_tol: 1.0e-06
+      brake_work:
+        value: 6.78783856
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-7209-V3
+  title: Holding only
+  kind: hand_calculation
+  source: Motion followed in 4000 time steps, work added up.
+  inputs:
+    load_mass:
+      value: 1000.0
+      unit: kg
+    drum_diameter:
+      value: 200.0
+      unit: mm
+    gear_ratio: 25.0
+    efficiency:
+      value: 90.0
+      unit: percent
+    brake_torque:
+      value: 80.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      load_torque:
+        value: 35.30394
+        unit: N*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 2.26603603
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_brake_safety:
+        value: 2.26603603
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_without_friction:
+        value: 2.03943243
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 0.980665
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 9.80665
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-7209-B1
+  title: No friction in the gear
+  kind: boundary
+  source: 'η = 100 %: both safeties are the same.'
+  inputs:
+    load_mass:
+      value: 1000.0
+      unit: kg
+    drum_diameter:
+      value: 200.0
+      unit: mm
+    gear_ratio: 25.0
+    efficiency:
+      value: 100.0
+      unit: percent
+    brake_torque:
+      value: 78.4532
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      holding_safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_without_friction:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7209-W1
+  title: Weak brake with a long delay
+  kind: hand_calculation
+  source: Motion followed in 4000 time steps, work added up.
+  inputs:
+    load_mass:
+      value: 5200.0
+      unit: kg
+    drum_diameter:
+      value: 315.0
+      unit: mm
+    rope_falls: 4
+    gear_ratio: 40.0
+    efficiency:
+      value: 85.0
+      unit: percent
+    brake_torque:
+      value: 50.0
+      unit: N*m
+    required_safety: 1.6
+    lowering_speed:
+      value: 8.0
+      unit: m/min
+    fast_inertia:
+      value: 0.12
+      unit: kg*m**2
+    brake_delay:
+      value: 0.8
+      unit: s
+    speed_limit:
+      value: 1500.0
+      unit: rpm
+  expect:
+    warnings:
+    - brake_weak
+    - overspeed
+    results:
+      load_torque:
+        value: 42.6681212
+        unit: N*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 1.17183505
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_brake_safety:
+        value: 1.17183505
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_without_friction:
+        value: 0.996059793
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 2.00791159
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 12.748645
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_torque_needed:
+        value: 68.268994
+        unit: N*m
+        rel_tol: 1.0e-06
+      shaft_speed:
+        value: 1293.4497
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 3916.17811
+        unit: rpm
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 7.75164116
+        unit: s
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 1617.97645
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deceleration:
+        value: 0.0580716657
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 1.00592166
+        unit: '1'
+        rel_tol: 1.0e-06
+      brake_work:
+        value: 71.2719119
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-7209-R1
+  title: Brake does not hold
+  kind: reject
+  source: The load torque is larger than the brake torque.
+  inputs:
+    load_mass:
+      value: 5200.0
+      unit: kg
+    drum_diameter:
+      value: 315.0
+      unit: mm
+    rope_falls: 1
+    gear_ratio: 40.0
+    efficiency:
+      value: 85.0
+      unit: percent
+    brake_torque:
+      value: 100.0
+      unit: N*m
+  expect_error: out_of_scope
+- id: M-7209-R2
+  title: Speed without inertia
+  kind: reject
+  source: The stopping distance needs the moving masses.
+  inputs:
+    load_mass:
+      value: 5200.0
+      unit: kg
+    drum_diameter:
+      value: 315.0
+      unit: mm
+    rope_falls: 4
+    gear_ratio: 40.0
+    efficiency:
+      value: 85.0
+      unit: percent
+    brake_torque:
+      value: 100.0
+      unit: N*m
+    lowering_speed:
+      value: 8.0
+      unit: m/min
+  expect_error: missing_input

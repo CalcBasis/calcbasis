@@ -1,0 +1,322 @@
+calculation: mechanical/M-3410
+cases:
+- id: M-3410-V1
+  title: Slide with the drive beside it
+  kind: hand_calculation
+  source: Pressure added up along the guide; drive force and moment repeated until they agree.
+  inputs:
+    guide_length:
+      value: 200
+      unit: mm
+    guide_width:
+      value: 40
+      unit: mm
+    friction: 0.15
+    drive_offset:
+      value: 120
+      unit: mm
+    process_force:
+      value: 800
+      unit: N
+    speed:
+      value: 0.5
+      unit: m/s
+    allowable_pressure:
+      value: 5
+      unit: MPa
+  expect:
+    warnings:
+    - both_faces
+    results:
+      drive_force:
+        value: 1095.89041
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 295.890411
+        unit: N
+        rel_tol: 1.0e-05
+      moment:
+        value: 131.506849
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      peak_pressure:
+        value: 0.493150685
+        unit: MPa
+        rel_tol: 1.0e-06
+      opposite_pressure:
+        value: 0.493150685
+        unit: MPa
+        rel_tol: 1.0e-06
+      jam_safety:
+        value: 3.7037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_pv:
+        value: 0.246575342
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 147.945205
+        unit: W
+        rel_tol: 1.0e-05
+      utilization:
+        value: 9.8630137
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3410-V2
+  title: Table with its weight in the middle third
+  kind: hand_calculation
+  source: Pressure added up along the guide; drive force and moment repeated until they agree.
+  inputs:
+    guide_length:
+      value: 400
+      unit: mm
+    guide_width:
+      value: 60
+      unit: mm
+    friction: 0.1
+    normal_load:
+      value: 2000
+      unit: N
+    load_offset:
+      value: 20
+      unit: mm
+    drive_offset:
+      value: 50
+      unit: mm
+    process_force:
+      value: 300
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 200.0
+        unit: N
+        rel_tol: 1.0e-05
+      moment:
+        value: 65.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.0833333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 0.123958333
+        unit: MPa
+        rel_tol: 1.0e-06
+      opposite_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      jam_safety:
+        value: 26.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3410-V3
+  title: Load, drive and moment together
+  kind: hand_calculation
+  source: Pressure added up along the guide; drive force and moment repeated until they agree.
+  inputs:
+    guide_length:
+      value: 250
+      unit: mm
+    guide_width:
+      value: 50
+      unit: mm
+    friction: 0.12
+    normal_load:
+      value: 1000
+      unit: N
+    load_offset:
+      value: -30
+      unit: mm
+    drive_offset:
+      value: 100
+      unit: mm
+    process_force:
+      value: 1500
+      unit: N
+    tilting_moment:
+      value: 20
+      unit: N*m
+  expect:
+    warnings:
+    - both_faces
+    results:
+      drive_force:
+        value: 1753.18034
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 253.180335
+        unit: N
+        rel_tol: 1.0e-05
+      moment:
+        value: 165.318034
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 0.397410624
+        unit: MPa
+        rel_tol: 1.0e-06
+      opposite_pressure:
+        value: 0.237410624
+        unit: MPa
+        rel_tol: 1.0e-06
+      jam_safety:
+        value: 6.94444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3410-B1
+  title: Drive in line
+  kind: boundary
+  source: 'No offset: friction is only μ times the load.'
+  inputs:
+    guide_length:
+      value: 200
+      unit: mm
+    guide_width:
+      value: 40
+      unit: mm
+    friction: 0.2
+    normal_load:
+      value: 500
+      unit: N
+    process_force:
+      value: 100
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      drive_force:
+        value: 200.0
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 100.0
+        unit: N
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      peak_pressure:
+        value: 0.0625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3410-W1
+  title: Fast and heavy
+  kind: hand_calculation
+  source: Pressure added up along the guide; drive force and moment repeated until they agree.
+  inputs:
+    guide_length:
+      value: 100
+      unit: mm
+    guide_width:
+      value: 20
+      unit: mm
+    friction: 0.15
+    normal_load:
+      value: 3000
+      unit: N
+    load_offset:
+      value: 30
+      unit: mm
+    speed:
+      value: 1
+      unit: m/s
+    allowable_pressure:
+      value: 2
+      unit: MPa
+    allowable_pv:
+      value: 1
+      unit: MPa*m/s
+  expect:
+    warnings:
+    - both_faces
+    - pv_too_high
+    - pressure_too_high
+    results:
+      drive_force:
+        value: 530.0
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 530.0
+        unit: N
+        rel_tol: 1.0e-05
+      moment:
+        value: 90.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 4.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      opposite_pressure:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pv:
+        value: 4.2
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 530.0
+        unit: W
+        rel_tol: 1.0e-05
+      utilization:
+        value: 210.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3410-R1
+  title: Short guide jams like a drawer
+  kind: reject
+  source: 3·0.2·200 = 120 mm are needed, 100 mm are there.
+  inputs:
+    guide_length:
+      value: 100
+      unit: mm
+    guide_width:
+      value: 30
+      unit: mm
+    friction: 0.2
+    drive_offset:
+      value: 200
+      unit: mm
+    process_force:
+      value: 50
+      unit: N
+  expect_error: out_of_scope
+- id: M-3410-R2
+  title: Friction above one
+  kind: reject
+  source: Such a guide does not slide.
+  inputs:
+    guide_length:
+      value: 100
+      unit: mm
+    guide_width:
+      value: 30
+      unit: mm
+    friction: 1.5
+  expect_error: out_of_scope

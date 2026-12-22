@@ -1,0 +1,287 @@
+calculation: mechanical/M-8204
+cases:
+- id: M-8204-V1
+  title: Piston ring in hot oil
+  kind: hand_calculation
+  source: Ring volume after Pappus, stretched cord from a cubic equation.
+  inputs:
+    ring_inside_diameter:
+      value: 47.22
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_diameter:
+      value: 48
+      unit: mm
+    gland_depth:
+      value: 2.95
+      unit: mm
+    groove_width:
+      value: 4.8
+      unit: mm
+    volume_swell:
+      value: 10
+      unit: percent
+    temperature_change:
+      value: 80
+      unit: delta_degC
+    rubber_expansion:
+      value: 160
+      unit: 1/MK
+    metal_expansion:
+      value: 12
+      unit: 1/MK
+    highest_fill:
+      value: 95
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      fill_assembled:
+        value: 68.8442855
+        unit: percent
+        rel_tol: 1.0e-06
+      fill_working:
+        value: 78.4479307
+        unit: percent
+        rel_tol: 1.0e-06
+      fitted_cord:
+        value: 3.50406361
+        unit: mm
+        rel_tol: 1.0e-06
+      squeeze_assembled:
+        value: 15.8120305
+        unit: percent
+        rel_tol: 1.0e-06
+      squeeze_working:
+        value: 19.3980584
+        unit: percent
+        rel_tol: 1.0e-06
+      stretch:
+        value: 1.48583962
+        unit: percent
+        rel_tol: 1.0e-06
+      ring_volume:
+        value: 1560.36145
+        unit: mm**3
+        rel_tol: 1.0e-06
+      groove_volume:
+        value: 2266.5083
+        unit: mm**3
+        rel_tol: 1.0e-06
+      swell_to_full:
+        value: 40.2203972
+        unit: percent
+        rel_tol: 1.0e-06
+      width_for_fill:
+        value: 3.96368492
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8204-V2
+  title: Rod seal pressed together
+  kind: hand_calculation
+  source: Groove in the housing, the ring is a little too long.
+  inputs:
+    ring_inside_diameter:
+      value: 50
+      unit: mm
+    cord_diameter:
+      value: 3
+      unit: mm
+    groove_diameter:
+      value: 55
+      unit: mm
+    gland_depth:
+      value: 2.5
+      unit: mm
+    groove_width:
+      value: 4
+      unit: mm
+    seal_type: rod
+    volume_swell:
+      value: -3
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      fill_assembled:
+        value: 71.3590331
+        unit: percent
+        rel_tol: 1.0e-06
+      fill_working:
+        value: 69.2182621
+        unit: percent
+        rel_tol: 1.0e-06
+      fitted_cord:
+        value: 3.02957031
+        unit: mm
+        rel_tol: 1.0e-06
+      squeeze_assembled:
+        value: 17.4800468
+        unit: percent
+        rel_tol: 1.0e-06
+      squeeze_working:
+        value: 16.6379483
+        unit: percent
+        rel_tol: 1.0e-06
+      stretch:
+        value: -1.94258549
+        unit: percent
+        rel_tol: 1.0e-06
+      ring_volume:
+        value: 1176.95032
+        unit: mm**3
+        rel_tol: 1.0e-06
+      groove_volume:
+        value: 1649.33614
+        unit: mm**3
+        rel_tol: 1.0e-06
+      swell_to_full:
+        value: 40.1364279
+        unit: percent
+        rel_tol: 1.0e-06
+      width_for_fill:
+        value: 2.76873049
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8204-B1
+  title: Groove just full after swelling
+  kind: boundary
+  source: The swelling is the one that fills the groove.
+  inputs:
+    ring_inside_diameter:
+      value: 47.22
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_diameter:
+      value: 48
+      unit: mm
+    gland_depth:
+      value: 2.95
+      unit: mm
+    groove_width:
+      value: 4.8
+      unit: mm
+    volume_swell:
+      value: 45.255338561
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      fill_working:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      swell_to_full:
+        value: 45.2553386
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8204-W1
+  title: Too much swelling
+  kind: hand_calculation
+  source: 60 % swelling in a normal groove.
+  inputs:
+    ring_inside_diameter:
+      value: 47.22
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_diameter:
+      value: 48
+      unit: mm
+    gland_depth:
+      value: 2.95
+      unit: mm
+    groove_width:
+      value: 4.8
+      unit: mm
+    volume_swell:
+      value: 60
+      unit: percent
+  expect:
+    warnings:
+    - groove_overfilled
+    results:
+      fill_working:
+        value: 110.150857
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8204-W2
+  title: Groove too deep
+  kind: hand_calculation
+  source: The cord does not touch the other side.
+  inputs:
+    ring_inside_diameter:
+      value: 47.22
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_diameter:
+      value: 48
+      unit: mm
+    gland_depth:
+      value: 3.6
+      unit: mm
+    groove_width:
+      value: 5
+      unit: mm
+    highest_fill:
+      value: 50
+      unit: percent
+  expect:
+    warnings:
+    - no_squeeze
+    - fill_too_high
+    results:
+      squeeze_assembled:
+        value: -2.73786111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8204-R1
+  title: Groove deeper than the housing diameter
+  kind: reject
+  source: The groove does not fit.
+  inputs:
+    ring_inside_diameter:
+      value: 5
+      unit: mm
+    cord_diameter:
+      value: 3
+      unit: mm
+    groove_diameter:
+      value: 6
+      unit: mm
+    gland_depth:
+      value: 3.5
+      unit: mm
+    groove_width:
+      value: 4
+      unit: mm
+    seal_type: rod
+  expect_error: invalid_value
+- id: M-8204-R2
+  title: No width
+  kind: reject
+  source: The width has to be above zero.
+  inputs:
+    ring_inside_diameter:
+      value: 47.22
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_diameter:
+      value: 48
+      unit: mm
+    gland_depth:
+      value: 2.95
+      unit: mm
+    groove_width:
+      value: 0
+      unit: mm
+  expect_error: out_of_scope

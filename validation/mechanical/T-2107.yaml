@@ -1,0 +1,184 @@
+calculation: mechanical/T-2107
+cases:
+- id: T-2107-V1
+  title: 30 m tank 3 m above the bottom
+  kind: hand_calculation
+  source: Hoop force p·r, growth from Hooke's law, decay from D·w'''' + E·t·w/r² = 0 with 4·β⁴ = 12·(1 − ν²)/(r²·t²).
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    thickness:
+      value: 14.0
+      unit: mm
+    liquid_level:
+      value: 12.0
+      unit: m
+    elevation:
+      value: 3.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 75.0208725
+        unit: kPa
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 1125.31309
+        unit: N/mm
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 80.3795062
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      radial_growth:
+        value: 6.02846297
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_rotation:
+        value: 0.0383783872
+        unit: deg
+        rel_tol: 1.0e-06
+      decay_length:
+        value: 356.507758
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 1.06952328
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 80.3795062
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2107-V2
+  title: Aluminium tank with gas pressure and roof load
+  kind: hand_calculation
+  source: Biaxial Hooke's law; vertical stress from 5 kPa of gas and 24 N/mm of load.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    liquid_level:
+      value: 6.0
+      unit: m
+    elevation:
+      value: 2.0
+      unit: m
+    specific_gravity: 1.0
+    gas_pressure:
+      value: 5.0
+      unit: kPa
+    vertical_load:
+      value: 24.0
+      unit: N/mm
+    elastic_modulus:
+      value: 70.0
+      unit: GPa
+    poisson_ratio: 0.33
+  expect:
+    no_warnings: true
+    results:
+      hoop_stress:
+        value: 29.4844
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: -2.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      radial_growth:
+        value: 1.72882286
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 30.7176044
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2107-B1
+  title: At the liquid surface
+  kind: boundary
+  source: No pressure at the surface.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 8.0
+      unit: mm
+    liquid_level:
+      value: 10.0
+      unit: m
+    elevation:
+      value: 10.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      hoop_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      radial_growth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: T-2107-W1
+  title: At the bottom edge
+  kind: hand_calculation
+  source: Free membrane value; the bottom holds the shell here.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 10.0
+      unit: mm
+    liquid_level:
+      value: 10.0
+      unit: m
+    elevation:
+      value: 0.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    warnings:
+    - near_bottom
+    results:
+      hoop_stress:
+        value: 98.0665
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2107-R1
+  title: Point above the liquid
+  kind: reject
+  source: The formula holds only below the surface.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 10.0
+      unit: mm
+    liquid_level:
+      value: 5.0
+      unit: m
+    elevation:
+      value: 6.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: invalid_value

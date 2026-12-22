@@ -1,0 +1,337 @@
+calculation: mechanical/M-6310
+cases:
+- id: M-6310-V1
+  title: Chain measured after 4000 hours
+  kind: hand_calculation
+  source: Circle through the longer links; wear volume added up over both sprockets and both spans.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    allowable_elongation:
+      value: 3
+      unit: percent
+    measured_elongation:
+      value: 0.8
+      unit: percent
+    measured_time:
+      value: 4000
+      unit: h
+    chain_links: 120
+  expect:
+    no_warnings: true
+    results:
+      elongation_limit:
+        value: 3.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_at_limit:
+        value: 4.32264805
+        unit: mm
+        rel_tol: 1.0e-05
+      elongation_now:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_now:
+        value: 1.15270615
+        unit: mm
+        rel_tol: 1.0e-05
+      time_left:
+        value: 11000.0
+        unit: h
+        rel_tol: 1.0e-06
+      elongation_rate:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      wear_life:
+        value: 15000.0
+        unit: h
+        rel_tol: 1.0e-06
+      length_increase:
+        value: 57.15
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6310-V2
+  title: Large sprocket limits the wear
+  kind: hand_calculation
+  source: Circle through the longer links; wear volume added up over both sprockets and both spans.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    teeth_1: 21
+    teeth_2: 95
+    allowable_elongation:
+      value: 3
+      unit: percent
+    allowable_rise:
+      value: 2.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      elongation_for_rise:
+        value: 1.30170745
+        unit: percent
+        rel_tol: 1.0e-06
+      elongation_limit:
+        value: 1.30170745
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_at_limit:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-6310-V3
+  title: Life from a wear coefficient
+  kind: hand_calculation
+  source: Circle through the longer links; wear volume added up over both sprockets and both spans.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    allowable_elongation:
+      value: 2
+      unit: percent
+    wear_coefficient:
+      value: 1.0e-07
+      unit: mm**3/(N*m)
+    pin_diameter:
+      value: 5.08
+      unit: mm
+    bush_length:
+      value: 13.28
+      unit: mm
+    tight_force:
+      value: 1500
+      unit: N
+    slack_force:
+      value: 100
+      unit: N
+    speed:
+      value: 3
+      unit: m/s
+    chain_links: 120
+  expect:
+    no_warnings: true
+    results:
+      elongation_limit:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_at_limit:
+        value: 2.88176537
+        unit: mm
+        rel_tol: 1.0e-05
+      joint_pressure:
+        value: 22.2346077
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_per_round:
+        value: 1.11995022
+        unit: mm
+        rel_tol: 1.0e-06
+      wear_per_round:
+        value: 2.65617641e-06
+        unit: um
+        rel_tol: 1.0e-06
+      elongation_rate:
+        value: 0.0948575618
+        unit: percent
+        rel_tol: 1.0e-06
+      wear_life:
+        value: 21084.2442
+        unit: h
+        rel_tol: 1.0e-06
+      length_increase:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6310-W1
+  title: Chain past its limit
+  kind: hand_calculation
+  source: Circle through the longer links; wear volume added up over both sprockets and both spans.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    allowable_elongation:
+      value: 2
+      unit: percent
+    measured_elongation:
+      value: 2.4
+      unit: percent
+    measured_time:
+      value: 9000
+      unit: h
+  expect:
+    warnings:
+    - worn_out
+    results:
+      elongation_limit:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_at_limit:
+        value: 2.88176537
+        unit: mm
+        rel_tol: 1.0e-05
+      elongation_now:
+        value: 2.4
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_now:
+        value: 3.45811844
+        unit: mm
+        rel_tol: 1.0e-05
+      time_left:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      elongation_rate:
+        value: 0.266666667
+        unit: percent
+        rel_tol: 1.0e-06
+      wear_life:
+        value: 7500.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-6310-W2
+  title: Dry chain
+  kind: hand_calculation
+  source: Circle through the longer links; wear volume added up over both sprockets and both spans.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    allowable_elongation:
+      value: 2
+      unit: percent
+    target_life:
+      value: 5000
+      unit: h
+    wear_coefficient:
+      value: 2.0e-06
+      unit: mm**3/(N*m)
+    pin_diameter:
+      value: 5.08
+      unit: mm
+    bush_length:
+      value: 13.28
+      unit: mm
+    tight_force:
+      value: 1500
+      unit: N
+    slack_force:
+      value: 100
+      unit: N
+    speed:
+      value: 3
+      unit: m/s
+    chain_links: 120
+  expect:
+    warnings:
+    - life_short
+    results:
+      elongation_limit:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_at_limit:
+        value: 2.88176537
+        unit: mm
+        rel_tol: 1.0e-05
+      joint_pressure:
+        value: 22.2346077
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_per_round:
+        value: 1.11995022
+        unit: mm
+        rel_tol: 1.0e-06
+      wear_per_round:
+        value: 5.31235283e-05
+        unit: um
+        rel_tol: 1.0e-06
+      elongation_rate:
+        value: 1.89715124
+        unit: percent
+        rel_tol: 1.0e-06
+      wear_life:
+        value: 1054.21221
+        unit: h
+        rel_tol: 1.0e-06
+      length_increase:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6310-B1
+  title: Six teeth
+  kind: boundary
+  source: 'sin 30° = 1/2: the climb is the elongation of one pitch.'
+  inputs:
+    pitch:
+      value: 10
+      unit: mm
+    teeth_1: 6
+    teeth_2: 6
+    allowable_elongation:
+      value: 2
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      rise_at_limit:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6310-R1
+  title: No limit given
+  kind: reject
+  source: There is nothing to compare with.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    measured_elongation:
+      value: 1
+      unit: percent
+    measured_time:
+      value: 1000
+      unit: h
+  expect_error: missing_input
+- id: M-6310-R2
+  title: Measurement and coefficient
+  kind: reject
+  source: Both give the rate.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 19
+    teeth_2: 57
+    allowable_elongation:
+      value: 2
+      unit: percent
+    measured_elongation:
+      value: 1
+      unit: percent
+    measured_time:
+      value: 1000
+      unit: h
+    wear_coefficient:
+      value: 1.0e-09
+      unit: mm**3/(N*m)
+  expect_error: conflicting_inputs

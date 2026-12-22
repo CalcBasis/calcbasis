@@ -1,0 +1,273 @@
+calculation: mechanical/M-8303
+cases:
+- id: M-8303-V1
+  title: Gear glued on a shaft
+  kind: hand_calculation
+  source: Strength per millimetre of length times length.
+  inputs:
+    diameter:
+      value: 30
+      unit: mm
+    shear_strength:
+      value: 25
+      unit: MPa
+    reduction: 0.4
+    joint_length:
+      value: 35
+      unit: mm
+    torque:
+      value: 180
+      unit: N*m
+    axial_force:
+      value: 4
+      unit: kN
+    safety: 1.5
+    gap:
+      value: 0.05
+      unit: mm
+    largest_gap:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_length:
+        value: 20.1316848
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_area:
+        value: 3298.67229
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 32.9867229
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 494.800843
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.83460664
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 2.60782942
+        unit: '1'
+        rel_tol: 1.0e-06
+      adhesive_volume:
+        value: 0.0824668072
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: M-8303-V2
+  title: Length for a bearing seat
+  kind: hand_calculation
+  source: Strength per millimetre of length times length.
+  inputs:
+    diameter:
+      value: 52
+      unit: mm
+    shear_strength:
+      value: 20
+      unit: MPa
+    reduction: 0.3
+    axial_force:
+      value: 8
+      unit: kN
+    safety: 2
+  expect:
+    no_warnings: true
+    results:
+      working_strength:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_length:
+        value: 16.3235839
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_area:
+        value: 2666.66667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 416.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8303-V3
+  title: Glued press fit
+  kind: hand_calculation
+  source: Strength per millimetre of length times length.
+  inputs:
+    diameter:
+      value: 40
+      unit: mm
+    shear_strength:
+      value: 25
+      unit: MPa
+    reduction: 0.5
+    joint_length:
+      value: 40
+      unit: mm
+    fit_pressure:
+      value: 30
+      unit: MPa
+    friction: 0.15
+  expect:
+    no_warnings: true
+    results:
+      working_strength:
+        value: 17.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_area:
+        value: 5026.54825
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 85.4513202
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 1709.0264
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-8303-W1
+  title: Long, thin and too weak
+  kind: hand_calculation
+  source: Strength per millimetre of length times length.
+  inputs:
+    diameter:
+      value: 12
+      unit: mm
+    shear_strength:
+      value: 15
+      unit: MPa
+    reduction: 0.2
+    joint_length:
+      value: 30
+      unit: mm
+    torque:
+      value: 30
+      unit: N*m
+    gap:
+      value: 0.3
+      unit: mm
+    largest_gap:
+      value: 0.15
+      unit: mm
+  expect:
+    warnings:
+    - too_weak
+    - gap_too_large
+    - long_joint
+    results:
+      working_strength:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_length:
+        value: 44.2097064
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_area:
+        value: 1130.97336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 3.39292007
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 20.3575204
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 4.42097064
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 0.678584013
+        unit: '1'
+        rel_tol: 1.0e-06
+      adhesive_volume:
+        value: 0.169646003
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: M-8303-B1
+  title: Length from the load, checked again
+  kind: boundary
+  source: π·20·25·10 = 15.7 kN.
+  inputs:
+    diameter:
+      value: 20
+      unit: mm
+    shear_strength:
+      value: 10
+      unit: MPa
+    reduction: 1
+    joint_length:
+      value: 25
+      unit: mm
+    axial_force:
+      value: 15.7079632679
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_length:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8303-R1
+  title: Neither length nor load
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    diameter:
+      value: 30
+      unit: mm
+    shear_strength:
+      value: 25
+      unit: MPa
+    reduction: 0.4
+  expect_error: missing_input
+- id: M-8303-R2
+  title: Press fit without friction
+  kind: reject
+  source: Its share is unknown.
+  inputs:
+    diameter:
+      value: 40
+      unit: mm
+    shear_strength:
+      value: 25
+      unit: MPa
+    reduction: 0.5
+    joint_length:
+      value: 40
+      unit: mm
+    fit_pressure:
+      value: 30
+      unit: MPa
+  expect_error: missing_input

@@ -1,0 +1,367 @@
+calculation: mechanical/M-4804
+cases:
+- id: M-4804-V1
+  title: Gantry axis with gearbox
+  kind: hand_calculation
+  source: Work and kinetic energy per turn of the pinion.
+  inputs:
+    mass:
+      value: 800.0
+      unit: kg
+    speed:
+      value: 2.0
+      unit: m/s
+    acceleration:
+      value: 3.0
+      unit: m/s**2
+    guide_friction: 0.01
+    process_force:
+      value: 500.0
+      unit: N
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 20
+    helix_angle:
+      value: 19.5283
+      unit: deg
+    gear_ratio: 7.0
+    efficiency:
+      value: 92.0
+      unit: percent
+    motor_inertia:
+      value: 30.0
+      unit: kg*cm**2
+    backlash:
+      value: 3.0
+      unit: arcmin
+    allowable_force:
+      value: 12000.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      feed_force:
+        value: 2978.4532
+        unit: N
+        rel_tol: 1.0e-06
+      steady_force:
+        value: 578.4532
+        unit: N
+        rel_tol: 1.0e-06
+      pinion_torque:
+        value: 94.8072403
+        unit: N*m
+        rel_tol: 1.0e-06
+      pinion_speed:
+        value: 599.999175
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 16.7008218
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 4199.99422
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 6.47489826
+        unit: kW
+        rel_tol: 1.0e-06
+      reflected_inertia:
+        value: 165.422796
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+      pinion_diameter:
+        value: 63.6620648
+        unit: mm
+        rel_tol: 1.0e-06
+      travel_per_turn:
+        value: 200.000275
+        unit: mm
+        rel_tol: 1.0e-06
+      separating_force:
+        value: 1150.23378
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 1056.38151
+        unit: N
+        rel_tol: 1.0e-06
+      inertia_ratio:
+        value: 5.51409319
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_error:
+        value: 27.777816
+        unit: um
+        rel_tol: 1.0e-06
+      safety:
+        value: 4.0289369
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4804-V2
+  title: Lifting axis
+  kind: hand_calculation
+  source: Work and kinetic energy per turn of the pinion.
+  inputs:
+    mass:
+      value: 250.0
+      unit: kg
+    speed:
+      value: 1.0
+      unit: m/s
+    acceleration:
+      value: 2.0
+      unit: m/s**2
+    incline:
+      value: 90.0
+      unit: deg
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 25
+    gear_ratio: 10.0
+    efficiency:
+      value: 90.0
+      unit: percent
+  expect:
+    warnings:
+    - runs_back
+    results:
+      feed_force:
+        value: 2951.6625
+        unit: N
+        rel_tol: 1.0e-06
+      steady_force:
+        value: 2451.6625
+        unit: N
+        rel_tol: 1.0e-06
+      pinion_torque:
+        value: 73.7915625
+        unit: N*m
+        rel_tol: 1.0e-06
+      pinion_speed:
+        value: 381.971863
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 8.1990625
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 3819.71863
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 3.279625
+        unit: kW
+        rel_tol: 1.0e-06
+      reflected_inertia:
+        value: 15.625
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+      pinion_diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel_per_turn:
+        value: 157.079633
+        unit: mm
+        rel_tol: 1.0e-06
+      separating_force:
+        value: 1074.31729
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4804-V3
+  title: Slow conveyor on the motor shaft
+  kind: hand_calculation
+  source: Work and kinetic energy per turn of the pinion.
+  inputs:
+    mass:
+      value: 2000.0
+      unit: kg
+    speed:
+      value: 0.3
+      unit: m/s
+    guide_friction: 0.1
+    incline:
+      value: 3.0
+      unit: deg
+    module:
+      value: 5.0
+      unit: mm
+    teeth: 18
+  expect:
+    no_warnings: true
+    results:
+      feed_force:
+        value: 2985.12288
+        unit: N
+        rel_tol: 1.0e-06
+      steady_force:
+        value: 2985.12288
+        unit: N
+        rel_tol: 1.0e-06
+      pinion_torque:
+        value: 134.330529
+        unit: N*m
+        rel_tol: 1.0e-06
+      pinion_speed:
+        value: 63.6619772
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 134.330529
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 63.6619772
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 0.895536863
+        unit: kW
+        rel_tol: 1.0e-06
+      reflected_inertia:
+        value: 40500.0
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+      pinion_diameter:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel_per_turn:
+        value: 282.743339
+        unit: mm
+        rel_tol: 1.0e-06
+      separating_force:
+        value: 1086.49587
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4804-B1
+  title: Feed force equal to the allowable one
+  kind: boundary
+  source: m·a = F_zul without friction and slope.
+  inputs:
+    mass:
+      value: 1000.0
+      unit: kg
+    speed:
+      value: 1.0
+      unit: m/s
+    acceleration:
+      value: 5.0
+      unit: m/s**2
+    module:
+      value: 4.0
+      unit: mm
+    teeth: 20
+    allowable_force:
+      value: 5000.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      feed_force:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pinion_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4804-W1
+  title: Rack too weak
+  kind: hand_calculation
+  source: Work and kinetic energy per turn of the pinion.
+  inputs:
+    mass:
+      value: 1000.0
+      unit: kg
+    speed:
+      value: 1.0
+      unit: m/s
+    acceleration:
+      value: 8.0
+      unit: m/s**2
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 20
+    allowable_force:
+      value: 5000.0
+      unit: N
+  expect:
+    warnings:
+    - rack_overloaded
+    results:
+      feed_force:
+        value: 8000.0
+        unit: N
+        rel_tol: 1.0e-06
+      steady_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      pinion_torque:
+        value: 160.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      pinion_speed:
+        value: 477.464829
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 160.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 477.464829
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 8.0
+        unit: kW
+        rel_tol: 1.0e-06
+      reflected_inertia:
+        value: 4000.0
+        unit: kg*cm**2
+        rel_tol: 1.0e-06
+      pinion_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      travel_per_turn:
+        value: 125.663706
+        unit: mm
+        rel_tol: 1.0e-06
+      separating_force:
+        value: 2911.76187
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4804-R1
+  title: Part of a tooth
+  kind: reject
+  source: The number of teeth has to be whole.
+  inputs:
+    mass:
+      value: 1000.0
+      unit: kg
+    speed:
+      value: 1.0
+      unit: m/s
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 20.5
+  expect_error: invalid_value

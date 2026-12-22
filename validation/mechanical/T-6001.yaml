@@ -1,0 +1,183 @@
+calculation: mechanical/T-6001
+cases:
+- id: T-6001-P1
+  title: Example 1, site with map values
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 1: S_DS = 0.75, S_D1 = 0.44,
+    T_S = 0.59 s, A_i = 0.21, A_c = 0.054.'
+  inputs:
+    short_acceleration: 1.03
+    one_second_acceleration: 0.42
+    short_site_factor: 1.09
+    long_site_factor: 1.58
+    convective_period:
+      value: 6.09
+      unit: s
+    transition_period:
+      value: 12.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      design_short_acceleration:
+        value: 0.75
+        unit: '1'
+        rel_tol: 0.005
+      design_second_acceleration:
+        value: 0.44
+        unit: '1'
+        rel_tol: 0.01
+      corner_period:
+        value: 0.59
+        unit: s
+        rel_tol: 0.01
+      impulsive_acceleration:
+        value: 0.21
+        unit: '1'
+        rel_tol: 0.02
+      convective_acceleration:
+        value: 0.054
+        unit: '1'
+        rel_tol: 0.01
+- id: T-6001-P2
+  title: Example 2, site with a peak ground acceleration
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 2: S_P = 0.23, S_DS = 0.63,
+    S_D1 = 0.46, T_S = 0.73 s.'
+  inputs:
+    peak_acceleration: 0.23
+    short_site_factor: 1.09
+    long_site_factor: 1.58
+    convective_period:
+      value: 6.09
+      unit: s
+  expect:
+    results:
+      design_short_acceleration:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.01
+      design_second_acceleration:
+        value: 0.46
+        unit: '1'
+        rel_tol: 0.015
+      corner_period:
+        value: 0.73
+        unit: s
+        rel_tol: 0.01
+- id: T-6001-V1
+  title: Anchored tank of use group III, long sloshing period
+  kind: hand_calculation
+  source: S_DS = 1.2·0.5 = 0.6; S_D1 = 1.6·0.25 = 0.4; A_i = 0.6·1.5/4; A_c = 1.5·0.4·4/64·1.5/2.
+  inputs:
+    peak_acceleration: 0.2
+    short_site_factor: 1.2
+    long_site_factor: 1.6
+    convective_period:
+      value: 8.0
+      unit: s
+    importance_factor: 1.5
+    anchorage: mechanical
+  expect:
+    results:
+      impulsive_acceleration:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-06
+      convective_acceleration:
+        value: 0.028125
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_acceleration:
+        value: 0.084
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_short_acceleration:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_second_acceleration:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_period:
+        value: 0.666666667
+        unit: s
+        rel_tol: 1.0e-06
+      impulsive_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6001-B1
+  title: 'Soft soil: the limit with S_1 decides'
+  kind: boundary
+  source: S_DS = 2/3·0.9·0.6 = 0.36, less than 0.5·S_1 = 0.4; A_i = 0.4/3.5.
+  inputs:
+    short_acceleration: 0.6
+    one_second_acceleration: 0.8
+    short_site_factor: 0.9
+    long_site_factor: 2.4
+    convective_period:
+      value: 5.0
+      unit: s
+    transition_period:
+      value: 6.0
+      unit: s
+    site_class: E_F
+  expect:
+    results:
+      impulsive_acceleration:
+        value: 0.114285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      convective_acceleration:
+        value: 0.114285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6001-B2
+  title: 'Very low hazard: 0.007'
+  kind: boundary
+  source: S_DS/3.5 = 0.0143/3.5 is below 0.007.
+  inputs:
+    peak_acceleration: 0.004
+    short_site_factor: 1.0
+    long_site_factor: 1.0
+    convective_period:
+      value: 5.0
+      unit: s
+  expect:
+    results:
+      impulsive_acceleration:
+        value: 0.007
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6001-R1
+  title: Map values and peak together
+  kind: reject
+  source: Only one description of the site may be given.
+  inputs:
+    short_acceleration: 1.03
+    one_second_acceleration: 0.42
+    short_site_factor: 1.09
+    long_site_factor: 1.58
+    convective_period:
+      value: 6.09
+      unit: s
+    transition_period:
+      value: 12.0
+      unit: s
+    peak_acceleration: 0.3
+  expect_error: invalid_value
+- id: T-6001-R2
+  title: Map values without T_L
+  kind: reject
+  source: T_L comes from the map too.
+  inputs:
+    short_acceleration: 1.03
+    one_second_acceleration: 0.42
+    short_site_factor: 1.09
+    long_site_factor: 1.58
+    convective_period:
+      value: 6.09
+      unit: s
+  expect_error: missing_input

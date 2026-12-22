@@ -1,0 +1,164 @@
+calculation: mechanical/L-8009
+cases:
+- id: L-8009-V1
+  title: Soil terrace of 20 m
+  kind: hand_calculation
+  source: 'H = 20: 2 steps; H/L = 0.5: 1 step; a = 0.3; L_1/H = 1.5: 1.0; 1.3 x 0.16 = 0.208.'
+  inputs:
+    ground: soil
+    terrain_height:
+      value: 20
+      unit: m
+    slope_run:
+      value: 40
+      unit: m
+    edge_distance:
+      value: 30
+      unit: m
+    maximum_influence_coefficient: 0.16
+  expect:
+    no_warnings: true
+    results:
+      amplification_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance_adjustment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_slope:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplified_coefficient:
+        value: 0.208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8009-V2
+  title: Rock hill, site away from the edge
+  kind: hand_calculation
+  source: 'H = 50: 2 steps; H/L = 1.25: 3 steps; a = 0.5; L_1/H = 3: 0.6; 1.30.'
+  inputs:
+    ground: rock
+    terrain_height:
+      value: 50
+      unit: m
+    slope_run:
+      value: 40
+      unit: m
+    edge_distance:
+      value: 150
+      unit: m
+  expect:
+    results:
+      amplification_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance_adjustment:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8009-V3
+  title: Lower limit
+  kind: hand_calculation
+  source: 'H = 4 m, H/L = 0.2: a = 0; the limit of 1.1 governs.'
+  inputs:
+    ground: soil
+    terrain_height:
+      value: 4
+      unit: m
+    slope_run:
+      value: 20
+      unit: m
+    edge_distance:
+      value: 0
+      unit: m
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      amplification_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8009-B1
+  title: Largest factor
+  kind: boundary
+  source: 'H = 25 m, H/L = 1.0: a = 0.6, factor 1.6.'
+  inputs:
+    ground: soil
+    terrain_height:
+      value: 25
+      unit: m
+    slope_run:
+      value: 25
+      unit: m
+    edge_distance:
+      value: 0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      amplification_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      increase:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8009-B2
+  title: Distance of five heights
+  kind: boundary
+  source: 'L_1/H = 5: 0.3; 1 + 0.3 x 0.6 = 1.18.'
+  inputs:
+    ground: soil
+    terrain_height:
+      value: 30
+      unit: m
+    slope_run:
+      value: 30
+      unit: m
+    edge_distance:
+      value: 150
+      unit: m
+  expect:
+    results:
+      amplification_factor:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      distance_adjustment:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8009-R1
+  title: No height
+  kind: reject
+  source: The height must be positive.
+  inputs:
+    ground: soil
+    terrain_height:
+      value: 0
+      unit: m
+    slope_run:
+      value: 20
+      unit: m
+    edge_distance:
+      value: 0
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,157 @@
+calculation: mechanical/L-5101
+cases:
+- id: L-5101-V1
+  title: Alpine region, zone 2, 728 m
+  kind: hand_calculation
+  source: (1.284 + 0.009) x 2 = 2.586 kN/m2.
+  inputs:
+    climatic_region: alpine
+    zone_number: 2
+    altitude:
+      value: 728
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ground_snow_load:
+        value: 2.586
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      sea_level_load:
+        value: 1.293
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V2
+  title: Central East, zone 3, 128 m
+  kind: hand_calculation
+  source: (0.792 - 0.002) x 1.25 = 0.9875 kN/m2.
+  inputs:
+    climatic_region: central_east
+    zone_number: 3
+    altitude:
+      value: 128
+      unit: m
+  expect:
+    results:
+      ground_snow_load:
+        value: 0.9875
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V3
+  title: Mediterranean, zone 1, 904 m
+  kind: hand_calculation
+  source: 0.289 x (1 + 4) = 1.445 kN/m2.
+  inputs:
+    climatic_region: mediterranean
+    zone_number: 1
+    altitude:
+      value: 904
+      unit: m
+  expect:
+    results:
+      ground_snow_load:
+        value: 1.445
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V4
+  title: Central West, zone 3, 483 m
+  kind: hand_calculation
+  source: 0.492 - 0.082 + 0.5 = 0.91 kN/m2.
+  inputs:
+    climatic_region: central_west
+    zone_number: 3
+    altitude:
+      value: 483
+      unit: m
+  expect:
+    results:
+      ground_snow_load:
+        value: 0.91
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      sea_level_load:
+        value: 0.41
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V5
+  title: Sweden, zone 2, 168 m
+  kind: hand_calculation
+  source: 1.58 + 0.375 + 0.5 = 2.455 kN/m2.
+  inputs:
+    climatic_region: sweden_finland
+    zone_number: 2
+    altitude:
+      value: 168
+      unit: m
+  expect:
+    results:
+      ground_snow_load:
+        value: 2.455
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V6
+  title: Greece, zone 2, 1834 m
+  kind: hand_calculation
+  source: 0.81 x (1 + 4) = 4.05 kN/m2; high site.
+  inputs:
+    climatic_region: greece
+    zone_number: 2
+    altitude:
+      value: 1834
+      unit: m
+  expect:
+    warnings:
+    - high_site
+    results:
+      ground_snow_load:
+        value: 4.05
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-V7
+  title: Iberian Peninsula, zone 2, 524 m
+  kind: hand_calculation
+  source: 0.285 x 2 = 0.57 kN/m2.
+  inputs:
+    climatic_region: iberian_peninsula
+    zone_number: 2
+    altitude:
+      value: 524
+      unit: m
+  expect:
+    results:
+      ground_snow_load:
+        value: 0.57
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-B1
+  title: UK at sea level
+  kind: boundary
+  source: 'Zone 4: 0.56 - 0.1 = 0.46 kN/m2.'
+  inputs:
+    climatic_region: uk_ireland
+    zone_number: 4
+    altitude:
+      value: 0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ground_snow_load:
+        value: 0.46
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      sea_level_load:
+        value: 0.46
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5101-R1
+  title: Zone without snow
+  kind: reject
+  source: 'Iberian Peninsula, zone 0.5: 0.095 - 0.095 = 0.'
+  inputs:
+    climatic_region: iberian_peninsula
+    zone_number: 0.5
+    altitude:
+      value: 0
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,31 @@
+---
+/** Section through the joint of roof, top angle and shell. Slots: th (slope), wh, wc, tc, thk (roof plate), Le (ring width), Lv (ring depth), ta, A (whole area), P (pressure below the roof), W (load on the roof), z (weld). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through the edge of a tank roof. A strip of roof plate, the top of the shell and the top angle outside the shell together carry the ring force.">
+  <Defs />
+  <rect x="150" y="104" width="14" height="156" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M146 92 L396 38 L398 47 L148 101 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="150" y="104" width="14" height="92" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M146 92 L282 62.6 L284 71.6 L148 101 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  {(l.Le || l.W || l.z) && <path d="M150 104 H84 V114 H140 V160 H150 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />}
+  <path d="M146 92 L134 104 H146 Z" fill="#14232b" />
+  {l.P && <g stroke="#b93a0a" stroke-width="2.5">{[210, 304, 332, 360].map((x) => <line x1={x} y1="136" x2={x} y2={98 - (x - 146) * 0.216 + 14} marker-end="url(#af)" />)}<path d="M206 136 H364" /></g>}
+  {l.W && <g stroke="#b93a0a" stroke-width="2.5">{[210, 260, 310, 360].map((x) => <line x1={x} y1="16" x2={x} y2={90 - (x - 146) * 0.216 - 6} marker-end="url(#af)" />)}<path d="M206 16 H364" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.th && <path d="M290 101 H170 M262 101 A114 114 0 0 0 260 77" />}
+    {l.wh && !l.W && <><path d="M144 86 L137 54 M280 57 L273 25" /><line x1="140" y1="62" x2="273" y2="33" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.wc && <><path d="M168 104 H196 M168 196 H196" /><line x1="188" y1="106" x2="188" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.tc && <><line x1="126" y1="236" x2="148" y2="236" marker-end="url(#ah)" /><line x1="190" y1="236" x2="166" y2="236" marker-end="url(#ah)" /></>}
+    {l.Le && l.ta && <><path d="M84 122 V178 M150 200 V206" /><line x1="86" y1="172" x2="138" y2="172" marker-start="url(#ah)" /><path d="M138 172 H148" marker-end="url(#ah)" /><path d="M54 90 L92 107" marker-end="url(#ah)" /></>}
+    {l.Lv && <><path d="M146 160 H34 M80 104 H34" /><line x1="42" y1="106" x2="42" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.thk && <path d="M392 84 L372 53" marker-end="url(#ah)" />}
+    {l.z && <path d="M100 62 L136 97" marker-end="url(#ah)" />}
+    {l.A && <path d="M250 200 L166 160 M250 194 L240 82" />}
+  </g>
+  <g class="sym"><Sym s={l.th} x={268} y={96} /><Sym s={l.W ? '' : l.wh} x={196} y={38} /><Sym s={l.wc} x={194} y={154} /><Sym s={l.tc} x={196} y={241} /><Sym s={l.Lv} x={14} y={138} /><Sym s={l.ta} x={34} y={90} /><Sym s={l.Le} x={104} y={190} /><Sym s={l.thk} x={388} y={100} /><Sym s={l.z} x={78} y={58} /><Sym s={l.A} x={256} y={204} /></g>
+  <g class="sym load"><Sym s={l.P} x={372} y={142} /><Sym s={l.W} x={372} y={22} /></g>
+</svg>

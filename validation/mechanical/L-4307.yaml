@@ -1,0 +1,257 @@
+calculation: mechanical/L-4307
+cases:
+- id: L-4307-V1
+  title: Building of 30 m, simplified factor
+  kind: hand_calculation
+  source: >-
+    Q = 3.7 x 0.06^0.16 = 2.35888 kPa; C_f = 1.15886; S_q = 1.1 S_s(20 + 40 m) = 1.00585; base shear and moment
+    from the closed integral of the power law.
+  inputs:
+    building_height:
+      value: 30
+      unit: m
+    breadth:
+      value: 20
+      unit: m
+    depth:
+      value: 20
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 54.991644
+        unit: kN/m
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 1434.93946
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 22921.7385
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 2.35888041
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.15885589
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_dynamic_factor:
+        value: 1.00584568
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_eccentricity:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      torsion_load:
+        value: 54.991644
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4307-V2
+  title: Tower of 150 m
+  kind: hand_calculation
+  source: >-
+    S_q,h = 1.12618 for N = 0.3 Hz, damping 0.015; C_f(H/D = 5, B/D = 1.333) = 1.34402; direction factor 0.85; closed
+    integral.
+  inputs:
+    building_height:
+      value: 150
+      unit: m
+    breadth:
+      value: 40
+      unit: m
+    depth:
+      value: 30
+      unit: m
+    natural_frequency:
+      value: 0.3
+      unit: Hz
+    damping_ratio: 0.015
+    direction_factor: 0.85
+  expect:
+    warnings:
+    - across_wind
+    results:
+      line_load:
+        value: 157.049279
+        unit: kN/m
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 15897.7789
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 1392270.37
+        unit: kN*m
+        rel_tol: 1.0e-06
+      size_dynamic_factor:
+        value: 1.12618341
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_eccentricity:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-4307-V3
+  title: Sheltered tower at mid-height
+  kind: hand_calculation
+  source: Z_e = max(75 - 40, 18.75) = 35 m; H_e = 110 m; Q = 2.41778 kPa; S_q,z = 0.861149.
+  inputs:
+    building_height:
+      value: 150
+      unit: m
+    breadth:
+      value: 40
+      unit: m
+    depth:
+      value: 30
+      unit: m
+    natural_frequency:
+      value: 0.3
+      unit: Hz
+    damping_ratio: 0.015
+    height_reduction:
+      value: 40
+      unit: m
+    check_height:
+      value: 75
+      unit: m
+  expect:
+    results:
+      effective_height:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 2.41778351
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.28127767
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_dynamic_factor:
+        value: 0.861148563
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 106.708432
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-4307-V4
+  title: Circular building on a hill
+  kind: hand_calculation
+  source: C_f = 0.75, S_t = 1.2, S_q = 1.1 S_s(20 + 30 m).
+  inputs:
+    building_height:
+      value: 30
+      unit: m
+    breadth:
+      value: 15
+      unit: m
+    plan_shape: circular
+    topography_multiplier: 1.2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_dynamic_factor:
+        value: 1.02074668
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 848.192727
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 13549.0398
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-4307-V5
+  title: Default frequency
+  kind: hand_calculation
+  source: 'H = 80 m: N = 46/80 = 0.575 Hz.'
+  inputs:
+    building_height:
+      value: 80
+      unit: m
+    breadth:
+      value: 20
+      unit: m
+    depth:
+      value: 20
+      unit: m
+    damping_ratio: 0.02
+  expect:
+    results:
+      frequency_used:
+        value: 0.575
+        unit: Hz
+        rel_tol: 1.0e-06
+      size_dynamic_factor:
+        value: 1.08595197
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4307-B1
+  title: Pressure near the ground
+  kind: boundary
+  source: 'Z = 1 m: constant below 2.5 m, 3.7 x 0.005^0.16 = 1.585 kPa (1.59 in Table 3-1).'
+  inputs:
+    building_height:
+      value: 30
+      unit: m
+    breadth:
+      value: 20
+      unit: m
+    depth:
+      value: 20
+      unit: m
+    check_height:
+      value: 1
+      unit: m
+  expect:
+    results:
+      wind_pressure:
+        value: 1.58502795
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4307-R1
+  title: Slender beyond Equation 4-1
+  kind: reject
+  source: H/D = 15 > 12.
+  inputs:
+    building_height:
+      value: 150
+      unit: m
+    breadth:
+      value: 40
+      unit: m
+    depth:
+      value: 10
+      unit: m
+    natural_frequency:
+      value: 0.3
+      unit: Hz
+    damping_ratio: 0.015
+  expect_error: out_of_scope
+- id: L-4307-R2
+  title: Damping missing
+  kind: reject
+  source: Above 50 m the damping ratio is needed.
+  inputs:
+    building_height:
+      value: 80
+      unit: m
+    breadth:
+      value: 20
+      unit: m
+    depth:
+      value: 20
+      unit: m
+  expect_error: missing_input

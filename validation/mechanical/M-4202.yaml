@@ -1,0 +1,318 @@
+calculation: mechanical/M-4202
+cases:
+- id: M-4202-V1
+  title: Steel pinion with 24 teeth
+  kind: hand_calculation
+  source: Root curve drawn as the parallel curve of the path of the tool tip, weakest section searched on 800 000
+    points.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 24
+    face_width:
+      value: 40
+      unit: mm
+    torque:
+      value: 120
+      unit: N*m
+    load_factor: 1.5
+    allowable_stress:
+      value: 160
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 65.2584048
+        unit: MPa
+        rel_tol: 1.0e-06
+      lewis_form_factor:
+        value: 0.336630076
+        unit: '1'
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 2.78435861
+        unit: '1'
+        rel_tol: 1.0e-06
+      root_chord:
+        value: 7.50406213
+        unit: mm
+        rel_tol: 0.0001
+      bending_lever:
+        value: 6.96993433
+        unit: mm
+        rel_tol: 0.0001
+      load_direction_angle:
+        value: 28.2642718
+        unit: deg
+        rel_tol: 1.0e-06
+      tangential_force_result:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.40786503
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 294.214976
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_width:
+        value: 16.3146012
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4202-V2
+  title: Load at the highest point of single contact
+  kind: hand_calculation
+  source: The load point lies 0.6 base pitches below the tip on the line of action.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 24
+    face_width:
+      value: 40
+      unit: mm
+    torque:
+      value: 120
+      unit: N*m
+    load_position: single_contact
+    contact_ratio: 1.6
+  expect:
+    no_warnings: true
+    results:
+      form_factor:
+        value: 1.56972586
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 24.5269666
+        unit: MPa
+        rel_tol: 1.0e-06
+      load_direction_angle:
+        value: 19.2642718
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4202-V3
+  title: Helical gear with profile shift
+  kind: hand_calculation
+  source: Equal spur gear with 34.1 teeth.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 31
+    face_width:
+      value: 30
+      unit: mm
+    tangential_force:
+      value: 4000
+      unit: N
+    helix_angle:
+      value: 15
+      unit: deg
+    profile_shift: 0.3
+  expect:
+    no_warnings: true
+    results:
+      virtual_teeth:
+        value: 34.1112877
+        unit: '1'
+        rel_tol: 1.0e-06
+      form_factor:
+        value: 2.29017463
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 101.785539
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4202-B1
+  title: Almost a rack
+  kind: boundary
+  source: With 4000 teeth the flank is nearly straight and the weakest section lies on it; a straight flank gives
+    0.4633.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 4000
+    face_width:
+      value: 20
+      unit: mm
+    tangential_force:
+      value: 1000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      lewis_form_factor:
+        value: 0.462924318
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 53.9816686
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4202-W1
+  title: Undercut pinion with 12 teeth
+  kind: hand_calculation
+  source: The tool cuts into the foot of the tooth.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 12
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+    allowable_stress:
+      value: 150
+      unit: MPa
+  expect:
+    warnings:
+    - undercut
+    - overloaded
+    results:
+      form_factor:
+        value: 3.71952742
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 165.31233
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4202-W2
+  title: Light undercut with 15 teeth
+  kind: hand_calculation
+  source: The straight flank of the tool ends below the point where the undercut begins, so a little of the involute
+    is lost. The foot is drawn point by point from the path of the tool.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 15
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+  expect:
+    warnings:
+    - undercut
+    results:
+      form_factor:
+        value: 3.302814
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 117.4334
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: M-4202-V4
+  title: 25° teeth with a small rounding
+  kind: hand_calculation
+  source: Other basic rack.
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth: 40
+    face_width:
+      value: 50
+      unit: mm
+    tangential_force:
+      value: 9000
+      unit: N
+    pressure_angle:
+      value: 25
+      unit: deg
+    root_radius_coefficient: 0.2
+  expect:
+    no_warnings: true
+    results:
+      form_factor:
+        value: 2.10982384
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 75.9536582
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4202-R1
+  title: Torque and force given
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 20
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+    tangential_force:
+      value: 100
+      unit: N
+  expect_error: conflicting_inputs
+- id: M-4202-R2
+  title: Rounding too large
+  kind: reject
+  source: It does not fit between the flanks of the tool.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 20
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+    root_radius_coefficient: 0.6
+  expect_error: invalid_value
+- id: M-4202-R3
+  title: Contact ratio of two
+  kind: reject
+  source: There is no single contact.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 20
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+    load_position: single_contact
+    contact_ratio: 2.1
+  expect_error: out_of_scope
+- id: M-4202-R4
+  title: Pointed tooth
+  kind: reject
+  source: A large profile shift on few teeth.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 8
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+    profile_shift: 0.8
+  expect_error: invalid_value

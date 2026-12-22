@@ -1,0 +1,152 @@
+calculation: mechanical/L-2212
+cases:
+- id: L-2212-V1
+  title: Hall 40 m by 20 m, 8 m high
+  kind: hand_calculation
+  source: min(2.0, 3.2) = 2.0 m
+  inputs:
+    length:
+      value: 40.0
+      unit: m
+    width:
+      value: 20.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      zone_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      end_zone_width:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_part:
+        value: 3.2
+        unit: m
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+      low_rise:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2212-V2
+  title: Large low warehouse
+  kind: hand_calculation
+  source: min(10, 2) = 2 m, but 4 % of 100 m = 4 m
+  inputs:
+    length:
+      value: 150.0
+      unit: m
+    width:
+      value: 100.0
+      unit: m
+    height:
+      value: 5.0
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      zone_width:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      tenth_of_width:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2212-V3
+  title: Small shed
+  kind: hand_calculation
+  source: min(0.6, 1.2) m, but at least 3 ft
+  inputs:
+    length:
+      value: 8.0
+      unit: m
+    width:
+      value: 6.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      zone_width:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2212-V4
+  title: Narrow building higher than wide
+  kind: hand_calculation
+  source: 'Not low-rise: 15 m > 10 m'
+  inputs:
+    length:
+      value: 30.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    height:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - not_low_rise
+    results:
+      zone_width:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      low_rise:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-2212-V5
+  title: Height of exactly 60 ft
+  kind: boundary
+  source: 60 ft still counts as low-rise
+  inputs:
+    length:
+      value: 100.0
+      unit: ft
+    width:
+      value: 80.0
+      unit: ft
+    height:
+      value: 60.0
+      unit: ft
+  expect:
+    warnings: *id001
+    results:
+      zone_width:
+        value: 2.4384
+        unit: m
+        rel_tol: 1.0e-06
+      low_rise:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2212-V6
+  title: Zero height
+  kind: reject
+  source: The height is positive
+  inputs:
+    length:
+      value: 30.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    height:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

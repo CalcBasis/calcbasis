@@ -110,6 +110,18 @@ MACHINE_GROUPS = {
         "name_zh": "胶接",
         "description": "Mean stress and overlap of bonded lap, scarf and sleeve joints, and the stress peaks at the ends of the overlap.",
     },
+    "plastic-joints": {
+        "name": "Snap-fits and joints in plastic parts",
+        "name_zh": "塑料件卡扣与连接",
+        "description": "Strain and joining force of snap hooks and snap rings, metal pins pressed into plastic and how their grip "
+        "fades, and living hinges.",
+    },
+    "seals": {
+        "name": "Seals and packings",
+        "name_zh": "密封",
+        "description": "Filling of O-ring grooves after swelling and heating, face pressure and heat of mechanical seals, and gland "
+        "force and friction of soft packings.",
+    },
     "clutches-brakes": {
         "name": "Clutches and brakes",
         "name_zh": "离合器与制动器",
@@ -192,6 +204,25 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "Θ": r"\Theta",
+    "λ_2": r"\lambda_2",
+    "η_n": r"\eta_n",
+    "ε_γ": r"\varepsilon_{\gamma}",
+    "K_ε": r"K_{\varepsilon}",
+    "ε_h": r"\varepsilon_h",
+    "ε_m": r"\varepsilon_m",
+    "ε_n": r"\varepsilon_n",
+    "ε_zul": r"\varepsilon_{zul}",
+    "Σ": r"\Sigma",
+    "Σ_g": r"\Sigma_g",
+    "ε_b": r"\varepsilon_b",
+    "ε_d": r"\varepsilon_d",
+    "ε_g": r"\varepsilon_g",
+    "ω": r"\omega",
+    "ΔG_r": r"\Delta G_r",
+    "Δt_0": r"\Delta t_0",
+    "ε_α": r"\varepsilon_{\alpha}",
+    "η_z": r"\eta_z",
     "ΔF_i": r"\Delta F_i",
     "ΔL_1": r"\Delta L_1",
     "ΔL_2": r"\Delta L_2",
@@ -474,6 +505,76 @@ MACHINE = {
             r"S_{max,t} = S_{max} + \Delta S, \quad S_{min,t} = S_{min} + \Delta S",
         ],
     },
+    "mechanical/M-1015": {
+        "group": "fits-tolerances",
+        "slug": "m-1015-material-condition",
+        "featured_case": "M-1015-V1",
+        "guidance": (
+            "Use this when a drawing shows M or L in a circle behind a position or straightness tolerance. "
+            "With M, a hole larger than its smallest size may lie further off, because the screw still goes "
+            "in. The bonus is worth money: parts pass that a plain tolerance would reject. A gauge pin of the "
+            "size d_V checks M directly."
+        ),
+        "formulas_latex": [
+            r"\text{hole: } d_M = d_l, \; d_L = d_u; \quad \text{shaft: } d_M = d_u, \; d_L = d_l",
+            r"\text{M: } B = |d_a - d_M|; \quad \text{L: } B = |d_a - d_L|; \quad \text{none: } B = 0",
+            r"t_z = T + B, \quad T_{max} = T + d_u - d_l, \quad \Delta t = t_z - t_a",
+            r"\text{M, hole: } d_V = d_M - T, \quad d_R = d_L + T_{max}",
+            r"\text{M, shaft: } d_V = d_M + T, \quad d_R = d_L - T_{max}",
+            r"\text{L, hole: } d_V = d_M - T_{max}, \quad d_R = d_L + T",
+            r"\text{L, shaft: } d_V = d_M + T_{max}, \quad d_R = d_L - T",
+        ],
+    },
+    "mechanical/M-1016": {
+        "group": "fits-tolerances",
+        "slug": "m-1016-position-tolerance",
+        "featured_case": "M-1016-V1",
+        "guidance": (
+            "Use this when a drawing needs a position tolerance for a bolt pattern, or when you choose the "
+            "clearance hole. Through holes may each use the whole clearance; with tapped holes the two parts "
+            "have to share it. A plus-minus tolerance in x and y wastes room, because the corners of its "
+            "square lie outside the round zone."
+        ),
+        "formulas_latex": [
+            r"\text{floating: } T_{max} = H - F, \quad H_{req} = F + T",
+            r"\text{fixed: } T_{max} = \frac{H - F}{2} \text{ or } H - F - T_2, \quad H_{req} = F + T + T_2",
+            r"s = H - H_{req}, \quad H_v = H - T, \quad t_{xy} = \frac{T}{2 \sqrt{2}}",
+            r"P = 2 \sqrt{x^2 + y^2}, \quad B = H_a - H, \quad T_a = T + B, \quad U = \frac{P}{T_a}",
+        ],
+    },
+    "mechanical/M-1018": {
+        "group": "fits-tolerances",
+        "slug": "m-1018-cone-taper",
+        "featured_case": "M-1018-V1",
+        "guidance": (
+            "Use this to set a lathe, to check a cone with a gauge or to see how far a hub slides up when it "
+            "is pressed on. On a taper of 1:10 the hub moves ten times as far as its diameter grows, so a "
+            "small error in the diameter makes a large one in the length."
+        ),
+        "formulas_latex": [
+            r"C = \frac{D - d}{L} = \frac{1}{x} = 2 \tan \frac{\alpha}{2}, \quad \alpha_h = \frac{\alpha}{2}",
+            r"d = D - C L, \quad L_s = \frac{L}{\cos(\alpha / 2)}, \quad V = \frac{\pi L (D^2 + D d + d^2)}{12}",
+            r"E_a = \frac{\Delta D}{C}",
+            r"g = L \left| 2 \tan \frac{\alpha_2}{2} - 2 \tan \frac{\alpha}{2} \right|, \quad \Delta \alpha = \alpha_2 - \alpha",
+        ],
+    },
+    "mechanical/M-1111": {
+        "group": "machine-fatigue",
+        "slug": "m-1111-elastic-constants",
+        "featured_case": "M-1111-V1",
+        "guidance": (
+            "Use this when a data sheet gives only two of the elastic constants. For most metals the shear "
+            "modulus is a little below 0.4 times E. For rubber use E or G with the bulk modulus, because "
+            "Poisson's ratio is so close to 0.5 that a rounded value is useless."
+        ),
+        "formulas_latex": [
+            r"G = \frac{E}{2 (1 + \nu)}, \quad K = \frac{E}{3 (1 - 2 \nu)}",
+            r"E, G: \; \nu = \frac{E}{2 G} - 1; \quad E, K: \; \nu = \frac{1}{2} - \frac{E}{6 K}",
+            r"G, K: \; \nu = \frac{3 K - 2 G}{2 (3 K + G)}",
+            r"\lambda = K - \frac{2 G}{3}, \quad M = K + \frac{4 G}{3}, \quad E_s = \frac{E}{1 - \nu^2}",
+            r"c_b = \sqrt{\frac{E}{\rho}}, \quad c_p = \sqrt{\frac{M}{\rho}}, \quad c_s = \sqrt{\frac{G}{\rho}}",
+        ],
+    },
     "mechanical/M-1113": {
         "group": "machine-fatigue",
         "slug": "m-1113-strength-theories",
@@ -509,6 +610,25 @@ MACHINE = {
             r"a = 1 + \left( \frac{s_S}{S} \right)^2, \quad b = 1 + \left( \frac{s_{\sigma}}{\sigma_m} \right)^2",
             r"R = \Phi(\beta), \quad P_f = 1 - R, \quad n_c = \frac{S}{\sigma_m}",
             r"S_{req} = n_{req} \sigma_m, \quad \beta(n_{req}) = \beta_{req} = \Phi^{-1}(R_{req})",
+        ],
+    },
+    "mechanical/M-1212": {
+        "group": "machine-fatigue",
+        "slug": "m-1212-neuber-notch",
+        "featured_case": "M-1212-V1",
+        "guidance": (
+            "Use this when the stress at a notch is above the yield strength and you need the real stress and "
+            "strain there, for example before a strain-life calculation. The metal at the notch yields a "
+            "little and hands the load on, so the stress rises less and the strain more than an elastic "
+            "calculation says. The load cycle leaves a mean stress behind."
+        ),
+        "formulas_latex": [
+            r"\sigma_e = K_t S, \quad \sigma_{max} \varepsilon_{max} = \frac{\sigma_e^2}{E}",
+            r"\varepsilon_{max} = \frac{\sigma_{max}}{E} + \varepsilon_p, \quad \varepsilon_p = \left( \frac{\sigma_{max}}{K} \right)^{1/n}",
+            r"K_{\sigma} = \frac{\sigma_{max}}{S}, \quad K_{\varepsilon} = \frac{\varepsilon_{max} E}{S}, \quad K_{\sigma} K_{\varepsilon} = K_t^2",
+            r"\Delta \sigma \cdot 2 \varepsilon_a = \frac{(K_t \Delta S)^2}{E}, \quad 2 \varepsilon_a = \frac{\Delta \sigma}{E} + 2 \left( \frac{\Delta \sigma}{2 K} \right)^{1/n}",
+            r"\sigma_{min} = \sigma_{max} - \Delta \sigma, \quad \sigma_m = \sigma_{max} - \frac{\Delta \sigma}{2}",
+            r"P = \sqrt{\sigma_{max} \varepsilon_a E}",
         ],
     },
     "mechanical/M-1213": {
@@ -650,6 +770,24 @@ MACHINE = {
             r"\sigma_{eq} = \left( \frac{\sum n_i\, \sigma_{a,i}^{1/b}}{\sum n_i} \right)^{b}",
         ],
     },
+    "mechanical/M-1307": {
+        "group": "machine-fatigue",
+        "slug": "m-1307-rainflow-counting",
+        "featured_case": "M-1307-V2",
+        "guidance": (
+            "Use this when a measured or calculated stress goes up and down without a pattern. Counting finds "
+            "the cycles that the material really feels: small swings ride on large ones, and each closed loop "
+            "does its own harm. A few large cycles usually do most of the damage, so check that the history "
+            "holds the worst events of the year and not only an ordinary day."
+        ),
+        "formulas_latex": [
+            r"\text{swing } b\text{–}c \text{ is a cycle if } |b - c| \le \min(|a - b|, |c - d|)",
+            r"\Delta \sigma_i = |b - c|, \quad \sigma_{mi} = \frac{b + c}{2}, \quad n_i = 1 \text{ or } \tfrac{1}{2} \text{ for an open swing}",
+            r"\sigma_{ai} = \max \left( \frac{\Delta \sigma_i}{2} + M \sigma_{mi}, 0 \right), \quad \sigma_{a1} = \max \sigma_{ai}",
+            r"n = \sum n_i, \quad n_1 = \sum n_i \left( \frac{\sigma_{ai}}{\sigma_{a1}} \right)^k, \quad \sigma_{eq} = \sigma_{a1} \left( \frac{n_1}{n} \right)^{1/k}",
+            r"D = \frac{\sum n_i (\sigma_{ai} / \sigma_A)^k}{N_A}, \quad L = \frac{1}{D}",
+        ],
+    },
     "mechanical/M-1308": {
         "group": "machine-fatigue",
         "slug": "m-1308-equivalent-load",
@@ -665,6 +803,24 @@ MACHINE = {
             r"\text{ramp, } F_j = F_i + \Delta F_i: \quad F_i^k \to \frac{F_j^{k+1} - F_i^{k+1}}{(k + 1) \, \Delta F_i}",
             r"N_{max} = \sum n_i \left( \frac{F_i}{F_{max}} \right)^k",
             r"\lambda = \frac{F_{eq}}{F_{max}}, \quad K_A = \frac{F_{eq}}{F_n}",
+        ],
+    },
+    "mechanical/M-1309": {
+        "group": "machine-fatigue",
+        "slug": "m-1309-multiaxial-fatigue",
+        "featured_case": "M-1309-V1",
+        "guidance": (
+            "Use this for a point that carries bending, torsion and pressure at the same time, all rising and "
+            "falling together. The amplitudes count like an equivalent stress. Of the mean stresses only the "
+            "normal ones count: tension shortens the life, compression helps and a steady torque does nothing "
+            "until the part yields. Check yielding as well."
+        ),
+        "formulas_latex": [
+            r"\sigma_{va} = \sqrt{\sigma_{xa}^2 + \sigma_{ya}^2 - \sigma_{xa} \sigma_{ya} + 3 \tau_a^2}, \quad J = \sigma_{xm} + \sigma_{ym}",
+            r"m = \frac{\sigma_W}{\sigma_A} - 1 \text{ or } m_s",
+            r"\sigma_{zul} = \sigma_W - m J, \quad S_a = \frac{\sigma_{zul}}{\sigma_{va}}",
+            r"\sigma_{eq} = \sigma_{va} + m J, \quad S = \frac{\sigma_W}{\sigma_{eq}}",
+            r"\sigma_v = \sqrt{\sigma_x^2 + \sigma_y^2 - \sigma_x \sigma_y + 3 \tau^2} \text{ at mean} \pm \text{amplitude}, \quad S_F = \frac{R_e}{\sigma_v}",
         ],
     },
     "mechanical/M-1315": {
@@ -845,6 +1001,72 @@ MACHINE = {
             r"\sigma_{lim} = \frac{h_{min}}{\lambda_{req}}",
         ],
     },
+    "mechanical/M-1417": {
+        "group": "contact-lubrication",
+        "slug": "m-1417-hersey-number",
+        "featured_case": "M-1417-V2",
+        "guidance": (
+            "Use this to judge if a plain bearing runs on a full oil film or rubs. Thick oil, high speed and "
+            "low pressure all push it to the safe side, and only their combination counts. Every machine "
+            "passes through mixed friction when it starts, stops or turns slowly; if it does so often, choose "
+            "a bearing metal that can bear it."
+        ),
+        "formulas_latex": [
+            r"p = \frac{F}{d l}, \quad H = \frac{\eta n}{p}, \quad v = \pi d n \quad (n \text{ in turns per second})",
+            r"\mu = 2 \pi^2 H \frac{d}{\Delta d}, \quad T_f = \frac{\mu F d}{2}, \quad P_f = \mu F v",
+            r"S = H \left( \frac{d}{\Delta d} \right)^2",
+            r"k_H = \frac{H}{H_{tr}}, \quad n_{tr} = \frac{n}{k_H}, \quad F_{tr} = F k_H",
+        ],
+    },
+    "mechanical/M-1418": {
+        "group": "contact-lubrication",
+        "slug": "m-1418-archard-wear",
+        "featured_case": "M-1418-V1",
+        "guidance": (
+            "Use this for slides, bushes, seals and cam followers when you know a wear rate from a test. The "
+            "result is an order of magnitude, not a promise: a drop of oil or a grain of sand changes the "
+            "rate many times over. Compare two materials or two sizes rather than trusting one number."
+        ),
+        "formulas_latex": [
+            r"k_0 = k \text{ or } \frac{K}{H}, \quad s_0 = s \text{ or } v t",
+            r"V = k_0 F s_0, \quad p = \frac{F}{A}, \quad h = \frac{V}{A} = k_0 p s_0",
+            r"s_L = \frac{h_{zul}}{k_0 p}, \quad t_L = \frac{s_L}{v}, \quad h_1 = k_0 p v",
+        ],
+    },
+    "mechanical/M-1419": {
+        "group": "contact-lubrication",
+        "slug": "m-1419-flash-temperature",
+        "featured_case": "M-1419-V1",
+        "guidance": (
+            "Use this for gear teeth, cams and worm drives that may scuff. The flash lasts less than a "
+            "thousandth of a second but can be hotter than the oil film stands. It grows with the sliding "
+            "speed and the load, and the friction coefficient decides most of it. Compare two designs with "
+            "the same friction rather than trusting one number."
+        ),
+        "formulas_latex": [
+            r"v_s = |v_1 - v_2|, \quad Q = \mu w v_s",
+            r"B_1 = \sqrt{k_1 \rho_1 c_1}, \quad B_2 = \sqrt{k_2 \rho_2 c_2}",
+            r"\Delta t_f = \frac{X Q}{(B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}) \sqrt{2 b}}, \quad X = 1.112 \text{ (Hertz)}, \; \frac{2}{\sqrt{\pi}} \text{ (even)}",
+            r"t_c = t_M + \Delta t_f, \quad q_1 = \frac{B_1 \sqrt{|v_1|}}{B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}}",
+            r"S = \frac{t_{lim} - t_M}{\Delta t_f}, \quad Pe = \min \frac{|v| b \rho c}{k}",
+        ],
+    },
+    "mechanical/M-1421": {
+        "group": "contact-lubrication",
+        "slug": "m-1421-oil-cooling-flow",
+        "featured_case": "M-1421-V1",
+        "guidance": (
+            "Use this for the pump and the cooler of a gearbox, a bearing or a spindle with circulating oil. "
+            "A small temperature rise needs a lot of oil. If the tank turns over in a few minutes the oil has "
+            "little time to give off air and dirt."
+        ),
+        "formulas_latex": [
+            r"P_0 = P_V \text{ or } P_1 (1 - \eta), \quad P_Q = P_0 - P_G",
+            r"Q_0 = \frac{P_Q}{\rho c \, \Delta t} \quad \text{or} \quad \Delta t_0 = \frac{P_Q}{\rho c Q}",
+            r"t_2 = t_1 + \Delta t_0, \quad q = \frac{P_Q}{P_0}",
+            r"t_V = \frac{V}{Q_0}, \quad r = \frac{P_0}{\rho c V}",
+        ],
+    },
     "mechanical/M-1501": {
         "group": "shafts",
         "slug": "m-1501-shaft-section",
@@ -900,6 +1122,26 @@ MACHINE = {
             r"\sigma_{max} = \frac{F}{A} \left[ 1 + \frac{e d}{2 i^2} \sec \left( \frac{\lambda}{2} \sqrt{\frac{F}{E A}} \right) \right]",
             r"F_{zul} = \frac{F_c}{S}, \quad S_F = \frac{F_c}{F}, \quad F_E = \frac{\pi^2 E I}{L_e^2}",
             r"K = 1 \text{ (pinned)}, \; 0.699 \text{ (fixed and pinned)}, \; 0.5 \text{ (fixed)}, \; 2 \text{ (free end)}",
+        ],
+    },
+    "mechanical/M-1505": {
+        "group": "machine-fatigue",
+        "slug": "m-1505-circular-plate",
+        "featured_case": "M-1505-V1",
+        "guidance": (
+            "Use this for bearing covers, end plates, pistons and round lids. Screws hold a cover somewhere "
+            "between supported and clamped, so look at both. Doubling the thickness cuts the stress to a "
+            "quarter and the deflection to an eighth."
+        ),
+        "formulas_latex": [
+            r"a = \frac{d_a}{2}, \quad c = \frac{d_c}{2}, \quad D_p = \frac{E t^3}{12 (1 - \nu^2)}, \quad \lambda = \ln \frac{a}{c}, \quad \psi = \frac{c^2}{a^2}",
+            r"\text{supported: } M_0 = \frac{q a^2 (3 + \nu)}{16} + \frac{F}{4 \pi} \left[ (1 + \nu) \lambda + 1 - \frac{(1 - \nu) \psi}{4} \right]",
+            r"w_F = \frac{F}{16 \pi D_p} \left[ \frac{3 + \nu}{1 + \nu} a^2 - c^2 \lambda - \frac{7 + 3 \nu}{4 (1 + \nu)} c^2 \right]",
+            r"w_0 = \frac{q a^4 (5 + \nu)}{64 D_p (1 + \nu)} + w_F",
+            r"\theta_a = \frac{1}{D_p (1 + \nu)} \left[ \frac{q a^3}{8} + \frac{F a}{4 \pi} \left( 1 - \frac{\psi}{2} \right) \right]",
+            r"\text{clamped: } M_0 = (1 + \nu) \left[ \frac{q a^2}{16} + \frac{F}{4 \pi} \left( \lambda + \frac{\psi}{4} \right) \right], \; M_a = \frac{q a^2}{8} + \frac{F}{4 \pi} \left( 1 - \frac{\psi}{2} \right)",
+            r"\text{clamped: } w_0 = \frac{q a^4}{64 D_p} + \frac{F (4 a^2 - 4 c^2 \lambda - 3 c^2)}{64 \pi D_p}",
+            r"\sigma_0 = \frac{6 M_0}{t^2}, \quad \sigma_a = \frac{6 M_a}{t^2}, \quad \sigma_{max} = \max(\sigma_0, \sigma_a), \quad t_{req} = t \sqrt{\frac{\sigma_{max}}{\sigma_{zul}}}",
         ],
     },
     "mechanical/M-2001": {
@@ -1191,6 +1433,43 @@ MACHINE = {
             r"W = \frac{J_{ref}}{2} \left( \frac{2 \pi n_{ref}}{60} \right)^2",
         ],
     },
+    "mechanical/M-2113": {
+        "group": "shaft-vibration",
+        "slug": "m-2113-two-plane-balancing",
+        "featured_case": "M-2113-V1",
+        "guidance": (
+            "Use this for a crankshaft, a drum or a fan shaft whose heavy spots you know from the drawing. "
+            "One balancing mass only stops the rotor from falling to its heavy side; at speed it would still "
+            "wobble. Two masses in two planes cancel both the force and the moment. Choose planes far apart "
+            "and close to the ends."
+        ),
+        "formulas_latex": [
+            r"\vec{U}_i = m_i r_i \, (\cos \varphi_i, \, \sin \varphi_i)",
+            r"\vec{U}_A = -\sum \vec{U}_i \frac{z_B - z_i}{z_B - z_A}, \quad \vec{U}_B = -\sum \vec{U}_i \frac{z_i - z_A}{z_B - z_A}",
+            r"m_A = \frac{U_A}{r_A}, \quad m_B = \frac{U_B}{r_B}, \quad U_s = \left| \sum \vec{U}_i \right|",
+            r"F_1 = \omega^2 \left| \sum \vec{U}_i \frac{z_2 - z_i}{z_2 - z_1} \right|, \quad F_2 = \omega^2 \left| \sum \vec{U}_i \frac{z_i - z_1}{z_2 - z_1} \right|",
+            r"\omega = 2 \pi n, \quad U = \frac{\max(U_A, U_B)}{U_{zul}}",
+        ],
+    },
+    "mechanical/M-2115": {
+        "group": "shafts",
+        "slug": "m-2115-shaft-alignment",
+        "featured_case": "M-2115-V1",
+        "guidance": (
+            "Use this to turn dial readings into shims under the feet of a motor or pump. Set the dial to "
+            "zero at the top and read it at the bottom. Subtract the sag of the bracket, or a long coupling "
+            "looks wrong when it is right. Enter how much each machine grows when it warms up; then the "
+            "shafts are in line when it counts."
+        ),
+        "formulas_latex": [
+            r"y_0 = -\frac{R_m - R_s}{2}",
+            r"\text{rim and face: } s = -\frac{R_f}{D_f}",
+            r"\text{reverse dials: } s = \frac{y_0 - (R_r - R_s) / 2}{a}",
+            r"y_1 = y_0 + s l_1, \quad y_2 = y_0 + s l_2",
+            r"h_1 = g_0 - g_1 - y_1, \quad h_2 = g_0 - g_2 - y_2",
+            r"s_h = s + \frac{g_2 - g_1}{l_2 - l_1}, \quad y_h = y_1 + g_1 - g_0 - s_h l_1",
+        ],
+    },
     "mechanical/M-2116": {
         "group": "shafts",
         "slug": "m-2116-shaft-thermal-growth",
@@ -1246,6 +1525,62 @@ MACHINE = {
             r"u = \max \left( \frac{p_1}{p_W}, \frac{p_2}{p_N}, \frac{\tau}{\tau_{zul}} \right), \quad T_{zul} = \frac{T}{u}",
         ],
     },
+    "mechanical/M-2209": {
+        "group": "shafts",
+        "slug": "m-2209-taper-key",
+        "featured_case": "M-2209-V1",
+        "guidance": (
+            "Use this for gib-head keys and other keys with a slope that are hit in with a hammer or pressed "
+            "in. The wedge carries torque by friction and by the shift of the pressure to one edge, and it "
+            "holds the hub along the axis too. It pushes the hub off centre, so it suits slow and rough "
+            "machines, not fast ones. Watch the pressure at the edge."
+        ),
+        "formulas_latex": [
+            r"N = \frac{F_i}{\tan(\arctan \frac{1}{x} + \arctan \mu) + \mu}",
+            r"T_R = N \left( \mu d + \frac{b}{6} \right), \quad T_f = \mu N d, \quad F_a = 2 \mu N",
+            r"p = \frac{N}{b l}, \quad p_{max} = 2 p",
+            r"F_o = N \left[ \mu - \tan \left( \arctan \frac{1}{x} - \arctan \mu \right) \right]",
+            r"\Delta h = \frac{s}{x}; \quad \text{given torque: } N = \frac{S T}{\mu d + b / 6}",
+        ],
+    },
+    "mechanical/M-2210": {
+        "group": "shafts",
+        "slug": "m-2210-sliding-key",
+        "featured_case": "M-2210-V1",
+        "guidance": (
+            "Use this for gears and couplings that slide along a shaft on a feather key. The torque presses "
+            "the hub on the key and on the shaft, and both rub when it is moved. With two keys opposite each "
+            "other the shaft side is relieved and the hub moves with half the force. Push near the axis: a "
+            "fork far out tilts the hub, and it jams."
+        ),
+        "formulas_latex": [
+            r"F_t = \frac{2 T}{d}, \quad p = \frac{F_t}{z \varphi t l}, \quad \varphi = 1 \text{ for one key}",
+            r"\text{one key: } N = F_t; \quad \text{two or more keys: } N = 0",
+            r"F_a = \mu_k F_t + \mu_s N, \quad f = \frac{F_a}{F_t}",
+            r"p_b = \frac{N}{d l}, \quad p_e = p_b + \frac{6 F_a r_f}{d l^2}",
+            r"r_{max} = \frac{l}{2 \mu_s}",
+            r"T_{zul} = \frac{T p_{zul}}{p}, \quad l_{req} = \frac{l p}{p_{zul}}",
+        ],
+    },
+    "mechanical/M-2306": {
+        "group": "shafts",
+        "slug": "m-2306-spline-over-pins",
+        "featured_case": "M-2306-V1",
+        "guidance": (
+            "Use this to check the teeth of a splined shaft or hub in the workshop with two pins and a "
+            "micrometer. Put the pins in opposite spaces; with an odd number of teeth they stand a little "
+            "aside, which the formula covers. The pin should touch near the middle of the flank and stand out "
+            "beyond the teeth. One hundredth in thickness changes the reading by more than that."
+        ),
+        "formulas_latex": [
+            r"d = m z, \quad d_b = d \cos \alpha, \quad \text{inv} \, \alpha = \tan \alpha - \alpha",
+            r"\text{shaft: } \text{inv} \, \alpha_K = \text{inv} \, \alpha + \frac{s}{d} + \frac{D_p}{d_b} - \frac{\pi}{z}, \quad M = d_K k_z + D_p",
+            r"\text{hub: } \text{inv} \, \alpha_K = \text{inv} \, \alpha + \frac{s}{d} - \frac{D_p}{d_b}, \quad M = d_K k_z - D_p",
+            r"d_K = \frac{d_b}{\cos \alpha_K}, \quad k_z = 1 \text{ for even } z, \; \cos \frac{90^\circ}{z} \text{ for odd } z",
+            r"d_c = \sqrt{d_b^2 + (d_b \tan \alpha_K \mp D_p)^2}",
+            r"K_m = \frac{k_z \cos \alpha}{\sin \alpha_K}, \quad h_p = \pm \frac{d_K \pm D_p - D_a}{2}",
+        ],
+    },
     "mechanical/M-2307": {
         "group": "shafts",
         "slug": "m-2307-spline-pressure",
@@ -1263,6 +1598,78 @@ MACHINE = {
             r"\tau_t = \frac{16 T}{\pi d_f^3 \left[ 1 - (d_0 / d_f)^4 \right]}",
             r"u_p = \frac{p}{p_{zul}}, \quad u_z = \frac{\tau_z}{\tau_{zul}}, \quad u_t = \frac{\tau_t}{\tau_{zul}}",
             r"l_{req} = l u_p, \quad T_{zul} = \frac{T}{\max(u_p, u_z, u_t)}",
+        ],
+    },
+    "mechanical/M-2314": {
+        "group": "shafts",
+        "slug": "m-2314-polygon-p3g",
+        "featured_case": "M-2314-V1",
+        "guidance": (
+            "Use this for hubs that must sit exactly in the middle and carry shocks without a key. The "
+            "profile has no sharp notches, so the shaft is stronger than one with a keyway. It cannot slide "
+            "under load: the sides are so flat that the hub would jam. A larger eccentricity lowers the "
+            "pressure, but the corners get sharper. Give the hub a thick wall."
+        ),
+        "formulas_latex": [
+            r"R = \frac{d_1}{2}, \quad h(\varphi) = R - e \cos 3 \varphi",
+            r"x = h \cos \varphi - h' \sin \varphi, \quad y = h \sin \varphi + h' \cos \varphi",
+            r"d_3 = d_1 - 2 e, \quad d_2 = d_1 + 2 e, \quad \rho_{min} = R - 8 e, \quad A = \pi (R^2 - 4 e^2)",
+            r"p = p_{max} \sin 3 \varphi \text{ where the sides press}, \quad T = l \int p \, h' \, ds, \quad p_{max} = \frac{4 T}{3 \pi e d_1 l}",
+            r"\tau = \frac{T}{W_t}, \quad \sigma_b = \frac{M_b (R + e)}{I}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+            r"T_{zul} = \frac{T p_{zul}}{p_{max}}, \quad l_{req} = \frac{l p_{max}}{p_{zul}}, \quad S = \frac{R_e}{\sigma_v}",
+        ],
+    },
+    "mechanical/M-2315": {
+        "group": "shafts",
+        "slug": "m-2315-polygon-p4c",
+        "featured_case": "M-2315-V1",
+        "guidance": (
+            "Use this for hubs that have to slide on the shaft, also under torque, and for change parts. The "
+            "four sides are nearly flat, so the pressure sits near the corners and is high. The more the "
+            "corners stand out over the sides, the better the profile carries. For a joint that does not "
+            "slide, three sides center better."
+        ),
+        "formulas_latex": [
+            r"R = \frac{d_2}{2} + e, \quad h(\varphi) = R - e \cos 4 \varphi",
+            r"x = h \cos \varphi - h' \sin \varphi, \quad y = h \sin \varphi + h' \cos \varphi",
+            r"h^2 + h'^2 = \frac{d_1^2}{4} \text{ at the end } \varphi_e \text{ of a side}",
+            r"p = p_{max} \frac{h'(\varphi)}{\max(h')} \text{ on one half of every side}, \quad p_{max} = \frac{T \max(h')}{4 l \int_0^{\varphi_e} h'^2 (h + h'') \, d\varphi}",
+            r"\tau = \frac{T}{W_t}, \quad \sigma_b = \frac{M_b d_1}{2 I}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+            r"T_{zul} = \frac{T p_{zul}}{p_{max}}, \quad l_{req} = \frac{l p_{max}}{p_{zul}}, \quad S = \frac{R_e}{\sigma_v}",
+        ],
+    },
+    "mechanical/M-2316": {
+        "group": "shafts",
+        "slug": "m-2316-flat-shaft-ends",
+        "featured_case": "M-2316-V1",
+        "guidance": (
+            "Use this for valve stems, crank handles, small motor shafts and tool drives. Only the outer part "
+            "of each flat presses, so the pressure falls with the square of the width. A larger profile helps "
+            "much more than a longer one. A D shape also pushes the shaft sideways."
+        ),
+        "formulas_latex": [
+            r"\text{square, hexagon: } w = s \tan \frac{\pi}{n}, \; n \text{ flats}",
+            r"\text{turned corners and two flats: } w = \sqrt{e^2 - s^2}",
+            r"\text{D shape: } w = \sqrt{e^2 - (2 s - e)^2}",
+            r"p = \frac{12 T}{n w^2 L}, \quad T_{zul} = \frac{n w^2 L p_{zul}}{12}",
+            r"L_{req} = \frac{12 T}{n w^2 p_{zul}}, \quad N_f = \frac{3 T}{n w}, \quad F_s = N_f \text{ (D shape)}",
+        ],
+    },
+    "mechanical/M-2317": {
+        "group": "shafts",
+        "slug": "m-2317-hirth-coupling",
+        "featured_case": "M-2317-V1",
+        "guidance": (
+            "Use this for tool turrets, indexing tables and split shafts that must come together in exactly "
+            "the same place. The leaning flanks push the halves apart under torque, so the screws have to "
+            "hold more than this force. Leave friction out of the clamping force unless you have tested it."
+        ),
+        "formulas_latex": [
+            r"\theta = \frac{\varphi}{2}, \quad d_m = \frac{2}{3} \cdot \frac{D^3 - d^3}{D^2 - d^2}, \quad F_t = \frac{2 T}{d_m}",
+            r"F_a = F_t \tan(\theta - \arctan \mu), \quad F_{req} = S F_a, \quad S_o = \frac{F_V}{F_a}",
+            r"A = \frac{\eta \pi (D^2 - d^2)}{8 \sin \theta}",
+            r"p = \frac{1}{2 A} \left( \frac{F_V}{\sin \theta} + \frac{F_t}{\cos \theta} \right), \quad p_r = \frac{1}{2 A} \left( \frac{F_V}{\sin \theta} - \frac{F_t}{\cos \theta} \right) \ge 0",
+            r"\tau = \frac{4 F_t}{\pi (D^2 - d^2)}, \quad h = \frac{\pi D}{2 z \tan \theta}, \quad F_b = \frac{F_V}{i}",
         ],
     },
     "mechanical/M-2401": {
@@ -1285,6 +1692,24 @@ MACHINE = {
             r"\sigma_t = p_{max} \frac{1 + Q^2}{1 - Q^2}",
             r"\sigma_h = p_{max} \frac{\sqrt{3 + Q^4}}{1 - Q^2}",
             r"\sigma_s = p_{max} \ \text{(solid)}, \quad \sigma_s = \frac{2\, p_{max}}{1 - q^2} \ \text{(hollow)}",
+        ],
+    },
+    "mechanical/M-2403": {
+        "group": "interference-fits",
+        "slug": "m-2403-yielding-press-fit",
+        "featured_case": "M-2403-V1",
+        "guidance": (
+            "Use this when an elastic calculation says the hub is overloaded at the bore. That is not the "
+            "end: the inner part yields, the outer part still holds it together and the pressure keeps "
+            "rising, only more slowly. The loosest and the tightest fit then give nearly the same torque. "
+            "Choose a tough steel and leave a good part of the ring elastic."
+        ),
+        "formulas_latex": [
+            r"p = R_e \left[ \frac{1 - (D_c / D)^2}{2} + \ln \frac{D_c}{d} \right]",
+            r"\delta = d \left[ \frac{R_e (D_c / d)^2 - (1 - \nu_h) p}{E_h} + \frac{p (K_s - \nu_s)}{E_s} \right], \quad K_s = \frac{d^2 + d_i^2}{d^2 - d_i^2}",
+            r"\delta_1, p_1: \; D_c = d; \quad \delta_2, p_2: \; D_c = D",
+            r"q = \frac{D_c^2 - d^2}{D^2 - d^2}, \quad \varepsilon = \frac{\delta}{d} - \frac{p (K_s - \nu_s)}{E_s}",
+            r"F = \mu p \pi d l, \quad T = \frac{F d}{2}, \quad \sigma_s = p \text{ or } \frac{2 p}{1 - (d_i / d)^2}",
         ],
     },
     "mechanical/M-2404": {
@@ -1345,6 +1770,41 @@ MACHINE = {
             r"\sigma_h = p \frac{1 + Q^2}{1 - Q^2} + \sigma_1, \quad \sigma_v = \sqrt{\sigma_h^2 + \sigma_h p + p^2}",
         ],
     },
+    "mechanical/M-2409": {
+        "group": "interference-fits",
+        "slug": "m-2409-layered-press-fit",
+        "featured_case": "M-2409-V1",
+        "guidance": (
+            "Use this for a bush, a sleeve or an insulating ring that sits with a press fit on the shaft and "
+            "inside a hub at the same time. The two joints help or hurt each other: pressing on the hub "
+            "squeezes the sleeve and raises the pressure on the shaft. Calculating each joint alone gives the "
+            "wrong torque."
+        ),
+        "formulas_latex": [
+            r"a_{11} p_1 + a_{12} p_2 = \delta_1, \quad a_{21} p_1 + a_{22} p_2 = \delta_2",
+            r"\text{ring from } d_i \text{ to } d_a \text{ with } p_i \text{ inside and } p_a \text{ outside:}",
+            r"\sigma_i = \frac{p_i (d_a^2 + d_i^2) - 2 p_a d_a^2}{d_a^2 - d_i^2}, \quad \Delta d_i = \frac{d_i (\sigma_i + \nu p_i)}{E}",
+            r"\sigma_a = \frac{2 p_i d_i^2 - p_a (d_a^2 + d_i^2)}{d_a^2 - d_i^2}, \quad \Delta d_a = \frac{d_a (\sigma_a + \nu p_a)}{E}",
+            r"T_j = \frac{\mu p_j \pi d_j^2 l}{2}, \quad T = \min(T_1, T_2)",
+        ],
+    },
+    "mechanical/M-2412": {
+        "group": "interference-fits",
+        "slug": "m-2412-oil-injection-taper",
+        "featured_case": "M-2412-V1",
+        "guidance": (
+            "Use this for couplings, propellers and large gears that go on a taper without heat. Oil is "
+            "pressed between the parts until the hub floats, and a hydraulic nut pushes it up. Wait until the "
+            "oil has gone before you load the joint. When you take the hub off, leave the nut on: on a steep "
+            "taper the hub jumps off with great force."
+        ),
+        "formulas_latex": [
+            r"K = \frac{d}{E} \left[ \frac{D^2 + d^2}{D^2 - d^2} + \frac{d^2 + d_i^2}{d^2 - d_i^2} \right]",
+            r"p = \frac{U}{K}, \quad p_o = \frac{U + 2 s_o}{K}, \quad a = \frac{U}{C}",
+            r"F_p = p \pi d l \left( \frac{C}{2} + \mu_o \right), \quad F_o = \frac{p_o \pi d l C}{2}, \quad p_n = \frac{F_p}{A_n}",
+            r"\sigma_t = p_o \frac{D^2 + d^2}{D^2 - d^2}, \quad \sigma_v = \frac{p_o \sqrt{3 + (d / D)^4}}{1 - (d / D)^2}, \quad S = \frac{R_e}{\sigma_v}",
+        ],
+    },
     "mechanical/M-2413": {
         "group": "interference-fits",
         "slug": "m-2413-taper-joint",
@@ -1365,6 +1825,44 @@ MACHINE = {
             r"\sigma_v = p \frac{\sqrt{3 + Q^4}}{1 - Q^2}",
         ],
     },
+    "mechanical/M-2414": {
+        "group": "interference-fits",
+        "slug": "m-2414-taper-ring-locking",
+        "featured_case": "M-2414-V1",
+        "guidance": (
+            "Use this for hubs, gears and levers fixed on a plain shaft with cone rings and a clamping "
+            "flange. Each further pair of rings gets only a little over half of the force of the one before, "
+            "so more than four pairs hardly help. Check the hub: the rings press hard on a short length."
+        ),
+        "formulas_latex": [
+            r"w = \tan(\beta + \arctan \mu), \quad q = \frac{w - \mu}{w + \mu}, \quad f_z = \sum_{k=0}^{z-1} q^k",
+            r"N = \frac{F_V - F_0}{\mu + w}, \quad F_R = \mu N f_z, \quad T_R = \frac{F_R d}{2}",
+            r"p = \frac{N}{\pi d l}, \quad p_h = \frac{N}{\pi D l}, \quad p_z = p q^{z - 1}",
+            r"F_e = \sqrt{\left( \frac{2 T}{d} \right)^2 + F_a^2}, \quad S = \frac{F_R}{F_e}, \quad F_{req} = F_0 + \frac{F_e (\mu + w)}{\mu f_z}",
+            r"\sigma_t = p_h \frac{D_a^2 + D^2}{D_a^2 - D^2}, \quad \sigma_v = \sqrt{\sigma_t^2 + \sigma_t p_h + p_h^2}",
+            r"r = 1 \text{ if } \beta > 2 \arctan \mu",
+        ],
+    },
+    "mechanical/M-2415": {
+        "group": "interference-fits",
+        "slug": "m-2415-shrink-disc",
+        "featured_case": "M-2415-V1",
+        "guidance": (
+            "Use this for hollow-shaft gearboxes and hubs clamped on a plain shaft from the outside. Part of "
+            "the clamping is lost in closing the gap between hub and shaft, so keep the fit tight and the hub "
+            "wall thin. Small cone angles press harder but do not come loose by themselves; then you need "
+            "screws to push the rings apart."
+        ),
+        "formulas_latex": [
+            r"F_S = z F_V, \quad F_r = \frac{2 F_S}{\tan(\beta + \arctan \mu_c)}, \quad p_a = \frac{F_r}{\pi D l}",
+            r"p_0 = \frac{s E (D^2 - d^2)}{2 d D^2}",
+            r"p = \frac{2 D^2 (p_a - p_0)}{(D^2 - d^2)(K_h + K_s)}",
+            r"K_h = \frac{D^2 + d^2}{D^2 - d^2}, \quad K_s = \frac{d^2 + d_i^2}{d^2 - d_i^2}",
+            r"F_R = \mu p \pi d l, \quad T_R = \frac{F_R d}{2}, \quad S = \frac{F_R}{\sqrt{(2 T / d)^2 + F_a^2}}",
+            r"\sigma_t = p K_h - \frac{2 p_a D^2}{D^2 - d^2}, \quad \sigma_v = \max(|\sigma_t|, |\sigma_t + p|)",
+            r"r = 1 \text{ if } \beta > \arctan \mu_c",
+        ],
+    },
     "mechanical/M-2503": {
         "group": "shafts",
         "slug": "m-2503-pin-hub-joint",
@@ -1383,6 +1881,77 @@ MACHINE = {
             r"u_{\tau} = \frac{\tau}{\tau_{zul}}, \quad u_1 = \frac{p_1}{p_W}, \quad u_2 = \frac{p_2}{p_N}",
             r"\text{cross: } d_{req} = d_p \max(\sqrt{u_{\tau}}, u_1, u_2); \quad \text{lengthwise: } d_{req} = d_p \max(u_{\tau}, u_1, u_2)",
             r"T_{zul} = \frac{T}{\max(u_{\tau}, u_1, u_2)}",
+        ],
+    },
+    "mechanical/M-2506": {
+        "group": "shafts",
+        "slug": "m-2506-retaining-ring-load",
+        "featured_case": "M-2506-V2",
+        "guidance": (
+            "Use this to see which part of a circlip joint gives way first. With a sharp-edged part the ring "
+            "is hardly bent and the groove decides. A chamfer or a large corner radius on the part moves the "
+            "force outwards, tips the ring and cuts its capacity to a fraction; a flat washer in between "
+            "brings it back. Leave enough shaft beyond the groove."
+        ),
+        "formulas_latex": [
+            r"t = \frac{|d_1 - d_2|}{2}, \quad A_N = \frac{\pi}{4} |d_1^2 - d_2^2|, \quad p_N = \frac{F}{A_N}",
+            r"q = \frac{F}{\pi d_2}, \quad \sigma_b = \frac{3 q t}{n^2}, \quad \tau = \frac{q}{n}, \quad \sigma_n = \sqrt{\sigma_b^2 + 3 \tau^2}",
+            r"h = \frac{t}{2} + g, \quad \psi = \frac{6 F h}{\pi E s^3 \ln(r_a / r_i)}, \quad f = \psi h",
+            r"\sigma_r = \frac{E \psi s}{2 r_i}; \quad \text{shaft: } r_i = \frac{d_2}{2}, r_a = r_i + b; \; \text{bore: } r_a = \frac{d_2}{2}, r_i = r_a - b",
+            r"F_N = \frac{F R_e}{S p_N}, \quad F_n = \frac{F R_e}{S \sigma_n}, \quad F_R = \frac{F R_r}{S \sigma_r}",
+        ],
+    },
+    "mechanical/M-2507": {
+        "group": "shafts",
+        "slug": "m-2507-retaining-ring-speed",
+        "featured_case": "M-2507-V1",
+        "guidance": (
+            "Use this for circlips on fast shafts. The ring holds because it is a little too small for its "
+            "groove; centrifugal force widens it until it sits loose. Large thin rings come loose first. If "
+            "the reserve is small, take a ring that sits tighter, a wider ring, or put the ring into a bore, "
+            "where speed presses it into its groove."
+        ),
+        "formulas_latex": [
+            r"R = \frac{d_2 + b}{2}",
+            r"\omega^2 = \frac{(d_2 - d_3) E b^2}{k \rho R^5}, \quad n_{ab} = \frac{30 \omega}{\pi}, \quad v_{ab} = \omega R",
+            r"k = 36 \text{ for even width}; \quad \text{tapered: } k = \frac{96 \, \Gamma(5/6) \, \Gamma(3/2)}{\pi \, \Gamma(7/3)} = 25.7",
+            r"S_n = \frac{n_{ab}}{n}, \quad \eta_n = 1 - \left( \frac{n}{n_{ab}} \right)^2, \quad \varepsilon = \frac{d_2 - d_3}{d_2}",
+        ],
+    },
+    "mechanical/M-2508": {
+        "group": "shafts",
+        "slug": "m-2508-retaining-ring-stress",
+        "featured_case": "M-2508-V2",
+        "guidance": (
+            "Use this when you choose a ring yourself or wonder why a circlip sits loose after fitting. "
+            "Opening it over the shaft bends it far more than sitting in the groove. If the stress passes the "
+            "yield strength, the ring stays a little wider and holds less. Open it only as far as needed, "
+            "push it over a cone if you can, and fit a new one after removal."
+        ),
+        "formulas_latex": [
+            r"R = \frac{d_3 \pm b}{2}, \quad R_1 = \frac{d_1 \pm b}{2}, \quad R_2 = \frac{d_2 \pm b}{2}",
+            r"\sigma_i = \frac{c E b}{2} \left| \frac{1}{R} - \frac{1}{R_i} \right|, \quad i = 1, 2",
+            r"c = 1 \text{ for a tapered ring}, \; \tfrac{4}{3} \text{ for even width}",
+            r"M = \frac{\sigma_1 s b^2}{6}, \quad F = \frac{M}{2 R}, \quad \Delta g = \pi |d_1 - d_3|",
+            r"d_{lim}: \; \sigma_1 = R_e",
+        ],
+    },
+    "mechanical/M-2511": {
+        "group": "shafts",
+        "slug": "m-2511-shaft-shoulder",
+        "featured_case": "M-2511-V1",
+        "guidance": (
+            "Use this to see if a shoulder is high enough. Only the ring between the chamfer of the part and "
+            "the edge of the shoulder carries, and it is often much narrower than the step looks. The chamfer "
+            "of the part must be larger than the corner radius of the shaft, or the part rides up on the "
+            "radius. A thin collar also bends."
+        ),
+        "formulas_latex": [
+            r"d_1 = d + 2 \max(r, c_1), \quad d_2 = D - 2 c_2 \text{ or } D_p \text{ if that is less than } D",
+            r"A = \frac{\pi (d_2^2 - d_1^2)}{4}, \quad p = \frac{F_a}{A}, \quad t = \frac{d_2 - d_1}{2}",
+            r"d_m = \frac{2}{3} \, \frac{d_2^3 - d_1^3}{d_2^2 - d_1^2}, \quad a = \frac{d_m - d}{2}",
+            r"\tau = \frac{F_a}{\pi d h}, \quad \sigma_b = \frac{6 F_a a}{\pi d h^2}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+            r"S_p = \frac{p_{zul}}{p}, \quad F_{zul} = p_{zul} A, \quad S = \frac{R_e}{\sigma_v}, \quad h_{req}: \; S = 1",
         ],
     },
     "mechanical/M-3005": {
@@ -1423,6 +1992,43 @@ MACHINE = {
             r"P_0 = 2.3\, F_r \tan \alpha + F_a \quad \text{(thrust bearings)}",
             r"S_0 = \frac{C_0}{P_0}",
             r"C_{0,req} = S_{req}\, P_0",
+        ],
+    },
+    "mechanical/M-3010": {
+        "group": "rolling-bearings",
+        "slug": "m-3010-operating-clearance",
+        "featured_case": "M-3010-V1",
+        "guidance": (
+            "Use this to choose the clearance class of a bearing. The clearance in the box is not the "
+            "clearance in the machine: press fits take a part of it, and an inner ring that runs warmer than "
+            "the outer one takes another. A small rest is best. Below zero the bearing clamps itself, runs "
+            "hotter and clamps even more."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{F^2 + d^2}{F^2 - d^2}, \quad K_s = \frac{d^2 + d_h^2}{d^2 - d_h^2}, \quad p_i = \frac{\delta_i E}{d (K_i + K_s)}",
+            r"\Delta G_i = \frac{2 p_i d^2 F}{(F^2 - d^2) E}",
+            r"\delta_w = \delta_e + D [\alpha (t_e - 20) - \alpha_h (t_h - 20)]",
+            r"K_e = \frac{D^2 + E_a^2}{D^2 - E_a^2}, \quad K_h = \frac{D_h^2 + D^2}{D_h^2 - D^2}",
+            r"p_e = \frac{\delta_w}{D [(K_h + \nu_h) / E_h + (K_e - \nu) / E]}, \quad \Delta G_e = \frac{2 p_e D^2 E_a}{(D^2 - E_a^2) E}",
+            r"\Delta G_t = \alpha [F (t_i - 20) + (E_a - F)(t_w - 20) - E_a (t_e - 20)]",
+            r"G_{op} = G_r - \Delta G_i - \Delta G_e - \Delta G_t, \quad G_{req} = G_r - G_{op} + G_w",
+        ],
+    },
+    "mechanical/M-3011": {
+        "group": "rolling-bearings",
+        "slug": "m-3011-bearing-contact-angle",
+        "featured_case": "M-3011-V1",
+        "guidance": (
+            "Use this to see how much a shaft can move along its axis in a deep groove ball bearing, or what "
+            "contact angle a clearance gives. A few micrometres of radial clearance already allow about ten "
+            "times as much axial play. Take off what the press fit and a warm shaft cost."
+        ),
+        "formulas_latex": [
+            r"A = r_i + r_e - D_w, \quad f_i = \frac{r_i}{D_w}, \quad f_e = \frac{r_e}{D_w}",
+            r"\cos \alpha_0 = 1 - \frac{G_r}{2 A} \quad \text{or} \quad \sin \alpha_0 = \frac{G_a}{2 A}",
+            r"G_{r0} = 2 A (1 - \cos \alpha_0), \quad G_{a0} = 2 A \sin \alpha_0",
+            r"G_{r1} = G_{r0} - \Delta G_r, \quad \cos \alpha_1 = 1 - \frac{G_{r1}}{2 A}, \quad G_{a1} = 2 A \sin \alpha_1",
+            r"\theta = \frac{G_{a1}}{D_{pw}}",
         ],
     },
     "mechanical/M-3101": {
@@ -1512,6 +2118,23 @@ MACHINE = {
             r"L_1 = L_{req} \left( \sum N_i \right)^{1/e}",
         ],
     },
+    "mechanical/M-3110": {
+        "group": "rolling-bearings",
+        "slug": "m-3110-oscillating-bearing-life",
+        "featured_case": "M-3110-V1",
+        "guidance": (
+            "Use this for levers, hinges, wind turbine blades and crane joints. Give the swing to one side of "
+            "the middle; makers sometimes name the whole angle instead. Below the critical swing the balls "
+            "always roll on the same short tracks and wear them out, whatever the calculated life says."
+        ),
+        "formulas_latex": [
+            r"u = \frac{\theta}{90^\circ}, \quad L_{10} = \left( \frac{C}{P} \right)^p, \quad p = 3 \text{ (ball)}, \; \tfrac{10}{3} \text{ (roller)}",
+            r"N_{10} = \frac{L_{10}}{u}, \quad L_h = \frac{10^6 N_{10}}{60 n_s}, \quad n_e = u n_s",
+            r"C_{req} = P (N_{req} u)^{1/p}, \quad P_e = P u^{1/p}",
+            r"\gamma = \frac{D_w \cos \alpha}{D_{pw}}",
+            r"\theta_i = \frac{360^\circ}{Z (1 + \gamma)}, \quad \theta_e = \frac{360^\circ}{Z (1 - \gamma)}",
+        ],
+    },
     "mechanical/M-3113": {
         "group": "rolling-bearings",
         "slug": "m-3113-bearing-load-distribution",
@@ -1527,6 +2150,115 @@ MACHINE = {
             r"m = \frac{3}{2} \text{ (ball)}, \quad m = 1 \text{ (roller)}",
             r"\psi_j = \frac{2 \pi j}{n} \quad \text{or} \quad \psi_j = \frac{2 \pi (j + 1/2)}{n}",
             r"Z_S = \frac{Q_{max} n}{F_r}, \quad \psi_L = 2 \arccos \frac{P_d}{2 \delta}, \quad c_r = \frac{F_r}{\delta}",
+        ],
+    },
+    "mechanical/M-3117": {
+        "group": "rolling-bearings",
+        "slug": "m-3117-ball-race-contact",
+        "featured_case": "M-3117-V1",
+        "guidance": (
+            "Use this for a slewing ring, a ball screw nut or a special bearing without catalogue data, or to "
+            "get the stiffness of a bearing. Take the load of the most loaded ball from mechanical/M-3113 and "
+            "put the constant K_n back in there. The inner ring usually has the higher pressure."
+        ),
+        "formulas_latex": [
+            r"\gamma = \frac{D_w \cos \alpha}{D_{pw}}",
+            r"\text{inner: } \frac{1}{R_x} = \frac{2}{D_w} \left( 1 + \frac{\gamma}{1 - \gamma} \right), \quad \frac{1}{R_y} = \frac{2}{D_w} - \frac{1}{r_i}",
+            r"\text{outer: } \frac{1}{R_x} = \frac{2}{D_w} \left( 1 - \frac{\gamma}{1 + \gamma} \right), \quad \frac{1}{R_y} = \frac{2}{D_w} - \frac{1}{r_e}",
+            r"a, \; b, \; \delta_i, \; \delta_e \text{ from the Hertz theory}",
+            r"p = \frac{3 Q}{2 \pi a b}, \quad Q_{zul} = Q \left( \frac{p_{lim}}{p_{max}} \right)^3",
+            r"\delta = \delta_i + \delta_e, \quad K_n = \frac{Q}{\delta^{1.5}}, \quad c_n = \frac{1.5 Q}{\delta}",
+        ],
+    },
+    "mechanical/M-3201": {
+        "group": "rolling-bearings",
+        "slug": "m-3201-bearing-friction-heat",
+        "featured_case": "M-3201-V1",
+        "guidance": (
+            "Use this for the heat of a spindle, a gearbox or a sealed housing. The coefficient is a guide "
+            "value for light oil and a normal load. Too much grease or oil often makes more heat than the "
+            "load does, and rubbing seals can do the same."
+        ),
+        "formulas_latex": [
+            r"M_l = \frac{\mu P d}{2}, \quad M = M_l + M_s",
+            r"P_V = 2 \pi M n",
+            r"\Delta t = \frac{P_V + P_o}{k A}, \quad t = t_a + \Delta t",
+            r"P_{lim} = k A (t_{lim} - t_a) - P_o",
+        ],
+    },
+    "mechanical/M-3212": {
+        "group": "rolling-bearings",
+        "slug": "m-3212-bearing-ring-fit",
+        "featured_case": "M-3212-V1",
+        "guidance": (
+            "Use this to choose between normal and larger bearing clearance, or to see whether a heavy fit "
+            "can crack the ring. About four fifths of the working interference is lost as clearance on a "
+            "solid shaft. Take off a few micrometres for the smoothing of the surfaces before you enter the "
+            "interference."
+        ),
+        "formulas_latex": [
+            r"\text{inner: } K_r = \frac{D_r^2 + d^2}{D_r^2 - d^2}, \quad K_m = \frac{d^2 + D_m^2}{d^2 - D_m^2}",
+            r"\text{inner: } p = \frac{\delta}{d [(K_r + \nu) / E + (K_m - \nu_m) / E_m]}, \quad \sigma_t = p K_r",
+            r"\text{outer: } K_r = \frac{d^2 + D_r^2}{d^2 - D_r^2}, \quad K_m = \frac{D_m^2 + d^2}{D_m^2 - d^2}",
+            r"\text{outer: } p = \frac{\delta}{d [(K_m + \nu_m) / E_m + (K_r - \nu) / E]}, \quad \sigma_t = |\sigma_r|",
+            r"|\sigma_r| = \frac{2 p d^2}{|D_r^2 - d^2|}, \quad \Delta D = \frac{|\sigma_r| D_r}{E}",
+            r"G_1 = G_r - \Delta D, \quad \lambda = \frac{\Delta D}{\delta_0}",
+        ],
+    },
+    "mechanical/M-3214": {
+        "group": "rolling-bearings",
+        "slug": "m-3214-bearing-preload",
+        "featured_case": "M-3214-V1",
+        "guidance": (
+            "Use this for spindles, pinion shafts and wheel hubs. Preload makes the shaft stiffer because "
+            "both bearings share an outside force until one of them lifts off. Read one point of the axial "
+            "deflection curve from the catalogue. More preload than needed only makes heat and costs life."
+        ),
+        "formulas_latex": [
+            r"k_A = \frac{F_1}{\delta_1^m}, \quad k_B = \frac{F_2}{\delta_2^m}, \quad m = \tfrac{3}{2} \text{ (ball)}, \; 1 \text{ (roller)}",
+            r"\delta_A = \left( \frac{F_0}{k_A} \right)^{1/m}, \quad \delta_B = \left( \frac{F_0}{k_B} \right)^{1/m}, \quad \delta_0 = \delta_A + \delta_B",
+            r"F_A = k_A (\delta_A + s_a)^m, \quad F_B = k_B (\delta_B - s_a)^m, \quad F_A - F_B = F_a",
+            r"F_L = k_A \delta_0^m, \quad F_{0m} = \frac{F_0 F_a}{F_L}, \quad c_a = m F_0 \left( \frac{1}{\delta_A} + \frac{1}{\delta_B} \right)",
+            r"\text{spring: } F_A = F_0 + F_a, \quad F_B = F_0, \quad s_a = \left( \frac{F_A}{k_A} \right)^{1/m} - \delta_A, \quad c_a = \frac{m F_0}{\delta_A}",
+            r"s_0 = \left( \frac{F_a}{k_A} \right)^{1/m}, \quad r_s = \frac{s_a}{s_0}",
+        ],
+    },
+    "mechanical/M-3215": {
+        "group": "rolling-bearings",
+        "slug": "m-3215-spring-preload",
+        "featured_case": "M-3215-V1",
+        "guidance": (
+            "Use this for electric motors, fans and spindles whose bearings are pushed together by springs. "
+            "The springs keep the balls from skidding and rattling, and heat hardly changes their force. Two "
+            "limits set the force: an outside push must not lift the shaft off the fixed bearing, and the "
+            "ring that is pushed must slide in its seat."
+        ),
+        "formulas_latex": [
+            r"c = z_s c_s, \quad F_0 = c s, \quad \Delta F = \pm c \alpha_T \Delta T \, l, \; + \text{ for springs outside}",
+            r"F_{min} = F_0 + \min(\Delta F, 0) - c t_s, \quad F_{max} = F_0 + \max(\Delta F, 0) + c t_s",
+            r"F_A = F_0 + F_{ax}, \quad F_B = F_0, \quad F_L = F_{min} - m a",
+            r"F_{A1} = F_{min} + F_{ax} - m a, \quad F_{A2} = F_{max} + F_{ax} + m a",
+            r"F_{B1} = F_{min} - \mu_h F_{rB}, \quad F_{B2} = F_{max} + \mu_h F_{rB}",
+            r"F_{nA} = 1.216 F_{rA} \tan \alpha, \quad F_{nB} = 1.216 F_{rB} \tan \alpha",
+            r"F_n = \max(F_{nA} - F_{ax} + m a, F_{nB} + \mu_h F_{rB}, m a - F_{ax}), \quad s_n = \frac{F_n + F_0 - F_{min}}{c}",
+        ],
+    },
+    "mechanical/M-3216": {
+        "group": "rolling-bearings",
+        "slug": "m-3216-taper-bore-mounting",
+        "featured_case": "M-3216-V1",
+        "guidance": (
+            "Use this to mount a spherical roller bearing on a taper seat or an adapter sleeve. Measure the "
+            "clearance with feeler gauges while you push the ring on, or count the turn of the nut. With a "
+            "hydraulic nut the travel says it best. The ring can jump off when the oil goes in to release it, "
+            "so leave the nut on."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{F^2 + d^2}{F^2 - d^2}, \quad K_s = \frac{d^2 + d_h^2}{d^2 - d_h^2}",
+            r"\lambda = \frac{2 d F}{(F^2 - d^2)(K_i + K_s)}, \quad \delta = \frac{G_v}{\lambda}",
+            r"s = x (\delta + \delta_s), \quad \varphi = 360^\circ \frac{s}{P}, \quad G_1 = G_r - G_v",
+            r"p = \frac{\delta E}{d (K_i + K_s)}, \quad \sigma_t = p K_i",
+            r"F_a = \pi d B p \left( \mu + \frac{1}{2 x} \right), \quad F_l = \pi d B p \left( \mu - \frac{1}{2 x} \right)",
         ],
     },
     "mechanical/M-3301": {
@@ -1697,6 +2429,25 @@ MACHINE = {
             r"\sigma_b = \frac{2 p}{1 - q^2}, \quad \sigma_h = \frac{p (1 + Q^2)}{1 - Q^2}, \quad u = \frac{\sigma_b}{R_e}",
         ],
     },
+    "mechanical/M-3410": {
+        "group": "plain-bearings",
+        "slug": "m-3410-sliding-guide",
+        "featured_case": "M-3410-V1",
+        "guidance": (
+            "Use this for slides, sliding gates, press rams and drawers. Every guide jams when the drive "
+            "pushes too far beside it, however hard you push; more force does not help. Make the guide longer "
+            "or bring the drive closer. Because the slide tilts, the pressure at its edges is much higher "
+            "than the mean value."
+        ),
+        "formulas_latex": [
+            r"Q = F_p + R, \quad M = M_0 + W x_W + Q e",
+            r"|M| \le \frac{|W| L}{6}: \; R = \mu |W|",
+            r"\text{else: } R = \frac{6 \mu |M|}{L^3} \left[ \left( \tfrac{L}{2} + x_0 \right)^2 + \left( \tfrac{L}{2} - x_0 \right)^2 \right], \; x_0 = \frac{|W| L^2}{12 |M|}",
+            r"S_j = \frac{L}{3 \mu e}",
+            r"p_m = \frac{|W|}{L b}, \quad p_{max} = p_m + \frac{6 |M|}{b L^2}, \quad p_g = \frac{6 |M|}{b L^2} - p_m \ge 0",
+            r"pv = p_{max} v, \quad P_R = R v, \quad U = \frac{p_{max}}{p_{zul}}",
+        ],
+    },
     "mechanical/M-3503": {
         "group": "linear-motion",
         "slug": "m-3503-linear-carriage-loads",
@@ -1751,6 +2502,28 @@ MACHINE = {
             r"s_n = m_n \left( \frac{\pi}{2} + 2 x \tan \alpha_n \right)",
             r"s_{at} = d_a \left( \frac{s_t}{d} + \operatorname{inv} \alpha_t - \operatorname{inv} \alpha_{at} \right), \quad s_{an} = s_{at} \cos \beta_a",
             r"x_{min} = h_{Ff}^* - \frac{z \sin^2 \alpha_t}{2 \cos \beta}",
+        ],
+    },
+    "mechanical/M-4004": {
+        "group": "cylindrical-gears",
+        "slug": "m-4004-internal-gear-pair",
+        "featured_case": "M-4004-V1",
+        "guidance": (
+            "Use this for planetary gears, ring gears and compact drives with a pinion inside. The pair needs "
+            "little space, turns both ways alike and has more teeth in contact than an outside pair. The tips "
+            "of a ring gear must often be cut back, because the involute ends at the base circle. Check the "
+            "pair for tip interference as well."
+        ),
+        "formulas_latex": [
+            r"d = \frac{z m_n}{\cos \beta}, \quad d_b = d \cos \alpha_t, \quad \tan \alpha_t = \frac{\tan \alpha_n}{\cos \beta}",
+            r"\text{inv} \, \alpha_{wt} = \text{inv} \, \alpha_t + \frac{2 \tan \alpha_n (x_2 - x_1)}{z_2 - z_1}",
+            r"a_w = \frac{d_{b2} - d_{b1}}{2 \cos \alpha_{wt}}",
+            r"D_{a1} = d_1 + 2 m_n (h_a^* + x_1), \quad D_{a2} = d_2 - 2 m_n (h_a^* - x_2)",
+            r"d_{f1} = d_1 - 2 m_n (h_f^* - x_1), \quad d_{f2} = d_2 + 2 m_n (h_f^* + x_2)",
+            r"\varepsilon_{\alpha} = \frac{\sqrt{D_{a1}^2 - d_{b1}^2} - \sqrt{D_{a2}^2 - d_{b2}^2} + 2 a_w \sin \alpha_{wt}}{2 p_{bt}}",
+            r"p_{bt} = \frac{\pi m_n \cos \alpha_t}{\cos \beta}, \quad \varepsilon_{\gamma} = \varepsilon_{\alpha} + \frac{b \sin \beta}{\pi m_n}",
+            r"d_{w1} = \frac{2 a_w z_1}{z_2 - z_1}, \quad d_{w2} = d_{w1} + 2 a_w, \quad u = \frac{z_2}{z_1}",
+            r"c_1 = \frac{d_{f2} - D_{a1}}{2} - a_w, \quad c_2 = \frac{D_{a2} - d_{f1}}{2} - a_w",
         ],
     },
     "mechanical/M-4005": {
@@ -1823,6 +2596,26 @@ MACHINE = {
             r"s_{an}(x_{max}) = s_{an}^* m_n, \quad s_{an}(x_{sp}) = 0",
         ],
     },
+    "mechanical/M-4010": {
+        "group": "cylindrical-gears",
+        "slug": "m-4010-internal-gear-interference",
+        "featured_case": "M-4010-V1",
+        "guidance": (
+            "Use this when the pinion has nearly as many teeth as the ring gear. Three things can go wrong: "
+            "the ring tip touches the pinion below its involute, the tips cut into each other away from the "
+            "mesh, or the gears run well but the pinion can only be put in from the side. Shorter teeth, a "
+            "larger pressure angle or profile shift on the ring help."
+        ),
+        "formulas_latex": [
+            r"\Delta g = \frac{\sqrt{d_{a2}^2 - d_{b2}^2}}{2} - a_w \sin \alpha_{wt}, \quad d_{a2min} = \sqrt{d_{b2}^2 + 4 a_w^2 \sin^2 \alpha_{wt}}",
+            r"\cos \theta_1 = \frac{r_{a2}^2 - r_{a1}^2 - a_w^2}{2 a_w r_{a1}}, \quad \cos \theta_2 = \frac{r_{a2}^2 - r_{a1}^2 + a_w^2}{2 a_w r_{a2}}",
+            r"\Delta \theta = \theta_1 + \text{inv} \, \alpha_{a1} - \text{inv} \, \alpha_{wt} - \frac{z_2}{z_1} (\theta_2 + \text{inv} \, \alpha_{a2} - \text{inv} \, \alpha_{wt})",
+            r"\sin^2 \varphi_2 = \frac{(r_{a1} / r_{a2})^2 - k^2}{1 - k^2}, \quad k = \frac{z_1}{z_2}, \quad \sin \varphi_1 = \frac{r_{a2}}{r_{a1}} \sin \varphi_2",
+            r"\Delta \varphi = \varphi_1 - \psi_1 - \frac{\varphi_2 - \psi_2}{k}",
+            r"\psi_1: \text{ half tip angle of pinion tooth}, \quad \psi_2: \text{ half tip angle of ring space}",
+            r"\cos \alpha_a = \frac{d_b}{d_a}, \quad i_r = 1 \text{ if } \Delta g \ge 0, \Delta \theta \ge 0; \quad i_a = 1 \text{ if } \Delta \varphi \ge 0",
+        ],
+    },
     "mechanical/M-4011": {
         "group": "cylindrical-gears",
         "slug": "m-4011-gear-specific-sliding",
@@ -1855,6 +2648,25 @@ MACHINE = {
             r"s_{yt} = d_y \left( \frac{s_t}{d} + \operatorname{inv} \alpha_t - \operatorname{inv} \alpha_{yt} \right)",
             r"e_{yt} = \frac{\pi d_y}{z} - s_{yt}",
             r"s_{yn} = s_{yt} \cos \beta_y, \quad \tan \beta_y = \tan \beta \, \frac{d_y}{d}",
+        ],
+    },
+    "mechanical/M-4013": {
+        "group": "cylindrical-gears",
+        "slug": "m-4013-gear-root-fillet",
+        "featured_case": "M-4013-V1",
+        "guidance": (
+            "Use this to see the foot of a gear tooth as the hob leaves it. The involute does not reach down "
+            "to the root circle: below its starting diameter lies the fillet, and the tip of the mating tooth "
+            "must not touch it. A large rounding on the tool makes a strong tooth. With few teeth the tool "
+            "cuts into the flank; shift the profile outwards to avoid that."
+        ),
+        "formulas_latex": [
+            r"r = \frac{z m}{2}, \quad h = (h_f^* - x - \rho_f^*) m, \quad \rho_f = \rho_f^* m, \quad d_f = 2 (r - h - \rho_f)",
+            r"h_{Ff} = h + \rho_f \sin \alpha, \quad x_{min} = x + \frac{h_{Ff}}{m} - \frac{z \sin^2 \alpha}{2}",
+            r"d_{Ff} = 2 \sqrt{r_b^2 + \left( r \sin \alpha - \frac{h_{Ff}}{\sin \alpha} \right)^2}; \quad \text{if undercut: crossing point}",
+            r"\rho(\psi) = \rho_f + \frac{h^2}{\sin \psi (h + r \sin^2 \psi)}, \quad \rho_0 = \rho_f + \frac{h^2}{h + r}",
+            r"s_{Fn}, \rho_F, d_{Fn}: \text{ point of the fillet with a tangent at } 30^\circ",
+            r"q_s = \frac{s_{Fn}}{2 \rho_F}, \quad c_F = \frac{d_{Nf} - d_{Ff}}{2}",
         ],
     },
     "mechanical/M-4018": {
@@ -1982,6 +2794,101 @@ MACHINE = {
             r"d_w = \frac{d_b}{\cos \alpha_{wt}}, \quad M_a = \frac{F_a d_w}{2}",
         ],
     },
+    "mechanical/M-4202": {
+        "group": "cylindrical-gears",
+        "slug": "m-4202-tooth-bending",
+        "featured_case": "M-4202-V1",
+        "guidance": (
+            "Use this for a first size of a gear, for hand drives and for plastic or cast gears without a "
+            "full rating. The form factor comes from the real tooth outline, so profile shift and other racks "
+            "are covered. Check the flanks with mechanical/M-4203 as well; hardened gears usually fail at the "
+            "root, soft ones at the flank."
+        ),
+        "formulas_latex": [
+            r"F_0 = \frac{2 T}{d}, \quad d = \frac{z m_n}{\cos \beta}, \quad z_v = \frac{z}{\cos^2 \beta_b \cos \beta}",
+            r"\varphi_L = \tan \alpha_L - \frac{s_b}{d_b}, \quad h_L = \frac{d_b}{2 \cos \varphi_L}",
+            r"\tan \alpha_L = \frac{\sqrt{d_a^2 - d_b^2}}{d_b}, \quad \text{single contact: less } (\varepsilon_{\alpha} - 1) \frac{2 \pi}{z_v}",
+            r"\text{weakest section: smallest } \frac{s^2}{h} \text{ along the outline}",
+            r"Y = \frac{s_F^2}{6 h_F m_n}, \quad Y_F = \frac{\cos \varphi_L}{Y \cos \alpha_n}",
+            r"\sigma_b = \frac{K F_0 Y_F}{b m_n}, \quad T_{zul} = T \frac{\sigma_{zul}}{\sigma_b}, \quad b_{req} = b \frac{\sigma_b}{\sigma_{zul}}",
+        ],
+    },
+    "mechanical/M-4203": {
+        "group": "cylindrical-gears",
+        "slug": "m-4203-tooth-contact",
+        "featured_case": "M-4203-V1",
+        "guidance": (
+            "Use this for a first size of centre distance and face width. The pressure depends on the "
+            "diameter of the pinion and hardly on the module, so a finer module does not help against "
+            "pitting. The pressure grows only with the root of the torque: a tenth less pressure needs a "
+            "fifth less torque."
+        ),
+        "formulas_latex": [
+            r"a = \frac{m_n (z_2 \pm z_1)}{2 \cos \beta} \text{ or } a_w, \quad \cos \alpha_{wt} = \frac{d_{b2} \pm d_{b1}}{2 a}",
+            r"\rho_1 = \frac{d_{b1} \tan \alpha_{wt}}{2}, \quad \rho_2 = \frac{d_{b2} \tan \alpha_{wt}}{2}, \quad \rho_n = \frac{\rho_1 \rho_2}{(\rho_2 \pm \rho_1) \cos \beta_b}",
+            r"w = \frac{2 T_1 K}{d_{b1} b}, \quad F_t = \frac{2 T_1}{d_{w1}}, \quad d_{w1} = \frac{d_{b1}}{\cos \alpha_{wt}}",
+            r"\frac{1}{E_r} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}",
+            r"\sigma_H = \sqrt{\frac{w E_r}{\pi \rho_n}}, \quad b_H = 2 \sqrt{\frac{w \rho_n}{\pi E_r}}",
+            r"T_{zul} = T_1 \left( \frac{p_{lim}}{\sigma_H} \right)^2, \quad b_{req} = b \left( \frac{\sigma_H}{p_{lim}} \right)^2",
+        ],
+    },
+    "mechanical/M-4204": {
+        "group": "cylindrical-gears",
+        "slug": "m-4204-gear-sizing",
+        "featured_case": "M-4204-V1",
+        "guidance": (
+            "Use this at the start of a design, when only torque and ratio are known. Soft gears are sized by "
+            "the pressure on the flanks, hardened ones by the bending of the teeth. If contact decides, only "
+            "a larger centre distance or a wider gear helps, not a larger module with fewer teeth. Round up "
+            "to a standard module and then check the pair properly."
+        ),
+        "formulas_latex": [
+            r"u = \frac{z_2}{z_1}, \quad E' = \frac{2}{(1 - \nu_1^2) / E_1 + (1 - \nu_2^2) / E_2}",
+            r"m_H^3 = \frac{2 T_1 K E' (u + 1)}{\pi u \sin \alpha \cos \alpha \, \varphi_d z_1^3 p_{lim}^2}",
+            r"m_F^3 = \frac{2 T_1 K Y_F}{\varphi_d z_1^2 \sigma_{zul}}, \quad Y_F: \text{ Lewis form factor, load at the tip}",
+            r"m_{req} = \max(m_H, m_F), \quad b = \varphi_d m z_1, \quad a = \frac{m (z_1 + z_2)}{2}",
+            r"\sigma_H = p_{lim} \left( \frac{m_H}{m} \right)^{3/2}, \quad \sigma_b = \sigma_{zul} \left( \frac{m_F}{m} \right)^3, \quad F_t = \frac{2 T_1}{m z_1}",
+        ],
+    },
+    "mechanical/M-4404": {
+        "group": "cylindrical-gears",
+        "slug": "m-4404-gear-oil-film",
+        "featured_case": "M-4404-V1",
+        "guidance": (
+            "Use this to see if the teeth of a gear pair are kept apart by oil. Speed and viscosity make the "
+            "film, the load hardly matters. A ratio above about 2 means little contact, below 1 the peaks of "
+            "the flanks meet and the additives in the oil must protect them. Slow, heavily loaded last stages "
+            "often run like that. Smoother flanks help as much as thicker oil."
+        ),
+        "formulas_latex": [
+            r"\cos \alpha_{wt} = \frac{d_{b1} + d_{b2}}{2 a}, \quad \rho_i = \frac{d_{bi} \tan \alpha_{wt}}{2}, \quad \rho_n = \frac{\rho_1 \rho_2}{(\rho_1 + \rho_2) \cos \beta_b}",
+            r"u = \frac{\pi n_1 \rho_1}{30}, \quad v_t = \frac{u}{\sin \alpha_{wt}}, \quad w = \frac{2 T_1 K}{d_{b1} b}",
+            r"E' = \frac{2}{(1 - \nu_1^2) / E_1 + (1 - \nu_2^2) / E_2}, \quad \sigma_H = \sqrt{\frac{w E'}{2 \pi \rho_n}}",
+            r"U = \frac{\eta_0 u}{E' \rho_n}, \quad G = \alpha E', \quad W = \frac{w}{E' \rho_n}",
+            r"h_{min} = 2.65 \rho_n U^{0.70} G^{0.54} W^{-0.13}, \quad h_c = 3.06 \rho_n U^{0.69} G^{0.56} W^{-0.10}",
+            r"\Lambda = \frac{h_{min}}{\sqrt{R_{q1}^2 + R_{q2}^2}}",
+        ],
+    },
+    "mechanical/M-4407": {
+        "group": "cylindrical-gears",
+        "slug": "m-4407-gear-mesh-efficiency",
+        "featured_case": "M-4407-V1",
+        "guidance": (
+            "Use this to estimate the friction loss of the teeth and the heat that comes with it. The loss "
+            "grows with the coefficient of friction and with how far the teeth slide, so more and smaller "
+            "teeth run cooler. Bearings, seals and stirred oil come on top. The coefficient of friction is "
+            "the weak point; take it from a test or an oil-film calculation."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_1 = \frac{\sqrt{d_{a1}^2 - d_{b1}^2} / 2 - r_{b1} \tan \alpha_{wt}}{p_{bt}}, \quad \varepsilon_2 \text{ in the same way with the gear}",
+            r"\varepsilon_{\alpha} = \varepsilon_1 + \varepsilon_2, \quad u = \frac{z_2}{z_1}",
+            r"H_v = \frac{2 \pi (1 + 1 / u) s_m}{z_1 p_{bt} \cos \beta_b}",
+            r"\text{equal pairs, } 1 \le \varepsilon_{\alpha} \le 2: \; s_m = \frac{p_{bt} (1 - \varepsilon_{\alpha} + \varepsilon_1^2 + \varepsilon_2^2)}{2}",
+            r"\text{along lines: } s_m = \frac{p_{bt} (\varepsilon_1^2 + \varepsilon_2^2)}{2 \varepsilon_{\alpha}}",
+            r"\zeta = \mu H_v, \quad \eta = 1 - \zeta, \quad P_v = \zeta P",
+            r"v_g = s_m (\omega_1 + \omega_2), \quad v_{gmax} = \max(\varepsilon_1, \varepsilon_2) \, p_{bt} (\omega_1 + \omega_2)",
+        ],
+    },
     "mechanical/M-4412": {
         "group": "gear-trains",
         "slug": "m-4412-gear-mesh-frequency",
@@ -2034,6 +2941,25 @@ MACHINE = {
             r"F_{a2} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \sin \delta_2 \pm \sin \beta_m \cos \delta_2)",
             r"F_{r2} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \cos \delta_2 \mp \sin \beta_m \sin \delta_2)",
             r"R_B = \frac{\sqrt{\left( \frac{F_{a1} d_{m1}}{2} - l_A F_{r1} \right)^2 + (l_A F_t)^2}}{|l_B - l_A|}",
+        ],
+    },
+    "mechanical/M-4505": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4505-bevel-gear-strength",
+        "featured_case": "M-4505-V1",
+        "guidance": (
+            "Use this for a first check of straight bevel gears. In the middle of the face width a bevel pair "
+            "works like a spur pair with more teeth, and that pair is easy to calculate. The teeth get "
+            "smaller towards the apex, so a very wide face brings little. Overhung pinions bend away under "
+            "load and then bear only at one end; put that into the load factor."
+        ),
+        "formulas_latex": [
+            r"\tan \delta_1 = \frac{\sin \Sigma}{z_2 / z_1 + \cos \Sigma}, \quad \delta_2 = \Sigma - \delta_1, \quad R_e = \frac{m_e z_1}{2 \sin \delta_1}",
+            r"m_m = m_e \left( 1 - \frac{b}{2 R_e} \right), \quad d_{m1} = m_m z_1, \quad F_t = \frac{2 T_1}{d_{m1}}",
+            r"z_{vi} = \frac{z_i}{\cos \delta_i}, \quad u_v = \frac{z_{v2}}{z_{v1}}, \quad \rho_i = \frac{m_m z_{vi} \sin \alpha}{2}, \quad \rho = \frac{\rho_1 \rho_2}{\rho_1 + \rho_2}",
+            r"E' = \frac{2}{(1 - \nu_1^2) / E_1 + (1 - \nu_2^2) / E_2}, \quad \sigma_H = \sqrt{\frac{F_t K E'}{2 \pi b \rho \cos \alpha}}",
+            r"\sigma_{bi} = \frac{F_t K Y_F(z_{vi})}{b m_m}, \quad Y_F: \text{ Lewis form factor, load at the tip}",
+            r"T_H = T_1 \left( \frac{p_{lim}}{\sigma_H} \right)^2, \quad T_F = \frac{T_1 \sigma_{zul}}{\max(\sigma_{b1}, \sigma_{b2})}",
         ],
     },
     "mechanical/M-4601": {
@@ -2114,6 +3040,27 @@ MACHINE = {
             r"\theta_t = \theta - (\theta - \theta_0) e^{-t/\tau}, \quad \tau = \frac{C}{k A}",
         ],
     },
+    "mechanical/M-4610": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4610-crossed-helical-gears",
+        "featured_case": "M-4610-V1",
+        "guidance": (
+            "Use this for small drives between shafts that cross without meeting, such as oil pump and "
+            "distributor drives. Shifting the shafts a little along their axes does no harm. The teeth slide "
+            "strongly and touch in a point, so keep the load low and the oil good. The best efficiency comes "
+            "with nearly equal helix angles."
+        ),
+        "formulas_latex": [
+            r"\Sigma = \beta_1 + \beta_2, \quad d_1 = \frac{m_n z_1}{\cos \beta_1}, \quad d_2 = \frac{m_n z_2}{\cos \beta_2}, \quad a = \frac{d_1 + d_2}{2}",
+            r"s_i: \left( \frac{d_i}{2} + s_i \sin \alpha_n \right)^2 + (s_i \cos \alpha_n \cos \beta_i)^2 = \left( \frac{d_{ai}}{2} \right)^2",
+            r"\varepsilon = \frac{s_1 + s_2}{\pi m_n \cos \alpha_n}, \quad b_i = 2 \max(s_1, s_2) \cos \alpha_n |\sin \beta_i|",
+            r"v_s = \frac{v_1 \sin \Sigma}{\cos \beta_2}, \quad v_1 = \pi d_1 n_1",
+            r"\eta = \frac{1 - \mu' \tan \beta_2}{1 + \mu' \tan \beta_1}, \quad \mu' = \frac{\mu}{\cos \alpha_n}",
+            r"F_n = \frac{F_{t1}}{\cos \alpha_n \cos \beta_1 + \mu \sin \beta_1}, \quad F_r = F_n \sin \alpha_n",
+            r"F_{t2} = F_n (\cos \alpha_n \cos \beta_2 - \mu \sin \beta_2), \quad T_2 = \frac{F_{t2} d_2}{2}",
+            r"F_{a1} = F_n |\cos \alpha_n \sin \beta_1 - \mu \cos \beta_1|, \quad F_{a2} = F_n |\cos \alpha_n \sin \beta_2 + \mu \cos \beta_2|",
+        ],
+    },
     "mechanical/M-4701": {
         "group": "gear-trains",
         "slug": "m-4701-planetary-gear-ratio",
@@ -2182,6 +3129,140 @@ MACHINE = {
             r"w = +1 \text{ if } T_s (n_s - n_c) > 0, \text{ otherwise } w = -1",
             r"\psi = \frac{|T_s (n_s - n_c)|}{\sum_{T n > 0} T n}",
             r"\eta = -\frac{\sum_{T n < 0} T n}{\sum_{T n > 0} T n}, \quad P_v = P (1 - \eta)",
+        ],
+    },
+    "mechanical/M-4705": {
+        "group": "gear-trains",
+        "slug": "m-4705-planet-load-sharing",
+        "featured_case": "M-4705-V1",
+        "guidance": (
+            "Use this to find how unevenly the planets of a gear share the torque. An early planet takes load "
+            "first; the others join only when it has given way. Errors matter most at low torque and with "
+            "stiff gears. With three planets and a sun that can float, the shares even out by themselves. "
+            "With four or more, soft planet pins do the same work."
+        ),
+        "formulas_latex": [
+            r"F_m = \frac{2 T}{N d}, \quad \frac{1}{c_s} = \frac{1}{c} + \frac{1}{c_p}, \quad f_m = \frac{F_m}{c_s}",
+            r"F_i = c_s \max(0, \delta + x \cos \theta_i + y \sin \theta_i + e_i), \quad \theta_i = \frac{2 \pi (i - 1)}{N}",
+            r"\sum F_i = \frac{2 T}{d} \text{ gives } \delta; \quad \text{fixed: } x = y = 0",
+            r"\text{floating: } \sum F_i \cos \theta_i = \sum F_i \sin \theta_i = 0 \text{ give } x, y; \quad r_s = \sqrt{x^2 + y^2}",
+            r"K_{\gamma} = \frac{\max F_i}{F_m}",
+        ],
+    },
+    "mechanical/M-4706": {
+        "group": "gear-trains",
+        "slug": "m-4706-compound-planetary",
+        "featured_case": "M-4706-V1",
+        "guidance": (
+            "Use this for small gear motors, winches and actuators that need a very high ratio in little "
+            "room. The ratio can be made almost as high as you like by choosing nearly equal steps, but the "
+            "losses grow with it. Always enter a real mesh efficiency, such as 98 to 99 percent, before you "
+            "choose such a set. Plain sets are in mechanical/M-4701."
+        ),
+        "formulas_latex": [
+            r"i_0 = \frac{z_{p1} z_2}{z_1 z_{p2}}, \quad \frac{n_2}{n_c} = 1 - \frac{1}{i_0}",
+            r"\text{carrier: } i = \frac{1}{1 - 1 / i_0}, \quad \text{gear 2: } i = 1 - \frac{1}{i_0}",
+            r"\text{sun: } i = \frac{1 + z_1 / z_s}{1 - 1 / i_0}, \quad n_c = \frac{n_1}{1 + z_1 / z_s}",
+            r"n_{pc} = n_c \frac{z_1}{z_{p1}}",
+            r"\sum T_j (n_j - n_c) \eta_j = 0, \quad \eta_j = \eta_z \text{ into, } \frac{1}{\eta_z} \text{ out of the planet}",
+            r"\sum T_j = 0",
+            r"\eta = \frac{T_2}{T_1 i}",
+            r"a = \frac{m (z - z_p)}{2} \text{ (ring gear)}, \quad \frac{m (z + z_p)}{2} \text{ (sun)}",
+        ],
+    },
+    "mechanical/M-4707": {
+        "group": "gear-trains",
+        "slug": "m-4707-power-split-planetary",
+        "featured_case": "M-4707-V1",
+        "guidance": (
+            "Use this for hybrid drives, tractor transmissions and variable drives with a planetary set. Put "
+            "the variable part in the second path and see how much power it has to carry. If one share is "
+            "negative, power runs round inside the gears; then even a good drive can lose most of its power."
+        ),
+        "formulas_latex": [
+            r"z_s n_s + z_r n_r = (z_s + z_r) n_c",
+            r"T_s : T_r : T_c = z_s : z_r : -(z_s + z_r)",
+            r"n_A = n_1, \quad n_b = \frac{n_1}{i_b}, \quad i = \frac{n_1}{n_2}",
+            r"\varepsilon_d = \frac{P_d}{P_1}, \quad \varepsilon_b = \frac{P_b}{P_1}, \quad \varepsilon_d + \varepsilon_b = 1",
+            r"\varepsilon_g = \frac{|\varepsilon_d| + |\varepsilon_b| + 1}{2}",
+            r"T_2 = T_1 i, \quad P_b = \varepsilon_b P_1, \quad P_d = \varepsilon_d P_1",
+        ],
+    },
+    "mechanical/M-4709": {
+        "group": "gear-trains",
+        "slug": "m-4709-cycloidal-drive",
+        "featured_case": "M-4709-V1",
+        "guidance": (
+            "Use this for a first layout of a cycloidal reducer. Choose the number of pins from the ratio, "
+            "then the eccentricity: a larger one lowers the pin forces but makes the edge of the disc "
+            "sharper. In the ideal drive half of the pins carry. A real disc needs clearance to turn and "
+            "fewer pins share the load, so raise the load by a factor."
+        ),
+        "formulas_latex": [
+            r"z_c = z_p - 1, \quad i = -z_c \text{ (fixed pins)}, \; i = z_p \text{ (fixed disc)}, \quad K = \frac{2 e z_p}{D_p}",
+            r"d_{ac} = D_p + 2 e - d_p, \quad d_{fc} = D_p - 2 e - d_p",
+            r"\frac{1}{\rho} = \frac{2 [1 + z_p K^2 - K (1 + z_p) \cos \varphi]}{D_p (1 + K^2 - 2 K \cos \varphi)^{3/2}}",
+            r"\rho_{min} = \frac{1}{\max(1 / \rho)} - \frac{d_p}{2}, \quad d_{pmax} = \frac{2}{\max(1 / \rho)}, \quad c_p = D_p \sin \frac{\pi}{z_p} - d_p",
+            r"l_j = \frac{e z_c \sin \varphi_j}{\sqrt{1 + K^2 - 2 K \cos \varphi_j}}, \quad 0 < \varphi_j < \pi",
+            r"F_j = \frac{T_c l_j}{\sum l_j^2}, \quad T_c = \frac{K_{\gamma} T_2}{n_d} \; \left( \times \frac{z_c}{z_p} \text{ with a fixed disc} \right)",
+            r"p_H = \sqrt{\frac{F_j E [2 / d_p + 1 / (\rho - d_p / 2)]}{2 \pi (1 - \nu^2) b}}",
+            r"F_{max}, p_H: \text{ largest value over all pins and 360 crank positions}",
+        ],
+    },
+    "mechanical/M-4710": {
+        "group": "gear-trains",
+        "slug": "m-4710-harmonic-drive",
+        "featured_case": "M-4710-V1",
+        "guidance": (
+            "Use this for a first layout of a strain wave gear or to understand a bought one. The ratio comes "
+            "from the difference of only two teeth. The thin cup is bent twice in every turn of the "
+            "generator, even without load, so its rim must last for a very large number of cycles. A thinner "
+            "rim is bent less hard but carries less torque."
+        ),
+        "formulas_latex": [
+            r"\text{ring fixed: } i = -\frac{z_f}{z_r - z_f}; \quad \text{flexspline fixed: } i = \frac{z_r}{z_r - z_f}",
+            r"w_0 = \frac{k_w m (z_r - z_f)}{2}, \quad r = \frac{d_r}{2}, \quad d_{max} = 2 (r + w_0), \quad d_{min} = 2 (r - w_0)",
+            r"\sigma_a = \frac{3 E w_0 s}{2 r^2}, \quad \tau = \frac{T_2}{2 \pi r^2 s}, \quad \sigma_v = \sqrt{\sigma_a^2 + 3 \tau^2}",
+            r"n_2 = \frac{n_1}{i}, \quad T_1 = \frac{T_2}{|i| \eta}",
+            r"f = \frac{2 (n_1 - n_2)}{60}, \; n_2 = 0 \text{ for a fixed flexspline}; \quad N = f L_h",
+            r"S_D = \frac{\sigma_A}{\sigma_a}, \quad s_{max} = s S_D",
+        ],
+    },
+    "mechanical/M-4711": {
+        "group": "gear-trains",
+        "slug": "m-4711-gear-ratio-split",
+        "featured_case": "M-4711-V1",
+        "guidance": (
+            "Use this at the start of a gearbox design, before any tooth is chosen. The first stage turns "
+            "fast with little torque, so it is cheap to give it the larger ratio when weight counts. Equal "
+            "wheel diameters let all wheels dip into the same oil. The minimum is flat: round the ratios to "
+            "whole teeth without worry."
+        ),
+        "formulas_latex": [
+            r"i = u_1 u_2 u_3, \quad T_1 = 1, \; T_2 = u_1, \; T_3 = u_1 u_2",
+            r"d_j^3 = \frac{T_j (u_j + 1)}{u_j k_j}, \quad k_1 = 1",
+            r"\text{volume: } \sum d_j^3 (1 + u_j^2) \to \min",
+            r"\text{centres: } \sum \frac{d_j (1 + u_j)}{2} \to \min",
+            r"\text{equal wheels: } d_1 u_1 = d_2 u_2 = d_3 u_3",
+            r"a_j = \frac{d_j (1 + u_j)}{d_1 (1 + u_1)}, \quad D_j = \frac{d_j u_j}{d_1 u_1}",
+        ],
+    },
+    "mechanical/M-4804": {
+        "group": "cylindrical-gears",
+        "slug": "m-4804-rack-drive",
+        "featured_case": "M-4804-V1",
+        "guidance": (
+            "Use this to choose pinion, gearbox and motor for a long axis such as a gantry or a transfer "
+            "unit. A small pinion needs less torque but turns faster and has weak teeth. Look at the inertia "
+            "ratio: if the load is much heavier than the rotor, the axis is hard to control. Backlash shows "
+            "directly in the position, so preload the pinion or use two."
+        ),
+        "formulas_latex": [
+            r"d = \frac{m_n z}{\cos \beta}, \quad s_1 = \pi d",
+            r"F_s = m g (\sin \varphi + \mu \cos \varphi) + F_x, \quad F_a = F_s + m a",
+            r"T_2 = \frac{F_a d}{2}, \quad n_2 = \frac{v}{\pi d}, \quad n_1 = i n_2",
+            r"T_1 = \frac{T_2}{i \eta} + \frac{2 J_M a i}{d}, \quad P = \frac{F_a v}{\eta}, \quad J_L = m \left( \frac{d}{2 i} \right)^2, \quad k_J = \frac{J_L}{J_M}",
+            r"F_r = \frac{F_a \tan \alpha_n}{\cos \beta}, \quad F_{ax} = F_a \tan \beta, \quad \Delta s = \frac{j d}{2}, \quad S = \frac{F_{zul}}{F_a}",
         ],
     },
     "mechanical/M-5009": {
@@ -2272,6 +3353,26 @@ MACHINE = {
             r"\nu = 0.7 \text{ (fixed and pivoted)}, \quad \nu = 0.5 \text{ (both fixed)}",
         ],
     },
+    "mechanical/M-5105": {
+        "group": "springs",
+        "slug": "m-5105-spring-fatigue",
+        "featured_case": "M-5105-V1",
+        "guidance": (
+            "Use this for valve springs, clutch springs and all springs that make many strokes. The stroke "
+            "counts far more than the preload. Take the endurance point from the wire maker for the same "
+            "diameter and finish; shot peening raises it clearly. The safety S_h, which keeps the preload, is "
+            "the one to look at."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D}{d}, \quad k = \frac{4 w - 1}{4 w - 4} + \frac{0.615}{w}",
+            r"\tau_1 = k \frac{8 D F_1}{\pi d^3}, \quad \tau_2 = k \frac{8 D F_2}{\pi d^3}",
+            r"\tau_a = \frac{\tau_2 - \tau_1}{2}, \quad \tau_m = \frac{\tau_2 + \tau_1}{2}",
+            r"\tau_W = \frac{\tau_{Da}}{1 - \tau_{Dm} / \tau_B}, \quad \tau_A = \tau_W \left( 1 - \frac{\tau_m}{\tau_B} \right)",
+            r"S_h = \frac{1 - \tau_1 / \tau_B}{\tau_a (1 / \tau_W + 1 / \tau_B)}",
+            r"S_v = \frac{1}{\tau_a / \tau_W + \tau_m / \tau_B}, \quad S_S = \frac{\tau_S}{\tau_2}",
+            r"F_{zul} = F_1 + (F_2 - F_1) \frac{S_h}{S}",
+        ],
+    },
     "mechanical/M-5107": {
         "group": "springs",
         "slug": "m-5107-spring-natural-frequency",
@@ -2318,6 +3419,23 @@ MACHINE = {
             r"\tau_{st} = v \sqrt{2 \rho G}",
             r"\tau = \tau_1 + \tau_{st}",
             r"v_{max} = \frac{\tau_{zul} - \tau_1}{\sqrt{2 \rho G}}",
+        ],
+    },
+    "mechanical/M-5110": {
+        "group": "springs",
+        "slug": "m-5110-spring-presetting",
+        "featured_case": "M-5110-V1",
+        "guidance": (
+            "Use this when a spring has to keep its length under a high load. Wind it longer by the loss of "
+            "length, press it to solid a few times and it stays. The stress left in the wire works against "
+            "the load, so the spring carries up to a third more before it sets again."
+        ),
+        "formulas_latex": [
+            r"c = \frac{G d^4}{8 D^3 n}, \quad \tau_e = \frac{8 D c s_v}{\pi d^3}, \quad \kappa = \frac{\tau_S}{\tau_e}",
+            r"F_v = \frac{4}{3} \tau_S \left( 1 - \frac{\kappa^3}{4} \right) \frac{\pi d^3}{8 D}",
+            r"s_e = \frac{F_v}{c}, \quad \Delta L = s_v - s_e, \quad L_0 = L_w - \Delta L",
+            r"\tau_r = \tau_S - \frac{8 D F_v}{\pi d^3}",
+            r"\tau_0 = \frac{8 D F}{\pi d^3}, \quad \tau_v = \tau_0 + \tau_r, \quad S = \frac{F_v}{F}",
         ],
     },
     "mechanical/M-5112": {
@@ -2375,6 +3493,25 @@ MACHINE = {
             r"\tau_a = \frac{8 D_a F_a}{\pi d_a^3}, \quad \tau_i = \frac{8 D_i F_i}{\pi d_i^3}",
             r"\tau_{ka} = k_a \tau_a, \quad \tau_{ki} = k_i \tau_i",
             r"c = \frac{D_a - d_a - D_i - d_i}{2}",
+        ],
+    },
+    "mechanical/M-5115": {
+        "group": "springs",
+        "slug": "m-5115-variable-pitch-spring",
+        "featured_case": "M-5115-V1",
+        "guidance": (
+            "Use this for springs that must be soft for an empty machine and stiff for a full one, for "
+            "example on vehicles and valves. The narrow gaps close first and take their coils out of work, so "
+            "the rate climbs. Because the rate changes, the natural frequency changes too, and such springs "
+            "seldom start to swing by themselves."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{G d^4}{8 D^3} \text{ for a single coil}",
+            r"s_F = \sum n_i \min \left( \frac{F_s}{R_1}, g_i \right)",
+            r"R = \frac{R_1}{n_f}, \quad n_f = \sum n_i \text{ of the coils with } g_i > \frac{F_s}{R_1}",
+            r"F_1 = R_1 \min(g_i), \quad F_c = R_1 \max(g_i), \quad s_c = \sum n_i g_i",
+            r"\tau_k = \frac{8 k D F_s}{\pi d^3}, \quad k = \frac{4 w - 1}{4 w - 4} + \frac{0.615}{w}, \quad w = \frac{D}{d}",
+            r"W = \sum \frac{n_i R_1}{2} \min \left( \frac{F_s}{R_1}, g_i \right)^2, \quad q = \frac{F_c}{m g}",
         ],
     },
     "mechanical/M-5116": {
@@ -2475,6 +3612,23 @@ MACHINE = {
             r"S_d = D_{i\varphi} - D_d, \quad \varphi_d = 360^\circ n \left( \frac{D}{D_d + d} - 1 \right)",
         ],
     },
+    "mechanical/M-5305": {
+        "group": "springs",
+        "slug": "m-5305-double-torsion-spring",
+        "featured_case": "M-5305-V1",
+        "guidance": (
+            "Use this for door closers, clips, mousetraps and pedals, where the force acts in the middle "
+            "between two coils. Each coil takes half of the moment, and the rate is four times that of one "
+            "spring with all the coils in a row. Load it so that the coils close, and leave room for them on "
+            "the rod."
+        ),
+        "formulas_latex": [
+            r"l = \pi D n + \frac{R + R_s}{3}, \quad c = \frac{2 E \pi d^4}{64 l}",
+            r"M = F R = c \varphi, \quad W = \frac{M \varphi}{2}",
+            r"\sigma = \frac{32 (M / 2)}{\pi d^3}, \quad \sigma_q = q \sigma, \quad w = \frac{D}{d}",
+            r"D_i = \frac{D n}{n + \varphi / 360^\circ} - d, \quad L_K = 2 d \left( n + 1 + \frac{\varphi}{360^\circ} \right)",
+        ],
+    },
     "mechanical/M-5306": {
         "group": "springs",
         "slug": "m-5306-torsion-bar-spring",
@@ -2491,6 +3645,142 @@ MACHINE = {
             r"R_{\varphi} = \frac{G J}{l}, \quad \varphi = \frac{M}{R_{\varphi}}, \quad \tau = \frac{M}{W_t}",
             r"F = \frac{M}{a}, \quad R_a = \frac{R_{\varphi}}{a^2}",
             r"W = \frac{M \varphi}{2}, \quad m = \rho A l, \quad e = \frac{W}{m}",
+        ],
+    },
+    "mechanical/M-5307": {
+        "group": "springs",
+        "slug": "m-5307-spiral-spring",
+        "featured_case": "M-5307-V1",
+        "guidance": (
+            "Use this for return springs, measuring instruments, cable reels and wind-up drives. Turns cost "
+            "length: twice the length gives twice the turns at the same torque and stress. In a drum a strip "
+            "that fills half of the room gives the most turns."
+        ),
+        "formulas_latex": [
+            r"I = \frac{b t^3}{12}, \quad c = \frac{E I}{L}, \quad M_1 = 2 \pi c",
+            r"M_0 = 2 \pi c N, \quad \sigma_b = \frac{6 M_0}{b t^2}, \quad W = \frac{M_0^2}{2 c}",
+            r"M_{zul} = \frac{\sigma_{zul} b t^2}{6}, \quad N_{zul} = \frac{M_{zul}}{M_1}, \quad \sigma_K = \frac{E t}{d_K + t}",
+            r"D_1 = \sqrt{d_K^2 + \frac{4 L t}{\pi}}, \quad D_2 = \sqrt{D_H^2 - \frac{4 L t}{\pi}}",
+            r"N_H = \frac{(D_1 - d_K) - (D_H - D_2)}{2 t}",
+            r"f = \frac{4 L t}{\pi (D_H^2 - d_K^2)}, \quad L_{opt} = \frac{\pi (D_H^2 - d_K^2)}{8 t}",
+        ],
+    },
+    "mechanical/M-5308": {
+        "group": "springs",
+        "slug": "m-5308-constant-force-spring",
+        "featured_case": "M-5308-V1",
+        "guidance": (
+            "Use this for counterweights, cable reels, tape measures and brush holders. The pull stays the "
+            "same over the whole travel because at any moment only a short piece of strip changes its "
+            "curvature. Thicker strip pulls much harder but is stressed more and lasts for fewer strokes. The "
+            "first bit of travel, until the strip lies flat, is softer."
+        ),
+        "formulas_latex": [
+            r"E' = \frac{E}{1 - \nu^2}, \quad I = \frac{b t^3}{12}, \quad \kappa_n = \frac{2}{D_n}, \; \kappa_s = \frac{2}{D_s}, \; \kappa_o = \frac{2}{D_o}",
+            r"\text{straight strip: } F = \frac{E' I}{2} [\kappa_n^2 - (\kappa_n - \kappa_s)^2]",
+            r"\text{output drum: } F = \frac{E' I}{2} [(\kappa_n + \kappa_o)^2 - (\kappa_n - \kappa_s)^2], \quad T = \frac{F D_o}{2}",
+            r"\sigma = \frac{E' t \kappa_n}{2} \text{ or } \frac{E' t (\kappa_n + \kappa_o)}{2}, \quad \sigma_0 = \frac{E' t \kappa_n}{2}, \quad \sigma_s = \frac{E' t (\kappa_n - \kappa_s)}{2}",
+            r"L = s + n_d \pi D_s, \quad D_c = \sqrt{D_s^2 + \frac{4 L t}{\pi}}, \quad n_o = \frac{s}{\pi D_o}",
+            r"W = F s, \quad m = \rho b t L, \quad \varepsilon = \frac{\sigma (1 - \nu^2)}{E}",
+        ],
+    },
+    "mechanical/M-5401": {
+        "group": "springs",
+        "slug": "m-5401-disc-spring",
+        "featured_case": "M-5401-V1",
+        "guidance": (
+            "Use this for bearing preload, clamping units, overload clutches and bolts that must keep their "
+            "force. Discs stacked the same way add their forces, discs stacked against each other add their "
+            "travel. A cone that is high for its thickness gets softer as it is pressed flat, and a very high "
+            "one snaps through. Friction between the discs is left out."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D_e - D_i}{2}, \; \Lambda = \ln \frac{D_e}{D_i}, \; D_c = \frac{D_e - D_i}{\Lambda}, \; \beta = \frac{h_0}{w}, \; \varphi = \frac{s_1}{w}",
+            r"A = \frac{w [(D_e + D_i) - 2 D_c]}{4}, \quad E' = \frac{E}{1 - \nu^2}",
+            r"F_1 = \frac{\pi E' \varphi}{w} \left[ 2 t A \left( \beta - \frac{\varphi}{2} \right) (\beta - \varphi) + \frac{t^3 \Lambda}{6} \right]",
+            r"F_s = n F_1, \quad s_g = i s_1, \quad R = \frac{n}{i} \, \frac{dF_1}{ds_1}, \quad F_c = F_s(s_1 = h_0)",
+            r"\sigma_I, \sigma_{II} = -\frac{E' \varphi}{D_i} \left[ (D_c - D_i) \left( \beta - \frac{\varphi}{2} \right) \pm t \right]",
+            r"\sigma_{IV}, \sigma_{III} = \frac{E' \varphi}{D_e} \left[ (D_e - D_c) \left( \beta - \frac{\varphi}{2} \right) \mp t \right], \quad \sigma_{OM} = -\frac{E' \varphi t}{D_c}",
+            r"s_m = i w \left\{ \beta - \sqrt{\frac{1}{3} \left( \beta^2 - \frac{t^2 \Lambda}{6 A} \right)} \right\} \text{ if this is less than } i h_0",
+            r"L_0 = i (h_0 + n t), \quad L = L_0 - s_g, \quad W = \int F_s \, ds_g",
+        ],
+    },
+    "mechanical/M-5404": {
+        "group": "springs",
+        "slug": "m-5404-disc-spring-friction",
+        "featured_case": "M-5404-V1",
+        "guidance": (
+            "Use this when a stack of disc springs has to give an exact force or damp shocks. Discs that lie "
+            "in each other rub, so the force on the way in is higher than on the way back. For a valve or a "
+            "clutch the lower force counts. For a buffer the friction is welcome, but the heat must get away. "
+            "Grease the discs and harden the plates."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D_e - D_i}{2}, \quad F_0 = n F_{disc}(s_1), \quad s_1 = \frac{s}{i}",
+            r"r_c = \frac{w}{\ln(D_e / D_i)}, \quad z_i = \frac{t}{2} + \frac{(h_0 - s_1) (r_c - D_i / 2)}{w}",
+            r"z_e = \frac{t}{2} + \frac{(h_0 - s_1) (D_e / 2 - r_c)}{w}",
+            r"w_M = \frac{\mu_M (n - 1) t}{w}",
+            r"w_R = \frac{\mu_R \sum z}{i w}, \quad \sum z = z_i + z_e \text{ for odd } i, \; 2 z_e \text{ or } 2 z_i \text{ for even } i",
+            r"F_1 = \frac{F_0}{1 - w_M - w_R}, \quad F_2 = \frac{F_0}{1 + w_M + w_R}, \quad \Delta F = F_1 - F_2",
+            r"W_1 = \int F_1 \, ds, \quad W_v = \int (F_1 - F_2) \, ds, \quad q_v = \frac{W_v}{W_1}, \quad \eta = \frac{W_v}{2 \pi \int F_0 \, ds}",
+        ],
+    },
+    "mechanical/M-5405": {
+        "group": "springs",
+        "slug": "m-5405-disc-spring-flats",
+        "featured_case": "M-5405-V1",
+        "guidance": (
+            "Use this for thick disc springs with ground faces at the edges. The faces keep the discs from "
+            "digging into each other, but they shorten the lever, and the disc would be too stiff. So it is "
+            "made a little thinner until it gives the same force as the plain disc at three quarters of its "
+            "travel. Discs with and without faces must not be mixed."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D_e - D_i}{2}, \quad w_r = w - 2 b_k, \quad h_r = l_0 - t_r, \quad \beta = \frac{h_r}{w_r}, \quad \varphi = \frac{s}{w_r}",
+            r"\Lambda = \ln \frac{D_e}{D_i}, \quad D_c = \frac{2 w}{\Lambda}, \quad A = \frac{w [(D_e + D_i) - 2 D_c]}{4}, \quad E' = \frac{E}{1 - \nu^2}",
+            r"F = \frac{\pi E' \varphi}{w_r} \left[ 2 t_r A \left( \beta - \frac{\varphi}{2} \right) (\beta - \varphi) + \frac{t_r^3 \Lambda}{6} \right]",
+            r"t_r: \; F = F_p \text{ at } s = 0.75 (l_0 - t), \quad F_p \text{ with } t \text{ and } w",
+            r"\sigma_{I, II} = -\frac{E' \varphi}{D_i} \left[ (D_c - D_i) \left( \beta - \frac{\varphi}{2} \right) \pm t_r \right]",
+            r"\sigma_{IV, III} = \frac{E' \varphi}{D_e} \left[ (D_e - D_c) \left( \beta - \frac{\varphi}{2} \right) \mp t_r \right], \quad \sigma_{OM} = -\frac{E' \varphi t_r}{D_c}",
+        ],
+    },
+    "mechanical/M-5408": {
+        "group": "springs",
+        "slug": "m-5408-slotted-disc-spring",
+        "featured_case": "M-5408-V1",
+        "guidance": (
+            "Use this for clutch springs and other discs with fingers. The closed ring outside is the spring; "
+            "the fingers are only levers that make the force small and the travel long. A thin, steep ring "
+            "gives a force that stays nearly equal over a long travel, which keeps a clutch tight as it "
+            "wears. Round the ends of the slots, because cracks begin there."
+        ),
+        "formulas_latex": [
+            r"w = \frac{D_e - D_i}{2}, \quad \beta = \frac{h_0}{w}, \quad \Lambda = \ln \frac{D_e}{D_i}, \quad D_c = \frac{2 w}{\Lambda}, \quad A = \frac{w [(D_e + D_i) - 2 D_c]}{4}",
+            r"M(\varphi) = \frac{\pi E \varphi}{1 - \nu^2} \left[ 2 t A \left( \beta - \frac{\varphi}{2} \right) (\beta - \varphi) + \frac{t^3 \Lambda}{6} \right]",
+            r"L = \frac{D_s - D_f}{2}, \quad F = \frac{M}{L}, \quad s_r = \varphi L, \quad s = s_r + s_f, \quad k_l = \frac{L}{w}",
+            r"s_f = \frac{12 F}{E t^3} \int_{D_f / 2}^{D_i / 2} \frac{x^2}{2 \pi r - z b_s} \, dr, \quad x = r - \frac{D_f}{2}",
+            r"\sigma_f = \frac{3 F (D_i - D_f)}{t^2 (\pi D_i - z b_s)}",
+            r"\sigma_v = \sqrt{\sigma_I^2 + \sigma_f^2 + |\sigma_I| \sigma_f}, \quad S = \frac{R_e}{\sigma_v}",
+            r"\sigma_I \ldots \sigma_{IV}: \text{ as for the plain disc spring with } D_e, D_i, t",
+        ],
+    },
+    "mechanical/M-5409": {
+        "group": "springs",
+        "slug": "m-5409-wave-spring",
+        "featured_case": "M-5409-V1",
+        "guidance": (
+            "Use this for flat rings with waves that fill a gap or preload a bearing where a coil spring "
+            "would be too long. More waves make the spring much stiffer. Turns that lie crest to crest add "
+            "travel, nested strips add force. The ring grows in diameter as it goes flat, so leave it room in "
+            "the bore and on the shaft."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{\pi}{N}, \quad k = \tan \frac{\alpha}{2}, \quad V = \frac{F}{2 n N}, \quad r = \frac{D_m}{2}",
+            r"M(\theta) = V r (k \cos \theta - \sin \theta), \quad T(\theta) = V r (k \sin \theta + \cos \theta - 1)",
+            r"I_b = \int_0^{\alpha} (k \cos \theta - \sin \theta)^2 d\theta, \quad I_t = \int_0^{\alpha} (k \sin \theta + \cos \theta - 1)^2 d\theta",
+            r"s_1 = V r^3 \left[ \frac{12 I_b}{E b t^3} + \frac{I_t}{G J} \right], \quad R = \frac{F}{i s_1}, \quad s_c = i h",
+            r"\sigma_b = \frac{6 V r k}{b t^2}, \quad \tau = \frac{V r}{W_t} \left[ \frac{1}{\cos(\alpha / 2)} - 1 \right]",
+            r"L_0 = i (h + n t), \quad \Delta D = \frac{(h N)^2}{4 D_m}",
         ],
     },
     "mechanical/M-5501": {
@@ -2510,6 +3800,99 @@ MACHINE = {
             r"s_F = \frac{4 K F_1 l^3}{E n b t^3}, \quad R = \frac{F}{s_F}",
             r"\sigma_b = \frac{6 F_1 l}{n b t^2}",
             r"W = \frac{F s_F}{2}, \quad F_{max} = \frac{F \sigma_{zul}}{\sigma_b}, \quad t_{req} = \sqrt{\frac{6 F_1 l}{n b \sigma_{zul}}}",
+        ],
+    },
+    "mechanical/M-5502": {
+        "group": "springs",
+        "slug": "m-5502-leaf-spring-pack",
+        "featured_case": "M-5502-V1",
+        "guidance": (
+            "Use this for vehicle springs made of several leaves. The leaves that reach to the eyes bend more "
+            "sharply and carry half as much stress again as the shorter ones. If they are made a little "
+            "flatter, so that a gap is left before clamping, all leaves share the load evenly. The leaves rub "
+            "on each other, which damps but also makes the ride harder."
+        ),
+        "formulas_latex": [
+            r"l = \frac{L - e}{2}, \quad P = \frac{F}{2}, \quad n = n_f + n_g, \quad C_l = \frac{l^3}{E b t^3}",
+            r"R = 2 \left[ \frac{n_f}{4 C_l} + \frac{n_g}{6 C_l} \right] = \frac{E b t^3 (3 n_f + 2 n_g)}{6 l^3}",
+            r"\sigma_{f0} = \frac{18 P l}{b t^2 (3 n_f + 2 n_g)}, \quad \sigma_{g0} = \frac{2}{3} \sigma_{f0}",
+            r"c_{eq} = \frac{2 P C_l}{n}, \quad P_c = \frac{c_u}{C_l (4 / n_f + 6 / n_g)}, \quad F_b = 2 P_c",
+            r"\sigma_f = \sigma_{f0} - \frac{6 P_c l}{n_f b t^2}, \quad \sigma_g = \sigma_{g0} + \frac{6 P_c l}{n_g b t^2}",
+            r"w = \frac{\mu t (n - 1)}{l}, \quad F_1 = F (1 + w), \quad F_2 = F (1 - w), \quad W_v = w F s",
+        ],
+    },
+    "mechanical/M-5503": {
+        "group": "springs",
+        "slug": "m-5503-ring-spring",
+        "featured_case": "M-5503-V1",
+        "guidance": (
+            "Use this for buffers, presses and overload stops, where a short and stiff spring has to swallow "
+            "a blow. Friction between the cones takes up much of the energy, so the spring hardly kicks back. "
+            "The cone must be steeper than the friction angle, or the rings stay stuck."
+        ),
+        "formulas_latex": [
+            r"\rho = \arctan \mu, \quad N_u = \frac{F}{\pi \tan(\beta + \rho)}",
+            r"\sigma_a = \frac{N_u}{A_a}, \quad \sigma_i = \frac{N_u}{A_i}",
+            r"s = \frac{n (\sigma_a D_a + \sigma_i D_i)}{2 E \tan \beta}, \quad c = \frac{F}{s}, \quad W = \frac{F s}{2}",
+            r"F_r = F \frac{\tan(\beta - \rho)}{\tan(\beta + \rho)}, \quad F_e = F \frac{\tan \beta}{\tan(\beta + \rho)}, \quad \psi = 1 - \frac{F_r}{F}",
+            r"F_{zul} = \frac{F}{\max(\sigma_a / \sigma_{az}, \sigma_i / \sigma_{iz})}, \quad F_c = F \frac{s_{max}}{s}",
+        ],
+    },
+    "mechanical/M-5504": {
+        "group": "springs",
+        "slug": "m-5504-wire-form",
+        "featured_case": "M-5504-V2",
+        "guidance": (
+            "Use this for hooks, clips and snap wires of any flat shape. Write the wire as straight pieces "
+            "and bends, from the clamp to the free end, and put the force on the end. The stress is highest "
+            "at the clamp or inside a tight bend. For a symmetric clip calculate one half and take half of "
+            "the opening. Bends with a larger radius last longer."
+        ),
+        "formulas_latex": [
+            r"a_x = x_e - x, \quad a_y = y_e - y, \quad M_z = a_x F_y - a_y F_x",
+            r"T = F_z (a_y \cos \gamma - a_x \sin \gamma), \quad M_q = -F_z (a_y \sin \gamma + a_x \cos \gamma)",
+            r"I = \frac{\pi d^4}{64}, \quad u_x = -\int \frac{M_z a_y}{E I} dl, \quad u_y = \int \frac{M_z a_x}{E I} dl, \quad \theta = \int \frac{M_z}{E I} dl",
+            r"u_z = \frac{1}{F_z} \int \left[ \frac{T^2}{2 G I} + \frac{M_q^2}{E I} \right] dl, \quad G = \frac{E}{2 (1 + \nu)}",
+            r"F = \sqrt{F_x^2 + F_y^2 + F_z^2}, \quad s = \frac{u_x F_x + u_y F_y + u_z F_z}{F}, \quad R = \frac{F}{s}",
+            r"\sigma_b = \frac{32 \sqrt{(k_b M_z)^2 + M_q^2}}{\pi d^3}, \quad \tau = \frac{16 T}{\pi d^3}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+        ],
+    },
+    "mechanical/M-5601": {
+        "group": "isolation-buffers",
+        "slug": "m-5601-rubber-block-spring",
+        "featured_case": "M-5601-V1",
+        "guidance": (
+            "Use this for machine mounts, bridge bearings and bonded buffers. Between plates a thin pad is "
+            "many times stiffer in compression than in shear, because the rubber cannot get out of the way. "
+            "Metal sheets inside the pad make it stiffer against pressing and leave the shear as it was."
+        ),
+        "formulas_latex": [
+            r"S = \frac{d}{4 t} \text{ (round)}, \quad \frac{a b}{2 (a + b) t} \text{ (rectangle)}",
+            r"\text{round, no change of volume: } E_c = 3 G (1 + 2 S^2)",
+            r"\text{round: } E_c = 3 G + K \left[ 1 - \frac{2 I_1(x)}{x I_0(x)} \right], \quad x = \frac{d}{2 t} \sqrt{\frac{12 G}{K}}",
+            r"\text{rectangle: } E_c = 3 G + \sum_n \frac{8}{n^2 \pi^2} \cdot \frac{12 G}{t^2 \kappa^2} \left[ 1 - \frac{\tanh(\kappa b / 2)}{\kappa b / 2} \right]",
+            r"n = 1, 3, 5, \ldots, \quad \kappa^2 = \left( \frac{n \pi}{a} \right)^2 + \frac{12 G}{K t^2}",
+            r"k_c = \frac{E_c A}{N t}, \quad k_s = \frac{G A}{N t}",
+            r"f = \frac{F}{k_c}, \quad \varepsilon = \frac{f}{N t}, \quad f_s = \frac{F_s}{k_s}, \quad \gamma = \frac{f_s}{N t}",
+        ],
+    },
+    "mechanical/M-5602": {
+        "group": "isolation-buffers",
+        "slug": "m-5602-rubber-bush",
+        "featured_case": "M-5602-V1",
+        "guidance": (
+            "Use this for suspension arms, engine mounts and link ends. Across the axis the bush is many "
+            "times stiffer than in twist, which is what makes it a good joint. The true radial stiffness of a "
+            "bush lies between the values for a short and a long one; a bush longer than its diameter is "
+            "close to the long one."
+        ),
+        "formulas_latex": [
+            r"a = \frac{d_i}{2}, \quad b = \frac{d_e}{2}, \quad t = b - a",
+            r"k_{\varphi} = \frac{4 \pi G L}{1 / a^2 - 1 / b^2}, \quad k_a = \frac{2 \pi G L}{\ln(b / a)}",
+            r"k_r = \frac{2 \pi G L \kappa (\kappa + 1) (a^2 + b^2)}{\kappa^2 (a^2 + b^2) \ln(b / a) - (b^2 - a^2)}",
+            r"\kappa = \tfrac{5}{3}: \; k_{r1} \text{ (short)}, \quad \kappa = 1: \; k_{r2} \text{ (long)}",
+            r"\tau_t = \frac{T}{2 \pi a^2 L}, \quad \tau_a = \frac{F_a}{2 \pi a L}, \quad p = \frac{F_r}{2 a L}",
+            r"\varphi = \frac{T}{k_{\varphi}}, \quad f_a = \frac{F_a}{k_a}, \quad f_r = \frac{F_r}{k_r}, \quad \gamma = \frac{\sqrt{\tau_t^2 + \tau_a^2}}{G}",
         ],
     },
     "mechanical/M-5604": {
@@ -2568,6 +3951,24 @@ MACHINE = {
             r"m_e = \frac{2 W}{v_i^2}, \quad W_h = c W",
         ],
     },
+    "mechanical/M-5607": {
+        "group": "springs",
+        "slug": "m-5607-gas-spring-flap",
+        "featured_case": "M-5607-V1",
+        "guidance": (
+            "Use this for machine covers, hatches, tailgates and kitchen flaps. A good layout stays shut by "
+            "itself, needs only a light pull and stays open at the top. Check it on the coldest and the "
+            "hottest day, because the gas gets weaker and stronger with the temperature. Moving a fixing "
+            "point by a few centimetres often helps more than another spring."
+        ),
+        "formulas_latex": [
+            r"x_a = r_a \cos(\varphi + \delta), \; y_a = r_a \sin(\varphi + \delta), \; l = \sqrt{(x_a - x_b)^2 + (y_a - y_b)^2}",
+            r"F = \frac{F_1 (t + 273.15) / 293.15}{1 - (1 - 1 / x)(l_e - l) / s}",
+            r"M = z F \frac{y_a x_b - x_a y_b}{l}, \quad G = m g r_g \cos(\varphi + \gamma)",
+            r"H = \frac{G - M}{r_h}",
+            r"\varphi_b: \; G = M; \quad l_e - s \le l \le l_e",
+        ],
+    },
     "mechanical/M-7001": {
         "group": "couplings",
         "slug": "m-7001-coupling-selection",
@@ -2618,6 +4019,62 @@ MACHINE = {
             r"p = \frac{F}{d s}",
             r"M_b = F \left( c + \frac{s}{2} \right), \quad \sigma_b = \frac{32 M_b}{\pi d^3}, \quad \tau = \frac{4 F}{\pi d^2}",
             r"u_p = \frac{p}{p_{zul}}, \quad u_b = \frac{\sigma_b}{\sigma_{zul}}, \quad T_{zul} = \frac{T}{\max(u_p, u_b)}",
+        ],
+    },
+    "mechanical/M-7005": {
+        "group": "couplings",
+        "slug": "m-7005-elastomer-spider",
+        "featured_case": "M-7005-V1",
+        "guidance": (
+            "Use this to check the rubber star of a jaw coupling and the jaws of a hub you make yourself. "
+            "Only every second arm carries, because the other half works when the torque turns round. Rubber "
+            "gets weak when it is warm, so take the temperature factor seriously. The stiffness is a first "
+            "guess for a vibration check."
+        ),
+        "formulas_latex": [
+            r"T_d = T K_A K_t K_z, \quad p = \frac{8 T_d}{z b (D^2 - d_i^2)}",
+            r"T_{zul} = \frac{p_{zul} z b (D^2 - d_i^2)}{8}, \quad S = \frac{T_{zul}}{T_d}",
+            r"F = \frac{p b (D - d_i)}{2}, \quad r_m = \frac{D + d_i}{4}",
+            r"\Delta s = \frac{s p}{E_c}, \quad \varphi = \frac{\Delta s}{r_m}, \quad c = \frac{T_d}{\varphi}",
+            r"\tau = \frac{8 F}{\theta (D^2 - d_i^2)}, \quad \sigma_b = \frac{6 F b}{(D - d_i)(\theta r_m)^2}",
+            r"v = \pi D n",
+        ],
+    },
+    "mechanical/M-7006": {
+        "group": "couplings",
+        "slug": "m-7006-gear-coupling",
+        "featured_case": "M-7006-V1",
+        "guidance": (
+            "Use this for toothed couplings on heavy drives. If the shafts are not in line, every tooth "
+            "slides to and fro once per turn, and this wears it. So the tilt matters more than the torque: "
+            "halve it and the sliding speed halves too. Crowned teeth keep the contact off the ends. The "
+            "friction bends both shafts, even with a small offset."
+        ),
+        "formulas_latex": [
+            r"F_t = \frac{2 T}{d}, \quad p = \frac{F_t}{\varphi z b h}, \quad T_{zul} = \frac{T p_{zul}}{p}",
+            r"s = d \theta, \quad v_m = 2 s n, \quad v_{max} = \pi s n \quad (n \text{ in turns per second})",
+            r"M_{\mu} = \frac{2 \mu T}{\pi}, \quad P_v = 4 \mu T \theta n, \quad \eta = 1 - \frac{2 \mu \theta}{\pi}, \quad F_a = \mu F_t",
+            r"e = R_c \theta, \quad M_c = \frac{T e}{d}, \quad R_{max} = \frac{b}{2 \theta}",
+            r"M = \sqrt{M_{\mu}^2 + M_c^2}, \quad \Delta r = l_s \tan \theta",
+        ],
+    },
+    "mechanical/M-7008": {
+        "group": "couplings",
+        "slug": "m-7008-coupling-reaction",
+        "featured_case": "M-7008-V1",
+        "guidance": (
+            "Use this to see what a badly aligned coupling does to the bearings. An elastic coupling pushes "
+            "back like a spring when the shafts are not in line, and this force hangs on the free end of the "
+            "shaft. The bearing next to the coupling gets the most. A coupling with two joints and a long "
+            "spacer takes the same offset with much less force."
+        ),
+        "formulas_latex": [
+            r"\text{single: } F_r = C_r \Delta r, \quad M_w = C_w \Delta w, \quad \theta = \Delta w",
+            r"\text{double: } \theta_s = \frac{\Delta r}{l_s}, \quad \theta = \theta_s + \Delta w, \quad M_w = C_w \theta, \quad F_r = \frac{C_w (\theta + \theta_s)}{l_s}",
+            r"F_a = C_a |\Delta a|, \quad M_b = F_r a + M_w",
+            r"F_2 = \frac{M_b}{l}, \quad F_1 = F_r + F_2, \quad \sigma_b = \frac{32 M_b}{\pi d^3}",
+            r"M_T = T \tan \theta, \quad F_T = \frac{M_T}{l}",
+            r"u = S_n \left( \frac{\Delta r}{\Delta r_{zul}} + \frac{\Delta w}{\Delta w_{zul}} + \frac{|\Delta a|}{\Delta a_{zul}} \right)",
         ],
     },
     "mechanical/M-7009": {
@@ -2676,6 +4133,24 @@ MACHINE = {
             r"n_c = \frac{30 \pi}{L^2} \sqrt{\frac{E}{\rho}} \cdot \frac{\sqrt{D^2 + d^2}}{4}",
         ],
     },
+    "mechanical/M-7012": {
+        "group": "couplings",
+        "slug": "m-7012-joint-capacity",
+        "featured_case": "M-7012-V1",
+        "guidance": (
+            "Use this to choose the size of a universal joint. The needles in the four small bearings only "
+            "swing by the working angle, twice per turn, so the life falls as the angle grows. Half the angle "
+            "doubles the life. Below about two degrees the needles hardly roll and wear dents into the pins, "
+            "so do not set the joint fully straight."
+        ),
+        "formulas_latex": [
+            r"F(\varphi) = \frac{T}{D_k} \sqrt{1 + \tan^2 \beta \cos^2 \varphi}, \quad F_{min} = \frac{T}{D_k}, \quad F_{max} = \frac{T}{D_k \cos \beta}",
+            r"F_m = \left[ \frac{1}{2 \pi} \int_0^{2 \pi} F(\varphi)^{10/3} d\varphi \right]^{3/10}",
+            r"n_e = \frac{n \beta}{90^\circ}, \quad L_h = \frac{10^6}{60 n_e} \left( \frac{C}{F_m} \right)^{10/3}, \quad N_L = 60 n L_h",
+            r"C_{req} = F_m \left( \frac{60 n_e L_w}{10^6} \right)^{3/10}, \quad T_L = \frac{T C}{C_{req}}, \quad S_0 = \frac{C_0}{F_{max}}",
+            r"\sigma_b = \frac{32 d F_{max} s}{\pi (d^4 - d_b^4)}, \quad \tau = \frac{4 F_{max}}{\pi (d^2 - d_b^2)}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+        ],
+    },
     "mechanical/M-7013": {
         "group": "couplings",
         "slug": "m-7013-safety-coupling",
@@ -2692,6 +4167,24 @@ MACHINE = {
             r"\text{balls: } T_R = z F \tan(\alpha + \rho) \frac{D}{2}, \quad \tan \rho = \mu",
             r"T_{Rmin} \text{ with } \mu (1 - \delta_{\mu}), \quad T_{Rmax} \text{ with } \mu (1 + \delta_{\mu}), \quad F_{req} = \frac{F T_w}{T_R}",
             r"S_1 = \frac{T_{Rmin}}{T}, \quad S_2 = \frac{T_G}{T_{Rmax}}",
+        ],
+    },
+    "mechanical/M-7014": {
+        "group": "couplings",
+        "slug": "m-7014-fluid-coupling",
+        "featured_case": "M-7014-V1",
+        "guidance": (
+            "Use this to choose a coupling for a conveyor, a mill or a fan and to see how long it stands a "
+            "blocked machine. The torque grows with the square of the speed and the fifth power of the size, "
+            "so the next larger size carries far more. Take the performance number from the curve of the "
+            "maker at your slip and filling."
+        ),
+        "formulas_latex": [
+            r"M = \lambda \rho \omega_P^2 D^5, \quad \omega_P = 2 \pi n_P",
+            r"D = \left( \frac{M}{\lambda \rho \omega_P^2} \right)^{1/5}",
+            r"n_T = n_P (1 - s), \quad \eta = 1 - s",
+            r"P_P = M \omega_P, \quad P_V = s P_P, \quad P_T = P_P - P_V",
+            r"q = \frac{P_V}{C_t}, \quad t = \frac{\Delta t}{q}, \quad r = \frac{M}{M_L}",
         ],
     },
     "mechanical/M-6001": {
@@ -2820,6 +4313,24 @@ MACHINE = {
             r"c = \sqrt{\frac{F}{q}}",
         ],
     },
+    "mechanical/M-6010": {
+        "group": "belt-drives",
+        "slug": "m-6010-belt-bending-life",
+        "featured_case": "M-6010-V1",
+        "guidance": (
+            "Use this to see why a belt breaks early. Each time the belt runs over a pulley its outer side is "
+            "stretched, and after millions of bends it cracks. The smallest pulley does most of the harm, "
+            "also an idler on the slack side. Larger pulleys, a thinner belt and a longer belt all help. The "
+            "S-N line has to come from the maker."
+        ),
+        "formulas_latex": [
+            r"\sigma_1 = \frac{F_1}{b t}, \quad \sigma_c = \rho v^2, \quad \sigma_{bj} = \frac{E_b t}{D_j + t}",
+            r"\sigma_j = \frac{F_j}{b t} + \sigma_c + \sigma_{bj}, \quad \sigma_{max} = \max \sigma_j",
+            r"f = \frac{v}{L}, \quad f_b = z f \text{ with } z \text{ pulleys}, \quad D_{min} = \frac{E_b t}{\sigma_{zul} - F_j / (b t) - \sigma_c} - t",
+            r"N_u = \frac{N_0}{\sum (\sigma_j / \sigma_N)^m}, \quad L_h = \frac{N_u}{f}",
+            r"S_L = \left( \frac{L_h}{L_w} \right)^{1/m}",
+        ],
+    },
     "mechanical/M-6103": {
         "group": "belt-drives",
         "slug": "m-6103-v-belt-count",
@@ -2838,6 +4349,24 @@ MACHINE = {
             r"v = \frac{\pi d n}{60}, \quad S = \frac{D}{d}",
         ],
     },
+    "mechanical/M-6108": {
+        "group": "belt-drives",
+        "slug": "m-6108-variable-speed-belt",
+        "featured_case": "M-6108-V1",
+        "guidance": (
+            "Use this for the pulleys of a variable-speed drill, a scooter or a fan. The belt keeps its "
+            "length, so when one pulley closes the other one has to open, and not by quite the same way "
+            "unless the range is the same to both sides. A spring on the driven pulley takes up the "
+            "difference."
+        ),
+        "formulas_latex": [
+            r"L_p = 2 C \cos \gamma + \frac{\pi (D_1 + D_2)}{2} + \gamma |D_2 - D_1|, \quad \sin \gamma = \frac{|D_2 - D_1|}{2 C}",
+            r"i = \frac{D_2}{D_1} \text{ for } i_{max}, \; i_{min}, \; i",
+            r"x_1 = (D_{1b} - D_{1a}) \tan \frac{\varphi}{2}, \quad x_2 = (D_{2a} - D_{2b}) \tan \frac{\varphi}{2}",
+            r"\Delta x = x_1 - x_2, \quad R = \frac{i_{max}}{i_{min}}, \quad \beta = 180^\circ - 2 \gamma",
+            r"n_a = \frac{n_1}{i_{max}}, \quad n_b = \frac{n_1}{i_{min}}, \quad v = \pi D_{1b} n_1, \quad b_r = b_u - \max(x_1, x_2)",
+        ],
+    },
     "mechanical/M-6202": {
         "group": "belt-drives",
         "slug": "m-6202-synchronous-belt-length",
@@ -2853,6 +4382,25 @@ MACHINE = {
             r"L = 2 C \cos \gamma + \frac{\pi}{2} (d_1 + d_2) + \gamma |d_2 - d_1|",
             r"z_b = \frac{L}{p} \quad \text{(whole number)}",
             r"\beta = 180^\circ - 2 \gamma, \quad z_e = \left\lfloor \frac{z_{min}\, \beta}{360^\circ} \right\rfloor",
+        ],
+    },
+    "mechanical/M-6206": {
+        "group": "belt-drives",
+        "slug": "m-6206-belt-axis-stiffness",
+        "featured_case": "M-6206-V1",
+        "guidance": (
+            "Use this for gantries, pick-and-place axes and 3D printers. The belt is softest when the "
+            "carriage is in the middle of the loop, which is often one end of the stroke. A wider belt or a "
+            "shorter loop helps; more pretension does not make it stiffer, it only keeps the slack side from "
+            "going loose."
+        ),
+        "formulas_latex": [
+            r"k_s = \frac{C}{L_1} + \frac{C}{L - L_1}, \quad k_{min} = \frac{4 C}{L}",
+            r"\frac{1}{k} = \frac{1}{k_s} + \frac{1}{c_z z_e}",
+            r"f_0 = \frac{1}{2 \pi} \sqrt{\frac{k}{m}}, \quad r = \frac{f_0}{f_R}",
+            r"F = F_x + m a, \quad \Delta x = \frac{F}{k}, \quad T = \frac{F d}{2}, \quad s_u = \pi d",
+            r"\Delta F = F \frac{L - L_1}{L}, \quad F_{req} = F \frac{L_1}{L} + F_{min}",
+            r"F_1 = \max(F_V, F_{req}) + \Delta F, \quad F_W = 2 F_V + F \frac{L - 2 L_1}{L}",
         ],
     },
     "mechanical/M-6302": {
@@ -2934,6 +4482,24 @@ MACHINE = {
             r"S = \frac{F_B}{F_1}, \quad p_r = \frac{F_1}{A}",
         ],
     },
+    "mechanical/M-6310": {
+        "group": "chain-drives",
+        "slug": "m-6310-chain-wear",
+        "featured_case": "M-6310-V1",
+        "guidance": (
+            "Use this to plan when to change a chain. Pins and bushes wear, every link gets longer and the "
+            "chain climbs on the teeth until it jumps. A large chain wheel stands less wear than a small one. "
+            "The best forecast comes from your own measurement: note the length and the hours. A wear "
+            "coefficient from a book can be wrong by ten times."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_h = \frac{2 h_{zul} \sin(\pi / z)}{p}, \quad z = \max(z_1, z_2), \quad \varepsilon_g = \min(\varepsilon_h, \varepsilon_{zul})",
+            r"h = \frac{\varepsilon p}{2 \sin(\pi / z)}, \quad \Delta L = \varepsilon_g p X",
+            r"\text{measured: } q = \frac{\varepsilon_m}{t_m}, \quad t_L = \frac{\varepsilon_g}{q}, \quad t_r = \frac{\varepsilon_g - \varepsilon_m}{q}",
+            r"s = \frac{d_p}{2} \left( \frac{2 \pi}{z_1} + \frac{2 \pi}{z_2} \right), \quad p_r = \frac{F_1}{d_p b}",
+            r"w = \frac{k (F_1 + F_2) s}{d_p b}, \quad q = \frac{w v}{X p^2}, \quad t_L = \frac{\varepsilon_g}{q}",
+        ],
+    },
     "mechanical/M-6311": {
         "group": "chain-drives",
         "slug": "m-6311-chain-sag-catenary",
@@ -2950,6 +4516,26 @@ MACHINE = {
             r"s = 2 c \sinh u",
             r"T = H + q g f",
             r"\tan \theta = \sinh u",
+        ],
+    },
+    "mechanical/M-6313": {
+        "group": "chain-drives",
+        "slug": "m-6313-conveyor-chain-pull",
+        "featured_case": "M-6313-V1",
+        "guidance": (
+            "Use this for slat, scraper and roller chain conveyors. Friction on the track and the climb set "
+            "the pull; the returning chain adds its own friction. Rollers cut the friction to a fraction of "
+            "that of a sliding chain. Goods that pile up while the chain runs on under them can double the "
+            "pull. Few teeth on the driving wheel make the chain jerk."
+        ),
+        "formulas_latex": [
+            r"\mu_e = \mu, \text{ or for rollers } \frac{\mu_p d_p + 2 e_r}{D_r}",
+            r"F_c = g [(q_c + q_m) L (\mu_e \cos \beta + \sin \beta) + \mu_m q_m L_a \cos \beta] + F_x",
+            r"F_r = g q_c L (\mu_e \cos \beta - \sin \beta), \quad F_u = F_c + F_r, \quad P = \frac{F_u v}{\eta} \text{ or } F_u v \eta \text{ if } F_u < 0",
+            r"F_0 = F_v - \min(0, F_r, F_r + F_c), \quad F_1 = \max(F_0, F_0 + F_r, F_0 + F_r + F_c)",
+            r"F_s = 2 F_0 + F_r + F_c, \quad F_{max} = F_1 + F_p, \quad S = \frac{n F_B}{F_{max}}",
+            r"R_w = \frac{p}{2 \sin(\pi / z)}, \quad \omega = \frac{2 \pi v}{z p}, \quad F_p = (2 q_c + q_m) L \omega^2 R_w \sin \frac{\pi}{z}",
+            r"T = \frac{P}{\omega}, \quad Q_m = q_m v, \quad P_h = g q_m L v \sin \beta",
         ],
     },
     "mechanical/M-6403": {
@@ -2986,6 +4572,23 @@ MACHINE = {
             r"n_{req} = \frac{\ln(S_1 / S_2)}{2 \pi \mu_e}",
             r"S_r = \frac{m S_2}{S_1}",
             r"T = \frac{(S_1 - S_2) D}{2}, \quad p = \frac{2 S_1}{D d}",
+        ],
+    },
+    "mechanical/M-6405": {
+        "group": "ropes-hoists",
+        "slug": "m-6405-rope-sheave-stress",
+        "featured_case": "M-6405-V1",
+        "guidance": (
+            "Use this to compare sheaves and rope constructions. In most hoists the bending stress is higher "
+            "than the tension, which is why a rope on small sheaves breaks from fatigue long before it wears "
+            "out. A larger sheave or thinner wires lower it. The groove pressure tells whether the sheave "
+            "wears."
+        ),
+        "formulas_latex": [
+            r"A = A_g \text{ or } \frac{f \pi d^2}{4}, \quad \sigma_t = \frac{F}{A}",
+            r"\sigma_b = \frac{E \delta}{D}, \quad \sigma = \sigma_t + \sigma_b, \quad F_b = \sigma_b A",
+            r"p_0 = \frac{2 F}{d D}, \quad p = \frac{8 F}{d D (\omega + \sin \omega)}",
+            r"e = \frac{D}{d}, \quad F_S = 2 F \sin \frac{\alpha}{2}, \quad S = \frac{\sigma_u}{\sigma_t}",
         ],
     },
     "mechanical/M-6406": {
@@ -3095,6 +4698,22 @@ MACHINE = {
             r"P_m = W z_h, \quad w_A = \frac{W}{A}, \quad p_A = \frac{P_{max}}{A}, \quad \Delta T = \frac{W}{m c}",
         ],
     },
+    "mechanical/M-7107": {
+        "group": "clutches-brakes",
+        "slug": "m-7107-lining-wear-life",
+        "featured_case": "M-7107-V1",
+        "guidance": (
+            "Use this to plan when the linings of a brake or a clutch have to be changed. The life depends on "
+            "the energy that goes through the lining, not on the time that the brake is closed. Take the wear "
+            "rate from the maker and for the right temperature: a hot lining wears much faster than a cool "
+            "one. Measure after the first weeks and correct it."
+        ),
+        "formulas_latex": [
+            r"W = W_1 \text{ or } \frac{f J (2 \pi \Delta n)^2}{2}",
+            r"V = A h, \quad W_V = \frac{V}{k}, \quad N = \frac{W_V}{W}, \quad L = \frac{N}{z}",
+            r"h_{1000} = \frac{1000 k W}{A}, \quad q = \frac{W}{A}, \quad q_m = q z, \quad h_{req} = \frac{h L_w}{L}",
+        ],
+    },
     "mechanical/M-7108": {
         "group": "clutches-brakes",
         "slug": "m-7108-centrifugal-clutch",
@@ -3145,6 +4764,80 @@ MACHINE = {
             r"N = \frac{2 K T}{\zeta z D \tan(\alpha / 2)}",
             r"p_c = \sqrt{\frac{N E}{\pi l d (1 - \nu^2)}}, \quad p_r = p_c \sqrt{1 - \frac{d}{D}}",
             r"p_i = \frac{\zeta z N}{\pi D l}, \quad T_{zul} = T \left( \frac{p_{zul}}{p_c} \right)^2",
+        ],
+    },
+    "mechanical/M-7111": {
+        "group": "clutches-brakes",
+        "slug": "m-7111-electromagnetic-clutch",
+        "featured_case": "M-7111-V1",
+        "guidance": (
+            "Use this for clutches and brakes that a coil pulls shut. The pull falls steeply with the gap: a "
+            "worn clutch may hold well once it is closed, but no longer closes by itself. So check the pull "
+            "at the open gap against the return spring. If the iron is saturated, more current only heats the "
+            "coil. A higher voltage with a resistor makes the clutch faster."
+        ),
+        "formulas_latex": [
+            r"A_i = \frac{\pi}{4} (d_2^2 - d_1^2), \quad A_a = \frac{\pi}{4} (d_4^2 - d_3^2), \quad \Theta = N I",
+            r"\Phi(g) = \min \left\{ \frac{\mu_0 \Theta}{(g + g_i) (1 / A_i + 1 / A_a)}, B_s \min(A_i, A_a) \right\}",
+            r"F(g) = \frac{\Phi^2}{2 \mu_0} \left( \frac{1}{A_i} + \frac{1}{A_a} \right), \quad F_c = F(g_c), \quad F_o = F(g_0)",
+            r"T = \mu z (F_c - F_{sc}) r_m, \quad r_m = \frac{d_a^3 - d_i^3}{3 (d_a^2 - d_i^2)} \text{ for each ring}",
+            r"R = \frac{U}{I}, \quad L = \frac{N \Phi(g_0)}{I}, \quad \tau = \frac{L}{R}, \quad P = U I",
+            r"t_1 = -\tau \ln \left[ 1 - \sqrt{F_s / F_o'} \right], \quad F_o' = F(g_0) \text{ without saturation}",
+        ],
+    },
+    "mechanical/M-7112": {
+        "group": "clutches-brakes",
+        "slug": "m-7112-clutch-release",
+        "featured_case": "M-7112-V1",
+        "guidance": (
+            "Use this for the pedal, lever or cylinder that opens a clutch. Ratio trades force for travel: a "
+            "long pedal way gives a light pedal, and a stiff linkage saves way. Look also at the worn clutch. "
+            "As the linings get thin the springs relax and press less, so there must be enough force left at "
+            "the end of their life."
+        ),
+        "formulas_latex": [
+            r"c = z_s c_s, \quad s = z j, \quad i = i_1 i_2 \left( \frac{d_2}{d_1} \right)^2",
+            r"F_o = F_c + c s, \quad F_p = \frac{F_o}{i \eta}, \quad s_p = i s + s_0",
+            r"F_b = \frac{F_o}{i_1}, \quad s_b = i_1 s, \quad p = \frac{4 F_b}{i_s \pi d_2^2}",
+            r"F_w = F_c - c w, \quad S = \frac{F_w}{F_n}, \quad w_{max} = \frac{F_c - F_n}{c}",
+            r"W = \frac{(F_c + F_o) s}{2 \eta}, \quad F_m = \frac{F_o s}{(s_{zul} - s_0) \eta}",
+        ],
+    },
+    "mechanical/M-7113": {
+        "group": "clutches-brakes",
+        "slug": "m-7113-gearbox-synchroniser",
+        "featured_case": "M-7113-V1",
+        "guidance": (
+            "Use this for manual gearboxes and tractor gearboxes. The cone brings the gear to the speed of "
+            "the shaft, and the pointed teeth must not let the sleeve pass before that is done. If the teeth "
+            "are too sharp the gears crash, if they are too blunt the shift feels stiff. Cold thick oil adds "
+            "drag, which helps in one direction and hinders in the other."
+        ),
+        "formulas_latex": [
+            r"T_c = \frac{2 \pi J \Delta n}{t_s} - T_d, \quad T_c = \frac{n_c \mu F_s d_m}{2 \sin \alpha}",
+            r"T_z = \frac{F_s d_s}{2 \tan(\theta + \arctan \mu_s)}, \quad S = \frac{T_c}{T_z}",
+            r"\theta_{min} = \arctan \frac{d_s \sin \alpha}{n_c \mu d_m} - \arctan \mu_s",
+            r"W = \pi T_c \Delta n \, t_s, \quad A = n_c \pi d_m b, \quad q = \frac{W}{A}, \quad q_m = \frac{q}{t_s}",
+            r"p = \frac{F_s}{\pi d_m b \sin \alpha}, \quad v = \pi d_m \Delta n, \quad \rho = \arctan \mu",
+        ],
+    },
+    "mechanical/M-7114": {
+        "group": "clutches-brakes",
+        "slug": "m-7114-wet-clutch-drag",
+        "featured_case": "M-7114-V1",
+        "guidance": (
+            "Use this for automatic gearboxes and machine tools, where an open clutch still wastes power. At "
+            "low speed the oil fills the gaps and the drag grows with the speed. Above a certain speed the "
+            "disc throws out more oil than flows in, air gets in and the drag falls again. Wider gaps and "
+            "less oil help, but the oil must still cool the discs."
+        ),
+        "formulas_latex": [
+            r"\omega_1 = 2 \pi n_1, \quad \Delta \omega = 2 \pi (n_2 - n_1), \quad r = \frac{d}{2}",
+            r"T_f = \frac{z \pi \eta |\Delta \omega| (r_o^4 - r_i^4)}{2 h}",
+            r"Q_f = \frac{z \pi h^3 \rho (\omega_1^2 + \omega_1 \Delta \omega + 0.3 \Delta \omega^2)(r_o^2 - r_i^2)}{12 \eta \ln(r_o / r_i)}",
+            r"\varphi = \min \left( 1, \frac{Q}{Q_f} \right), \quad T = \varphi T_f, \quad P = T |\Delta \omega|, \quad P_f = T_f |\Delta \omega|",
+            r"\Delta n = |n_2 - n_1| \sqrt{\frac{Q}{Q_f}}, \quad T_p = T_f \sqrt{\frac{Q}{Q_f}}, \quad \Delta t = \frac{P}{\rho c Q}",
+            r"v = |\Delta \omega| r_o, \quad \gamma = \frac{v}{h}, \quad Re = \frac{\rho v h}{\eta}",
         ],
     },
     "mechanical/M-7201": {
@@ -3270,6 +4963,25 @@ MACHINE = {
             r"P_c = h A (T_s - T_a)",
             r"P_r = \varepsilon \sigma A [(T_s + 273.15)^4 - (T_a + 273.15)^4], \quad \sigma = 5.670374419 \cdot 10^{-8} \, \mathrm{\frac{W}{m^2 K^4}}",
             r"h_t = \frac{P}{A (T_s - T_a)}, \quad q = \frac{P}{A}, \quad z_h = \frac{P}{W}",
+        ],
+    },
+    "mechanical/M-7209": {
+        "group": "clutches-brakes",
+        "slug": "m-7209-hoist-brake",
+        "featured_case": "M-7209-V1",
+        "guidance": (
+            "Use this for hoists, winches and lifting axes. Friction in the gears helps the brake to hold the "
+            "load, but do not count on it for a new, well-run gearbox. While the brake is still closing, the "
+            "load speeds up, so a slow brake costs more distance than a weak one. Check that the stop does "
+            "not jerk the rope too hard."
+        ),
+        "formulas_latex": [
+            r"r = \frac{D}{2 a i}, \quad T_L = m g r \eta, \quad S = \frac{n_B T_B}{T_L}, \quad S_1 = \frac{T_B}{T_L}, \quad S_0 = S \eta",
+            r"\omega_0 = \frac{v}{r}, \quad J_t = J + m r^2 \eta, \quad \omega_{max} = \omega_0 + \frac{T_L t_d}{J_t}",
+            r"t_B = \frac{J_t \omega_{max}}{n_B T_B - T_L}, \quad t = t_d + t_B",
+            r"s = r \left( \omega_0 t_d + \frac{T_L t_d^2}{2 J_t} + \frac{\omega_{max} t_B}{2} \right)",
+            r"b = \frac{r (n_B T_B - T_L)}{J_t}, \quad \varphi = 1 + \frac{b}{g}, \quad W = \frac{n_B T_B \omega_{max} t_B}{2}, \quad P = z W",
+            r"T_D = \frac{m g D}{2 a}, \quad F = \frac{m g}{a}, \quad T_{req} = \frac{S_{req} T_L}{n_B}",
         ],
     },
     "mechanical/M-7211": {
@@ -3489,6 +5201,25 @@ MACHINE = {
             r"\Delta_d = \frac{d \sigma_{tmax}}{E}, \quad \Delta_D = \frac{D \sigma_{ta}}{E}, \quad \omega = \frac{\pi n}{30}",
         ],
     },
+    "mechanical/M-7312": {
+        "group": "drive-selection",
+        "slug": "m-7312-motor-duty",
+        "featured_case": "M-7312-V1",
+        "guidance": (
+            "Use this when a motor does not run at the same load all day. A cold motor may give much more "
+            "than its rated power for a short time, because it needs many minutes to get hot. Enter the cycle "
+            "step by step, with the pauses. A motor cooled by its own fan cools slowly while it stands. Check "
+            "the breakdown torque as well: heat is not the only limit."
+        ),
+        "formulas_latex": [
+            r"a_j = \frac{v_0 + x_j^2}{1 + v_0} \text{ running}, \; 0 \text{ at standstill}; \quad \tau_j = \tau \text{ or } k_{\tau} \tau",
+            r"h_j = a_j + (h_{j-1} - a_j) e^{-t_j / \tau_j}, \quad \text{repeating: } h_n = h_0, \; \text{single: } h_0 = 0",
+            r"k: \; h_{max} = 1 \text{ with loads } k x_j, \quad x_{zul} = k x_{max}, \quad P_N = \frac{P_p}{x_{zul}}",
+            r"x_{eq} = \sqrt{\frac{\sum t_j x_j^2}{\sum t_{run} + \sum t_{stop} / k_{\tau}}}",
+            r"v_m = \frac{\sum t_j (v_0 + x_j^2)}{(1 + v_0) t_c}, \quad t_w = -\tau \ln \left( 1 - \frac{1 + v_0}{v_0 + x_w^2} \right)",
+            r"\Delta \theta = h_{max} \Delta \theta_N, \quad \theta = \theta_a + \Delta \theta, \quad S_k = \frac{m_k}{x_{max}}",
+        ],
+    },
     "mechanical/M-7313": {
         "group": "drive-selection",
         "slug": "m-7313-friction-wheel-drive",
@@ -3702,6 +5433,25 @@ MACHINE = {
             r"\sin \alpha = \frac{e \sin \varphi}{L}, \quad \sin \alpha_{max} = \frac{e}{L}, \quad T = \frac{F v}{\omega}, \quad \omega = \frac{\pi n}{30}",
         ],
     },
+    "mechanical/M-8013": {
+        "group": "cams",
+        "slug": "m-8013-cam-follower-vibration",
+        "featured_case": "M-8013-V1",
+        "guidance": (
+            "Use this when a cam runs fast or its follower is long and soft. The cam may stand still while "
+            "the end of the follower still swings, and then the machine must wait or the part is placed "
+            "badly. What counts is how many natural periods fit into the stroke: with five or more the choice "
+            "of the cam law hardly matters, with one or two it decides everything."
+        ),
+        "formulas_latex": [
+            r"\omega = \sqrt{\frac{k}{m}} = 2 \pi f, \quad t_h = \frac{\beta}{2 \pi n}, \quad \lambda = f t_h",
+            r"z'' + 2 \zeta \omega z' + \omega^2 z = -s''(t), \quad z = z' = 0 \text{ at the start}",
+            r"z_{max} = \max |z| \text{ for } 0 \le t \le t_h",
+            r"x_r = \sqrt{z^2 + \left( \frac{z' + \zeta \omega z}{\omega_d} \right)^2} \text{ at } t = t_h, \quad \omega_d = \omega \sqrt{1 - \zeta^2}",
+            r"K_d = \frac{\omega^2 z_{max}}{a_{max}}, \quad a_r = \omega^2 x_r, \quad F_d = m \omega^2 z_{max}, \quad q = \frac{x_r}{h}",
+            r"t_s = \frac{\ln(x_r / x_{zul})}{\zeta \omega}",
+        ],
+    },
     "mechanical/M-8101": {
         "group": "linkages",
         "slug": "m-8101-mechanism-mobility",
@@ -3898,6 +5648,115 @@ MACHINE = {
             r"e_{max} = \frac{\mu_1 D/2 + f}{\sqrt{1 + \mu_1^2}}, \quad s = e (1 + \sin \varphi)",
         ],
     },
+    "mechanical/M-8204": {
+        "group": "seals",
+        "slug": "m-8204-oring-groove-fill",
+        "featured_case": "M-8204-V1",
+        "guidance": (
+            "Use this when an O-ring works in a fluid that makes it swell, or far above room temperature. "
+            "Rubber grows about ten times as much as steel when it gets hot. A groove that ends up full "
+            "bursts the ring or pushes the parts apart, so keep some room. Repeat it with the largest cord "
+            "and the smallest groove."
+        ),
+        "formulas_latex": [
+            r"V_R = \frac{\pi^2 d_2^2 (d_1 + d_2)}{4}, \quad V_N = \pi b t (d_3 \pm t)",
+            r"d_{20}^2 (d_3 \pm d_{20}) = d_2^2 (d_1 + d_2), \quad \varepsilon = \frac{d_3 \pm d_{20}}{d_1 + d_2} - 1",
+            r"g = (1 + q) (1 + \alpha_R \Delta t)^3, \quad m = (1 + \alpha_M \Delta t)^3",
+            r"f_0 = \frac{V_R}{V_N}, \quad f_1 = f_0 \frac{g}{m}, \quad b_{req} = b \frac{f_1}{f_{max}}",
+            r"C_0 = 1 - \frac{t}{d_{20}}, \quad C_1 = 1 - \frac{t \, m^{1/3}}{d_{20} \, g^{1/3}}",
+            r"q_{max} = \frac{m}{f_0 (1 + \alpha_R \Delta t)^3} - 1",
+        ],
+    },
+    "mechanical/M-8207": {
+        "group": "seals",
+        "slug": "m-8207-lip-seal-friction",
+        "featured_case": "M-8207-V1",
+        "guidance": (
+            "Use this to see how much power an oil seal costs and how hot its lip gets. The force of the lip "
+            "is small, but at high speed it heats a very narrow strip of the shaft. The oil side carries most "
+            "of this heat away, so splash oil on the seal helps more than anything. Rubber that runs too hot "
+            "gets hard, cracks and leaks."
+        ),
+        "formulas_latex": [
+            r"w = w_0 + \frac{2 F_g}{d} + p l_p, \quad F_r = \pi d w, \quad v = \pi d n, \quad p_c = \frac{w}{b}",
+            r"F_f = \mu F_r, \text{ or with an oil film } F_f = \frac{\eta v}{h} \pi d b, \quad \mu_f = \frac{F_f}{F_r}",
+            r"P = F_f v, \quad T = \frac{F_f d}{2}, \quad q = \frac{P}{\pi d}",
+            r"G_o = \sqrt{\alpha_o \pi d \lambda \frac{\pi d^2}{4}}, \quad G_a \text{ with } \alpha_a, \quad \Delta \theta = \frac{P}{G_o + G_a}",
+            r"\theta_l = \frac{G_o \theta_o + G_a \theta_a}{G_o + G_a} + \Delta \theta",
+            r"n_{zul} = n \left[ \frac{\theta_{zul} - \theta_l + \Delta \theta}{\Delta \theta} \right]^k, \quad k = 1, \text{ with an oil film } \tfrac{1}{2}",
+        ],
+    },
+    "mechanical/M-8208": {
+        "group": "seals",
+        "slug": "m-8208-mechanical-seal",
+        "featured_case": "M-8208-V1",
+        "guidance": (
+            "Use this to compare seals for a pump or a mixer and to size the flush. A seal is called balanced "
+            "when its balance ratio is below 1. A lower ratio means less heat, but too low a ratio lets the "
+            "faces open. Check the pv value with the numbers of the seal maker."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi (d_a^2 - d_i^2)}{4}, \quad p_s = \frac{F_s}{A}",
+            r"\text{outside: } k = \frac{d_a^2 - d_h^2}{d_a^2 - d_i^2}, \quad \text{inside: } k = \frac{d_h^2 - d_i^2}{d_a^2 - d_i^2}",
+            r"p_f = p (k - \lambda) + p_s, \quad F_c = (p k + p_s) A",
+            r"d_m = \frac{d_a + d_i}{2}, \quad v = \pi d_m n, \quad pv = p_f v",
+            r"P = \mu p_f A v, \quad M = \frac{\mu p_f A d_m}{2}, \quad Q = \frac{P}{\rho c \, \Delta t}",
+        ],
+    },
+    "mechanical/M-8209": {
+        "group": "seals",
+        "slug": "m-8209-seal-leakage-heat",
+        "featured_case": "M-8209-V1",
+        "guidance": (
+            "Use this for the face seals of pumps and mixers. The faces float on a film thinner than a "
+            "micrometre. It must be thick enough to carry and thin enough to seal, for the leakage grows with "
+            "its third power. The film also heats the faces. If they get hotter than the boiling point of the "
+            "fluid, the film turns to steam and the seal runs dry."
+        ),
+        "formulas_latex": [
+            r"h(r) = h_i + \Delta h \frac{r - r_i}{r_a - r_i}, \quad J = \int_{r_i}^{r_a} \frac{dr}{r h^3}",
+            r"Q = \frac{\pi p}{6 \eta J}; \quad \text{parallel faces: } Q = \frac{\pi p h^3}{6 \eta \ln(r_a / r_i)}, \quad Q_m = \rho Q",
+            r"k_p = \frac{1}{J (r_a^2 - r_i^2)} \int_{r_i}^{r_a} \frac{|r_p^2 - r^2|}{r h^3} dr, \quad r_p: \text{ pressurised edge}",
+            r"P_h = 2 \pi \eta \omega^2 \int_{r_i}^{r_a} \frac{r^3}{h} dr, \quad P_f = \mu p_f A v, \quad P = P_h + P_f",
+            r"G_j = \sqrt{\alpha U \lambda_j A} \tanh \left( L \sqrt{\frac{\alpha U}{\lambda_j A}} \right), \quad \Delta \theta = \frac{P}{G_1 + G_2}",
+            r"A = \pi (r_a^2 - r_i^2), \quad U = 2 \pi r \text{ on the wet side}, \quad \theta = \theta_f + \Delta \theta",
+        ],
+    },
+    "mechanical/M-8210": {
+        "group": "seals",
+        "slug": "m-8210-gland-packing",
+        "featured_case": "M-8210-V1",
+        "guidance": (
+            "Use this for valve stems, pump shafts and plungers with soft packing. Every ring takes some of "
+            "the gland force away by friction, so the first rings press hard and the last ones hardly at all. "
+            "More rings need more gland force and turn harder, and often seal no better."
+        ),
+        "formulas_latex": [
+            r"\kappa = \frac{4 K (\mu d + \mu_B D)}{D^2 - d^2}, \quad \varepsilon = e^{-\kappa L}",
+            r"A = \frac{\pi (D^2 - d^2)}{4}, \quad \sigma_{req} = \frac{S p}{K \varepsilon}, \quad F_{req} = \sigma_{req} A",
+            r"p_L = K \sigma_0 \varepsilon, \quad s = \frac{p_L}{p}",
+            r"F_R = \mu K \sigma_0 \pi d \frac{1 - \varepsilon}{\kappa}, \quad M_R = \frac{F_R d}{2}",
+            r"v = \pi d n, \quad P_R = F_R v, \quad F_b = \frac{F_0}{z}",
+        ],
+    },
+    "mechanical/M-8212": {
+        "group": "seals",
+        "slug": "m-8212-labyrinth-seal",
+        "featured_case": "M-8212-V1",
+        "guidance": (
+            "Use this for blowers, compressors and turbines, where a shaft passes through a wall without "
+            "rubbing. The clearance counts directly, the number of teeth only with its root: four times as "
+            "many teeth halve the flow. In a straight seal the gas shoots from gap to gap, so enter a carry- "
+            "over factor above 1."
+        ),
+        "formulas_latex": [
+            r"A = \pi D \delta, \quad x = \frac{P_d}{P_u}",
+            r"W = \alpha \gamma A P_u \sqrt{\frac{1 - x^2}{R T (n - \ln x)}}",
+            r"x_c^2 (1 + 2 n - 2 \ln x_c) = 1, \quad x < x_c: \; W = W(x_c)",
+            r"W_s = \alpha \gamma A P_u \sqrt{\frac{2 (1 - x)}{n R T}}",
+            r"V = \frac{W R T}{P_d}, \quad \xi = 1 - \frac{W}{W_1}",
+        ],
+    },
     "mechanical/M-8301": {
         "group": "bonded-joints",
         "slug": "m-8301-bonded-joint",
@@ -3935,6 +5794,135 @@ MACHINE = {
             r"\tau(x) = \tau_1 \cosh(\omega x) + B \sinh(\omega x), \quad B = \frac{\tau_2 - \tau_1 \cosh(\omega l)}{\sinh(\omega l)}",
             r"\tau_{min} = \sqrt{\tau_1^2 - B^2} \text{ if it lies inside the overlap}",
             r"\tau_{\infty} = F_L \omega \frac{\max(K_1, K_2)}{K_1 + K_2}, \quad F_{\infty} = F \frac{\tau_{zul}}{\tau_{\infty}}",
+        ],
+    },
+    "mechanical/M-8303": {
+        "group": "bonded-joints",
+        "slug": "m-8303-retaining-compound",
+        "featured_case": "M-8303-V1",
+        "guidance": (
+            "Use this for gears, bushes and bearings glued on a shaft or into a housing. The strength on the "
+            "data sheet comes from small clean steel pins at room temperature, so multiply it by factors for "
+            "material, gap, heat and age. A light press fit with adhesive carries more than either alone. "
+            "Long joints do not gain in full."
+        ),
+        "formulas_latex": [
+            r"\tau_w = f \tau_B + \mu p, \quad A = \pi d L",
+            r"F_B = \tau_w A, \quad T_B = \frac{\tau_w A d}{2}",
+            r"F_e = \sqrt{\left( \frac{2 T}{d} \right)^2 + F_a^2}, \quad \tau = \frac{F_e}{A}, \quad S = \frac{\tau_w}{\tau}",
+            r"L_{req} = \frac{S_w F_e}{\pi d \tau_w}, \quad V = \frac{\pi d L c}{2}",
+        ],
+    },
+    "mechanical/M-8305": {
+        "group": "plastic-joints",
+        "slug": "m-8305-cantilever-snap",
+        "featured_case": "M-8305-V2",
+        "guidance": (
+            "Use this for covers, battery lids and plug housings. When the strain is too high, make the hook "
+            "longer first: twice the length gives a quarter of the strain. A hook that gets thinner towards "
+            "its tip bends more evenly and stands more. The real joining force is often lower, because the "
+            "wall behind the hook gives way too."
+        ),
+        "formulas_latex": [
+            r"h(x) = h_L + (h - h_L) \frac{x}{L}, \quad b(x) = b_L + (b - b_L) \frac{x}{L}",
+            r"I(x) = \frac{b(x) h(x)^3}{12}, \quad J = \int_0^L \frac{x^2}{I(x)} \, dx",
+            r"c = \frac{E_s}{J}, \quad P = c f",
+            r"\varepsilon = \frac{f}{J} \max \frac{x \, h(x)}{2 I(x)}; \quad \text{uniform: } \varepsilon = \frac{3 h f}{2 L^2}",
+            r"W_1 = z P \frac{\mu + \tan \alpha_1}{1 - \mu \tan \alpha_1}, \quad W_2 = z P \frac{\mu + \tan \alpha_2}{1 - \mu \tan \alpha_2}",
+            r"\text{locks if } \mu \tan \alpha_2 \ge 1",
+        ],
+    },
+    "mechanical/M-8306": {
+        "group": "plastic-joints",
+        "slug": "m-8306-annular-snap",
+        "featured_case": "M-8306-V1",
+        "guidance": (
+            "Use this for bottle caps, pen caps, ball joints and lids that snap over a bead all around. The "
+            "whole ring has to stretch, so the undercut must be small. Near the open end the wall gives way "
+            "four times as easily as in the middle of a long tube. A few slots turn the ring into single "
+            "hooks and make it much softer."
+        ),
+        "formulas_latex": [
+            r"\text{hub: } r = \frac{d + t}{2}; \quad \text{shaft: } r = \frac{d - t}{2}",
+            r"\varepsilon = \frac{y_d}{2 r}, \quad \beta = \frac{[3 (1 - \nu^2)]^{1/4}}{\sqrt{r t}}, \quad l_w = \frac{\pi}{\beta}",
+            r"k = 1 + 2 D^2 + C^2, \quad D = e^{-\beta c} \cos \beta c, \quad C = e^{-\beta c} (\cos \beta c - \sin \beta c)",
+            r"q = \frac{E_s t y_d}{\beta r^2 k}, \quad P = 2 \pi r q",
+            r"W_1 = P \frac{\mu + \tan \alpha_1}{1 - \mu \tan \alpha_1}, \quad W_2 = P \frac{\mu + \tan \alpha_2}{1 - \mu \tan \alpha_2}",
+        ],
+    },
+    "mechanical/M-8307": {
+        "group": "plastic-joints",
+        "slug": "m-8307-plastic-press-fit",
+        "featured_case": "M-8307-V1",
+        "guidance": (
+            "Use this for metal pins, bushes and bearings pressed into plastic. The pressure fades within "
+            "weeks because plastics creep, so take the force from the later value. Too much interference "
+            "splits the boss, most often at the weld line of the moulding. A knurl or a groove holds better "
+            "than more interference."
+        ),
+        "formulas_latex": [
+            r"K_h = \frac{D^2 + d^2}{D^2 - d^2}, \quad K_s = \frac{d^2 + d_h^2}{d^2 - d_h^2}",
+            r"p_0 = \frac{\delta}{d [(K_h + \nu_h) / E_0 + (K_s - \nu_s) / E_s]}",
+            r"\varepsilon = \frac{p_0 (K_h + \nu_h)}{E_0}, \quad \sigma_0 = p_0 K_h",
+            r"\delta_t = \delta - d (\alpha_h - \alpha_s) \Delta t, \quad p_t = p_0(\delta_t, E_c), \quad \sigma_t = p_t K_h",
+            r"F_0 = \mu p_0 \pi d L, \quad F_t = \mu p_t \pi d L, \quad T_t = \frac{F_t d}{2}, \quad R = \frac{p_t}{p_0}",
+            r"S = \frac{F_t}{\sqrt{(2 T / d)^2 + F_a^2}}",
+        ],
+    },
+    "mechanical/M-8308": {
+        "group": "plastic-joints",
+        "slug": "m-8308-plastic-screw-boss",
+        "featured_case": "M-8308-V1",
+        "guidance": (
+            "Use this for screws that cut their own thread in a plastic part. The torque of the screwdriver "
+            "must lie well above the torque that forms the thread and well below the one that tears it out. "
+            "Long engagement opens this window. Plastic creeps, so only a part of the clamp force is left "
+            "after some months. Test the joint with the real parts."
+        ),
+        "formulas_latex": [
+            r"d_2 = \frac{d + d_b}{2}, \quad r_h = \frac{d_h^3 - d_c^3}{3 (d_h^2 - d_c^2)}, \quad F_s = \pi d l_e \tau_B",
+            r"K_T = \frac{P}{2 \pi} + \frac{\mu_t d_2}{2 \cos(\alpha / 2)} + \mu_h r_h",
+            r"T_f = R_e A_f \left( \mu_t + \frac{P}{\pi d_2} \right) \frac{d_2}{2}, \quad A_f = \frac{(d - d_b) \pi d_2 z_f}{\cos(\alpha / 2)}",
+            r"T_s = T_f + F_s K_T, \quad T_u = T_f + k_T (T_s - T_f), \quad F_V = \frac{T_u - T_f}{K_T}",
+            r"F_K = F_V (1 - q_r), \quad T_L = F_K \left( K_T - \frac{P}{\pi} \right)",
+            r"p_t = \frac{F_V \tan(\alpha / 2)}{\pi d_2 l_e}, \quad \sigma_t = p_t \frac{D^2 + d_2^2}{D^2 - d_2^2}",
+            r"\tau = \frac{F_V}{\pi d l_e}, \quad p_f = \frac{4 F_V P}{\pi (d^2 - d_b^2) l_e}, \quad p_h = \frac{4 F_V}{\pi (d_h^2 - d_c^2)}",
+        ],
+    },
+    "mechanical/M-8309": {
+        "group": "plastic-joints",
+        "slug": "m-8309-living-hinge",
+        "featured_case": "M-8309-V1",
+        "guidance": (
+            "Use this for flip-top caps, boxes and cable clips in one piece. A polypropylene hinge is folded "
+            "once right after moulding; the web stretches for good, the molecules line up and from then on it "
+            "lasts for a very long time. Other plastics have to stay below their yield strain, so they need a "
+            "long, thin web."
+        ),
+        "formulas_latex": [
+            r"r = \frac{l}{\theta}, \quad \varepsilon = \frac{t}{2 r} = \frac{t \theta}{2 l}",
+            r"l_{min} = \frac{t \theta}{2 \varepsilon_{zul}}, \quad t_{max} = \frac{2 \varepsilon_{zul} l}{\theta}",
+            r"g = (2 r - t) \sin \frac{\theta}{2}; \quad \theta \ge 180^\circ: \; g = 2 r - t",
+            r"\text{elastic: } M = \frac{E b t^3}{12 r}, \quad \theta_e = \frac{2 R_e l}{E t}",
+            r"\text{yielding: } M = \frac{R_e b t^2}{4} \left[ 1 - \frac{1}{3} \left( \frac{R_e}{E \varepsilon} \right)^2 \right], \quad F = \frac{M}{a}",
+        ],
+    },
+    "mechanical/M-8310": {
+        "group": "plastic-joints",
+        "slug": "m-8310-plastic-insert",
+        "featured_case": "M-8310-V1",
+        "guidance": (
+            "Use this for brass inserts that are melted, pressed or moulded into plastic housings. Let the "
+            "clamped part rest on the metal of the insert, not on the plastic. Then the screw preload does "
+            "not pull on the plastic at all, and it does not fade when the plastic creeps. The strength "
+            "between insert and plastic comes best from a pull test."
+        ),
+        "formulas_latex": [
+            r"F_B = q \tau_B \pi D L, \quad T_B = \frac{F_B D}{2}",
+            r"F_V = \frac{M_A}{K d}, \quad T_g = T + q_G M_A, \quad F_g = F + F_V \text{ on plastic, else } F",
+            r"\tau = \frac{\sqrt{F_g^2 + (2 T_g / D)^2}}{\pi D L}, \quad S = \frac{q \tau_B}{\tau}, \quad L_{req} = \frac{L S_{req}}{S}",
+            r"F_R = \frac{\pi R_m (D_b^2 - D^2)}{4}, \quad S_b = \frac{F_R}{F_g}, \quad L_{max} = \frac{F_R}{q \tau_B \pi D}",
+            r"s = \frac{D_b - D}{2}, \quad u = \frac{D_b}{D}",
         ],
     },
 }

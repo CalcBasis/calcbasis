@@ -1,0 +1,108 @@
+calculation: mechanical/L-6204
+cases:
+- id: L-6204-V1
+  title: Torsional irregularity and re-entrant corner
+  kind: hand_calculation
+  source: 26/((26 + 14)/2) = 1.3; projections 20 % and 30 %
+  inputs:
+    first_drift:
+      value: 26.0
+      unit: mm
+    second_drift:
+      value: 14.0
+      unit: mm
+    corner_ratio_x: 0.2
+    corner_ratio_y: 0.3
+  expect:
+    warnings:
+    - torsional
+    - reentrant_corner
+    results:
+      irregularity_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6204-V2
+  title: Extreme torsional irregularity
+  kind: hand_calculation
+  source: 30/20 = 1.5
+  inputs:
+    first_drift:
+      value: 10.0
+      unit: mm
+    second_drift:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings:
+    - extreme_torsional
+    results:
+      irregularity_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6204-V3
+  title: Types 3, 4 and 5
+  kind: hand_calculation
+  source: 60 % openings, offset, skew walls
+  inputs:
+    opening_ratio: 0.6
+    out_of_plane_offset: 'yes'
+    nonparallel_system: 'yes'
+  expect:
+    warnings:
+    - diaphragm_discontinuity
+    - out_of_plane_offset
+    - nonparallel_system
+    results:
+      irregularity_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6204-V4
+  title: All values at their limits
+  kind: boundary
+  source: 1.2, 15 % and 50 % are still regular
+  inputs:
+    first_drift:
+      value: 24.0
+      unit: mm
+    second_drift:
+      value: 16.0
+      unit: mm
+    corner_ratio_x: 0.15
+    corner_ratio_y: 0.4
+    opening_ratio: 0.5
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      irregularity_count:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      drift_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6204-V5
+  title: Drift at one end only
+  kind: reject
+  source: Both ends are needed
+  inputs:
+    first_drift:
+      value: 24.0
+      unit: mm
+  expect_error: missing_input

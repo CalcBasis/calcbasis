@@ -1,0 +1,286 @@
+calculation: mechanical/M-4204
+cases:
+- id: M-4204-V1
+  title: Soft gears, contact decides
+  kind: hand_calculation
+  source: Hertz pressure of two rollers and bending of the drawn tooth, solved for the module by bisection.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    teeth_1: 24
+    teeth_2: 72
+    width_ratio: 1.0
+    load_factor: 1.5
+    allowable_pressure:
+      value: 550.0
+      unit: MPa
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      required_module:
+        value: 3.50044382
+        unit: mm
+        rel_tol: 1.0e-05
+      module_contact:
+        value: 3.50044382
+        unit: mm
+        rel_tol: 1.0e-06
+      module_bending:
+        value: 2.68403119
+        unit: mm
+        rel_tol: 1.0e-05
+      module_result:
+        value: 3.50044382
+        unit: mm
+        rel_tol: 1.0e-05
+      centre_distance:
+        value: 168.021304
+        unit: mm
+        rel_tol: 1.0e-05
+      face_width:
+        value: 84.0106518
+        unit: mm
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 550.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 67.6214686
+        unit: MPa
+        rel_tol: 1.0e-05
+      tangential_force:
+        value: 4761.301
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-4204-V2
+  title: Hard gears, bending decides
+  kind: hand_calculation
+  source: Hertz pressure of two rollers and bending of the drawn tooth, solved for the module by bisection.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    teeth_1: 30
+    teeth_2: 60
+    width_ratio: 0.8
+    load_factor: 1.5
+    allowable_pressure:
+      value: 1500.0
+      unit: MPa
+    allowable_stress:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      required_module:
+        value: 2.06291479
+        unit: mm
+        rel_tol: 1.0e-05
+      module_contact:
+        value: 1.60724308
+        unit: mm
+        rel_tol: 1.0e-06
+      module_bending:
+        value: 2.06291479
+        unit: mm
+        rel_tol: 1.0e-05
+      module_result:
+        value: 2.06291479
+        unit: mm
+        rel_tol: 1.0e-05
+      centre_distance:
+        value: 92.8311654
+        unit: mm
+        rel_tol: 1.0e-05
+      face_width:
+        value: 49.5099549
+        unit: mm
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 1031.5533
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tangential_force:
+        value: 6463.34663
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-4204-V3
+  title: Chosen module, 25°
+  kind: hand_calculation
+  source: Hertz pressure of two rollers and bending of the drawn tooth, solved for the module by bisection.
+  inputs:
+    torque:
+      value: 80.0
+      unit: N*m
+    teeth_1: 20
+    teeth_2: 50
+    width_ratio: 1.0
+    allowable_pressure:
+      value: 600.0
+      unit: MPa
+    allowable_stress:
+      value: 180.0
+      unit: MPa
+    pressure_angle:
+      value: 25.0
+      unit: deg
+    module:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_module:
+        value: 2.4458839
+        unit: mm
+        rel_tol: 1.0e-05
+      module_contact:
+        value: 2.4458839
+        unit: mm
+        rel_tol: 1.0e-06
+      module_bending:
+        value: 1.76971262
+        unit: mm
+        rel_tol: 1.0e-05
+      module_result:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centre_distance:
+        value: 105.0
+        unit: mm
+        rel_tol: 1.0e-05
+      face_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 441.695654
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 36.9502166
+        unit: MPa
+        rel_tol: 1.0e-05
+      tangential_force:
+        value: 2666.66667
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-4204-B1
+  title: Contact and bending ask for the same module
+  kind: boundary
+  source: The bending stress is scaled so that both modules are equal.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    teeth_1: 24
+    teeth_2: 72
+    width_ratio: 1.0
+    load_factor: 1.5
+    allowable_pressure:
+      value: 550.0
+      unit: MPa
+    allowable_stress:
+      value: 67.6214686095
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      module_bending:
+        value: 3.50044382
+        unit: mm
+        rel_tol: 1.0e-05
+      module_contact:
+        value: 3.50044382
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4204-W1
+  title: Few teeth and a small module
+  kind: hand_calculation
+  source: Hertz pressure of two rollers and bending of the drawn tooth, solved for the module by bisection.
+  inputs:
+    torque:
+      value: 80.0
+      unit: N*m
+    teeth_1: 14
+    teeth_2: 50
+    width_ratio: 1.0
+    allowable_pressure:
+      value: 600.0
+      unit: MPa
+    allowable_stress:
+      value: 180.0
+      unit: MPa
+    module:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - module_small
+    - undercut
+    results:
+      required_module:
+        value: 3.59551082
+        unit: mm
+        rel_tol: 1.0e-05
+      module_contact:
+        value: 3.59551082
+        unit: mm
+        rel_tol: 1.0e-06
+      module_bending:
+        value: 2.49270292
+        unit: mm
+        rel_tol: 1.0e-05
+      module_result:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centre_distance:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      face_width:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 1446.2626
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 348.493019
+        unit: MPa
+        rel_tol: 1.0e-05
+      tangential_force:
+        value: 5714.28571
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-4204-R1
+  title: Too few teeth
+  kind: reject
+  source: Below 8 teeth the form factor is not calculated.
+  inputs:
+    torque:
+      value: 80.0
+      unit: N*m
+    teeth_1: 6
+    teeth_2: 50
+    width_ratio: 1.0
+    allowable_pressure:
+      value: 600.0
+      unit: MPa
+    allowable_stress:
+      value: 180.0
+      unit: MPa
+  expect_error: invalid_value

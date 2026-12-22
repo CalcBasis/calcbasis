@@ -1,0 +1,17 @@
+---
+/** Shear stress over the wire radius while pressed and after release. Slots: tS, te, tr, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const k = 0.6, S = 80, x0 = 226, x1 = 392, y = 178; const back = (4 / 3) * S * (1 - k ** 3 / 4);
+const px = (u: number) => x0 + u * (x1 - x0);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Left: section of the wire, whose outer part has yielded. Right: the shear stress grows from the middle and stays at the yield strength. After release a stress of the other sign is left at the surface.">
+  <Defs />
+  <circle cx="98" cy="130" r="76" fill="#e6b8a5" stroke="#14232b" stroke-width="1.5" /><circle cx="98" cy="130" r={76 * k} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d={`M${px(0)} ${y} L${px(k)} ${y - S} H${x1} V${y} Z`} fill="#f0d3c6" /><path d={`M${px(0)} ${y} L${px(k)} ${y - S} H${x1}`} fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <path d={`M${px(0)} ${y} L${px(k)} ${y - S + k * back} L${x1} ${y - S + back}`} fill="none" stroke="#14232b" stroke-width="2.2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${px(k)} ${y - S} L${x1} ${y - S / k}`} stroke-dasharray="5 4" /><line x1={x0} y1={y} x2="424" y2={y} marker-end="url(#ah)" /><line x1={x0} y1="214" x2={x0} y2="26" marker-end="url(#ah)" /><line x1={x1} y1={y - S / k} x2={x1} y2={y - S + back} /><path d="M22 130 V232 M174 130 V232" stroke-dasharray="2 4" /><line x1="22" y1="225" x2="174" y2="225" marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${x0} ${y - S} H${px(k)}`} stroke-dasharray="2 4" /></g>
+  <g class="sym halo"><Sym s={l.d} x="98" y="220" anchor="middle" /><Sym s={l.te} x="398" y={y - S / k + 8} /><Sym s={l.tr} x="398" y={y - S + back + 6} /></g><g class="sym load halo"><Sym s={l.tS} x="220" y={y - S + 5} anchor="end" /></g>
+</svg>

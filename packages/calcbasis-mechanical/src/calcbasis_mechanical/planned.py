@@ -1383,6 +1383,174 @@ _PLANNED = (
         keywords=('bin wall plate panel', 'plate hydrostatic pressure', 'out-of-plane loaded plate', '料仓壁板 侧压力', '加劲板区格 面外荷载'),
         related=('mechanical/G-9406',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-6402',
+        name='Welded HSS truss connections: T, Y, cross and K, gapped or overlapped (AISC 360 K3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-16 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
+        ),
+        methods=('AISC 360-16 Section K3, tables K3.1 to K3.2A',),
+        keywords=('HSS truss connection', 'AISC 360 K3', 'HSS K-connection gap overlap', 'chord plastification', 'round HSS T Y cross connection', '美标 HSS 桁架节点', '空心型钢 K 形节点 美标', '钢管桁架 相贯节点 AISC'),
+        related=('mechanical/G-6401', 'mechanical/G-6404', 'mechanical/G-6405'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6403',
+        name='Welded HSS moment connections: T, Y and cross, bending with axial force (AISC 360 K4)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Available flexural strength of welded hollow-section moment connections by AISC 360-16 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T-connections out of plane by chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
+        ),
+        methods=('AISC 360-16 Section K4, tables K4.1 to K4.2A',),
+        keywords=('HSS moment connection', 'AISC 360 K4', 'Vierendeel girder HSS joint', 'in-plane out-of-plane bending branch', 'chord distortional failure', '美标 HSS 抗弯节点', '空心型钢 支管受弯 美标', '空腹桁架 钢管节点 AISC'),
+        related=('mechanical/G-6402', 'mechanical/G-6401', 'mechanical/G-6407'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7603',
+        name='Concrete-filled HSS beam-column: axial force and bending, plastic interaction curve (AISC 360 I5)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-16, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
+        ),
+        methods=('AISC 360-16 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
+        keywords=('concrete filled HSS beam-column', 'composite column N-M interaction', 'AISC 360 I5', 'plastic stress distribution method', 'CFT column bending', '钢管混凝土柱 压弯 美标', '组合柱 N-M 曲线', '矩形钢管混凝土 压弯相关'),
+        related=('mechanical/G-7601', 'mechanical/G-7606', 'mechanical/G-7604', 'mechanical/G-4001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-4005',
+        name='I-shaped beam-column: classification, compression, bending and interaction (AISC 360 E, F, H)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-16, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
+        ),
+        methods=('AISC 360-16 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
+        keywords=('AISC beam-column design', 'combined compression and bending W shape', 'AISC 360 H1-1a H1-1b', 'AISC 360 H1.3', 'steel column with moment check', 'wide flange beam-column', '美标 梁柱 成套校核', '压弯构件 美标', 'H型钢 压弯 AISC'),
+        related=('mechanical/G-4001', 'mechanical/G-4002', 'mechanical/G-2101', 'mechanical/G-3001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-4209',
+        name='I-shaped beam-column: section grade, strength and stability in both planes (GB 50017 chapter 8)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled H or welded I section in compression and bending about one or both axes by GB 50017-2017: width-to-thickness grade with the stress gradient of the web, section strength (8.1.1), and stability in and out of the plane of bending (8.2.1, 8.2.5) with the column and beam factors worked out from the dimensions.'
+        ),
+        methods=('GB 50017-2017 clauses 3.5.1, 7.2.1, 8.1.1, 8.2.1, 8.2.5 and C.0.5',),
+        keywords=('GB 50017 beam-column design', 'Chinese steel code beam-column', '压弯构件 成套校核', '国标 压弯构件 稳定', 'H型钢柱 压弯 验算', '弯矩作用平面内稳定 平面外稳定', '双向压弯 工字形', 'GB 50017 8.2.5'),
+        related=('mechanical/G-4205', 'mechanical/G-4204', 'mechanical/G-4207', 'mechanical/G-4005'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-4110',
+        name='I-shaped beam-column: class, cross-section and member buckling with annex B (EN 1993-1-1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled or welded I section in compression and bending about one or both axes by EN 1993-1-1: section class under the actual stresses, cross-section resistance (6.2.9), flexural, torsional and lateral-torsional buckling (6.3.1, 6.3.2) and the member interaction formulae (6.61) and (6.62) with annex B.'
+        ),
+        methods=('EN 1993-1-1 clauses 5.5.2, 6.2.9, 6.3.1, 6.3.2 and 6.3.3 with annex B',),
+        keywords=('Eurocode 3 beam-column design', 'EN 1993-1-1 6.3.3 check', '6.61 6.62 annex B', 'IPE HEA HEB column with moment', 'combined bending and axial compression Eurocode', '欧标 压弯构件 成套校核', '欧标 梁柱 稳定 附录 B', 'H型钢柱 欧标 压弯'),
+        related=('mechanical/G-4105', 'mechanical/G-4106', 'mechanical/G-4101', 'mechanical/G-4209'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-5402',
+        name='Welded plate girder: bending, shear, stiffeners and flange welds (AISC 360 F, G, J)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric welded plate girder by AISC 360-16, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.3), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
+        ),
+        methods=('ANSI/AISC 360-16 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
+        keywords=('plate girder design AISC', 'welded plate girder check', 'slender web girder', 'tension field action girder', 'transverse stiffener plate girder', 'web to flange weld', '美标 板梁 成套设计', '焊接工字形板梁', '腹板加劲肋 翼缘焊缝'),
+        related=('mechanical/G-3004', 'mechanical/G-3402', 'mechanical/G-5304', 'mechanical/G-5301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7517',
+        name='Composite beam with headed studs: bending, shear, studs, construction stage, deflection (AISC 360 I)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-16, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
+        ),
+        methods=('ANSI/AISC 360-16 sections I3.1, I3.2, I4.2 and I8.2 with commentary I3.2',),
+        keywords=('composite beam design AISC', 'partial composite action', 'headed stud composite floor beam', 'steel deck composite beam', 'lower bound moment of inertia deflection', 'effective slab width', '美标 组合梁 成套设计', '钢-混凝土组合梁 栓钉', '部分抗剪连接 组合梁'),
+        related=('mechanical/G-7505', 'mechanical/G-7508', 'mechanical/G-7510', 'mechanical/G-3401'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-2407',
+        name='Two-limb laced or battened column: stability, limbs, lacing bars or battens (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a steel lattice column with two equal limbs by GB 50017-2017: equivalent slenderness about the open axis, member stability in compression, or for a laced column in compression and bending, limb slenderness, lacing bars or battens under the larger of the actual and the code shear, and the limb spacing for equal slenderness about both axes.'
+        ),
+        methods=('GB 50017-2017 clauses 7.2.1, 7.2.3 to 7.2.7, 7.6.1 and 8.2.2',),
+        keywords=('lattice column design', 'laced column check', 'battened column check', 'built-up column GB 50017', 'double channel column', 'lacing bar force', '格构柱 成套设计', '缀条柱 缀板柱', '换算长细比 分肢'),
+        related=('mechanical/G-2404', 'mechanical/G-2405', 'mechanical/G-2406', 'mechanical/G-2305'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7607',
+        name='Steel-reinforced concrete beam or column with encased steel (JGJ 138)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Resistance of a rectangular concrete beam or column with an encased steel I-section, or a cross-shaped section in a column, by the Chinese code JGJ 138-2016: bending of beams, axial and eccentric compression of columns, and shear with its section limits, for persistent and seismic design situations.'
+        ),
+        methods=('JGJ 138-2016 clauses 5.2.1 to 5.2.5 and 6.2.1 to 6.2.18',),
+        keywords=('steel reinforced concrete column', 'SRC column', 'SRC beam', 'encased steel section JGJ 138', 'concrete encased steel China', '型钢混凝土柱', '型钢混凝土梁', '劲性混凝土', '十字形型钢', '组合结构设计规范 JGJ 138'),
+        related=('mechanical/G-7602', 'mechanical/G-7604'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6106',
+        name='Rigid beam-to-column connection (JGJ 99)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a rigid connection between an H-shaped beam and an H, box or circular column by the Chinese specification JGJ 99-2015, with welded flanges and a welded or bolted web: design moment, ultimate moment against the beam plastic moment, required ultimate shear and the web bolts.'
+        ),
+        methods=('JGJ 99-2015 clauses 8.1.3 to 8.2.5 and F.1',),
+        keywords=('rigid beam to column connection', 'welded flange bolted web', 'ultimate moment of connection', 'connection factor JGJ 99', 'strong connection weak member', '梁柱刚性连接', '栓焊混合连接', '极限受弯承载力', '连接系数', '高层民用建筑钢结构技术规程 JGJ 99'),
+        related=('mechanical/G-6004', 'mechanical/G-6008'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9401',
+        name='Self-supporting steel stack (GB 50051)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a self-supporting cylindrical steel stack by the Chinese chimney code GB 50051-2013: period, critical wind speed and vortex resonance load, then strength, local shell buckling and overall stability at the base with temperature reduction, minimum wall thickness and anchor bolt force.'
+        ),
+        methods=('GB 50051-2013 clauses 4.3.6, 5.2.4 and 10.3.1 to 10.3.5',),
+        keywords=('steel stack design', 'self-supporting steel chimney', 'vortex shedding resonance', 'critical wind speed chimney', 'shell buckling stack GB 50051', '自立式钢烟囱', '横风向风振', '涡激共振 临界风速', '烟囱设计规范 GB 50051'),
+        related=('mechanical/G-2302',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9506',
+        name='Single suspension cable of a roof (JGJ 257)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a shallow single cable or tie rod between two supports by the Chinese specification JGJ 257-2012: tension under uniform and half-span loads with support movement and temperature, resistance of the cable, deflection limit, node design force and the first natural frequencies.'
+        ),
+        methods=('JGJ 257-2012 clauses 3.2.13, 5.6.1, 5.6.2, 6.1.3, appendix B and E.0.1',),
+        keywords=('suspension cable roof', 'single cable half span load', 'cable tension resistance JGJ 257', 'natural frequency of a suspended cable', '索结构技术规程 JGJ 257', '单索', '悬索屋盖', '拉索抗拉力设计值', '索的自振频率'),
+        related=('mechanical/G-9502', 'mechanical/G-9504'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9402',
+        name='Panel of a square lattice tower (GB 50135)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Leg and brace forces in one X-braced panel of a square, straight or tapered steel lattice tower, with the least brace force, stability, strength and slenderness checks of the Chinese standard GB 50135-2019.'
+        ),
+        methods=('GB 50135-2019 clauses 5.2.3, 5.5.1, 5.5.2, 5.5.4 and appendix B',),
+        keywords=('lattice tower leg force', 'square lattice tower bracing', 'telecom tower panel check', 'Eiffel effect least brace force', 'GB 50135 high-rising structures', '格构塔', '钢塔架 塔柱', '斜杆最小内力', '通信塔 电视塔 高耸结构设计标准'),
+        related=('mechanical/G-2302',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

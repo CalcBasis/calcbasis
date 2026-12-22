@@ -1,0 +1,18 @@
+---
+/** Stepped planet between two central gears, section along the axis. Slots: z1, zp1, zp2, z2, zs, n1, n2, nc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const yc = 226;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Upper half of the section: a planet with two steps. The left step runs in the held ring gear and on the sun, the right step runs in the second ring gear, which is the output.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="120" y="28" width="62" height="26" fill="url(#hatch)" /><rect x="212" y="40" width="62" height="24" fill="#dfe8ec" /><path d="M274 40 H312 V206 H300 V64 H274 Z" fill="#dfe8ec" />
+    <rect x="122" y="54" width="58" height="92" fill="#eef2f3" /><rect x="180" y="72" width="34" height="56" fill="#eef2f3" /><rect x="214" y="64" width="58" height="72" fill="#eef2f3" /><rect x="122" y="146" width="58" height="60" fill="#e6b8a5" /><rect x="300" y="206" width="104" height="20" fill="#dfe8ec" /><rect x="20" y="206" width="160" height="20" fill="#e6b8a5" /></g>
+  <path d="M151 28 V14 M138 14 H164" stroke="#14232b" stroke-width="2" /><path d="M138 14 l-6 -8 M146 14 l-6 -8 M154 14 l-6 -8 M162 14 l-6 -8" stroke="#3a4a52" stroke-width="1" />
+  <g stroke="#5b6b73" stroke-width="3" fill="none"><path d="M100 100 H290" /><path d="M100 100 V192" /></g>
+  <line x1="12" y1={yc} x2="430" y2={yc} stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g class="sym halo"><Sym s={l.z1} x="190" y="46" /><Sym s={l.z2} x="243" y="34" anchor="middle" /><Sym s={l.zp1} x="150" y="86" anchor="middle" /><Sym s={l.zp2} x="243" y="86" anchor="middle" /><Sym s={l.zs} x="150" y="182" anchor="middle" /><Sym s={l.nc} x="92" y="150" anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.n1} x="40" y="200" /><Sym s={l.n2} x="372" y="200" /></g>
+</svg>

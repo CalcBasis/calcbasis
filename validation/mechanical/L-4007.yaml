@@ -1,0 +1,144 @@
+calculation: mechanical/L-4007
+cases:
+- id: L-4007-V1
+  title: Cladding at 20 m
+  kind: hand_calculation
+  source: >-
+    1 + 0.7/sqrt(1.23) = 1.631169; with w_0 = 0.45 and mu_s = 1.0: 1.631169 x 1.23 x 0.45 = 0.9028519 kN/m2.
+  inputs:
+    member: cladding
+    height_factor: 1.23
+    amplification: 1.5
+    basic_pressure:
+      value: 0.45
+      unit: kN/m^2
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      minimum_amplification:
+        value: 1.63116874
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_factor:
+        value: 1.63116874
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 0.9028519
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      basic_pressure_used:
+        value: 0.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4007-V2
+  title: Main structure above the limit
+  kind: hand_calculation
+  source: 1.5 x 1.3 x 2.0 x 0.5 = 1.95 kN/m2.
+  inputs:
+    member: main_structure
+    height_factor: 2
+    amplification: 1.5
+    shape_factor: 1.3
+    basic_pressure:
+      value: 0.5
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      minimum_amplification:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 1.95
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4007-V3
+  title: Valley mouth and low basic pressure
+  kind: hand_calculation
+  source: 'Terrain 1.1 raised to 1.2, 0.25 raised to 0.30: 1.4 x 1.0 x 1.2 x 0.9 x 0.30 = 0.4536 kN/m2.'
+  inputs:
+    member: main_structure
+    height_factor: 1
+    amplification: 1.4
+    terrain: mouth_of_valley
+    terrain_factor: 1.1
+    direction_factor: 0.9
+    basic_pressure:
+      value: 0.25
+      unit: kN/m^2
+  expect:
+    warnings:
+    - terrain_minimum
+    - basic_pressure_minimum
+    results:
+      terrain_factor_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_pressure_used:
+        value: 0.3
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 0.4536
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4007-B1
+  title: Factor equal to the limit
+  kind: boundary
+  source: beta_z = 1.2 = limit; mu_z = 4.
+  inputs:
+    member: main_structure
+    height_factor: 4
+    amplification: 1.2
+  expect:
+    no_warnings: true
+    results:
+      amplification_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      terrain_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4007-B2
+  title: No calculated factor
+  kind: boundary
+  source: 'Cladding, mu_z = 4: 1 + 0.7/2 = 1.35.'
+  inputs:
+    member: cladding
+    height_factor: 4
+  expect:
+    warnings:
+    - minimum_used
+    results:
+      amplification_factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4007-R1
+  title: Hill without a factor
+  kind: reject
+  source: A hill needs its terrain factor.
+  inputs:
+    member: main_structure
+    height_factor: 1
+    terrain: hill
+  expect_error: missing_input
+- id: L-4007-R2
+  title: Direction factor below 0.8
+  kind: reject
+  source: 4.6.7 allows no value below 0.8.
+  inputs:
+    member: main_structure
+    height_factor: 1
+    direction_factor: 0.7
+  expect_error: out_of_scope

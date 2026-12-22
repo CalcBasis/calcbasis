@@ -1,0 +1,141 @@
+calculation: mechanical/L-6110
+cases:
+- id: L-6110-V1
+  title: Stiff storey
+  kind: hand_calculation
+  source: 10000 x 44/(500 x 4000 x 5.5) = 0.04; 0.5/5.5
+  inputs:
+    vertical_load: &id005
+      value: 10000.0
+      unit: kN
+    design_drift: &id003
+      value: 44.0
+      unit: mm
+    storey_shear: &id001
+      value: 500.0
+      unit: kN
+    storey_height: &id002
+      value: 4000.0
+      unit: mm
+    deflection_factor: 5.5
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      stability_coefficient:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 0.0909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplified_drift:
+        value: 44.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6110-V2
+  title: Second order effects count
+  kind: hand_calculation
+  source: 'C_d = 3, β = 0.7: θ = 0.15, limit 0.238'
+  inputs:
+    vertical_load:
+      value: 20000.0
+      unit: kN
+    design_drift:
+      value: 45.0
+      unit: mm
+    storey_shear: *id001
+    storey_height: *id002
+    deflection_factor: 3.0
+    demand_ratio: 0.7
+  expect:
+    warnings:
+    - second_order
+    results:
+      stability_coefficient:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 0.238095238
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.17647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplified_drift:
+        value: 52.9411765
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6110-V3
+  title: Unstable storey
+  kind: hand_calculation
+  source: θ = 0.16 > 1/11
+  inputs:
+    vertical_load:
+      value: 40000.0
+      unit: kN
+    design_drift: *id003
+    storey_shear: *id001
+    storey_height: *id002
+    deflection_factor: 5.5
+  expect:
+    warnings:
+    - unstable
+    results:
+      stability_coefficient:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6110-V4
+  title: 'Low C_d: cap of 0.25'
+  kind: boundary
+  source: 0.5/1.25 = 0.4 > 0.25; θ = 0.1 exactly needs no P-delta
+  inputs:
+    vertical_load:
+      value: 5000.0
+      unit: kN
+    design_drift:
+      value: 50.0
+      unit: mm
+    storey_shear: *id001
+    storey_height: *id002
+    deflection_factor: 1.25
+  expect:
+    warnings: *id004
+    results:
+      stability_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6110-V5
+  title: Zero storey shear
+  kind: reject
+  source: The shear must be positive
+  inputs:
+    vertical_load: *id005
+    design_drift: *id003
+    storey_shear:
+      value: 0.0
+      unit: kN
+    storey_height: *id002
+    deflection_factor: 5.5
+  expect_error: out_of_scope

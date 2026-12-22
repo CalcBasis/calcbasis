@@ -1,0 +1,14 @@
+---
+/** Sliding speed along the path of contact. Slots: vg, e2, e1, vm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Diagram of the sliding speed of two teeth along their path of contact. It is zero at the pitch point and largest at the ends.">
+  <Defs />
+  <path d="M80 200 V96 L230 200 Z M230 200 L400 82 V200 Z" fill="#f0d3c6" /><path d="M80 96 L230 200 L400 82" stroke="#b93a0a" stroke-width="2.4" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="54" y1="200" x2="434" y2="200" marker-end="url(#ah)" /><line x1="64" y1="210" x2="64" y2="26" marker-end="url(#ah)" /><path d="M80 200 V236 M230 200 V236 M400 200 V236" stroke-dasharray="2 4" /><line x1="80" y1="229" x2="230" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="230" y1="229" x2="400" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M400 82 H64 M64 152 H400" stroke-dasharray="5 4" /></g>
+  <circle cx="230" cy="200" r="4.5" fill="#14232b" />
+  <g class="sym halo"><Sym s={l.e2} x="155" y="224" anchor="middle" /><Sym s={l.e1} x="315" y="224" anchor="middle" /></g><g class="sym load halo"><Sym s={l.vg} x="58" y="87" anchor="end" /><Sym s={l.vm} x="58" y="157" anchor="end" /></g>
+</svg>

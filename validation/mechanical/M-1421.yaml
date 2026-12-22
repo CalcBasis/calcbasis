@@ -1,0 +1,222 @@
+calculation: mechanical/M-1421
+cases:
+- id: M-1421-V1
+  title: Gearbox with 98 % efficiency
+  kind: hand_calculation
+  source: 2 % of 350 kW are 7 kW, 1 kW leaves through the housing; 6 kW over 13 760 kJ/m³.
+  inputs:
+    input_power:
+      value: 350
+      unit: kW
+    efficiency:
+      value: 98
+      unit: percent
+    housing_heat:
+      value: 1
+      unit: kW
+    temperature_rise:
+      value: 8
+      unit: delta_degC
+    inlet_temperature:
+      value: 45
+      unit: degC
+    highest_temperature:
+      value: 60
+      unit: degC
+    tank_volume:
+      value: 150
+      unit: L
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 26.1627907
+        unit: L/min
+        rel_tol: 1.0e-06
+      rise:
+        value: 8.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      oil_heat:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+      loss:
+        value: 7.0
+        unit: kW
+        rel_tol: 1.0e-06
+      oil_share:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 53.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dwell_time:
+        value: 5.73333333
+        unit: min
+        rel_tol: 1.0e-06
+      warm_up_rate:
+        value: 1.62790698
+        unit: K/min
+        rel_tol: 1.0e-06
+- id: M-1421-V2
+  title: Temperature rise for a given flow
+  kind: hand_calculation
+  source: 3 kW into 10 L/min.
+  inputs:
+    power_loss:
+      value: 3
+      unit: kW
+    oil_flow:
+      value: 10
+      unit: L/min
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      rise:
+        value: 10.4651163
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flow:
+        value: 10.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      oil_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1421-B1
+  title: Outlet just at the limit
+  kind: boundary
+  source: 50 °C and 10 K give 60 °C.
+  inputs:
+    power_loss:
+      value: 3
+      unit: kW
+    temperature_rise:
+      value: 10
+      unit: delta_degC
+    inlet_temperature:
+      value: 50
+      unit: degC
+    highest_temperature:
+      value: 60
+      unit: degC
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-1421-W1
+  title: Oil too hot
+  kind: hand_calculation
+  source: The same oil from 45 °C with a limit of 55 °C.
+  inputs:
+    power_loss:
+      value: 3
+      unit: kW
+    oil_flow:
+      value: 10
+      unit: L/min
+    inlet_temperature:
+      value: 45
+      unit: degC
+    highest_temperature:
+      value: 55
+      unit: degC
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect:
+    warnings:
+    - oil_too_hot
+    results:
+      outlet_temperature:
+        value: 55.4651163
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-1421-R1
+  title: Housing takes all heat
+  kind: reject
+  source: No oil flow is needed.
+  inputs:
+    power_loss:
+      value: 1
+      unit: kW
+    housing_heat:
+      value: 1.5
+      unit: kW
+    temperature_rise:
+      value: 8
+      unit: delta_degC
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect_error: invalid_value
+- id: M-1421-R2
+  title: No loss given
+  kind: reject
+  source: The heat is unknown.
+  inputs:
+    temperature_rise:
+      value: 8
+      unit: delta_degC
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect_error: missing_input
+- id: M-1421-R3
+  title: Loss given twice
+  kind: reject
+  source: Power loss and efficiency are both given.
+  inputs:
+    power_loss:
+      value: 1
+      unit: kW
+    input_power:
+      value: 50
+      unit: kW
+    efficiency:
+      value: 98
+      unit: percent
+    temperature_rise:
+      value: 8
+      unit: delta_degC
+    density:
+      value: 860
+      unit: kg/m**3
+    specific_heat:
+      value: 2000
+      unit: J/(kg*K)
+  expect_error: conflicting_inputs

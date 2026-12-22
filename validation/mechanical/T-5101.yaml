@@ -1,0 +1,234 @@
+calculation: mechanical/T-5101
+cases:
+- id: T-5101-V1
+  title: 20 m tank in a wind of 150 km/h
+  kind: hand_calculation
+  source: Forces and moments one by one.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    liquid_level:
+      value: 11.0
+      unit: m
+    shell_weight:
+      value: 450.0
+      unit: kN
+    roof_weight:
+      value: 150.0
+      unit: kN
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    bottom_yield:
+      value: 250.0
+      unit: MPa
+    wind_speed:
+      value: 150.0
+      unit: km/hour
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 128.642659
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_uplift:
+        value: 281.960116
+        unit: kN
+        rel_tol: 1.0e-06
+      wind_moment:
+        value: 3591.45712
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shell_moment:
+        value: 4500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      roof_moment:
+        value: 1500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      liquid_weight:
+        value: 18.5639166
+        unit: kN/m
+        rel_tol: 1.0e-06
+      liquid_moment:
+        value: 11664.0528
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_ratio:
+        value: 47.8860949
+        unit: percent
+        rel_tol: 1.0e-06
+      second_ratio:
+        value: 37.4811858
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 47.8860949
+        unit: percent
+        rel_tol: 1.0e-06
+      ring_width:
+        value: 0.7
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-5101-W1
+  title: Slim tank with internal pressure needs anchors
+  kind: hand_calculation
+  source: Forces and moments one by one, 1.5 kPa inside.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    shell_height:
+      value: 14.0
+      unit: m
+    liquid_level:
+      value: 13.0
+      unit: m
+    shell_weight:
+      value: 150.0
+      unit: kN
+    roof_weight:
+      value: 30.0
+      unit: kN
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    bottom_yield:
+      value: 250.0
+      unit: MPa
+    internal_pressure:
+      value: 1.5
+      unit: kPa
+    pressure_factor: 0.4
+  expect:
+    warnings:
+    - anchors_needed
+    results:
+      pressure_moment:
+        value: 301.592895
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_ratio:
+        value: 169.20277
+        unit: percent
+        rel_tol: 1.0e-06
+      second_ratio:
+        value: 93.8029212
+        unit: percent
+        rel_tol: 1.0e-06
+      ring_width:
+        value: 0.28
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-5101-X1
+  title: Liquid band by the US formula, open tank
+  kind: cross_check
+  source: 4.67·tb·√(Fby·H) in lbf/ft, converted.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    liquid_level:
+      value: 11.0
+      unit: m
+    shell_weight:
+      value: 450.0
+      unit: kN
+    roof_weight:
+      value: 0.0
+      unit: kN
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    bottom_yield:
+      value: 250.0
+      unit: MPa
+    roof: open
+    wind_speed:
+      value: 150.0
+      unit: km/hour
+  expect:
+    results:
+      liquid_weight:
+        value: 18.4164213
+        unit: kN/m
+        rel_tol: 0.01
+      roof_uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: T-5101-B1
+  title: 'Low tank: the weight of the liquid decides'
+  kind: boundary
+  source: 140.8·H·D = 1408 N/m is below 59·8·√(250·2) N/m.
+  inputs:
+    diameter:
+      value: 5.0
+      unit: m
+    shell_height:
+      value: 2.5
+      unit: m
+    liquid_level:
+      value: 2.0
+      unit: m
+    shell_weight:
+      value: 60.0
+      unit: kN
+    roof_weight:
+      value: 20.0
+      unit: kN
+    bottom_thickness:
+      value: 8.0
+      unit: mm
+    bottom_yield:
+      value: 250.0
+      unit: MPa
+    wind_speed:
+      value: 95.0
+      unit: km/hour
+  expect:
+    results:
+      liquid_weight:
+        value: 1.408
+        unit: kN/m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 2.6875
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-5101-R1
+  title: Liquid above the shell
+  kind: reject
+  source: 13 m of liquid in a shell of 12 m.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    liquid_level:
+      value: 13.0
+      unit: m
+    shell_weight:
+      value: 450.0
+      unit: kN
+    roof_weight:
+      value: 150.0
+      unit: kN
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    bottom_yield:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

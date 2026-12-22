@@ -91,3 +91,63 @@ cases:
   inputs:
     building_use: factory
   expect_error: invalid_value
+- id: L-1213-V5
+  title: EN 1991-1-1 office parapet
+  kind: hand_calculation
+  source: 'Category B: 0.5 kN/m; post at 2 m: 1.0 kN; h 1.1 m: 1.1 kNm.'
+  inputs:
+    building_use: en_a_b_c1
+    post_spacing:
+      value: 2
+      unit: m
+    railing_height:
+      value: 1.1
+      unit: m
+  expect:
+    warnings:
+    - national_annex
+    results:
+      horizontal_load:
+        value: 0.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      range_minimum:
+        value: 0.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      range_maximum:
+        value: 1.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      post_horizontal_force:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      post_base_moment:
+        value: 1.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1213-V6
+  title: EN 1991-1-1 crowd barrier
+  kind: hand_calculation
+  source: 'Category C5: 3.0 kN/m; post at 1.5 m: 4.5 kN; load at 1.2 m: 5.4 kNm.'
+  inputs:
+    building_use: en_c5
+    post_spacing:
+      value: 1.5
+      unit: m
+    railing_height:
+      value: 1.4
+      unit: m
+  expect:
+    warnings:
+    - above_1_20_m
+    results:
+      horizontal_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      post_base_moment:
+        value: 5.4
+        unit: kN*m
+        rel_tol: 1.0e-06

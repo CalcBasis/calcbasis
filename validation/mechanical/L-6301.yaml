@@ -1,0 +1,163 @@
+calculation: mechanical/L-6301
+cases:
+- id: L-6301-V1
+  title: Pump skid at three quarters of the height
+  kind: hand_calculation
+  source: 0.4 x 0.8 x 50/2.5 x 2.5 = 16; limits 12 and 64 kN
+  inputs:
+    weight: &id001
+      value: 50.0
+      unit: kN
+    s_ds: 0.8
+    amplification: 1.0
+    response_factor: 2.5
+    importance_factor: 1.0
+    attachment_height: &id004
+      value: 15.0
+      unit: m
+    roof_height: &id002
+      value: 20.0
+      unit: m
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      design_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 64.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6301-V2
+  title: Equipment on the ground
+  kind: hand_calculation
+  source: 0.4 x 0.8 x 50/2.5 = 6.4 < 12
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    amplification: 1.0
+    response_factor: 2.5
+    importance_factor: 1.0
+    attachment_height:
+      value: 0.0
+      unit: m
+    roof_height: *id002
+  expect:
+    warnings:
+    - lower_limit
+    results:
+      design_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6301-V3
+  title: Flexible unit on the roof, hazardous content
+  kind: hand_calculation
+  source: 0.4 x 2.5 x 0.8 x 50 x 1.5/1.5 x 3 = 120 > 96
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    amplification: 2.5
+    response_factor: 1.5
+    importance_factor: 1.5
+    attachment_height:
+      value: 20.0
+      unit: m
+    roof_height: *id002
+  expect:
+    warnings:
+    - upper_limit
+    results:
+      calculated_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_force:
+        value: 96.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6301-V4
+  title: Shallow anchors on the roof
+  kind: hand_calculation
+  source: 'R_p = 1.5: 0.4 x 0.8 x 50/1.5 x 3 = 32'
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    amplification: 1.0
+    response_factor: 2.5
+    importance_factor: 1.0
+    attachment_height:
+      value: 20.0
+      unit: m
+    roof_height: *id002
+    shallow_anchors: 'yes'
+  expect:
+    warnings:
+    - shallow_anchors
+    results:
+      design_force:
+        value: 32.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6301-V5
+  title: Attachment above the roof
+  kind: boundary
+  source: 'z/h is cut at 1: 19.2 kN'
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    amplification: 1.0
+    response_factor: 2.5
+    importance_factor: 1.0
+    attachment_height:
+      value: 25.0
+      unit: m
+    roof_height: *id002
+  expect:
+    warnings: *id003
+    results:
+      height_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_force:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6301-V6
+  title: Zero weight
+  kind: reject
+  source: The weight must be positive
+  inputs:
+    weight:
+      value: 0.0
+      unit: kN
+    s_ds: 0.8
+    amplification: 1.0
+    response_factor: 2.5
+    importance_factor: 1.0
+    attachment_height: *id004
+    roof_height: *id002
+  expect_error: out_of_scope

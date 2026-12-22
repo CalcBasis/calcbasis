@@ -1,0 +1,201 @@
+calculation: mechanical/T-6003
+cases:
+- id: T-6003-P1
+  title: Example 4, 100 ft tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 4: W_p = 13,722,000 lb, W_i
+    = 6,173,000 lb, W_c = 7,095,000 lb, X_i = 15.0 ft, X_c = 23.0 ft.'
+  inputs:
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+  expect:
+    no_warnings: true
+    results:
+      liquid_weight:
+        value: 61038.497
+        unit: kN
+        rel_tol: 0.001
+      impulsive_weight:
+        value: 27458.872
+        unit: kN
+        rel_tol: 0.002
+      convective_weight:
+        value: 31560.1324
+        unit: kN
+        rel_tol: 0.002
+      impulsive_arm:
+        value: 4.572
+        unit: m
+        rel_tol: 1.0e-06
+      convective_arm:
+        value: 7.0104
+        unit: m
+        rel_tol: 0.003
+- id: T-6003-V1
+  title: Wide tank, 30 m by 12 m
+  kind: hand_calculation
+  source: The formulas with cosh and sinh, D/H = 2.5.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    results:
+      liquid_weight:
+        value: 70705.5066
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_weight:
+        value: 31809.5474
+        unit: kN
+        rel_tol: 1.0e-06
+      convective_weight:
+        value: 36557.3818
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_arm:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      convective_arm:
+        value: 6.88686857
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_slab_arm:
+        value: 11.8348233
+        unit: m
+        rel_tol: 1.0e-06
+      convective_slab_arm:
+        value: 10.6139261
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_share:
+        value: 44.9887837
+        unit: percent
+        rel_tol: 1.0e-06
+      convective_share:
+        value: 51.7037266
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-6003-V2
+  title: Slim tank, 12 m by 15 m
+  kind: hand_calculation
+  source: The second set of formulas, D/H = 0.8.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      liquid_weight:
+        value: 16636.5898
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_weight:
+        value: 13735.1685
+        unit: kN
+        rel_tol: 1.0e-06
+      convective_weight:
+        value: 3060.49834
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_arm:
+        value: 6.372
+        unit: m
+        rel_tol: 1.0e-06
+      convective_arm:
+        value: 11.7961355
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_slab_arm:
+        value: 8.22
+        unit: m
+        rel_tol: 1.0e-06
+      convective_slab_arm:
+        value: 11.8585095
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_share:
+        value: 82.56
+        unit: percent
+        rel_tol: 1.0e-06
+      convective_share:
+        value: 18.396188
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-6003-B1
+  title: D/H = 4/3, where the formulas change
+  kind: boundary
+  source: The formula for wide tanks counts at the limit.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      liquid_weight:
+        value: 46212.7494
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_weight:
+        value: 32790.2732
+        unit: kN
+        rel_tol: 1.0e-06
+      convective_weight:
+        value: 14057.1196
+        unit: kN
+        rel_tol: 1.0e-06
+      impulsive_arm:
+        value: 5.625
+        unit: m
+        rel_tol: 1.0e-06
+      convective_arm:
+        value: 10.2037669
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_slab_arm:
+        value: 8.69430667
+        unit: m
+        rel_tol: 1.0e-06
+      convective_slab_arm:
+        value: 10.8576612
+        unit: m
+        rel_tol: 1.0e-06
+      impulsive_share:
+        value: 70.9550365
+        unit: percent
+        rel_tol: 1.0e-06
+      convective_share:
+        value: 30.4182716
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-6003-R1
+  title: No liquid
+  kind: reject
+  source: The level has to be above zero.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 0.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: out_of_scope

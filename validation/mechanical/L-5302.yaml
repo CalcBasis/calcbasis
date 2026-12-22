@@ -1,0 +1,134 @@
+calculation: mechanical/L-5302
+cases:
+- id: L-5302-V1
+  title: Pipe of 0.2 m
+  kind: hand_calculation
+  source: pi x 0.03 x 0.23 = 0.021677 m²
+  inputs:
+    shape: member
+    ice_thickness:
+      value: 30.0
+      unit: mm
+    size:
+      value: 0.2
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      ice_weight:
+        value: 1.14792469
+        unit: kN
+        rel_tol: 1.0e-06
+      ice_weight_per_length:
+        value: 0.191320782
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ice_area:
+        value: 21676.9893
+        unit: mm^2
+        rel_tol: 1.0e-06
+      iced_width:
+        value: 260.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5302-V2
+  title: Angle with its circumscribed circle
+  kind: hand_calculation
+  source: D_c = 0.1414 m, seen width 0.1 m
+  inputs:
+    shape: member
+    ice_thickness:
+      value: 25.0
+      unit: mm
+    size:
+      value: 0.1414
+      unit: m
+    projected_width:
+      value: 0.1
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      ice_weight_per_length:
+        value: 0.115347022
+        unit: kN/m
+        rel_tol: 1.0e-06
+      iced_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5302-V3
+  title: Sign of 12 m²
+  kind: hand_calculation
+  source: 0.8 pi x 0.03 x 12
+  inputs:
+    shape: vertical_plate
+    ice_thickness:
+      value: 30.0
+      unit: mm
+    plate_area:
+      value: 12.0
+      unit: m^2
+  expect:
+    warnings: *id001
+    results:
+      ice_weight:
+        value: 7.9855631
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5302-V4
+  title: Sphere of 3 m radius
+  kind: hand_calculation
+  source: pi x 0.03 x 9 pi
+  inputs:
+    shape: sphere_or_dome
+    ice_thickness:
+      value: 30.0
+      unit: mm
+    size:
+      value: 3.0
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      ice_weight:
+        value: 23.5194247
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5302-V5
+  title: Thin wire
+  kind: boundary
+  source: A wire of no thickness still holds pi t²
+  inputs:
+    shape: member
+    ice_thickness:
+      value: 20.0
+      unit: mm
+    size:
+      value: 0.0
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      ice_area:
+        value: 1256.63706
+        unit: mm^2
+        rel_tol: 1.0e-06
+      iced_width:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5302-V6
+  title: Plate without area
+  kind: reject
+  source: The plate needs an area
+  inputs:
+    shape: horizontal_plate
+    ice_thickness:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input

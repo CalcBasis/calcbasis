@@ -1,0 +1,253 @@
+calculation: mechanical/M-5602
+cases:
+- id: M-5602-V1
+  title: Suspension bush
+  kind: hand_calculation
+  source: Thin rubber rings in series; across the axis the least strain energy of a full set of displacement fields.
+  inputs:
+    inner_diameter:
+      value: 24
+      unit: mm
+    outer_diameter:
+      value: 44
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    torque:
+      value: 10
+      unit: N*m
+    axial_force:
+      value: 0.5
+      unit: kN
+    radial_force:
+      value: 1
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      torsional_stiffness:
+        value: 1.79835803
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      axial_stiffness:
+        value: 414.638784
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_short:
+        value: 977.853134
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_long:
+        value: 7764.86408
+        unit: N/mm
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 5.56062798
+        unit: deg
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 0.221048532
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_deflection:
+        value: 1.20586887
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.132629119
+        unit: MPa
+        rel_tol: 1.0e-06
+      radial_deflection_short:
+        value: 1.02264846
+        unit: mm
+        rel_tol: 1.0e-06
+      radial_deflection_long:
+        value: 0.128785255
+        unit: mm
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 0.833333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 32.2230839
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5602-V2
+  title: Thin rubber wall
+  kind: hand_calculation
+  source: The same fields; a thin wall is much stiffer across the axis.
+  inputs:
+    inner_diameter:
+      value: 50
+      unit: mm
+    outer_diameter:
+      value: 60
+      unit: mm
+    length:
+      value: 80
+      unit: mm
+    shear_modulus:
+      value: 1.1
+      unit: MPa
+    radial_force:
+      value: 3
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      torsional_stiffness:
+        value: 39.4784176
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      axial_stiffness:
+        value: 3032.66556
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_short:
+        value: 7535.31462
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_long:
+        value: 554670.865
+        unit: N/mm
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      radial_deflection_short:
+        value: 0.39812538
+        unit: mm
+        rel_tol: 1.0e-06
+      radial_deflection_long:
+        value: 0.00540861291
+        unit: mm
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5602-B1
+  title: Very small inner sleeve
+  kind: boundary
+  source: Outer sleeve a hundred times larger.
+  inputs:
+    inner_diameter:
+      value: 1
+      unit: mm
+    outer_diameter:
+      value: 100
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    shear_modulus:
+      value: 1
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsional_stiffness:
+        value: 0.00109673238
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      axial_stiffness:
+        value: 27.2875271
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_short:
+        value: 47.3617102
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_stiffness_long:
+        value: 69.709184
+        unit: N/mm
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 49.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5602-W1
+  title: Overloaded bush
+  kind: hand_calculation
+  source: Large shear and a large way across the axis.
+  inputs:
+    inner_diameter:
+      value: 24
+      unit: mm
+    outer_diameter:
+      value: 44
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    torque:
+      value: 30
+      unit: N*m
+    axial_force:
+      value: 0.5
+      unit: kN
+    radial_force:
+      value: 2
+      unit: kN
+  expect:
+    warnings:
+    - large_radial
+    - large_shear
+    results:
+      shear_strain:
+        value: 211.337021
+        unit: percent
+        rel_tol: 1.0e-06
+      radial_deflection_short:
+        value: 5.11324229
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5602-R1
+  title: Sleeves touch
+  kind: reject
+  source: There is no rubber.
+  inputs:
+    inner_diameter:
+      value: 44
+      unit: mm
+    outer_diameter:
+      value: 44
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+  expect_error: invalid_value
+- id: M-5602-R2
+  title: No length
+  kind: reject
+  source: The length has to be above zero.
+  inputs:
+    inner_diameter:
+      value: 24
+      unit: mm
+    outer_diameter:
+      value: 44
+      unit: mm
+    length:
+      value: 0
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+  expect_error: out_of_scope

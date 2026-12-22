@@ -1,0 +1,315 @@
+calculation: mechanical/M-2508
+cases:
+- id: M-2508-V1
+  title: Tapered ring over a 40 mm shaft
+  kind: hand_calculation
+  source: Strain of the outer fibre from arcs of equal length; the factor of the even ring from the integrated opening.
+  inputs:
+    free_diameter:
+      value: 36.5
+      unit: mm
+    fitting_diameter:
+      value: 40.0
+      unit: mm
+    groove_diameter:
+      value: 37.5
+      unit: mm
+    ring_width:
+      value: 5.0
+      unit: mm
+    ring_thickness:
+      value: 1.75
+      unit: mm
+    yield_strength:
+      value: 1500.0
+      unit: MPa
+  expect:
+    warnings:
+    - stays_deformed
+    results:
+      fitting_stress:
+        value: 1930.38822
+        unit: MPa
+        rel_tol: 1.0e-06
+      seated_stress:
+        value: 583.982991
+        unit: MPa
+        rel_tol: 1.0e-06
+      plier_force:
+        value: 339.174637
+        unit: N
+        rel_tol: 1.0e-06
+      gap_change:
+        value: 10.9955743
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 14.0757474
+        unit: N*m
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 20.75
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 128.692548
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 39.1694653
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2508-V2
+  title: Even ring
+  kind: hand_calculation
+  source: Strain of the outer fibre from arcs of equal length; the factor of the even ring from the integrated opening.
+  inputs:
+    free_diameter:
+      value: 92.0
+      unit: mm
+    fitting_diameter:
+      value: 100.0
+      unit: mm
+    groove_diameter:
+      value: 95.0
+      unit: mm
+    ring_width:
+      value: 4.0
+      unit: mm
+    ring_thickness:
+      value: 2.0
+      unit: mm
+    ring_shape: even
+    yield_strength:
+      value: 1400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      fitting_stress:
+        value: 880.34188
+        unit: MPa
+        rel_tol: 1.0e-06
+      seated_stress:
+        value: 346.801347
+        unit: MPa
+        rel_tol: 1.0e-06
+      plier_force:
+        value: 48.9078822
+        unit: N
+        rel_tol: 1.0e-06
+      gap_change:
+        value: 25.1327412
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 4.6951567
+        unit: N*m
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.8815629
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 105.380531
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2508-V3
+  title: Ring into a bore
+  kind: hand_calculation
+  source: Strain of the outer fibre from arcs of equal length; the factor of the even ring from the integrated opening.
+  inputs:
+    position: bore
+    free_diameter:
+      value: 65.6
+      unit: mm
+    fitting_diameter:
+      value: 62.0
+      unit: mm
+    groove_diameter:
+      value: 65.0
+      unit: mm
+    ring_width:
+      value: 6.0
+      unit: mm
+    ring_thickness:
+      value: 2.0
+      unit: mm
+    yield_strength:
+      value: 1500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      fitting_stress:
+        value: 1333.17354
+        unit: MPa
+        rel_tol: 1.0e-06
+      seated_stress:
+        value: 210.897509
+        unit: MPa
+        rel_tol: 1.0e-06
+      plier_force:
+        value: 268.424202
+        unit: N
+        rel_tol: 1.0e-06
+      gap_change:
+        value: 11.3097336
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 15.9980825
+        unit: N*m
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 29.8
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.8782359
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 61.5799004
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2508-B1
+  title: Exactly at the yield strength
+  kind: boundary
+  source: The limit diameter equals the shaft diameter.
+  inputs:
+    free_diameter:
+      value: 92.0
+      unit: mm
+    fitting_diameter:
+      value: 100.0
+      unit: mm
+    groove_diameter:
+      value: 95.0
+      unit: mm
+    ring_width:
+      value: 4.0
+      unit: mm
+    ring_thickness:
+      value: 2.0
+      unit: mm
+    yield_strength:
+      value: 660.256410257
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2508-W1
+  title: Ring opened too far
+  kind: hand_calculation
+  source: Strain of the outer fibre from arcs of equal length; the factor of the even ring from the integrated opening.
+  inputs:
+    free_diameter:
+      value: 18.5
+      unit: mm
+    fitting_diameter:
+      value: 21.0
+      unit: mm
+    groove_diameter:
+      value: 19.0
+      unit: mm
+    ring_width:
+      value: 2.7
+      unit: mm
+    ring_thickness:
+      value: 1.2
+      unit: mm
+    yield_strength:
+      value: 1200.0
+      unit: MPa
+  expect:
+    warnings:
+    - stays_deformed
+    results:
+      fitting_stress:
+        value: 2767.49463
+        unit: MPa
+        rel_tol: 1.0e-06
+      seated_stress:
+        value: 604.512651
+        unit: MPa
+        rel_tol: 1.0e-06
+      plier_force:
+        value: 190.330527
+        unit: N
+        rel_tol: 1.0e-06
+      gap_change:
+        value: 7.85398163
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 4.03500717
+        unit: N*m
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 10.6
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 230.624552
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_diameter:
+        value: 19.5161429
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2508-R1
+  title: Free ring larger than the groove
+  kind: reject
+  source: The ring does not hold on the shaft.
+  inputs:
+    free_diameter:
+      value: 38.0
+      unit: mm
+    fitting_diameter:
+      value: 40.0
+      unit: mm
+    groove_diameter:
+      value: 37.5
+      unit: mm
+    ring_width:
+      value: 5.0
+      unit: mm
+    ring_thickness:
+      value: 1.75
+      unit: mm
+  expect_error: invalid_value
+- id: M-2508-R2
+  title: Free ring too small for the bore
+  kind: reject
+  source: The ring does not hold in the bore.
+  inputs:
+    position: bore
+    free_diameter:
+      value: 63.0
+      unit: mm
+    fitting_diameter:
+      value: 62.0
+      unit: mm
+    groove_diameter:
+      value: 65.0
+      unit: mm
+    ring_width:
+      value: 6.0
+      unit: mm
+    ring_thickness:
+      value: 2.0
+      unit: mm
+  expect_error: invalid_value

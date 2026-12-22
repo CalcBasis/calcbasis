@@ -1,0 +1,97 @@
+calculation: mechanical/F-4503
+cases:
+- id: F-4503-V1
+  title: Two turns, turbulent
+  kind: hand_calculation
+  source: v = 8.661494 m/s, Re = 4042.03, f = 0.0396312. ρv²/2 = 0.3263434 bar; friction over 0.25 m and 2·1.1 plus 0.5
+    for the entry.
+  inputs:
+    flow: 80 L/min
+    bore: 14 mm
+    length: 0.25 m
+    turns: 2
+    other_k: 0.5
+    kinematic_viscosity: 30 mm**2/s
+    allowed_velocity: 6 m/s
+  expect:
+    warnings:
+    - passage_too_narrow
+    results:
+      velocity:
+        value: 8.6614935
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 4042.0303
+        unit: '1'
+        rel_tol: 1.0e-06
+      drilling_loss:
+        value: 0.230953203
+        unit: bar
+        rel_tol: 1.0e-06
+      turn_loss:
+        value: 0.717955465
+        unit: bar
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 1.11208036
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.148277382
+        unit: kW
+        rel_tol: 1.0e-06
+      least_bore:
+        value: 16.8208835
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4503-V2
+  title: Laminar flow, friction by Hagen-Poiseuille
+  kind: hand_calculation
+  source: 'Re = 424.41. Friction 128·μ·L·Q/(π·d⁴) with μ = 0.087 Pa·s: 0.2363133 bar.'
+  inputs:
+    flow: 20 L/min
+    bore: 10 mm
+    length: 0.2 m
+    kinematic_viscosity: 100 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      drilling_loss:
+        value: 0.23631326
+        unit: bar
+        rel_tol: 1.0e-06
+      turn_loss:
+        value: 0.0861905536
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4503-B1
+  title: Thick oil, no turn
+  kind: boundary
+  source: Without a turn only the friction of the straight hole is left.
+  inputs:
+    flow: 20 L/min
+    bore: 10 mm
+    length: 0.2 m
+    turns: 0
+    kinematic_viscosity: 400 mm**2/s
+  expect:
+    results:
+      turn_loss:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      total_loss:
+        value: 0.945253038
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4503-R1
+  title: Negative length
+  kind: reject
+  source: A length cannot be negative.
+  inputs:
+    flow: 20 L/min
+    bore: 10 mm
+    length: -0.2 m
+    kinematic_viscosity: 40 mm**2/s
+  expect_error: out_of_scope

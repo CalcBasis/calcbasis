@@ -1,0 +1,188 @@
+calculation: mechanical/L-2008
+cases:
+- id: L-2008-V1
+  title: 100 ft building in exposure B
+  kind: hand_calculation
+  source: Eq. 6-4 to 6-7 worked step by step in ft
+  inputs:
+    exposure: B
+    height:
+      value: 100.0
+      unit: ft
+    width:
+      value: 120.0
+      unit: ft
+    natural_frequency:
+      value: 1.5
+      unit: Hz
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      gust_factor:
+        value: 0.831021813
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.833671435
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.271549101
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_scale:
+        value: 119.044877
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 18.288
+        unit: m
+        rel_tol: 1.0e-06
+      simple_value:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2008-V2
+  title: Wide 60 ft building in exposure C
+  kind: hand_calculation
+  source: Eq. 6-4 to 6-7 worked step by step in ft
+  inputs:
+    exposure: C
+    height:
+      value: 60.0
+      unit: ft
+    width:
+      value: 200.0
+      unit: ft
+    natural_frequency:
+      value: 1.5
+      unit: Hz
+  expect:
+    warnings: *id001
+    results:
+      gust_factor:
+        value: 0.846839383
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.84133917
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.19712055
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_scale:
+        value: 155.075318
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 10.9728
+        unit: m
+        rel_tol: 1.0e-06
+      simple_value:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2008-V3
+  title: 160 ft tower in exposure D
+  kind: hand_calculation
+  source: Eq. 6-4 to 6-7 worked step by step in ft
+  inputs:
+    exposure: D
+    height:
+      value: 160.0
+      unit: ft
+    width:
+      value: 40.0
+      unit: ft
+    natural_frequency:
+      value: 1.5
+      unit: Hz
+  expect:
+    warnings: *id001
+    results:
+      gust_factor:
+        value: 0.880422024
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.885394701
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.125544698
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_scale:
+        value: 226.411239
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 29.2608
+        unit: m
+        rel_tol: 1.0e-06
+      simple_value:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2008-V4
+  title: Height at which 0.6 h equals z_min
+  kind: boundary
+  source: 'Exposure B: 0.6 x 50 = 30 ft'
+  inputs:
+    exposure: B
+    height:
+      value: 50.0
+      unit: ft
+    width:
+      value: 60.0
+      unit: ft
+  expect:
+    warnings: *id001
+    results:
+      gust_factor:
+        value: 0.846971976
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 9.144
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2008-V5
+  title: Slender building with a low frequency
+  kind: hand_calculation
+  source: 0.4 Hz is flexible; the rigid formula is shown with a warning
+  inputs:
+    exposure: D
+    height:
+      value: 160.0
+      unit: ft
+    width:
+      value: 40.0
+      unit: ft
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+  expect:
+    warnings:
+    - flexible
+    results:
+      equivalent_height:
+        value: 29.2608
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2008-V6
+  title: Zero width
+  kind: reject
+  source: The width is positive
+  inputs:
+    exposure: B
+    height:
+      value: 50.0
+      unit: ft
+    width:
+      value: 0.0
+      unit: ft
+  expect_error: out_of_scope

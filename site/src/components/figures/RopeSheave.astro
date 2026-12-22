@@ -1,0 +1,19 @@
+---
+/** Rope in the groove of a sheave and around it. Slots: d, D, F, w, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const gx = 104, gy = 112, r = 44; const ray = (a: number, q: number) => [gx + q * Math.sin((a * Math.PI) / 180), gy + q * Math.cos((a * Math.PI) / 180)];
+const press = [-60, -40, -20, 0, 20, 40, 60].map((a) => [ray(a, r + 4 + 34 * Math.cos((a * Math.PI) / 180)), ray(a, r + 3)]);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Left: section of the groove with the rope; the groove holds the rope over an angle and presses on it. Right: the rope runs around the sheave and is pulled at both ends.">
+  <Defs />
+  <path d="M30 84 L58.5 118 A46 46 0 0 0 149.5 118 L178 84 V214 H30 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx={gx} cy={gy} r={r} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#e6b8a5" stroke="#14232b" stroke-width="1">{[0, 60, 120, 180, 240, 300].map((a) => <circle cx={gx + 28 * Math.cos((a * Math.PI) / 180)} cy={gy + 28 * Math.sin((a * Math.PI) / 180)} r="13.5" />)}<circle cx={gx} cy={gy} r="13.5" /></g>
+  <g stroke="#b93a0a" stroke-width="1.8">{press.map(([a, b]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} marker-end="url(#af)" />)}</g>
+  <circle cx="322" cy="112" r="66" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx="322" cy="112" r="10" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><path d="M250 206 V112 A72 72 0 0 1 394 112 V206" fill="none" stroke="#14232b" stroke-width="13" /><path d="M250 207 V112 A72 72 0 0 1 394 112 V207" fill="none" stroke="#e6b8a5" stroke-width="10" />
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1="250" y1="210" x2="250" y2="248" marker-end="url(#af)" /><line x1="394" y1="210" x2="394" y2="248" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${gx} ${gy} L${ray(-65, 96).join(" ")} M${gx} ${gy} L${ray(65, 96).join(" ")}`} stroke-dasharray="4 4" /><path d={`M${ray(-65, 90).join(" ")} A90 90 0 0 0 ${ray(65, 90).join(" ")}`} marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 68 V24 M148 68 V24" stroke-dasharray="2 4" /><path d="M60 112 V70 M148 112 V70" stroke-dasharray="2 4" /><line x1="60" y1="32" x2="148" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="146" x2="394" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="104" y="27" anchor="middle" /><Sym s={l.D} x="322" y="141" anchor="middle" /><Sym s={l.w} x="128" y="205" anchor="middle" /></g><g class="sym load halo"><Sym s={l.F} x="260" y="236" /><Sym s={l.F} x="384" y="236" anchor="end" /><Sym s={l.p} x="42" y="196" anchor="middle" /></g>
+</svg>

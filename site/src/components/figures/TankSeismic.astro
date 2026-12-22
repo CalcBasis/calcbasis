@@ -1,0 +1,30 @@
+---
+/** Impulsive and convective part of the liquid in an earthquake. Slots: D, H, Wi, Wc, Xi, Xc, Ws, Wr, V, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Model of a tank in an earthquake. A lower part of the liquid is fixed to the shell, an upper part is held by springs and sloshes. Both act at their own height.">
+  <Defs />
+  <rect x="120" y="76" width="200" height="154" fill="#e6f0f5" />
+  <path d="M120 76 H320" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M120 50 V230 H320 V50" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.Wr && <path d="M120 50 L220 30 L320 50" fill="none" stroke="#14232b" stroke-width="2.5" />}
+  <line x1="50" y1="232" x2="410" y2="232" stroke="#3a4a52" stroke-width="1" />
+  <rect x="174" y="150" width="92" height="44" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M121 172 H174 M266 172 H319" stroke="#14232b" stroke-width="4" />
+  <rect x="180" y="92" width="80" height="38" fill="#a9c8d8" stroke="#14232b" stroke-width="1.5" />
+  <path d="M121 111 h10 l4 -7 l7 14 l7 -14 l7 14 l7 -14 l4 7 h13 M260 111 h13 l4 -7 l7 14 l7 -14 l7 14 l7 -14 l4 7 h10" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M116 76 H44" />
+    <line x1="54" y1="78" x2="54" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" />
+    {l.Xi && <><path d="M116 172 H76" /><line x1="90" y1="174" x2="90" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Xc && <><path d="M324 111 H396" /><line x1="386" y1="113" x2="386" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    <path d="M120 236 V268 M320 236 V268" /><line x1="122" y1="260" x2="318" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  {l.V && <line x1="346" y1="246" x2="408" y2="246" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  {l.M && <path d="M340 222 A26 26 0 0 0 340 178" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-start="url(#af)" />}
+  <g class="sym"><Sym s={l.Wi} x={210} y={178} /><Sym s={l.Wc} x={210} y={116} /><Sym s={l.H} x={34} y={158} /><Sym s={l.Xi} x={64} y={206} /><Sym s={l.Xc} x={392} y={176} /><Sym s={l.D} x={214} y={280} /><Sym s={l.Ws} x={328} y={70} /><Sym s={l.Wr} x={210} y={24} /></g>
+  <g class="sym load"><Sym s={l.V} x={372} y={266} /><Sym s={l.M} x={358} y={204} /></g>
+</svg>

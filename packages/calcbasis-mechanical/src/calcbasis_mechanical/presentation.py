@@ -17,6 +17,7 @@ from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
+from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
 
 GROUPS = {
@@ -2573,6 +2574,104 @@ PIPING = {
         "slug": "g-9412-plate-panel-pressure",
         "guidance": (
             "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6402": {
+        "group": "steel-joints",
+        "slug": "g-6402-aisc-hss-truss-connections",
+        "guidance": (
+            "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6403": {
+        "group": "steel-joints",
+        "slug": "g-6403-aisc-hss-moment-connections",
+        "guidance": (
+            "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7603": {
+        "group": "steel-composite",
+        "slug": "g-7603-aisc-filled-beam-column",
+        "guidance": (
+            "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4005": {
+        "group": "steel-combined",
+        "slug": "g-4005-aisc-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4209": {
+        "group": "steel-combined",
+        "slug": "g-4209-gb-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4110": {
+        "group": "steel-combined",
+        "slug": "g-4110-en-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel column that carries compression and bending, to EN 1993-1-1. Give the section dimensions, steel, buckling lengths and design loads; it finds the section class, the buckling resistances and the cross-section and member interaction ratios with annex B. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-5402": {
+        "group": "steel-plates",
+        "slug": "g-5402-aisc-plate-girder-check",
+        "guidance": (
+            "Use this for a complete check of a welded steel plate girder to AISC 360-16. Give the web and flange plates, steel, unbraced length, moment and shear; it checks bending with a slender web, shear with or without tension field action, and, when their sizes are given, the intermediate stiffeners, the web-to-flange welds and the bearing stiffeners. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7517": {
+        "group": "steel-composite",
+        "slug": "g-7517-aisc-composite-beam-check",
+        "guidance": (
+            "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-2407": {
+        "group": "steel-columns",
+        "slug": "g-2407-gb-lattice-column-check",
+        "guidance": (
+            "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7607": {
+        "group": "steel-composite",
+        "slug": "g-7607-gb-encased-steel-member",
+        "guidance": (
+            "Use this for a concrete beam or column with a steel section inside, to the Chinese code JGJ 138-2016. Give the concrete, the steel section, the bars and the forces: it finds the bending resistance of a beam, or the axial resistance of a column at your eccentricity, and the shear resistance with its upper limit. Cross-shaped steel sections in columns are covered. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6106": {
+        "group": "steel-joints",
+        "slug": "g-6106-gb-rigid-beam-column",
+        "guidance": (
+            "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9401": {
+        "group": "steel-systems",
+        "slug": "g-9401-gb-steel-stack",
+        "guidance": (
+            "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9506": {
+        "group": "steel-systems",
+        "slug": "g-9506-gb-suspension-cable",
+        "guidance": (
+            "Use this for a shallow single cable or tie rod of a roof to the Chinese specification JGJ 257-2012. Give the initial load and tension, then the design and service loads, with an extra load on one half if needed, support movement and temperature: it finds the new tension, checks strength and deflection, and gives the node design force and the natural frequencies. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9402": {
+        "group": "steel-systems",
+        "slug": "g-9402-gb-lattice-tower-panel",
+        "guidance": (
+            "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service."
         ),
     },
     "mechanical/V-6602": {
@@ -5828,11 +5927,14 @@ SYMBOLS.update({k: v for k, v in MACHINE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(PROCESS)
 GROUPS.update(PROCESS_GROUPS)
 SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(TANKS)
+GROUPS.update(TANK_GROUPS)
 GROUPS.update(STEEL_GROUPS)
 SYMBOLS.update(STEEL_SYMBOLS)
 SYMBOLS.update(VESSEL_SYMBOLS)
 GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
+SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

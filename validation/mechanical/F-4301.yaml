@@ -1,0 +1,123 @@
+calculation: mechanical/F-4301
+cases:
+- id: F-4301-V1
+  title: Rod going in, area ratio 2
+  kind: hand_calculation
+  source: '60 L/min from the pump, 120 L/min back: 4 bar and 5·4 = 20 bar. The return loss acts on the double area: 4 +
+    2·20 = 44 bar, 4.4 kW. For 10 bar: 60·√(10/44) L/min.'
+  inputs:
+    pump_flow: 60 L/min
+    area_ratio: 2
+    curve_flow: 60 L/min
+    inlet_drop: 4 bar
+    return_drop: 5 bar
+    allowed_loss: 10 bar
+    flow_limit: 80 L/min
+  expect:
+    warnings:
+    - above_flow_limit
+    - valve_too_small
+    results:
+      return_flow:
+        value: 120.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      inlet_loss:
+        value: 4.0
+        unit: bar
+        rel_tol: 1.0e-06
+      return_loss:
+        value: 20.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_at_pump:
+        value: 44.0
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 4.4
+        unit: kW
+        rel_tol: 1.0e-06
+      use_of_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_pump_flow:
+        value: 28.6038777
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_curve_flow:
+        value: 125.857062
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4301-V2
+  title: Rod going out, energy balance
+  kind: hand_calculation
+  source: '30 L/min return: 5/4 = 1.25 bar. Heat 60·4/600 + 30·1.25/600 = 0.4625 kW must equal 60·Δp/600, so Δp = 4.625
+    bar.'
+  inputs:
+    pump_flow: 60 L/min
+    area_ratio: 2
+    direction: extending
+    curve_flow: 60 L/min
+    inlet_drop: 4 bar
+    return_drop: 5 bar
+  expect:
+    no_warnings: true
+    results:
+      return_flow:
+        value: 30.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      return_loss:
+        value: 1.25
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.4625
+        unit: kW
+        rel_tol: 1.0e-06
+      pressure_at_pump:
+        value: 4.625
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_port_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4301-B1
+  title: Double rod cylinder
+  kind: boundary
+  source: 'With equal areas both flows are the same: 4 + 5 = 9 bar at the point of the curve, just the accepted loss.'
+  inputs:
+    pump_flow: 60 L/min
+    area_ratio: 1
+    curve_flow: 60 L/min
+    inlet_drop: 4 bar
+    return_drop: 5 bar
+    allowed_loss: 9 bar
+  expect:
+    results:
+      pressure_at_pump:
+        value: 9.0
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_pump_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_curve_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4301-R1
+  title: Area ratio below 1
+  kind: reject
+  source: The piston area cannot be smaller than the ring area.
+  inputs:
+    pump_flow: 60 L/min
+    area_ratio: 0.8
+    curve_flow: 60 L/min
+    inlet_drop: 4 bar
+    return_drop: 5 bar
+  expect_error: out_of_scope

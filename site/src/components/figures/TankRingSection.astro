@@ -1,0 +1,24 @@
+---
+/** Section of a ring with its strip of shell. Slots: t, b, h, tr, hs (strip), xc (centroid). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through a tank shell with an angle welded to its outside. The hatched strip of shell and the angle count together.">
+  <Defs />
+  <rect x="130" y="16" width="16" height="250" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="130" y="52" width="16" height="166" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M146 126 H300 V212 H286 V140 H146 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M206 34 V244" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="8 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M126 52 H70 M126 218 H70" /><line x1="78" y1="54" x2="78" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M146 122 V92 M300 122 V92" /><line x1="148" y1="98" x2="298" y2="98" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M304 126 H344 M304 212 H344" /><line x1="336" y1="128" x2="336" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="106" y1="32" x2="128" y2="32" marker-end="url(#ah)" /><line x1="172" y1="32" x2="148" y2="32" marker-end="url(#ah)" />
+    <path d="M252 170 L244 142" marker-end="url(#ah)" />
+    <line x1="132" y1="240" x2="204" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.hs} x={48} y={140} /><Sym s={l.b} x={228} y={90} /><Sym s={l.h} x={344} y={174} /><Sym s={l.t} x={176} y={30} /><Sym s={l.tr} x={246} y={186} /><Sym s={l.xc} x={162} y={258} /></g>
+  <g class="note"><text x="214" y="48">centroid</text></g>
+</svg>

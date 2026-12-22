@@ -1,0 +1,111 @@
+calculation: mechanical/L-6201
+cases:
+- id: L-6201-V1
+  title: Column of a braced frame
+  kind: hand_calculation
+  source: 1.2 x 300 = 360; 0.2 x 0.6 x 500 = 60
+  inputs:
+    horizontal_effect: &id001
+      value: 300.0
+      unit: kN
+    dead_effect: &id002
+      value: 500.0
+      unit: kN
+    s_ds: 0.6
+    redundancy_factor: 1.2
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      effect_adding:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      effect_counteracting:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_effect_design:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_effect:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6201-V2
+  title: With overstrength
+  kind: hand_calculation
+  source: 2 x 300 ± 60
+  inputs:
+    horizontal_effect: *id001
+    dead_effect: *id002
+    s_ds: 0.6
+    redundancy_factor: 1.2
+    overstrength_factor: 2.0
+  expect:
+    warnings: *id003
+    results:
+      special_horizontal:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      special_adding:
+        value: 660.0
+        unit: kN
+        rel_tol: 1.0e-06
+      special_counteracting:
+        value: 540.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6201-V3
+  title: Overstrength limited by the brace capacity
+  kind: hand_calculation
+  source: 450 kN < 600 kN
+  inputs:
+    horizontal_effect: *id001
+    dead_effect: *id002
+    s_ds: 0.6
+    redundancy_factor: 1.2
+    overstrength_factor: 2.0
+    capacity_limit:
+      value: 450.0
+      unit: kN
+  expect:
+    warnings: *id003
+    results:
+      special_adding:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6201-V4
+  title: S_DS of exactly 0.125
+  kind: boundary
+  source: The vertical part may be left out; it is kept here
+  inputs:
+    horizontal_effect: *id001
+    dead_effect: *id002
+    s_ds: 0.125
+    redundancy_factor: 1.0
+  expect:
+    warnings:
+    - vertical_optional
+    results:
+      vertical_effect:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-06
+      effect_adding:
+        value: 312.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6201-V5
+  title: Reliability factor below 1
+  kind: reject
+  source: ρ lies between 1.0 and 1.5
+  inputs:
+    horizontal_effect: *id001
+    dead_effect: *id002
+    s_ds: 0.6
+    redundancy_factor: 0.8
+  expect_error: out_of_scope

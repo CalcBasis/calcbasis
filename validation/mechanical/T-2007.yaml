@@ -1,0 +1,254 @@
+calculation: mechanical/T-2007
+cases:
+- id: T-2007-V1
+  title: Asphalt tank at 200 °C
+  kind: hand_calculation
+  source: S_T = 2/3·250·0.85 = 141.67 MPa; t_d = 4.9·20·11.7·1.05/141.67 + 1.5.
+  inputs:
+    design_temperature:
+      value: 200.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.85
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.05
+    corrosion_allowance:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 141.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 9.99832941
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 9.99832941
+        unit: mm
+        rel_tol: 1.0e-06
+      cold_thickness:
+        value: 9.0245625
+        unit: mm
+        rel_tol: 1.0e-06
+      hot_yield:
+        value: 212.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      small_tank_stress:
+        value: 123.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      test_thickness:
+        value: 6.70526316
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2007-V2
+  title: The table value stays lower
+  kind: hand_calculation
+  source: 2/3·345·0.88 = 202.4 MPa is above 180 MPa.
+  inputs:
+    design_temperature:
+      value: 120.0
+      unit: degC
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    reduction_factor: 0.88
+    design_stress:
+      value: 180.0
+      unit: MPa
+    test_stress:
+      value: 193.0
+      unit: MPa
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      allowable_stress:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_stress_limit:
+        value: 202.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2007-V3
+  title: Wide tank
+  kind: hand_calculation
+  source: 40 m tank at 150 °C.
+  inputs:
+    design_temperature:
+      value: 150.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.88
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    warnings:
+    - annular_plates
+    results:
+      allowable_stress:
+        value: 146.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 15.6354545
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2007-B1
+  title: Exactly 93 °C
+  kind: boundary
+  source: No reduction, the factor is not used.
+  inputs:
+    design_temperature:
+      value: 93.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.91
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    warnings:
+    - not_hot
+    results:
+      allowable_stress:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      small_tank_stress:
+        value: 145.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2007-B2
+  title: Exactly 260 °C
+  kind: boundary
+  source: The end of Appendix M.
+  inputs:
+    design_temperature:
+      value: 260.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.8
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 133.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-2007-R1
+  title: 280 °C
+  kind: reject
+  source: Outside Appendix M.
+  inputs:
+    design_temperature:
+      value: 280.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.78
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: out_of_scope
+- id: T-2007-R2
+  title: Tank of 70 m
+  kind: reject
+  source: The 1-foot method ends at 61 m.
+  inputs:
+    design_temperature:
+      value: 150.0
+      unit: degC
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    reduction_factor: 0.88
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    diameter:
+      value: 70.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: out_of_scope

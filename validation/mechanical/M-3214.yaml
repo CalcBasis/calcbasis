@@ -1,0 +1,307 @@
+calculation: mechanical/M-3214
+cases:
+- id: M-3214-V1
+  title: Spindle with two equal bearings
+  kind: hand_calculation
+  source: Force of the second bearing searched until both shifts agree.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0.6
+      unit: kN
+    axial_force:
+      value: 0.9
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shaft_shift:
+        value: 3.17258473
+        unit: um
+        rel_tol: 1.0e-06
+      bearing_a_load:
+        value: 1.10853109
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.208531092
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_off_force:
+        value: 1.69705627
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_preload:
+        value: 0.318198052
+        unit: kN
+        rel_tol: 1.0e-06
+      preloaded_stiffness:
+        value: 286.899834
+        unit: N/um
+        rel_tol: 1.0e-05
+      preload_offset:
+        value: 12.5479333
+        unit: um
+        rel_tol: 1.0e-06
+      shift_without_preload:
+        value: 8.22122205
+        unit: um
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.385901842
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3214-V2
+  title: Different bearings
+  kind: hand_calculation
+  source: The second bearing is smaller and softer.
+  inputs:
+    reference_load:
+      value: 3
+      unit: kN
+    reference_deflection:
+      value: 12
+      unit: um
+    preload:
+      value: 0.8
+      unit: kN
+    axial_force:
+      value: 1.2
+      unit: kN
+    reference_load_b:
+      value: 1
+      unit: kN
+    reference_deflection_b:
+      value: 10
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      shaft_shift:
+        value: 2.99225357
+        unit: um
+        rel_tol: 1.0e-06
+      bearing_a_load:
+        value: 1.62192958
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.421929585
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_off_force:
+        value: 3.61530991
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_preload:
+        value: 0.265537402
+        unit: kN
+        rel_tol: 1.0e-06
+      preloaded_stiffness:
+        value: 380.620007
+        unit: N/um
+        rel_tol: 1.0e-05
+      preload_offset:
+        value: 13.5893108
+        unit: um
+        rel_tol: 1.0e-06
+      shift_without_preload:
+        value: 6.51460228
+        unit: um
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.459314851
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3214-V3
+  title: Taper roller bearings
+  kind: hand_calculation
+  source: Linear bearings share the outside force in the ratio of their stiffness.
+  inputs:
+    reference_load:
+      value: 5
+      unit: kN
+    reference_deflection:
+      value: 10
+      unit: um
+    preload:
+      value: 2
+      unit: kN
+    axial_force:
+      value: 3
+      unit: kN
+    bearing_type: roller
+  expect:
+    no_warnings: true
+    results:
+      shaft_shift:
+        value: 3.0
+        unit: um
+        rel_tol: 1.0e-06
+      bearing_a_load:
+        value: 3.5
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_off_force:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      preloaded_stiffness:
+        value: 1000.0
+        unit: N/um
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3214-V4
+  title: Spring preload
+  kind: hand_calculation
+  source: The spring keeps 0.6 kN on the second bearing.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0.6
+      unit: kN
+    axial_force:
+      value: 0.9
+      unit: kN
+    preload_type: spring
+  expect:
+    no_warnings: true
+    results:
+      shaft_shift:
+        value: 5.28277873
+        unit: um
+        rel_tol: 1.0e-06
+      bearing_a_load:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.6
+        unit: kN
+        rel_tol: 1.0e-06
+      preloaded_stiffness:
+        value: 143.449918
+        unit: N/um
+        rel_tol: 1.0e-06
+- id: M-3214-B1
+  title: No outside force
+  kind: boundary
+  source: Both bearings carry the preload and nothing moves.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0.6
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shaft_shift:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      bearing_a_load:
+        value: 0.6
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.6
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_off_force:
+        value: 1.69705627
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3214-W1
+  title: Second bearing lifted off
+  kind: hand_calculation
+  source: 2 kN are above 2.83 times 0.6 kN; the first bearing carries everything.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0.6
+      unit: kN
+    axial_force:
+      value: 2
+      unit: kN
+  expect:
+    warnings:
+    - bearing_unloaded
+    results:
+      bearing_a_load:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_b_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shaft_shift:
+        value: 7.72603335
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3214-R1
+  title: Half of the data of bearing B
+  kind: reject
+  source: Load and deflection belong together.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0.6
+      unit: kN
+    axial_force:
+      value: 0.9
+      unit: kN
+    reference_load_b:
+      value: 1
+      unit: kN
+  expect_error: missing_input
+- id: M-3214-R2
+  title: No preload
+  kind: reject
+  source: The preload has to be above zero.
+  inputs:
+    reference_load:
+      value: 2
+      unit: kN
+    reference_deflection:
+      value: 14
+      unit: um
+    preload:
+      value: 0
+      unit: kN
+    axial_force:
+      value: 0.9
+      unit: kN
+  expect_error: out_of_scope

@@ -1,0 +1,278 @@
+calculation: mechanical/M-1016
+cases:
+- id: M-1016-V1
+  title: M8 through holes
+  kind: hand_calculation
+  source: Largest zone for which hole and screw still pass at every angle.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    hole_diameter:
+      value: 9
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_tolerance:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_used:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_hole:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_clearance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      coordinate_tolerance:
+        value: 0.353553391
+        unit: mm
+        rel_tol: 1.0e-06
+      virtual_size:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1016-V2
+  title: Tapped holes with their own tolerance
+  kind: hand_calculation
+  source: Screw and hole axis lean to opposite sides.
+  inputs:
+    fastener_diameter:
+      value: 12
+      unit: mm
+    joint: fixed
+    hole_diameter:
+      value: 13.5
+      unit: mm
+    second_tolerance:
+      value: 0.5
+      unit: mm
+    position_tolerance:
+      value: 0.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_tolerance:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_hole:
+        value: 13.3
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_clearance:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1016-V3
+  title: Clearance shared by both parts
+  kind: hand_calculation
+  source: Both position zones have the same size.
+  inputs:
+    fastener_diameter:
+      value: 10
+      unit: mm
+    joint: fixed
+    hole_diameter:
+      value: 11
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_tolerance:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_hole:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1016-V4
+  title: Hole for a given tolerance
+  kind: hand_calculation
+  source: Smallest hole searched until the screw just passes.
+  inputs:
+    fastener_diameter:
+      value: 16
+      unit: mm
+    joint: floating
+    position_tolerance:
+      value: 0.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_hole:
+        value: 16.6
+        unit: mm
+        rel_tol: 1.0e-06
+      coordinate_tolerance:
+        value: 0.212132034
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1016-V5
+  title: Measured hole with extra tolerance
+  kind: hand_calculation
+  source: The hole is 0.2 mm larger than its smallest size.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    hole_diameter:
+      value: 9
+      unit: mm
+    position_tolerance:
+      value: 1
+      unit: mm
+    offset_x:
+      value: 0.3
+      unit: mm
+    offset_y:
+      value: -0.4
+      unit: mm
+    actual_hole:
+      value: 9.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      position_error:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bonus_tolerance:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_error:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1016-B1
+  title: Hole exactly on its zone
+  kind: boundary
+  source: The axis lies on the edge of the zone.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    position_tolerance:
+      value: 0.5
+      unit: mm
+    offset_x:
+      value: 0.15
+      unit: mm
+    offset_y:
+      value: 0.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bonus_tolerance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-1016-W1
+  title: Too much tolerance and a hole out of place
+  kind: hand_calculation
+  source: The screw does not pass at the worst places.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    hole_diameter:
+      value: 8.4
+      unit: mm
+    position_tolerance:
+      value: 0.6
+      unit: mm
+    offset_x:
+      value: 0.4
+      unit: mm
+  expect:
+    warnings:
+    - may_not_fit
+    - out_of_position
+    results:
+      worst_clearance:
+        value: -0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      position_error:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1016-R1
+  title: Hole as large as the screw
+  kind: reject
+  source: There is no clearance.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    hole_diameter:
+      value: 8
+      unit: mm
+  expect_error: invalid_value
+- id: M-1016-R2
+  title: Neither hole nor tolerance
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+  expect_error: missing_input
+- id: M-1016-R3
+  title: Second tolerance for through holes
+  kind: reject
+  source: It belongs to a fixed screw.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: floating
+    hole_diameter:
+      value: 9
+      unit: mm
+    second_tolerance:
+      value: 0.2
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-1016-R4
+  title: Thread tolerance uses up the clearance
+  kind: reject
+  source: 1 mm of clearance and 1.2 mm for the thread.
+  inputs:
+    fastener_diameter:
+      value: 8
+      unit: mm
+    joint: fixed
+    hole_diameter:
+      value: 9
+      unit: mm
+    second_tolerance:
+      value: 1.2
+      unit: mm
+  expect_error: invalid_value

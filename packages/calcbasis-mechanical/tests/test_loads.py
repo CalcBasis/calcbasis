@@ -587,3 +587,377 @@ def test_hard_impact_force_matches_a_mass_on_a_spring():
         },
     )["results"]
     assert abs(result["dynamic_force"]["value"] * 1000.0 / peak - 1.0) < 1e-3
+
+
+def test_strip_surcharge_force_and_moment_are_the_integral_of_the_pressure():
+    common = {"load": "strip", "surcharge": "15 kPa", "wall_height": "4 m", "strip_distance": "0.8 m"}
+    total = _run("L-1302", **common, strip_width="1.7 m")
+    n = 200
+    force = first = peak = 0.0
+    for i in range(n):
+        z = (i + 0.5) * 4.0 / n
+        p = _run("L-1302", **common, strip_width="1.7 m", depth=f"{z} m")["pressure_at_depth"]
+        force += p * 4.0 / n
+        first += p * z * 4.0 / n
+        peak = max(peak, p)
+    assert total["wall_force"] == pytest.approx(force, rel=1e-3)
+    assert total["force_depth"] == pytest.approx(first / force, rel=1e-3)
+    assert total["largest_pressure"] == pytest.approx(peak, rel=1e-3)
+    assert total["largest_pressure"] >= peak
+
+
+def test_line_load_limit_of_the_strip_is_the_doubled_flamant_solution():
+    narrow = _run(
+        "L-1302",
+        load="strip",
+        surcharge="1000 kPa",
+        wall_height="5 m",
+        strip_distance="1.999 m",
+        strip_width="0.002 m",
+        depth="1.5 m",
+    )
+    line = 2.0 * 2.0 * 2.0 * 2.0**2 * 1.5 / (math.pi * (2.0**2 + 1.5**2) ** 2)
+    assert narrow["pressure_at_depth"] == pytest.approx(line, rel=1e-5)
+
+
+def test_mononobe_okabe_is_the_largest_wedge_force():
+    phi, delta, theta, beta = (math.radians(a) for a in (33.0, 15.0, 8.0, 6.0))
+    kh, kv, gamma, height = 0.18, 0.06, 18.5, 5.0
+    psi = math.atan2(kh, 1.0 - kv)
+    best = 0.0
+    for i in range(1, 9000):
+        rho = math.radians(90.0 * i / 9000)  # slip plane from the horizontal, through the foot
+        if rho <= max(phi - psi, beta):
+            continue
+        # wall top at x = -H tan θ, plane x = z/tan ρ, ground z = H + (x - x_top) tan β
+        top = (-height * math.tan(theta), height)
+        s = (height - top[0] * math.tan(beta)) / (math.sin(rho) - math.cos(rho) * math.tan(beta))
+        if s <= 0.0:
+            continue
+        end = (s * math.cos(rho), s * math.sin(rho))
+        area = 0.5 * abs(top[0] * end[1] - top[1] * end[0])
+        weight = gamma * area * (1.0 - kv) / math.cos(psi)
+        push = math.sin(rho - phi + psi) / math.cos(rho - phi - delta - theta)
+        best = max(best, weight * push)
+    result = _run(
+        "L-1309",
+        wall_height="5 m",
+        unit_weight="18.5 kN/m^3",
+        friction_angle="33 deg",
+        wall_friction="15 deg",
+        wall_batter="8 deg",
+        backfill_slope="6 deg",
+        horizontal_coefficient=kh,
+        vertical_coefficient=kv,
+    )
+    assert result["seismic_force"] == pytest.approx(best, rel=1e-5)
+
+
+@pytest.mark.parametrize("height", [4.5, 7.0, 12.0])
+def test_silo_wall_friction_and_vertical_pressure_carry_the_weight(height):
+    r = _run(
+        "L-1304",
+        diameter="5 m",
+        solid_height=f"{height} m",
+        unit_weight="9 kN/m^3",
+        wall_friction=0.4,
+        lateral_pressure_ratio=0.5,
+        repose_angle="30 deg",
+    )
+    area, perimeter = math.pi * 25.0 / 4.0, math.pi * 5.0
+    carried = r["vertical_pressure_filling"] * area + r["wall_force_filling"] * perimeter
+    assert carried == pytest.approx(9.0 * area * height)
+
+
+def test_topographic_step_rule_gives_the_table_of_the_commentary():
+    table = {"soil": (4.0, 10.0, 20.0, 30.0), "rock": (10.0, 30.0, 50.0, 70.0)}
+    rows = {0.2: (0.0, 0.1, 0.2, 0.3), 0.4: (0.1, 0.2, 0.3, 0.4), 0.8: (0.2, 0.3, 0.4, 0.5), 1.2: (0.3, 0.4, 0.5, 0.6)}
+    for ground, heights in table.items():
+        for slope, increases in rows.items():
+            for height, increase in zip(heights, increases, strict=True):
+                r = _run(
+                    "L-8009",
+                    ground=ground,
+                    terrain_height=f"{height} m",
+                    slope_run=f"{height / slope} m",
+                    edge_distance="0 m",
+                )
+                assert r["increase"] == pytest.approx(increase)
+
+
+def test_piston_force_matches_the_exact_slider_crank_motion():
+    radius, rod, mass, omega = 0.1, 0.45, 50.0, 2.0 * math.pi * 10.0
+
+    def position(t):
+        return radius * math.cos(omega * t) + math.sqrt(rod**2 - (radius * math.sin(omega * t)) ** 2)
+
+    dt = 1e-5
+    exact = [
+        -mass * (position(t + dt) - 2.0 * position(t) + position(t - dt)) / dt**2 / 1000.0
+        for t in (i * 0.1 / 40 for i in range(40))
+    ]
+    r = _run(
+        "L-9011",
+        machine="reciprocating",
+        speed="600 rpm",
+        reciprocating_mass="50 kg",
+        crank_radius="100 mm",
+        rod_length="450 mm",
+    )
+    assert r["dynamic_force"] == pytest.approx(max(exact), rel=1e-4)
+    for i, force in enumerate(exact):
+        angle = 2.0 * math.pi * i / 40
+        series = r["primary_force"] * math.cos(angle) + r["secondary_force"] * math.cos(2.0 * angle)
+        assert series == pytest.approx(force, abs=0.01 * r["primary_force"])
+
+
+def test_hong_kong_pressure_and_size_factor_match_the_tables_of_the_code():
+    from calcbasis_mechanical.loads.l4307_hk_along_wind_load import reference_pressure, size_factor
+
+    table = {5: 1.77, 10: 1.98, 20: 2.21, 30: 2.36, 50: 2.56, 75: 2.73, 100: 2.86, 150: 3.05, 200: 3.20, 400: 3.57}
+    for height, pressure in table.items():
+        assert reference_pressure(height) == pytest.approx(pressure, abs=0.0055)
+    # Appendix C1: the corner and edge zone lines meet the overall curve at a half-perimeter of 15 m.
+    assert size_factor(15.0) == pytest.approx(1.3 - math.log(15.0) / 9.0, abs=0.01)
+    assert size_factor(15.0) == pytest.approx(1.5 - math.log(15.0) / 5.4, abs=0.01)
+
+
+def test_sheltered_hong_kong_base_shear_is_the_sum_of_the_line_loads():
+    building = dict(
+        building_height="120 m",
+        breadth="30 m",
+        depth="25 m",
+        height_reduction="35 m",
+        natural_frequency="0.4 Hz",
+        damping_ratio=0.02,
+    )
+    n = 240
+    step = 120.0 / n
+    loads = [
+        (z, _run("L-4307", **building, check_height=f"{z} m")["line_load"])
+        for z in ((i + 0.5) * step for i in range(n))
+    ]
+    r = _run("L-4307", **building)
+    assert r["base_shear"] == pytest.approx(sum(w for _, w in loads) * step, rel=1e-4)
+    assert r["base_moment"] == pytest.approx(sum(z * w for z, w in loads) * step, rel=1e-4)
+
+
+def test_effective_slab_width_has_no_large_jump_between_its_formulas():
+    from calcbasis_mechanical.loads.l1204_gb_equivalent_uniform_load import slab_width
+
+    span = 3.0
+    assert slab_width(2.0, 0.6 * span, span) == pytest.approx(slab_width(2.0, 0.6 * span + 1e-9, span), rel=1e-6)
+    assert slab_width(1.0, 2.2 * span, span) == pytest.approx(slab_width(1.0, 2.2 * span + 1e-9, span), rel=2e-3)
+    assert slab_width(1.0, 1.0, span) == pytest.approx(slab_width(1.0, 1.0 + 1e-9, span), rel=0.11)
+
+
+@pytest.mark.parametrize("load", ["20 MJ/m^2", "120 MJ/m^2", "900 MJ/m^2"])
+def test_heat_release_curve_burns_the_whole_fire_load(load):
+    r = _run(
+        "L-9110",
+        fire_load_density=load,
+        floor_area="250 m^2",
+        occupancy_risk="office_residence_hotel",
+        growth_rate="fast",
+        heat_release_density="250 kW/m^2",
+    )
+    top, t1, t2, t3 = (r[k] for k in ("peak_heat_release", "growth_end", "decay_start", "fire_end"))
+
+    def rate(t):
+        return (t / 150.0) ** 2 if t < t1 else top if t < t2 else top * (t3 - t) / (t3 - t2)
+
+    n = 20000
+    step = t3 / n
+    burnt = [rate((i + 0.5) * step) * step for i in range(n)]
+    assert sum(burnt) == pytest.approx(r["fire_energy"], rel=1e-3)
+    assert sum(burnt[: round(t2 / step)]) == pytest.approx(0.7 * r["fire_energy"], rel=1e-3)
+
+
+def test_partial_snow_beam_solver_agrees_with_the_pattern_loading_solver():
+    from calcbasis_mechanical.loads.l1218_pattern_live_load import support_moments
+    from calcbasis_mechanical.loads.l5007_asce7_02_partial_snow import beam_moments, cases
+
+    spans = [4.0, 7.5, 5.0, 6.0]
+    for _, loads in cases(4):
+        assert beam_moments(spans, loads, 0.0, 0.0) == pytest.approx(support_moments(spans, loads))
+    assert len(cases(4)) == 1 + 4 + 3
+
+
+def test_partial_snow_cantilever_equals_a_beam_with_that_end_moment():
+    from calcbasis_mechanical.loads.l5007_asce7_02_partial_snow import beam_moments
+
+    # Fixed-end moments of a symmetric beam: three equal spans under w with end moments -w L²/12 keep -w L²/12.
+    w, span = 3.0, 6.0
+    end = -w * span**2 / 12.0
+    assert beam_moments([span] * 3, [w] * 3, end, end) == pytest.approx([end] * 4)
+
+
+def test_snow_slope_factor_falls_from_one_to_zero_at_70_degrees():
+    from calcbasis_mechanical.loads._asce7_02 import slope_factor
+
+    for start in (5.0, 10.0, 15.0, 30.0, 37.5, 45.0):
+        assert slope_factor(start, start) == 1.0
+        assert slope_factor((start + 70.0) / 2.0, start) == pytest.approx(0.5)
+        assert slope_factor(70.0, start) == 0.0
+
+
+@pytest.mark.parametrize("step", ["1.2 m", "1.6 m", "2.5 m"])
+def test_limited_snow_drift_keeps_the_cross_section_until_the_width_limit(step):
+    r = _run(
+        "L-5010",
+        location="roof_step",
+        ground_snow_load="2 kN/m^2",
+        balanced_load="1.4 kN/m^2",
+        step_height=step,
+        upper_length="60 m",
+        lower_length="60 m",
+    )
+    free = 2.0 * r["leeward_height"] ** 2
+    area = r["drift_height"] * r["drift_width"] / 2.0
+    if r["drift_width"] < 8.0 * r["clear_height"] * (1 - 1e-9):
+        assert area == pytest.approx(free)
+    else:
+        assert area < free
+    assert r["drift_height"] <= r["clear_height"] * (1 + 1e-12)
+
+
+def test_live_load_reduction_starts_without_a_jump():
+    common = {"live_load": "2.4 kN/m^2", "element": "interior_beam"}
+    below = _run("L-1205", tributary_area="18.57 m^2", **common)["reduction_factor"]
+    above = _run("L-1205", tributary_area="18.59 m^2", **common)["reduction_factor"]
+    assert below == 1.0
+    assert above == pytest.approx(1.0, abs=1e-3)
+
+
+# Exposure A of ASCE 7-98, which the example in the commentary of ASCE 7-02 still uses (Table C6-4).
+EXPOSURE_A_98 = (0.2, 0.64, 1 / 3, 0.30, 0.45, 180.0, 0.5, 60.0)
+
+
+def test_gust_factor_reproduces_the_example_of_the_asce_7_02_commentary():
+    from calcbasis_mechanical.loads._asce7_02_wind import flexible, response
+
+    r = flexible(EXPOSURE_A_98, 600.0, 100.0, 100.0, 0.2, 0.01, 132.0)
+    assert r["z"] == pytest.approx(360.0)
+    assert r["intensity"] == pytest.approx(0.302, abs=5e-4)
+    assert r["scale"] == pytest.approx(594.52, abs=0.01)
+    assert r["q"] ** 2 == pytest.approx(0.589, abs=1e-3)
+    assert r["mean"] == pytest.approx(87.83, abs=0.01)
+    assert r["r"] ** 2 == pytest.approx(0.580, rel=0.01)
+    assert r["gr"] == pytest.approx(3.787, abs=1e-3)
+    assert r["g"] == pytest.approx(1.01, abs=5e-3)
+    # Table C6-6: 0.75 ft, 0.19 ft/s² and 0.72 ft/s² at the top; 0.37 ft and 0.36 ft/s² at half height.
+    top = response(EXPOSURE_A_98, 600.0, 100.0, r, 0.2, 132.0, 1.3, 0.0024, 745400.0, 1.0, 600.0)
+    half = response(EXPOSURE_A_98, 600.0, 100.0, r, 0.2, 132.0, 1.3, 0.0024, 745400.0, 1.0, 300.0)
+    assert top == pytest.approx((0.75, 0.19, 0.72), rel=0.02)
+    assert half[0] == pytest.approx(0.37, rel=0.02)
+    assert half[2] == pytest.approx(0.36, rel=0.02)
+
+
+def test_flexible_gust_factor_tends_to_the_rigid_one_without_resonance():
+    from calcbasis_mechanical.loads._asce7_02_wind import TERRAIN, flexible, rigid_gust
+
+    for terrain in TERRAIN.values():
+        stiff = flexible(terrain, 100.0, 80.0, 80.0, 50.0, 0.05, 130.0)
+        assert stiff["g"] == pytest.approx(rigid_gust(terrain, 100.0, 80.0), rel=2e-3)
+
+
+def test_topographic_multipliers_match_the_table_of_figure_6_4():
+    from calcbasis_mechanical.loads.l2004_asce7_02_topographic_factor import multipliers
+
+    table = {"ridge": (0.29, 0.72), "escarpment": (0.17, 0.43), "hill": (0.21, 0.53)}
+    for shape, (low, high) in table.items():
+        assert multipliers(shape, "C", 20.0, 100.0, 0.0, True, 0.0)[0] == pytest.approx(low, abs=0.006)
+        assert multipliers(shape, "C", 50.0, 100.0, 0.0, True, 0.0)[0] == pytest.approx(high, abs=0.006)
+    assert multipliers("escarpment", "C", 40.0, 100.0, 300.0, True, 50.0)[1:] == pytest.approx((0.25, 0.29), abs=0.006)
+    assert multipliers("hill", "C", 40.0, 100.0, 50.0, False, 50.0)[1:] == pytest.approx((0.67, 0.14), abs=0.006)
+
+
+def test_floor_forces_keep_the_resultant_of_the_wall_pressures():
+    from calcbasis_mechanical.loads.l2111_wind_floor_forces import floor_forces
+
+    rows = [{"height": h, "windward": p, "leeward": 0.4} for h, p in ((5.0, 0.5), (3.6, 0.7), (3.6, 0.8), (3.0, 0.9))]
+    forces, bands = floor_forces(rows, 24.0)
+    assert sum(forces) + bands[0] / 2.0 == pytest.approx(sum(bands))
+    # Simply supported walls keep the moment of the pressure about the ground as well.
+    z, levels, moment = 0.0, [], 0.0
+    for row, band in zip(rows, bands, strict=True):
+        moment += band * (z + row["height"] / 2.0)
+        z += row["height"]
+        levels.append(z)
+    assert sum(f * level for f, level in zip(forces, levels, strict=True)) == pytest.approx(moment)
+
+
+def test_flat_roof_coefficients_match_figure_6_6_of_asce_7_02():
+    from calcbasis_mechanical.loads.l2101_asce7_02_wall_roof_pressure import area_factor, leeward_wall, roof_suction
+
+    assert [leeward_wall(r) for r in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 9.0)] == pytest.approx(
+        [-0.5, -0.5, -0.4, -0.3, -0.25, -0.2, -0.2]
+    )
+    assert [roof_suction(0.3, d) for d in (0.2, 0.9, 1.5, 3.0)] == pytest.approx([-0.9, -0.9, -0.5, -0.3])
+    assert [roof_suction(1.4, d) for d in (0.2, 0.9)] == pytest.approx([-1.3, -0.7])
+    assert area_factor(23.2) == pytest.approx(0.9, abs=1e-3)
+    assert area_factor(92.9) == pytest.approx(0.8, abs=1e-3)
+
+
+def test_seismic_response_coefficient_follows_the_design_spectrum():
+    from calcbasis_mechanical.loads.l6005_asce7_02_design_spectrum import spectrum
+    from calcbasis_mechanical.loads.l6104_asce7_02_base_shear import response_coefficient
+
+    for period in (0.3, 0.6, 0.9, 1.4):  # on and beyond the flat part C_s = S_a I/R
+        cs, _ = response_coefficient(0.6, 0.36, None, period, 5.0, 1.25, False)
+        assert cs == pytest.approx(spectrum(period, 0.6, 0.36) * 1.25 / 5.0)
+    assert spectrum(0.12, 0.6, 0.36) == pytest.approx(0.6)  # no jump at T_0
+
+
+def test_redundancy_factor_agrees_with_the_metric_equation_of_asce_7_02():
+    # The standard prints 6.1 for m² beside 20 for ft².
+    assert 20.0 * 0.3048 == pytest.approx(6.1, abs=0.01)
+
+
+def test_seismic_distribution_keeps_the_base_shear_and_moves_up_with_the_period():
+    from calcbasis_mechanical.loads.l6106_asce7_02_vertical_distribution import distribution, exponent
+
+    rows = [{"weight": 1000.0, "height": 4.0 * i} for i in range(1, 9)]
+    shares = [distribution(rows, exponent(t)) for t in (0.3, 0.5, 1.5, 2.5, 4.0)]
+    assert all(sum(s) == pytest.approx(1.0) for s in shares)
+    assert shares[0] == shares[1] and shares[3] == shares[4]
+    assert shares[0][-1] < shares[2][-1] < shares[3][-1]
+
+
+def test_seismic_anchor_reactions_agree_with_a_search_over_all_directions():
+    from calcbasis_mechanical.loads.l6308_seismic_anchor_reactions import group
+
+    rows = [{"x": x, "y": y} for x, y in ((0.0, 0.0), (1.2, 0.1), (1.0, 0.9), (0.2, 0.7), (0.6, 1.3))]
+    out = _run(
+        "L-6308",
+        anchors=[{"x": f"{r['x']} m", "y": f"{r['y']} m"} for r in rows],
+        horizontal_force="20 kN",
+        weight="40 kN",
+        vertical_force="5 kN",
+        centre_height="1.1 m",
+        centre_x="0.7 m",
+        centre_y="0.4 m",
+    )
+    xc, yc, points, sxx, syy, sxy = group(rows)
+    det, j, n = sxx * syy - sxy**2, sxx + syy, len(rows)
+    ex, ey, up = 0.7 - xc, 0.4 - yc, 0.9 * 40.0 - 5.0
+    tension = shear = 0.0
+    for step in range(7200):
+        u, w = math.cos(step * math.pi / 3600.0), math.sin(step * math.pi / 3600.0)
+        mx, my = 22.0 * u - up * ex, 22.0 * w - up * ey
+        a, b = (syy * mx - sxy * my) / det, (sxx * my - sxy * mx) / det
+        torsion = 20.0 * (ex * w - ey * u) / j
+        for x, y in points:
+            tension = max(tension, a * x + b * y - up / n)
+            shear = max(shear, math.hypot(20.0 * u / n - torsion * y, 20.0 * w / n + torsion * x))
+    assert out["anchor_tension"] == pytest.approx(tension, rel=1e-5)
+    assert out["anchor_shear"] == pytest.approx(shear, rel=1e-5)
+
+
+def test_flood_and_ice_limits_of_asce_7_02_agree_in_both_unit_systems():
+    from calcbasis_mechanical.loads.l5301_asce7_02_design_ice_thickness import height_factor
+
+    assert (900.0 / 33.0) ** 0.1 == pytest.approx(height_factor(275.0), rel=0.002)
+    assert 0.133 * 0.376 == pytest.approx(0.05, rel=0.001)
+    assert 280.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(4.09, abs=0.005)
+    assert 400.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(5.84, abs=0.005)
