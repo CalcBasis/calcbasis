@@ -1,0 +1,104 @@
+calculation: mechanical/F-1206
+cases:
+- id: F-1206-P1
+  title: Slope of Klaus and O'Brien at 40 °C
+  kind: cross_check
+  source: Klaus and O'Brien give a rise of 5.30 for all fluids but water; the correlation of Song gives 5.2982 at 40 °C.
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      pressure_slope:
+        value: 5.3
+        unit: '1'
+        rel_tol: 0.001
+      zero_pressure_modulus:
+        value: 1475.57854
+        unit: MPa
+        rel_tol: 1.0e-06
+      volume_reduction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-1206-V1
+  title: Oil of 32 mm²/s at 250 bar
+  kind: hand_calculation
+  source: 'Without pressure 1427.3409 MPa; the slope 5.16 adds 129 MPa. The tangent value is taken from the volume by a
+    difference quotient: 1669.7402 MPa. Density 860/(1 - p/B).'
+  inputs:
+    kinematic_viscosity: 32 mm**2/s
+    temperature: 50 degC
+    pressure: 250 bar
+    density: 860 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      secant_modulus:
+        value: 1556.34093
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 1669.74023
+        unit: MPa
+        rel_tol: 1.0e-05
+      isentropic_tangent_modulus:
+        value: 1870.10906
+        unit: MPa
+        rel_tol: 1.0e-05
+      volume_reduction:
+        value: 0.0160633184
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_under_pressure:
+        value: 874.039983
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: F-1206-V2
+  title: Oil of 10 mm²/s
+  kind: hand_calculation
+  source: The logarithm of 10 is 1, so the first term is exactly 0.3766, so B_0 = 10^0.1 GPa.
+  inputs:
+    kinematic_viscosity: 10 mm**2/s
+    temperature: 0 degC
+    pressure: 100 bar
+    heat_capacity_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      zero_pressure_modulus:
+        value: 1258.92541
+        unit: MPa
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 1317.43541
+        unit: MPa
+        rel_tol: 1.0e-06
+      isentropic_tangent_modulus:
+        value: 1368.19997
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1206-B1
+  title: Viscosity of 1 mm²/s, the end of the formula
+  kind: boundary
+  source: The logarithm is 0, so B_0 = 10^-0.2766 GPa = 528.9 MPa.
+  inputs:
+    kinematic_viscosity: 1 mm**2/s
+    temperature: 100 degC
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      zero_pressure_modulus:
+        value: 528.932192
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1206-R1
+  title: Viscosity below 1 mm²/s
+  kind: reject
+  source: The logarithm of the viscosity would be negative and its root is not defined.
+  inputs:
+    kinematic_viscosity: 0.8 mm**2/s
+    temperature: 100 degC
+  expect_error: out_of_scope

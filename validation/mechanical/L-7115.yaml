@@ -1,0 +1,237 @@
+calculation: mechanical/L-7115
+cases:
+- id: L-7115-V1
+  title: Rigid equipment on the roof
+  kind: hand_calculation
+  source: >-
+    alpha S = 2/9.80665 x 1.2 = 0.244732; T_a = 0: 3 x 2/2 - 0.5 = 2.5; S_a = 0.611830; F_a = 0.611830 x 20/2 =
+    6.11830 kN.
+  inputs:
+    weight:
+      value: 20
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 15
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      seismic_force:
+        value: 6.11829728
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.611829728
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_ratio:
+        value: 0.203943243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7115-V2
+  title: Resonant sign
+  kind: hand_calculation
+  source: 'T_a = T_1: 3 x 2/1 - 0.5 = 5.5; S_a = 1.346006; q_a = 1: F_a = 6.73003 kN.'
+  inputs:
+    weight:
+      value: 5
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 15
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0.6
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 1
+  expect:
+    results:
+      seismic_force:
+        value: 6.73012701
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 1.3460254
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7115-V3
+  title: Toxic tank at mid height
+  kind: hand_calculation
+  source: >-
+    z/H = 0.5, T_a/T_1 = 0.5: 4.5/1.25 - 0.5 = 3.1; S_a = 0.758669; F_a = 0.758669 x 50 x 1.5/2 = 28.4501 kN.
+  inputs:
+    weight:
+      value: 50
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 7.5
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0.3
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 2
+    importance_factor: 1.5
+  expect:
+    results:
+      seismic_force:
+        value: 28.4500823
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.758668862
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7115-V4
+  title: Minimum coefficient
+  kind: hand_calculation
+  source: 'T_a/T_1 = 3 at the base: 3/5 - 0.5 = 0.1 < 1; S_a = alpha S = 0.244732; F_a = 2.44732 kN.'
+  inputs:
+    weight:
+      value: 10
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 0
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 1.8
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 1
+  expect:
+    warnings:
+    - minimum_coefficient
+    results:
+      seismic_force:
+        value: 2.44731891
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.244731891
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7115-B1
+  title: Rigid element at the base
+  kind: boundary
+  source: 'z = 0 and T_a = 0: 3/2 - 0.5 = 1.0, equal to the minimum alpha S.'
+  inputs:
+    weight:
+      value: 10
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 0
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      seismic_coefficient:
+        value: 0.244731891
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7115-R1
+  title: Element above the building
+  kind: reject
+  source: z is above H.
+  inputs:
+    weight:
+      value: 10
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 16
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 1
+  expect_error: invalid_value
+- id: L-7115-R2
+  title: Element behaviour factor above 2
+  kind: reject
+  source: Table 4.4 goes up to 2.0.
+  inputs:
+    weight:
+      value: 10
+      unit: kN
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    soil_factor: 1.2
+    height:
+      value: 15
+      unit: m
+    building_height:
+      value: 15
+      unit: m
+    element_period:
+      value: 0
+      unit: s
+    building_period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 3
+  expect_error: out_of_scope

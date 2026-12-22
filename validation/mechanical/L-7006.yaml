@@ -1,0 +1,190 @@
+calculation: mechanical/L-7006
+cases:
+- id: L-7006-V1
+  title: Concrete frame on ground type B
+  kind: hand_calculation
+  source: 2.5 x 2 x 1.2/3.9 = 1.538462; x 0.5/0.6 = 1.282051 m/s2; over g 0.130733.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 3.9
+  expect:
+    no_warnings: true
+    results:
+      design_acceleration:
+        value: 1.28205128
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.130732848
+        unit: '1'
+        rel_tol: 1.0e-06
+      plateau_acceleration:
+        value: 1.53846154
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-V2
+  title: Rising branch
+  kind: hand_calculation
+  source: 'T = T_B/2, q = 2.5: 2.4 x [2/3 + 0.5 x (1 - 2/3)] = 2.0 m/s2.'
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0.075
+      unit: s
+    behaviour_factor: 2.5
+  expect:
+    results:
+      design_acceleration:
+        value: 2.0
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-V3
+  title: Constant displacement branch
+  kind: hand_calculation
+  source: 'Ground type D, q = 1.5: 2.5 x 2 x 1.35/1.5 x 0.8 x 2/2.5^2 = 1.152 m/s2.'
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: D
+    period:
+      value: 2.5
+      unit: s
+    behaviour_factor: 1.5
+  expect:
+    results:
+      design_acceleration:
+        value: 1.152
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-V4
+  title: Lower bound
+  kind: hand_calculation
+  source: 2.5 x 2.4/5 x 0.5 x 2/9 = 0.13333 < 0.2 x 2 = 0.4 m/s2.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 3
+      unit: s
+    behaviour_factor: 5
+  expect:
+    warnings:
+    - lower_bound_governs
+    results:
+      design_acceleration:
+        value: 0.4
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-V5
+  title: Type 2 plateau
+  kind: hand_calculation
+  source: 'Ground type C: 2.5 x 1 x 1.5/1.5 = 2.5 m/s2.'
+  inputs:
+    ground_acceleration:
+      value: 1
+      unit: m/s^2
+    ground_type: C
+    period:
+      value: 0.2
+      unit: s
+    spectrum_type: type_2
+    behaviour_factor: 1.5
+  expect:
+    results:
+      design_acceleration:
+        value: 2.5
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-V6
+  title: Own parameters
+  kind: hand_calculation
+  source: 2.5 x 2 x 1.3/2 x 0.5/1.0 = 1.625 m/s2.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: custom
+    period:
+      value: 1
+      unit: s
+    soil_factor: 1.3
+    period_tb:
+      value: 0.1
+      unit: s
+    period_tc:
+      value: 0.5
+      unit: s
+    period_td:
+      value: 1.5
+      unit: s
+    behaviour_factor: 2
+  expect:
+    results:
+      design_acceleration:
+        value: 1.625
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-B1
+  title: Zero period
+  kind: boundary
+  source: 2/3 a_g S = 2/3 x 2.4 = 1.6 m/s2 whatever q.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0
+      unit: s
+    behaviour_factor: 4
+  expect:
+    results:
+      design_acceleration:
+        value: 1.6
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-B2
+  title: Period equal to T_C
+  kind: boundary
+  source: Both branches give 2.5 x 2 x 1.2/3 = 2.0 m/s2.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0.5
+      unit: s
+    behaviour_factor: 3
+  expect:
+    results:
+      design_acceleration:
+        value: 2.0
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7006-R1
+  title: Behaviour factor below 1
+  kind: reject
+  source: q must be at least 1.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0.5
+      unit: s
+    behaviour_factor: 0.9
+  expect_error: out_of_scope

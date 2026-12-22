@@ -1,0 +1,106 @@
+calculation: mechanical/F-5104
+cases:
+- id: F-5104-P1
+  title: Printed 5000 psi hose
+  kind: published
+  source: 'Cross Company: a hose rated for 5000 psi must burst at 20 000 psi or more (4 : 1).'
+  inputs:
+    working_pressure: 5000 psi
+  expect:
+    no_warnings: true
+    results:
+      needed_rating:
+        value: 5000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      needed_burst_pressure:
+        value: 20000.0
+        unit: psi
+        rel_tol: 1.0e-06
+- id: F-5104-V1
+  title: Peaks of 320 bar in a warm hose
+  kind: hand_calculation
+  source: 320/0.9 = 355.5556 bar are needed, 330 bar are printed on the hose; it may carry 297 bar warm. 4·330·0.9/320 =
+    3.7125.
+  inputs:
+    working_pressure: 250 bar
+    peak_pressure: 320 bar
+    hose_rating: 330 bar
+    temperature_factor: 0.9
+  expect:
+    warnings:
+    - hose_rating_too_low
+    results:
+      needed_rating:
+        value: 355.555556
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 320.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rating:
+        value: 1.07744108
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_pressure:
+        value: 297.0
+        unit: bar
+        rel_tol: 1.0e-06
+      burst_factor:
+        value: 3.7125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5104-V2
+  title: Hose with a low burst pressure
+  kind: hand_calculation
+  source: 3 times 280 bar are 840 bar, less than 4·280 = 1120 bar. Over 210 bar that is a factor of 4.
+  inputs:
+    working_pressure: 210 bar
+    hose_rating: 280 bar
+    burst_pressure: 840 bar
+  expect:
+    warnings:
+    - low_burst_pressure
+    results:
+      needed_rating:
+        value: 210.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rating:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      burst_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5104-B1
+  title: Rating used in full
+  kind: boundary
+  source: A 280 bar hose at 280 bar; peaks below the working pressure do not count.
+  inputs:
+    working_pressure: 280 bar
+    peak_pressure: 100 bar
+    hose_rating: 280 bar
+  expect:
+    results:
+      use_of_rating:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 280.0
+        unit: bar
+        rel_tol: 1.0e-06
+      burst_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5104-R1
+  title: No pressure
+  kind: reject
+  source: Without pressure there is nothing to rate.
+  inputs:
+    working_pressure: 0 bar
+  expect_error: out_of_scope

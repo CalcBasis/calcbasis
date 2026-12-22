@@ -1,0 +1,112 @@
+calculation: mechanical/L-7112
+cases:
+- id: L-7112-V1
+  title: Two units of one property
+  kind: hand_calculation
+  source: d_s = 3 x 20 = 60; sqrt(60^2 + 80^2) = 100 mm; 100/120 = 0.83333.
+  inputs:
+    elastic_displacement:
+      value: 20
+      unit: mm
+    displacement_behaviour_factor: 3
+    situation: same_property
+    neighbour_displacement:
+      value: 80
+      unit: mm
+    provided_distance:
+      value: 120
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      own_displacement:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7112-V2
+  title: Aligned floors
+  kind: hand_calculation
+  source: '0.7 x 100 = 70 mm; provided 60: too narrow.'
+  inputs:
+    elastic_displacement:
+      value: 20
+      unit: mm
+    displacement_behaviour_factor: 3
+    situation: same_property
+    neighbour_displacement:
+      value: 80
+      unit: mm
+    floors_aligned: 'yes'
+    provided_distance:
+      value: 60
+      unit: mm
+  expect:
+    warnings:
+    - joint_too_narrow
+    results:
+      minimum_distance:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7112-V3
+  title: Property line
+  kind: hand_calculation
+  source: The building's own displacement, 4 x 25 = 100 mm.
+  inputs:
+    elastic_displacement:
+      value: 25
+      unit: mm
+    displacement_behaviour_factor: 4
+    situation: property_line
+  expect:
+    results:
+      minimum_distance:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-7112-B1
+  title: Gap exactly provided
+  kind: boundary
+  source: '100/100 = 1: no warning.'
+  inputs:
+    elastic_displacement:
+      value: 20
+      unit: mm
+    displacement_behaviour_factor: 3
+    situation: same_property
+    neighbour_displacement:
+      value: 80
+      unit: mm
+    provided_distance:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7112-R1
+  title: Neighbour missing
+  kind: reject
+  source: The displacement of the other unit is needed.
+  inputs:
+    elastic_displacement:
+      value: 20
+      unit: mm
+    displacement_behaviour_factor: 3
+    situation: same_property
+  expect_error: missing_input

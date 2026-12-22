@@ -29,8 +29,6 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-MAX_GROUPS = 12  # groups with the most matches in a reply; the full list would grow with every new group
-
 # Field weights. Standards and names count most; the summary least.
 W_ID = 8.0
 W_CODE = 6.0
@@ -50,6 +48,7 @@ _WEAK_FIELDS = ("group:", "summary:")
 _PASSING_FIELDS = ("summary:", "source:")
 Q_BONUS = 0.35
 Q_SCATTERED = 0.5
+MAX_GROUPS = 12  # groups listed in matches_by_group, those with the most matches first
 
 # Organisation prefixes that may be left out of a designation: "EN 1993-1-8" also matches "1993-1-8".
 _ORG_PREFIXES = frozenset(

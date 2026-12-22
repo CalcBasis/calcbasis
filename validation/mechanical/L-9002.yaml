@@ -1,0 +1,272 @@
+calculation: mechanical/L-9002
+cases:
+- id: L-9002-V1
+  title: Simply supported beam
+  kind: hand_calculation
+  source: >-
+    E I = 1e7 N m2; omega = (pi/10)^2 sqrt(1e7/100) = 31.2104 rad/s; f = pi/200 x 316.2278 = 4.967294 Hz.
+  inputs:
+    supports: simply_supported
+    length:
+      value: 10
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 100
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 4.96729413
+        unit: Hz
+        rel_tol: 1.0e-06
+      eigenvalue:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9002-V2
+  title: Cantilever pole
+  kind: published
+  source: Classical root 1.87510407 of cos x cosh x = -1; omega = (1.87510407/5)^2 sqrt(1e5) = 44.4741 rad/s.
+  inputs:
+    supports: cantilever
+    length:
+      value: 5
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 100
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+  expect:
+    results:
+      angular_frequency:
+        value: 44.4744661
+        unit: rad/s
+        rel_tol: 1.0e-06
+      eigenvalue:
+        value: 1.87510407
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9002-V3
+  title: Fixed at both ends, second mode
+  kind: published
+  source: Classical root 7.85320462 of cos x cosh x = 1.
+  inputs:
+    supports: fixed_fixed
+    length:
+      value: 10
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 100
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+    mode: 2
+  expect:
+    results:
+      eigenvalue:
+        value: 7.85320462
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_frequency:
+        value: 195.02659
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: L-9002-V4
+  title: Fixed and pinned
+  kind: published
+  source: Classical root 3.92660231 of tan x = tanh x.
+  inputs:
+    supports: fixed_pinned
+    length:
+      value: 10
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 100
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+  expect:
+    results:
+      eigenvalue:
+        value: 3.92660231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9002-V5
+  title: Cantilever with a mass at the tip only
+  kind: hand_calculation
+  source: k = 3 x 1e7/125 = 240000 N/m; omega = sqrt(240000/600) = 20 rad/s; T = 0.314159 s.
+  inputs:
+    supports: cantilever
+    length:
+      value: 5
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 0
+      unit: kg/m
+    point_mass:
+      value: 600
+      unit: kg
+  expect:
+    results:
+      angular_frequency:
+        value: 20.0
+        unit: rad/s
+        rel_tol: 1.0e-06
+      period:
+        value: 0.314159265
+        unit: s
+        rel_tol: 1.0e-06
+      equivalent_stiffness:
+        value: 240000.0
+        unit: N/m
+        rel_tol: 1.0e-06
+      equivalent_mass:
+        value: 600.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: L-9002-V6
+  title: Beam with a machine at midspan
+  kind: hand_calculation
+  source: k = 48 x 1e7/1000 = 480000 N/m; m = 1000 + 17/35 x 700 = 1340 kg; omega = 18.92636 rad/s.
+  inputs:
+    supports: simply_supported
+    length:
+      value: 10
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 70
+      unit: kg/m
+    point_mass:
+      value: 1000
+      unit: kg
+  expect:
+    results:
+      angular_frequency:
+        value: 18.9264089
+        unit: rad/s
+        rel_tol: 1.0e-06
+      equivalent_mass:
+        value: 1340.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: L-9002-B1
+  title: Fifth mode
+  kind: boundary
+  source: 'Highest mode: 5 pi; omega = (pi/2)^2 sqrt(1e5) = 780.260 rad/s.'
+  inputs:
+    supports: simply_supported
+    length:
+      value: 10
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 100
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+    mode: 5
+  expect:
+    results:
+      angular_frequency:
+        value: 780.260738
+        unit: rad/s
+        rel_tol: 1.0e-06
+      eigenvalue:
+        value: 15.7079633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9002-R1
+  title: No mass
+  kind: reject
+  source: One of the masses is needed.
+  inputs:
+    supports: cantilever
+    length:
+      value: 5
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 0
+      unit: kg/m
+    point_mass:
+      value: 0
+      unit: kg
+  expect_error: missing_input
+- id: L-9002-R2
+  title: Second mode with a point mass
+  kind: reject
+  source: Only the first mode is given.
+  inputs:
+    supports: cantilever
+    length:
+      value: 5
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    second_moment:
+      value: 5000
+      unit: cm**4
+    mass_per_length:
+      value: 0
+      unit: kg/m
+    point_mass:
+      value: 600
+      unit: kg
+    mode: 2
+  expect_error: out_of_scope

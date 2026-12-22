@@ -1,0 +1,113 @@
+calculation: mechanical/F-6116
+cases:
+- id: F-6116-V1
+  title: Piston accumulator, 6 L in 0.5 s
+  kind: hand_calculation
+  source: '720 L/min = 12 L/s. Bore 180 mm: 0.0254469 m², so 0.471570 m/s; at 0.9 m/s 1374.13 L/min. Port 40 mm: 9.54930
+    m/s, 1.5·870·v²/2 = 0.595 bar.'
+  inputs:
+    volume: 6 L
+    time: 0.5 s
+    piston_bore: 180 mm
+    port_bore: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 720.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 0.471570202
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow_at_piston_limit:
+        value: 1374.13263
+        unit: L/min
+        rel_tol: 1.0e-06
+      port_velocity:
+        value: 9.54929659
+        unit: m/s
+        rel_tol: 1.0e-06
+      port_loss:
+        value: 0.595008651
+        unit: bar
+        rel_tol: 1.0e-06
+      accumulators_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6116-V2
+  title: Bladder accumulators side by side
+  kind: hand_calculation
+  source: '2 L in 0.1 s with a peak of 1.3: 1560 L/min. Two give 780 each against 600 allowed; 2.6, so three are needed.'
+  inputs:
+    volume: 2 L
+    time: 0.1 s
+    peak_factor: 1.3
+    accumulators: 2
+    allowed_flow: 600 L/min
+  expect:
+    warnings:
+    - flow_too_high
+    results:
+      total_flow:
+        value: 1560.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_each:
+        value: 780.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      use_of_flow:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      accumulators_needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6116-V3
+  title: Piston too fast
+  kind: hand_calculation
+  source: 600 L/min through a bore of 100 mm is 1.27324 m/s; two are needed for 0.9 m/s.
+  inputs:
+    flow: 600 L/min
+    piston_bore: 100 mm
+  expect:
+    warnings:
+    - piston_too_fast
+    results:
+      piston_speed:
+        value: 1.27323954
+        unit: m/s
+        rel_tol: 1.0e-06
+      accumulators_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6116-B1
+  title: Exactly the allowed flow
+  kind: boundary
+  source: 1200 L/min on two accumulators of 600 L/min each.
+  inputs:
+    flow: 1200 L/min
+    accumulators: 2
+    allowed_flow: 600 L/min
+  expect:
+    results:
+      use_of_flow:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      accumulators_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6116-R1
+  title: Volume without a time
+  kind: reject
+  source: The flow cannot be found from the volume alone.
+  inputs:
+    volume: 2 L
+  expect_error: missing_input

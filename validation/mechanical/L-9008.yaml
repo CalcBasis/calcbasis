@@ -1,0 +1,119 @@
+calculation: mechanical/L-9008
+cases:
+- id: L-9008-V1
+  title: From the acceleration
+  kind: hand_calculation
+  source: 'T = 2 pi/10: omega = 10; S_a = 5: S_v = 0.5 m/s, S_d = 50 mm.'
+  inputs:
+    period:
+      value: 0.6283185307179586
+      unit: s
+    acceleration:
+      value: 5
+      unit: m/s^2
+  expect:
+    no_warnings: true
+    results:
+      spectral_displacement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pseudo_velocity:
+        value: 0.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      pseudo_acceleration:
+        value: 5.0
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      acceleration_ratio:
+        value: 0.509858106
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_frequency:
+        value: 10.0
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: L-9008-V2
+  title: From the displacement
+  kind: hand_calculation
+  source: 'T = 1: omega = 2 pi; S_d = 100 mm: S_v = 0.628319 m/s, S_a = 3.947842 m/s2.'
+  inputs:
+    period:
+      value: 1
+      unit: s
+    displacement:
+      value: 100
+      unit: mm
+  expect:
+    results:
+      pseudo_velocity:
+        value: 0.628318531
+        unit: m/s
+        rel_tol: 1.0e-06
+      pseudo_acceleration:
+        value: 3.94784176
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-9008-V3
+  title: From the velocity
+  kind: hand_calculation
+  source: 'T = 1: S_v = 1 m/s: S_d = 1000/(2 pi) = 159.155 mm; S_a = 6.283185 m/s2.'
+  inputs:
+    period:
+      value: 1
+      unit: s
+    velocity:
+      value: 1
+      unit: m/s
+  expect:
+    results:
+      spectral_displacement:
+        value: 159.154943
+        unit: mm
+        rel_tol: 1.0e-06
+      pseudo_acceleration:
+        value: 6.28318531
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-9008-B1
+  title: Zero spectrum value
+  kind: boundary
+  source: All values are zero.
+  inputs:
+    period:
+      value: 1
+      unit: s
+    acceleration:
+      value: 0
+      unit: m/s^2
+  expect:
+    results:
+      spectral_displacement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: L-9008-R1
+  title: Two values
+  kind: reject
+  source: Give one of the three.
+  inputs:
+    period:
+      value: 1
+      unit: s
+    acceleration:
+      value: 1
+      unit: m/s^2
+    velocity:
+      value: 1
+      unit: m/s
+  expect_error: conflicting_inputs
+- id: L-9008-R2
+  title: Nothing given
+  kind: reject
+  source: One value is needed.
+  inputs:
+    period:
+      value: 1
+      unit: s
+  expect_error: missing_input
