@@ -1,0 +1,168 @@
+calculation: mechanical/L-6103
+cases:
+- id: L-6103-V1
+  title: Steel moment frame, 100 ft
+  kind: hand_calculation
+  source: 0.028 x 100^0.8 = 1.115 s; C_u 1.4
+  inputs:
+    system: steel_moment_frame
+    height:
+      value: 100.0
+      unit: ft
+    s_d1: 0.4
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      approximate_period:
+        value: 1.11470008
+        unit: s
+        rel_tol: 1.0e-06
+      design_period:
+        value: 1.11470008
+        unit: s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 1.56058011
+        unit: s
+        rel_tol: 1.0e-06
+      upper_coefficient:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6103-V2
+  title: Concrete frame with a long calculated period
+  kind: hand_calculation
+  source: 0.016 x 120^0.9 = 1.190 s; C_u at 0.125 = 1.65
+  inputs:
+    system: concrete_moment_frame
+    height:
+      value: 120.0
+      unit: ft
+    s_d1: 0.125
+    calculated_period:
+      value: 2.5
+      unit: s
+  expect:
+    warnings:
+    - period_limited
+    results:
+      design_period:
+        value: 1.96275932
+        unit: s
+        rel_tol: 1.0e-06
+      upper_coefficient:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6103-V3
+  title: Eight storey frame by storeys
+  kind: hand_calculation
+  source: 0.1 x 8; C_u 1.5
+  inputs:
+    method: storeys
+    system: steel_moment_frame
+    height:
+      value: 28.0
+      unit: m
+    storeys: 8.0
+    s_d1: 0.2
+  expect:
+    warnings: *id001
+    results:
+      approximate_period:
+        value: 0.8
+        unit: s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 1.2
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6103-V4
+  title: Building with concrete walls
+  kind: hand_calculation
+  source: C_w = 0.1 (2 x 2/(1 + 0.83 x 14.06) + 4 x 1.5/(1 + 0.83 x 9)); 0.0019 x 98.43/sqrt(C_w)
+  inputs:
+    method: shear_walls
+    system: other
+    height:
+      value: 30.0
+      unit: m
+    s_d1: 0.4
+    base_area:
+      value: 1000.0
+      unit: m^2
+    walls:
+    - area:
+        value: 2.0
+        unit: m^2
+      length:
+        value: 8.0
+        unit: m
+      height:
+        value: 30.0
+        unit: m
+    - area:
+        value: 2.0
+        unit: m^2
+      length:
+        value: 8.0
+        unit: m
+      height:
+        value: 30.0
+        unit: m
+    - area:
+        value: 1.5
+        unit: m^2
+      length:
+        value: 5.0
+        unit: m
+      height:
+        value: 15.0
+        unit: m
+  expect:
+    warnings: *id001
+    results:
+      wall_coefficient:
+        value: 0.102404221
+        unit: '1'
+        rel_tol: 1.0e-06
+      approximate_period:
+        value: 0.584387563
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6103-V5
+  title: Calculated period equal to the limit
+  kind: boundary
+  source: 0.1 x 10 x 1.4 = 1.4 s
+  inputs:
+    method: storeys
+    system: concrete_moment_frame
+    height:
+      value: 35.0
+      unit: m
+    storeys: 10.0
+    s_d1: 0.3
+    calculated_period:
+      value: 1.4
+      unit: s
+  expect:
+    warnings: *id001
+    results:
+      design_period:
+        value: 1.4
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6103-V6
+  title: 0.1 N for a braced frame
+  kind: reject
+  source: Only for moment frames
+  inputs:
+    method: storeys
+    system: other
+    height:
+      value: 35.0
+      unit: m
+    storeys: 10.0
+    s_d1: 0.3
+  expect_error: out_of_scope

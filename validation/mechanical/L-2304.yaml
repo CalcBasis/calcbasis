@@ -1,0 +1,137 @@
+calculation: mechanical/L-2304
+cases:
+- id: L-2304-V1
+  title: Square tower of angles, solidity 0.2
+  kind: hand_calculation
+  source: C_f = 0.16 - 1.18 + 4 = 2.98; F = 0.85 x 2.98 x 2; diagonal 1.15
+  inputs:
+    section: square
+    gross_area: &id001
+      value: 10.0
+      unit: m^2
+    flat_area: &id004
+      value: 2.0
+      unit: m^2
+    velocity_pressure: &id002
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      force:
+        value: 5.066
+        unit: kN
+        rel_tol: 1.0e-06
+      force_diagonal:
+        value: 5.8259
+        unit: kN
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 2.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      solidity:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      diagonal_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      round_member_factor:
+        value: 0.5904
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2304-V2
+  title: Triangular mast of tubes, solidity 0.1
+  kind: hand_calculation
+  source: C_f = 0.034 - 0.47 + 3.4 = 2.964; factor 0.5751
+  inputs:
+    section: triangle
+    gross_area: *id001
+    flat_area:
+      value: 0.0
+      unit: m^2
+    velocity_pressure: *id002
+    round_area:
+      value: 1.0
+      unit: m^2
+  expect:
+    warnings: *id003
+    results:
+      force_coefficient:
+        value: 2.964
+        unit: '1'
+        rel_tol: 1.0e-06
+      round_member_factor:
+        value: 0.5751
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 1.44890694
+        unit: kN
+        rel_tol: 1.0e-06
+      force_diagonal:
+        value: 1.44890694
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-2304-V3
+  title: Square tower with angles and round bracing
+  kind: hand_calculation
+  source: 'ε = 0.3: C_f = 2.59, k_r = 0.6159, k_d = 1.2'
+  inputs:
+    section: square
+    gross_area: *id001
+    flat_area: *id004
+    velocity_pressure: *id002
+    round_area:
+      value: 1.0
+      unit: m^2
+  expect:
+    warnings: *id003
+    results:
+      force_coefficient:
+        value: 2.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      force:
+        value: 5.75890385
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2304-V4
+  title: Diagonal factor at its limit
+  kind: boundary
+  source: 1 + 0.75 x 4/15 = 1.2 exactly
+  inputs:
+    section: square
+    gross_area:
+      value: 15.0
+      unit: m^2
+    flat_area:
+      value: 4.0
+      unit: m^2
+    velocity_pressure: *id002
+  expect:
+    warnings: *id003
+    results:
+      diagonal_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2304-V5
+  title: Members larger than the face
+  kind: reject
+  source: The solid area lies within the outline
+  inputs:
+    section: square
+    gross_area: *id001
+    flat_area:
+      value: 12.0
+      unit: m^2
+    velocity_pressure: *id002
+  expect_error: invalid_value

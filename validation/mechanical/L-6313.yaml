@@ -1,0 +1,154 @@
+calculation: mechanical/L-6313
+cases:
+- id: L-6313-V1
+  title: Ceiling with light fixtures
+  kind: hand_calculation
+  source: 0.25 kPa x 0.4/2.5 x 3 = 0.12 kPa
+  inputs:
+    component: suspended_ceiling
+    system_weight: &id003
+      value: 0.15
+      unit: kN/m^2
+    fastened_weight: &id004
+      value: 0.1
+      unit: kN/m^2
+    area: &id001
+      value: 80.0
+      unit: m^2
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      total_force:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-06
+      force_per_area:
+        value: 0.12
+        unit: kPa
+        rel_tol: 1.0e-06
+      component_weight:
+        value: 0.25
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-6313-V2
+  title: Light ceiling, large area
+  kind: hand_calculation
+  source: '0.19 kPa minimum: 0.0912 kPa'
+  inputs:
+    component: suspended_ceiling
+    system_weight:
+      value: 0.1
+      unit: kN/m^2
+    fastened_weight:
+      value: 0.0
+      unit: kN/m^2
+    area:
+      value: 150.0
+      unit: m^2
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+  expect:
+    warnings:
+    - horizontal_restraint
+    results:
+      component_weight:
+        value: 0.19
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_force:
+        value: 13.68
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6313-V3
+  title: Access floor of a data room
+  kind: hand_calculation
+  source: 0.5 + 1.0 + 0.25 x 4 = 2.5; 0.48 x 1.5 = 0.72 at the roof
+  inputs:
+    component: access_floor
+    system_weight:
+      value: 0.5
+      unit: kN/m^2
+    fastened_weight:
+      value: 1.0
+      unit: kN/m^2
+    area: *id001
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+    supported_weight:
+      value: 4.0
+      unit: kN/m^2
+    component_importance: 1.5
+  expect:
+    warnings: *id002
+    results:
+      component_weight:
+        value: 2.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      force_per_area:
+        value: 1.8
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-6313-V4
+  title: Ceiling at ground level
+  kind: boundary
+  source: 0.16 below the lower limit of 0.3
+  inputs:
+    component: suspended_ceiling
+    system_weight: *id003
+    fastened_weight: *id004
+    area: *id001
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+    height_ratio: 0.0
+  expect:
+    warnings: *id002
+    results:
+      force_per_area:
+        value: 0.075
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-6313-V5
+  title: Very large ceiling
+  kind: hand_calculation
+  source: 300 m² needs seismic joints
+  inputs:
+    component: suspended_ceiling
+    system_weight: *id003
+    fastened_weight: *id004
+    area:
+      value: 300.0
+      unit: m^2
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+  expect:
+    warnings:
+    - separation_joint
+    results:
+      total_force:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6313-V6
+  title: No area
+  kind: reject
+  source: The area must be positive
+  inputs:
+    component: suspended_ceiling
+    system_weight: *id003
+    fastened_weight: *id004
+    area:
+      value: 0.0
+      unit: m^2
+    s_ds: 1.0
+    amplification: 1.0
+    response_factor: 2.5
+  expect_error: out_of_scope

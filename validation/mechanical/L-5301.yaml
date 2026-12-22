@@ -1,0 +1,112 @@
+calculation: mechanical/L-5301
+cases:
+- id: L-5301-V1
+  title: Mast section at 50 m
+  kind: hand_calculation
+  source: 2 x 20 x 5^0.1 = 46.98 mm
+  inputs:
+    nominal_thickness: &id001
+      value: 20.0
+      unit: mm
+    height:
+      value: 50.0
+      unit: m
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      design_thickness:
+        value: 46.9847577
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.17461894
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      topographic_ice_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5301-V2
+  title: Essential facility on a hill
+  kind: hand_calculation
+  source: 2 x 20 x 1.25 x 1.5^0.35
+  inputs:
+    nominal_thickness: *id001
+    height: &id003
+      value: 10.0
+      unit: m
+    structure_category: IV
+    topographic_factor: 1.5
+  expect:
+    warnings: *id002
+    results:
+      design_thickness:
+        value: 57.6238067
+        unit: mm
+        rel_tol: 1.0e-06
+      topographic_ice_factor:
+        value: 1.15247613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5301-V3
+  title: Category I
+  kind: hand_calculation
+  source: 2 x 20 x 0.8
+  inputs:
+    nominal_thickness: *id001
+    height: *id003
+    structure_category: I
+  expect:
+    warnings: *id002
+    results:
+      design_thickness:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5301-V4
+  title: Height of 275 m
+  kind: boundary
+  source: 27.5^0.1 = 1.393, just below 1.4
+  inputs:
+    nominal_thickness: *id001
+    height:
+      value: 275.0
+      unit: m
+  expect:
+    warnings: *id002
+    results:
+      height_factor:
+        value: 1.39294276
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5301-V5
+  title: Very tall mast
+  kind: hand_calculation
+  source: 1.4 above 275 m
+  inputs:
+    nominal_thickness: *id001
+    height:
+      value: 400.0
+      unit: m
+  expect:
+    warnings: *id002
+    results:
+      design_thickness:
+        value: 56.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5301-V6
+  title: No ice
+  kind: reject
+  source: The thickness must be positive
+  inputs:
+    nominal_thickness:
+      value: 0.0
+      unit: mm
+    height: *id003
+  expect_error: out_of_scope

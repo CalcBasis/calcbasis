@@ -1,0 +1,137 @@
+calculation: mechanical/L-6203
+cases:
+- id: L-6203-V1
+  title: Braced frame, 10 000 ft²
+  kind: hand_calculation
+  source: 'r = 0.25: 2 - 20/(0.25 x 100) = 1.2'
+  inputs:
+    design_category: D
+    element: brace
+    element_shear:
+      value: 250.0
+      unit: kN
+    storey_shear: &id001
+      value: 1000.0
+      unit: kN
+    floor_area: &id002
+      value: 10000.0
+      unit: ft^2
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      redundancy_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      element_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_value:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6203-V2
+  title: Shear wall 20 ft long
+  kind: hand_calculation
+  source: 'r = 0.6 x 10/20 = 0.3: 2 - 20/30'
+  inputs:
+    design_category: D
+    element: shear_wall
+    element_shear:
+      value: 600.0
+      unit: kN
+    storey_shear: *id001
+    floor_area: *id002
+    wall_length:
+      value: 20.0
+      unit: ft
+  expect:
+    warnings: *id003
+    results:
+      redundancy_factor:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      element_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6203-V3
+  title: Dual system, two braces
+  kind: hand_calculation
+  source: 'r = 0.5: 1.6; 80 % = 1.28'
+  inputs:
+    design_category: D
+    element: brace
+    element_shear:
+      value: 500.0
+      unit: kN
+    storey_shear: *id001
+    floor_area: *id002
+    dual_system: 'yes'
+  expect:
+    warnings: *id003
+    results:
+      redundancy_factor:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_value:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6203-V4
+  title: Special moment frames with too few bays
+  kind: hand_calculation
+  source: 1.6, cut at 1.5 and above 1.25
+  inputs:
+    design_category: D
+    element: moment_frame_columns
+    element_shear:
+      value: 500.0
+      unit: kN
+    storey_shear: *id001
+    floor_area: *id002
+    special_moment_frames_only: 'yes'
+  expect:
+    warnings:
+    - too_few_frames
+    results:
+      redundancy_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6203-V5
+  title: Category C
+  kind: boundary
+  source: ρ = 1.0 whatever the layout
+  inputs:
+    design_category: C
+    element: brace
+    element_shear:
+      value: 1000.0
+      unit: kN
+    storey_shear: *id001
+    floor_area: *id002
+  expect:
+    warnings: *id003
+    results:
+      redundancy_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6203-V6
+  title: Element shear above the storey shear
+  kind: reject
+  source: The share cannot exceed 1
+  inputs:
+    design_category: D
+    element: brace
+    element_shear:
+      value: 1200.0
+      unit: kN
+    storey_shear: *id001
+    floor_area: *id002
+  expect_error: invalid_value

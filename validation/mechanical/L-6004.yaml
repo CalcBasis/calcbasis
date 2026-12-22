@@ -1,0 +1,105 @@
+calculation: mechanical/L-6004
+cases:
+- id: L-6004-V1
+  title: Moderate hazard on stiff soil
+  kind: hand_calculation
+  source: S_MS = 1.2 x 0.75 = 0.9; S_M1 = 1.8 x 0.3 = 0.54; two thirds
+  inputs:
+    s_s: 0.75
+    s_1: 0.3
+    fa: 1.2
+    fv: 1.8
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      s_ds:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      s_d1:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      s_ms:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      s_m1:
+        value: 0.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_limit:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6004-V2
+  title: Rock site, coefficients of 1
+  kind: hand_calculation
+  source: Two thirds of the mapped values
+  inputs:
+    s_s: 1.5
+    s_1: 0.6
+    fa: 1.0
+    fv: 1.0
+  expect:
+    warnings: *id001
+    results:
+      s_ds:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      s_d1:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_limit:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6004-V3
+  title: Low hazard, soft soil
+  kind: hand_calculation
+  source: 2/3 x 2.5 x 0.2 and 2/3 x 3.5 x 0.08
+  inputs:
+    s_s: 0.2
+    s_1: 0.08
+    fa: 2.5
+    fv: 3.5
+  expect:
+    warnings: *id001
+    results:
+      s_ds:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      s_d1:
+        value: 0.186666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6004-V4
+  title: Equal mapped values
+  kind: boundary
+  source: S_1 = S_S is still accepted without a warning about the inputs
+  inputs:
+    s_s: 0.5
+    s_1: 0.5
+    fa: 1.0
+    fv: 1.0
+  expect:
+    warnings: *id001
+    results:
+      short_limit:
+        value: 1.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6004-V5
+  title: Zero hazard
+  kind: reject
+  source: The mapped value must be positive
+  inputs:
+    s_s: 0.0
+    s_1: 0.1
+    fa: 1.0
+    fv: 1.0
+  expect_error: out_of_scope

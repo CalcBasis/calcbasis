@@ -1,0 +1,111 @@
+calculation: mechanical/L-2201
+cases:
+- id: L-2201-V1
+  title: Girt, 6 m span at 1.5 m
+  kind: hand_calculation
+  source: 6/3 = 2 m > 1.5 m
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    tributary_width:
+      value: 1.5
+      unit: m
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      effective_area:
+        value: 12.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      tributary_area:
+        value: 9.0
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-2201-V2
+  title: Wide panel with a fastener
+  kind: hand_calculation
+  source: s governs; the fastener keeps 0.3 m²
+  inputs:
+    span:
+      value: 2.0
+      unit: m
+    tributary_width:
+      value: 1.0
+      unit: m
+    fastener_area:
+      value: 0.3
+      unit: m^2
+  expect:
+    warnings: *id001
+    results:
+      effective_area:
+        value: 2.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      fastener_area:
+        value: 0.3
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-2201-V3
+  title: Long truss
+  kind: hand_calculation
+  source: 30 x 6 = 180 m² > 65 m²; effective width 10 m
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    tributary_width:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - main_frame_rules
+    results:
+      effective_area:
+        value: 300.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      tributary_area:
+        value: 180.0
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-2201-V4
+  title: Spacing of exactly one third of the span
+  kind: boundary
+  source: Both widths are 2 m
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    tributary_width:
+      value: 2.0
+      unit: m
+  expect:
+    warnings: *id001
+    results:
+      effective_area:
+        value: 12.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      tributary_area:
+        value: 12.0
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-2201-V5
+  title: Zero span
+  kind: reject
+  source: The span is positive
+  inputs:
+    span:
+      value: 0.0
+      unit: m
+    tributary_width:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope
