@@ -1,0 +1,93 @@
+calculation: mechanical/L-1213
+cases:
+- id: L-1213-V1
+  title: Apartment balcony rail
+  kind: published
+  source: '4.2.14 item 1: 1.0 kN/m; post at 1.5 m: 1.5 kN; h 1.1 m: 1.65 kN·m.'
+  inputs:
+    building_use: residential_office
+    post_spacing:
+      value: 1.5
+      unit: m
+    railing_height:
+      value: 1.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_load:
+        value: 1.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      post_horizontal_force:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      post_base_moment:
+        value: 1.65
+        unit: kN·m
+        rel_tol: 1.0e-06
+- id: L-1213-V2
+  title: Stadium stand rail
+  kind: published
+  source: 'Item 2: 1.0 kN/m horizontal and 1.2 kN/m vertical, separately.'
+  inputs:
+    building_use: public_assembly
+  expect:
+    warnings:
+    - separately
+    results:
+      horizontal_load:
+        value: 1.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      vertical_load:
+        value: 1.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1213-V3
+  title: School corridor rail
+  kind: published
+  source: 'Item 3: 1.5 kN/m horizontal; post 1.2 m: 1.8 kN; h 1.1 m: 1.98 kN·m.'
+  inputs:
+    building_use: school
+    post_spacing:
+      value: 1.2
+      unit: m
+    railing_height:
+      value: 1.1
+      unit: m
+  expect:
+    warnings:
+    - separately
+    results:
+      horizontal_load:
+        value: 1.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      post_base_moment:
+        value: 1.98
+        unit: kN·m
+        rel_tol: 1.0e-06
+- id: L-1213-B1
+  title: Post force without height
+  kind: boundary
+  source: 'Only the post force: 1.0 x 2 = 2 kN.'
+  inputs:
+    building_use: residential_office
+    post_spacing:
+      value: 2
+      unit: m
+  expect:
+    results:
+      post_horizontal_force:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1213-R1
+  title: Unknown use
+  kind: reject
+  source: Uses are residential_office, public_assembly, school.
+  inputs:
+    building_use: factory
+  expect_error: invalid_value

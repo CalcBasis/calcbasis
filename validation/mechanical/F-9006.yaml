@@ -1,0 +1,88 @@
+calculation: mechanical/F-9006
+cases:
+- id: F-9006-V1
+  title: Filling from 0 to 6 bar
+  kind: hand_calculation
+  source: Adding the air in small portions that each bring their enthalpy gives 114.8379 °C and 5.229671 times the mass;
+    back at 20 °C 4.285714 bar are left.
+  inputs:
+    start_pressure: 0 bar
+    end_pressure: 6 bar
+    tank_volume: 50 L
+  expect:
+    no_warnings: true
+    results:
+      end_temperature:
+        value: 114.83794
+        unit: degC
+        rel_tol: 0.0001
+      mass_ratio:
+        value: 5.22967114
+        unit: '1'
+        rel_tol: 1.0e-06
+      settled_pressure:
+        value: 4.28571429
+        unit: bar
+        rel_tol: 1.0e-05
+      air_moved:
+        value: 254.649406
+        unit: g
+        rel_tol: 1.0e-05
+- id: F-9006-V2
+  title: Emptying from 8 to 4 bar
+  kind: hand_calculation
+  source: Stepping dT/T = (0.4/1.4)·dp/p gives -25.23618 °C; warm again the pressure climbs to 4.914754 bar.
+  inputs:
+    start_pressure: 8 bar
+    end_pressure: 4 bar
+  expect:
+    warnings:
+    - freezing
+    results:
+      end_temperature:
+        value: -25.2361784
+        unit: degC
+        rel_tol: 1.0e-05
+      settled_pressure:
+        value: 4.91475445
+        unit: bar
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.657698882
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9006-B1
+  title: No change
+  kind: boundary
+  source: Same pressure before and after.
+  inputs:
+    start_pressure: 6 bar
+    end_pressure: 6 bar
+    tank_volume: 50 L
+  expect:
+    results:
+      end_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_moved:
+        value: 0.0
+        unit: g
+        abs_tol: 1.0e-09
+      pressure_change:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-9006-R1
+  title: Below absolute zero
+  kind: reject
+  source: -300 °C does not exist.
+  inputs:
+    start_pressure: 0 bar
+    end_pressure: 6 bar
+    room_temperature: -300 degC
+  expect_error: out_of_scope

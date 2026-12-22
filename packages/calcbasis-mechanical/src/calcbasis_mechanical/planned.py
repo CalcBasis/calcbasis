@@ -1209,9 +1209,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red.'
+            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red. For three or more equal stiffeners, the effective area of the whole flange by (5.23b), (5.23c) and EN 1993-1-5 Annex E.'
         ),
-        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11',),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11', 'EN 1993-1-5:2006 Annex E.1, (E.1)'),
         keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
         related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
     ),
@@ -1238,6 +1238,30 @@ _PLANNED = (
         methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.1 (10.1a), (10.1b); 10.3.4, 10.3.5 (10.22) to (10.24)',),
         keywords=('stressed skin diaphragm sheeting', 'sheeting shear stiffness purlin restraint', 'EN 1993-1-3 10.3', 'liner tray shear flow', '蒙皮效应 压型钢板 抗剪', '屋面板 剪切刚度 檩条侧向约束'),
         related=('mechanical/G-7303', 'mechanical/G-7310', 'mechanical/G-7308'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8204',
+        name='Crane actions on runway beams: dynamic factors, drive and skewing forces (EN 1991-3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Characteristic crane actions to EN 1991-3: dynamic factors φ_1 to φ_7 (tables 2.4, 2.5, 2.6, 2.10, (2.13)), drive force K (2.5) with the longitudinal and transverse forces H_L and H_T (2.2) to (2.4), skewing forces S and H_S (2.6) to (2.12) with tables 2.7 to 2.9, and the buffer force H_B,1 (2.15).'
+        ),
+        methods=('EN 1991-3:2006 2.6, 2.7.2 to 2.7.4, 2.10, 2.11.1, tables 2.4 to 2.10',),
+        keywords=('crane skewing force eurocode', 'crane dynamic factor phi', 'EN 1991-3 crane actions', 'crane drive force runway', '欧标 吊车荷载 动力系数', '吊车 歪斜力 导向力'),
+        related=('mechanical/G-8201', 'mechanical/G-8202', 'mechanical/G-8212'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1216',
+        name='Sectorial coordinates and warping constant of a thin-walled open section',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'For an unbranched thin-walled open section given as a chain of up to seven midline segments: area, centroid, second moments, shear centre, normalised sectorial coordinate ω at each node, warping constant I_w, torsion constant I_t and the largest sectorial static moment S_ω for warping shear.'
+        ),
+        methods=('Thin-walled open section theory (Vlasov): sectorial coordinate, shear centre, warping constant',),
+        keywords=('sectorial coordinate warping constant', 'shear centre thin-walled open section', 'warping constant channel lipped section', 'sectorial static moment', '扇性坐标 扇性静矩', '翘曲常数 剪心 薄壁开口截面'),
+        related=('mechanical/G-3309', 'mechanical/G-7006'),
     ),
 )  # fmt: skip
 

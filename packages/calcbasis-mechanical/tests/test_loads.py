@@ -323,3 +323,20 @@ def test_semi_rigid_floor_is_the_mean():
     got = [_run("L-8104", storey_shear="800 kN", floor_type=f, members=members, member=3)["member_shear"]
            for f in ("rigid", "flexible", "semi_rigid")]  # fmt: skip
     assert got[2] == pytest.approx((got[0] + got[1]) / 2)
+
+
+# --- batch 7: GB floor and roof live loads ------------------------------------------------------------
+
+
+def test_storey_reduction_never_increases():
+    from calcbasis_mechanical.loads.l1207_gb_live_load_reduction import storey_factor
+
+    factors = [storey_factor(n) for n in range(1, 30)]
+    assert factors == sorted(factors, reverse=True)
+    assert (factors[0], factors[1], factors[-1]) == (1.0, 0.85, 0.55)
+
+
+def test_dust_slope_factor_is_continuous():
+    from calcbasis_mechanical.loads.l1211_gb_roof_dust_load import slope_factor
+
+    assert [slope_factor(a) for a in (0, 25, 30, 40, 45, 60)] == pytest.approx([1, 1, 0.75, 0.25, 0, 0])

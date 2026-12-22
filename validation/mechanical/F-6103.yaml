@@ -1,0 +1,112 @@
+calculation: mechanical/F-6103
+cases:
+- id: F-6103-V1
+  title: 20 L between 210 and 120 bar
+  kind: hand_calculation
+  source: 'Following the gas from full: 4.6682483 L come out, numerical integration of the gauge pressure gives 73.714588
+    kJ, p·V/T gives -23.05988 °C. Slowly 7.1204624 L would come out.'
+  inputs:
+    precharge_pressure: 100 bar
+    minimum_pressure: 120 bar
+    maximum_pressure: 210 bar
+    accumulator_volume: 20 L
+    discharge_time: 5 s
+  expect:
+    no_warnings: true
+    results:
+      oil_delivered:
+        value: 4.66824834
+        unit: L
+        rel_tol: 1.0e-06
+      energy:
+        value: 73.7145884
+        unit: kJ
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: -23.0598848
+        unit: degC
+        rel_tol: 1.0e-05
+      slow_oil:
+        value: 7.12046241
+        unit: L
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 56.0189801
+        unit: L/min
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 14.7429177
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-6103-V2
+  title: 8 L needed with exponent 1.6
+  kind: hand_calculation
+  source: Trying sizes until 8 L come out gives 40.216625 L.
+  inputs:
+    precharge_pressure: 100 bar
+    minimum_pressure: 120 bar
+    maximum_pressure: 210 bar
+    usable_volume: 8 L
+    discharge_exponent: 1.6
+  expect:
+    no_warnings: true
+    results:
+      accumulator_size:
+        value: 40.216625
+        unit: L
+        rel_tol: 1.0e-06
+      oil_delivered:
+        value: 8.0
+        unit: L
+        rel_tol: 1.0e-06
+      energy:
+        value: 126.617327
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: F-6103-B1
+  title: Slow discharge
+  kind: boundary
+  source: With exponent 1 the gas keeps its temperature, and fast and slow agree.
+  inputs:
+    precharge_pressure: 100 bar
+    minimum_pressure: 120 bar
+    maximum_pressure: 210 bar
+    accumulator_volume: 20 L
+    discharge_exponent: 1
+  expect:
+    results:
+      fast_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      oil_delivered:
+        value: 7.12046241
+        unit: L
+        rel_tol: 1.0e-06
+      energy:
+        value: 111.609472
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: F-6103-R1
+  title: Pressures swapped
+  kind: reject
+  source: The maximum lies below the minimum pressure.
+  inputs:
+    precharge_pressure: 100 bar
+    minimum_pressure: 120 bar
+    maximum_pressure: 110 bar
+    accumulator_volume: 20 L
+  expect_error: out_of_scope
+- id: F-6103-R2
+  title: Neither size nor oil
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    precharge_pressure: 100 bar
+    minimum_pressure: 120 bar
+    maximum_pressure: 210 bar
+  expect_error: missing_input
