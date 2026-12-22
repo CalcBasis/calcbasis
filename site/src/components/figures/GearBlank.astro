@@ -1,0 +1,36 @@
+---
+/** Section through a gear with rim, web and hub, and the web seen along the axis. Slots: D, Di (rim), dh (hub), d (bore), b, s, bh (widths), Do, do (holes). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { point } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cy = 138, x = 112, R = 92, Ri = 72, H = 30, B = 14, w = 24, s = 7, h = 31, ro = 11, Rh = 51;
+const half = (k: number) => {
+  const y = (r: number) => cy + k * r;
+  return `M${x - h} ${y(B)} V${y(H)} H${x - s} V${y(Ri)} H${x - w} V${y(R)} H${x + w} V${y(Ri)} H${x + s} V${y(H)} H${x + h} V${y(B)} z`;
+};
+const cx = 318, holes = [0, 1, 2, 3, 4, 5].map((i) => point(cx, cy, Rh, (i * Math.PI) / 3));
+const [ax, ay] = point(cx, cy, Rh, Math.PI), [bx, by] = point(cx, cy, Rh, 0);
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Gear with a rim, a thin web with six holes and a hub, in section and seen along the axis.">
+  <Defs />
+  <g fill="url(#hatch)" stroke="#14232b" stroke-width="1.5"><path d={half(-1)} /><path d={half(1)} /></g>
+  <g stroke="#14232b" stroke-width="1.5"><line x1={x - h} y1={cy - B} x2={x - h} y2={cy + B} /><line x1={x + h} y1={cy - B} x2={x + h} y2={cy + B} /></g>
+  <g fill="#fff" stroke="#14232b" stroke-width="1.5">{[-1, 1].map((k) => <rect x={x - s} y={cy + k * Rh - ro} width={2 * s} height={2 * ro} />)}</g>
+  <circle cx={cx} cy={cy} r={R} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-dasharray="7 4" />
+  <g fill="none" stroke="#14232b" stroke-width="1.5"><circle cx={cx} cy={cy} r={Ri} /><circle cx={cx} cy={cy} r={H} /><circle cx={cx} cy={cy} r={B} fill="#fff" />{holes.map(([a, b]) => <circle cx={a} cy={b} r={ro} fill="#fff" />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={Rh} stroke-dasharray="12 4 2 4" /><line x1={x - 52} y1={cy} x2={x + 52} y2={cy} stroke-dasharray="12 4 2 4" />
+    <line x1={x - w} y1={cy - R - 4} x2={x - w} y2="22" /><line x1={x + w} y1={cy - R - 4} x2={x + w} y2="22" /><line x1={x - w} y1="28" x2={x + w} y2="28" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - h} y1={cy + H + 4} x2={x - h} y2="258" /><line x1={x + h} y1={cy + H + 4} x2={x + h} y2="258" /><line x1={x - h} y1="252" x2={x + h} y2="252" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - s - 26} y1={cy - 63} x2={x - s} y2={cy - 63} marker-end="url(#ah)" /><line x1={x + s + 20} y1={cy - 63} x2={x + s} y2={cy - 63} marker-end="url(#ah)" />
+    <line x1={x + w + 4} y1={cy - R} x2="190" y2={cy - R} /><line x1={x + w + 4} y1={cy + R} x2="190" y2={cy + R} /><line x1="184" y1={cy - R} x2="184" y2={cy + R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - w - 4} y1={cy - Ri} x2="26" y2={cy - Ri} /><line x1={x - w - 4} y1={cy + Ri} x2="26" y2={cy + Ri} /><line x1="32" y1={cy - Ri} x2="32" y2={cy + Ri} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - h - 4} y1={cy - H} x2="54" y2={cy - H} /><line x1={x - h - 4} y1={cy + H} x2="54" y2={cy + H} /><line x1="60" y1={cy - H} x2="60" y2={cy + H} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x + 8} y1={cy - B} x2={x + 8} y2={cy + B} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={ax} y1={ay} x2={ax} y2="264" /><line x1={bx} y1={by} x2={bx} y2="264" /><line x1={ax} y1="258" x2={bx} y2="258" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={holes[5][0] - ro * 0.7} y1={holes[5][1] + ro * 0.7} x2={holes[5][0] + ro * 0.7} y2={holes[5][1] - ro * 0.7} marker-end="url(#ah)" /><line x1={holes[5][0] + ro * 0.7} y1={holes[5][1] - ro * 0.7} x2={holes[5][0] + 62} y2={holes[5][1] - 62} />
+  </g>
+  <g class="sym halo"><Sym s={l.b} x={x} y="20" anchor="middle" /><Sym s={l.bh} x={x} y="272" anchor="middle" /><Sym s={l.s} x={x + s + 23} y={cy - 60} /><Sym s={l.D} x="190" y={cy + 5} /><Sym s={l.Di} x="26" y={cy + 5} anchor="end" /><Sym s={l.dh} x="55" y={cy + 22} anchor="end" /><Sym s={l.d} x={x - 6} y={cy + 5} anchor="end" />
+    <Sym s={l.Do} x={cx} y="276" anchor="middle" /><Sym s={l.do} x={holes[5][0] + 65} y={holes[5][1] - 58} /></g>
+</svg>
