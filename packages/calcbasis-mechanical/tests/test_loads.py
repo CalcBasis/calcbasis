@@ -989,3 +989,35 @@ def test_restraint_factor_of_pipe_racks_is_continuous_and_grows_with_the_hot_pip
         steps = [b - a for a, b in zip(values, values[1:], strict=False)]
         assert min(steps) >= 0.0 and max(steps) < 0.02
         assert values[0] >= 0.2 and values[-1] == 1.0
+
+
+def test_indian_risk_coefficient_reproduces_table_1():
+    """IS 875 (Part 3):1987, Table 1: k1 for 5, 25 and 100 years, printed to two decimals."""
+    from calcbasis_mechanical.loads.l4303_is_875_wind_load import risk_coefficient
+
+    table = {
+        "33": (0.82, 0.94, 1.05),
+        "39": (0.76, 0.92, 1.06),
+        "44": (0.73, 0.91, 1.07),
+        "47": (0.71, 0.90, 1.07),
+        "50": (0.70, 0.90, 1.08),
+        "55": (0.67, 0.89, 1.08),
+    }
+    for zone, row in table.items():
+        for life, k1 in zip((5.0, 25.0, 100.0), row, strict=True):
+            assert abs(risk_coefficient(zone, life, 0.63) - k1) < 0.0101
+
+
+def test_indian_floor_forces_add_up_to_the_base_shear():
+    floors = [{"weight": f"{900 - 50 * i} kN", "height": f"{3.2 * (i + 1)} m"} for i in range(6)]
+    common = dict(zone="V", soil="soft", response_reduction=3.0, frame="rc_moment_frame", floors=floors)
+    first = _run("L-8305", floor=1, **common)
+    assert abs(first["floor_shear"] - first["base_shear"]) < 1e-9 * first["base_shear"]
+
+
+def test_electrical_equipment_curve_starts_at_0_40_and_is_continuous():
+    from calcbasis_mechanical.loads.l8206_gb_electrical_equipment_seismic import coefficient
+
+    assert abs(coefficient(1e-9, 0.4, 1.0, 0.05) - 0.40) < 1e-6
+    for corner in (0.1, 0.4, 2.0):
+        assert abs(coefficient(corner - 1e-9, 0.4, 1.0, 0.02) - coefficient(corner + 1e-9, 0.4, 1.0, 0.02)) < 1e-6

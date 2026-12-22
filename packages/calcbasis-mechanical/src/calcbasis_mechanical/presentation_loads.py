@@ -80,6 +80,12 @@ LOAD_GROUPS = {
         "description": "Wind on open frames, pipe racks, cable trays, towers, exchangers, spheres and air coolers, "
         "platform live loads and thermal thrust of pipes and equipment.",
     },
+    "load-india": {
+        "name": "Wind and earthquake loads to Indian codes",
+        "name_zh": "风荷载与地震作用（印度规范 IS 875、IS 1893）",
+        "description": "Design wind speed and pressure to IS 875, base shear and storey forces to IS 1893, and the "
+        "earthquake water pressure on dams and walls. Check the edition that is in force for the project.",
+    },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
         "name_zh": "风荷载（国标 GB 50009）",
@@ -89,6 +95,47 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "C_pe": r"C_{pe}",
+    "C_pi": r"C_{pi}",
+    "D_0": r"D_{0}",
+    "F_Ek": r"F_{Ek}",
+    "F_Eki": r"F_{Eki}",
+    "G_D": r"G_{D}",
+    "G_E": r"G_{E}",
+    "G_a": r"G_{a}",
+    "G_d": r"G_{d}",
+    "G_eq": r"G_{eq}",
+    "G_j": r"G_{j}",
+    "H_1": r"H_{1}",
+    "H_2": r"H_{2}",
+    "K_D": r"K_{D}",
+    "K_i": r"K_{i}",
+    "M_h": r"M_{h}",
+    "M_in": r"M_{in}",
+    "M_out": r"M_{out}",
+    "P_N": r"P_{N}",
+    "Q_i": r"Q_{i}",
+    "T_j": r"T_{j}",
+    "V_h": r"V_{h}",
+    "W_h": r"W_{h}",
+    "a_0/g": r"a_{0}/g",
+    "d_z": r"d_{z}",
+    "f_1": r"f_{1}",
+    "k_2": r"k_{2}",
+    "k_3": r"k_{3}",
+    "k_ζ": r"k_{\zeta}",
+    "m_3": r"m_{3}",
+    "m_4": r"m_{4}",
+    "m_L": r"m_{L}",
+    "n_a": r"n_{a}",
+    "p_n": r"p_{n}",
+    "p_z": r"p_{z}",
+    "v_H": r"v_{H}",
+    "α_E": r"\alpha_{E}",
+    "β_s": r"\beta_{s}",
+    "ζ_d": r"\zeta_{d}",
+    "ζ_s": r"\zeta_{s}",
+    "μ_H": r"\mu_{H}",
     "A_e": r"A_{e}",
     "A_f": r"A_{f}",
     "A_v": r"A_{v}",
@@ -1233,6 +1280,20 @@ LOADS = {
             r"h_{AE} = \dfrac{P_A H / 3 + \Delta P_{AE}\, \eta_h H}{P_{AE}}",
         ],
     },
+    "mechanical/L-1310": {
+        "group": "load-india",
+        "slug": "l-1310-is-1893-reservoir-pressure",
+        "featured_case": "L-1310-V1",
+        "guidance": (
+            "Use this for the extra water pressure on dams, intake walls and other rigid walls that hold back a reservoir."
+        ),
+        "formulas_latex": [
+            r"C_s = \dfrac{C_m}{2} \left[\dfrac{y}{h}\left(2 - \dfrac{y}{h}\right) + \sqrt{\dfrac{y}{h}\left(2 - \dfrac{y}{h}\right)}\right]",
+            r"p = C_s \alpha_h w h",
+            r"V_h = 0.726 p y, \quad M_h = 0.299 p y^2, \quad h_p = \dfrac{M_h}{V_h}",
+            r"W_h = V_h \tan\theta",
+        ],
+    },
     "mechanical/L-2002": {
         "group": "wind-asce",
         "slug": "l-2002-asce-directionality-importance",
@@ -2156,6 +2217,20 @@ LOADS = {
             r"\text{masts up to 150 m: } \beta_z = 1.6, \ 2.1 \text{ above the last guys}",
         ],
     },
+    "mechanical/L-4303": {
+        "group": "load-india",
+        "slug": "l-4303-is-875-wind-load",
+        "featured_case": "L-4303-V1",
+        "guidance": (
+            "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code."
+        ),
+        "formulas_latex": [
+            r"V_z = V_b k_1 k_2 k_3 \ (\times 1.15 \text{ offshore})",
+            r"p_z = 0.6 V_z^2 \ (\text{N/m}^2)",
+            r"k_1 = \dfrac{A - B \ln\left[-\frac{1}{N} \ln(1 - P_N)\right]}{A + 4 B}",
+            r"p_n = (C_{pe} - C_{pi}) p_z, \quad F_s = p_n A, \quad F = C_f p_z A",
+        ],
+    },
     "mechanical/L-4307": {
         "group": "wind-gb",
         "slug": "l-4307-hk-along-wind-load",
@@ -2277,6 +2352,35 @@ LOADS = {
             r"A = 0.26 l \text{ (handrail)}, \ 0.13 l \text{ (ladder)}, \ 0.20 l \text{ (caged ladder)}, \ 1.0 l \text{ (stair, side)}",
             r"A = b l \text{ (member)}, \quad A = 0.5 b l \text{ (stair, front)}",
             r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4409": {
+        "group": "wind-gb",
+        "slug": "l-4409-gb-chimney-wind",
+        "featured_case": "L-4409-V1",
+        "guidance": (
+            "Use this section by section for concrete and steel chimneys, and once per mode for the resonance check."
+        ),
+        "formulas_latex": [
+            r"w_d = \max(w_0,\ 0.35) \ (\times 1.1 \text{ for safety class 1})",
+            r"w_k = \beta_z \mu_s \mu_z w_d, \quad q_k = w_k d_z",
+            r"M_{in} = 0.314 \mu_z w_d r^2, \quad M_{out} = 0.272 \mu_z w_d r^2",
+            r"v_{cr} = \dfrac{d}{S_t T_j}, \quad v_H = 40 \sqrt{\mu_H w_d}, \quad Re = 69000 v_{cr} d",
+            r"H_1 = H \left(\dfrac{v_{cr}}{1.2 v_H}\right)^{1/\alpha_r}, \quad H_2 = H \left(\dfrac{1.3 v_{cr}}{v_H}\right)^{1/\alpha_r} \le H",
+        ],
+    },
+    "mechanical/L-4410": {
+        "group": "wind-gb",
+        "slug": "l-4410-gb-scaffold-wind-load",
+        "featured_case": "L-4410-V1",
+        "guidance": (
+            "Use this for scaffolds tied to a building, for the wall ties and for guard nets and edge formwork at the working level."
+        ),
+        "formulas_latex": [
+            r"w_k = \beta_z \mu_z \mu_s w_0, \quad \varphi = \dfrac{1.2 A_n}{A_w}",
+            r"\text{closed with net, } \varphi \ge 0.8\text{: } \mu_s = 1.0 \varphi \text{ or } 1.3 \varphi \le 1.0",
+            r"\text{open frame: } \mu_s = 1.2 \varphi; \quad \text{guard net } 1.0; \quad \text{formwork } 1.3",
+            r"q_k = w_k l_a, \quad N_w = w_k n_a l_a h_w",
         ],
     },
     "mechanical/L-5002": {
@@ -3475,6 +3579,62 @@ LOADS = {
         "formulas_latex": [
             r"\Delta_{frame} = 100 + 20\, \frac{H - 15}{s}\ \text{mm}, \quad s = 5,\ 4,\ 3,\ 2\ \text{m}",
             r"\Delta = \max(k\, \Delta_{frame},\ 100\ \text{mm}),\ k = 1.0,\ 0.7,\ 0.5; \quad \times 1.5\ \text{steel}",
+        ],
+    },
+    "mechanical/L-8203": {
+        "group": "seismic-gb",
+        "slug": "l-8203-gb-equipment-foundation-seismic",
+        "featured_case": "L-8203-V1",
+        "guidance": (
+            "Use this for the foundations and frames below towers, spheres and drums in chemical and petrochemical plants."
+        ),
+        "formulas_latex": [
+            r"\text{tower, cylinder: } T = 1.15 \left(0.35 + 0.85 \times 10^{-3} \dfrac{h^2}{D_0}\right) \text{ for } \dfrac{h^2}{D_0} < 700, \text{ else } 1.15 \left(0.25 + 0.99 \times 10^{-3} \dfrac{h^2}{D_0}\right)",
+            r"\text{tower, frame: } T = 1.15 \left(0.56 + 0.40 \times 10^{-3} \dfrac{h^2}{D_0}\right)",
+            r"\text{sphere: } m_{eq} = m_1 + \varphi_L m_L + 0.5 m_3 + m_4, \quad T = 2 \pi \sqrt{\dfrac{m_{eq}}{K}}, \quad F_{Ek} = \alpha m_{eq} g",
+            r"\text{horizontal vessel: } F_{Ek} = \alpha_{max} (G_a + 0.5 G_j)",
+        ],
+    },
+    "mechanical/L-8204": {
+        "group": "seismic-gb",
+        "slug": "l-8204-gb-pipe-support-seismic",
+        "featured_case": "L-8204-V1",
+        "guidance": ("Use this for the supports of overhead pipelines, once along the pipes and once across them."),
+        "formulas_latex": [
+            r"G_E = G_n + \sum \left(\dfrac{H_i}{H_n}\right)^2 G_i",
+            r"T = 2 \pi \sqrt{\dfrac{G_E}{g K}}, \quad F_{Ek} = \alpha_E G_E",
+            r"\zeta_s = \dfrac{\alpha_E G_E K_d}{G_D K_D \mu}",
+            r"\zeta_s \ge 0.5\text{: } K = K_D - K_d + K_e, \quad K_e = \dfrac{28.41 G_d}{H_n} \le K_d",
+            r"F_{Eki} = F_{Ek} \dfrac{K_i}{K_s}",
+        ],
+    },
+    "mechanical/L-8206": {
+        "group": "seismic-gb",
+        "slug": "l-8206-gb-electrical-equipment-seismic",
+        "featured_case": "L-8206-V1",
+        "guidance": (
+            "Use this for breakers, bushings, post insulators, cabinets and other electrical equipment that is anchored to a support or a floor."
+        ),
+        "formulas_latex": [
+            r"f_1 > 33\ \text{Hz: } \alpha = \dfrac{a_0}{g}",
+            r"f_1 \le 33\ \text{Hz: } \alpha = \eta_3 \alpha(T), \quad T = \dfrac{1}{f_1}",
+            r"V = \beta \alpha G_{eq}, \quad M = V (H_0 - h)",
+            r"\beta = 1.2 \text{ (low support)}, \ 2.0 \text{ (second or third floor, transformer, reactor)}",
+        ],
+    },
+    "mechanical/L-8305": {
+        "group": "load-india",
+        "slug": "l-8305-is-1893-base-shear",
+        "featured_case": "L-8305-V1",
+        "guidance": (
+            "Use this for the static earthquake design of regular buildings in India, once for each direction."
+        ),
+        "formulas_latex": [
+            r"A_h = \dfrac{Z}{2} \dfrac{I}{R} \dfrac{S_a}{g}, \quad A_v = \dfrac{2}{3} A_h",
+            r"\dfrac{S_a}{g} = 1 + 15 T \ (T \le 0.1\ \text{s}), \ 2.5, \ \dfrac{1.00}{T},\ \dfrac{1.36}{T} \text{ or } \dfrac{1.67}{T}",
+            r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
+            r"V_B = A_h W",
+            r"Q_i = V_B \dfrac{W_i h_i^2}{\sum W_j h_j^2}",
         ],
     },
     "mechanical/L-9001": {
