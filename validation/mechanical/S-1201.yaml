@@ -1,0 +1,103 @@
+calculation: mechanical/S-1201
+cases:
+- id: S-1201-V1
+  title: Gas with some liquid, plain inlet pipe
+  kind: hand_calculation
+  source: 27.77778 + 11.11111 kg/s in 1.402778 m³/s make 27.72277 kg/m³; 1000 Pa allow 6.005949 m/s and need 545.3291 mm.
+    In 600 mm the momentum is lower.
+  inputs:
+    gas_flow: 5000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 50 m**3/h
+    liquid_density: 800 kg/m**3
+    momentum_limit: 1000 Pa
+    nozzle_diameter: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      mixture_density:
+        value: 27.7227723
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      allowable_velocity:
+        value: 6.00594943
+        unit: m/s
+        rel_tol: 1.0e-06
+      minimum_diameter:
+        value: 545.329086
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 4.9613115
+        unit: m/s
+        rel_tol: 1.0e-06
+      momentum:
+        value: 682.385277
+        unit: Pa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.826066146
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1201-V2
+  title: Nozzle too small, velocity limit governs
+  kind: hand_calculation
+  source: '5 m/s is below the 6.006 m/s of the momentum: the nozzle needs 597.6742 mm.'
+  inputs:
+    gas_flow: 5000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 50 m**3/h
+    liquid_density: 800 kg/m**3
+    momentum_limit: 1000 Pa
+    velocity_limit: 5 m/s
+    nozzle_diameter: 350 mm
+  expect:
+    warnings:
+    - nozzle_too_small
+    results:
+      minimum_diameter:
+        value: 597.674182
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.91603615
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1201-B1
+  title: Liquid only, exactly at the limit
+  kind: boundary
+  source: 1000 kg/m³ at 1 m/s has 1000 Pa.
+  inputs:
+    liquid_flow: 28.2743338823 m**3/h
+    liquid_density: 1000 kg/m**3
+    momentum_limit: 1000 Pa
+    nozzle_diameter: 100 mm
+  expect:
+    results:
+      minimum_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1201-R1
+  title: Gas density missing
+  kind: reject
+  source: A gas flow needs its density.
+  inputs:
+    gas_flow: 100 m**3/h
+    momentum_limit: 1000 Pa
+  expect_error: missing_input
+- id: S-1201-R2
+  title: No flow
+  kind: reject
+  source: Both flows are zero.
+  inputs:
+    momentum_limit: 1000 Pa
+  expect_error: invalid_value

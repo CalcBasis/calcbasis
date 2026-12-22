@@ -1,0 +1,26 @@
+---
+/** A bed of particles in a vessel. Slots: L (depth of the bed), u (velocity over the empty cross-section), d (particle), dp (pressure loss), up (set: flow upwards and a loose bed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through a vessel with a bed of round particles on a grid and a fluid that flows through it.">
+  <Defs />
+  <path d="M130 20 V260 M290 20 V260" stroke="#14232b" stroke-width="2" fill="none" />
+  <line x1="130" y1="208" x2="290" y2="208" stroke="#14232b" stroke-width="3" stroke-dasharray="6 4" />
+  <g fill="#e7dcc0" stroke="#8a6a1c" stroke-width="1.2">{(l.up
+    ? [[142, 196], [168, 190], [195, 198], [222, 188], [250, 197], [277, 190], [152, 170], [181, 164], [208, 172], [238, 163], [266, 168], [142, 144], [166, 138], [196, 146], [224, 137], [252, 143], [278, 136], [154, 116], [184, 110], [212, 118], [240, 109], [268, 113], [144, 90], [172, 85], [200, 92], [228, 84], [258, 90], [279, 84]]
+    : [0, 1, 2, 3, 4, 5, 6].flatMap((r) => Array.from({ length: r % 2 ? 7 : 8 }, (_, i) => [140 + (r % 2 ? 10 : 0) + i * 20, 197 - r * 17.4]))
+  ).map(([x, y]) => <circle cx={x} cy={y} r="9.5" />)}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{[170, 210, 250].map((x) => l.up
+    ? <line x1={x} y1="256" x2={x} y2="222" marker-end="url(#ah)" />
+    : <line x1={x} y1="28" x2={x} y2="66" marker-end="url(#ah)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="290" y1="78" x2="336" y2="78" /><line x1="290" y1="208" x2="336" y2="208" /><line x1="328" y1="80" x2="328" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.dp && <><path d="M130 70 H84 M130 218 H84" /><line x1="92" y1="72" x2="92" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <line x1={l.up ? 279 : 280} y1={l.up ? 136 : 162} x2="356" y2="50" stroke="#b93a0a" />}
+  </g>
+  <g class="sym"><Sym s={l.L} x={334} y={148} /><Sym s={l.dp} x={86} y={148} anchor="end" /><Sym s={l.d} x={360} y={50} /><Sym s={l.u} x={258} y={l.up ? 244 : 48} /></g>
+  <g class="note"><text x="298" y="230">grid</text></g>
+</svg>

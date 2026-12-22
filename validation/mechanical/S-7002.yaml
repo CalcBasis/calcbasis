@@ -1,0 +1,131 @@
+calculation: mechanical/S-7002
+cases:
+- id: S-7002-P1
+  title: Diaphragm tank of the worksheet
+  kind: published
+  source: 'Expansion tank worksheet (Mathcad 11.2): 112.635 L of water, specific volumes 0.0010007 and 0.0010361 m³/kg,
+    copper pipe, 60 K, 2.481 and 4.0 bar absolute. Printed: 9.579 L with the pipes counted.'
+  inputs:
+    system_volume: 112.635 L
+    fill_pressure: 1.46775 bar
+    maximum_pressure: 2.98675 bar
+    expansion: 0.035375237333866494
+    pipe_expansion: 17.1 um/(m*K)
+    cold_temperature: 20 degC
+    hot_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 9.579
+        unit: L
+        rel_tol: 0.002
+- id: S-7002-P2
+  title: Tank with an air cushion
+  kind: published
+  source: 'Expansion tank worksheet (Mathcad 11.2): 112.635 L of water, specific volumes 0.0010007 and 0.0010361 m³/kg,
+    copper pipe, 60 K, 2.481 and 4.0 bar absolute. Printed: 25.774 L without the expansion of the pipes.'
+  inputs:
+    system_volume: 112.635 L
+    fill_pressure: 1.46775 bar
+    maximum_pressure: 2.98675 bar
+    expansion: 0.035375237333866494
+    tank_type: air_cushion
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 25.774
+        unit: L
+        rel_tol: 0.005
+- id: S-7002-V1
+  title: 1000 L with 3 % of expansion
+  kind: hand_calculation
+  source: '30 L over 1 - 2/3: 90 L.'
+  inputs:
+    system_volume: 1000 L
+    fill_pressure: 1 bar
+    maximum_pressure: 2 bar
+    expansion: 0.03
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 90.0
+        unit: L
+        rel_tol: 1.0e-06
+      expansion_volume:
+        value: 30.0
+        unit: L
+        rel_tol: 1.0e-06
+      acceptance_share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      tank_ratio:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-7002-V2
+  title: Heating circuit from 10 to 80 °C
+  kind: hand_calculation
+  source: 'Kell''s density gives 999.6996 and 971.7978 kg/m³: 0.0287116. 500 L grow by 14.35579 L; 0.323167 of the tank
+    takes them.'
+  inputs:
+    system_volume: 500 L
+    fill_pressure: 1.5 bar
+    maximum_pressure: 2.7 bar
+    cold_temperature: 10 degC
+    hot_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      net_expansion:
+        value: 0.028711582
+        unit: '1'
+        rel_tol: 1.0e-05
+      expansion_volume:
+        value: 14.355791
+        unit: L
+        rel_tol: 1.0e-05
+      tank_volume:
+        value: 44.4222007
+        unit: L
+        rel_tol: 1.0e-05
+- id: S-7002-B1
+  title: Air cushion filled at atmospheric pressure
+  kind: boundary
+  source: 'With a fill pressure of zero both kinds of tank are equal: 10 L over 1 - 1/2.'
+  inputs:
+    system_volume: 1000 L
+    fill_pressure: 0 bar
+    maximum_pressure: 1 bar
+    expansion: 0.01
+    atmospheric_pressure: 1 bar
+    tank_type: air_cushion
+  expect:
+    results:
+      tank_volume:
+        value: 20.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: S-7002-R1
+  title: No pressure range
+  kind: reject
+  source: The tank cannot take up water without a rise of pressure.
+  inputs:
+    system_volume: 112.635 L
+    fill_pressure: 1.46775 bar
+    maximum_pressure: 1.4 bar
+    expansion: 0.035375237333866494
+  expect_error: invalid_value
+- id: S-7002-R2
+  title: Neither temperatures nor expansion
+  kind: reject
+  source: The growth of the liquid is unknown.
+  inputs:
+    system_volume: 500 L
+    fill_pressure: 1.5 bar
+    maximum_pressure: 2.7 bar
+  expect_error: missing_input

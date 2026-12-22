@@ -1,0 +1,123 @@
+calculation: mechanical/S-6302
+cases:
+- id: S-6302-P1
+  title: Lightweight aggregate of 2.06 mm
+  kind: published
+  source: 'Annals of Faculty Engineering Hunedoara 2015, particles LWA1 of 2.06 mm and 881 kg/m³ in air of 15 °C. Printed
+    after Wen and Yu: 0.569 m/s (measured 0.530 m/s). The air data are not printed; 1.225 kg/m³ and 0.018 mPa·s are used.'
+  inputs:
+    particle_diameter: 2.06 mm
+    particle_density: 881 kg/m**3
+    fluid_density: 1.225 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      minimum_velocity:
+        value: 0.569
+        unit: m/s
+        rel_tol: 0.01
+- id: S-6302-V1
+  title: Sand of 0.5 mm in water
+  kind: hand_calculation
+  source: 'Ar = 2021.0231; the root of Re² + 67.4 Re = 0.0408 Ar was searched: 1.2019733. Single grains fall at 0.079295
+    m/s.'
+  inputs:
+    particle_diameter: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 998 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    bed_height: 1.2 m
+    velocity: 6 mm/s
+  expect:
+    no_warnings: true
+    results:
+      archimedes:
+        value: 2021.02308
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reynolds:
+        value: 1.20197332
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_velocity:
+        value: 0.00240876417
+        unit: m/s
+        rel_tol: 1.0e-06
+      terminal_velocity:
+        value: 0.0792945112
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_window:
+        value: 32.9191675
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_pressure_loss:
+        value: 10.6923866
+        unit: kPa
+        rel_tol: 1.0e-06
+      fluidization_number:
+        value: 2.49090388
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6302-V2
+  title: Flow too small
+  kind: hand_calculation
+  source: 1 mm/s is below 2.40876 mm/s.
+  inputs:
+    particle_diameter: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 998 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    velocity: 1 mm/s
+  expect:
+    warnings:
+    - bed_at_rest
+    results:
+      fluidization_number:
+        value: 0.415150646
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6302-V3
+  title: Grains blown out
+  kind: hand_calculation
+  source: 0.2 m/s is above 0.07929 m/s.
+  inputs:
+    particle_diameter: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 998 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    velocity: 0.2 m/s
+  expect:
+    warnings:
+    - carried_out
+    results:
+      fluidization_number:
+        value: 83.0301292
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6302-B1
+  title: Fine powder, viscous limit
+  kind: boundary
+  source: For a small Archimedes number Re = 0.0408·Ar/67.4, so u = Δρ·g·d²/(1652·μ).
+  inputs:
+    particle_diameter: 0.05 mm
+    particle_density: 1500 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect:
+    results:
+      minimum_velocity:
+        value: 0.0012357543
+        unit: m/s
+        rel_tol: 0.001
+- id: S-6302-R1
+  title: Particles lighter than the fluid
+  kind: reject
+  source: Such a bed floats upwards.
+  inputs:
+    particle_diameter: 0.5 mm
+    particle_density: 900 kg/m**3
+    fluid_density: 998 kg/m**3
+    fluid_viscosity: 1 mPa*s
+  expect_error: out_of_scope
