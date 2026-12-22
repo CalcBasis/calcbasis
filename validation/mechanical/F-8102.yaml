@@ -1,0 +1,90 @@
+calculation: mechanical/F-8102
+cases:
+- id: F-8102-V1
+  title: Press cylinder with 50 L
+  kind: hand_calculation
+  source: ΔV = 50 x 250/14000 = 0.8928571 L; with 60 - 2 L/min this takes 0.9236453 s, 270.666667 bar/s.
+  inputs:
+    oil_volume: 50 L
+    bulk_modulus: 1400 MPa
+    pressure_rise: 250 bar
+    flow: 60 L/min
+    leakage_flow: 2 L/min
+  expect:
+    no_warnings: true
+    results:
+      build_up_time:
+        value: 0.92364532
+        unit: s
+        rel_tol: 1.0e-06
+      compression_volume:
+        value: 0.892857143
+        unit: L
+        rel_tol: 1.0e-06
+      pressure_rate:
+        value: 270.666667
+        unit: bar/s
+        rel_tol: 1.0e-06
+- id: F-8102-V2
+  title: Flow for half a second
+  kind: hand_calculation
+  source: 0.892857 L in 0.5 s are 107.142857 L/min.
+  inputs:
+    oil_volume: 50 L
+    bulk_modulus: 1400 MPa
+    pressure_rise: 250 bar
+    time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      required_flow:
+        value: 107.142857
+        unit: L/min
+        rel_tol: 1.0e-06
+      build_up_time:
+        value: 0.5
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-8102-B1
+  title: Pressure rise large against the modulus
+  kind: boundary
+  source: 250 bar on oil of 400 MPa are 6.25 %; flagged. ΔV = 50 x 250/4000 = 3.125 L.
+  inputs:
+    oil_volume: 50 L
+    bulk_modulus: 400 MPa
+    pressure_rise: 250 bar
+    flow: 60 L/min
+  expect:
+    warnings:
+    - soft_oil
+    results:
+      compression_volume:
+        value: 3.125
+        unit: L
+        rel_tol: 1.0e-06
+      build_up_time:
+        value: 3.125
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-8102-R1
+  title: Leakage takes everything
+  kind: reject
+  source: With 60 L/min in and 60 L/min out the pressure does not rise.
+  inputs:
+    oil_volume: 50 L
+    bulk_modulus: 1400 MPa
+    pressure_rise: 250 bar
+    flow: 60 L/min
+    leakage_flow: 60 L/min
+  expect_error: out_of_scope
+- id: F-8102-R2
+  title: Flow and time together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    oil_volume: 50 L
+    bulk_modulus: 1400 MPa
+    pressure_rise: 250 bar
+    flow: 60 L/min
+    time: 1 s
+  expect_error: invalid_value

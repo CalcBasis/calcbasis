@@ -1,0 +1,117 @@
+calculation: mechanical/F-2007
+cases:
+- id: F-2007-V1
+  title: Pump 0.3 m above the oil
+  kind: hand_calculation
+  source: v = 0.8817448 m/s, Re = 728.398; line 0.00938391, fittings 0.00507302, velocity 0.00338201, height 0.02559536
+    bar; p_s = -0.04343430 bar.
+  inputs:
+    flow: 60 L/min
+    bore: 38 mm
+    length: 1.2 m
+    density: 870 kg/m**3
+    fittings_k: 1.5
+    kinematic_viscosity: 46 mm**2/s
+    oil_level: -0.3 m
+    lowest_inlet_pressure: -0.2 bar
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: -0.0434343003
+        unit: bar
+        rel_tol: 1.0e-06
+      absolute_inlet_pressure:
+        value: 0.9698157
+        unit: bar
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.1565657
+        unit: bar
+        rel_tol: 1.0e-06
+      line_pressure_drop:
+        value: 0.014456932
+        unit: bar
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: -0.0255953565
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2007-V2
+  title: The same pump at a cold start
+  kind: hand_calculation
+  source: At 1500 mm²/s the line takes 0.3059972 bar and the inlet falls to -0.3400476 bar, below -0.2 bar; flagged.
+  inputs:
+    flow: 60 L/min
+    bore: 38 mm
+    length: 1.2 m
+    density: 870 kg/m**3
+    fittings_k: 1.5
+    kinematic_viscosity: 1500 mm**2/s
+    oil_level: -0.3 m
+    lowest_inlet_pressure: -0.2 bar
+  expect:
+    warnings:
+    - inlet_pressure_too_low
+    results:
+      inlet_pressure:
+        value: -0.340047597
+        unit: bar
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.140047597
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2007-V3
+  title: Flooded suction from a tank under 0.5 bar
+  kind: hand_calculation
+  source: 2 m of oil give 0.17063571 bar; p_s = 0.65279677 bar.
+  inputs:
+    flow: 60 L/min
+    bore: 38 mm
+    length: 1.2 m
+    density: 870 kg/m**3
+    fittings_k: 1.5
+    kinematic_viscosity: 46 mm**2/s
+    oil_level: 2 m
+    tank_pressure: 0.5 bar
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: 0.652796766
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2007-B1
+  title: Level oil, no line
+  kind: boundary
+  source: With no length, no fittings and no height only the velocity pressure is missing at the inlet.
+  inputs:
+    flow: 60 L/min
+    bore: 38 mm
+    length: 0 m
+    density: 870 kg/m**3
+    kinematic_viscosity: 46 mm**2/s
+    oil_level: 0 m
+  expect:
+    results:
+      inlet_pressure:
+        value: -0.00338201172
+        unit: bar
+        rel_tol: 1.0e-06
+      line_pressure_drop:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-2007-R1
+  title: More than a full vacuum
+  kind: reject
+  source: A thin line with cold oil would need more than the atmosphere can push.
+  inputs:
+    flow: 60 L/min
+    bore: 15 mm
+    length: 3 m
+    density: 870 kg/m**3
+    kinematic_viscosity: 1000 mm**2/s
+    oil_level: -0.5 m
+  expect_error: out_of_scope

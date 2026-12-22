@@ -1,0 +1,186 @@
+calculation: mechanical/F-4203
+cases:
+- id: F-4203-P1
+  title: 'Esposito Example 9.4: meter-in'
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 9.4: C_v = 1.0 gpm/√psi, 2 in bore, 4000 lb, relief valve 1400 psi, specific
+    gravity 0.9. Printed: 14.5 in/s. The valve is entered by its flow at 100 psi with this oil, √(100/0.9) gpm; the rod
+    does not matter here.'
+  inputs:
+    circuit: meter_in
+    bore_diameter: 2 in
+    rod_diameter: 1 in
+    load: 4000 lbf
+    supply_pressure: 1400 psi
+    rated_flow:
+      value: 10.5409255
+      unit: gpm
+    rated_pressure_drop: 100 psi
+  expect:
+    no_warnings: true
+    results:
+      cylinder_speed:
+        value: 14.5
+        unit: in/s
+        rel_tol: 0.005
+- id: F-4203-P2
+  title: 'Esposito Example 8.6: throttle in the outlet'
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 8.6: 10 in/s, piston 3.14 in², rod 0.79 in², 1000 lb, relief valve 500
+    psi, specific gravity 0.9. Printed: C_v = 0.37 gpm/√psi, which is 3.900 gpm at 100 psi; the notebook works with 243
+    psi on the rod side.'
+  inputs:
+    circuit: meter_out
+    bore_diameter:
+      value: 1.99949298
+      unit: in
+    rod_diameter:
+      value: 1.00292534
+      unit: in
+    load: 1000 lbf
+    supply_pressure: 500 psi
+    speed: 10 in/s
+    rated_pressure_drop: 100 psi
+  expect:
+    no_warnings: true
+    results:
+      required_rated_flow:
+        value: 3.90014245
+        unit: gpm
+        rel_tol: 0.005
+      rod_side_pressure:
+        value: 243.0
+        unit: psi
+        rel_tol: 0.003
+- id: F-4203-V1
+  title: Meter-in with 30 kN at 100 bar
+  kind: hand_calculation
+  source: Δp = 100 - 30 kN/50.2655 cm² = 40.316896 bar; Q = 40 x √(4.0316896) = 80.316271 L/min; v = 0.26630691 m/s; η =
+    F·v/(100 bar x 150 L/min) = 0.3195683; -dF/dv by a difference quotient = 152.1964 kN/(m/s).
+  inputs:
+    circuit: meter_in
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: 30 kN
+    supply_pressure: 100 bar
+    rated_flow: 40 L/min
+    rated_pressure_drop: 10 bar
+    pump_flow: 150 L/min
+  expect:
+    no_warnings: true
+    results:
+      valve_pressure_drop:
+        value: 40.3168963
+        unit: bar
+        rel_tol: 1.0e-06
+      valve_flow:
+        value: 80.3162712
+        unit: L/min
+        rel_tol: 1.0e-06
+      cylinder_speed:
+        value: 0.266306908
+        unit: m/s
+        rel_tol: 1.0e-06
+      circuit_efficiency:
+        value: 0.319568289
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_stiffness:
+        value: 152.196446
+        unit: kN/(m/s)
+        rel_tol: 1.0e-05
+- id: F-4203-V2
+  title: Bypass with 30 kN
+  kind: hand_calculation
+  source: p_L = 59.683104 bar; the bypass takes 15 x √(p_L/10) = 36.645188 L/min of 60 L/min; v = 0.07743820 m/s; η = (60
+    - 36.64519)/60; -dF/dv = 493.8049 kN/(m/s).
+  inputs:
+    circuit: bleed_off
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: 30 kN
+    supply_pressure: 100 bar
+    rated_flow: 15 L/min
+    rated_pressure_drop: 10 bar
+    pump_flow: 60 L/min
+  expect:
+    no_warnings: true
+    results:
+      valve_flow:
+        value: 36.6451884
+        unit: L/min
+        rel_tol: 1.0e-06
+      cylinder_speed:
+        value: 0.0774382023
+        unit: m/s
+        rel_tol: 1.0e-06
+      circuit_efficiency:
+        value: 0.38924686
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_stiffness:
+        value: 493.804903
+        unit: kN/(m/s)
+        rel_tol: 1.0e-05
+- id: F-4203-B1
+  title: Meter-out with a load that pulls
+  kind: boundary
+  source: p_2 = (100 bar x 50.2655 cm² + 20 kN)/34.3612 cm² = 204.490951 bar, above the relief setting.
+  inputs:
+    circuit: meter_out
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: -20 kN
+    supply_pressure: 100 bar
+    speed: 0.1 m/s
+    rated_pressure_drop: 10 bar
+  expect:
+    results:
+      rod_side_pressure:
+        value: 204.490951
+        unit: bar
+        rel_tol: 1.0e-06
+      required_rated_flow:
+        value: 4.55913175
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4203-R1
+  title: Meter-in with a load that pulls
+  kind: reject
+  source: The load would run ahead of the oil.
+  inputs:
+    circuit: meter_in
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: -20 kN
+    supply_pressure: 100 bar
+    rated_flow: 40 L/min
+    rated_pressure_drop: 10 bar
+  expect_error: out_of_scope
+- id: F-4203-R2
+  title: Pump too small for the throttle
+  kind: reject
+  source: The throttle would pass 80.32 L/min and the pump gives 60 L/min.
+  inputs:
+    circuit: meter_in
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: 30 kN
+    supply_pressure: 100 bar
+    rated_flow: 40 L/min
+    rated_pressure_drop: 10 bar
+    pump_flow: 60 L/min
+  expect_error: out_of_scope
+- id: F-4203-R3
+  title: Bypass without the pump flow
+  kind: reject
+  source: The cylinder gets what the bypass leaves.
+  inputs:
+    circuit: bleed_off
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    load: 30 kN
+    supply_pressure: 100 bar
+    rated_flow: 25 L/min
+    rated_pressure_drop: 10 bar
+  expect_error: missing_input

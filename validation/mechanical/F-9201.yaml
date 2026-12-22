@@ -1,0 +1,115 @@
+calculation: mechanical/F-9201
+cases:
+- id: F-9201-P1
+  title: 'Fluid Power Journal: 420 times C'
+  kind: published
+  source: 'Fluid Power Journal: at 0.6 MPa and 20 °C the greatest flow is C x 420 L/min; the valve there has C = 0.8 and
+    b = 0.35, so 336 L/min. The factor belongs to an atmosphere of 1 bar.'
+  inputs:
+    sonic_conductance: 0.8 L/(s*bar)
+    critical_pressure_ratio: 0.35
+    inlet_pressure: 6 bar
+    outlet_pressure: 0 bar
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      flow_rate:
+        value: 336.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9201-V1
+  title: 6 to 5 bar with C = 4 and b = 0.3
+  kind: hand_calculation
+  source: r = 6.01325/7.01325 = 0.85741275; ψ = √(1 - ((r - 0.3)/0.7)²) = 0.60489672; Q = 60 x 4 x 7.01325 x ψ = 1018.150063
+    L/min; choked 1683.1800 L/min below 1.090725 bar.
+  inputs:
+    sonic_conductance: 4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    inlet_pressure: 6 bar
+    outlet_pressure: 5 bar
+  expect:
+    no_warnings: true
+    results:
+      flow_rate:
+        value: 1018.15006
+        unit: L/min
+        rel_tol: 1.0e-06
+      choked_flow:
+        value: 1683.18
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.604896721
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_outlet_pressure:
+        value: 1.090725
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-9201-V2
+  title: C for 600 L/min at 40 °C, m = 0.55
+  kind: hand_calculation
+  source: ψ = (1 - ((r - 0.2)/0.8)²)^0.55 = 0.53866133; C = 600/(60 x 7.01325 x √(293.15/313.15) x ψ) = 2.73587430 L/(s·bar).
+  inputs:
+    flow: 600 L/min
+    critical_pressure_ratio: 0.2
+    inlet_pressure: 6 bar
+    outlet_pressure: 5 bar
+    air_temperature: 40 degC
+    subsonic_index: 0.55
+  expect:
+    no_warnings: true
+    results:
+      required_conductance:
+        value: 2.7358743
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      flow_rate:
+        value: 600.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9201-B1
+  title: Exactly at the critical ratio
+  kind: boundary
+  source: 'r = b: the flow just reaches its greatest value.'
+  inputs:
+    sonic_conductance: 4 L/(s*bar)
+    critical_pressure_ratio: 0.5
+    inlet_pressure: 7 bar
+    outlet_pressure: 3 bar
+    atmospheric_pressure: 1 bar
+  expect:
+    results:
+      flow_rate:
+        value: 1920.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9201-R1
+  title: No pressure drop
+  kind: reject
+  source: Equal pressures give no flow.
+  inputs:
+    sonic_conductance: 4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    inlet_pressure: 6 bar
+    outlet_pressure: 6 bar
+  expect_error: out_of_scope
+- id: F-9201-R2
+  title: Outlet above inlet
+  kind: reject
+  source: The air would flow the other way.
+  inputs:
+    sonic_conductance: 4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    inlet_pressure: 5 bar
+    outlet_pressure: 6 bar
+  expect_error: out_of_scope

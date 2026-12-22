@@ -1,0 +1,94 @@
+calculation: mechanical/F-7002
+cases:
+- id: F-7002-P1
+  title: 20 gpm at 3 minutes
+  kind: published
+  source: 'Power & Motion, How to size a hydraulic tank: a 20 gpm charge pump with 3 to 5 minutes needs 60 to 100 gal of
+    oil.'
+  inputs:
+    pump_flow: 20 gal/min
+    residence_time: 3 min
+  expect:
+    no_warnings: true
+    results:
+      highest_oil_volume:
+        value: 60.0
+        unit: gal
+        rel_tol: 0.0001
+- id: F-7002-P2
+  title: 20 gpm at 5 minutes
+  kind: published
+  source: 'Power & Motion, How to size a hydraulic tank: the upper end, 100 gal.'
+  inputs:
+    pump_flow: 20 gal/min
+    residence_time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      highest_oil_volume:
+        value: 100.0
+        unit: gal
+        rel_tol: 0.0001
+- id: F-7002-V1
+  title: Two cylinders and an accumulator
+  kind: hand_calculation
+  source: '80 x 4 = 320 L, with 10 % air 352 L; rods 2 x π/4 x 0.056² x 1.2 m³ = 5.9112207 L, plus 10 L: 15.9112207 L; over
+    0.6 m² that is 26.518701 mm.'
+  inputs:
+    pump_flow: 80 L/min
+    residence_time: 4 min
+    rod_diameter: 56 mm
+    stroke: 1200 mm
+    cylinder_count: 2
+    other_exchange_volume: 10 L
+    surface_area: 0.6 m**2
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 352.0
+        unit: L
+        rel_tol: 1.0e-06
+      highest_oil_volume:
+        value: 320.0
+        unit: L
+        rel_tol: 1.0e-06
+      lowest_oil_volume:
+        value: 304.088779
+        unit: L
+        rel_tol: 1.0e-06
+      exchange_volume:
+        value: 15.9112207
+        unit: L
+        rel_tol: 1.0e-06
+      level_change:
+        value: 26.5187012
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-7002-B1
+  title: No cylinder, no air space
+  kind: boundary
+  source: The tank is just the oil.
+  inputs:
+    pump_flow: 50 L/min
+    residence_time: 3 min
+    air_share: 0
+  expect:
+    results:
+      tank_volume:
+        value: 150.0
+        unit: L
+        rel_tol: 1.0e-06
+      lowest_oil_volume:
+        value: 150.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-7002-R1
+  title: Accumulator takes all the oil
+  kind: reject
+  source: 200 L leave a tank with 150 L.
+  inputs:
+    pump_flow: 50 L/min
+    residence_time: 3 min
+    other_exchange_volume: 200 L
+  expect_error: out_of_scope

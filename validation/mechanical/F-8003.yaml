@@ -1,0 +1,117 @@
+calculation: mechanical/F-8003
+cases:
+- id: F-8003-V1
+  title: 'Press: fast down, press, fast up, pause'
+  kind: hand_calculation
+  source: Shaft power of the phases 6470.5882, 8627.4510, 6901.9608, 0.0000 W over 3, 5, 2 and 4 s; root mean square 6508.47916
+    W, mean 5453.78151 W; oil 7.3333333 L in 14 s.
+  inputs:
+    phases:
+    - duration: 3 s
+      flow: 60 L/min
+      pressure: 50 bar
+    - duration: 5 s
+      flow: 20 L/min
+      pressure: 200 bar
+    - duration: 2 s
+      flow: 80 L/min
+      pressure: 40 bar
+    - duration: 4 s
+      flow: 0 L/min
+      pressure: 0 bar
+    flow_reserve: 0.1
+    pump_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      pump_flow:
+        value: 88.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      peak_power:
+        value: 8627.45098
+        unit: W
+        rel_tol: 1.0e-06
+      rms_power:
+        value: 6508.47916
+        unit: W
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 5453.78151
+        unit: W
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 34.5714286
+        unit: L/min
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 14.0
+        unit: s
+        rel_tol: 1.0e-06
+      oil_per_cycle:
+        value: 7.33333333
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-8003-V2
+  title: Two equal halves, one idle
+  kind: hand_calculation
+  source: 60 L/min at 100 bar is 10 kW; half of the time idle gives 5 kW mean and 10/√2 = 7.07106781 kW root mean square.
+  inputs:
+    phases:
+    - duration: 10 s
+      flow: 60 L/min
+      pressure: 100 bar
+    - duration: 10 s
+      flow: 0 L/min
+      pressure: 0 bar
+    pump_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      rms_power:
+        value: 7.07106781
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 5.0
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 30.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8003-B1
+  title: One phase
+  kind: boundary
+  source: 'With a single phase peak, mean and root mean square agree: 40 x 150/600 = 10 kW.'
+  inputs:
+    phases:
+    - duration: 8 s
+      flow: 40 L/min
+      pressure: 150 bar
+    pump_efficiency: 1
+  expect:
+    results:
+      peak_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      rms_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-8003-R1
+  title: Nothing moves
+  kind: reject
+  source: All phases without flow.
+  inputs:
+    phases:
+    - duration: 8 s
+      flow: 0 L/min
+      pressure: 150 bar
+    pump_efficiency: 0.9
+  expect_error: out_of_scope
