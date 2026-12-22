@@ -21781,7 +21781,7 @@
       "group": "steel-joints",
       "slug": "g-6106-gb-rigid-beam-column",
       "guidance": "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service.",
-      "updated": "2026-12-22T17:12:04+00:00",
+      "updated": "2026-12-22T17:16:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33386,7 +33386,7 @@
           "description": "Lower of the two table rows used.",
           "unit": "degC",
           "symbol": "T_1",
-          "symbol_latex": "T_{1}"
+          "symbol_latex": "T_1"
         },
         {
           "name": "upper_table_temperature",
@@ -33586,6 +33586,717 @@
                 "value": 152955,
                 "unit": "MPa",
                 "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9401",
+      "name": "Self-supporting steel stack (GB 50051)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Check of a self-supporting cylindrical steel stack by the Chinese chimney code GB 50051-2013: period, critical wind speed and vortex resonance load, then strength, local shell buckling and overall stability at the base with temperature reduction, minimum wall thickness and anchor bolt force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the stack above its base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter, the same over the height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness as built, with the corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "lining",
+          "description": "Stack with an insulating lining or without: sets the damping and the corrosion allowance.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "unlined",
+            "lined"
+          ]
+        },
+        {
+          "name": "weight",
+          "description": "Total characteristic weight, taken as uniform over the height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "wind_moment",
+          "description": "Characteristic along-wind moment at the base, with gust effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Reference wind pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_0"
+        },
+        {
+          "name": "height_factor",
+          "description": "Wind pressure height factor at the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_H"
+        },
+        {
+          "name": "roughness_exponent",
+          "description": "Exponent of the wind profile for the terrain, from GB 50009.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_r"
+        },
+        {
+          "name": "wind_factor",
+          "description": "Partial factor for wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_w"
+        },
+        {
+          "name": "gravity_factor",
+          "description": "Partial factor for the weight in compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_G"
+        },
+        {
+          "name": "other_moment",
+          "description": "Design moment from other causes, such as lean and second-order effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_o",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only wind.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel up to 100 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus up to 100 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Structural steel to GB 50017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the shell; the modulus is tabulated up to 400 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "Shell not heated above 100 °C.",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "period",
+          "description": "First natural period; found from the uniform cantilever if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "strouhal",
+          "description": "Strouhal number; 0.2 to 0.3 for circular sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "Lower end of the range of 5.2.4, highest critical wind speed.",
+            "unit": "1"
+          },
+          "symbol_latex": "S_t"
+        },
+        {
+          "name": "dent_ratio",
+          "description": "Depth of a dent over the measuring length 4·√(r·t).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w/l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.01,
+            "reason": "Largest tolerance without reduction, 10.3.2.",
+            "unit": "1"
+          },
+          "symbol_latex": "w/l"
+        },
+        {
+          "name": "anchor_bolts",
+          "description": "Number of anchor bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 3,
+            "hard_min_exclusive": false,
+            "hard_max": 400,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_circle",
+          "description": "Diameter of the anchor bolt circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of the shell at the base.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "Stress over design strength.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "local_utilization",
+          "description": "Stress over critical shell stress.",
+          "unit": "1",
+          "symbol": "U_l",
+          "symbol_latex": "U_l"
+        },
+        {
+          "name": "overall_utilization",
+          "description": "Overall stability as a cantilever.",
+          "unit": "1",
+          "symbol": "U_o",
+          "symbol_latex": "U_o"
+        },
+        {
+          "name": "critical_speed",
+          "description": "Critical wind speed of the first mode.",
+          "unit": "m/s",
+          "symbol": "v_cr",
+          "symbol_latex": "v_{cr}"
+        },
+        {
+          "name": "natural_period",
+          "description": "First natural period.",
+          "unit": "s",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "resonance_moment",
+          "description": "Base moment of the resonance load, characteristic.",
+          "unit": "kN*m",
+          "symbol": "M_C",
+          "symbol_latex": "M_C"
+        },
+        {
+          "name": "governing_wind_moment",
+          "description": "Characteristic wind moment used.",
+          "unit": "kN*m",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "anchor_force",
+          "description": "Largest anchor bolt tension.",
+          "unit": "kN",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Minimum wall thickness of 10.3.3.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_speed",
+          "description": "Wind speed at the top.",
+          "unit": "m/s",
+          "symbol": "v_H",
+          "symbol_latex": "v_H"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number at the critical speed.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "lock_in_factor",
+          "description": "Lock-in factor of the first mode.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "resonance_pressure",
+          "description": "Resonance load at the top.",
+          "unit": "kPa",
+          "symbol": "w_c",
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment at the base.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "base_stress",
+          "description": "Compressive stress at the base.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical shell stress.",
+          "unit": "MPa",
+          "symbol": "σ_crt",
+          "symbol_latex": "\\sigma_{crt}"
+        },
+        {
+          "name": "shell_slenderness",
+          "description": "Slenderness of the shell wall.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the cantilever.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor, class b.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "strength_reduction",
+          "description": "Strength factor at temperature.",
+          "unit": "1",
+          "symbol": "γ_s",
+          "symbol_latex": "\\gamma_s"
+        },
+        {
+          "name": "modulus_reduction",
+          "description": "Modulus factor at temperature.",
+          "unit": "1",
+          "symbol": "β_d",
+          "symbol_latex": "\\beta_d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_cr = D/(S_t·T),  Re = 69000·v_cr·D,  v_H = 40·√(μ_H·w_0)",
+          "latex": "v_{cr} = \\frac{D}{S_t T}, \\quad Re = 69000 v_{cr} D, \\quad v_H = 40 \\sqrt{\\mu_H w_0}"
+        },
+        {
+          "text": "w_c = |λ_1|·v_cr²/(12800·ζ),  M_C = w_c·D·H²/1.8751²",
+          "latex": "w_c = |\\lambda_1| \\frac{v_{cr}^2}{12800 \\zeta}, \\quad M_C = \\frac{w_c D H^2}{1.8751^2}"
+        },
+        {
+          "text": "M_w = max(M_A, √(M_C² + (M_A·v_cr²/v_H²)²))",
+          "latex": "M_w = \\max \\left( M_A, \\sqrt{M_C^2 + \\left( M_A \\frac{v_{cr}^2}{v_H^2} \\right)^2} \\right)"
+        },
+        {
+          "text": "N/A + M/W ≤ f_t and ≤ σ_crt",
+          "latex": "\\frac{N}{A} + \\frac{M}{W} \\le f_t \\quad \\text{and} \\quad \\le \\sigma_{crt}"
+        },
+        {
+          "text": "σ_crt = (0.909 − 0.375·β^1.2)·f_yt, or 0.68·f_yt/β² above √2",
+          "latex": "\\sigma_{crt} = (0.909 - 0.375 \\beta^{1.2}) f_{yt} \\ (\\beta \\le \\sqrt{2}), \\quad \\frac{0.68}{\\beta^2} f_{yt} \\ (\\beta > \\sqrt{2})"
+        },
+        {
+          "text": "N/(φ·A) + M/(W·(1 − 0.8·N/N_Ex)) ≤ f_t",
+          "latex": "\\frac{N}{\\varphi A} + \\frac{M}{W (1 - 0.8 N / N_{Ex})} \\le f_t"
+        },
+        {
+          "text": "P_max = 4M/(n·d_b) − G/n",
+          "latex": "P_{\\max} = \\frac{4 M}{n d_b} - \\frac{G}{n}"
+        }
+      ],
+      "assumptions": [
+        "Uniform cylinder fixed at the base, with the weight spread evenly over the height.",
+        "The period uses the full wall; stresses use the wall without the corrosion allowance of 10.3.3, 3 mm without lining and 2 mm with it, lost from the inside.",
+        "Along-wind effects at resonance follow the square of the wind speed.",
+        "The weight reduces the anchor force with a factor of 1.0."
+      ],
+      "limitations": [
+        "Only the first mode of cross-wind vibration is checked; interference of nearby stacks is not covered.",
+        "Openings, flanges, base plate, foundation, ovalling, deflection and fatigue are not checked.",
+        "Tapered, guyed and frame-supported stacks are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50051-2013, Code for design of chimneys (烟囱设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.3.6, 4.3.7; 5.2.4, 5.2.6; 10.3.1 to 10.3.3, 10.3.5; appendix B",
+          "note": "Critical wind speed, equivalent load at resonance, strength, local and overall stability of the shell, anchor bolt force and minimum wall thickness. Read from a public online copy with the formula images on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "First mode of a uniform cantilever: period, shape and base moment",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "T = 2π·H²/β²·√(m/(E·I)) with β = 1.8751. The load follows the mode shape φ, for which the integral of φ·z over the height is H²/β². The along-wind moment is scaled with the square of the wind speed at resonance."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "steel stack design",
+        "self-supporting steel chimney",
+        "vortex shedding resonance",
+        "critical wind speed chimney",
+        "shell buckling stack GB 50051",
+        "自立式钢烟囱",
+        "横风向风振",
+        "涡激共振 临界风速",
+        "烟囱设计规范 GB 50051"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9401-gb-steel-stack",
+      "guidance": "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service.",
+      "updated": "2026-12-22T17:18:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ce65850d34eeda0b",
+      "featured_case": "G-9401-V9",
+      "featured_cases": [
+        {
+          "id": "G-9401-V9",
+          "title": "Critical speed above 1.2 times the wind speed",
+          "kind": "hand_calculation",
+          "source": "T = 0.3 s gives v_cr = 50.000 m/s, above 1.2·v_H = 46.550 m/s: no resonance. M = 1.4·7000 = 9800 kN·m, N = 1.2·1100 = 1320 kN on a wall of 14 mm: σ = 110.4779 MPa; β = 0.55775, σ_crt = (0.909 − 0.375·β^1.2)·235 = 169.8799 MPa.",
+          "inputs": {
+            "height": "60 m",
+            "diameter": "3000 mm",
+            "wall_thickness": "16 mm",
+            "lining": "lined",
+            "weight": "1100 kN",
+            "wind_moment": "7000 kN*m",
+            "wind_pressure": "0.55 kPa",
+            "height_factor": 1.71,
+            "roughness_exponent": 0.15,
+            "wind_factor": 1.4,
+            "gravity_factor": 1.2,
+            "design_strength": "215 MPa",
+            "yield_strength": "235 MPa",
+            "period": "0.3 s"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.650329,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strength_utilization": {
+                "value": 0.513851,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "local_utilization": {
+                "value": 0.650329,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "overall_utilization": {
+                "value": 0.5914,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_speed": {
+                "value": 50.0,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              },
+              "natural_period": {
+                "value": 0.3,
+                "unit": "s",
+                "rel_tol": 1e-05
+              },
+              "resonance_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "governing_wind_moment": {
+                "value": 7000.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "minimum_thickness": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "top_speed": {
+                "value": 38.7918,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              },
+              "reynolds": {
+                "value": 10350000.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_moment": {
+                "value": 9800.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "base_stress": {
+                "value": 110.478,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "critical_stress": {
+                "value": 169.88,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "shell_slenderness": {
+                "value": 0.557753,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 113.666,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_factor": {
+                "value": 0.471514,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strength_reduction": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "modulus_reduction": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
               }
             }
           }
@@ -38491,7 +39202,7 @@
             "hard_min_exclusive": true,
             "unit": "N/m"
           },
-          "symbol_latex": "w_{0}"
+          "symbol_latex": "w_0"
         },
         {
           "name": "operating_weight",
@@ -52134,7 +52845,7 @@
           "description": "Reynolds number at the critical velocity.",
           "unit": "1",
           "symbol": "Re",
-          "symbol_latex": "\\mathrm{Re}"
+          "symbol_latex": "Re"
         },
         {
           "name": "lateral_force_coefficient",
@@ -53678,7 +54389,7 @@
           "description": "Radial displacement of the cylinder edge, outward.",
           "unit": "mm",
           "symbol": "w_0",
-          "symbol_latex": "w_{0}"
+          "symbol_latex": "w_0"
         },
         {
           "name": "edge_rotation",

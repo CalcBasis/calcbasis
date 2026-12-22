@@ -702,6 +702,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/G-8414",
         "mechanical/G-8416",
         "mechanical/G-8502",
+        "mechanical/G-8504",
         "mechanical/G-8505",
         "mechanical/G-8506",
         "mechanical/G-8507",

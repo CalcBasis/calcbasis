@@ -360,6 +360,7 @@ from . import (  # noqa: F401
     g8414_gb_fire_protection_thickness,
     g8416_en_equivalent_fire_time,
     g8502_gb_strong_column_weak_beam,
+    g8504_gb_brace_limits,
     g8505_gb_chevron_brace,
     g8506_gb_eccentric_brace_link,
     g8507_gb_buckling_restrained_brace,

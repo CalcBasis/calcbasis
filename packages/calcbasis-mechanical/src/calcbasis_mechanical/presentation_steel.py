@@ -97,6 +97,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "b_0/t": r"b_0/t",
+    "N/Af": r"N/(Af)",
+    "(b/t_f)_lim": r"(b/t_f)_{\lim}",
+    "(h_0/t_w)_lim": r"(h_0/t_w)_{\lim}",
+    "(b_0/t)_lim": r"(b_0/t)_{\lim}",
+    "(D/t)_lim": r"(D/t)_{\lim}",
     "f_ak": r"f_{ak}",
     "f_a": r"f_a",
     "φ_l": r"\varphi_l",
@@ -7800,6 +7806,21 @@ STEEL = {
             r"\varphi_l = 1-0.115\sqrt{\dfrac{\mu kL}{D}-4}",
             r"\varphi_e = \dfrac{1}{1+1.85e_0/r_c}, \quad \dfrac{e_0}{r_c} \le 1.55",
             r"N_c = 0.9\varphi(\alpha_1f_cA_c+f_aA_a)",
+        ],
+    },
+    "mechanical/G-8504": {
+        "group": "steel-systems",
+        "slug": "g-8504-gb-brace-limits",
+        "featured_case": "G-8504-V1",
+        "guidance": (
+            "Use this to check the proportions of steel braces under the Chinese seismic standard GB/T 50011: enter the seismic grade, the steel, the slenderness and the plate ratios of the section, and it gives each limit and the largest ratio of value to limit. It also covers the beam and the brace of eccentrically braced frames. The strength of the brace is a separate check."
+        ),
+        "formulas_latex": [
+            r"\lambda \le 120\sqrt{\dfrac{235}{f_{ay}}}, \quad \lambda \le 180 \ \text{(tension-only, grade 4)}",
+            r"\dfrac{b}{t} \le k\sqrt{\dfrac{235}{f_{ay}}}",
+            r"\dfrac{D}{t} \le k\,\dfrac{235}{f_{ay}}",
+            r"\dfrac{h_0}{t_w} \le 90\left(1-1.65\dfrac{N}{Af}\right)\sqrt{\dfrac{235}{f_{ay}}}, \quad \dfrac{N}{Af} \le 0.14",
+            r"\dfrac{h_0}{t_w} \le 33\left(2.3-\dfrac{N}{Af}\right)\sqrt{\dfrac{235}{f_{ay}}}, \quad \dfrac{N}{Af} > 0.14",
         ],
     },
 }

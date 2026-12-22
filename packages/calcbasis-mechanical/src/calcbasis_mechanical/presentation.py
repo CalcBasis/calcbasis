@@ -2652,6 +2652,13 @@ PIPING = {
             "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9401": {
+        "group": "steel-systems",
+        "slug": "g-9401-gb-steel-stack",
+        "guidance": (
+            "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

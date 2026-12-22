@@ -1515,6 +1515,18 @@ _PLANNED = (
         keywords=('rigid beam to column connection', 'welded flange bolted web', 'ultimate moment of connection', 'connection factor JGJ 99', 'strong connection weak member', '梁柱刚性连接', '栓焊混合连接', '极限受弯承载力', '连接系数', '高层民用建筑钢结构技术规程 JGJ 99'),
         related=('mechanical/G-6004', 'mechanical/G-6008'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9401',
+        name='Self-supporting steel stack (GB 50051)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a self-supporting cylindrical steel stack by the Chinese chimney code GB 50051-2013: period, critical wind speed and vortex resonance load, then strength, local shell buckling and overall stability at the base with temperature reduction, minimum wall thickness and anchor bolt force.'
+        ),
+        methods=('GB 50051-2013 clauses 4.3.6, 5.2.4 and 10.3.1 to 10.3.5',),
+        keywords=('steel stack design', 'self-supporting steel chimney', 'vortex shedding resonance', 'critical wind speed chimney', 'shell buckling stack GB 50051', '自立式钢烟囱', '横风向风振', '涡激共振 临界风速', '烟囱设计规范 GB 50051'),
+        related=('mechanical/G-2302',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
