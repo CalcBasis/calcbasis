@@ -2479,6 +2479,9 @@ CATALOG_CHANGES = {
     "mechanical/F-9206": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
     ],
+    "mechanical/F-9208": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 497, "summary": "First release."},
+    ],
     "mechanical/F-9209": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
     ],

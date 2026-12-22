@@ -754,6 +754,7 @@ def test_published_slugs_never_change():
         "mechanical/F-9204": "f-9204-air-leak-cost",
         "mechanical/F-9205": "f-9205-cylinder-valve-size",
         "mechanical/F-9206": "f-9206-combined-sonic-conductance",
+        "mechanical/F-9208": "f-9208-air-tube-conductance",
         "mechanical/F-9209": "f-9209-blow-nozzle",
         "mechanical/F-9210": "f-9210-air-tank-time",
         "mechanical/F-9212": "f-9212-conductance-from-test",

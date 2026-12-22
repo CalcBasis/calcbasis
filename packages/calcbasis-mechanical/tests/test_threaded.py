@@ -320,6 +320,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/F-9204",
         "mechanical/F-9205",
         "mechanical/F-9206",
+        "mechanical/F-9208",
         "mechanical/F-9209",
         "mechanical/F-9210",
         "mechanical/F-9212",

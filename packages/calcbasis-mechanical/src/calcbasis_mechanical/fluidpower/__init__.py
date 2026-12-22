@@ -246,6 +246,7 @@ from . import (  # noqa: F401
     f9204_air_leak_cost,
     f9205_cylinder_valve_size,
     f9206_combined_conductance,
+    f9208_tube_conductance,
     f9209_blow_nozzle,
     f9210_air_tank_time,
     f9212_conductance_from_test,

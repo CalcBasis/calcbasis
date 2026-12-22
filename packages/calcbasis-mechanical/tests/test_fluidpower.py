@@ -1268,3 +1268,15 @@ def test_hose_loses_as_much_as_a_longer_hose_without_steps():
     longer = f"{1.5 + real['equivalent_length']} m"
     smooth = _run("F-5108", length=longer, fitting_bore="16 mm", **hose)
     assert smooth["total_loss"] == pytest.approx(real["total_loss"])
+
+
+def test_longest_air_tube_has_the_wanted_conductance():
+    tube = {"inside_diameter": "5 mm", "material": "steel"}
+    longest = _run("F-9208", length="1 m", wanted_conductance="1.2 L/(s*bar)", **tube)["longest_length"]
+    assert _run("F-9208", length=f"{longest} m", **tube)["conductance"] == pytest.approx(1.2)
+
+
+def test_air_tube_passes_less_when_longer_and_more_when_wider():
+    values = [_run("F-9208", inside_diameter=f"{d} mm", length="3 m")["conductance"] for d in (4, 6, 8)]
+    assert values == sorted(values)
+    assert _run("F-9208", inside_diameter="6 mm", length="6 m")["conductance"] < values[1]

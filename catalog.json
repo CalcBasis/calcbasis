@@ -409,7 +409,7 @@
     }
   },
   "counts": {
-    "available": 1505,
+    "available": 1506,
     "hosted": 113,
     "planned": 0
   },
@@ -85383,6 +85383,307 @@
         }
       ],
       "featured_case": "F-9206-V1"
+    },
+    {
+      "id": "mechanical/F-9208",
+      "name": "Pneumatic tube: sonic conductance C and ratio b from bore and length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sonic conductance and critical pressure ratio of a plastic or steel air tube from its inside diameter and length, the flow at given pressures and the longest tube that still has a wanted conductance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the tube, not the outside diameter it is sold by.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 2.0,
+            "soft_max": 50.0,
+            "unit": "mm",
+            "reason": "usual bores of pneumatic tubes; the sample of the standard gives no range"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "material",
+          "description": "resin: polyurethane, nylon and other plastic tubes. steel: steel tubes.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "resin",
+            "steel"
+          ],
+          "default": {
+            "value": "resin",
+            "reason": "most machine tubing is plastic"
+          }
+        },
+        {
+          "name": "wanted_conductance",
+          "description": "Conductance the tube should have, to get its longest length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_w",
+          "unit": "L/(s*bar)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(s*bar)"
+          },
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Pressure at the start of the tube, to get the flow. Gauge pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "most compressed air networks work below about 10 bar; check the unit"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Pressure at the end of the tube; 0 when it blows into the open. Gauge pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "most compressed air networks work below about 10 bar; check the unit"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "soft_min": -20.0,
+            "soft_max": 80.0,
+            "unit": "degC",
+            "reason": "usual limits of pneumatic components; check the unit"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "reference temperature of ISO 6358",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conductance",
+          "description": "Sonic conductance of the tube.",
+          "unit": "L/(s*bar)",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Critical pressure ratio of the tube.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flow",
+          "description": "Flow as free air (20 °C, 1 bar).",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "longest_length",
+          "description": "Longest tube with the wanted conductance.",
+          "unit": "m",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        },
+        {
+          "name": "share_of_open_bore",
+          "description": "Conductance over that of the same bore without length.",
+          "unit": "1",
+          "symbol": "x_C",
+          "symbol_latex": "x_{C}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the tube.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k = 2.35·10⁻³·d^(−0.31) for plastic, 3.61·10⁻³·d^(−0.31) for steel, d in m",
+          "latex": "k = 2.35 \\cdot 10^{-3}\\, d^{-0.31} \\ \\text{(plastic)}, \\quad k = 3.61 \\cdot 10^{-3}\\, d^{-0.31} \\ \\text{(steel)}"
+        },
+        {
+          "text": "C = π·d²/{2·10³·√(k·L/d + 1)} in m³/(s·Pa), d and L in m",
+          "latex": "C = \\frac{\\pi d^2}{2 \\cdot 10^3 \\sqrt{k \\frac{L}{d} + 1}}"
+        },
+        {
+          "text": "b = 4.8·10²·C/d²",
+          "latex": "b = 4.8 \\cdot 10^2\\, \\frac{C}{d^2}"
+        },
+        {
+          "text": "Q = C·p_1·√(293.15 K/T) for p_2/p_1 ≤ b",
+          "latex": "Q = C\\, p_1 \\sqrt{\\frac{293.15}{T}} \\quad \\left( \\frac{p_2}{p_1} \\le b \\right)"
+        },
+        {
+          "text": "Q = C·p_1·√(293.15 K/T)·{1 − [(p_2/p_1 − b)/(1 − b)]²}^m, m = 0.58 − 0.1·b",
+          "latex": "Q = C\\, p_1 \\sqrt{\\frac{293.15}{T}} \\left[ 1 - \\left( \\frac{p_2 / p_1 - b}{1 - b} \\right)^2 \\right]^m, \\quad m = 0.58 - 0.1\\, b"
+        },
+        {
+          "text": "L_max = [(C_0/C_w)² − 1]·d/k, C_0 = π·d²/(2·10³)",
+          "latex": "L_{max} = \\left[ \\left( \\frac{C_0}{C_w} \\right)^2 - 1 \\right] \\frac{d}{k}, \\quad C_0 = \\frac{\\pi d^2}{2 \\cdot 10^3}"
+        }
+      ],
+      "assumptions": [
+        "The tube is straight or in wide bends, and the fittings are counted apart with mechanical/F-9206.",
+        "The formulas hold for an inlet pressure of 5 bar and are used at the given pressure without a change; the standard counts about 2 % more or less conductance per bar."
+      ],
+      "limitations": [
+        "The tolerance of the bore alone can change the result by up to 15 %.",
+        "The flow is the steady one. How long the pressure takes to arrive at the far end is in mechanical/F-9213."
+      ],
+      "applicability_checks": [
+        {
+          "id": "flow_direction",
+          "severity": "hard",
+          "description": "The outlet pressure must not be above the inlet pressure.",
+          "hint": "Check that the two pressures were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ISO 6358-3:2014, Pneumatic fluid power: determination of flow-rate characteristics, part 3: method for calculating steady-state flow-rate characteristics of systems (free sample), pipes and tubes",
+          "license_status": "method_cited",
+          "publisher": "ISO, sample by iTeh Standards",
+          "section": "5.3.2.3, formulas (13), (14), (17) and (18)",
+          "url": "https://cdn.standards.iteh.ai/samples/56616/21f0d545a09447a2962dcc414057a899/ISO-6358-3-2014.pdf",
+          "note": "Read for C, b and k of tubes, fitted to tests with air at an inlet pressure of 5 bar, and for the error of up to 15 % from the tolerance of the bore. The square root of formula (13) is lost in the text of the sample; it was put back here and checked with the theory below."
+        },
+        {
+          "title": "CalcBasis derivation: choked adiabatic flow with friction in a tube",
+          "license_status": "own_derivation",
+          "note": "Used as a check only. With the friction factor of a smooth tube the theory gives a C that is within 11 % of the formula for bores of 2.5 to 13 mm and lengths of 0.1 to 30 m."
+        }
+      ],
+      "related": [
+        "mechanical/F-9206",
+        "mechanical/F-9201",
+        "mechanical/F-9205",
+        "mechanical/F-9404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/F-9208.yaml"
+      },
+      "name_zh": "气管的声速流导 C 与临界压力比 b",
+      "keywords": [
+        "tube sonic conductance",
+        "tubing C value",
+        "air tube flow capacity",
+        "tubing length and bore",
+        "polyurethane tube flow",
+        "气管声速流导",
+        "气管流量特性",
+        "气管内径选择",
+        "气管长度影响",
+        "气管 C 值",
+        "tube C value",
+        "气管流导",
+        "气管太长太细"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9208-air-tube-conductance",
+      "guidance": "Use this to see how much a long or thin tube takes from a valve. Combine the result with the valve and the fittings in mechanical/F-9206, then size the valve with mechanical/F-9205.",
+      "updated": "2026-12-22T16:32:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 497,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/497"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9208-V1"
     },
     {
       "id": "mechanical/F-9209",

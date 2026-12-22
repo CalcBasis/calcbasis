@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,618** in total: 1,505 open source, 113 closed source in the hosted service |
-| **Verification cases** | **9,960**: 744 from published literature, 4,336 hand calculations, 316 cross-checks, 1,993 boundary and 2,571 reject cases |
+| **Calculations** | **1,619** in total: 1,506 open source, 113 closed source in the hosted service |
+| **Verification cases** | **9,969**: 744 from published literature, 4,338 hand calculations, 318 cross-checks, 1,995 boundary and 2,574 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -264,7 +264,7 @@ and disc springs follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 276 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 277 open, more being added</summary>
 
 <br>
 
@@ -281,7 +281,7 @@ and disc springs follow.
 | [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 16 |
 | [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 17 |
 | [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 14 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 28 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 29 |
 | [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 10 |
 
 Hydraulic power, size, true displacement from a test, flow, flow ripple, piston motion, noise, torque, friction losses
@@ -452,7 +452,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,505 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,506 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

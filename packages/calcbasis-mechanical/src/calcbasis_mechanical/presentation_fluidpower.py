@@ -4753,6 +4753,23 @@ FLUID_POWER = {
             r"Q = q \sqrt{\frac{293.15\,\text{K}}{T}}",
         ],
     },
+    "mechanical/F-9208": {
+        "group": "compressed-air",
+        "slug": "f-9208-air-tube-conductance",
+        "featured_case": "F-9208-V1",
+        "guidance": (
+            "Use this to see how much a long or thin tube takes from a valve. Combine the result with the valve "
+            "and the fittings in mechanical/F-9206, then size the valve with mechanical/F-9205."
+        ),
+        "formulas_latex": [
+            r"k = 2.35 \cdot 10^{-3}\, d^{-0.31} \ \text{(plastic)}, \quad k = 3.61 \cdot 10^{-3}\, d^{-0.31} \ \text{(steel)}",
+            r"C = \frac{\pi d^2}{2 \cdot 10^3 \sqrt{k \frac{L}{d} + 1}}",
+            r"b = 4.8 \cdot 10^2\, \frac{C}{d^2}",
+            r"Q = C\, p_1 \sqrt{\frac{293.15}{T}} \quad \left( \frac{p_2}{p_1} \le b \right)",
+            r"Q = C\, p_1 \sqrt{\frac{293.15}{T}} \left[ 1 - \left( \frac{p_2 / p_1 - b}{1 - b} \right)^2 \right]^m, \quad m = 0.58 - 0.1\, b",
+            r"L_{max} = \left[ \left( \frac{C_0}{C_w} \right)^2 - 1 \right] \frac{d}{k}, \quad C_0 = \frac{\pi d^2}{2 \cdot 10^3}",
+        ],
+    },
     "mechanical/F-9209": {
         "group": "compressed-air",
         "slug": "f-9209-blow-nozzle",

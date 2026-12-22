@@ -386,6 +386,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/F-5007": ("tube wall after bending", "E235钢管", "无缝钢管耐压"),
     "mechanical/F-5108": ("hose tail bore", "接头缩径", "软管芯子"),
     "mechanical/F-9404": ("PU tube", "PU气管", "尼龙气管"),
+    "mechanical/F-9208": ("tube C value", "气管流导", "气管太长太细"),
     "mechanical/F-1206": ("no bulk modulus in the data sheet", "弹性模量没有数据", "油的刚度估算"),
     "mechanical/F-1207": ("air comes out of the oil", "油里析出气泡", "溶解空气"),
     "mechanical/F-1303": ("old filter rating", "旧标准微米", "新标准微米"),
