@@ -1635,6 +1635,18 @@ _PLANNED = (
         keywords=('welded H-section tolerance', 'flange tilt tolerance', 'web eccentricity tolerance built-up section', 'web flatness tolerance', 'flange out of square', '焊接 H 型钢 翼缘倾斜 允许偏差', '腹板偏心 允许偏差', '腹板平面度', '翼缘板垂直度'),
         related=('mechanical/G-9602',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-8304',
+        name='Fatigue moment range and cycles of a road bridge girder (EN 1991-2 Fatigue Load Model 3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Moment and stress range of a simply supported road bridge girder as the four-axle vehicle of Fatigue Load Model 3 crosses, by EN 1991-2, with the number of vehicles over the design life, the cycles of each passage and the equivalent range at 2 million cycles.'
+        ),
+        methods=('EN 1991-2:2003 4.6.1, 4.6.4 and table 4.5; rainflow counting',),
+        keywords=('fatigue load model 3', 'FLM3 EN 1991-2', 'bridge fatigue vehicle moment range', 'number of heavy vehicles per year fatigue', 'fatigue cycles estimate bridge girder', '疲劳荷载模型 3', '公路桥 疲劳车辆 应力幅', '循环次数估算 重车', '桥梁疲劳 EN 1991-2'),
+        related=('mechanical/G-8302', 'mechanical/G-8212', 'mechanical/G-8305'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -32949,6 +32949,411 @@
       ]
     },
     {
+      "id": "mechanical/G-8304",
+      "name": "Fatigue moment range and cycles of a road bridge girder (EN 1991-2 Fatigue Load Model 3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moment and stress range of a simply supported road bridge girder as the four-axle vehicle of Fatigue Load Model 3 crosses, by EN 1991-2, with the number of vehicles over the design life, the cycles of each passage and the equivalent range at 2 million cycles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the simply supported girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "section_position",
+          "description": "Distance of the section from one support; midspan when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "girder_share",
+          "description": "Share of the vehicle that this girder carries, from the transverse distribution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "traffic_category",
+          "description": "1 motorway with two or more lanes per direction and many lorries, 2 medium flow, 3 main road with low flow, 4 local road with low flow.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "vehicles_per_year",
+          "description": "Counted heavy vehicles (over 100 kN) per year and slow lane, in place of the category value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_obs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{obs}"
+        },
+        {
+          "name": "slow_lanes",
+          "description": "Number of slow lanes whose vehicles load the girder with the same share.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 6,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "One slow lane.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_l"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "second_vehicle",
+          "description": "Add the second vehicle with 36 kN axles, 40 m behind.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "It matters for long spans only."
+          }
+        },
+        {
+          "name": "joint_distance",
+          "description": "Distance of the section from an expansion joint, for the extra dynamic factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "curve_slope",
+          "description": "Slope m of the S-N curve for the equivalent range.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 9.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "First slope of common steel curves; safe beyond the knee.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus at the detail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_range",
+          "description": "Largest moment range of one passage.",
+          "unit": "kN*m",
+          "symbol": "ΔM",
+          "symbol_latex": "\\Delta M"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range from it.",
+          "unit": "MPa",
+          "symbol": "Δσ",
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "vehicle_passages",
+          "description": "Vehicles over the design life.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "equivalent_moment_range",
+          "description": "Constant range with the same damage at 2 million cycles.",
+          "unit": "kN*m",
+          "symbol": "ΔM_E,2",
+          "symbol_latex": "\\Delta M_{E,2}"
+        },
+        {
+          "name": "equivalent_stress_range",
+          "description": "Stress range with the same damage at 2 million cycles.",
+          "unit": "MPa",
+          "symbol": "Δσ_E,2",
+          "symbol_latex": "\\Delta\\sigma_{E,2}"
+        },
+        {
+          "name": "second_moment_range",
+          "description": "Second range of the same passage; 0 if there is one cycle.",
+          "unit": "kN*m",
+          "symbol": "ΔM_2",
+          "symbol_latex": "\\Delta M_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "cycles_per_vehicle",
+          "description": "Closed cycles of one passage.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "vehicle_equivalent_range",
+          "description": "Single range with the damage of one passage.",
+          "unit": "kN*m",
+          "symbol": "ΔM_v",
+          "symbol_latex": "\\Delta M_v"
+        },
+        {
+          "name": "joint_factor",
+          "description": "Extra factor near the expansion joint.",
+          "unit": "1",
+          "symbol": "Δφ_fat",
+          "symbol_latex": "\\Delta\\varphi_{fat}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔM_i = rainflow ranges of η·Δφ_fat·Σ P·y(x)",
+          "latex": "\\Delta M_i = \\text{rainflow ranges of } \\eta \\, \\Delta\\varphi_{fat} \\sum P \\, y(x)"
+        },
+        {
+          "text": "Δφ_fat = 1.30·(1 − D/26) ≥ 1",
+          "latex": "\\Delta\\varphi_{fat} = 1.30 \\left(1 - \\frac{D}{26}\\right) \\ge 1"
+        },
+        {
+          "text": "ΔM_v = (Σ ΔM_i^m)^(1/m)",
+          "latex": "\\Delta M_v = \\left( \\sum \\Delta M_i^m \\right)^{1/m}"
+        },
+        {
+          "text": "N = N_obs·T·n_l",
+          "latex": "N = N_{obs} T n_l"
+        },
+        {
+          "text": "ΔM_E,2 = ΔM_v·(N/2·10⁶)^(1/m)",
+          "latex": "\\Delta M_{E,2} = \\Delta M_v \\left( \\frac{N}{2 \\cdot 10^6} \\right)^{1/m}"
+        },
+        {
+          "text": "Δσ = ΔM/W",
+          "latex": "\\Delta\\sigma = \\frac{\\Delta M}{W}"
+        }
+      ],
+      "assumptions": [
+        "The girder is a simple span, so its smallest moment from traffic is zero.",
+        "Each vehicle crosses alone or with the one second vehicle, always in the same transverse position.",
+        "The axle loads already contain the dynamic effect of a good pavement."
+      ],
+      "limitations": [
+        "The damage equivalent factors λ of EN 1993-2 were not used; they give the design value for bridges by that code.",
+        "Continuous girders, deck plates and other local effects need their own influence lines.",
+        "The vehicle numbers are indicative values; the National Annex or a traffic count comes first.",
+        "Fatigue of crane girders is in G-8211 and G-8212; wind and machine vibration are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-2:2003, Eurocode 1: Actions on structures — Part 2: Traffic loads on bridges",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.6.1(3), table 4.5, (4.7); 4.6.4, figure 4.8",
+          "note": "Indicative vehicle numbers, extra factor near expansion joints and the four-axle vehicle with the recommended second vehicle. Read from the page images of a public copy on 2026-12-22. A National Annex may set other values."
+        },
+        {
+          "title": "Influence line of a simple span, rainflow counting and Miner damage equivalence",
+          "license_status": "own_derivation",
+          "note": "The moment history is piecewise linear between the positions with an axle over a support or over the section. Closed cycles are counted from the largest moment on. Equivalent range = (Σ ΔM_i^m)^(1/m)."
+        }
+      ],
+      "related": [
+        "mechanical/G-8302",
+        "mechanical/G-8212",
+        "mechanical/G-8305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "fatigue load model 3",
+        "FLM3 EN 1991-2",
+        "bridge fatigue vehicle moment range",
+        "number of heavy vehicles per year fatigue",
+        "fatigue cycles estimate bridge girder",
+        "疲劳荷载模型 3",
+        "公路桥 疲劳车辆 应力幅",
+        "循环次数估算 重车",
+        "桥梁疲劳 EN 1991-2"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8304-fatigue-load-model-3",
+      "guidance": "Use this at the start of a fatigue check of a steel road bridge girder to the Eurocodes. Enter the span, the share of the vehicle that the girder carries, the traffic category and the design life. It moves the four-axle vehicle of Fatigue Load Model 3 across the span and returns the stress range, the number of vehicles and the equivalent range at 2 million cycles. Compare that range with the detail category of the weld or plate. It is part of the hosted service.",
+      "updated": "2026-12-22T19:26:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "035a0c9589fb6465",
+      "featured_case": "G-8304-V1",
+      "featured_cases": [
+        {
+          "id": "G-8304-V1",
+          "title": "30 m girder on a motorway",
+          "kind": "hand_calculation",
+          "source": "The largest midspan moment has one inner axle at midspan: influence 7.5, 6.9, 4.5, 3.9 m; 120·22.8 = 2736 kN·m, half of it 1368. N = 2·10⁶·100 = 2·10⁸; factor 100^(1/3) = 4.6416.",
+          "inputs": {
+            "span": "30 m",
+            "girder_share": 0.5,
+            "traffic_category": "1",
+            "design_life": "100 year",
+            "section_modulus": "25000000 mm^3"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "moment_range": {
+                "value": 1368.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "stress_range": {
+                "value": 54.72,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "vehicle_passages": {
+                "value": 200000000.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "equivalent_moment_range": {
+                "value": 6349.69,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "equivalent_stress_range": {
+                "value": 253.988,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "second_moment_range": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "cycles_per_vehicle": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vehicle_equivalent_range": {
+                "value": 1368.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "joint_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-8409",
       "name": "Steel beam-column in fire, class 1 to 3 sections: buckling and lateral-torsional interaction (EN 1993-1-2)",
       "version": "1.0.0",
@@ -37792,7 +38197,7 @@
       "group": "steel-systems",
       "slug": "g-9602-jgt-member-tolerances",
       "guidance": "Use this to set or check shop tolerances of the columns and rafters of a light portal frame building made to the Chinese product standard JG/T 144. Enter the member, its length and depth and, if needed, the distance between bolt holes. It returns the allowed deviation of length, twist, sweep, end plate and hole distance. The section itself is checked in G-9603. It is part of the hosted service.",
-      "updated": "2026-12-22T19:17:39+00:00",
+      "updated": "2026-12-22T19:21:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38137,7 +38542,7 @@
       "group": "steel-systems",
       "slug": "g-9603-welded-h-section-tolerances",
       "guidance": "Use this when a welded H-section for a light portal frame is assembled or inspected to the Chinese product standard JG/T 144. Enter the section and say whether the point is at a connection. It returns the allowed flange tilt, web offset, web flatness and size deviation, and compares measured values with them. It is part of the hosted service.",
-      "updated": "2026-12-22T19:17:39+00:00",
+      "updated": "2026-12-22T19:21:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64291,7 +64696,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta \\sigma"
+          "symbol_latex": "\\Delta\\sigma"
         },
         {
           "name": "fat_class",
@@ -66324,7 +66729,7 @@
           "description": "Constant amplitude stress range at 2 million cycles with the same damage, γ_Ff included.",
           "unit": "MPa",
           "symbol": "Δσ_E,2",
-          "symbol_latex": "\\Delta \\sigma_{E,2}"
+          "symbol_latex": "\\Delta\\sigma_{E,2}"
         },
         {
           "name": "life_factor",
@@ -66614,7 +67019,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta \\sigma"
+          "symbol_latex": "\\Delta\\sigma"
         },
         {
           "name": "fat_class",
@@ -67480,7 +67885,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta \\sigma"
+          "symbol_latex": "\\Delta\\sigma"
         },
         {
           "name": "fat_class",
@@ -68169,7 +68574,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded joints; check the unit."
           },
-          "symbol_latex": "\\Delta \\sigma"
+          "symbol_latex": "\\Delta\\sigma"
         },
         {
           "name": "shear_stress_range",
@@ -68628,7 +69033,7 @@
             "unit": "MPa",
             "reason": "Stress ranges above 1000 MPa are implausible here; check the unit."
           },
-          "symbol_latex": "\\Delta \\sigma"
+          "symbol_latex": "\\Delta\\sigma"
         },
         {
           "name": "geometry_factor",

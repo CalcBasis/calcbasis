@@ -2723,6 +2723,13 @@ PIPING = {
             "Use this when a welded H-section for a light portal frame is assembled or inspected to the Chinese product standard JG/T 144. Enter the section and say whether the point is at a connection. It returns the allowed flange tilt, web offset, web flatness and size deviation, and compares measured values with them. It is part of the hosted service."
         ),
     },
+    "mechanical/G-8304": {
+        "group": "steel-beams",
+        "slug": "g-8304-fatigue-load-model-3",
+        "guidance": (
+            "Use this at the start of a fatigue check of a steel road bridge girder to the Eurocodes. Enter the span, the share of the vehicle that the girder carries, the traffic category and the design life. It moves the four-axle vehicle of Fatigue Load Model 3 across the span and returns the stress range, the number of vehicles and the equivalent range at 2 million cycles. Compare that range with the detail category of the weld or plate. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
