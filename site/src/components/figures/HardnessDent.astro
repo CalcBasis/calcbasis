@@ -1,0 +1,15 @@
+---
+/** Vickers pyramid in steel, and strength over hardness. Slots: H, m, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Left: the tip of a pyramid presses into a block. Right: two straight lines rise with the hardness; the upper one is the tensile strength.">
+  <Defs />
+  <path d="M18 150 H64 L100 172 L136 150 H182 V226 H18 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><path d="M100 172 L42 137 V96 H158 V137 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><rect x="76" y="60" width="48" height="36" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="100.0" y1="14.0" x2="100.0" y2="56.0" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="232.0" y1="214.0" x2="434.0" y2="214.0" marker-end="url(#ah)" /><line x1="232.0" y1="214.0" x2="232.0" y2="24.0" marker-end="url(#ah)" /></g>
+  <path d="M242.6 182.8 L411.8 41.3" stroke="#b93a0a" stroke-width="2.4" fill="none" /><path d="M242.6 191.1 L411.8 82.1" stroke="#14232b" stroke-width="2.2" fill="none" />
+  <g class="sym halo"><Sym s={l.H} x="424" y="234" anchor="end" /><Sym s={l.e} x="378.1538461538462" y="129.76636363636362" /></g><g class="sym load halo"><Sym s={l.m} x="348.9230769230769" y="81.85163636363636" anchor="end" /></g>
+</svg>

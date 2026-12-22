@@ -1,0 +1,208 @@
+calculation: mechanical/M-1102
+cases:
+- id: M-1102-V1
+  title: 200 HV, any steel
+  kind: hand_calculation
+  source: Straight lines of Pavlina and Van Tyne, worked by hand.
+  inputs:
+    vickers_hardness:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 647.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_strength:
+        value: 484.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_low:
+        value: 423.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_low:
+        value: 280.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.33539732
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1102-V2
+  title: Quenched and tempered steel
+  kind: hand_calculation
+  source: Straight lines of Pavlina and Van Tyne, worked by hand.
+  inputs:
+    vickers_hardness:
+      value: 320.0
+      unit: '1'
+    steel_group: low_work_hardening
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1018.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_strength:
+        value: 930.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardness:
+        value: 320.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_low:
+        value: 794.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_low:
+        value: 726.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.09500269
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1102-V3
+  title: Medium work hardening
+  kind: hand_calculation
+  source: Straight lines of Pavlina and Van Tyne, worked by hand.
+  inputs:
+    vickers_hardness:
+      value: 250.0
+      unit: '1'
+    steel_group: medium_work_hardening
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 850.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_strength:
+        value: 613.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardness:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_low:
+        value: 626.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_low:
+        value: 409.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.38581907
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1102-V4
+  title: Hardness for 1000 MPa
+  kind: hand_calculation
+  source: Straight lines of Pavlina and Van Tyne, worked by hand.
+  inputs:
+    wanted_tensile_strength:
+      value: 1000.0
+      unit: MPa
+    steel_group: high_work_hardening
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_strength:
+        value: 579.407755
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardness:
+        value: 273.401361
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_low:
+        value: 776.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_low:
+        value: 375.407755
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.72590027
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1102-B1
+  title: Softest steel of the tests
+  kind: boundary
+  source: 129 HV is the lower end; the low yield value is still above zero.
+  inputs:
+    vickers_hardness:
+      value: 129.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 381.886
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_strength:
+        value: 280.304
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardness:
+        value: 129.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_low:
+        value: 157.886
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_low:
+        value: 76.304
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.36239939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1102-R1
+  title: Harder than the tests
+  kind: reject
+  source: The lines end at 592 HV.
+  inputs:
+    vickers_hardness:
+      value: 700.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-1102-R2
+  title: Nothing given
+  kind: reject
+  source: Hardness or strength is needed.
+  inputs:
+    steel_group: all_steels
+  expect_error: missing_input
+- id: M-1102-R3
+  title: Both given
+  kind: reject
+  source: Only one can lead.
+  inputs:
+    vickers_hardness:
+      value: 200.0
+      unit: '1'
+    wanted_tensile_strength:
+      value: 600.0
+      unit: MPa
+  expect_error: conflicting_inputs

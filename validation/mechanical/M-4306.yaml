@@ -1,0 +1,305 @@
+calculation: mechanical/M-4306
+cases:
+- id: M-4306-V1
+  title: Industrial gear unit
+  kind: hand_calculation
+  source: Equations in inches, worked by hand.
+  inputs:
+    face_width:
+      value: 38.0
+      unit: mm
+    pinion_diameter:
+      value: 42.5
+      unit: mm
+    tangential_force:
+      value: 0.77
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.22104219
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.0706125521
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.150429642
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.0706125521
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.150429642
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 24.7421708
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-4306-V2
+  title: Narrow open gear
+  kind: hand_calculation
+  source: Equations in inches, worked by hand.
+  inputs:
+    face_width:
+      value: 20.0
+      unit: mm
+    pinion_diameter:
+      value: 100.0
+      unit: mm
+    enclosure: open
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.28510218
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.260102176
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.260102176
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4306-V3
+  title: Crowned and lapped, pinion off the middle
+  kind: hand_calculation
+  source: Equations in inches, worked by hand.
+  inputs:
+    face_width:
+      value: 120.0
+      unit: mm
+    pinion_diameter:
+      value: 90.0
+      unit: mm
+    enclosure: precision_enclosed
+    crowned: 'yes'
+    adjusted_or_lapped: 'yes'
+    pinion_offset:
+      value: 60.0
+      unit: mm
+    bearing_span:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.21688142
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.136301837
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.0805795871
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.154888451
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.125905605
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4306-V4
+  title: Very wide gear
+  kind: hand_calculation
+  source: Equations in inches, worked by hand.
+  inputs:
+    face_width:
+      value: 600.0
+      unit: mm
+    pinion_diameter:
+      value: 500.0
+      unit: mm
+    enclosure: extra_precision_enclosed
+    pinion_offset:
+      value: 50.0
+      unit: mm
+    bearing_span:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.56952931
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.370852124
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.19867719
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.370852124
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.19867719
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4306-B1
+  title: Face width of exactly one inch
+  kind: boundary
+  source: The two branches of the proportion factor meet at 25.4 mm.
+  inputs:
+    face_width:
+      value: 25.4
+      unit: mm
+    pinion_diameter:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.20237367
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.0596666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.142707
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.0596666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.142707
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4306-B2
+  title: Offset at the limit of 0.175
+  kind: boundary
+  source: From S_1/S = 0.175 on the factor is 1.1.
+  inputs:
+    face_width:
+      value: 50.0
+      unit: mm
+    pinion_diameter:
+      value: 80.0
+      unit: mm
+    pinion_offset:
+      value: 35.0
+      unit: mm
+    bearing_span:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.21230892
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_part:
+        value: 0.0545669291
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_part:
+        value: 0.157741986
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportion_factor:
+        value: 0.0496062992
+        unit: '1'
+        rel_tol: 1.0e-06
+      alignment_factor:
+        value: 0.157741986
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4306-R1
+  title: Face wider than twice the pinion
+  kind: reject
+  source: Outside the equations.
+  inputs:
+    face_width:
+      value: 170.0
+      unit: mm
+    pinion_diameter:
+      value: 80.0
+      unit: mm
+  expect_error: out_of_scope
+- id: M-4306-R2
+  title: Offset without the bearing distance
+  kind: reject
+  source: Both are needed.
+  inputs:
+    face_width:
+      value: 50.0
+      unit: mm
+    pinion_diameter:
+      value: 80.0
+      unit: mm
+    pinion_offset:
+      value: 35.0
+      unit: mm
+  expect_error: missing_input
+- id: M-4306-R3
+  title: Overhung pinion
+  kind: reject
+  source: The pinion must sit between its bearings.
+  inputs:
+    face_width:
+      value: 50.0
+      unit: mm
+    pinion_diameter:
+      value: 80.0
+      unit: mm
+    pinion_offset:
+      value: 135.0
+      unit: mm
+    bearing_span:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value

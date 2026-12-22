@@ -1,0 +1,189 @@
+calculation: mechanical/M-4305
+cases:
+- id: M-4305-P1
+  title: Commercial gears of the textbook
+  kind: published
+  source: 'Shigley, example 14-4: Q_v = 6 and 4.005 m/s, K_v = 1.377.'
+  inputs:
+    quality_number:
+      value: 6.0
+      unit: '1'
+    pitch_line_velocity:
+      value: 4.005
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.377
+        unit: '1'
+        rel_tol: 0.003
+- id: M-4305-V1
+  title: Speed from the diameter
+  kind: hand_calculation
+  source: Equation in feet per minute, worked by hand.
+  inputs:
+    quality_number:
+      value: 8.0
+      unit: '1'
+    pitch_diameter:
+      value: 120.0
+      unit: mm
+    rotational_speed:
+      value: 1450.0
+      unit: rpm
+    tangential_force:
+      value: 3.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.34395063
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 9.1106187
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 29.1279741
+        unit: m/s
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.629960525
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant:
+        value: 70.7222106
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 4.03185189
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-4305-V2
+  title: Fractional quality number
+  kind: hand_calculation
+  source: Equation in feet per minute, worked by hand.
+  inputs:
+    quality_number:
+      value: 9.5
+      unit: '1'
+    pitch_line_velocity:
+      value: 20.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.30488405
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 38.1961781
+        unit: m/s
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.460503937
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant:
+        value: 80.2117795
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4305-B1
+  title: Perfect gears
+  kind: boundary
+  source: At Q_v = 12 the exponent is zero and the factor 1.
+  inputs:
+    quality_number:
+      value: 12.0
+      unit: '1'
+    pitch_line_velocity:
+      value: 30.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      constant:
+        value: 106.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4305-W1
+  title: Too fast for the quality
+  kind: hand_calculation
+  source: Equation in feet per minute, worked by hand.
+  inputs:
+    quality_number:
+      value: 5.0
+      unit: '1'
+    pitch_line_velocity:
+      value: 25.0
+      unit: m/s
+  expect:
+    warnings:
+    - above_speed_limit
+    results:
+      dynamic_factor:
+        value: 2.12616035
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 25.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 16.3718297
+        unit: m/s
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.914826428
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant:
+        value: 54.7697201
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4305-R1
+  title: No speed
+  kind: reject
+  source: The speed is needed.
+  inputs:
+    quality_number:
+      value: 6.0
+      unit: '1'
+    pitch_diameter:
+      value: 100.0
+      unit: mm
+  expect_error: missing_input
+- id: M-4305-R2
+  title: Speed given twice
+  kind: reject
+  source: Only one way may be used.
+  inputs:
+    quality_number:
+      value: 6.0
+      unit: '1'
+    pitch_line_velocity:
+      value: 5.0
+      unit: m/s
+    pitch_diameter:
+      value: 100.0
+      unit: mm
+    rotational_speed:
+      value: 1000.0
+      unit: rpm
+  expect_error: conflicting_inputs
