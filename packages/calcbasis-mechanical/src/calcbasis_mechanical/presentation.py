@@ -2898,6 +2898,55 @@ PIPING = {
             "Use this when a stocky cross-section should be allowed to go past its plastic moment or its yield force, most of all in stainless steel. You need the elastic local buckling stress of the whole section, which mechanical/G-7108 can give. Member buckling is a separate check. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1302": {
+        "group": "steel-sections",
+        "slug": "g-1302-american-s-shapes",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American S shape (standard I-beam with sloped flanges), named as in the trade, for example S12X31.8. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1303": {
+        "group": "steel-sections",
+        "slug": "g-1303-american-c-channels",
+        "guidance": (
+            "Use this to get the dimensions, centroid and section properties of an American standard channel (C shape), named as in the trade, for example C10X15.3. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1304": {
+        "group": "steel-sections",
+        "slug": "g-1304-american-angles",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American angle, named as in the trade, for example L6X4X1/2, with the least radius of gyration r_z. Give the gap to get the radius of gyration of two angles back to back. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1305": {
+        "group": "steel-sections",
+        "slug": "g-1305-american-wt-tees",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a structural tee cut from an American W shape, for example WT9X17.5 from W18X35, with the values needed for flexural-torsional buckling. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1313": {
+        "group": "steel-sections",
+        "slug": "g-1313-chinese-h-sections",
+        "guidance": (
+            "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled H section of the series HW, HM, HN or HT, named by its real sizes, for example HN400x200x8x13. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1314": {
+        "group": "steel-sections",
+        "slug": "g-1314-chinese-beams-channels",
+        "guidance": (
+            "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled I-beam or channel with sloped flanges, for example I20a or C20a. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1321": {
+        "group": "steel-sections",
+        "slug": "g-1321-chinese-angles",
+        "guidance": (
+            "Use this to get the dimensions, weight, centroid and section properties of a Chinese equal or unequal angle, for example L100x100x10. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

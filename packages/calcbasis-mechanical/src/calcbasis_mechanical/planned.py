@@ -2247,6 +2247,90 @@ _PLANNED = (
         keywords=('continuous strength method', 'CSM cross-section resistance', 'strain hardening bending resistance', 'deformation based design steel', 'stainless steel CSM moment', 'base curve local slenderness strain', '连续强度法', '应变硬化 截面承载力', '不锈钢 连续强度法 受弯'),
         related=('mechanical/G-7108', 'mechanical/G-7401'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1302',
+        name='American S shapes (standard I-beams): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 28 American S shapes with sloped flanges, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('S shape dimensions', 'S12X31.8 section properties', 'American standard beam table', 'S beam tapered flange', 'monorail beam S shape properties', '美标 工字钢 S 型钢', 'S 型钢 截面特性', '美标 斜翼缘 工字钢'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1303',
+        name='American C shapes (standard channels): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 29 American standard channels with sloped flanges, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('C shape dimensions', 'C10X15.3 section properties', 'American standard channel table', 'C channel centroid', 'steel channel tapered flange', '美标 槽钢 C 型', '美标 槽钢 截面特性', '美标 槽钢 形心'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1304',
+        name='American angles L and double angles 2L: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid and section properties of 131 American angles from L2X2 to L8X8, with the radii of gyration of a pair of angles back to back at a given gap.'
+        ),
+        methods=('section properties of two rectangular legs',),
+        keywords=('American angle section properties', 'L6X4X1/2 dimensions', 'L4X4X1/4 radius of gyration rz', 'double angle 2L properties', '2L back to back gusset gap', 'steel angle table inch', '美标 角钢', '美标 双角钢 2L', '角钢 最小回转半径 rz'),
+        related=('mechanical/G-1310', 'mechanical/G-1205', 'mechanical/G-2103', 'mechanical/G-2106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1305',
+        name='American WT tees cut from W shapes: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 287 structural tees split from American W shapes, with the centroid, both moduli of the strong axis and the constants for flexural-torsional buckling.'
+        ),
+        methods=('section properties from the outline of the shape; AISC 360-16 E4',),
+        keywords=('WT shape section properties', 'structural tee table', 'WT9X17.5', 'tee cut from W shape', 'split tee centroid', 'WT flexural constant H', '美标 T 型钢 WT', '剖分 T 型钢 截面特性', 'T 型钢 形心'),
+        related=('mechanical/G-1301', 'mechanical/G-1201', 'mechanical/G-2103'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1313',
+        name='Chinese hot-rolled H sections (HW, HM, HN, HT): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 115 Chinese hot-rolled H sections of the wide, middle, narrow and thin-wall series, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('Chinese H beam dimensions', 'HN400x200x8x13 section properties', 'GB/T 11263 H section table', 'HW300x300x10x15', 'HW HM HN HT series', '国标 热轧 H 型钢', 'H 型钢 HW HM HN 截面特性', 'H 型钢 规格表 理论重量'),
+        related=('mechanical/G-1201', 'mechanical/G-1316', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1314',
+        name='Chinese I-beams and channels (GB/T 706): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 45 Chinese I-beams from I10 to I63c and 41 channels from C5 to C40c, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('Chinese I-beam dimensions', 'I20a section properties', 'GB/T 706 I-beam table', 'Chinese channel steel C20a', 'GB 706 channel dimensions', '国标 工字钢', '国标 槽钢 截面特性', '工字钢 槽钢 规格表'),
+        related=('mechanical/G-1201', 'mechanical/G-1313', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1321',
+        name='Chinese equal and unequal angles (GB/T 706): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid, principal axes and section properties of 186 Chinese hot-rolled angles from L20x20x3 to L250x250x35, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('Chinese angle steel dimensions', 'GB/T 706 angle table', 'L100x100x10 GB section properties', 'L125x80x10 unequal angle GB', '国标 角钢', '国标 等边角钢 截面特性', '国标 不等边角钢 规格表'),
+        related=('mechanical/G-1310', 'mechanical/G-1204', 'mechanical/G-1214', 'mechanical/G-1314'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
