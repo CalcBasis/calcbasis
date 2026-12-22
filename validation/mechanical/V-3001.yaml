@@ -100,3 +100,17 @@ cases:
       end_1: head
       end_2: line_of_support
     expect_error: missing_input
+  - id: V-3001-R2
+    title: Thickness not less than half the outside diameter
+    kind: reject
+    source: >-
+      D_o = 2000 mm and t = 1200 mm describe no cylinder.
+    inputs:
+      straight_length: {value: 3000, unit: mm}
+      end_1: head
+      end_2: head
+      head_depth_1: {value: 500, unit: mm}
+      head_depth_2: {value: 500, unit: mm}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 1200, unit: mm}
+    expect_error: invalid_value

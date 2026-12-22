@@ -262,7 +262,7 @@ register(
             "Nu = (f/8)·(Re − 1000)·Pr/[1 + 12.7·√(f/8)·(Pr^(2/3) − 1)]·[1 + (d_i/L)^(2/3)]·φ, "
             "f = (0.790·ln Re − 1.64)^(−2)   (Re ≥ 2300)",
             "Nu = [3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3))]·φ, Gz = Re·Pr·d_i/L   (Re < 2300)",
-            "φ = (μ/μ_w)^0.14",
+            "φ = (μ/μ_w)^0.14; without L the entry factor [1 + (d_i/L)^(2/3)] is 1",
             "h_i = Nu·k/d_i, h_io = h_i·d_i/d_o",
         ),
         assumptions=(

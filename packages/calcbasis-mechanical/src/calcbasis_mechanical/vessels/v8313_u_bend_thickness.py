@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/V-8313"
 
@@ -24,6 +24,13 @@ TEMA = Source(
 
 def _formula(v, ctx):
     do, radius, t1 = v["tube_outside_diameter"], v["bend_mean_radius"], v["straight_required_thickness"]
+    if radius <= do / 2.0:
+        raise CalcError(
+            "invalid_value",
+            f"The bend mean radius ({radius:g} mm) is not more than half the tube outside diameter ({do:g} mm): "
+            "the inside of the bend would have zero or negative radius. No result is returned.",
+            hint="The mean radius is measured to the tube centreline; check that a diameter was not given.",
+        )
     factor = 1.0 + do / (4.0 * radius)
     out = {
         "wall_before_bending": t1 * factor,
@@ -47,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="U-bend tube wall thickness before bending (TEMA)",
-        version="1.0.1",
+        version="1.1.0",
         summary=(
             "Minimum tube wall before bending a U-tube so that the thinned outer side of the bend still has the "
             "wall a straight tube needs, by the TEMA rule t0 = t1·(1 + do/4R), with a check of a chosen gauge."

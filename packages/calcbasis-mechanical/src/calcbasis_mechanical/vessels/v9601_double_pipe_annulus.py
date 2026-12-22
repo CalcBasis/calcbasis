@@ -230,7 +230,9 @@ register(
         formulas=(
             "A_a = π·(D_2² − D_1²)/4, G = ṁ/(n·A_a), v = G/ρ",
             "D_e = (D_2² − D_1²)/D_1 (heated perimeter) or D_2 − D_1 (hydraulic); D_h = D_2 − D_1",
-            "Re = G·D_e/μ; Nu by Gnielinski (Re ≥ 2300) or Hausen, with (μ/μ_w)^0.14; h_o = Nu·k/D_e",
+            "Re = G·D_e/μ; Re ≥ 2300: Nu = Gnielinski with the smooth-tube f = (0.790·ln Re − 1.64)^(−2), times "
+            "[1 + (D_e/L)^(2/3)]·(μ/μ_w)^0.14, L = one leg",
+            "Re < 2300: Nu = [3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3))]·(μ/μ_w)^0.14, Gz = Re·Pr·D_e/L; h_o = Nu·k/D_e",
             "ΔP_f = f·(2·L·N_h/n)/D_h·ρ·v²/2·(μ/μ_w)^(−m), f = f(G·D_h/μ, ε/D_h), m = 0.14 (0.25 laminar)",
             "ΔP_r = K_r·(N_h/n)·ρ·v²/2, ΔP = ΔP_f + ΔP_r",
         ),

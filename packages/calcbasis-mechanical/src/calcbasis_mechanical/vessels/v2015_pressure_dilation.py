@@ -36,6 +36,13 @@ def strains(shape: str, p: float, radius: float, t: float, e_mod: float, nu: flo
 def _formula(v, ctx):
     shape, p, radius, t = v["shape"], v["pressure"], v["mean_radius"], v["thickness"]
     e_mod, nu, length = v["elastic_modulus"] * 1e3, v["poisson_ratio"], v["length"]
+    if t >= 2.0 * radius:
+        raise CalcError(
+            "invalid_value",
+            f"The thickness ({t:g} mm) is not less than twice the mean radius ({radius:g} mm), so the inside "
+            "radius would be zero or negative. No result is returned.",
+            hint="Check the units, and whether a diameter was given as the radius.",
+        )
     hoop, axial = strains(shape, p, radius, t, e_mod, nu)
     volume_strain = 2.0 * hoop + axial
     out = {
@@ -69,7 +76,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Radial growth and volume increase of a shell under pressure",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Elastic radial growth, strain and increase of contained volume of a thin cylindrical or spherical "
             "shell under internal pressure, for clearances, strain-gauge checks and the extra liquid a vessel "
