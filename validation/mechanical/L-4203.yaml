@@ -1,0 +1,121 @@
+calculation: mechanical/L-4203
+cases:
+- id: L-4203-V1
+  title: Roughness B at 10 m
+  kind: published
+  source: 'GB 50009-2012 Table 8.6.1: β_gz = 1.70 for roughness B at 10 m. By hand 1 + 2 x 2.5 x 0.14 = 1.70.'
+  inputs:
+    terrain_roughness: B
+    height:
+      value: 10
+      unit: m
+  expect:
+    results:
+      gust_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-09
+      design_gust_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: L-4203-V2
+  title: Roughness C at 50 m
+  kind: published
+  source: 'Table 8.6.1: 1.81 for roughness C at 50 m. By hand 1 + 5 x 0.23 x 5^(−0.22) = 1.80709.'
+  inputs:
+    terrain_roughness: C
+    height:
+      value: 50
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      gust_factor:
+        value: 1.8070946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4203-V3
+  title: Roughness D at 100 m
+  kind: published
+  source: 'Table 8.6.1: 1.98 for roughness D at 100 m. By hand 1 + 5 x 0.39 x 10^(−0.30) = 1.97732.'
+  inputs:
+    terrain_roughness: D
+    height:
+      value: 100
+      unit: m
+  expect:
+    results:
+      gust_factor:
+        value: 1.97731511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4203-V4
+  title: Roughness A at 300 m, GB 55001 minimum governs
+  kind: hand_calculation
+  source: >-
+    GB 50009: 1 + 0.6 x 30^(−0.12) = 1.39893 (1.40 in Table 8.6.1). μ_z = 1.284 x 30^0.24 = 2.90452; GB 55001 4.6.5
+    minimum 1 + 0.7/√2.90452 = 1.41073, which governs.
+  inputs:
+    terrain_roughness: A
+    height:
+      value: 300
+      unit: m
+  expect:
+    warnings:
+    - below_gb55001_minimum
+    results:
+      gust_factor:
+        value: 1.39893
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_gust_factor:
+        value: 1.41073431
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_gust_factor:
+        value: 1.41073431
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4203-B1
+  title: Below the cut-off height
+  kind: boundary
+  source: 'Roughness B at 3 m uses the 10 m value: 1.70 (Table 8.6.1 gives 1.70 at 5 m).'
+  inputs:
+    terrain_roughness: B
+    height:
+      value: 3
+      unit: m
+  expect:
+    warnings:
+    - below_cutoff_height
+    results:
+      gust_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: L-4203-B2
+  title: Above the gradient height
+  kind: boundary
+  source: Roughness D at 550 m equals 1 + 1.95 x 55^(−0.3) = 1.58604 (1.59 in the table); 600 m keeps it.
+  inputs:
+    terrain_roughness: D
+    height:
+      value: 600
+      unit: m
+  expect:
+    results:
+      gust_factor:
+        value: 1.58603804
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4203-R1
+  title: Negative height
+  kind: reject
+  source: A height below ground is refused.
+  inputs:
+    terrain_roughness: B
+    height:
+      value: -1
+      unit: m
+  expect_error: out_of_scope

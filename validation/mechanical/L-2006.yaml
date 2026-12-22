@@ -86,15 +86,15 @@ cases:
       results:
         exposure_coefficient: {value: 1.0350, unit: "1", rel_tol: 1.0e-4}
   - id: L-2006-B2
-    title: Above the gradient height in ASCE 7-22
+    title: At the gradient height in ASCE 7-22
     kind: boundary
-    source: "Exposure C at 2800 ft, above z_g = 2460 ft: K_z stays at 2.41 x 1 = 2.41."
+    source: "Exposure C at z_g = 2460 ft: K_z = 2.41 x (2460/2460)^(2/9.8) = 2.41, the top of the profile."
     inputs:
       edition: asce_7_22
       exposure: C
-      height: {value: 2800, unit: ft}
+      height: {value: 2460, unit: ft}
     expect:
-      warnings: [above_gradient_height]
+      no_warnings: true
       results:
         exposure_coefficient: {value: 2.41, unit: "1", rel_tol: 1.0e-9}
   - id: L-2006-R1
@@ -105,4 +105,13 @@ cases:
       edition: asce_7_16
       exposure: C
       height: {value: 1000, unit: ft}
+    expect_error: out_of_scope
+  - id: L-2006-R2
+    title: ASCE 7-22 above the gradient height
+    kind: reject
+    source: "ASCE 7-22 gives the expression up to z_g = 2460 ft in Exposure C; 2800 ft is outside it."
+    inputs:
+      edition: asce_7_22
+      exposure: C
+      height: {value: 2800, unit: ft}
     expect_error: out_of_scope

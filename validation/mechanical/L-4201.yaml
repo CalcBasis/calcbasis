@@ -1,0 +1,224 @@
+calculation: mechanical/L-4201
+cases:
+- id: L-4201-V1
+  title: 100 m concrete building, roughness B, top
+  kind: hand_calculation
+  source: >-
+    x_1 = 30 x 0.4/√0.5 = 16.9706; R = √(π/0.3 x x_1²/(1 + x_1²)^(4/3)) = 1.25635; ρ_z = 10√(100 + 60e^(−5/3) −
+    60)/100 = 0.71647; ρ_x = 10√(30 + 50e^(−0.6) − 50)/30 = 0.90925; μ_z = 10^0.30 = 1.99526; B_z = 0.670 x 100^0.187
+    x 0.90925 x 0.71647 x 1.0/1.99526 = 0.51755; β_z = 1 + 2 x 2.5 x 0.14 x 0.51755 x √(1 + R²) = 1.58174.
+  inputs:
+    terrain_roughness: B
+    structure_type: building
+    total_height:
+      value: 100
+      unit: m
+    height:
+      value: 100
+      unit: m
+    width:
+      value: 30
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+    damping_ratio: 0.05
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    mode_shape: 1.0
+  expect:
+    no_warnings: true
+    results:
+      vibration_factor:
+        value: 1.58173964
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_factor:
+        value: 1.2563539
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_factor:
+        value: 0.517551244
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_parameter:
+        value: 16.9705627
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_correlation:
+        value: 0.716467279
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_correlation_factor:
+        value: 0.909247662
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4201-V2
+  title: Tapered steel tower, roughness C
+  kind: hand_calculation
+  source: >-
+    θ_v by linear interpolation in Table 8.4.5-2 at B(H)/B(0) = 0.45: 2.08 − 0.33 x 0.5 = 1.915; θ_B = 0.7; ρ_x
+    = 1 (narrow tower). x_1 = 30 x 0.8/√(0.54 x 0.6) = 42.1637; R = 2.07821; ρ_z = 0.68779; μ_z(80) = 0.544 x 8^0.44
+    = 1.35818; B_z = 0.404 x 120^0.292 x 0.68779 x 0.55/1.35818 x 0.7 x 1.915 = 0.61042; β_z = 1 + 5 x 0.23 x 0.61042
+    x √(1 + R²) = 2.61898.
+  inputs:
+    terrain_roughness: C
+    structure_type: tower
+    total_height:
+      value: 120
+      unit: m
+    height:
+      value: 80
+      unit: m
+    width:
+      value: 10
+      unit: m
+    natural_frequency:
+      value: 0.8
+      unit: Hz
+    damping_ratio: 0.01
+    basic_wind_pressure:
+      value: 0.6
+      unit: kPa
+    mode_shape: 0.55
+    horizontal_correlation: unity
+    top_width_ratio: 0.45
+    width_ratio_at_height: 0.7
+  expect:
+    results:
+      vibration_factor:
+        value: 2.61898002
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_factor:
+        value: 2.07821393
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_factor:
+        value: 0.610421398
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4201-B1
+  title: Height above the 350 m cap for roughness B
+  kind: boundary
+  source: 'H = 400 m is taken as 350 m in B_z and ρ_z: ρ_z = 0.48670, B_z = 0.17521; β_z = 1.34460.'
+  inputs:
+    terrain_roughness: B
+    structure_type: building
+    total_height:
+      value: 400
+      unit: m
+    height:
+      value: 200
+      unit: m
+    width:
+      value: 40
+      unit: m
+    natural_frequency:
+      value: 0.15
+      unit: Hz
+    damping_ratio: 0.02
+    basic_wind_pressure:
+      value: 0.4
+      unit: kPa
+    mode_shape: 0.5
+  expect:
+    warnings:
+    - height_capped
+    results:
+      vibration_factor:
+        value: 1.34460245
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_correlation:
+        value: 0.486701264
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4201-B2
+  title: x_1 not above 5
+  kind: boundary
+  source: >-
+    x_1 = 30 x 0.05/√(0.26 x 0.8) = 3.2890 ≤ 5 is flagged and used unchanged: R = 4.58719, β_z = 7.63722.
+  inputs:
+    terrain_roughness: D
+    structure_type: tower
+    total_height:
+      value: 60
+      unit: m
+    height:
+      value: 60
+      unit: m
+    width:
+      value: 5
+      unit: m
+    natural_frequency:
+      value: 0.05
+      unit: Hz
+    damping_ratio: 0.01
+    basic_wind_pressure:
+      value: 0.8
+      unit: kPa
+    mode_shape: 1.0
+  expect:
+    warnings:
+    - x1_not_above_5
+    results:
+      frequency_parameter:
+        value: 3.28896757
+        unit: '1'
+        rel_tol: 1.0e-06
+      vibration_factor:
+        value: 7.63722397
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4201-R1
+  title: Height above the top
+  kind: reject
+  source: z = 120 m on a 100 m structure is refused.
+  inputs:
+    terrain_roughness: B
+    structure_type: building
+    total_height:
+      value: 100
+      unit: m
+    height:
+      value: 120
+      unit: m
+    width:
+      value: 30
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+    damping_ratio: 0.05
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    mode_shape: 1.0
+  expect_error: invalid_value
+- id: L-4201-R2
+  title: Width more than twice the height
+  kind: reject
+  source: Expression (8.4.6-2) is limited to B ≤ 2H.
+  inputs:
+    terrain_roughness: B
+    structure_type: building
+    total_height:
+      value: 30
+      unit: m
+    height:
+      value: 30
+      unit: m
+    width:
+      value: 70
+      unit: m
+    natural_frequency:
+      value: 1.0
+      unit: Hz
+    damping_ratio: 0.05
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    mode_shape: 1.0
+  expect_error: out_of_scope

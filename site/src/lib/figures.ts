@@ -1068,6 +1068,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { q: 'q_z', V: 'V' },
     caption: 'The basic wind speed V is a gust speed at 33 ft over open terrain. The exposure coefficient moves it to the height and terrain of the site, and the velocity pressure q_z is what that wind exerts when it is brought to rest.',
   },
+  'mechanical/L-3002': {
+    figure: 'wind-profile', title: 'Roughness factor at the height z',
+    labels: { z: 'z', q: 'c_r' },
+    caption: 'The mean wind grows with the logarithm of the height above the ground. The roughness factor c_r sets how much faster it blows at the height z than the basic wind velocity at 10 m over open country.',
+  },
+  'mechanical/L-3004': {
+    figure: 'wind-profile', title: 'Mean wind velocity at the height z',
+    labels: { z: 'z', q: 'I_v', V: 'v_m' },
+    caption: 'The mean wind velocity v_m follows a logarithmic profile. The turbulence intensity I_v, the gustiness relative to the mean, is largest near the ground and over rough terrain.',
+  },
   'mechanical/L-3005': {
     figure: 'wind-profile', title: 'Peak velocity pressure at the height z',
     labels: { z: 'z', q: 'q_p', V: 'v_m' },
@@ -1082,6 +1092,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'wind-profile', title: 'Wind load on a surface at the height z',
     labels: { z: 'z', q: 'w_k' },
     caption: 'The wind load w_k acts normal to the surface. It is the basic wind pressure scaled for the height, the shape of the building and the dynamic response of the structure.',
+  },
+  'mechanical/L-4006': {
+    figure: 'wind-profile', title: 'Wind load on cladding at the height z',
+    labels: { z: 'z', q: 'w_k' },
+    caption: 'Cladding responds to short gusts rather than to the mean wind, so its load uses the gust factor and local shape coefficients, which are higher near edges and corners.',
+  },
+  'mechanical/L-4201': {
+    figure: 'wind-profile', title: 'Along-wind vibration of a tall structure',
+    labels: { z: 'z', q: 'β_z' },
+    caption: 'A tall flexible structure sways in the gusts. β_z adds the background part of the gust loading and the resonant part from vibration in the first mode to the mean wind load at the height z.',
+  },
+  'mechanical/L-4203': {
+    figure: 'wind-profile', title: 'Gust factor at the height z',
+    labels: { z: 'z', q: 'β_gz' },
+    caption: 'Gusts are stronger relative to the mean wind near the ground and over rough terrain. β_gz turns the mean wind pressure into the peak gust pressure that cladding has to carry.',
   },
   'mechanical/V-9002': {
     figure: 'exchanger-temps', title: 'Stream temperatures along a counterflow exchanger',

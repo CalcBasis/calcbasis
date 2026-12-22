@@ -62,9 +62,9 @@ export default {
       { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload, joint stiffness, bolt stress and fatigue, each run against verification cases.', group: 'bolted-joints' },
       { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups, fatigue and preheat, each run against verification cases.', group: 'welds' },
       { icon: 'pipe', title: 'Piping', text: 'Pipe data, pressure design, flow and pressure drop, surge, pipe stress, supports, insulation and pressure relief.', idPrefix: 'P-' },
-      { icon: 'vessel', title: 'Pressure vessels and heat exchangers', text: 'Shells, heads and covers under pressure, supports, and the thermal design of heat exchangers. New groups are added as they pass their verification cases.', idPrefix: 'V-', inProgress: true, planned: [] },
-      { icon: 'steel', title: 'Structural steel', text: 'Section properties and classification, columns and beams. Connections and further member checks follow.', idPrefix: 'G-', inProgress: true, planned: [] },
-      { icon: 'load', title: 'Loads', text: 'Wind, snow, seismic and imposed loads for buildings and equipment. The first calculations are being checked and are not in the catalog yet.', idPrefix: 'L-', inProgress: true, planned: ['Wind pressure and exposure', 'Snow loads', 'Seismic loads', 'Imposed loads', 'Return period and probability'] },
+      { icon: 'vessel', title: 'Pressure vessels and heat exchangers', text: 'Shells, heads, covers and openings under internal and external pressure, flanges, supports with wind and seismic loads, stress analysis, and the thermal and mechanical design of heat exchangers.', idPrefix: 'V-', inProgress: true, planned: [] },
+      { icon: 'steel', title: 'Structural steel', text: 'Sections, columns, beams and beam-columns, frame stability, plate girders, joints, trusses, composite beams, cold-formed and stainless members, and fire design.', idPrefix: 'G-', inProgress: true, planned: [] },
+      { icon: 'load', title: 'Loads', text: 'Wind, snow, seismic and imposed loads for buildings and equipment. Return periods and wind pressure to ASCE 7, EN 1991-1-4 and GB 50009 are in the catalog; the rest follow as they pass their verification cases.', idPrefix: 'L-', inProgress: true, planned: ['Wind pressure and exposure', 'Snow loads', 'Seismic loads', 'Imposed loads', 'Return period and probability'] },
     ],
   },
   use: {
