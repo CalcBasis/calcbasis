@@ -1,0 +1,78 @@
+calculation: mechanical/F-8205
+cases:
+- id: F-8205-V1
+  title: From the suction side to 200 bar
+  kind: hand_calculation
+  source: Following the pressure in 2000 steps from 50 °C the bubble reaches 1191.8413 °C; 350 °C are reached at 9.07640
+    bar. Its volume falls to 0.02285193.
+  inputs:
+    end_pressure: 200 bar
+    oil_temperature: 50 degC
+    ignition_temperature: 350 degC
+  expect:
+    warnings:
+    - bubble_can_ignite
+    results:
+      bubble_temperature:
+        value: 1191.84128
+        unit: degC
+        rel_tol: 1.0e-06
+      ignition_pressure:
+        value: 9.07640112
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 198.384653
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_share:
+        value: 0.0228519258
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_share:
+        value: 0.283775089
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8205-V2
+  title: Slower rise with some cooling
+  kind: hand_calculation
+  source: 'With an exponent of 1.25 from -0.2 to 20 bar: 326.92599 °C.'
+  inputs:
+    start_pressure: -0.2 bar
+    end_pressure: 20 bar
+    oil_temperature: 40 degC
+    exponent: 1.25
+    ignition_temperature: 350 degC
+  expect:
+    no_warnings: true
+    results:
+      bubble_temperature:
+        value: 326.925986
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-8205-B1
+  title: Doubled absolute pressure
+  kind: boundary
+  source: 'Twice the absolute pressure: 293.15 K x 2^(2/7).'
+  inputs:
+    end_pressure: 1.01325 bar
+    oil_temperature: 20 degC
+  expect:
+    results:
+      pressure_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bubble_temperature:
+        value: 84.2038527
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-8205-R1
+  title: Pressure that falls
+  kind: reject
+  source: The bubble would grow.
+  inputs:
+    start_pressure: 100 bar
+    end_pressure: 50 bar
+    oil_temperature: 50 degC
+  expect_error: out_of_scope

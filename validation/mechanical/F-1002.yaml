@@ -1,0 +1,99 @@
+calculation: mechanical/F-1002
+cases:
+- id: F-1002-V1
+  title: 500 N on 20 mm lift a 100 mm piston
+  kind: hand_calculation
+  source: 500 N on 314.15927 mm² give 15.915494 bar; on 7853.9816 mm² that is 25 times the force, 12.5 kN. 50 mm of stroke
+    become 2 mm.
+  inputs:
+    small_piston_diameter: 20 mm
+    large_piston_diameter: 100 mm
+    input_force: 500 N
+    small_piston_stroke: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      load_force_carried:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-06
+      small_piston_pressure:
+        value: 15.9154943
+        unit: bar
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      large_piston_stroke:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      column_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-1002-V2
+  title: 20 kN two metres higher, with friction
+  kind: hand_calculation
+  source: 'The load needs 26.805043 bar, the oil column 870 x 9.80665 x 2 = 0.1706357 bar more: 892.06941 N at the small
+    piston, with 5 % friction at both.'
+  inputs:
+    small_piston_diameter: 20 mm
+    large_piston_diameter: 100 mm
+    load_force: 20 kN
+    height_difference: 2 m
+    efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      input_force_needed:
+        value: 892.069413
+        unit: N
+        rel_tol: 1.0e-06
+      column_pressure:
+        value: 0.17063571
+        unit: bar
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 22.41978
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1002-B1
+  title: Equal pistons
+  kind: boundary
+  source: Two equal pistons pass the force on unchanged.
+  inputs:
+    small_piston_diameter: 50 mm
+    large_piston_diameter: 50 mm
+    input_force: 800 N
+  expect:
+    results:
+      load_force_carried:
+        value: 0.8
+        unit: kN
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1002-R1
+  title: Oil column heavier than the push
+  kind: reject
+  source: 1 N gives 0.0318 bar, the column of 5 m needs 0.4266 bar.
+  inputs:
+    small_piston_diameter: 20 mm
+    large_piston_diameter: 100 mm
+    input_force: 1 N
+    height_difference: 5 m
+  expect_error: out_of_scope
+- id: F-1002-R2
+  title: Both forces given
+  kind: reject
+  source: One force follows from the other.
+  inputs:
+    small_piston_diameter: 20 mm
+    large_piston_diameter: 100 mm
+    input_force: 500 N
+    load_force: 12 kN
+  expect_error: invalid_value

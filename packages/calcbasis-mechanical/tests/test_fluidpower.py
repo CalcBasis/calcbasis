@@ -918,3 +918,33 @@ def test_blow_off_time_shrinks_with_the_supply_pressure():
     }
     times = [_run("F-9511", supply_pressure=f"{p} bar", **gripper)["release_time"] for p in (0, 0.5, 2, 4)]
     assert all(a > b for a, b in pairwise(times))
+
+
+def test_hydraulic_lock_changes_sign_with_the_taper():
+    base = {"spool_diameter": "16 mm", "land_length": "12 mm", "pressure_difference": "200 bar"}
+    centring = _run("F-1409", **base, high_pressure_clearance="8 um", low_pressure_clearance="5 um")
+    locking = _run("F-1409", **base, high_pressure_clearance="5 um", low_pressure_clearance="8 um")
+    assert centring["side_force"] == pytest.approx(-locking["side_force"])
+    assert centring["side_force"] > 0
+
+
+def test_compensated_flow_hardly_follows_the_load():
+    valve = {
+        "metering_area": "20 mm**2",
+        "spool_diameter": "14 mm",
+        "spring_force": "100 N",
+        "spring_rate": "15 N/mm",
+        "slot_width": "30 mm",
+        "spool_travel": "2 mm",
+        "inlet_pressure": "200 bar",
+    }
+    light = _run("F-4206", **valve, outlet_pressure="20 bar")["flow"]
+    heavy = _run("F-4206", **valve, outlet_pressure="170 bar")["flow"]
+    assert heavy == pytest.approx(light, rel=0.1)
+
+
+def test_reservoir_wall_scales_with_thickness():
+    panel = {"panel_length": "900 mm", "panel_height": "500 mm", "allowable_stress": "20 MPa"}
+    first = _run("F-7007", **panel, wall_thickness="6 mm")
+    again = _run("F-7007", **panel, wall_thickness=f"{first['thickness_for_stress']} mm")
+    assert again["bending_stress"] == pytest.approx(20.0)
