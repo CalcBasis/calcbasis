@@ -948,3 +948,46 @@ def test_reservoir_wall_scales_with_thickness():
     first = _run("F-7007", **panel, wall_thickness="6 mm")
     again = _run("F-7007", **panel, wall_thickness=f"{first['thickness_for_stress']} mm")
     assert again["bending_stress"] == pytest.approx(20.0)
+
+
+def test_roelands_without_pressure_meets_both_points():
+    base = {
+        "viscosity_1": "40 mPa*s",
+        "temperature_1": "40 degC",
+        "viscosity_2": "6 mPa*s",
+        "temperature_2": "100 degC",
+        "pressure_index": 0.6,
+    }
+    assert _run("F-1106", **base, temperature="100 degC", pressure="0 bar")["viscosity"] == pytest.approx(6.0)
+    values = [_run("F-1106", **base, temperature="60 degC", pressure=f"{p} bar")["viscosity"] for p in (0, 500, 2000)]
+    assert values == sorted(values)
+
+
+def test_stick_slip_limit_falls_with_stiffness_and_damping():
+    base = {"mass": "1000 kg", "static_friction": "800 N", "sliding_friction": "500 N"}
+    soft = _run("F-3018", **base, stiffness="5000 N/mm", damping_ratio=0.1)["least_steady_speed"]
+    stiff = _run("F-3018", **base, stiffness="20000 N/mm", damping_ratio=0.1)["least_steady_speed"]
+    damped = _run("F-3018", **base, stiffness="5000 N/mm", damping_ratio=0.3)["least_steady_speed"]
+    assert soft == pytest.approx(2.0 * stiff)
+    assert damped < soft
+
+
+def test_pilot_relief_valve_pressure_rises_with_flow():
+    valve = {
+        "pilot_seat_diameter": "3 mm",
+        "pilot_spring_preload": "150 N",
+        "pilot_spring_rate": "40 N/mm",
+        "orifice_diameter": "0.8 mm",
+        "main_seat_diameter": "16 mm",
+        "main_spring_preload": "50 N",
+        "main_spring_rate": "8 N/mm",
+    }
+    curve = [_run("F-4102", **valve, flow=f"{q} L/min")["inlet_pressure"] for q in (0.1, 0.5, 5, 50, 150)]
+    assert curve == sorted(curve)
+
+
+def test_disc_notch_is_deepest_at_its_open_end():
+    notch = {"notch_shape": "disc_notch", "count": 1, "width": "2 mm", "depth": "1.5 mm", "cutter_radius": "10 mm"}
+    end = _run("F-4007", **notch, opening="5.267 mm")
+    assert end["depth_at_edge"] == pytest.approx(1.5, rel=1e-4)
+    assert end["flow_area"] == pytest.approx(3.0, rel=1e-4)
