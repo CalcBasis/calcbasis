@@ -1095,6 +1095,18 @@ _PLANNED = (
         keywords=('interaction factors method 1', 'annex A kij', 'Eurocode beam column method 1', 'EN 1993-1-1 annex A', 'C_mLT', '压弯构件 相互作用系数 方法1', '欧标 附录A kij', '压弯 稳定 欧标'),
         related=('mechanical/G-4105', 'mechanical/G-4107', 'mechanical/G-4108', 'mechanical/G-2202'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4109',
+        name='General method for lateral and lateral-torsional buckling of structural components (EN 1993-1-1 6.3.4)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Out-of-plane buckling check of a member or plane frame by the general method of EN 1993-1-1 6.3.4: global slenderness λ̄_op from the load amplifiers α_ult,k and α_cr,op (for example from a finite element analysis), χ_op as the lesser of χ and χ_LT or interpolated between them, and the check χ_op·α_ult,k/γ_M1 ≥ 1.'
+        ),
+        methods=('EN 1993-1-1:2005 incl. AC:2009 6.3.4 (6.63) to (6.66); tables 6.1 and 6.3',),
+        keywords=('general method 6.3.4', 'alpha ult k alpha cr op', 'global slenderness lambda op', 'out of plane buckling frame Eurocode', 'tapered member lateral torsional buckling', '欧标 一般方法 6.3.4', '平面外屈曲 一般方法', '变截面构件 侧扭屈曲 欧标'),
+        related=('mechanical/G-3104', 'mechanical/G-3301', 'mechanical/G-4106', 'mechanical/G-4107'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

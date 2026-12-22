@@ -2404,6 +2404,13 @@ PIPING = {
             "Use this for a Eurocode 3 beam-column check by method 1 (Annex A): with χ, λ̄ and the elastic critical forces of the member it gives k_yy, k_yz, k_zy, k_zz and the ratios of (6.61) and (6.62). For method 2 use mechanical/G-4107. It is part of the hosted service."
         ),
     },
+    "mechanical/G-4109": {
+        "group": "steel-combined",
+        "slug": "g-4109-en-general-method",
+        "guidance": (
+            "Use this for out-of-plane buckling of a tapered or non-standard member or a plane frame to Eurocode 3 when the member rules of 6.3.1 to 6.3.3 do not apply: with the load amplifiers α_ult,k and α_cr,op from an analysis it gives λ̄_op, χ_op and the check (6.63). It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

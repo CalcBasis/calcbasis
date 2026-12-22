@@ -10995,7 +10995,7 @@
       "group": "steel-combined",
       "slug": "g-4106-en-interaction-method-1",
       "guidance": "Use this for a Eurocode 3 beam-column check by method 1 (Annex A): with χ, λ̄ and the elastic critical forces of the member it gives k_yy, k_yz, k_zy, k_zz and the ratios of (6.61) and (6.62). For method 2 use mechanical/G-4107. It is part of the hosted service.",
-      "updated": "2026-12-22T01:00:46+00:00",
+      "updated": "2026-12-22T01:27:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11154,6 +11154,353 @@
               },
               "c_zz": {
                 "value": 0.992487,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-4109",
+      "name": "General method for lateral and lateral-torsional buckling of structural components (EN 1993-1-1 6.3.4)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Out-of-plane buckling check of a member or plane frame by the general method of EN 1993-1-1 6.3.4: global slenderness λ̄_op from the load amplifiers α_ult,k and α_cr,op (for example from a finite element analysis), χ_op as the lesser of χ and χ_LT or interpolated between them, and the check χ_op·α_ult,k/γ_M1 ≥ 1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alpha_cr_op",
+          "description": "Minimum amplifier α_cr,op of the in-plane loads to elastic LT buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_cr,op",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr,op}"
+        },
+        {
+          "name": "alpha_ult_k",
+          "description": "Minimum amplifier α_ult,k of the loads to the characteristic in-plane resistance of the critical section; not needed when the forces and resistances are given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_ult,k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{ult,k}"
+        },
+        {
+          "name": "design_axial",
+          "description": "Optional. N_Ed at the critical section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Optional. M_y,Ed at the critical section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,Ed}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Optional. N_Rk = f_y·A of the critical section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Rk",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Rk}"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Optional. M_y,Rk = f_y·W_y of the critical section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y,Rk",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,Rk}"
+        },
+        {
+          "name": "method",
+          "description": "minimum: χ_op the lesser of χ and χ_LT, (4)a); interpolated: (4)b), needs the forces.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "minimum",
+            "interpolated"
+          ],
+          "default": {
+            "value": "minimum",
+            "reason": "(4)a), the simpler and safe choice"
+          }
+        },
+        {
+          "name": "flexural_curve",
+          "description": "Buckling curve for χ (lateral buckling), table 6.2.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "lt_curve",
+          "description": "Buckling curve for χ_LT (6.3.2.2), table 6.4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value, EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chi_op",
+          "description": "Reduction factor χ_op.",
+          "unit": "1",
+          "symbol": "χ_op",
+          "symbol_latex": "\\chi_{op}"
+        },
+        {
+          "name": "resistance_ratio",
+          "description": "χ_op·α_ult,k/γ_M1; at least 1.0 is satisfied (6.63).",
+          "unit": "1",
+          "symbol": "R_op",
+          "symbol_latex": "R_{op}"
+        },
+        {
+          "name": "utilization",
+          "description": "1/(χ_op·α_ult,k/γ_M1).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "alpha_ult_k",
+          "description": "α_ult,k used.",
+          "unit": "1",
+          "symbol": "α_ult,k",
+          "symbol_latex": "\\alpha_{ult,k}"
+        },
+        {
+          "name": "slenderness_op",
+          "description": "Global slenderness λ̄_op.",
+          "unit": "1",
+          "symbol": "λ̄_op",
+          "symbol_latex": "\\bar{\\lambda}_{op}"
+        },
+        {
+          "name": "chi",
+          "description": "χ at λ̄_op for the flexural curve.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "\\chi"
+        },
+        {
+          "name": "chi_lt",
+          "description": "χ_LT at λ̄_op for the lateral-torsional curve.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "\\chi_{LT}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "1/α_ult,k = N_Ed/N_Rk + M_y,Ed/M_y,Rk (when the forces are given)",
+          "latex": "\\frac{1}{\\alpha_{ult,k}} = \\frac{N_{Ed}}{N_{Rk}} + \\frac{M_{y,Ed}}{M_{y,Rk}} \\text{ (when the forces are given)}"
+        },
+        {
+          "text": "λ̄_op = √(α_ult,k/α_cr,op)",
+          "latex": "\\bar{\\lambda}_{op} = \\sqrt{\\alpha_{ult,k}/\\alpha_{cr,op}}"
+        },
+        {
+          "text": "χ, χ_LT = 1/(Φ + √(Φ² − λ̄_op²)) ≤ 1, Φ = 0.5[1 + α(λ̄_op − 0.2) + λ̄_op²]",
+          "latex": "\\chi = \\frac{1}{\\Phi + \\sqrt{\\Phi^2 - \\bar{\\lambda}_{op}^2}} \\le 1, \\quad \\Phi = 0.5\\left[1 + \\alpha(\\bar{\\lambda}_{op} - 0.2) + \\bar{\\lambda}_{op}^2\\right]"
+        },
+        {
+          "text": "(4)a): χ_op = min(χ, χ_LT)",
+          "latex": "\\text{(4)a): } \\chi_{op} = \\min(\\chi, \\chi_{LT})"
+        },
+        {
+          "text": "(4)b): χ_op = 1/[α_ult,k·(N_Ed/(χ·N_Rk) + M_y,Ed/(χ_LT·M_y,Rk))]",
+          "latex": "\\text{(4)b): } \\chi_{op} = 1 \\Big/ \\left[\\alpha_{ult,k}\\left(\\frac{N_{Ed}}{\\chi N_{Rk}} + \\frac{M_{y,Ed}}{\\chi_{LT} M_{y,Rk}}\\right)\\right]"
+        },
+        {
+          "text": "χ_op·α_ult,k/γ_M1 ≥ 1.0",
+          "latex": "\\frac{\\chi_{op}\\,\\alpha_{ult,k}}{\\gamma_{M1}} \\ge 1.0"
+        }
+      ],
+      "assumptions": [
+        "α_cr,op and α_ult,k come from an analysis of the component by the user (for example finite elements, 6.3.4 (3) NOTE); α_ult,k includes the in-plane second-order effects and imperfections.",
+        "χ_LT uses the general case (6.56) with the recommended α_LT of table 6.3; the curves are chosen by the user from tables 6.2 and 6.4.",
+        "The interpolated χ_op of (4)b) is written for the linear cross-section check 1/α_ult,k = N/N_Rk + M/M_Rk, which turns (6.63) into (6.66)."
+      ],
+      "limitations": [
+        "Components with compression and/or mono-axial bending in their plane only, without rotated plastic hinges (6.3.4 (1)); the National Annex may restrict the field of application.",
+        "The amplifiers themselves are not computed here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.4 (6.63) to (6.66); 6.3.1.2 (6.49) and table 6.1; 6.3.2.2 (6.56) and table 6.3",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 63, 67 to 69). χ_op·α_ult,k/γ_M1 ≥ 1.0 (6.63); λ̄_op = √(α_ult,k/α_cr,op) (6.64); χ_op by (4)a) the lesser of χ (6.3.1) and χ_LT (6.3.2) at λ̄_op, or by (4)b) a value interpolated between them with the formula for α_ult,k of the critical cross-section; with 1/α_ult,k = N_Ed/N_Rk + M_y,Ed/M_y,Rk these give (6.65) and (6.66). χ = 1/(Φ + √(Φ² − λ̄²)) ≤ 1, Φ = 0.5[1 + α(λ̄ − 0.2) + λ̄²]; α = 0.13, 0.21, 0.34, 0.49, 0.76 for curves a0 to d (table 6.1); α_LT = 0.21, 0.34, 0.49, 0.76 for curves a to d (table 6.3, recommended values). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-3104",
+        "mechanical/G-3301",
+        "mechanical/G-4106",
+        "mechanical/G-4107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "general method 6.3.4",
+        "alpha ult k alpha cr op",
+        "global slenderness lambda op",
+        "out of plane buckling frame Eurocode",
+        "tapered member lateral torsional buckling",
+        "欧标 一般方法 6.3.4",
+        "平面外屈曲 一般方法",
+        "变截面构件 侧扭屈曲 欧标"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4109-en-general-method",
+      "guidance": "Use this for out-of-plane buckling of a tapered or non-standard member or a plane frame to Eurocode 3 when the member rules of 6.3.1 to 6.3.3 do not apply: with the load amplifiers α_ult,k and α_cr,op from an analysis it gives λ̄_op, χ_op and the check (6.63). It is part of the hosted service.",
+      "updated": "2026-12-22T01:36:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c681acbb0fcbc13c",
+      "featured_case": "G-4109-V1",
+      "featured_cases": [
+        {
+          "id": "G-4109-V1",
+          "title": "Amplifiers given: α_ult,k = 1.6, α_cr,op = 2.5, curves b and c",
+          "kind": "hand_calculation",
+          "source": "λ̄_op = √(1.6/2.5) = 0.8; curve b: Φ = 0.5[1 + 0.34·0.6 + 0.64] = 0.922, χ = 0.7245; LT curve c: Φ = 0.5[1 + 0.49·0.6 + 0.64] = 0.967, χ_LT = 0.6622; χ_op = 0.6622; χ_op·α_ult,k = 1.0594.",
+          "inputs": {
+            "alpha_ult_k": 1.6,
+            "alpha_cr_op": 2.5,
+            "flexural_curve": "b",
+            "lt_curve": "c"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "chi_op": {
+                "value": 0.662155,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "resistance_ratio": {
+                "value": 1.05945,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.943888,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "alpha_ult_k": {
+                "value": 1.6,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_op": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi": {
+                "value": 0.724454,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_lt": {
+                "value": 0.662155,
                 "unit": "1",
                 "rel_tol": 1e-05
               }
