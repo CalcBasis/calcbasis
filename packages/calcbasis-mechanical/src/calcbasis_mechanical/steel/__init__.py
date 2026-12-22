@@ -266,6 +266,7 @@ from . import (  # noqa: F401
     g6205_gb_gusset_plate_strength,
     g6206_gb_gusset_plate_stability,
     g6207_aisc_shear_lag_factor,
+    g6208_gusset_fold_clearance,
     g6301_compression_splice_forces,
     g6302_beam_splice_forces,
     g6303_jgj_beam_splice,

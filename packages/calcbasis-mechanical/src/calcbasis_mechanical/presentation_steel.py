@@ -8798,4 +8798,21 @@ STEEL = {
             r"s = 2 r_2 \sin\frac{\pi}{n}",
         ],
     },
+    "mechanical/G-6208": {
+        "group": "steel-joints",
+        "slug": "g-6208-gusset-fold-clearance",
+        "featured_case": "G-6208-V1",
+        "guidance": (
+            "Use this to place the end of a brace on a corner gusset in a frame that must absorb earthquake energy. The strength of the gusset itself is in mechanical/G-6203."
+        ),
+        "formulas_latex": [
+            r"l_{2t} = \min(a \cos\alpha, b \sin\alpha) - 2 t",
+            r"a_e = a - 8 t, \quad b_e = b - 8 t",
+            r"\eta = o \pm \frac{w}{2}",
+            r"x = l \cos\alpha + \eta \sin\alpha, \quad y = l \sin\alpha - \eta \cos\alpha",
+            r"\left(\frac{x}{a_e}\right)^2 + \left(\frac{y}{b_e}\right)^2 = 1",
+            r"d = a \cos\alpha + b \sin\alpha - l",
+            r"N_s = \frac{\min(a \cos\alpha, b \sin\alpha) - l}{t}",
+        ],
+    },
 }

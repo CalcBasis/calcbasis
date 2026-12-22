@@ -1247,6 +1247,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-6208": "g-6208-gusset-fold-clearance",
         "mechanical/G-6408": "g-6408-round-tube-end-plate",
         "mechanical/G-7305": "g-7305-sag-rod-forces",
         "mechanical/G-9301": "g-9301-spreader-beam",

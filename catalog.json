@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 1894,
+    "available": 1895,
     "hosted": 156,
     "planned": 0
   },
@@ -170982,6 +170982,298 @@
       "featured_case": "G-6207-V1"
     },
     {
+      "id": "mechanical/G-6208",
+      "name": "Gusset plate fold clearance for seismic braces: 2t line and 8t ellipse",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How far a brace may lap onto a corner gusset that must fold when the brace buckles out of plane, with a straight fold zone of two thicknesses and with an elliptical one of eight thicknesses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gusset_length",
+          "description": "Length of the gusset along the beam, up to the free corner.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "gusset_height",
+          "description": "Height of the gusset along the column, up to the free corner.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "gusset_thickness",
+          "description": "Thickness of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle between the brace and the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 75.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "brace_width",
+          "description": "Width of the brace end in the plane of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "axis_offset",
+          "description": "Distance from the free corner to the brace axis, positive toward the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "o",
+          "unit": "mm",
+          "range": {
+            "hard_min": -1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A gusset is usually sized so that the brace axis meets its free corner.",
+            "unit": "mm"
+          },
+          "symbol_latex": "o"
+        },
+        {
+          "name": "brace_lap",
+          "description": "Lap of the brace on the gusset, along the axis from the free corner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lap_ellipse",
+          "description": "Longest lap with the ellipse of eight thicknesses.",
+          "unit": "mm",
+          "symbol": "l_8t",
+          "symbol_latex": "l_{\\mathrm{8t}}"
+        },
+        {
+          "name": "lap_straight",
+          "description": "Longest lap with the straight zone of two thicknesses.",
+          "unit": "mm",
+          "symbol": "l_2t",
+          "symbol_latex": "l_{\\mathrm{2t}}"
+        },
+        {
+          "name": "ellipse_clearance",
+          "description": "Clearance to the ellipse, in thicknesses.",
+          "unit": "1",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "straight_clearance",
+          "description": "Clearance to the straight fold line, in thicknesses.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "end_distance_ellipse",
+          "description": "From the inner corner to the brace end, ellipse.",
+          "unit": "mm",
+          "symbol": "d_8t",
+          "symbol_latex": "d_{\\mathrm{8t}}"
+        },
+        {
+          "name": "end_distance_straight",
+          "description": "From the inner corner to the brace end, straight.",
+          "unit": "mm",
+          "symbol": "d_2t",
+          "symbol_latex": "d_{\\mathrm{2t}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "half_axis_a",
+          "description": "Half axis of the ellipse along the beam.",
+          "unit": "mm",
+          "symbol": "a_e",
+          "symbol_latex": "a_{e}"
+        },
+        {
+          "name": "half_axis_b",
+          "description": "Half axis of the ellipse along the column.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_2t = min(a·cos α, b·sin α) − 2·t",
+          "latex": "l_{2t} = \\min(a \\cos\\alpha, b \\sin\\alpha) - 2 t"
+        },
+        {
+          "text": "a_e = a − 8·t, b_e = b − 8·t",
+          "latex": "a_e = a - 8 t, \\quad b_e = b - 8 t"
+        },
+        {
+          "text": "η = o ± w/2",
+          "latex": "\\eta = o \\pm \\frac{w}{2}"
+        },
+        {
+          "text": "x = l·cos α + η·sin α, y = l·sin α − η·cos α",
+          "latex": "x = l \\cos\\alpha + \\eta \\sin\\alpha, \\quad y = l \\sin\\alpha - \\eta \\cos\\alpha"
+        },
+        {
+          "text": "(x/a_e)² + (y/b_e)² = 1 gives l for each η; l_8t is the smaller",
+          "latex": "\\left(\\frac{x}{a_e}\\right)^2 + \\left(\\frac{y}{b_e}\\right)^2 = 1"
+        },
+        {
+          "text": "d = a·cos α + b·sin α − l",
+          "latex": "d = a \\cos\\alpha + b \\sin\\alpha - l"
+        },
+        {
+          "text": "N_s = [min(a·cos α, b·sin α) − l]/t",
+          "latex": "N_s = \\frac{\\min(a \\cos\\alpha, b \\sin\\alpha) - l}{t}"
+        }
+      ],
+      "assumptions": [
+        "The gusset is a rectangle that is held along the full length a and the full height b.",
+        "The distances x and y run from the free corner toward the column and toward the beam.",
+        "The distance d is measured parallel to the brace, from the corner between beam and column."
+      ],
+      "limitations": [
+        "Out-of-plane buckling only. A knife plate for in-plane buckling needs three thicknesses and is not covered.",
+        "Gussets at the middle of a beam, tapered gussets and gussets held on one side are not covered.",
+        "Strength and buckling of the gusset are in mechanical/G-6203, forces in mechanical/G-8503.",
+        "Read your seismic code. This page gives the geometry, not the full set of rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NIST GCR 13-917-24, Seismic Design of Steel Special Concentrically Braced Frame Systems",
+          "license_status": "method_cited",
+          "publisher": "National Institute of Standards and Technology",
+          "section": "5.6, gusset plates",
+          "url": "https://www.nehrp.gov/pdf/nistgcr13-917-24.pdf",
+          "note": "Read as extracted text on 2026-12-22. A straight hinge zone square to the brace is at least two plate thicknesses wide; the elliptical one is eight thicknesses. Method cited; text not reproduced."
+        },
+        {
+          "title": "C. W. Roeder and others, Gusset plate connections for seismic design",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Equations (1a), (1b) and (2) to (4c), corner gussets",
+          "note": "Read as extracted text on 2026-12-22: the ellipse has the half axes a − 8·t and b − 8·t, and the length of the brace is counted from the imaginary corner of the gusset. The closed equations of the paper are approximate and damaged in the text, so they are not used. Method cited; text not reproduced."
+        },
+        {
+          "title": "CalcBasis derivation: brace corners against the ellipse and against the straight fold line",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Plane geometry",
+          "note": "Both corners of the brace end are put on the ellipse and the shorter length counts. An ellipse is convex, so the whole end edge is then clear."
+        }
+      ],
+      "related": [
+        "mechanical/G-6203",
+        "mechanical/G-8503",
+        "mechanical/G-6201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6208.yaml"
+      },
+      "name_zh": "抗震节点板的折叠净距：2t 直线与 8t 椭圆",
+      "keywords": [
+        "gusset plate 2t clearance",
+        "8t elliptical clearance gusset",
+        "SCBF gusset hinge zone",
+        "brace buckling out of plane gusset rotation",
+        "special concentrically braced frame gusset",
+        "fold line gusset plate",
+        "抗震节点板 2t 净距",
+        "节点板 椭圆净距 8t",
+        "支撑 平面外屈曲 节点板 转动"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6208-gusset-fold-clearance",
+      "guidance": "Use this to place the end of a brace on a corner gusset in a frame that must absorb earthquake energy. The strength of the gusset itself is in mechanical/G-6203.",
+      "updated": "2026-12-22T22:56:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6208-V1"
+    },
+    {
       "id": "mechanical/G-6301",
       "name": "Compression member and column splices: minimum design forces (AISC 360 J1.4, EN 1993-1-8 6.2.7.1)",
       "version": "1.0.0",
@@ -235306,7 +235598,7 @@
       "group": "seismic-gb",
       "slug": "l-1004-gb-protection-category",
       "guidance": "Use this first for earthquake design in China, to fix the intensity for measures, details and actions.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -240570,7 +240862,7 @@
       "group": "load-petro-gb",
       "slug": "l-1219-gb-petrochemical-platform-load",
       "guidance": "Use this for the live load on slabs, frame beams, columns and foundations of process structures and plant buildings.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -242486,7 +242778,7 @@
       "group": "load-india",
       "slug": "l-1310-is-1893-reservoir-pressure",
       "guidance": "Use this for the extra water pressure on dams, intake walls and other rigid walls that hold back a reservoir.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -257878,7 +258170,7 @@
       "group": "wind-gb",
       "slug": "l-4210-gb-lattice-tower-wind",
       "guidance": "Use this panel by panel for telecom towers, flare towers and guyed masts.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258204,7 +258496,7 @@
       "group": "load-india",
       "slug": "l-4303-is-875-wind-load",
       "guidance": "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258919,7 +259211,7 @@
       "group": "load-basis",
       "slug": "l-4310-wind-code-comparison",
       "guidance": "Use this when a project moves between countries, or to check a design to a code you know less well.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -259257,7 +259549,7 @@
       "group": "load-petro-gb",
       "slug": "l-4401-gb-open-frame-wind",
       "guidance": "Use this level by level for steel or concrete frames that carry vessels and exchangers in the open.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -259532,7 +259824,7 @@
       "group": "load-petro-gb",
       "slug": "l-4402-gb-pipe-rack-wind",
       "guidance": "Use this for each pipe level of a pipe rack, per rack frame.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -259764,7 +260056,7 @@
       "group": "load-petro-gb",
       "slug": "l-4403-gb-cable-tray-wind",
       "guidance": "Use this for the cable level of a pipe rack or for a separate cable bridge.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260112,7 +260404,7 @@
       "group": "load-petro-gb",
       "slug": "l-4404-gb-vertical-vessel-wind",
       "guidance": "Use this section by section over the height of a column, reactor or small vertical vessel.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260424,7 +260716,7 @@
       "group": "load-petro-gb",
       "slug": "l-4405-gb-horizontal-vessel-wind",
       "guidance": "Use this for drums and exchangers on a frame or on their own foundation, for wind across and along them.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260667,7 +260959,7 @@
       "group": "load-petro-gb",
       "slug": "l-4406-gb-sphere-wind",
       "guidance": "Use this for LPG and other pressurised spheres that stand on columns, with braces and platforms added on their own.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260953,7 +261245,7 @@
       "group": "load-petro-gb",
       "slug": "l-4407-gb-air-cooler-loads",
       "guidance": "Use this for the frame below air coolers, for the wind and for the running fans.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -261223,7 +261515,7 @@
       "group": "load-petro-gb",
       "slug": "l-4408-gb-member-ladder-wind",
       "guidance": "Use this for the bare steel of a frame or platform, item by item.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -261584,7 +261876,7 @@
       "group": "wind-gb",
       "slug": "l-4409-gb-chimney-wind",
       "guidance": "Use this section by section for concrete and steel chimneys, and once per mode for the resonance check.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -261887,7 +262179,7 @@
       "group": "wind-gb",
       "slug": "l-4410-gb-scaffold-wind-load",
       "guidance": "Use this for scaffolds tied to a building, for the wall ties and for guard nets and edge formwork at the working level.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267084,7 +267376,7 @@
       "group": "load-basis",
       "slug": "l-5210-snow-code-comparison",
       "guidance": "Use this to see how far the roof snow loads of the three codes lie apart for one roof slope.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267725,7 +268017,7 @@
       "group": "snow-gb",
       "slug": "l-5303-gb-tower-ice-load",
       "guidance": "Use this for lattice towers, guyed masts, guys and cables in ice zones.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -269065,7 +269357,7 @@
       "group": "load-petro-gb",
       "slug": "l-5406-gb-rack-thermal-thrust",
       "guidance": "Use this for the horizontal load along the pipes on rack beams and columns, and for sliding vessel supports.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -285279,7 +285571,7 @@
       "group": "seismic-gb",
       "slug": "l-8203-gb-equipment-foundation-seismic",
       "guidance": "Use this for the foundations and frames below towers, spheres and drums in chemical and petrochemical plants.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -285634,7 +285926,7 @@
       "group": "seismic-gb",
       "slug": "l-8204-gb-pipe-support-seismic",
       "guidance": "Use this for the supports of overhead pipelines, once along the pipes and once across them.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -285945,7 +286237,7 @@
       "group": "seismic-gb",
       "slug": "l-8206-gb-electrical-equipment-seismic",
       "guidance": "Use this for breakers, bushings, post insulators, cabinets and other electrical equipment that is anchored to a support or a floor.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -286291,7 +286583,7 @@
       "group": "load-india",
       "slug": "l-8305-is-1893-base-shear",
       "guidance": "Use this for the static earthquake design of regular buildings in India, once for each direction.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -286621,7 +286913,7 @@
       "group": "load-basis",
       "slug": "l-8307-response-spectrum-comparison",
       "guidance": "Use this to turn Chinese or European seismic data into the parameters that a supplier who works to ASCE 7 asks for, and to compare the spectra at the period of the structure.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -290997,7 +291289,7 @@
       "group": "load-accidental",
       "slug": "l-9202-gb-formwork-pressure",
       "guidance": "Use this to size the sheathing, studs, walers and ties of wall and column formwork.",
-      "updated": "2026-12-22T22:51:10+00:00",
+      "updated": "2026-12-22T22:17:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
