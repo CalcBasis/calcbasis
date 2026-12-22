@@ -158,6 +158,22 @@ PROCESS = {
             r"d_S = \sqrt{\frac{18\, \mu_g\, v_g}{g (\rho_l - \rho_g)}}",
         ],
     },
+    "mechanical/S-1006": {
+        "group": "separation-basics",
+        "slug": "s-1006-droplet-size-distribution",
+        "featured_case": "S-1006-V1",
+        "guidance": (
+            "Use this when the droplets have many sizes and you want to know how much liquid still leaves "
+            "with the gas. Take the cut from mechanical/S-1005 for an upright vessel or from "
+            "mechanical/S-2101 for a horizontal one."
+        ),
+        "formulas_latex": [
+            r"R(d) = \exp\left[ -\left( \frac{d}{d_r} \right)^n \right], \quad R_c = R(d_c)",
+            r"E = R_c + \int_0^{d_c} \left( \frac{d}{d_c} \right)^2 dF, \quad F = 1 - R",
+            r"x_c = 1 - E, \quad W_c = x_c W_d, \quad W_s = (1 - R_c)\, W_d",
+            r"d_{50} = d_r (\ln 2)^{1/n}, \quad d_{05} = d_r (-\ln 0.95)^{1/n}, \quad d_{95} = d_r (\ln 20)^{1/n}",
+        ],
+    },
     "mechanical/S-1007": {
         "group": "separation-basics",
         "slug": "s-1007-hindered-settling",
@@ -190,6 +206,23 @@ PROCESS = {
             r"D = \left( \frac{4\, V_s}{\pi\, \lambda} \right)^{1/3} \ \text{or} \ D = D_g",
             r"L = \frac{4\, V_s}{\pi D^2}, \quad x_L = \frac{L}{D}",
             r"h_1 = \frac{4\, Q_l \cdot 1\ \mathrm{min}}{\pi D^2}",
+        ],
+    },
+    "mechanical/S-1105": {
+        "group": "separation-basics",
+        "slug": "s-1105-lightest-vessel-length-ratio",
+        "featured_case": "S-1105-V1",
+        "guidance": (
+            "Use this at the start of a design, when only the volume and the pressure are fixed. A high "
+            "pressure makes slender vessels cheaper, a low one stout vessels. The curve is flat, so a "
+            "ratio near the best one costs little more."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi D^2 L}{4} + \frac{\pi D^3}{12}, \quad D = \left[ \frac{4 V}{\pi (x + 1/3)} \right]^{1/3}, \quad x = \frac{L}{D}",
+            r"s = \max\left( \frac{p D}{2 f E_w} + c,\, s_m \right)",
+            r"M(x) = \rho\, s\, (\pi D^2 x + k_h \cdot 2 \cdot 1.0840\, D^2)",
+            r"M(x_b) = \min_{0 < x \le 20} M(x), \quad L = x_b D",
+            r"x_e = \frac{M(x_L)}{M(x_b)} - 1",
         ],
     },
     "mechanical/S-1106": {
@@ -225,6 +258,23 @@ PROCESS = {
             r"v_{max} = \min\left( \sqrt{\frac{J_{max}}{\rho_m}},\, v_{\mathrm{lim}} \right)",
             r"d_{min} = \sqrt{\frac{4 (Q_g + Q_l)}{\pi\, v_{max}}}",
             r"v = \frac{4 (Q_g + Q_l)}{\pi\, d_n^2}, \quad J = \rho_m\, v^2, \quad x_v = \frac{v}{v_{max}}",
+        ],
+    },
+    "mechanical/S-1206": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-1206-water-boot",
+        "featured_case": "S-1206-V1",
+        "guidance": (
+            "Use this for reflux drums and gas separators that collect only a little water. If the boot "
+            "comes out nearly as wide as the drum, take a vessel with a weir instead, see "
+            "mechanical/S-3105."
+        ),
+        "formulas_latex": [
+            r"w = \frac{g\, d^2 (\rho_w - \rho_o)}{18\, \mu_w}",
+            r"D_{min} = \sqrt{\frac{4\, Q_w}{\pi\, x_v\, w}}",
+            r"v_w = \frac{4\, Q_w}{\pi D_b^2}, \quad D_b = D_{min} \ \text{if not given}",
+            r"V_w = Q_w t, \quad h_w = v_w t",
+            r"d_s = d \sqrt{\frac{v_w}{w}}",
         ],
     },
     "mechanical/S-2001": {
@@ -277,6 +327,23 @@ PROCESS = {
             r"b = 2 \sqrt{h (D - h)}",
         ],
     },
+    "mechanical/S-2201": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2201-mist-eliminator-area",
+        "featured_case": "S-2201-V1",
+        "guidance": (
+            "Use this to size a mesh or vane mist eliminator, or to see how far an existing one can be "
+            "turned down. Reduce the K value at high pressure, in vacuum and with viscous or foaming "
+            "liquids."
+        ),
+        "formulas_latex": [
+            r"K_g = 0.35 \ldots 1.0\ \mathrm{ft/s} \quad \text{(by element and flow direction)}",
+            r"K = x_K K_g, \quad v_d = K \sqrt{\frac{\rho_l - \rho_g}{\rho_g}}",
+            r"A_n = \frac{Q_g}{v_d}, \quad D_n = \sqrt{\frac{4 A_n}{\pi}}",
+            r"v = \frac{Q_g}{A}, \quad x_v = \frac{v}{v_d}",
+            r"Q_1 = 0.3\, v_d A, \quad Q_2 = 1.1\, v_d A",
+        ],
+    },
     "mechanical/S-2202": {
         "group": "gas-liquid-separators",
         "slug": "s-2202-mesh-pad-demister",
@@ -291,6 +358,24 @@ PROCESS = {
             r"\Delta p = G_w\, H",
             r"\eta = 0.858352\, d_w^{-0.28264} (1 - \varepsilon)^{0.099625}\, v_g^{0.106878}\, d^{0.383197} \le 1, \quad x_c = 1 - \eta",
             r"a = \frac{4 (1 - \varepsilon)}{d_w}",
+        ],
+    },
+    "mechanical/S-2301": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2301-flare-knock-out-drum",
+        "featured_case": "S-2301-V1",
+        "guidance": (
+            "Use this for the drum at the foot of a flare. Check the largest gas flow together with the "
+            "liquid level after the longest relief. With an inlet at each end and the outlet in the "
+            "middle the gas flow is halved, and so is its way."
+        ),
+        "formulas_latex": [
+            r"V_l = Q_l t_h, \quad A_l = S(h_0) + \frac{V_l}{L}",
+            r"S(h_l) = A_l, \quad h_v = D - h_l",
+            r"v_g = \frac{Q_g / z}{\pi D^2 / 4 - A_l}",
+            r"w = \sqrt{\frac{4\, g\, d\, (\rho_l - \rho_g)}{3\, C_D\, \rho_g}}",
+            r"t_s = \frac{h_v}{w}, \quad t_g = \frac{L}{z\, v_g}, \quad x_t = \frac{t_g}{t_s}",
+            r"d_c: \ w(d_c) = \frac{h_v}{t_g}, \quad Q_{max} = x_t Q_g",
         ],
     },
     "mechanical/S-2303": {
@@ -362,6 +447,23 @@ PROCESS = {
             r"t_c = \frac{A_c L}{Q_c}, \quad t_d = \frac{A_d L}{Q_d}, \quad A_c + A_d = \frac{\pi D^2}{4}",
         ],
     },
+    "mechanical/S-3003": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3003-upright-liquid-liquid-separator",
+        "featured_case": "S-3003-V1",
+        "guidance": (
+            "Use this when there is no room for a horizontal decanter or the flows are small. The more "
+            "viscous liquid nearly always sets the diameter. The height of the overflow for the heavy "
+            "liquid follows from mechanical/S-3004."
+        ),
+        "formulas_latex": [
+            r"w_r = \frac{g\, d^2 (\rho_h - \rho_l)}{18\, \mu_h}, \quad w_f = \frac{g\, d^2 (\rho_h - \rho_l)}{18\, \mu_l}",
+            r"D_h = \sqrt{\frac{4\, Q_h}{\pi\, x_v w_r}}, \quad D_l = \sqrt{\frac{4\, Q_l}{\pi\, x_v w_f}}",
+            r"D_{min} = \max(D_h, D_l)",
+            r"v_h = \frac{4\, Q_h}{\pi D^2}, \quad v_l = \frac{4\, Q_l}{\pi D^2}",
+            r"t_h = \frac{h_h}{v_h}, \quad t_l = \frac{h_l}{v_l}",
+        ],
+    },
     "mechanical/S-3004": {
         "group": "liquid-liquid-separators",
         "slug": "s-3004-interface-overflow-leg",
@@ -376,6 +478,41 @@ PROCESS = {
             r"H_i = \frac{H_o + h_f - H_1\, \rho_1 / \rho_2}{1 - \rho_1 / \rho_2}, \quad H_o = H_2",
             r"h_1 = H_1 - H_i, \quad \Delta H = H_1 - H_o",
             r"k_i = \frac{1}{1 - \rho_1 / \rho_2}",
+        ],
+    },
+    "mechanical/S-3006": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3006-inclined-plate-separator",
+        "featured_case": "S-3006-V1",
+        "guidance": (
+            "Use this for compact separators for storm water and workshop water. Take the coldest water, "
+            "because it is the most viscous. For a plain basin without plates use mechanical/S-3007."
+        ),
+        "formulas_latex": [
+            r"w = \frac{g\, d^2 (\rho_w - \rho_o)}{18\, \mu_w}",
+            r"A_h = \frac{Q}{w}, \quad A_p = \frac{A_h}{\cos \beta}",
+            r"n_p = \left\lceil \frac{A_p}{l_p b_p} \right\rceil",
+            r"v_p = \frac{Q}{n_p s_p b_p}, \quad t_p = \frac{l_p}{v_p}",
+            r"Re = \frac{2\, \rho_w v_p s_p}{\mu_w}",
+        ],
+    },
+    "mechanical/S-3007": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3007-gravity-oil-separator",
+        "featured_case": "S-3007-V1",
+        "guidance": (
+            "Use this for the first separator of oily water from refineries, tank farms and workshops. "
+            "Try several channel widths until depth and width are in the usual range. Plates, see "
+            "mechanical/S-3006, need far less room."
+        ),
+        "formulas_latex": [
+            r"w = \frac{g\, d^2 (\rho_w - \rho_o)}{18\, \mu_w}",
+            r"v_w = \min(15\, w,\ 3\ \mathrm{ft/min}), \quad x_w = \frac{v_w}{w}",
+            r"A_c = \frac{Q}{v_w}, \quad n_c = \max\left( 2, \left\lceil \frac{A_c}{160\ \mathrm{ft^2}} \right\rceil \right)",
+            r"H = \frac{A_c}{n_c B}, \quad x_H = \frac{H}{B}",
+            r"F = 1.28 \ldots 1.74 \quad (x_w = 3 \ldots 20)",
+            r"L_s = F x_w H, \quad L = \max(L_s,\, 5 B)",
+            r"A_s = n_c B L, \quad t = \frac{A_s H}{Q}",
         ],
     },
     "mechanical/S-3105": {
@@ -647,6 +784,22 @@ PROCESS = {
             r"Z_{o2} = Z_o + (Z_1 - Z_2)\, \frac{G_s}{L_s} \ \text{(absorption)}",
         ],
     },
+    "mechanical/S-4109": {
+        "group": "packed-columns",
+        "slug": "s-4109-liquid-distributor",
+        "featured_case": "S-4109-V1",
+        "guidance": (
+            "Use this to choose the holes of a pan or trough distributor. Check the lowest flow: the "
+            "depth falls with the square of the load, and then small waves already give an uneven feed."
+        ),
+        "formulas_latex": [
+            r"n = \left\lceil z_g \frac{\pi D^2}{4} \right\rceil \ \text{or} \ n = n_g",
+            r"q = \frac{Q}{n} = K_o \frac{\pi d_o^2}{4} \sqrt{2\, g\, h}",
+            r"h_t = h\, x_t^2",
+            r"x_q = \sqrt{1 + \frac{y}{h_t}} - \sqrt{1 - \frac{y}{h_t}}",
+            r"z = \frac{4\, n}{\pi D^2}, \quad u_l = \frac{4\, Q}{\pi D^2}",
+        ],
+    },
     "mechanical/S-5001": {
         "group": "mixing-agitators",
         "slug": "s-5001-agitator-power",
@@ -780,6 +933,24 @@ PROCESS = {
             r"Q = N_Q\, N D^3, \quad v_b = \frac{4\, Q}{\pi T_k^2}, \quad N = N_g \ \text{if no speed is given}",
             r"S_a = \frac{v_b}{6\ \mathrm{ft/min}} = \frac{v_b}{1.8288\ \mathrm{m/min}}",
             r"N_1 = \frac{6\ \mathrm{ft/min} \cdot \pi T_k^2}{4\, N_Q D^3}, \quad N_g = S_g\, N_1",
+        ],
+    },
+    "mechanical/S-5013": {
+        "group": "mixing-agitators",
+        "slug": "s-5013-agitator-proportions",
+        "featured_case": "S-5013-V1",
+        "guidance": (
+            "Use this to lay out a new agitator before you calculate its power with mechanical/S-5001. "
+            "The values are the usual proportions of one supplier for thin liquids in tanks with baffles."
+        ),
+        "formulas_latex": [
+            r"D = x_D T_k, \quad x_H = \frac{H}{T_k}",
+            r"C_b = 0.67\, D \ \text{(pitched)}, \quad 1.0\, D \ \text{(hydrofoil)}, \quad 0.3\, D \ \text{(radial)}",
+            r"H_1 = x_1 T_k, \quad x_1 = 0.7 \ldots 1.3",
+            r"n_i = 1 \ (H \le H_1), \quad 2 \ (H > H_1)",
+            r"w_b = \frac{T_k}{12}, \quad s_b = \frac{w_b}{6}",
+            r"N_p = 1.62 \ \text{(pitched)}, \quad 3.60 \ \text{(flat)}, \quad 4.75 \ \text{(disc)}",
+            r"V = \frac{\pi T_k^2 H}{4}",
         ],
     },
     "mechanical/S-5101": {
@@ -975,6 +1146,22 @@ PROCESS = {
             r"n = \frac{\ln (\alpha_2 / \alpha)}{\ln (\Delta p_2 / \Delta p)}",
         ],
     },
+    "mechanical/S-6205": {
+        "group": "settling-filtration",
+        "slug": "s-6205-pulse-jet-bag-filter",
+        "featured_case": "S-6205-V1",
+        "guidance": (
+            "Use this for a first size of a dust filter with pulse cleaning. The factor for the dust has "
+            "the most influence, so ask for tests with your own dust before you buy."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} v_e = 2.878\, A_m B\, T^{-0.2335} L^{-0.06021} \\ {} \cdot (0.7471 + 0.0853 \ln d_p) \end{gathered}",
+            r"B = 1.0 \ \text{(nuisance)}, \quad 0.9 \ \text{(product)}, \quad 0.8 \ \text{(process gas)}",
+            r"50 \le T \le 275\ {}^\circ\mathrm{F}, \quad 0.05 \le L \le 100\ \mathrm{gr/ft^3}",
+            r"v_f = v_c \ \text{or} \ v_e, \quad A = \frac{Q_g}{v_f}, \quad W_d = c_d Q_g",
+            r"A_b = \pi d_b l_b, \quad n_b = \left\lceil \frac{A}{A_b} \right\rceil, \quad v_a = \frac{Q_g}{n_b A_b}",
+        ],
+    },
     "mechanical/S-6301": {
         "group": "particle-beds",
         "slug": "s-6301-fixed-bed-ergun",
@@ -1130,6 +1317,41 @@ PROCESS = {
             r"V_d = \frac{\pi D^2}{4}\, h_{min}",
             r"H_a = \frac{p_s - p_v}{\rho\, g} + z + h_{min} - h_f",
             r"z_{min} = \max\left[ 0,\, H_r + H_m + h_f - \frac{p_s - p_v}{\rho\, g} - S \right]",
+        ],
+    },
+    "mechanical/S-7006": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7006-deaerator-steam-demand",
+        "featured_case": "S-7006-V1",
+        "guidance": (
+            "Use this to size the steam line and the storage tank of a boiler feedwater deaerator. Enter "
+            "absolute pressures. The most steam is needed when little condensate comes back and the "
+            "make-up water is cold."
+        ),
+        "formulas_latex": [
+            r"h_i = (1 - x_c)\, h(t_m) + x_c\, h(t_c) \quad \text{(IAPWS-IF97)}",
+            r"W_v = x_v W",
+            r"W_s = \frac{W h_l + W_v h_v - (W + W_v)\, h_i}{h_s - h_i}",
+            r"W_m = (1 - x_c)(W + W_v - W_s), \quad W_c = x_c (W + W_v - W_s)",
+            r"t_d = t_{sat}(p_d)",
+            r"V_s = W\, t_s\, v_l, \quad V_t = \frac{V_s}{x_u}",
+        ],
+    },
+    "mechanical/S-7009": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7009-batch-vessels",
+        "featured_case": "S-7009-V1",
+        "guidance": (
+            "Use this for batch reactors, mixing vessels and day tanks. Give the size of the vessel to "
+            "get the number, or the number to get the size. Count filling, emptying and cleaning in the "
+            "idle time."
+        ),
+        "formulas_latex": [
+            r"t_c = t_r + t_i, \quad V_w = \frac{V_d t_c}{t_o}",
+            r"n = \left\lceil \frac{V_w}{x_f V_g} \right\rceil, \quad V = V_g",
+            r"V = \frac{V_w}{n\, x_f} \quad \text{if} \ n = n_g \ \text{is given}",
+            r"V_b = x_f V, \quad n_b = \frac{V_d}{V_b}",
+            r"x_u = \frac{V_w}{n V_b}, \quad V_m = \frac{n V_b t_o}{t_c}, \quad \Delta t = \frac{t_c}{n}",
         ],
     },
     "mechanical/S-7010": {

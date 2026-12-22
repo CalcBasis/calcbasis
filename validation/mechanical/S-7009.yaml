@@ -1,0 +1,126 @@
+calculation: mechanical/S-7009
+cases:
+- id: S-7009-V1
+  title: 60 m³ a day in reactors of 10 m³
+  kind: hand_calculation
+  source: 60 x 8/24 = 20 m³ are under way; 7.5 m³ per batch need 3 reactors (2.67), 8 batches a day.
+  inputs:
+    product_volume: 60 m**3
+    process_time: 6 h
+    idle_time: 2 h
+    fill_share: 0.75
+    vessel_volume: 10 m**3
+  expect:
+    no_warnings: true
+    results:
+      vessels:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_volume:
+        value: 7.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      batches:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 8.0
+        unit: h
+        rel_tol: 1.0e-06
+      load_share:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 67.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      batch_interval:
+        value: 2.66666667
+        unit: h
+        rel_tol: 1.0e-06
+- id: S-7009-V2
+  title: Two reactors in two shifts
+  kind: hand_calculation
+  source: 60 x 8/16 = 30 m³ over 2 x 0.75.
+  inputs:
+    product_volume: 60 m**3
+    process_time: 6 h
+    idle_time: 2 h
+    fill_share: 0.75
+    operating_time: 16 h
+    vessel_count: 2
+  expect:
+    no_warnings: true
+    results:
+      vessel_volume_needed:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      vessels:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 60.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      batches:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_interval:
+        value: 4.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: S-7009-B1
+  title: Day tank for one day
+  kind: boundary
+  source: One batch per day in one vessel, filled to the top.
+  inputs:
+    product_volume: 5 m**3
+    process_time: 24 h
+    fill_share: 1
+    vessel_count: 1
+  expect:
+    results:
+      vessel_volume_needed:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      batches:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_interval:
+        value: 24.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: S-7009-R1
+  title: Volume and number given
+  kind: reject
+  source: Only one can be free.
+  inputs:
+    product_volume: 60 m**3
+    process_time: 6 h
+    idle_time: 2 h
+    fill_share: 0.75
+    vessel_volume: 10 m**3
+    vessel_count: 3
+  expect_error: invalid_value
+- id: S-7009-R2
+  title: Neither volume nor number
+  kind: reject
+  source: One is needed.
+  inputs:
+    product_volume: 60 m**3
+    process_time: 6 h
+    idle_time: 2 h
+    fill_share: 0.75
+  expect_error: missing_input

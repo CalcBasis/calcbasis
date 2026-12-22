@@ -399,6 +399,81 @@ EBCT = Source(
     note="Read for the definition with its example (1 ft³ at 2.5 US gal/min gives 3 min) and for the usual "
     "times and surface flows.",
 )
+MIST_ELIMINATORS = Source(
+    title="Mesh and vane mist eliminators: engineering design manual (MeshVaneSM)",
+    publisher="AMACS",
+    license_status="method_cited",
+    section="Table 2 and the sizing example",
+    url="https://amacs.com/wp-content/uploads/2012/09/MeshVaneSM.pdf",
+    note="Read for the design values 0.35 and 0.42 ft/s (mesh), 0.50 and 0.65 ft/s (vanes), 1.0 ft/s (double- "
+    "pocket vanes), the working range of 30 to 110 per cent and the example with 48.8 square feet.",
+)
+FLARE_DRUM = Source(
+    title="Flare knockout drum sizing: design guide",
+    publisher="EPCLand",
+    license_status="method_cited",
+    section="Design criteria",
+    url="https://epcland.com/flare-knockout-drum-sizing-design-guide/",
+    note="Read for the usual droplet size of 300 to 600 micrometres and the liquid of 20 to 30 minutes, which "
+    "it attributes to API 521. API 521 itself was not read.",
+)
+OIL_SEPARATOR = Source(
+    title="Survey of oil-water separators (report 38606), section 2.1 on conventional separators",
+    publisher="Pollution Prevention Infohouse",
+    license_status="method_cited",
+    section="Equations 1 to 7, figure 4 and the example",
+    url="https://p2infohouse.org/ref/39/38606.pdf",
+    note="Read for the design rules of the American Petroleum Institute that it restates: 150 micrometres, 15 "
+    "times the rise velocity or 3 ft/min, 160 square feet per channel, the limits of width and depth and "
+    "the factor F at five points.",
+)
+PLATE_SEPARATOR = Source(
+    title="Oil-water separator sizing reference (BMP T5.110, coalescing plate separators)",
+    publisher="City of Spokane",
+    license_status="method_cited",
+    section="Equations 5.22 and 5.23",
+    url="https://static.spokanecity.org/documents/publicworks/wastewater/business/fats-oils-and-grease/oil-water-separator-sizing-reference.pdf",
+    note="Read for the projected plate area, the droplet of 60 micrometres, the angle of 45 to 60 degrees, the "
+    "least spacing of 0.75 in and the laminar flow below a Reynolds number of 500.",
+)
+DISTRIBUTOR = Source(
+    title="Chemical design optimization: achieve good packed tower efficiency",
+    publisher="Chemical Processing",
+    year=2008,
+    license_status="method_cited",
+    section="Pour points and orifices",
+    url="https://www.chemicalprocessing.com/processing-equipment/design-simulation/article/11374508/chemical-design-optimization-achieve-good-packed-tower-efficiency-chemical-processing",
+    note="Read for 4 to 10 pour points per square foot, the orifice coefficient 0.707 of punched holes, the "
+    "least depth of 2 in and the effect of a wave of a quarter inch.",
+)
+MIXING_GUIDE = Source(
+    title="Mastering mixing fundamentals",
+    publisher="Hayward Gordon; copy at SlideShare",
+    license_status="method_cited",
+    section="Impeller position, power numbers and baffles",
+    url="https://www.slideshare.net/slideshow/5f0fb1ab557f5a798e0edaadmastering-mixing-fundamentals-1pdf/260144991",
+    note="Read for the clearances, the highest liquid for one and two impellers, the power numbers 1.62, 3.60 "
+    "and 4.75, four baffles and their gap of one sixth of the width.",
+)
+BAGHOUSE = Source(
+    title="EPA air pollution control cost manual, section 6, chapter 1: baghouses and filters (EPA/452/B-02-001)",
+    publisher="U.S. Environmental Protection Agency",
+    year=2002,
+    license_status="public_domain",
+    section="Equation 1.11, table 1.4 and section 1.6",
+    url="https://www.epa.gov/sites/default/files/2020-10/documents/cs6ch1.pdf",
+    note="Read for the factor method of pulse-jet filters with its five constants and limits. The place of the "
+    "constants was confirmed with the example, 4.69 ft/min.",
+)
+DEAERATOR = Source(
+    title="Pressurised deaerators",
+    publisher="Spirax Sarco",
+    license_status="method_cited",
+    section="Example 3.21.1 and the notes on venting and storage",
+    url="https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/pressurised-deaerators",
+    note="Read for the vent of 0.5 to 2 kg per 1000 kg of capacity, the storage of 10 to 20 minutes and the "
+    "example with 334 kg/h of steam.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",
@@ -495,3 +570,8 @@ def fluidization_velocity(d: float, delta: float, rho: float, mu: float) -> floa
 def upright_diameter(flow: float, velocity: float) -> float:
     """Diameter (m) of the circle that passes the flow (m³/s) with the velocity (m/s)."""
     return math.sqrt(4.0 * flow / (math.pi * velocity))
+
+
+def droplet_velocity(d: float, delta: float, mu: float) -> float:
+    """Settling or rise velocity (m/s) of a small droplet of diameter d (m) by Stokes' law."""
+    return G * d**2 * delta / (18.0 * mu)
