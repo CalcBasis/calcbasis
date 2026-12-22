@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,684** in total: 1,571 open source, 113 closed source in the hosted service |
-| **Verification cases** | **10,440**: 751 from published literature, 4,588 hand calculations, 319 cross-checks, 2,060 boundary and 2,722 reject cases |
+| **Calculations** | **1,702** in total: 1,589 open source, 113 closed source in the hosted service |
+| **Verification cases** | **10,572**: 751 from published literature, 4,661 hand calculations, 319 cross-checks, 2,078 boundary and 2,763 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,37 +220,37 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 245 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 263 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 8 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 6 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 17 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 9 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 19 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 8 |
 | [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 18 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 10 |
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 16 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 1 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 10 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 12 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 15 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 3 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 10 |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 11 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 7 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 11 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 6 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 25 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 28 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 5 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 9 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 5 |
 | [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 3 |
-| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 4 |
+| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 5 |
 | [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 4 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 15 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 19 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 12 |
-| [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 10 |
+| [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
 | [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |
 
 Clearance and interference of a fit, also at operating temperature, worst-case and statistical tolerance chains,
@@ -474,7 +474,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,571 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,589 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
