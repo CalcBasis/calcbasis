@@ -1,0 +1,266 @@
+calculation: mechanical/M-3007
+cases:
+- id: M-3007-V1
+  title: Deep groove ball bearing
+  kind: hand_calculation
+  source: P_0 = 0.6 x 4 + 0.5 x 6 = 5.4 kN, above F_r. S_0 = 13.5/5.4 = 2.5; for S_0 = 2 a rating of 10.8 kN is
+    enough.
+  inputs:
+    bearing_type: deep_groove_ball
+    radial_load:
+      value: 4
+      unit: kN
+    axial_load:
+      value: 6
+      unit: kN
+    static_load_rating:
+      value: 13.5
+      unit: kN
+    required_safety_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      static_equivalent_load:
+        value: 5.4
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_static_rating:
+        value: 10.8
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_x0_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_y0_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3007-V2
+  title: Tapered roller bearing, rating too small
+  kind: hand_calculation
+  source: 'α = 15°: Y_0 = 0.22·cot 15° = 0.821051. P_0 = 0.5 x 10 + 0.821051 x 8 = 11.568409 kN. S_0 = 10/11.5684
+    = 0.864423.'
+  inputs:
+    bearing_type: single_row_roller
+    radial_load:
+      value: 10
+      unit: kN
+    axial_load:
+      value: 8
+      unit: kN
+    static_load_rating:
+      value: 10
+      unit: kN
+    required_safety_factor: 1.5
+    contact_angle:
+      value: 15
+      unit: deg
+  expect:
+    warnings:
+    - static_safety_too_low
+    - above_static_rating
+    results:
+      static_equivalent_load:
+        value: 11.5684094
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety_factor:
+        value: 0.864423071
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_static_rating:
+        value: 17.3526141
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3007-V3
+  title: Spherical roller bearing
+  kind: hand_calculation
+  source: 'α = 10°: Y_0 = 0.44·cot 10° = 2.495364; P_0 = 20 + 2.495364 x 4 = 29.981456 kN.'
+  inputs:
+    bearing_type: double_row_roller
+    radial_load:
+      value: 20
+      unit: kN
+    axial_load:
+      value: 4
+      unit: kN
+    contact_angle:
+      value: 10
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_equivalent_load:
+        value: 29.981456
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_y0_used:
+        value: 2.495364
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3007-P1
+  title: Angular contact pair at 40°
+  kind: published
+  source: 'ISO 76:1987, table 2: X_0 = 1 and Y_0 = 0.52 for a double-row angular contact ball bearing with α = 40°.
+    P_0 = 10 + 0.52 x 10 = 15.2 kN.'
+  inputs:
+    bearing_type: angular_contact_ball_double_row
+    radial_load:
+      value: 10
+      unit: kN
+    axial_load:
+      value: 10
+      unit: kN
+    contact_angle:
+      value: 40
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      factor_x0_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_y0_used:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_equivalent_load:
+        value: 15.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3007-V4
+  title: Angular contact bearing between two table angles
+  kind: hand_calculation
+  source: 'α = 32°: Y_0 = 0.33 + (0.29 − 0.33) x 2/5 = 0.314. P_0 = 0.5 x 3 + 0.314 x 9 = 4.326 kN.'
+  inputs:
+    bearing_type: angular_contact_ball_single_row
+    radial_load:
+      value: 3
+      unit: kN
+    axial_load:
+      value: 9
+      unit: kN
+    contact_angle:
+      value: 32
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      factor_y0_used:
+        value: 0.314
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_equivalent_load:
+        value: 4.326
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3007-V5
+  title: Thrust ball bearing with some radial load
+  kind: hand_calculation
+  source: 'α = 60°: F_r/F_a = 0.1 is below 0.44·cot 60° = 0.2540. P_0 = 2.3 x 2 x tan 60° + 20 = 27.967434 kN.'
+  inputs:
+    bearing_type: thrust_single_direction
+    radial_load:
+      value: 2
+      unit: kN
+    axial_load:
+      value: 20
+      unit: kN
+    contact_angle:
+      value: 60
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_equivalent_load:
+        value: 27.9674337
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3007-V6
+  title: Thrust ball bearing in the less conservative range
+  kind: hand_calculation
+  source: F_r/F_a = 0.3 lies between 0.44·cot 60° = 0.2540 and 0.67·cot 60° = 0.3868. P_0 = 43.902301 kN.
+  inputs:
+    bearing_type: thrust_single_direction
+    radial_load:
+      value: 6
+      unit: kN
+    axial_load:
+      value: 20
+      unit: kN
+    contact_angle:
+      value: 60
+      unit: deg
+  expect:
+    warnings:
+    - less_conservative
+    results:
+      static_equivalent_load:
+        value: 43.9023011
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3007-B1
+  title: 'Small axial load: the radial load governs'
+  kind: boundary
+  source: 0.6 x 10 + 0.5 x 8 = 10 = F_r, exactly the point where the axial load starts to count. S_0 = 1 gives no
+    warning.
+  inputs:
+    bearing_type: deep_groove_ball
+    radial_load:
+      value: 10
+      unit: kN
+    axial_load:
+      value: 8
+      unit: kN
+    static_load_rating:
+      value: 10
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      static_equivalent_load:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3007-R1
+  title: Radial load on a flat thrust bearing
+  kind: reject
+  source: With α = 90° only axial load is allowed.
+  inputs:
+    bearing_type: thrust_single_direction
+    radial_load:
+      value: 1
+      unit: kN
+    axial_load:
+      value: 20
+      unit: kN
+    contact_angle:
+      value: 90
+      unit: deg
+  expect_error: out_of_scope
+- id: M-3007-R2
+  title: Axial load on a cylindrical roller bearing
+  kind: reject
+  source: With α = 0 ISO 76 covers radial load only.
+  inputs:
+    bearing_type: single_row_roller
+    radial_load:
+      value: 10
+      unit: kN
+    axial_load:
+      value: 1
+      unit: kN
+    contact_angle:
+      value: 0
+      unit: deg
+  expect_error: out_of_scope

@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -1254,6 +1254,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { T: 'T_m', M: 'M_a', d: 'd', di: 'd_i' },
     caption: 'The bending moment M_a stays fixed in space while the shaft turns, so each point of the surface goes from tension to compression once per revolution. The torque T_m is steady.',
   },
+  'mechanical/M-2101': {
+    figure: 'shaft-beam', title: 'Stepped shaft on two bearings',
+    labels: { F: 'F_i', RA: 'R_A', RB: 'R_B', y: 'y_max', tA: 'θ_A', tB: 'θ_B', xi: 'x_i' },
+    caption: 'The load bends the shaft by y_max and tilts it in the bearings by θ_A and θ_B. All positions are measured from the left end of the shaft. The bent line is drawn much too large.',
+  },
   'mechanical/M-2103': {
     figure: 'shaft-loads', title: 'Shaft in torsion',
     labels: { T: 'T', th: 'θ' },
@@ -1279,15 +1284,50 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { J1: 'J_1', J2: 'J_2', J3: 'J_3', k1: 'k_1', k2: 'k_2' },
     caption: 'The rotors swing against each other while the shafts between them twist. Leave out J_3 and k_2 for a system of two rotors.',
   },
+  'mechanical/M-2110': {
+    figure: 'torsional-chain', title: 'Start of a chain of rotors',
+    labels: { J1: 'J_1', J2: 'J_2', J3: 'J_3', k1: 'k_1', k2: 'k_2' },
+    caption: 'Each rotor is joined to the next by an elastic shaft. Only the first three of the rotors are drawn. In the first mode one end swings against the other.',
+  },
+  'mechanical/M-2111': {
+    figure: 'geared-shafts', title: 'Two shafts joined by a gear pair',
+    labels: { J1: 'J_1', J2: 'J_2', k1: 'k_1', k2: 'k_2', n1: 'n_1', n2: 'n_2' },
+    caption: 'Seen from the fast shaft, the inertia and the stiffness on the slow shaft shrink with the square of the speed ratio n_2/n_1.',
+  },
+  'mechanical/M-2116': {
+    figure: 'shaft-growth', title: 'Fixed and floating bearing',
+    labels: { L: 'L', dL: 'Δ L', ts: 't_s', th: 't_h' },
+    caption: 'The shaft gets warmer than the housing and grows by ΔL more over the span L. The bearing on the left holds it; the one on the right must be free to move by that much.',
+  },
   'mechanical/M-2205': {
     figure: 'keyed-joint', title: 'Parallel key between shaft and hub',
     labels: { T: 'T', d: 'd', b: 'b', h: 'h', l: 'l', p: 'p' },
     caption: 'The torque T presses the flanks of the key against the keyways of shaft and hub (pressure p) and shears the key across its width b. Rounded ends do not bear: they shorten the length l that counts.',
   },
+  'mechanical/M-2401': {
+    figure: 'press-fit', title: 'Hub pressed on a shaft',
+    labels: { p: 'p_max', d: 'd', D: 'D', di: 'd_i', l: 'l' },
+    caption: 'Before joining, the shaft is larger than the bore of the hub by the interference. Together they press on each other with the pressure p, and friction over the length l carries torque and axial force.',
+  },
+  'mechanical/M-2404': {
+    figure: 'press-fit', title: 'Pressing a shaft into a hub',
+    labels: { F: 'F_in', p: 'p', d: 'd', D: 'D', l: 'l' },
+    caption: 'The force F_in has to overcome the friction of the length already joined. It grows during the stroke and is largest at the end, over the whole length l.',
+  },
+  'mechanical/M-2405': {
+    figure: 'press-fit', title: 'Joining with a hot hub',
+    labels: { d: 'd', th: 't_h', ts: 't_s' },
+    caption: 'The hub at the temperature t_h has a wider bore than the shaft at t_s, so it slides on. When both have the same temperature again, the hub sits tight.',
+  },
   'mechanical/M-3005': {
     figure: 'rolling-bearing', title: 'Rolling bearing under radial load',
     labels: { P: 'P' },
     caption: 'P is the radial load that would wear the bearing out as fast as the real radial and axial loads together. A small axial load, up to e times the radial load, does no harm in a single-row bearing.',
+  },
+  'mechanical/M-3007': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under static load',
+    labels: { P: 'P_0' },
+    caption: 'The most heavily loaded rolling element at the bottom presses a small dent into the raceway. At P_0 = C_0 the dent is about 0.0001 of the diameter of the rolling element.',
   },
   'mechanical/M-3101': {
     figure: 'rolling-bearing', title: 'Rolling bearing under load',

@@ -14,14 +14,20 @@ MACHINE_GROUPS = {
     "shafts": {
         "name": "Shafts and shaft-hub connections",
         "name_zh": "轴与轴毂连接",
-        "description": "Power, torque and speed, torsion and twist, combined bending and torsion of solid and "
-        "hollow shafts, and the keys that pass the torque to the hub.",
+        "description": "Power, torque and speed, torsion and twist, deflection, combined bending and torsion of "
+        "solid and hollow shafts, thermal growth, and the keys that pass the torque to the hub.",
     },
     "rolling-bearings": {
         "name": "Rolling bearings",
         "name_zh": "滚动轴承",
-        "description": "Rating life of ball and roller bearings to ISO 281, equivalent load of a duty cycle, and "
-        "the load rating a bearing needs for a required life.",
+        "description": "Rating life of ball and roller bearings to ISO 281, dynamic and static equivalent load, "
+        "reliability, the life of several bearings together and the load rating a bearing needs.",
+    },
+    "interference-fits": {
+        "name": "Interference fits",
+        "name_zh": "过盈配合",
+        "description": "Joint pressure, torque capacity and stress of press and shrink fits, the force to press "
+        "them together and the temperature to shrink them on.",
     },
     "machine-fatigue": {
         "name": "Fatigue of machine parts",
@@ -81,6 +87,35 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "y_max": r"y_{max}",
+    "y_lim": r"y_{lim}",
+    "θ_lim": r"\theta_{lim}",
+    "φ_z/φ_1": r"\varphi_z/\varphi_1",
+    "n_ref": r"n_{ref}",
+    "J_ref": r"J_{ref}",
+    "k_ref": r"k_{ref}",
+    "ΔL": r"\Delta L",
+    "ΔL_s": r"\Delta L_s",
+    "ΔL_h": r"\Delta L_h",
+    "U_min": r"U_{min}",
+    "U_max": r"U_{max}",
+    "p_min": r"p_{min}",
+    "p_max": r"p_{max}",
+    "μ_in": r"\mu_{in}",
+    "μ_out": r"\mu_{out}",
+    "F_in": r"F_{in}",
+    "F_out": r"F_{out}",
+    "F_p/F": r"F_p/F",
+    "t_lim": r"t_{lim}",
+    "t_s,req": r"t_{s,req}",
+    "Δt": r"\Delta t",
+    "Δd": r"\Delta d",
+    "S_req": r"S_{req}",
+    "C_0,req": r"C_{0,req}",
+    "L_50": r"L_{50}",
+    "L_sys": r"L_{sys}",
+    "L_sys/L_min": r"L_{sys}/L_{min}",
+    "L_sys/L_req": r"L_{sys}/L_{req}",
 }
 
 MACHINE = {
@@ -276,6 +311,26 @@ MACHINE = {
             r"d_{req} = d \left( \frac{FS}{\min(n_f,\, n_y)} \right)^{1/3}",
         ],
     },
+    "mechanical/M-2101": {
+        "group": "shafts",
+        "slug": "m-2101-shaft-deflection-slope",
+        "featured_case": "M-2101-X1",
+        "guidance": (
+            "Use this once the shape of a shaft is known, to see whether it is stiff enough for its gears, "
+            "seals and bearings. List the steps from the left end, place the two bearings and enter each "
+            "transverse force with its position; tooth force and radial force go into the two planes. Give a "
+            "check position at the gear to get the slope there. For the strength of the same shaft go on with "
+            "mechanical/M-2006 and mechanical/M-2007."
+        ),
+        "formulas_latex": [
+            r"R_B = \frac{\sum F_i (x_i - x_A)}{x_B - x_A}, \quad R_A = \sum F_i - R_B",
+            r"I_i = \frac{\pi (D_i^4 - b_i^4)}{64}",
+            r"\theta(x) = \int \frac{M}{E I}\, dx + c_1",
+            r"y(x) = \int \theta\, dx + c_2, \quad y(x_A) = y(x_B) = 0",
+            r"y = \sqrt{y_1^2 + y_2^2} \quad \text{(two planes)}",
+            r"\sigma_{max} = \max \frac{M D_i}{2 I_i}",
+        ],
+    },
     "mechanical/M-2103": {
         "group": "shafts",
         "slug": "m-2103-stepped-shaft-twist",
@@ -389,6 +444,63 @@ MACHINE = {
             r"x_n = \frac{J_2}{J_1 + J_2}",
         ],
     },
+    "mechanical/M-2110": {
+        "group": "shaft-vibration",
+        "slug": "m-2110-multi-rotor-torsional-frequency",
+        "featured_case": "M-2110-X1",
+        "guidance": (
+            "Use this for engines, pump and compressor lines and rolling mill drives with more than three "
+            "rotors. List the rotors in order with the stiffness to the next one, from mechanical/M-2103 for "
+            "shafts and from the catalogue for couplings. Parts behind a gear keep their own values: give "
+            "their speed ratio. Join a gear pair into one row with mechanical/M-2111. The most loaded shaft "
+            "is the one that breaks first at resonance if all have the same size."
+        ),
+        "formulas_latex": [
+            r"J_i' = J_i\, i_i^2, \quad k_i' = k_i\, i_i^2",
+            r"T_i = T_{i-1} + \omega^2 J_i'\, \varphi_i",
+            r"\varphi_{i+1} = \varphi_i - \frac{T_i}{k_i'}",
+            r"T_z = 0 \quad \text{(free end)}",
+            r"f = \frac{\omega}{2 \pi}, \quad n = \frac{60 f}{h}",
+        ],
+    },
+    "mechanical/M-2111": {
+        "group": "shaft-vibration",
+        "slug": "m-2111-geared-inertia-referred",
+        "featured_case": "M-2111-V1",
+        "guidance": (
+            "Use this to bring the parts of a gearbox or belt drive to one shaft. The total inertia is what a "
+            "motor has to accelerate; the series stiffness is what a torsional vibration model needs. Enter "
+            "each part with the speed at which it turns. For a gear pair, enter pinion and gear alone and use "
+            "their total as one rotor in mechanical/M-2110. The rows named in the result show which part is "
+            "worth changing."
+        ),
+        "formulas_latex": [
+            r"J_i' = J_i \left( \frac{n_i}{n_{ref}} \right)^2",
+            r"k_i' = k_i \left( \frac{n_i}{n_{ref}} \right)^2",
+            r"J_{ref} = \sum J_i'",
+            r"\frac{1}{k_{ref}} = \sum \frac{1}{k_i'}",
+            r"W = \frac{J_{ref}}{2} \left( \frac{2 \pi n_{ref}}{60} \right)^2",
+        ],
+    },
+    "mechanical/M-2116": {
+        "group": "shafts",
+        "slug": "m-2116-shaft-thermal-growth",
+        "featured_case": "M-2116-V1",
+        "guidance": (
+            "Use this to decide whether both bearings of a shaft may be fixed or one of them has to float, "
+            "and how much play it needs. Take the hottest shaft and the coldest housing that occur together, "
+            "often shortly after the start. Give a shaft diameter to see the axial force that builds up "
+            "without play; it quickly exceeds what a bearing can take. For the effect on the fit see "
+            "mechanical/M-1014."
+        ),
+        "formulas_latex": [
+            r"\Delta L_s = \alpha_s L (t_s - t_0)",
+            r"\Delta L_h = \alpha_h L (t_h - t_0)",
+            r"\Delta L = \Delta L_s - \Delta L_h",
+            r"s_r = s - |\Delta L|",
+            r"F = \frac{\max(|\Delta L| - s,\, 0)}{\frac{L}{E A} + \frac{1}{k}}, \quad A = \frac{\pi (d^2 - d_i^2)}{4}",
+        ],
+    },
     "mechanical/M-2205": {
         "group": "shafts",
         "slug": "m-2205-parallel-key-strength",
@@ -408,6 +520,65 @@ MACHINE = {
             r"\tau = \frac{F_t}{b\, l_e\, n_k}",
         ],
     },
+    "mechanical/M-2401": {
+        "group": "interference-fits",
+        "slug": "m-2401-interference-fit-pressure",
+        "featured_case": "M-2401-V1",
+        "guidance": (
+            "Use this for gears, couplings, wheels and rings held on a shaft by friction alone. Take the "
+            "smallest and largest interference of the fit from mechanical/M-1003: the smallest decides "
+            "whether the joint holds, the largest whether hub or shaft yields. Give a friction coefficient "
+            "that suits the materials and the way of joining. Go on with mechanical/M-2404 for pressing or "
+            "mechanical/M-2405 for shrinking."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{d}{D}, \quad q = \frac{d_i}{d}",
+            r"K = \frac{1}{E_h} \left( \frac{1 + Q^2}{1 - Q^2} + \nu_h \right) + \frac{1}{E_s} \left( \frac{1 + q^2}{1 - q^2} - \nu_s \right)",
+            r"p = \frac{U - G}{d\, K}",
+            r"F_s = \mu\, p_{min}\, \pi d\, l, \quad T_s = \frac{F_s\, d}{2}",
+            r"S_R = \frac{F_s}{\sqrt{(2 T / d)^2 + F_a^2}}",
+            r"\sigma_t = p_{max} \frac{1 + Q^2}{1 - Q^2}",
+            r"\sigma_h = p_{max} \frac{\sqrt{3 + Q^4}}{1 - Q^2}",
+            r"\sigma_s = p_{max} \ \text{(solid)}, \quad \sigma_s = \frac{2\, p_{max}}{1 - q^2} \ \text{(hollow)}",
+        ],
+    },
+    "mechanical/M-2404": {
+        "group": "interference-fits",
+        "slug": "m-2404-press-in-force",
+        "featured_case": "M-2404-V1",
+        "guidance": (
+            "Use this to choose a press for an interference fit and to see whether the parts can be taken "
+            "apart again. Enter the largest interference of the fit, since that gives the largest force. "
+            "Breaking a joint loose usually takes another friction coefficient than pressing it in, so give "
+            "both if you know them. If the force is too large for the press or the shaft, heat the hub "
+            "instead, see mechanical/M-2405."
+        ),
+        "formulas_latex": [
+            r"K = \frac{1}{E_h} \left( \frac{1 + Q^2}{1 - Q^2} + \nu_h \right) + \frac{1}{E_s} \left( \frac{1 + q^2}{1 - q^2} - \nu_s \right), \quad Q = \frac{d}{D},\ q = \frac{d_i}{d}",
+            r"p = \frac{U - G}{d\, K}",
+            r"F_{in} = \mu_{in}\, p\, \pi d\, l",
+            r"F_{out} = \mu_{out}\, p\, \pi d\, l",
+            r"W = \frac{F_{in}\, l}{2}",
+            r"\sigma_c = \frac{4\, F_{in}}{\pi (d^2 - d_i^2)}",
+        ],
+    },
+    "mechanical/M-2405": {
+        "group": "interference-fits",
+        "slug": "m-2405-shrink-fit-temperature",
+        "featured_case": "M-2405-V2",
+        "guidance": (
+            "Use this to find the oven temperature for a gear, coupling or bearing ring that is to slide over "
+            "its shaft without force. Add a clearance for handling and for the heat lost on the way. If the "
+            "hub must stay below a limit, as hardened gears and bearings do, give it as max_hub_temperature "
+            "and the result shows how cold the shaft has to be. The joint pressure afterwards comes from "
+            "mechanical/M-2401."
+        ),
+        "formulas_latex": [
+            r"t_h = t_0 + \frac{\frac{U + S}{d} + \alpha_s (t_s - t_0)}{\alpha_h}",
+            r"\Delta d = \alpha_h\, d\, (t_h - t_0)",
+            r"t_{s,req} = t_0 - \frac{\frac{U + S}{d} - \alpha_h (t_{lim} - t_0)}{\alpha_s}",
+        ],
+    },
     "mechanical/M-3005": {
         "group": "rolling-bearings",
         "slug": "m-3005-bearing-equivalent-load",
@@ -425,6 +596,27 @@ MACHINE = {
             r"X = 1,\ Y = 0 \mid 0.45 \cot \alpha \mid 0.42 \cot \alpha \quad (F_a/F_r \le e)",
             r"X = 0.4 \mid 0.67 \mid 0.65 \quad (F_a/F_r > e)",
             r"Y = 0.4 \cot \alpha \mid 0.67 \cot \alpha \mid 0.65 \cot \alpha \quad (F_a/F_r > e)",
+        ],
+    },
+    "mechanical/M-3007": {
+        "group": "rolling-bearings",
+        "slug": "m-3007-bearing-static-load",
+        "featured_case": "M-3007-V1",
+        "guidance": (
+            "Use this for bearings that stand still under load, turn very slowly, swing, or take shocks: "
+            "there dents in the raceway set the limit, not fatigue. Enter the largest loads that act "
+            "together, not the average ones. Take C_0 and the recommended safety factor from the bearing "
+            "catalogue. For bearings that run at speed check the life with mechanical/M-3101 as well, and the "
+            "static load for the peak."
+        ),
+        "formulas_latex": [
+            r"P_0 = \max(X_0 F_r + Y_0 F_a,\ F_r) \quad \text{(radial bearings)}",
+            r"X_0 = 0.6,\ Y_0 = 0.5 \quad \text{(deep groove ball)}",
+            r"X_0 = 0.5,\ Y_0 = 0.22 \cot \alpha \quad \text{(single row, roller or self-aligning)}",
+            r"X_0 = 1,\ Y_0 = 0.44 \cot \alpha \quad \text{(double row, roller or self-aligning)}",
+            r"P_0 = 2.3\, F_r \tan \alpha + F_a \quad \text{(thrust bearings)}",
+            r"S_0 = \frac{C_0}{P_0}",
+            r"C_{0,req} = S_{req}\, P_0",
         ],
     },
     "mechanical/M-3101": {
@@ -476,6 +668,42 @@ MACHINE = {
             r"L_{10} = \frac{L_{req}}{a_1}",
             r"C_{req} = P\, L_{10}^{\,1/p}, \quad p = 3\ \text{(ball)},\ \frac{10}{3}\ \text{(roller)}",
             r"L_n = a_1 \left( \frac{C}{P} \right)^{p}",
+        ],
+    },
+    "mechanical/M-3108": {
+        "group": "rolling-bearings",
+        "slug": "m-3108-bearing-reliability-weibull",
+        "featured_case": "M-3108-V1",
+        "guidance": (
+            "Use this when 90 % is not the reliability you need, or to judge how many bearings of a fleet "
+            "will have failed by a certain time. Start from the L10 life of mechanical/M-3101 in hours. Give "
+            "a reliability to get the life, a service time to get the reliability, or both. To choose a "
+            "bearing for a higher reliability use mechanical/M-3107; for several different bearings in one "
+            "machine use mechanical/M-3109."
+        ),
+        "formulas_latex": [
+            r"a_1 = \left[ \frac{\ln(100/S)}{\ln(100/90)} \right]^{1/e}",
+            r"L_S = a_1 L_{10}",
+            r"S_t = 100 \exp \left[ -\ln \frac{100}{90} \left( \frac{t}{L_{10}} \right)^e \right]",
+            r"N_f = N \left( 1 - \frac{S_t}{100} \right)",
+            r"S_N = 100 \left( \frac{S_t}{100} \right)^N",
+            r"L_m = L_{10} \frac{\Gamma(1 + 1/e)}{[\ln(100/90)]^{1/e}}",
+        ],
+    },
+    "mechanical/M-3109": {
+        "group": "rolling-bearings",
+        "slug": "m-3109-bearing-system-life",
+        "featured_case": "M-3109-V2",
+        "guidance": (
+            "Use this for a gearbox, spindle or conveyor that stops when any of its bearings fails. Its life "
+            "is always below that of the weakest bearing: four equal bearings together reach about 40 % of "
+            "the life of one. Enter the L10 life of each from mechanical/M-3101 and see which one to enlarge. "
+            "Give a required life to get the life each bearing would need."
+        ),
+        "formulas_latex": [
+            r"L_{sys} = \left( \sum N_i L_i^{-e} \right)^{-1/e}",
+            r"S_t = 100 \exp \left[ -\ln \frac{100}{90} \left( \frac{t}{L_{sys}} \right)^e \right]",
+            r"L_1 = L_{req} \left( \sum N_i \right)^{1/e}",
         ],
     },
 }
