@@ -1107,6 +1107,18 @@ _PLANNED = (
         keywords=('general method 6.3.4', 'alpha ult k alpha cr op', 'global slenderness lambda op', 'out of plane buckling frame Eurocode', 'tapered member lateral torsional buckling', '欧标 一般方法 6.3.4', '平面外屈曲 一般方法', '变截面构件 侧扭屈曲 欧标'),
         related=('mechanical/G-3104', 'mechanical/G-3301', 'mechanical/G-4106', 'mechanical/G-4107'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5009',
+        name='Reduced stress method for stiffened and unstiffened plates (EN 1993-1-5 section 10)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Buckling check of a plate panel under σ_x, σ_z and τ acting together by the reduced stress method of EN 1993-1-5 section 10: α_ult,k from the von Mises criterion (10.3), α_cr given or built from the component amplifiers (10.6), λ̄_p, the reduction factors ρ_x, ρ_z and χ_w, and the check (10.4) or (10.5).'
+        ),
+        methods=('EN 1993-1-5:2006 incl. AC:2009 section 10 (10.1) to (10.6); 4.4(2); table 5.1',),
+        keywords=('reduced stress method', 'EN 1993-1-5 section 10', 'plate buckling combined stresses', 'alpha ult k plate', '板件 折减应力法', '欧标 板件屈曲 组合应力', '腹板 组合应力 屈曲 欧标'),
+        related=('mechanical/G-5004', 'mechanical/G-5005', 'mechanical/G-5101', 'mechanical/G-5001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

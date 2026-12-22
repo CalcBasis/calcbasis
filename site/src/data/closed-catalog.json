@@ -11442,7 +11442,7 @@
       "group": "steel-combined",
       "slug": "g-4109-en-general-method",
       "guidance": "Use this for out-of-plane buckling of a tapered or non-standard member or a plane frame to Eurocode 3 when the member rules of 6.3.1 to 6.3.3 do not apply: with the load amplifiers α_ult,k and α_cr,op from an analysis it gives λ̄_op, χ_op and the check (6.63). It is part of the hosted service.",
-      "updated": "2026-12-22T01:36:15+00:00",
+      "updated": "2026-12-22T01:58:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11501,6 +11501,523 @@
               },
               "chi_lt": {
                 "value": 0.662155,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-5009",
+      "name": "Reduced stress method for stiffened and unstiffened plates (EN 1993-1-5 section 10)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Buckling check of a plate panel under σ_x, σ_z and τ acting together by the reduced stress method of EN 1993-1-5 section 10: α_ult,k from the von Mises criterion (10.3), α_cr given or built from the component amplifiers (10.6), λ̄_p, the reduction factors ρ_x, ρ_z and χ_w, and the check (10.4) or (10.5).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "sigma_x",
+          "description": "Longitudinal stress σ_x,Ed at the critical point, compression positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_x,Ed",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "no longitudinal stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{x,Ed}"
+        },
+        {
+          "name": "sigma_z",
+          "description": "Transverse stress σ_z,Ed at the critical point, compression positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_z,Ed",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "no transverse stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{z,Ed}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress τ_Ed at the critical point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_Ed",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no shear",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{Ed}"
+        },
+        {
+          "name": "alpha_cr",
+          "description": "Minimum amplifier α_cr to elastic buckling under the complete stress field.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_cr",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr}"
+        },
+        {
+          "name": "alpha_cr_x",
+          "description": "α_cr,x = σ_cr,x/σ_x,Ed, for (10.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_cr,x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr,x}"
+        },
+        {
+          "name": "alpha_cr_z",
+          "description": "α_cr,z = σ_cr,z/σ_z,Ed, for (10.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_cr,z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr,z}"
+        },
+        {
+          "name": "alpha_cr_tau",
+          "description": "α_cr,τ = τ_cr/τ_Ed, for (10.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_cr,τ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr,\\tau}"
+        },
+        {
+          "name": "psi_x",
+          "description": "Stress ratio ψ_x across the panel for σ_x (10.6) and ρ_x (4.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform stress",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_x"
+        },
+        {
+          "name": "psi_z",
+          "description": "Stress ratio ψ_z for σ_z (10.6) and ρ_z (4.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform stress",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_z"
+        },
+        {
+          "name": "element_x",
+          "description": "internal (4.2) or outstand (4.3) element for ρ_x.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "internal",
+            "outstand"
+          ],
+          "default": {
+            "value": "internal",
+            "reason": "web or internal plate"
+          }
+        },
+        {
+          "name": "element_z",
+          "description": "internal (4.2) or outstand (4.3) element for ρ_z.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "internal",
+            "outstand"
+          ],
+          "default": {
+            "value": "internal",
+            "reason": "web or internal plate"
+          }
+        },
+        {
+          "name": "rho_x",
+          "description": "Optional. ρ_x including column-like behaviour (4.5.4); replaces the plate-like value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_x"
+        },
+        {
+          "name": "rho_z",
+          "description": "Optional. ρ_z including column-like behaviour; replaces the plate-like value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_z"
+        },
+        {
+          "name": "eta",
+          "description": "Factor η for χ_w (5.1(2)).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "recommended up to S460, 5.1(2) NOTE 2",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "end_post",
+          "description": "rigid or non_rigid end post for χ_w (table 5.1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rigid",
+            "non_rigid"
+          ],
+          "default": {
+            "value": "non_rigid",
+            "reason": "the lower χ_w for λ̄ ≥ 1.08"
+          }
+        },
+        {
+          "name": "method",
+          "description": "minimum: ρ the least of ρ_x, ρ_z, χ_w, (5)a), (10.4); interpolated: (5)b), (10.5).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "minimum",
+            "interpolated"
+          ],
+          "default": {
+            "value": "minimum",
+            "reason": "(5)a)"
+          }
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value for buildings, EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rho",
+          "description": "Reduction factor ρ (for (5)b) the equivalent value).",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "resistance_ratio",
+          "description": "ρ·α_ult,k/γ_M1; at least 1 is satisfied (10.1).",
+          "unit": "1",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "utilization",
+          "description": "1/(ρ·α_ult,k/γ_M1), the square root of the left side of (10.5).",
+          "unit": "1",
+          "symbol": "η_p",
+          "symbol_latex": "\\eta_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "alpha_ult_k",
+          "description": "α_ult,k from (10.3).",
+          "unit": "1",
+          "symbol": "α_ult,k",
+          "symbol_latex": "\\alpha_{ult,k}"
+        },
+        {
+          "name": "alpha_cr",
+          "description": "α_cr given or from (10.6).",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Modified plate slenderness λ̄_p (10.2).",
+          "unit": "1",
+          "symbol": "λ̄_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "rho_x",
+          "description": "ρ_x at λ̄_p.",
+          "unit": "1",
+          "symbol": "ρ_x",
+          "symbol_latex": "\\rho_x"
+        },
+        {
+          "name": "rho_z",
+          "description": "ρ_z at λ̄_p.",
+          "unit": "1",
+          "symbol": "ρ_z",
+          "symbol_latex": "\\rho_z"
+        },
+        {
+          "name": "chi_w",
+          "description": "χ_w at λ̄_p.",
+          "unit": "1",
+          "symbol": "χ_w",
+          "symbol_latex": "\\chi_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "1/α_ult,k² = (σ_x/f_y)² + (σ_z/f_y)² − (σ_x/f_y)(σ_z/f_y) + 3(τ/f_y)²",
+          "latex": "\\frac{1}{\\alpha_{ult,k}^2} = \\left(\\frac{\\sigma_x}{f_y}\\right)^2 + \\left(\\frac{\\sigma_z}{f_y}\\right)^2 - \\frac{\\sigma_x}{f_y}\\frac{\\sigma_z}{f_y} + 3\\left(\\frac{\\tau}{f_y}\\right)^2"
+        },
+        {
+          "text": "1/α_cr = (10.6) from α_cr,x, α_cr,z, α_cr,τ, ψ_x, ψ_z (when α_cr is not given)",
+          "latex": "\\frac{1}{\\alpha_{cr}} = A + \\sqrt{A^2 + \\frac{1 - \\psi_x}{2\\alpha_{cr,x}^2} + \\frac{1 - \\psi_z}{2\\alpha_{cr,z}^2} + \\frac{1}{\\alpha_{cr,\\tau}^2}}, \\ A = \\sum \\frac{1 + \\psi_i}{4\\alpha_{cr,i}}"
+        },
+        {
+          "text": "λ̄_p = √(α_ult,k/α_cr)",
+          "latex": "\\bar{\\lambda}_p = \\sqrt{\\alpha_{ult,k}/\\alpha_{cr}}"
+        },
+        {
+          "text": "ρ_x, ρ_z: (4.2) internal or (4.3) outstand at λ̄_p; χ_w: table 5.1 at λ̄_p",
+          "latex": "\\rho_x, \\rho_z \\text{: (4.2) or (4.3) at } \\bar{\\lambda}_p; \\quad \\chi_w \\text{: table 5.1 at } \\bar{\\lambda}_p"
+        },
+        {
+          "text": "(5)a): ρ = min(ρ_x, ρ_z, χ_w) of the components present",
+          "latex": "\\text{(5)a): } \\rho = \\min(\\rho_x, \\rho_z, \\chi_w)"
+        },
+        {
+          "text": "(5)b): (σ_x/ρ_x)² + (σ_z/ρ_z)² − (σ_x/ρ_x)(σ_z/ρ_z) + 3(τ/χ_w)² ≤ (f_y/γ_M1)²",
+          "latex": "\\text{(5)b): } \\left(\\frac{\\sigma_x}{\\rho_x}\\right)^2 + \\left(\\frac{\\sigma_z}{\\rho_z}\\right)^2 - \\frac{\\sigma_x \\sigma_z}{\\rho_x \\rho_z} + 3\\left(\\frac{\\tau}{\\chi_w}\\right)^2 \\le \\left(\\frac{f_y}{\\gamma_{M1}}\\right)^2"
+        },
+        {
+          "text": "ρ·α_ult,k/γ_M1 ≥ 1",
+          "latex": "\\rho\\,\\alpha_{ult,k}/\\gamma_{M1} \\ge 1"
+        }
+      ],
+      "assumptions": [
+        "The stresses are those at the most critical point of the panel; α_cr or the component amplifiers come from sections 4 to 6 or an analysis by the user.",
+        "ρ_x and ρ_z are the plate-like values of 4.4(2) at λ̄_p unless the user enters ρ including column-like behaviour (4.5.4); for ρ_z the rules of section 4 are applied to σ_z as the NOTE to (10.4) says.",
+        "Only components that are not zero enter the minimum of (5)a)."
+      ],
+      "limitations": [
+        "Section 7 interaction is not to be applied in addition (NOTE 1 to (10.5)).",
+        "For panels with tension and compression the NA may limit (10.4) and (10.5) to the compressed parts.",
+        "Stiffener design (section 9) is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "10 (10.1) to (10.6); 4.4(2) (4.2), (4.3); 5.3(1) table 5.1; 5.1(2) NOTE 2",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 38, 39). ρ·α_ult,k/γ_M1 ≥ 1 (10.1); λ̄_p = √(α_ult,k/α_cr) (10.2); 1/α_ult,k² = (σ_x/f_y)² + (σ_z/f_y)² − (σ_x/f_y)(σ_z/f_y) + 3(τ/f_y)² (10.3); ρ by (5)a) the least of ρ_x, ρ_z (4.5.4(1), column-like behaviour where relevant) and χ_w (5.3(1)) at λ̄_p, giving (10.4), or (5)b) interpolated, giving (10.5); where only α_cr,i are known, 1/α_cr = (1 + ψ_x)/(4α_cr,x) + (1 + ψ_z)/(4α_cr,z) + {[(1 + ψ_x)/(4α_cr,x) + (1 + ψ_z)/(4α_cr,z)]² + (1 − ψ_x)/(2α_cr,x²) + (1 − ψ_z)/(2α_cr,z²) + 1/α_cr,τ²}^½ (10.6). Plate-like ρ of 4.4(2) (with AC:2009) and χ_w of table 5.1 are reused from the open pack (G-5004, G-5005, G-5101); η = 1.20 is recommended up to S460 (5.1(2) NOTE 2). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5005",
+        "mechanical/G-5101",
+        "mechanical/G-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "reduced stress method",
+        "EN 1993-1-5 section 10",
+        "plate buckling combined stresses",
+        "alpha ult k plate",
+        "板件 折减应力法",
+        "欧标 板件屈曲 组合应力",
+        "腹板 组合应力 屈曲 欧标"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5009-en-reduced-stress-method",
+      "guidance": "Use this for a Eurocode 3 plate panel or web under longitudinal, transverse and shear stress together by the reduced stress method of EN 1993-1-5 section 10: from the stresses at the critical point and α_cr it gives α_ult,k, λ̄_p, ρ and the check ρ·α_ult,k/γ_M1 ≥ 1. It is part of the hosted service.",
+      "updated": "2026-12-22T02:05:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6e8b78c2ae9da3d7",
+      "featured_case": "G-5009-V1",
+      "featured_cases": [
+        {
+          "id": "G-5009-V1",
+          "title": "Web panel, σ_x and τ, α_cr given, method (5)a)",
+          "kind": "hand_calculation",
+          "source": "(10.3): 1/α² = (150/355)² + 3(80/355)², α_ult,k = 1.7384; (10.2): λ̄_p = √(1.7384/2) = 0.9323; (4.2) ψ = 1: ρ_x = (λ̄ − 0.22)/λ̄² = 0.8195; table 5.1 η = 1.2, non-rigid: χ_w = 0.83/λ̄ = 0.8903; ρ = 0.8195; ρ·α_ult,k = 1.4246 ≥ 1.",
+          "inputs": {
+            "yield_strength": "355 MPa",
+            "sigma_x": "150 MPa",
+            "shear_stress": "80 MPa",
+            "alpha_cr": 2.0
+          },
+          "expect": {
+            "warnings": [
+              "plate_like_reduction"
+            ],
+            "results": {
+              "rho": {
+                "value": 0.819493,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "resistance_ratio": {
+                "value": 1.42464,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.701931,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "alpha_ult_k": {
+                "value": 1.73844,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "alpha_cr": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plate_slenderness": {
+                "value": 0.93232,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rho_x": {
+                "value": 0.819493,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rho_z": {
+                "value": 0.819493,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_w": {
+                "value": 0.890252,
                 "unit": "1",
                 "rel_tol": 1e-05
               }
