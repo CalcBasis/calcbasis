@@ -299,6 +299,7 @@ from . import (  # noqa: F401
     g7402_en_stainless_classification,
     g7403_en_stainless_buckling,
     g7404_en_stainless_secant_modulus,
+    g7407_gb_aluminium_member,
     g7501_gb_composite_effective_width,
     g7502_gb_composite_sagging_moment,
     g7503_gb_composite_partial_connection,

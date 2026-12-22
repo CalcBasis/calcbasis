@@ -897,6 +897,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7402": "g-7402-en-stainless-classification",
         "mechanical/G-7403": "g-7403-en-stainless-buckling",
         "mechanical/G-7404": "g-7404-en-stainless-secant-modulus",
+        "mechanical/G-7407": "g-7407-gb-aluminium-member",
         "mechanical/G-3011": "g-3011-aisc-unsymmetric-flexure",
         "mechanical/G-5404": "g-5404-en-hybrid-girder",
         "mechanical/G-6007": "g-6007-aisc-doubler-plate",
