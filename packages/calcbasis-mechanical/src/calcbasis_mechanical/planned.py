@@ -1059,6 +1059,18 @@ _PLANNED = (
         keywords=('high temperature environment steel', 'steel strength reduction temperature', 'elevated temperature design strength', 'hot process steel structure', 'GB 50017 18.3', '高温环境', '高温工作环境', '钢材强度设计值折减', '高温弹性模量', '隔热', '烟道钢结构'),
         related=('mechanical/G-8405', 'mechanical/G-1107', 'mechanical/G-8413'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3206',
+        name='Overall stability factor of a simply supported rolled I-beam from the table (GB 50017 table C.0.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reads the overall (lateral-torsional) stability factor φ_b of a simply supported hot-rolled ordinary I-beam (GB/T 706 numbers 10 to 63) from GB 50017-2017 table C.0.2 by the loading, the section number and the free length of the compression flange, scales it for the steel grade and replaces values above 0.6 by φ'_b."
+        ),
+        methods=('GB 50017-2017 appendix C, table C.0.2 and formula (C.0.1-7)',),
+        keywords=('rolled I-beam stability factor', 'phi_b table rolled I beam', 'GB 50017 table C.0.2', 'lateral torsional buckling GB rolled I section', '普通工字钢 整体稳定系数', '轧制普通工字钢简支梁 φb', '工字钢梁 稳定系数 查表'),
+        related=('mechanical/G-3205', 'mechanical/G-3201'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
