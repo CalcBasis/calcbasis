@@ -1,0 +1,78 @@
+calculation: mechanical/F-1405
+cases:
+- id: F-1405-V1
+  title: 50 mm wide, 0.02 mm gap, 200 bar
+  kind: hand_calculation
+  source: Q = 0.05 x (2e-5)³ x 2e7/(12 x 0.035 x 0.01) = 1.904762e-06 m³/s = 0.1142857 L/min.
+  inputs:
+    width: 50 mm
+    gap: 0.02 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 0.114285714
+        unit: L/min
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.0380952381
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-1405-V2
+  title: Wall moving with the flow at 5 m/s
+  kind: hand_calculation
+  source: The wall adds 5 x 0.05 x 2e-5/2 = 2.5e-6 m³/s = 0.1500 L/min to 0.1142857 L/min.
+  inputs:
+    width: 50 mm
+    gap: 20 um
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+    wall_velocity: 5 m/s
+  expect:
+    results:
+      leakage:
+        value: 0.264285714
+        unit: L/min
+        rel_tol: 1.0e-06
+      drag_flow:
+        value: 0.15
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1405-B1
+  title: Wall against the pressure balances the leak
+  kind: boundary
+  source: U = -h²·Δp/(6·μ·L) = -(2e-5)² x 2e7/(6 x 0.035 x 0.01) = -3.8095238 m/s stops the net flow.
+  inputs:
+    width: 50 mm
+    gap: 0.02 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+    wall_velocity:
+      value: -3.8095238095238098
+      unit: m/s
+  expect:
+    results:
+      leakage:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      pressure_flow:
+        value: 0.114285714
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1405-R1
+  title: Zero gap
+  kind: reject
+  source: The gap must be above zero.
+  inputs:
+    width: 50 mm
+    gap: 0 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+  expect_error: out_of_scope

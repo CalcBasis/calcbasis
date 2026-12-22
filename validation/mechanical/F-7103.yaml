@@ -1,0 +1,89 @@
+calculation: mechanical/F-7103
+cases:
+- id: F-7103-P1
+  title: Esposito Example 11.3
+  kind: published
+  source: 'Esposito Example 11.3 (FOSSEE companion): 50 °C oil at 0.000632 m³/s over a relief valve set at 70 bar,
+    895 kg/m³ and 1.8 kJ/(kg·K). Printed: 54.3 °C behind the valve.'
+  inputs:
+    pressure_drop: 70 bar
+    inlet_temperature: 50 degC
+    flow: 0.000632 m**3/s
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 54.3
+        unit: degC
+        rel_tol: 0.001
+      heat:
+        value: 4.424
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-7103-P2
+  title: Lee Company example in US units
+  kind: published
+  source: 'The Lee Company: MIL-H-83282 with specific gravity 0.82 and 0.50 Btu/(lb·°F) at 2500 psi. Printed: 18.3
+    °F, with the rounded constant 0.003.'
+  inputs:
+    pressure_drop: 2500 psi
+    density: 820 kg/m**3
+    specific_heat:
+      value: 2093.4
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 10.1666667
+        unit: delta_degC
+        rel_tol: 0.015
+- id: F-7103-V1
+  title: 200 bar, 870 kg/m³, 2000 J/(kg·K)
+  kind: hand_calculation
+  source: ΔT = 2e7/(870 x 2000) = 11.4942529 °C; heat 40 L/min x 200 bar/600 = 13.3333 kW.
+  inputs:
+    pressure_drop: 200 bar
+    density: 870 kg/m**3
+    specific_heat: 2000 J/(kg*K)
+    flow: 40 L/min
+    inlet_temperature: 45 degC
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 11.4942529
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 56.4942529
+        unit: degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 13.3333333
+        unit: kW
+        rel_tol: 1.0e-06
+      rise_per_100_bar:
+        value: 5.74712644
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: F-7103-B1
+  title: No pressure drop
+  kind: boundary
+  source: Without a pressure drop nothing heats up.
+  inputs:
+    pressure_drop: 0 bar
+  expect:
+    results:
+      temperature_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: F-7103-R1
+  title: Specific heat of zero
+  kind: reject
+  source: The specific heat must be above zero.
+  inputs:
+    pressure_drop: 100 bar
+    specific_heat: 0 J/(kg*K)
+  expect_error: out_of_scope

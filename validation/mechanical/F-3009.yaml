@@ -1,0 +1,119 @@
+calculation: mechanical/F-3009
+cases:
+- id: F-3009-P1
+  title: 'Esposito Example 6.4: lifting and accelerating 6000 lb'
+  kind: published
+  source: 'Esposito Example 6.4 (FOSSEE companion): 6000 lb brought to 8 ft/s in 0.5 s while lifted. Printed: 8981
+    lb total force (with 32.2 ft/s²). The bore is chosen here.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    mass: 6000 lb
+    speed_change: 8 ft/s
+    time: 0.5 s
+    steady_load: 6000 lbf
+  expect:
+    results:
+      total_force:
+        value: 39.9494783
+        unit: kN
+        rel_tol: 0.0005
+      acceleration:
+        value: 4.8768
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: F-3009-V1
+  title: 5 t brought to 0.5 m/s in 0.25 s
+  kind: hand_calculation
+  source: a = 2 m/s², F_a = 10 kN, F = 20 kN; p = 20000/(0.95 x 50.26548 cm²) + 5 x 0.683594 = 45.300849 bar; way
+    0.0625 m.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    mass: 5000 kg
+    speed_change: 0.5 m/s
+    time: 0.25 s
+    steady_load: 10 kN
+    back_pressure: 5 bar
+    cylinder_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      working_pressure:
+        value: 45.3008485
+        unit: bar
+        rel_tol: 1.0e-06
+      inertia_pressure:
+        value: 20.9414399
+        unit: bar
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      ramp_distance:
+        value: 62.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3009-V2
+  title: Retracting, ramp given as a distance
+  kind: hand_calculation
+  source: 'a = 0.4²/(2 x 0.05) = 1.6 m/s², F = 2000 x 1.6 = 3.2 kN on 34.36117 cm²: 9.312838 bar; t = 0.25 s.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    mass: 2000 kg
+    speed_change: 0.4 m/s
+    distance: 50 mm
+    direction: retract
+  expect:
+    no_warnings: true
+    results:
+      working_pressure:
+        value: 9.31283781
+        unit: bar
+        rel_tol: 1.0e-06
+      ramp_time:
+        value: 0.25
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-3009-B1
+  title: Pressure above 700 bar on the outlet
+  kind: boundary
+  source: The back pressure is flagged; p = 800 x 0.683594 + 1.989437 bar.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    mass: 1000 kg
+    speed_change: 1 m/s
+    time: 1 s
+    back_pressure: 800 bar
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      working_pressure:
+        value: 548.864437
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3009-R1
+  title: Neither time nor distance
+  kind: reject
+  source: Without the ramp there is no acceleration.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    mass: 1000 kg
+    speed_change: 1 m/s
+  expect_error: missing_input
+- id: F-3009-R2
+  title: Rod thicker than the bore
+  kind: reject
+  source: The rod must fit in the bore.
+  inputs:
+    bore_diameter: 45 mm
+    rod_diameter: 80 mm
+    mass: 1000 kg
+    speed_change: 1 m/s
+    time: 1 s
+  expect_error: out_of_scope

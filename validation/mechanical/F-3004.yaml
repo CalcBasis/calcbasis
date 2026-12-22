@@ -1,0 +1,66 @@
+calculation: mechanical/F-3004
+cases:
+- id: F-3004-V1
+  title: 60 L/min, 100/70 mm cylinder
+  kind: hand_calculation
+  source: 'φ = 1/0.51 = 1.960784: 60 x φ = 117.6471 L/min back when retracting, 60/φ = 30.6 L/min when extending.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+  expect:
+    no_warnings: true
+    results:
+      return_flow_retracting:
+        value: 117.647059
+        unit: L/min
+        rel_tol: 1.0e-06
+      return_flow_extending:
+        value: 30.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.96078431
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3004-P1
+  title: NPTEL Example 1.14, outflow of the annulus
+  kind: published
+  source: 'NPTEL Lecture 13, Example 1.14: 200 mm bore, 140 mm rod, 157 L/min in. Printed outflow 80 L/min. The printed
+    return flow when retracting is inconsistent in the notes and is not used.'
+  inputs:
+    bore_diameter: 200 mm
+    rod_diameter: 140 mm
+    flow: 157 L/min
+  expect:
+    results:
+      return_flow_extending:
+        value: 80.0
+        unit: L/min
+        rel_tol: 0.002
+- id: F-3004-B1
+  title: Return filter too small
+  kind: boundary
+  source: 117.6 L/min against a filter rated 100 L/min.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    rated_flow: 100 L/min
+  expect:
+    warnings:
+    - return_flow_above_rating
+    results:
+      return_flow_retracting:
+        value: 117.647059
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-3004-R1
+  title: Rod as large as the bore
+  kind: reject
+  source: There is no annulus left.
+  inputs:
+    bore_diameter: 70 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+  expect_error: out_of_scope
