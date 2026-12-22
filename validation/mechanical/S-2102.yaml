@@ -1,0 +1,129 @@
+calculation: mechanical/S-2102
+cases:
+- id: S-2102-V1
+  title: Level of 600 mm in 1500 mm
+  kind: hand_calculation
+  source: 'The segment was summed from strips: 0.6600821 m² of 1.7671459 m².'
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    liquid_level: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      level_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_area_share:
+        value: 0.373530039
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_residence_time:
+        value: 4.45555394
+        unit: min
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.752741921
+        unit: m/s
+        rel_tol: 1.0e-06
+      gas_residence_time:
+        value: 5.97814453
+        unit: s
+        rel_tol: 1.0e-06
+      liquid_velocity:
+        value: 0.0168329238
+        unit: m/s
+        rel_tol: 1.0e-06
+      surface_width:
+        value: 1469.69385
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 2.97036929
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-2102-V2
+  title: Level for ten minutes
+  kind: hand_calculation
+  source: '6.666667 m³ in 4.5 m need 1.481481 m²; the level was searched on the summed area: 1172.0876 mm.'
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    residence_time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 1172.08758
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_residence_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2102-V3
+  title: Level too high
+  kind: hand_calculation
+  source: At 1350 mm 0.091969 m² are left for the gas.
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    liquid_level: 1350 mm
+  expect:
+    warnings:
+    - little_gas_space
+    results:
+      gas_velocity:
+        value: 9.06098737
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: S-2102-B1
+  title: Half full
+  kind: boundary
+  source: At half the diameter the areas are equal and the surface is as wide as the vessel.
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    liquid_level: 750 mm
+  expect:
+    results:
+      liquid_area_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_width:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2102-R1
+  title: Vessel too small for the time
+  kind: reject
+  source: 60 minutes of 40 m³/h do not fit.
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    residence_time: 60 min
+  expect_error: out_of_scope
+- id: S-2102-R2
+  title: Level and time
+  kind: reject
+  source: Only one of the two may be given.
+  inputs:
+    vessel_diameter: 1500 mm
+    vessel_length: 4500 mm
+    liquid_flow: 40 m**3/h
+    gas_flow: 3000 m**3/h
+    residence_time: 5 min
+    liquid_level: 600 mm
+  expect_error: invalid_value

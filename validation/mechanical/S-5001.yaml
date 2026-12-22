@@ -1,0 +1,111 @@
+calculation: mechanical/S-5001
+cases:
+- id: S-5001-P1
+  title: Impeller of 1 m at 100 rpm
+  kind: published
+  source: 'OpenExamPrep study guide on agitator scale-up. Printed: 25.5 kW and a Reynolds number of 1.67e6.'
+  inputs:
+    power_number: 5.5
+    impeller_diameter: 1 m
+    speed: 100 rpm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 25.5
+        unit: kW
+        rel_tol: 0.002
+      reynolds:
+        value: 1670000.0
+        unit: '1'
+        rel_tol: 0.003
+- id: S-5001-V1
+  title: Two pitched blade turbines
+  kind: hand_calculation
+  source: 2 x 1.27 x 1100 x 1.4³ x 0.8⁵ = 2512.2361 W; over 8.796459 rad/s the torque is 285.5963 N·m.
+  inputs:
+    power_number: 1.27
+    impeller_diameter: 800 mm
+    speed: 84 rpm
+    density: 1100 kg/m**3
+    viscosity: 5 mPa*s
+    impeller_count: 2
+    liquid_volume: 8 m**3
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 2.51223605
+        unit: kW
+        rel_tol: 1.0e-06
+      torque:
+        value: 285.596276
+        unit: N*m
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 197120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 3.51858377
+        unit: m/s
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.314029507
+        unit: kW/m**3
+        rel_tol: 1.0e-06
+      mass_power:
+        value: 0.28548137
+        unit: W/kg
+        rel_tol: 1.0e-06
+- id: S-5001-V2
+  title: Viscous liquid
+  kind: hand_calculation
+  source: With 1000 mPa·s the Reynolds number is only 1667.
+  inputs:
+    power_number: 5.5
+    impeller_diameter: 1 m
+    speed: 100 rpm
+    density: 1000 kg/m**3
+    viscosity: 1000 mPa*s
+  expect:
+    warnings:
+    - not_turbulent
+    results:
+      reynolds:
+        value: 1666.66667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5001-B1
+  title: Reynolds number of exactly 10,000
+  kind: boundary
+  source: 1 rev/s, 100 mm and 1 mPa·s in water; the power is 5 x 1000 x 1e-5 W = 0.05 W.
+  inputs:
+    power_number: 5
+    impeller_diameter: 100 mm
+    speed: 60 rpm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect:
+    results:
+      reynolds:
+        value: 10000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 5.0e-05
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-5001-R1
+  title: No speed
+  kind: reject
+  source: An impeller at rest takes no power.
+  inputs:
+    power_number: 5.5
+    impeller_diameter: 1 m
+    speed: 0 rpm
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: out_of_scope

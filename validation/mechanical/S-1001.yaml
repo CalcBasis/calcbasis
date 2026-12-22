@@ -1,0 +1,115 @@
+calculation: mechanical/S-1001
+cases:
+- id: S-1001-P1
+  title: GPSA example 7-1, droplet of 150 µm
+  kind: published
+  source: 'GPSA example 7-1 as quoted in the documentation of the fluids library: 31.2 and 2.07 lb/ft³, 0.012 cP. Printed:
+    0.46 ft/s, with the drag read from a chart; the library''s own formula gives 0.449 ft/s.'
+  inputs:
+    particle_diameter: 150 um
+    particle_density: 499.77606 kg/m**3
+    fluid_density: 33.158219 kg/m**3
+    fluid_viscosity: 0.012 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      terminal_velocity:
+        value: 0.140208
+        unit: m/s
+        rel_tol: 0.04
+- id: S-1001-X1
+  title: Sand of 70 µm in water
+  kind: cross_check
+  source: Computed with the open-source library fluids 1.3.1, v_terminal(D=70E-6, rhop=2600, rho=1000, mu=1E-3, Method='Clift_Gauvin')
+    = 0.0040131065 m/s.
+  inputs:
+    particle_diameter: 70 um
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      terminal_velocity:
+        value: 0.0040131065
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1001-V1
+  title: Water drop of 0.5 mm in air
+  kind: hand_calculation
+  source: 'Weight less buoyancy was set equal to the drag force in a search on the velocity: 2.057651 m/s. Stokes'' law
+    would give 7.557779 m/s.'
+  inputs:
+    particle_diameter: 500 um
+    particle_density: 1000 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      terminal_velocity:
+        value: 2.05765082
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 68.5883606
+        unit: '1'
+        rel_tol: 1.0e-06
+      drag_coefficient:
+        value: 1.28523739
+        unit: '1'
+        rel_tol: 1.0e-06
+      stokes_velocity:
+        value: 7.55777934
+        unit: m/s
+        rel_tol: 1.0e-06
+      stokes_ratio:
+        value: 0.272256006
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1001-V2
+  title: Oil droplet of 200 µm rising in water
+  kind: hand_calculation
+  source: 'The same search with the buoyancy above the weight: 2.954384 mm/s upwards.'
+  inputs:
+    particle_diameter: 200 um
+    particle_density: 850 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+  expect:
+    warnings:
+    - rises
+    results:
+      terminal_velocity:
+        value: 0.00295438445
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1001-B1
+  title: Creeping flow
+  kind: boundary
+  source: 'A particle of 10 µm in a liquid of 1000 mPa·s: Stokes'' law holds.'
+  inputs:
+    particle_diameter: 10 um
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1000 mPa*s
+  expect:
+    results:
+      terminal_velocity:
+        value: 8.71702222e-08
+        unit: m/s
+        rel_tol: 0.0001
+      stokes_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: S-1001-R1
+  title: Equal densities
+  kind: reject
+  source: A particle as dense as the fluid does not move.
+  inputs:
+    particle_diameter: 70 um
+    particle_density: 1000 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+  expect_error: out_of_scope

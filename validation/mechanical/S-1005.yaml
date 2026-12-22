@@ -1,0 +1,97 @@
+calculation: mechanical/S-1005
+cases:
+- id: S-1005-V1
+  title: Gas at 0.5 m/s
+  kind: hand_calculation
+  source: 'The diameter was searched until the force balance gave 0.5 m/s: 323.65175 µm. K = 0.5 x √(20/830).'
+  inputs:
+    gas_velocity: 0.5 m/s
+    liquid_density: 850 kg/m**3
+    gas_density: 20 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      droplet_diameter:
+        value: 323.651748
+        unit: um
+        rel_tol: 1.0e-06
+      k_factor:
+        value: 0.0776150526
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 269.70979
+        unit: '1'
+        rel_tol: 1.0e-06
+      drag_coefficient:
+        value: 0.702498591
+        unit: '1'
+        rel_tol: 1.0e-06
+      stokes_diameter:
+        value: 115.189394
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-1005-P1
+  title: GPSA example 7-1 the other way round
+  kind: published
+  source: 'GPSA example 7-1 as quoted in the documentation of the fluids library: a droplet of 150 µm falls at 0.46 ft/s
+    (chart). The formula here is about 2.5 % slower, so the droplet comes out a little larger.'
+  inputs:
+    gas_velocity: 0.140208 m/s
+    liquid_density: 499.77606 kg/m**3
+    gas_density: 33.158219 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      droplet_diameter:
+        value: 150.0
+        unit: um
+        rel_tol: 0.03
+- id: S-1005-V2
+  title: Fast gas carries large drops
+  kind: hand_calculation
+  source: At 8 m/s in air the search gives 2.55281 mm.
+  inputs:
+    gas_velocity: 8 m/s
+    liquid_density: 1000 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+  expect:
+    warnings:
+    - large_droplets
+    results:
+      droplet_diameter:
+        value: 2552.81196
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-1005-B1
+  title: Fine mist in creeping flow
+  kind: boundary
+  source: At the Stokes velocity of a 10 µm droplet both diameters are 10 µm.
+  inputs:
+    gas_velocity: 0.00302371708333 m/s
+    liquid_density: 1000.0 kg/m**3
+    gas_density: 1.0 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+  expect:
+    results:
+      stokes_diameter:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+      droplet_diameter:
+        value: 10.0
+        unit: um
+        rel_tol: 0.003
+- id: S-1005-R1
+  title: Densities swapped
+  kind: reject
+  source: The liquid must be the denser one.
+  inputs:
+    gas_velocity: 0.5 m/s
+    liquid_density: 20 kg/m**3
+    gas_density: 850 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+  expect_error: out_of_scope

@@ -1,0 +1,110 @@
+calculation: mechanical/S-1003
+cases:
+- id: S-1003-X1
+  title: York K value at 975 psi
+  kind: cross_check
+  source: Documentation of the fluids library, K_separator_demister_York(975 psi) = 0.08281536 m/s.
+  inputs:
+    liquid_density: 800 kg/m**3
+    gas_density: 50 kg/m**3
+    absolute_pressure: 975 psi
+  expect:
+    no_warnings: true
+    results:
+      k_value:
+        value: 0.08281536
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1003-X2
+  title: Velocity from K
+  kind: cross_check
+  source: Documentation of the fluids library, v_Souders_Brown(K=0.08, 985.4, 1.3) = 2.2010906 m/s.
+  inputs:
+    liquid_density: 985.4 kg/m**3
+    gas_density: 1.3 kg/m**3
+    k_factor: 0.08 m/s
+  expect:
+    no_warnings: true
+    results:
+      allowable_velocity:
+        value: 2.2010906
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1003-V1
+  title: Horizontal drum at 4 bar absolute with 80 % of the K value
+  kind: hand_calculation
+  source: 4 bar are 58.01510 psi, so K = 0.3048 x (0.430 - 0.023 ln 58.015) x 1.25 = 0.1282461 m/s; √(840/10) = 9.165151.
+  inputs:
+    liquid_density: 850 kg/m**3
+    gas_density: 10 kg/m**3
+    absolute_pressure: 4 bar
+    orientation: horizontal
+    design_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      k_value:
+        value: 0.128246058
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowable_velocity:
+        value: 0.940315626
+        unit: m/s
+        rel_tol: 1.0e-06
+      density_term:
+        value: 9.16515139
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_flux:
+        value: 9.40315626
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      momentum:
+        value: 8.84193476
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: S-1003-B1
+  title: Constant part of the York curve
+  kind: boundary
+  source: From 15 to 40 psi absolute K is 0.35 ft/s = 0.10668 m/s.
+  inputs:
+    liquid_density: 1000 kg/m**3
+    gas_density: 2 kg/m**3
+    absolute_pressure: 2 bar
+  expect:
+    results:
+      k_value:
+        value: 0.10668
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1003-B2
+  title: Vacuum
+  kind: boundary
+  source: At 10 psi absolute 0.1821 + 0.029 + 0.0460 ln 10 = 0.317019 ft/s.
+  inputs:
+    liquid_density: 1000 kg/m**3
+    gas_density: 0.5 kg/m**3
+    absolute_pressure: 10 psi
+  expect:
+    results:
+      k_value:
+        value: 0.0966273651
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1003-R1
+  title: Neither K nor pressure
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    liquid_density: 1000 kg/m**3
+    gas_density: 2 kg/m**3
+  expect_error: missing_input
+- id: S-1003-R2
+  title: Densities swapped
+  kind: reject
+  source: The liquid must be the denser one.
+  inputs:
+    liquid_density: 2 kg/m**3
+    gas_density: 1000 kg/m**3
+    k_factor: 0.1 m/s
+  expect_error: out_of_scope
