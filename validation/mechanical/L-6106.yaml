@@ -1,0 +1,162 @@
+calculation: mechanical/L-6106
+cases:
+- id: L-6106-V1
+  title: Three levels, k = 1
+  kind: hand_calculation
+  source: w h = 4000, 8000, 9600; sum 21600
+  inputs:
+    base_shear: &id001
+      value: 500.0
+      unit: kN
+    period: &id004
+      value: 0.4
+      unit: s
+    levels: &id002
+    - &id005
+      weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 4.0
+        unit: m
+    - &id007
+      weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 8.0
+        unit: m
+    - &id006
+      weight:
+        value: 800.0
+        unit: kN
+      height:
+        value: 12.0
+        unit: m
+    level: 2.0
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      level_force:
+        value: 185.185185
+        unit: kN
+        rel_tol: 1.0e-06
+      distribution_factor:
+        value: 0.37037037
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 407.407407
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 888.888889
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 4518.51852
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foundation_moment:
+        value: 3388.88889
+        unit: kN*m
+        rel_tol: 1.0e-06
+      roof_force:
+        value: 222.222222
+        unit: kN
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_weight:
+        value: 2800.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6106-V2
+  title: Long period, k = 2
+  kind: hand_calculation
+  source: w h² = 16000, 64000, 115200
+  inputs:
+    base_shear: *id001
+    period:
+      value: 3.0
+      unit: s
+    levels: *id002
+    level: 3.0
+  expect:
+    warnings: *id003
+    results:
+      level_force:
+        value: 295.081967
+        unit: kN
+        rel_tol: 1.0e-06
+      exponent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6106-V3
+  title: Period of 1.5 s, k = 1.5
+  kind: hand_calculation
+  source: Halfway between 0.5 and 2.5 s
+  inputs:
+    base_shear: *id001
+    period:
+      value: 1.5
+      unit: s
+    levels: *id002
+    level: 1.0
+  expect:
+    warnings: *id003
+    results:
+      level_force:
+        value: 62.6146704
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6106-V4
+  title: Single storey
+  kind: boundary
+  source: All of the shear at the roof
+  inputs:
+    base_shear: *id001
+    period: *id004
+    levels:
+    - *id005
+    level: 1.0
+  expect:
+    warnings: *id003
+    results:
+      level_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_moment:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-6106-V5
+  title: Levels in the wrong order
+  kind: reject
+  source: Heights must rise
+  inputs:
+    base_shear: *id001
+    period: *id004
+    levels:
+    - *id006
+    - *id007
+    - *id005
+    level: 2.0
+  expect_error: invalid_value

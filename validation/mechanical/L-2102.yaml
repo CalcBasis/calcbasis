@@ -1,0 +1,154 @@
+calculation: mechanical/L-2102
+cases:
+- id: L-2102-V1
+  title: High arch on walls, r = 0.4
+  kind: hand_calculation
+  source: 2.75 x 0.4 - 0.7 = 0.4; -1.1; -0.5; G = 0.85
+  inputs:
+    springing: elevated_structure
+    rise:
+      value: 4.0
+      unit: m
+    span: &id001
+      value: 10.0
+      unit: m
+    velocity_pressure: &id002
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      rise_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      center_coefficient:
+        value: -1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_pressure:
+        value: 0.34
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      center_pressure:
+        value: -0.935
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      leeward_pressure:
+        value: -0.425
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      leeward_coefficient:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2102-V2
+  title: Flat arch on walls, r = 0.1
+  kind: hand_calculation
+  source: -0.9 and -0.8
+  inputs:
+    springing: elevated_structure
+    rise:
+      value: 1.0
+      unit: m
+    span: *id001
+    velocity_pressure: *id002
+  expect:
+    warnings: *id003
+    results:
+      windward_coefficient:
+        value: -0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      center_pressure:
+        value: -0.68
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-2102-V3
+  title: Arch from the ground, r = 0.5
+  kind: hand_calculation
+  source: 1.4 x 0.5 = 0.7
+  inputs:
+    springing: ground_level
+    rise:
+      value: 5.0
+      unit: m
+    span: *id001
+    velocity_pressure: *id002
+  expect:
+    warnings: *id003
+    results:
+      windward_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      center_coefficient:
+        value: -1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2102-V4
+  title: Two coefficients, r = 0.25
+  kind: hand_calculation
+  source: 1.5 r - 0.3 = 0.075 and 6 r - 2.1 = -0.6
+  inputs:
+    springing: elevated_structure
+    rise:
+      value: 2.5
+      unit: m
+    span: *id001
+    velocity_pressure: *id002
+  expect:
+    warnings:
+    - second_case
+    results:
+      windward_coefficient:
+        value: 0.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_coefficient_alternate:
+        value: -0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      windward_pressure_alternate:
+        value: -0.51
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-2102-V5
+  title: Rise of exactly 0.6 of the span
+  kind: boundary
+  source: 2.75 x 0.6 - 0.7 = 0.95
+  inputs:
+    springing: elevated_structure
+    rise:
+      value: 6.0
+      unit: m
+    span: *id001
+    velocity_pressure: *id002
+  expect:
+    warnings: *id003
+    results:
+      windward_coefficient:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      center_coefficient:
+        value: -1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2102-V6
+  title: Rise above the range
+  kind: reject
+  source: The figure ends at 0.6
+  inputs:
+    springing: elevated_structure
+    rise:
+      value: 7.0
+      unit: m
+    span: *id001
+    velocity_pressure: *id002
+  expect_error: out_of_scope

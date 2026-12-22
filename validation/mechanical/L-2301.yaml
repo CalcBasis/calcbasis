@@ -1,0 +1,145 @@
+calculation: mechanical/L-2301
+cases:
+- id: L-2301-V1
+  title: Billboard 6 m by 3 m, 5 m above ground
+  kind: hand_calculation
+  source: 'M/N = 2: C_f = 1.2; F = 0.85 x 1.2 x 18; e = 1.2 m; arm 6.5 m'
+  inputs:
+    width: &id001
+      value: 6.0
+      unit: m
+    height: &id002
+      value: 3.0
+      unit: m
+    velocity_pressure: &id003
+      value: 1.0
+      unit: kN/m^2
+    clearance:
+      value: 5.0
+      unit: m
+    force_coefficient: 1.2
+  expect:
+    warnings:
+    - above_ground
+    results:
+      force:
+        value: 18.36
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion:
+        value: 22.032
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 119.34
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 1.02
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      figure_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      at_ground_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-2301-V2
+  title: Garden wall 20 m by 2 m
+  kind: hand_calculation
+  source: 'Height over width 0.1: C_f = 1.2; F = 1.02 x 0.8 x 40; arm 1 m'
+  inputs:
+    width:
+      value: 20.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+    force_coefficient: 1.2
+  expect:
+    warnings:
+    - ground_level
+    results:
+      force:
+        value: 32.64
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 32.64
+        unit: kN*m
+        rel_tol: 1.0e-06
+      figure_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      at_ground_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2301-V3
+  title: Sign with small openings
+  kind: hand_calculation
+  source: A_f = 18 - 3.6 = 14.4 m²
+  inputs:
+    width: *id001
+    height: *id002
+    velocity_pressure: *id003
+    clearance:
+      value: 5.0
+      unit: m
+    opening_area:
+      value: 3.6
+      unit: m^2
+    force_coefficient: 1.2
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      force:
+        value: 14.688
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-2301-V4
+  title: Clearance of exactly a quarter of the height
+  kind: boundary
+  source: 'Not less than 0.25 s: above ground; no C_f given'
+  inputs:
+    width: *id001
+    height: *id002
+    velocity_pressure: *id003
+    clearance:
+      value: 0.75
+      unit: m
+  expect:
+    warnings:
+    - above_ground
+    results:
+      figure_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      at_ground_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-2301-V5
+  title: Open sign
+  kind: reject
+  source: Openings of 40 % make an open sign
+  inputs:
+    width: *id001
+    height: *id002
+    velocity_pressure: *id003
+    opening_area:
+      value: 7.2
+      unit: m^2
+  expect_error: out_of_scope

@@ -1,0 +1,133 @@
+calculation: mechanical/L-6008
+cases:
+- id: L-6008-V1
+  title: Office building, S_D1 governs
+  kind: hand_calculation
+  source: 'S_DS 0.4: C; S_D1 0.22: D'
+  inputs:
+    s_ds: 0.4
+    s_d1: 0.22
+    s_1: 0.2
+    occupancy_category: II
+  expect:
+    warnings:
+    - category_d
+    results:
+      design_category:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_use_group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      category_short:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      category_long:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6008-V2
+  title: Hospital in a low hazard area
+  kind: hand_calculation
+  source: B becomes C in group III; I = 1.5
+  inputs:
+    s_ds: 0.2
+    s_d1: 0.08
+    s_1: 0.05
+    occupancy_category: IV
+  expect:
+    warnings:
+    - category_c
+    results:
+      design_category:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_use_group:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6008-V3
+  title: School near a fault
+  kind: hand_calculation
+  source: 'S_1 = 0.8: E in group II; I = 1.25'
+  inputs:
+    s_ds: 1.2
+    s_d1: 0.8
+    s_1: 0.8
+    occupancy_category: III
+  expect:
+    warnings:
+    - category_e
+    results:
+      design_category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6008-V4
+  title: Limits of the tables
+  kind: boundary
+  source: 0.167 is B and 0.067 is B
+  inputs:
+    s_ds: 0.167
+    s_d1: 0.067
+    s_1: 0.05
+    occupancy_category: I
+  expect:
+    warnings:
+    - category_b
+    results:
+      design_category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      category_short:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      category_long:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6008-V5
+  title: Very low hazard, essential facility
+  kind: hand_calculation
+  source: A stays A in group III
+  inputs:
+    s_ds: 0.1
+    s_d1: 0.04
+    s_1: 0.03
+    occupancy_category: IV
+  expect:
+    warnings:
+    - category_a
+    results:
+      design_category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6008-V6
+  title: Zero acceleration
+  kind: reject
+  source: S_DS must be positive
+  inputs:
+    s_ds: 0.0
+    s_d1: 0.04
+    s_1: 0.03
+    occupancy_category: II
+  expect_error: out_of_scope

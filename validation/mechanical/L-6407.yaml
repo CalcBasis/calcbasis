@@ -1,0 +1,142 @@
+calculation: mechanical/L-6407
+cases:
+- id: L-6407-V1
+  title: Rack with three levels
+  kind: hand_calculation
+  source: 'a: 3 x 14.4 = 43.2 kN, M = 8.64 x 56/12; b: 23 kN, M = 4.6 x 776/132'
+  inputs:
+    levels: &id001
+    - &id003
+      height:
+        value: 2.0
+        unit: m
+      rated_load:
+        value: 20.0
+        unit: kN
+      rack_weight:
+        value: 1.0
+        unit: kN
+    - height:
+        value: 4.0
+        unit: m
+      rated_load:
+        value: 20.0
+        unit: kN
+      rack_weight:
+        value: 1.0
+        unit: kN
+    - height:
+        value: 6.0
+        unit: m
+      rated_load:
+        value: 20.0
+        unit: kN
+      rack_weight:
+        value: 1.0
+        unit: kN
+    response_coefficient: 0.2
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      base_shear_all:
+        value: 8.64
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_all:
+        value: 40.32
+        unit: kN*m
+        rel_tol: 1.0e-06
+      weight_all:
+        value: 43.2
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear_top:
+        value: 4.6
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_top:
+        value: 27.0424242
+        unit: kN*m
+        rel_tol: 1.0e-06
+      weight_top:
+        value: 23.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_all:
+        value: 18.72
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_top:
+        value: 15.5424242
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6407-V2
+  title: Rack without a depth
+  kind: hand_calculation
+  source: No uplift is given
+  inputs:
+    levels: *id001
+    response_coefficient: 0.1
+  expect:
+    warnings: *id002
+    results:
+      moment_all:
+        value: 20.16
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_top:
+        value: 13.5212121
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-6407-V3
+  title: Low force
+  kind: hand_calculation
+  source: The weight holds the rack down
+  inputs:
+    levels: *id001
+    response_coefficient: 0.05
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    warnings: *id002
+    results:
+      uplift_all:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      uplift_top:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-6407-V4
+  title: One level
+  kind: boundary
+  source: w = 14.4 and 21 kN at 2 m
+  inputs:
+    levels:
+    - *id003
+    response_coefficient: 0.2
+  expect:
+    warnings: *id002
+    results:
+      moment_all:
+        value: 5.76
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_top:
+        value: 8.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-6407-V5
+  title: No coefficient
+  kind: reject
+  source: The coefficient must be positive
+  inputs:
+    levels: *id001
+    response_coefficient: 0.0
+  expect_error: out_of_scope
