@@ -1083,6 +1083,18 @@ _PLANNED = (
         keywords=('beam column fire', 'combined bending and compression fire', 'fire interaction formula', 'EN 1993-1-2 4.2.3.5', 'lateral torsional buckling fire', 'k_LT fire', '火灾下压弯构件', '抗火 压弯 相关公式', '火灾 侧扭屈曲', '欧标 抗火 压弯'),
         related=('mechanical/G-8408', 'mechanical/G-8405', 'mechanical/G-8407', 'mechanical/G-4107'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4106',
+        name='Beam-column interaction factors k_ij, method 1, with checks (6.61) and (6.62) (EN 1993-1-1 Annex A)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Interaction factors k_yy, k_yz, k_zy and k_zz of method 1 (EN 1993-1-1 Annex A, table A.1 with the AC2 corrections) for a member in compression and biaxial bending, with the auxiliary terms C_ij, the equivalent moment factors C_my, C_mz and C_mLT of table A.2, and the member checks (6.61) and (6.62).'
+        ),
+        methods=('EN 1993-1-1:2005 incl. AC:2009 Annex A, tables A.1 and A.2; 6.3.3 (6.61), (6.62)',),
+        keywords=('interaction factors method 1', 'annex A kij', 'Eurocode beam column method 1', 'EN 1993-1-1 annex A', 'C_mLT', '压弯构件 相互作用系数 方法1', '欧标 附录A kij', '压弯 稳定 欧标'),
+        related=('mechanical/G-4105', 'mechanical/G-4107', 'mechanical/G-4108', 'mechanical/G-2202'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

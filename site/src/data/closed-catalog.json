@@ -7344,7 +7344,7 @@
             "unit": "MPa",
             "reason": "Structural steels have f_y between about 200 and 700 MPa."
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "effective_length_mode1",
@@ -7498,7 +7498,7 @@
             "reason": "the value recommended in EN 1993-1-1; use your National Annex.",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+          "symbol_latex": "\\gamma_{M0}"
         },
         {
           "name": "partial_factor_bolt",
@@ -8117,7 +8117,7 @@
           "description": "Largest stress ratio over both conditions and all five limits.",
           "unit": "1",
           "symbol": "η",
-          "symbol_latex": "η"
+          "symbol_latex": "\\eta"
         },
         {
           "name": "hub_stress_operating",
@@ -9578,7 +9578,7 @@
           "description": "Nominal yield strength.",
           "unit": "MPa",
           "symbol": "f_y",
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "ultimate_strength",
@@ -9818,7 +9818,7 @@
           "description": "Nominal yield strength.",
           "unit": "MPa",
           "symbol": "f_y",
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "ultimate_strength",
@@ -10063,7 +10063,7 @@
             "reason": "Q235, for which the table is written.",
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -10269,6 +10269,900 @@
       ]
     },
     {
+      "id": "mechanical/G-4106",
+      "name": "Beam-column interaction factors k_ij, method 1, with checks (6.61) and (6.62) (EN 1993-1-1 Annex A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Interaction factors k_yy, k_yz, k_zy and k_zz of method 1 (EN 1993-1-1 Annex A, table A.1 with the AC2 corrections) for a member in compression and biaxial bending, with the auxiliary terms C_ij, the equivalent moment factors C_my, C_mz and C_mLT of table A.2, and the member checks (6.61) and (6.62).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "properties",
+          "description": "plastic (class 1 and 2) or elastic (class 3; class 4 with the effective properties).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plastic",
+            "elastic"
+          ],
+          "default": {
+            "value": "plastic",
+            "reason": "class 1 or 2 cross-section"
+          }
+        },
+        {
+          "name": "design_axial",
+          "description": "Design compression N_Ed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Maximum major-axis moment M_y,Ed along the member (first order).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no major-axis moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,Ed}"
+        },
+        {
+          "name": "moment_z",
+          "description": "Maximum minor-axis moment M_z,Ed along the member (first order).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no minor-axis moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z,Ed}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area A (A_eff for class 4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "w_el_y",
+          "description": "Elastic modulus W_el,y (W_eff,y for class 4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_el,y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "w_el_z",
+          "description": "Elastic modulus W_el,z (W_eff,z for class 4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_el,z",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "w_pl_y",
+          "description": "Plastic modulus W_pl,y (plastic).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_pl,y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "w_pl_z",
+          "description": "Plastic modulus W_pl,z (plastic).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_pl,z",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "second_moment_y",
+          "description": "Second moment of area I_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant I_T.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_T"
+        },
+        {
+          "name": "n_cr_y",
+          "description": "Elastic flexural buckling force N_cr,y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_cr,y",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{cr,y}"
+        },
+        {
+          "name": "n_cr_z",
+          "description": "Elastic flexural buckling force N_cr,z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_cr,z",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{cr,z}"
+        },
+        {
+          "name": "n_cr_t",
+          "description": "Elastic torsional buckling force N_cr,T (needed when λ̄_0 > 0).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_cr,T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{cr,T}"
+        },
+        {
+          "name": "n_cr_tf",
+          "description": "Elastic torsional-flexural buckling force N_cr,TF (needed when λ̄_0 > 0).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_cr,TF",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{cr,TF}"
+        },
+        {
+          "name": "chi_y",
+          "description": "Flexural buckling reduction factor χ_y (6.3.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "χ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\chi_y"
+        },
+        {
+          "name": "chi_z",
+          "description": "Flexural buckling reduction factor χ_z (6.3.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "χ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\chi_z"
+        },
+        {
+          "name": "chi_lt",
+          "description": "Lateral-torsional buckling reduction factor χ_LT (6.3.2); 1 if the member cannot buckle so.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_LT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no lateral-torsional buckling",
+            "unit": "1"
+          },
+          "symbol_latex": "\\chi_{LT}"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Non-dimensional slenderness λ̄_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ̄_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_y"
+        },
+        {
+          "name": "slenderness_z",
+          "description": "Non-dimensional slenderness λ̄_z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ̄_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_z"
+        },
+        {
+          "name": "slenderness_0",
+          "description": "λ̄_0, lateral-torsional slenderness for uniform moment (ψ_y = 1); 0 for hollow sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "member not susceptible to lateral-torsional buckling",
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_0"
+        },
+        {
+          "name": "c1",
+          "description": "C_1 = k_c⁻² with k_c from table 6.6, for the λ̄_0 limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, k_c = 1",
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "psi_y",
+          "description": "End moment ratio ψ_y for C_my,0 (table A.2, first row).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_y"
+        },
+        {
+          "name": "psi_z",
+          "description": "End moment ratio ψ_z for C_mz,0 (table A.2, first row).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_z"
+        },
+        {
+          "name": "c_my0",
+          "description": "C_my,0 from another row of table A.2; overrides ψ_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_my,0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{my,0}"
+        },
+        {
+          "name": "c_mz0",
+          "description": "C_mz,0 from another row of table A.2; overrides ψ_z.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mz,0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{mz,0}"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value, EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value, EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "k_yy",
+          "description": "Interaction factor k_yy.",
+          "unit": "1",
+          "symbol": "k_yy",
+          "symbol_latex": "k_{yy}"
+        },
+        {
+          "name": "k_yz",
+          "description": "Interaction factor k_yz.",
+          "unit": "1",
+          "symbol": "k_yz",
+          "symbol_latex": "k_{yz}"
+        },
+        {
+          "name": "k_zy",
+          "description": "Interaction factor k_zy.",
+          "unit": "1",
+          "symbol": "k_zy",
+          "symbol_latex": "k_{zy}"
+        },
+        {
+          "name": "k_zz",
+          "description": "Interaction factor k_zz.",
+          "unit": "1",
+          "symbol": "k_zz",
+          "symbol_latex": "k_{zz}"
+        },
+        {
+          "name": "check_661",
+          "description": "Left side of (6.61).",
+          "unit": "1",
+          "symbol": "R_6.61",
+          "symbol_latex": "R_{6.61}"
+        },
+        {
+          "name": "check_662",
+          "description": "Left side of (6.62).",
+          "unit": "1",
+          "symbol": "R_6.62",
+          "symbol_latex": "R_{6.62}"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger of (6.61) and (6.62).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mu_y",
+          "description": "μ_y.",
+          "unit": "1",
+          "symbol": "μ_y",
+          "symbol_latex": "\\mu_y"
+        },
+        {
+          "name": "mu_z",
+          "description": "μ_z.",
+          "unit": "1",
+          "symbol": "μ_z",
+          "symbol_latex": "\\mu_z"
+        },
+        {
+          "name": "a_lt",
+          "description": "a_LT = 1 − I_T/I_y ≥ 0.",
+          "unit": "1",
+          "symbol": "a_LT",
+          "symbol_latex": "a_{LT}"
+        },
+        {
+          "name": "c_my0",
+          "description": "C_my,0.",
+          "unit": "1",
+          "symbol": "C_my,0",
+          "symbol_latex": "C_{my,0}"
+        },
+        {
+          "name": "c_mz0",
+          "description": "C_mz,0.",
+          "unit": "1",
+          "symbol": "C_mz,0",
+          "symbol_latex": "C_{mz,0}"
+        },
+        {
+          "name": "slenderness_0_limit",
+          "description": "Limit 0.2√C_1·[(1 − N/N_cr,z)(1 − N/N_cr,TF)]^¼ for λ̄_0.",
+          "unit": "1",
+          "symbol": "λ̄_0,lim",
+          "symbol_latex": "\\bar{\\lambda}_{0,lim}"
+        },
+        {
+          "name": "c_my",
+          "description": "C_my.",
+          "unit": "1",
+          "symbol": "C_my",
+          "symbol_latex": "C_{my}"
+        },
+        {
+          "name": "c_mz",
+          "description": "C_mz.",
+          "unit": "1",
+          "symbol": "C_mz",
+          "symbol_latex": "C_{mz}"
+        },
+        {
+          "name": "c_mlt",
+          "description": "C_mLT.",
+          "unit": "1",
+          "symbol": "C_mLT",
+          "symbol_latex": "C_{mLT}"
+        },
+        {
+          "name": "w_y",
+          "description": "w_y = W_pl,y/W_el,y ≤ 1.5.",
+          "unit": "1",
+          "symbol": "w_y",
+          "symbol_latex": "w_y"
+        },
+        {
+          "name": "w_z",
+          "description": "w_z = W_pl,z/W_el,z ≤ 1.5.",
+          "unit": "1",
+          "symbol": "w_z",
+          "symbol_latex": "w_z"
+        },
+        {
+          "name": "n_pl",
+          "description": "n_pl = N_Ed/(N_Rk/γ_M0).",
+          "unit": "1",
+          "symbol": "n_pl",
+          "symbol_latex": "n_{pl}"
+        },
+        {
+          "name": "c_yy",
+          "description": "C_yy.",
+          "unit": "1",
+          "symbol": "C_yy",
+          "symbol_latex": "C_{yy}"
+        },
+        {
+          "name": "c_yz",
+          "description": "C_yz.",
+          "unit": "1",
+          "symbol": "C_yz",
+          "symbol_latex": "C_{yz}"
+        },
+        {
+          "name": "c_zy",
+          "description": "C_zy.",
+          "unit": "1",
+          "symbol": "C_zy",
+          "symbol_latex": "C_{zy}"
+        },
+        {
+          "name": "c_zz",
+          "description": "C_zz.",
+          "unit": "1",
+          "symbol": "C_zz",
+          "symbol_latex": "C_{zz}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_i = (1 − N_Ed/N_cr,i)/(1 − χ_i·N_Ed/N_cr,i)",
+          "latex": "\\mu_i = \\frac{1 - N_{Ed}/N_{cr,i}}{1 - \\chi_i N_{Ed}/N_{cr,i}}"
+        },
+        {
+          "text": "C_mi,0 = 0.79 + 0.21ψ_i + 0.36(ψ_i − 0.33)·N_Ed/N_cr,i",
+          "latex": "C_{mi,0} = 0.79 + 0.21\\psi_i + 0.36(\\psi_i - 0.33)\\frac{N_{Ed}}{N_{cr,i}}"
+        },
+        {
+          "text": "λ̄_0 ≤ 0.2√C_1·[(1 − N/N_cr,z)(1 − N/N_cr,TF)]^¼: C_my = C_my,0, C_mLT = 1",
+          "latex": "\\bar{\\lambda}_0 \\le 0.2\\sqrt{C_1}\\,\\sqrt[4]{(1 - N/N_{cr,z})(1 - N/N_{cr,TF})}: \\ C_{my} = C_{my,0},\\ C_{mLT} = 1"
+        },
+        {
+          "text": "else C_my = C_my,0 + (1 − C_my,0)·√(ε_y·a_LT)/(1 + √(ε_y·a_LT))",
+          "latex": "\\text{else } C_{my} = C_{my,0} + (1 - C_{my,0})\\frac{\\sqrt{\\varepsilon_y a_{LT}}}{1 + \\sqrt{\\varepsilon_y a_{LT}}}"
+        },
+        {
+          "text": "C_mLT = C_my²·a_LT/√[(1 − N/N_cr,z)(1 − N/N_cr,T)] ≥ 1",
+          "latex": "C_{mLT} = C_{my}^2 \\frac{a_{LT}}{\\sqrt{(1 - N/N_{cr,z})(1 - N/N_{cr,T})}} \\ge 1"
+        },
+        {
+          "text": "k_yy = C_my·C_mLT·μ_y/(1 − N_Ed/N_cr,y) [/C_yy]",
+          "latex": "k_{yy} = C_{my} C_{mLT} \\frac{\\mu_y}{1 - N_{Ed}/N_{cr,y}} \\ [\\cdot 1/C_{yy}]"
+        },
+        {
+          "text": "k_yz = C_mz·μ_y/(1 − N_Ed/N_cr,z) [/C_yz·0.6√(w_z/w_y)]",
+          "latex": "k_{yz} = C_{mz} \\frac{\\mu_y}{1 - N_{Ed}/N_{cr,z}} \\ [\\cdot 0.6\\sqrt{w_z/w_y}/C_{yz}]"
+        },
+        {
+          "text": "k_zy = C_my·C_mLT·μ_z/(1 − N_Ed/N_cr,y) [/C_zy·0.6√(w_y/w_z)]",
+          "latex": "k_{zy} = C_{my} C_{mLT} \\frac{\\mu_z}{1 - N_{Ed}/N_{cr,y}} \\ [\\cdot 0.6\\sqrt{w_y/w_z}/C_{zy}]"
+        },
+        {
+          "text": "k_zz = C_mz·μ_z/(1 − N_Ed/N_cr,z) [/C_zz]",
+          "latex": "k_{zz} = C_{mz} \\frac{\\mu_z}{1 - N_{Ed}/N_{cr,z}} \\ [\\cdot 1/C_{zz}]"
+        },
+        {
+          "text": "C_ij of table A.1 with b_LT, c_LT, d_LT, e_LT (plastic only)",
+          "latex": "C_{ij} \\text{ of table A.1 with } b_{LT}, c_{LT}, d_{LT}, e_{LT} \\text{ (plastic only)}"
+        },
+        {
+          "text": "(6.61), (6.62): N/(χ_i·N_Rk/γ_M1) + k_iy·M_y/(χ_LT·M_y,Rk/γ_M1) + k_iz·M_z/(M_z,Rk/γ_M1) ≤ 1",
+          "latex": "\\frac{N_{Ed}}{\\chi_i N_{Rk}/\\gamma_{M1}} + k_{iy}\\frac{M_{y,Ed}}{\\chi_{LT} M_{y,Rk}/\\gamma_{M1}} + k_{iz}\\frac{M_{z,Ed}}{M_{z,Rk}/\\gamma_{M1}} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "χ_y, χ_z, χ_LT, the slendernesses and the elastic critical forces are worked out by the user (for example with G-2202, G-3104 and G-3301) and entered here.",
+        "C_mi,0 is taken from the first row of table A.2 (end moments) unless C_my,0 or C_mz,0 is entered from another row; M_y,Ed and M_z,Ed are the first-order maxima along the member.",
+        "M_pl,Rd uses γ_M0; the resistances of (6.61) and (6.62) use M_Rk = W_pl·f_y (plastic) or W_el·f_y (elastic) and γ_M1; ΔM_y,Ed and ΔM_z,Ed for class 4 shifts of the centroid are not added."
+      ],
+      "limitations": [
+        "Members of uniform cross-section, doubly symmetric, not class 4 unless effective properties are entered as the elastic ones.",
+        "Cross-section resistance (6.2) is checked separately (G-4101 to G-4103).",
+        "Method 2 (Annex B) is G-4107; the choice between them is a national one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A, tables A.1 and A.2 (AC2 versions); 6.3.3 (6.61), (6.62)",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 78 to 80). Elastic properties (class 3, 4): k_yy = C_my·C_mLT·μ_y/(1 − N_Ed/N_cr,y), k_yz = C_mz·μ_y/(1 − N_Ed/N_cr,z), k_zy = C_my·C_mLT·μ_z/(1 − N_Ed/N_cr,y), k_zz = C_mz·μ_z/(1 − N_Ed/N_cr,z); plastic (class 1, 2): k_yy and k_zz divided by C_yy and C_zz, k_yz and k_zy divided by C_yz and C_zy and multiplied by 0.6√(w_z/w_y) and 0.6√(w_y/w_z). μ_i = (1 − N_Ed/N_cr,i)/(1 − χ_i·N_Ed/N_cr,i); w_i = W_pl,i/W_el,i ≤ 1.5; n_pl = N_Ed/(N_Rk/γ_M0); a_LT = 1 − I_T/I_y ≥ 0. C_yy = 1 + (w_y − 1)[(2 − 1.6/w_y·C_my²·λ̄_max − 1.6/w_y·C_my²·λ̄_max²)·n_pl − b_LT] ≥ W_el,y/W_pl,y; C_yz = 1 + (w_z − 1)[(2 − 14·C_mz²·λ̄_max²/w_z⁵)·n_pl − c_LT] ≥ 0.6√(w_z/w_y)·W_el,z/W_pl,z; C_zy = 1 + (w_y − 1)[(2 − 14·C_my²·λ̄_max²/w_y⁵)·n_pl − d_LT] ≥ 0.6√(w_y/w_z)·W_el,y/W_pl,y; C_zz = 1 + (w_z − 1)[2 − 1.6/w_z·C_mz²·λ̄_max − 1.6/w_z·C_mz²·λ̄_max² − e_LT]·n_pl ≥ W_el,z/W_pl,z (AC2). b_LT = 0.5a_LT·λ̄_0²·M_y/(χ_LT·M_pl,y,Rd)·M_z/M_pl,z,Rd; c_LT = 10a_LT·λ̄_0²/(5 + λ̄_z⁴)·M_y/(C_my·χ_LT·M_pl,y,Rd); d_LT = 2a_LT·λ̄_0/(0.1 + λ̄_z⁴)·M_y/(C_my·χ_LT·M_pl,y,Rd)·M_z/(C_mz·M_pl,z,Rd); e_LT = 1.7a_LT·λ̄_0/(0.1 + λ̄_z⁴)·M_y/(C_my·χ_LT·M_pl,y,Rd). If λ̄_0 ≤ 0.2√C_1·[(1 − N_Ed/N_cr,z)(1 − N_Ed/N_cr,TF)]^¼: C_my = C_my,0, C_mz = C_mz,0, C_mLT = 1; otherwise C_my = C_my,0 + (1 − C_my,0)·√(ε_y·a_LT)/(1 + √(ε_y·a_LT)), C_mz = C_mz,0, C_mLT = C_my²·a_LT/√[(1 − N_Ed/N_cr,z)(1 − N_Ed/N_cr,T)] ≥ 1, ε_y = M_y,Ed/N_Ed·A/W_el,y. Table A.2, end moments: C_mi,0 = 0.79 + 0.21ψ_i + 0.36(ψ_i − 0.33)·N_Ed/N_cr,i. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-4105",
+        "mechanical/G-4107",
+        "mechanical/G-4108",
+        "mechanical/G-2202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "interaction factors method 1",
+        "annex A kij",
+        "Eurocode beam column method 1",
+        "EN 1993-1-1 annex A",
+        "C_mLT",
+        "压弯构件 相互作用系数 方法1",
+        "欧标 附录A kij",
+        "压弯 稳定 欧标"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4106-en-interaction-method-1",
+      "guidance": "Use this for a Eurocode 3 beam-column check by method 1 (Annex A): with χ, λ̄ and the elastic critical forces of the member it gives k_yy, k_yz, k_zy, k_zz and the ratios of (6.61) and (6.62). For method 2 use mechanical/G-4107. It is part of the hosted service.",
+      "updated": "2026-12-22T01:00:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dacab1a5a464e6b3",
+      "featured_case": "G-4106-V1",
+      "featured_cases": [
+        {
+          "id": "G-4106-V1",
+          "title": "HE 300 B column, class 1, axial force with biaxial bending, λ̄_0 = 0.4 (torsional deformations)",
+          "kind": "hand_calculation",
+          "source": "HE 300 B, S275, L = 4 m: N_cr,y = π²EI_y/L² = 32604.9 kN, N_cr,z = 11092.4 kN, λ̄_y = 0.3546, λ̄_z = 0.6080, χ_y = 0.9437 (curve b), χ_z = 0.7806 (curve c), a_LT = 1 − 185/25170 = 0.99265. λ̄_0 = 0.4 exceeds the limit 0.2·[(1 − 1000/N_cr,z)²]^¼, so C_my uses ε_y·a_LT and C_mLT = C_my²·a_LT/√[(1 − N/N_cr,z)(1 − N/N_cr,T)]. ψ_y = 0: C_my,0 = 0.79 − 0.36·0.33·1000/N_cr,y = 0.7864; ε_y = 150/1000·14910/1678000 mm⁻¹·1000 = 1.3328, √(ε_y·a_LT) = 1.1502, C_my = 0.7864 + 0.2136·1.1502/2.1502 = 0.9006; C_mLT = 0.9006²·0.99265/√(0.90985·0.93333) = 0.874, so 1.0. Plastic C_ij of table A.1.",
+          "inputs": {
+            "yield_strength": "275 MPa",
+            "area": "14910 mm**2",
+            "w_el_y": "1678000 mm**3",
+            "w_el_z": "570900 mm**3",
+            "w_pl_y": "1869000 mm**3",
+            "w_pl_z": "870100 mm**3",
+            "second_moment_y": "251700000 mm**4",
+            "torsion_constant": "1850000 mm**4",
+            "n_cr_y": "32604.9 kN",
+            "n_cr_z": "11092.4 kN",
+            "chi_y": 0.943708,
+            "chi_z": 0.780642,
+            "slenderness_y": 0.354621,
+            "slenderness_z": 0.607985,
+            "n_cr_t": "15000 kN",
+            "n_cr_tf": "11092.4 kN",
+            "slenderness_0": 0.4,
+            "chi_lt": 0.95,
+            "properties": "plastic",
+            "design_axial": "1000 kN",
+            "moment_y": "150 kN*m",
+            "moment_z": "20 kN*m",
+            "psi_y": 0.0,
+            "psi_z": 1.0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "k_yy": {
+                "value": 0.906045,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_yz": {
+                "value": 0.706746,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_zy": {
+                "value": 0.481297,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_zz": {
+                "value": 1.10741,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "check_661": {
+                "value": 0.595848,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "check_662": {
+                "value": 0.552838,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.595848,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_y": {
+                "value": 0.998222,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_z": {
+                "value": 0.978727,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "a_lt": {
+                "value": 0.99265,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_my0": {
+                "value": 0.786356,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_mz0": {
+                "value": 1.02174,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_0_limit": {
+                "value": 0.190772,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_my": {
+                "value": 0.900642,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_mz": {
+                "value": 1.02174,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_mlt": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "w_y": {
+                "value": 1.11383,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "w_z": {
+                "value": 1.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "n_pl": {
+                "value": 0.243888,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_yy": {
+                "value": 1.02367,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_yz": {
+                "value": 1.1044,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_zy": {
+                "value": 0.976886,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "c_zz": {
+                "value": 0.992487,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-7401",
       "name": "Stainless steel strengths and stress-strain curve (EN 1993-1-4)",
       "version": "1.0.0",
@@ -10429,7 +11323,7 @@
           "description": "Nominal yield strength (0.2 % proof stress).",
           "unit": "MPa",
           "symbol": "f_y",
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "ultimate_strength",
@@ -10789,7 +11683,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "area",
@@ -11236,7 +12130,7 @@
       "group": "steel-fire",
       "slug": "g-8409-en-fire-beam-column",
       "guidance": "Use this for a steel column or beam-column in fire to Eurocode 3 Part 1-2, class 1, 2 or 3 section at a uniform temperature: it checks axial compression with bending by (4.21a) to (4.21d), with flexural and lateral-torsional buckling. For members in pure compression or bending use mechanical/G-8408. It is part of the hosted service.",
-      "updated": "2026-12-22T00:34:26+00:00",
+      "updated": "2026-12-22T00:56:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32398,7 +33292,7 @@
             "reason": "GB/T 151 clause 8.4.5.2: generally equal to μ; the standard's charts are drawn for 0.4.",
             "unit": "1"
           },
-          "symbol_latex": "η"
+          "symbol_latex": "\\eta"
         },
         {
           "name": "tube_count",
@@ -33143,7 +34037,7 @@
             "reason": "GB/T 151 clause 8.4.6.2: generally equal to μ.",
             "unit": "1"
           },
-          "symbol_latex": "η"
+          "symbol_latex": "\\eta"
         },
         {
           "name": "shell_thickness",
@@ -37806,7 +38700,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -38234,7 +39128,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -39282,7 +40176,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -39707,7 +40601,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -40228,7 +41122,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         }
       ],
       "outputs": [
@@ -40930,7 +41824,7 @@
             "unit": "MPa",
             "reason": "The rules were established for steels up to about 900 MPa yield strength."
           },
-          "symbol_latex": "f_{y}"
+          "symbol_latex": "f_y"
         },
         {
           "name": "stress_ratio",

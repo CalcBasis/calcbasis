@@ -2397,6 +2397,13 @@ PIPING = {
             "Use this for a steel column or beam-column in fire to Eurocode 3 Part 1-2, class 1, 2 or 3 section at a uniform temperature: it checks axial compression with bending by (4.21a) to (4.21d), with flexural and lateral-torsional buckling. For members in pure compression or bending use mechanical/G-8408. It is part of the hosted service."
         ),
     },
+    "mechanical/G-4106": {
+        "group": "steel-combined",
+        "slug": "g-4106-en-interaction-method-1",
+        "guidance": (
+            "Use this for a Eurocode 3 beam-column check by method 1 (Annex A): with χ, λ̄ and the elastic critical forces of the member it gives k_yy, k_yz, k_zy, k_zz and the ratios of (6.61) and (6.62). For method 2 use mechanical/G-4107. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
