@@ -44,6 +44,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-4204` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-5202` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-5203` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
+- `mechanical/L-8003` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8004` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8005` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8006` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8101` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8103` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
 
 ## 2026-12-21
 

@@ -44,6 +44,11 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "ΔF_n": r"\Delta F_n",
+    "3F_n": r"3 F_n",
+    "ΣψQ": r"\sum \psi Q",
+    "ΣG_j": r"\sum G_j",
+    "V_Ek/ΣG_j": r"V_{Ek} / \sum G_j",
     "P_n": r"P_n",
     "c_prob": r"c_{prob}",
     "x_10": r"x_{10}",
