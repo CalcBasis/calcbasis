@@ -1,0 +1,14 @@
+---
+/** Three equal vessels at different times of their batch. Slots: V (volume), Vb (batch), n (number). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Three equal upright vessels side by side: one is being filled, one is full and one is being emptied.">
+  <Defs />
+  <g>{[90, 230, 370].map((x, i) => <><clipPath id={`bv-${i}`}><path d={`M${x - 45} 60 A45 16 0 0 1 ${x + 45} 60 V170 A45 16 0 0 1 ${x - 45} 170 Z`} /></clipPath><rect x={x - 50} y={[130, 82, 150][i]} width="100" height="120" fill="#cfe3ee" clip-path={`url(#bv-${i})`} /><path d={`M${x - 45} 60 A45 16 0 0 1 ${x + 45} 60 V170 A45 16 0 0 1 ${x - 45} 170 Z`} fill="none" stroke="#14232b" stroke-width="2" /><line x1={x - 45} y1={[130, 82, 150][i]} x2={x + 45} y2={[130, 82, 150][i]} stroke="#2f6f8f" stroke-width="1.5" /></>)}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="90" y1="16" x2="90" y2="42" marker-end="url(#ah)" /><line x1="370" y1="188" x2="370" y2="214" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.V} x={290} y={68} anchor="start" /><Sym s={l.Vb} x={230} y={136} anchor="middle" /></g>
+  <g class="note"><text x="90" y="232" text-anchor="middle">filling</text><text x="230" y="232" text-anchor="middle">reaction</text><text x="370" y="232" text-anchor="middle">emptying</text></g>
+</svg>

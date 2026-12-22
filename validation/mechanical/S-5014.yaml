@@ -1,0 +1,161 @@
+calculation: mechanical/S-5014
+cases:
+- id: S-5014-V1
+  title: 4 kW at 90 rpm with a gearbox
+  kind: hand_calculation
+  source: Gland 0.4 kW; (4 + 0.4)/0.8 = 5.5 kW, the drive takes 1.1 kW. 5500/(2π x 1.5) = 583.568 N·m, 2.5 times as much
+    at the start.
+  inputs:
+    impeller_power: 4 kW
+    speed: 90 rpm
+    allowable_shear: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      least_motor_power:
+        value: 5.5
+        unit: kW
+        rel_tol: 1.0e-06
+      gland_power:
+        value: 0.4
+        unit: kW
+        rel_tol: 1.0e-06
+      drive_power:
+        value: 1.1
+        unit: kW
+        rel_tol: 1.0e-06
+      impeller_torque:
+        value: 424.413182
+        unit: N*m
+        rel_tol: 1.0e-06
+      rated_torque:
+        value: 583.568125
+        unit: N*m
+        rel_tol: 1.0e-06
+      start_torque:
+        value: 1458.92031
+        unit: N*m
+        rel_tol: 1.0e-06
+      start_diameter:
+        value: 52.9676322
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_diameter:
+        value: 52.9676322
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-5014-V2
+  title: 7.5 kW motor, light duty, jammed impeller of 600 mm
+  kind: hand_calculation
+  source: T_b = 1.5 x 795.77 = 1193.66 N·m; at 0.225 m the force is 5305.2 N, and 1.5 m away it bends with 7957.7 N·m.
+  inputs:
+    impeller_power: 4 kW
+    speed: 90 rpm
+    motor_power: 7.5 kW
+    duty: light
+    yield_strength: 200 MPa
+    impeller_diameter: 600 mm
+    overhang: 1500 mm
+    start_margin: 1.2
+  expect:
+    no_warnings: true
+    results:
+      stall_torque:
+        value: 1193.66207
+        unit: N*m
+        rel_tol: 1.0e-06
+      stall_force:
+        value: 5305.16477
+        unit: N
+        rel_tol: 1.0e-06
+      stall_moment:
+        value: 7957.74715
+        unit: N*m
+        rel_tol: 1.0e-06
+      stall_diameter:
+        value: 74.2786442
+        unit: mm
+        rel_tol: 1.0e-06
+      least_motor_power:
+        value: 6.6
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-5014-X1
+  title: Stress of the jammed shaft
+  kind: cross_check
+  source: 'Diameter at which √(σ² + 4τ²) from bending and torsion reaches 200 MPa, by bisection: 74.27864 mm.'
+  inputs:
+    impeller_power: 4 kW
+    speed: 90 rpm
+    motor_power: 7.5 kW
+    duty: light
+    yield_strength: 200 MPa
+    allowable_shear: 500 MPa
+    impeller_diameter: 600 mm
+    overhang: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      shaft_diameter:
+        value: 74.2786442
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-5014-B1
+  title: Small agitator without a gearbox
+  kind: boundary
+  source: 10 per cent of 1 kW is less than 0.3 kW, so 1.05 + 0.3 = 1.35 kW.
+  inputs:
+    impeller_power: 1 kW
+    speed: 1400 rpm
+    drive: direct
+  expect:
+    results:
+      gland_power:
+        value: 0.3
+        unit: kW
+        rel_tol: 1.0e-06
+      least_motor_power:
+        value: 1.35
+        unit: kW
+        rel_tol: 1.0e-06
+      drive_power:
+        value: 0.05
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-5014-B2
+  title: Motor too weak
+  kind: boundary
+  source: 5 kW are below the 5.5 kW of normal operation.
+  inputs:
+    impeller_power: 4 kW
+    speed: 90 rpm
+    motor_power: 5 kW
+  expect:
+    warnings:
+    - motor_too_small
+    results:
+      rated_torque:
+        value: 530.516477
+        unit: N*m
+        rel_tol: 1.0e-06
+      running_power:
+        value: 5.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-5014-R1
+  title: Jammed impeller without its size
+  kind: reject
+  source: The lever of the force is missing.
+  inputs:
+    impeller_power: 4 kW
+    speed: 90 rpm
+    yield_strength: 200 MPa
+  expect_error: missing_input
+- id: S-5014-R2
+  title: Standstill
+  kind: reject
+  source: No power without speed.
+  inputs:
+    impeller_power: 4 kW
+    speed: 0 rpm
+  expect_error: out_of_scope

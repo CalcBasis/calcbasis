@@ -1,0 +1,181 @@
+calculation: mechanical/S-3007
+cases:
+- id: S-3007-P1
+  title: Refinery example of the source
+  kind: published
+  source: '4490 US gal/min (600 ft³/min), 0.992 and 0.92, 0.0065 poise, 18 ft wide. Printed: 0.267 ft/min, 3 ft/min, 200
+    ft², 2 channels, v_H/v_t = 11.23, F = 1.55. The source rounds the depth of 5.56 ft up to 6 ft and gets 105 ft; for 5.56
+    ft its formula gives 1.55 x 11.23 x 5.556 = 96.7 ft.'
+  inputs:
+    water_flow: 1019.406477 m**3/h
+    water_density: 992 kg/m**3
+    oil_density: 920 kg/m**3
+    water_viscosity: 0.65 mPa*s
+    channel_width: 18 ft
+  expect:
+    no_warnings: true
+    results:
+      rise_velocity:
+        value: 1.35636
+        unit: mm/s
+        rel_tol: 0.005
+      flow_velocity:
+        value: 15.24
+        unit: mm/s
+        rel_tol: 1.0e-06
+      flow_section:
+        value: 18.580608
+        unit: m**2
+        rel_tol: 0.001
+      channels:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 11.23
+        unit: '1'
+        rel_tol: 0.005
+      design_factor:
+        value: 1.55
+        unit: '1'
+        rel_tol: 0.005
+      length:
+        value: 29.4750067
+        unit: m
+        rel_tol: 0.005
+- id: S-3007-V1
+  title: 'Heavy oil: 15 times the rise velocity governs'
+  kind: hand_calculation
+  source: Rise 0.245166 mm/s, 15 times that is below 3 ft/min. 13.59622 m² in 3 channels of 3 m, F = 1.64 at a ratio of
+    15.
+  inputs:
+    water_flow: 180 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 980 kg/m**3
+    water_viscosity: 1 mPa*s
+    channel_width: 3 m
+    channels: 3
+  expect:
+    warnings:
+    - depth_ratio_range
+    results:
+      rise_velocity:
+        value: 0.24516625
+        unit: mm/s
+        rel_tol: 1.0e-06
+      flow_velocity:
+        value: 3.67749375
+        unit: mm/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_factor:
+        value: 1.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_section:
+        value: 13.5962162
+        unit: m**2
+        rel_tol: 1.0e-06
+      water_depth:
+        value: 1.51069069
+        unit: m
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.503563562
+        unit: '1'
+        rel_tol: 1.0e-06
+      settling_length:
+        value: 37.1629909
+        unit: m
+        rel_tol: 1.0e-06
+      length:
+        value: 37.1629909
+        unit: m
+        rel_tol: 1.0e-06
+      surface_area:
+        value: 334.466918
+        unit: m**2
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 168.425353
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-3007-V2
+  title: 'Light oil: five widths govern the length'
+  kind: hand_calculation
+  source: 'Rise 3.67749 mm/s, ratio 4.14413: below 3, F = 1.28. 2 channels of 4 m, 0.82021 m deep: too shallow for the width.'
+  inputs:
+    water_flow: 360 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 700 kg/m**3
+    water_viscosity: 1 mPa*s
+    channel_width: 4 m
+    channels: 2
+  expect:
+    warnings:
+    - depth_range
+    - depth_ratio_range
+    results:
+      design_factor:
+        value: 1.3143238
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_depth:
+        value: 0.820209974
+        unit: m
+        rel_tol: 1.0e-06
+      settling_length:
+        value: 4.46745763
+        unit: m
+        rel_tol: 1.0e-06
+      length:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-3007-B1
+  title: Very small flow
+  kind: boundary
+  source: Two channels are the least that the source allows.
+  inputs:
+    water_flow: 1 m**3/h
+    water_density: 992 kg/m**3
+    oil_density: 920 kg/m**3
+    water_viscosity: 0.65 mPa*s
+    channel_width: 18 ft
+  expect:
+    warnings:
+    - depth_range
+    - depth_ratio_range
+    results:
+      channels:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length:
+        value: 27.432
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-3007-R1
+  title: Oil heavier than water
+  kind: reject
+  source: It does not float.
+  inputs:
+    water_flow: 1019.406477 m**3/h
+    water_density: 992 kg/m**3
+    oil_density: 1000 kg/m**3
+    water_viscosity: 0.65 mPa*s
+    channel_width: 18 ft
+  expect_error: out_of_scope
+- id: S-3007-R2
+  title: No width
+  kind: reject
+  source: The depth cannot be found.
+  inputs:
+    water_flow: 1019.406477 m**3/h
+    water_density: 992 kg/m**3
+    oil_density: 920 kg/m**3
+    water_viscosity: 0.65 mPa*s
+  expect_error: missing_input

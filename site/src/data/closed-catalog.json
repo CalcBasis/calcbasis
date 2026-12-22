@@ -21644,6 +21644,2219 @@
       ]
     },
     {
+      "id": "mechanical/G-1302",
+      "name": "American S shapes (standard I-beams): dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 28 American S shapes with sloped flanges, calculated from the nominal dimensions with the fillets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example S12X31.8.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "S3X5.7",
+            "S3X7.5",
+            "S4X7.7",
+            "S4X9.5",
+            "S5X10",
+            "S6X12.5",
+            "S6X17.25",
+            "S8X18.4",
+            "S8X23",
+            "S10X25.4",
+            "S10X35",
+            "S12X31.8",
+            "S12X35",
+            "S12X40.8",
+            "S12X50",
+            "S15X42.9",
+            "S15X50",
+            "S18X54.7",
+            "S18X70",
+            "S20X66",
+            "S20X75",
+            "S20X86",
+            "S20X96",
+            "S24X80",
+            "S24X90",
+            "S24X100",
+            "S24X106",
+            "S24X121"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius between web and flange.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,y",
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the strong axis.",
+          "unit": "cm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "cm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus_z",
+          "description": "Elastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,z",
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "plastic_modulus_z",
+          "description": "Plastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,z",
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Radius of gyration about the weak axis.",
+          "unit": "cm",
+          "symbol": "i_z",
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the gain from the fillets.",
+          "unit": "cm^4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area for a load along the web.",
+          "unit": "cm^2",
+          "symbol": "A_v",
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "surface_per_length",
+          "description": "Surface per metre of length, for paint.",
+          "unit": "m^2/m",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "cm^6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus, strong axis.",
+          "unit": "1",
+          "symbol": "α_y",
+          "symbol_latex": "\\alpha_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = ∮ x dy",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "I_y = ∫ z² dA",
+          "latex": "I_y = \\int z^2\\,dA"
+        },
+        {
+          "text": "W_el,y = 2·I_y/h",
+          "latex": "W_{el,y} = \\frac{2 I_y}{h}"
+        },
+        {
+          "text": "W_pl,y = ∫ |z − z_pl| dA",
+          "latex": "W_{pl,y} = \\int |z - z_{pl}|\\,dA"
+        },
+        {
+          "text": "i_y = √(I_y/A)",
+          "latex": "i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = Σ b·t³/3",
+          "latex": "I_t = \\sum \\frac{b t^3}{3}"
+        },
+        {
+          "text": "A_v = h·t_w",
+          "latex": "A_v = h t_w"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions, sharp outer corners unless the shape has a toe radius.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "The torsion constant is that of plates of mean thickness. The data sheet prints values that are 1.2 to 1.9 times as high, because the flanges are thicker at the web.",
+        "The sizes are those of two mills, from S3 to S24.",
+        "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
+        "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
+        "A shape in this list is not always in stock. Ask the supplier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Product handbooks of Gerdau (V1.2) and Steel Dynamics (Columbia City), S shapes",
+          "license_status": "method_cited",
+          "publisher": "Gerdau, Steel Dynamics",
+          "url": "https://lpg.steeldynamics.com/pdf/Columbia-City/Literature/Product-Catalog.pdf",
+          "note": "Nominal dimensions, read as extracted text on 2026-12-22."
+        },
+        {
+          "title": "American standard beams, data sheet S",
+          "license_status": "method_cited",
+          "publisher": "ArcelorMittal (Constructalia)",
+          "url": "https://constructalia.arcelormittal.com/files/S--4780aeabfa7159193bffb99d8574c0c5.pdf",
+          "note": "Flange slope 1/6 and both radii, read as extracted text on 2026-12-22. For all 28 sizes the strong axis second moment agrees with the printed one within 1.3 % and the weak axis one within 1.6 %."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "G2.1",
+          "note": "Web area of a rolled I shape: overall depth times web thickness. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/G-1204",
+        "mechanical/G-1312",
+        "mechanical/G-1215"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "S shape dimensions",
+        "S12X31.8 section properties",
+        "American standard beam table",
+        "S beam tapered flange",
+        "monorail beam S shape properties",
+        "美标 工字钢 S 型钢",
+        "S 型钢 截面特性",
+        "美标 斜翼缘 工字钢"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1302-american-s-shapes",
+      "guidance": "Use this to get the dimensions and section properties of an American S shape (standard I-beam with sloped flanges), named as in the trade, for example S12X31.8. It is part of the hosted service.",
+      "updated": "2026-12-22T23:30:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "aa5094b44d64b049",
+      "featured_case": "G-1302-V1",
+      "featured_cases": [
+        {
+          "id": "G-1302-V1",
+          "title": "S12X31.8",
+          "kind": "published",
+          "source": "ArcelorMittal data sheet, printed: inertia_y 9082.0, plastic_modulus_y 684.0, inertia_z 386.0, plastic_modulus_z 105.0.",
+          "inputs": {
+            "profile": "S12X31.8"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 304.8,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 127.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 8.89,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 13.82,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 11.5,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 60.2618,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 47.3055,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 9068.65,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 595.056,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 687.028,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 12.2673,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_z": {
+                "value": 386.571,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_z": {
+                "value": 60.8773,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_z": {
+                "value": 104.465,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 2.53276,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 28.8389,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "shear_area": {
+                "value": 27.0967,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "surface_per_length": {
+                "value": 1.04293,
+                "unit": "m^2/m",
+                "rel_tol": 1e-05
+              },
+              "warping_constant": {
+                "value": 99869.8,
+                "unit": "cm^6",
+                "rel_tol": 1e-05
+              },
+              "shape_factor": {
+                "value": 1.15456,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-1303",
+      "name": "American C shapes (standard channels): dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 29 American standard channels with sloped flanges, calculated from the nominal dimensions with the fillets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example C10X15.3.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C3X4.1",
+            "C3X5",
+            "C3X6",
+            "C4X5.4",
+            "C4X7.25",
+            "C5X6.7",
+            "C5X9",
+            "C6X8.2",
+            "C6X10.5",
+            "C6X13",
+            "C7X9.8",
+            "C7X12.25",
+            "C7X14.75",
+            "C8X11.5",
+            "C8X13.75",
+            "C8X18.75",
+            "C9X13.4",
+            "C9X15",
+            "C9X20",
+            "C10X15.3",
+            "C10X20",
+            "C10X25",
+            "C10X30",
+            "C12X20.7",
+            "C12X25",
+            "C12X30",
+            "C15X33.9",
+            "C15X40",
+            "C15X50"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius between web and flange.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,y",
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the strong axis.",
+          "unit": "cm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "cm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus_z",
+          "description": "Elastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,z",
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "plastic_modulus_z",
+          "description": "Plastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,z",
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Radius of gyration about the weak axis.",
+          "unit": "cm",
+          "symbol": "i_z",
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the gain from the fillets.",
+          "unit": "cm^4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area for a load along the web.",
+          "unit": "cm^2",
+          "symbol": "A_v",
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "surface_per_length",
+          "description": "Surface per metre of length, for paint.",
+          "unit": "m^2/m",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Distance from the back of a channel to the centroid.",
+          "unit": "cm",
+          "symbol": "c_z",
+          "symbol_latex": "c_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus, strong axis.",
+          "unit": "1",
+          "symbol": "α_y",
+          "symbol_latex": "\\alpha_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = ∮ x dy",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "I_y = ∫ z² dA",
+          "latex": "I_y = \\int z^2\\,dA"
+        },
+        {
+          "text": "W_el,y = 2·I_y/h",
+          "latex": "W_{el,y} = \\frac{2 I_y}{h}"
+        },
+        {
+          "text": "W_pl,y = ∫ |z − z_pl| dA",
+          "latex": "W_{pl,y} = \\int |z - z_{pl}|\\,dA"
+        },
+        {
+          "text": "i_y = √(I_y/A)",
+          "latex": "i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = Σ b·t³/3",
+          "latex": "I_t = \\sum \\frac{b t^3}{3}"
+        },
+        {
+          "text": "A_v = h·t_w",
+          "latex": "A_v = h t_w"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions, sharp outer corners unless the shape has a toe radius.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "The tables print no radii. The fillet is taken as the lightest web of the depth plus 0.1 in and the toe radius as 0.6 times that web, because this reproduces the printed areas and second moments.",
+        "The torsion constant is that of plates of mean thickness, so a mill table prints a higher value.",
+        "The shear centre lies outside the web and is not given. MC shapes are not in the list.",
+        "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
+        "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
+        "A shape in this list is not always in stock. Ask the supplier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "American standard channels",
+          "license_status": "method_cited",
+          "publisher": "Continental Steel & Tube",
+          "url": "https://continentalsteel.com/wp-content/uploads/american-standard-steel-channels-1.pdf",
+          "note": "Depth, width, web thickness, area and second moments, read as extracted text on 2026-12-22. All 29 areas are reproduced within 0.8 %, the strong axis second moments within 0.8 % and the weak axis ones within 2.3 %."
+        },
+        {
+          "title": "American standard channels, data sheet C",
+          "license_status": "method_cited",
+          "publisher": "ArcelorMittal",
+          "url": "https://de.slideshare.net/slideshow/aisc-c/8056890",
+          "note": "Flange slope of about 16 2/3 % and flange thickness, read as extracted text on 2026-12-22."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "G2.1",
+          "note": "Web area of a rolled I shape: overall depth times web thickness. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/G-1204",
+        "mechanical/G-1312",
+        "mechanical/G-1215"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "C shape dimensions",
+        "C10X15.3 section properties",
+        "American standard channel table",
+        "C channel centroid",
+        "steel channel tapered flange",
+        "美标 槽钢 C 型",
+        "美标 槽钢 截面特性",
+        "美标 槽钢 形心"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1303-american-c-channels",
+      "guidance": "Use this to get the dimensions, centroid and section properties of an American standard channel (C shape), named as in the trade, for example C10X15.3. It is part of the hosted service.",
+      "updated": "2026-12-22T23:30:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "627c0594bb58f94b",
+      "featured_case": "G-1303-V1",
+      "featured_cases": [
+        {
+          "id": "G-1303-V1",
+          "title": "C10X15.3",
+          "kind": "published",
+          "source": "Continental Steel table, printed, converted to cm: area 28.97, inertia_y 2805.4, inertia_z 94.9. Fillet and toe radius follow the rule on the page.",
+          "inputs": {
+            "profile": "C10X15.3"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 254.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 66.04,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 6.1,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 11.07,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 8.64,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 28.9415,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 22.7191,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 2800.91,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 220.544,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 260.973,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 9.8376,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_z": {
+                "value": 94.8491,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_z": {
+                "value": 18.9831,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_z": {
+                "value": 38.2796,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 1.81032,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 7.7268,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "shear_area": {
+                "value": 15.494,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "surface_per_length": {
+                "value": 0.734534,
+                "unit": "m^2/m",
+                "rel_tol": 1e-05
+              },
+              "centroid_distance": {
+                "value": 1.60751,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "shape_factor": {
+                "value": 1.18331,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-1304",
+      "name": "American angles L and double angles 2L: dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions, centroid and section properties of 131 American angles from L2X2 to L8X8, with the radii of gyration of a pair of angles back to back at a given gap.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example L6X4X1/2.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "L2X2X1/8",
+            "L2X2X3/16",
+            "L2X2X1/4",
+            "L2X2X5/16",
+            "L2X2X3/8",
+            "L2-1/2X2X3/16",
+            "L2-1/2X2X1/4",
+            "L2-1/2X2X5/16",
+            "L2-1/2X2X3/8",
+            "L2-1/2X2-1/2X3/16",
+            "L2-1/2X2-1/2X1/4",
+            "L2-1/2X2-1/2X5/16",
+            "L2-1/2X2-1/2X3/8",
+            "L2-1/2X2-1/2X1/2",
+            "L3X2X3/16",
+            "L3X2X1/4",
+            "L3X2X5/16",
+            "L3X2X3/8",
+            "L3X2X7/16",
+            "L3X2X1/2",
+            "L3X2-1/2X3/16",
+            "L3X2-1/2X1/4",
+            "L3X2-1/2X5/16",
+            "L3X2-1/2X3/8",
+            "L3X2-1/2X7/16",
+            "L3X2-1/2X1/2",
+            "L3X3X3/16",
+            "L3X3X1/4",
+            "L3X3X5/16",
+            "L3X3X3/8",
+            "L3X3X7/16",
+            "L3X3X1/2",
+            "L3-1/2X2-1/2X1/4",
+            "L3-1/2X2-1/2X5/16",
+            "L3-1/2X2-1/2X3/8",
+            "L3-1/2X2-1/2X7/16",
+            "L3-1/2X2-1/2X1/2",
+            "L3-1/2X3X1/4",
+            "L3-1/2X3X5/16",
+            "L3-1/2X3X3/8",
+            "L3-1/2X3X7/16",
+            "L3-1/2X3X1/2",
+            "L3-1/2X3-1/2X1/4",
+            "L3-1/2X3-1/2X5/16",
+            "L3-1/2X3-1/2X3/8",
+            "L3-1/2X3-1/2X7/16",
+            "L3-1/2X3-1/2X1/2",
+            "L4X3X1/4",
+            "L4X3X5/16",
+            "L4X3X3/8",
+            "L4X3X7/16",
+            "L4X3X1/2",
+            "L4X3X5/8",
+            "L4X3-1/2X1/4",
+            "L4X3-1/2X5/16",
+            "L4X3-1/2X3/8",
+            "L4X3-1/2X7/16",
+            "L4X3-1/2X1/2",
+            "L4X4X1/4",
+            "L4X4X5/16",
+            "L4X4X3/8",
+            "L4X4X7/16",
+            "L4X4X1/2",
+            "L4X4X5/8",
+            "L4X4X3/4",
+            "L5X3X1/4",
+            "L5X3X5/16",
+            "L5X3X3/8",
+            "L5X3X7/16",
+            "L5X3X1/2",
+            "L5X3X5/8",
+            "L5X3-1/2X1/4",
+            "L5X3-1/2X5/16",
+            "L5X3-1/2X3/8",
+            "L5X3-1/2X7/16",
+            "L5X3-1/2X1/2",
+            "L5X3-1/2X5/8",
+            "L5X3-1/2X3/4",
+            "L5X5X5/16",
+            "L5X5X3/8",
+            "L5X5X7/16",
+            "L5X5X1/2",
+            "L5X5X5/8",
+            "L5X5X3/4",
+            "L5X5X7/8",
+            "L6X3-1/2X5/16",
+            "L6X3-1/2X3/8",
+            "L6X3-1/2X1/2",
+            "L6X4X5/16",
+            "L6X4X3/8",
+            "L6X4X7/16",
+            "L6X4X1/2",
+            "L6X4X9/16",
+            "L6X4X5/8",
+            "L6X4X3/4",
+            "L6X4X7/8",
+            "L6X6X5/16",
+            "L6X6X3/8",
+            "L6X6X7/16",
+            "L6X6X1/2",
+            "L6X6X9/16",
+            "L6X6X5/8",
+            "L6X6X3/4",
+            "L6X6X7/8",
+            "L6X6X1",
+            "L7X4X3/8",
+            "L7X4X7/16",
+            "L7X4X1/2",
+            "L7X4X5/8",
+            "L7X4X3/4",
+            "L8X4X7/16",
+            "L8X4X1/2",
+            "L8X4X9/16",
+            "L8X4X5/8",
+            "L8X4X3/4",
+            "L8X4X7/8",
+            "L8X4X1",
+            "L8X6X7/16",
+            "L8X6X1/2",
+            "L8X6X9/16",
+            "L8X6X5/8",
+            "L8X6X3/4",
+            "L8X6X7/8",
+            "L8X6X1",
+            "L8X8X1/2",
+            "L8X8X9/16",
+            "L8X8X5/8",
+            "L8X8X3/4",
+            "L8X8X7/8",
+            "L8X8X1",
+            "L8X8X1-1/8"
+          ]
+        },
+        {
+          "name": "gap",
+          "description": "Clear distance between the two angles of a pair, for example the gusset thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Angles in contact. The gap has no effect on the values of the single angle.",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Long leg, taken upright.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "width",
+          "description": "Short leg.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Leg thickness.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "area",
+          "description": "Area of one angle.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre of one angle, calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "centroid_y",
+          "description": "Centroid above the outside of the short leg.",
+          "unit": "cm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "centroid_x",
+          "description": "Centroid from the outside of the long leg.",
+          "unit": "cm",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Second moment of area about the axis parallel to the short leg.",
+          "unit": "cm^4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "elastic_modulus_x",
+          "description": "Elastic modulus about the same axis, at the toe.",
+          "unit": "cm^3",
+          "symbol": "S_x",
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic modulus about the same axis.",
+          "unit": "cm^3",
+          "symbol": "Z_x",
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "gyration_radius_x",
+          "description": "Radius of gyration about the same axis.",
+          "unit": "cm",
+          "symbol": "r_x",
+          "symbol_latex": "r_{x}"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the axis parallel to the long leg.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the same axis, at the toe.",
+          "unit": "cm^3",
+          "symbol": "S_y",
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the same axis.",
+          "unit": "cm^3",
+          "symbol": "Z_y",
+          "symbol_latex": "Z_y"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the same axis.",
+          "unit": "cm",
+          "symbol": "r_y",
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Least radius of gyration, for buckling of a single angle.",
+          "unit": "cm",
+          "symbol": "r_z",
+          "symbol_latex": "r_{z}"
+        },
+        {
+          "name": "principal_angle",
+          "description": "Angle between the x axis and the major principal axis.",
+          "unit": "deg",
+          "symbol": "θ_p",
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the legs.",
+          "unit": "cm^4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "area_pair",
+          "description": "Area of two angles.",
+          "unit": "cm^2",
+          "symbol": "A_2L",
+          "symbol_latex": "A_{\\mathrm{2L}}"
+        },
+        {
+          "name": "gyration_radius_pair_long",
+          "description": "Pair with long legs back to back: radius of gyration about its axis of symmetry.",
+          "unit": "cm",
+          "symbol": "r_yL",
+          "symbol_latex": "r_{\\mathrm{yL}}"
+        },
+        {
+          "name": "gyration_radius_pair_short",
+          "description": "Pair with short legs back to back: radius of gyration about its axis of symmetry.",
+          "unit": "cm",
+          "symbol": "r_yS",
+          "symbol_latex": "r_{\\mathrm{yS}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "leg_slenderness",
+          "description": "Long leg over thickness.",
+          "unit": "1",
+          "symbol": "d/t",
+          "symbol_latex": "\\mathrm{d/t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = t·(d + b − t)",
+          "latex": "A = t (d + b - t)"
+        },
+        {
+          "text": "I_x = ∫ y² dA, I_y = ∫ x² dA",
+          "latex": "I_x = \\int y^2\\,dA,\\quad I_y = \\int x^2\\,dA"
+        },
+        {
+          "text": "r_z² = [(I_x + I_y)/2 − √((I_x − I_y)²/4 + I_xy²)]/A",
+          "latex": "r_z^2 = \\frac{1}{A}\\left[\\frac{I_x + I_y}{2} - \\sqrt{\\frac{(I_x - I_y)^2}{4} + I_{xy}^2}\\right]"
+        },
+        {
+          "text": "J = (d + b − t)·t³/3",
+          "latex": "J = \\frac{(d + b - t) t^3}{3}"
+        },
+        {
+          "text": "r_yL² = r_y² + (x_c + s/2)²",
+          "latex": "r_{yL}^2 = r_y^2 + \\left(x_c + \\frac{s}{2}\\right)^2"
+        },
+        {
+          "text": "r_yS² = r_x² + (y_c + s/2)²",
+          "latex": "r_{yS}^2 = r_x^2 + \\left(y_c + \\frac{s}{2}\\right)^2"
+        }
+      ],
+      "assumptions": [
+        "The legs are plain rectangles. The fillet and the toe radii are left out, because the common American tables are reproduced this way.",
+        "The two angles of a pair act together about the axis of symmetry.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "With the real fillet and toe radii the second moments are lower, by up to about 6 % for thin angles and up to 9 % for 2 in legs.",
+        "About the other axis a pair has the radius of gyration of one angle: r_x with long legs back to back, r_y with short legs back to back.",
+        "Slip of the connectors between the two angles raises the slenderness. It is not included.",
+        "Rolling tolerances are not included. A shape in this list is not always in stock."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "American equal leg angles, data sheet L",
+          "license_status": "method_cited",
+          "publisher": "ArcelorMittal",
+          "url": "https://www.slideshare.net/tengchhay/aisc-l",
+          "note": "Sizes, areas and second moments of the equal angles, read as extracted text on 2026-12-22. For legs of 4 in and more the second moments agree within 1 %; for 2 in legs this sheet prints up to 9 % less."
+        },
+        {
+          "title": "ASTM A36 structural steel angle section properties",
+          "license_status": "method_cited",
+          "publisher": "Engineers Edge",
+          "url": "https://engineersedge.com/standard_material/Steel_angle_properties_2.htm",
+          "note": "Sizes, areas, centroids and second moments of 64 unequal angles, read on 2026-12-22. All are reproduced within 0.5 %, but for one second moment (1.2 %)."
+        },
+        {
+          "title": "Product catalogue, Columbia City: angles",
+          "license_status": "method_cited",
+          "publisher": "Steel Dynamics",
+          "url": "https://lpg.steeldynamics.com/pdf/Columbia-City/Literature/Product-Catalog.pdf",
+          "note": "Sizes of the L8x6 and L8x4 angles, read as extracted text on 2026-12-22."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        }
+      ],
+      "related": [
+        "mechanical/G-1310",
+        "mechanical/G-1205",
+        "mechanical/G-2103",
+        "mechanical/G-2106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "American angle section properties",
+        "L6X4X1/2 dimensions",
+        "L4X4X1/4 radius of gyration rz",
+        "double angle 2L properties",
+        "2L back to back gusset gap",
+        "steel angle table inch",
+        "美标 角钢",
+        "美标 双角钢 2L",
+        "角钢 最小回转半径 rz"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1304-american-angles",
+      "guidance": "Use this to get the dimensions and section properties of an American angle, named as in the trade, for example L6X4X1/2, with the least radius of gyration r_z. Give the gap to get the radius of gyration of two angles back to back. It is part of the hosted service.",
+      "updated": "2026-12-22T23:35:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2601d6d713fa64a0",
+      "featured_case": "G-1304-V1",
+      "featured_cases": [
+        {
+          "id": "G-1304-V1",
+          "title": "L6X4X1/2, pair on a 3/8 in gusset",
+          "kind": "published",
+          "source": "Engineers Edge table, printed in inches: A = 4.75 in², I_x = 17.4 in⁴, y = 1.99 in, I_y = 6.27 in⁴, x = 0.987 in.",
+          "inputs": {
+            "profile": "L6X4X1/2",
+            "gap": "9.525 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 152.4,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 101.6,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "thickness": {
+                "value": 12.7,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 30.6451,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 24.0564,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "centroid_y": {
+                "value": 5.04658,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "centroid_x": {
+                "value": 2.50658,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_x": {
+                "value": 724.035,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_x": {
+                "value": 71.0296,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_x": {
+                "value": 127.512,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_x": {
+                "value": 4.86071,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 260.978,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 34.0995,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 61.4088,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 2.91824,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 2.209,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "principal_angle": {
+                "value": 23.7701,
+                "unit": "deg",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 16.4758,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "area_pair": {
+                "value": 6129.02,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_pair_long": {
+                "value": 4.17294,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_pair_short": {
+                "value": 7.35718,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "leg_slenderness": {
+                "value": 12.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-1304-V6",
+          "title": "L8X4X1/2",
+          "kind": "hand_calculation",
+          "source": "Two rectangles by hand.",
+          "inputs": {
+            "profile": "L8X4X1/2",
+            "gap": "12.7 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 203.2,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 101.6,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "thickness": {
+                "value": 12.7,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 37.0967,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 29.1209,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "centroid_y": {
+                "value": 7.26109,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "centroid_x": {
+                "value": 2.18109,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_x": {
+                "value": 1602.05,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_x": {
+                "value": 122.679,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_x": {
+                "value": 213.544,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_x": {
+                "value": 6.57158,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 280.513,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 35.1568,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 63.98,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 2.74985,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 2.19676,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "principal_angle": {
+                "value": 14.9526,
+                "unit": "deg",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 19.9444,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "area_pair": {
+                "value": 7419.34,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_pair_long": {
+                "value": 3.93599,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_pair_short": {
+                "value": 10.273,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "leg_slenderness": {
+                "value": 16.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-1305",
+      "name": "American WT tees cut from W shapes: dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 287 structural tees split from American W shapes, with the centroid, both moduli of the strong axis and the constants for flexural-torsional buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the tee, for example WT9X17.5.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "WT22X204",
+            "WT22X184",
+            "WT22X167.5",
+            "WT22X145",
+            "WT22X131",
+            "WT22X115",
+            "WT20X327.5",
+            "WT20X296.5",
+            "WT20X251.5",
+            "WT20X215.5",
+            "WT20X198.5",
+            "WT20X186",
+            "WT20X181",
+            "WT20X162",
+            "WT20X148.5",
+            "WT20X138.5",
+            "WT20X124.5",
+            "WT20X107.5",
+            "WT20X99.5",
+            "WT20X196",
+            "WT20X165.5",
+            "WT20X163.5",
+            "WT20X147",
+            "WT20X139",
+            "WT20X132",
+            "WT20X117.5",
+            "WT20X105.5",
+            "WT20X91.5",
+            "WT20X83.5",
+            "WT20X74.5",
+            "WT18X462.5",
+            "WT18X426.5",
+            "WT18X401",
+            "WT18X361.5",
+            "WT18X326",
+            "WT18X264.5",
+            "WT18X243.5",
+            "WT18X220.5",
+            "WT18X197.5",
+            "WT18X180.5",
+            "WT18X165",
+            "WT18X151",
+            "WT18X141",
+            "WT18X131",
+            "WT18X123.5",
+            "WT18X115.5",
+            "WT18X193.5",
+            "WT18X175",
+            "WT18X159",
+            "WT18X143",
+            "WT18X128",
+            "WT18X116",
+            "WT18X105",
+            "WT18X97",
+            "WT18X91",
+            "WT18X85",
+            "WT18X80",
+            "WT18X75",
+            "WT18X67.5",
+            "WT16.5X193.5",
+            "WT16.5X177",
+            "WT16.5X159",
+            "WT16.5X145.5",
+            "WT16.5X131.5",
+            "WT16.5X120.5",
+            "WT16.5X110.5",
+            "WT16.5X100.5",
+            "WT16.5X84.5",
+            "WT16.5X76",
+            "WT16.5X70.5",
+            "WT16.5X65",
+            "WT16.5X59",
+            "WT15X195.5",
+            "WT15X178.5",
+            "WT15X163",
+            "WT15X146",
+            "WT15X130.5",
+            "WT15X117.5",
+            "WT15X105.5",
+            "WT15X95.5",
+            "WT15X86.5",
+            "WT15X74",
+            "WT15X66",
+            "WT15X62",
+            "WT15X58",
+            "WT15X54",
+            "WT15X49.5",
+            "WT15X45",
+            "WT13.5X269.5",
+            "WT13.5X184",
+            "WT13.5X168",
+            "WT13.5X153.5",
+            "WT13.5X140.5",
+            "WT13.5X129",
+            "WT13.5X117.5",
+            "WT13.5X108.5",
+            "WT13.5X97",
+            "WT13.5X89",
+            "WT13.5X80.5",
+            "WT13.5X73",
+            "WT13.5X64.5",
+            "WT13.5X57",
+            "WT13.5X51",
+            "WT13.5X47",
+            "WT13.5X42",
+            "WT12X185",
+            "WT12X167.5",
+            "WT12X153",
+            "WT12X139.5",
+            "WT12X125",
+            "WT12X114.5",
+            "WT12X103.5",
+            "WT12X96",
+            "WT12X88",
+            "WT12X81",
+            "WT12X73",
+            "WT12X65.5",
+            "WT12X58.5",
+            "WT12X52",
+            "WT12X51.5",
+            "WT12X47",
+            "WT12X42",
+            "WT12X38",
+            "WT12X34",
+            "WT12X31",
+            "WT12X27.5",
+            "WT10.5X137.5",
+            "WT10.5X124",
+            "WT10.5X111.5",
+            "WT10.5X100.5",
+            "WT10.5X91",
+            "WT10.5X83",
+            "WT10.5X73.5",
+            "WT10.5X66",
+            "WT10.5X61",
+            "WT10.5X55.5",
+            "WT10.5X50.5",
+            "WT10.5X46.5",
+            "WT10.5X41.5",
+            "WT10.5X36.5",
+            "WT10.5X34",
+            "WT10.5X31",
+            "WT10.5X27.5",
+            "WT10.5X24",
+            "WT10.5X28.5",
+            "WT10.5X25",
+            "WT10.5X22",
+            "WT9X155.5",
+            "WT9X141.5",
+            "WT9X129",
+            "WT9X117",
+            "WT9X105.5",
+            "WT9X96",
+            "WT9X87.5",
+            "WT9X79",
+            "WT9X71.5",
+            "WT9X65",
+            "WT9X59.5",
+            "WT9X53",
+            "WT9X48.5",
+            "WT9X43",
+            "WT9X38",
+            "WT9X35.5",
+            "WT9X32.5",
+            "WT9X30",
+            "WT9X27.5",
+            "WT9X25",
+            "WT9X23",
+            "WT9X20",
+            "WT9X17.5",
+            "WT8X50",
+            "WT8X44.5",
+            "WT8X38.5",
+            "WT8X33.5",
+            "WT8X28.5",
+            "WT8X25",
+            "WT8X22.5",
+            "WT8X20",
+            "WT8X18",
+            "WT8X15.5",
+            "WT8X13",
+            "WT7X436.5",
+            "WT7X404",
+            "WT7X365",
+            "WT7X332.5",
+            "WT7X302.5",
+            "WT7X275",
+            "WT7X250",
+            "WT7X227.5",
+            "WT7X213",
+            "WT7X199",
+            "WT7X185",
+            "WT7X171",
+            "WT7X155.5",
+            "WT7X141.5",
+            "WT7X128.5",
+            "WT7X116.5",
+            "WT7X105.5",
+            "WT7X96.5",
+            "WT7X88",
+            "WT7X79.5",
+            "WT7X72.5",
+            "WT7X66",
+            "WT7X60",
+            "WT7X54.5",
+            "WT7X49.5",
+            "WT7X45",
+            "WT7X41",
+            "WT7X37",
+            "WT7X34",
+            "WT7X30.5",
+            "WT7X26.5",
+            "WT7X24",
+            "WT7X21.5",
+            "WT7X17",
+            "WT7X15",
+            "WT7X13",
+            "WT7X11",
+            "WT6X168",
+            "WT6X152.5",
+            "WT6X139.5",
+            "WT6X126",
+            "WT6X115",
+            "WT6X105",
+            "WT6X95",
+            "WT6X85",
+            "WT6X76",
+            "WT6X68",
+            "WT6X60",
+            "WT6X53",
+            "WT6X48",
+            "WT6X43.5",
+            "WT6X39.5",
+            "WT6X36",
+            "WT6X32.5",
+            "WT6X29",
+            "WT6X26.5",
+            "WT6X25",
+            "WT6X22.5",
+            "WT6X20",
+            "WT6X17.5",
+            "WT6X15",
+            "WT6X13",
+            "WT6X11",
+            "WT6X9.5",
+            "WT6X8",
+            "WT6X7",
+            "WT5X56",
+            "WT5X50",
+            "WT5X44",
+            "WT5X38.5",
+            "WT5X34",
+            "WT5X30",
+            "WT5X27",
+            "WT5X24.5",
+            "WT5X22.5",
+            "WT5X19.5",
+            "WT5X16.5",
+            "WT5X15",
+            "WT5X13",
+            "WT5X11",
+            "WT5X9.5",
+            "WT5X8.5",
+            "WT5X7.5",
+            "WT5X6",
+            "WT4X33.5",
+            "WT4X29",
+            "WT4X24",
+            "WT4X20",
+            "WT4X17.5",
+            "WT4X15.5",
+            "WT4X14",
+            "WT4X12",
+            "WT4X10.5",
+            "WT4X9",
+            "WT4X7.5",
+            "WT4X6.5",
+            "WT4X5",
+            "WT3X12.5",
+            "WT3X10",
+            "WT3X7.5",
+            "WT3X8",
+            "WT3X6",
+            "WT3X4.5",
+            "WT2.5X9.5",
+            "WT2.5X8",
+            "WT2X6.5"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Depth of the tee.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b_f",
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Stem thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "From the outside of the flange to the centroid.",
+          "unit": "cm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Second moment of area, bending in the plane of the stem.",
+          "unit": "cm^4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "elastic_modulus_stem",
+          "description": "Elastic modulus for the tip of the stem.",
+          "unit": "cm^3",
+          "symbol": "S_x",
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "elastic_modulus_flange",
+          "description": "Elastic modulus for the flange.",
+          "unit": "cm^3",
+          "symbol": "S_xf",
+          "symbol_latex": "S_{\\mathrm{xf}}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic modulus about the same axis.",
+          "unit": "cm^3",
+          "symbol": "Z_x",
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "gyration_radius_x",
+          "description": "Radius of gyration about the same axis.",
+          "unit": "cm",
+          "symbol": "r_x",
+          "symbol_latex": "r_{x}"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the axis of the stem.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the axis of the stem.",
+          "unit": "cm^3",
+          "symbol": "S_y",
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the axis of the stem.",
+          "unit": "cm^3",
+          "symbol": "Z_y",
+          "symbol_latex": "Z_y"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the axis of the stem.",
+          "unit": "cm",
+          "symbol": "r_y",
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the fillets.",
+          "unit": "cm^4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "gyration_radius_polar",
+          "description": "Polar radius of gyration about the shear centre.",
+          "unit": "cm",
+          "symbol": "r_o",
+          "symbol_latex": "r_o"
+        },
+        {
+          "name": "flexural_constant",
+          "description": "Flexural constant.",
+          "unit": "1",
+          "symbol": "H",
+          "symbol_latex": "H"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stem_slenderness",
+          "description": "Depth over stem thickness.",
+          "unit": "1",
+          "symbol": "d/t_w",
+          "symbol_latex": "\\mathrm{d/t}_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = h_W/2",
+          "latex": "d = \\frac{h_W}{2}"
+        },
+        {
+          "text": "A = ∮ x dy, I_x = ∫ y² dA",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "S_x = I_x/(d − y_c), S_xf = I_x/y_c",
+          "latex": "S_x = \\frac{I_x}{d - y_c}"
+        },
+        {
+          "text": "Z_x = ∫ |y − y_pl| dA",
+          "latex": "Z_x = \\int |y - y_{pl}|\\,dA"
+        },
+        {
+          "text": "r_o² = y_0² + (I_x + I_y)/A, y_0 = y_c − t_f/2",
+          "latex": "r_o^2 = y_0^2 + \\frac{I_x + I_y}{A}"
+        },
+        {
+          "text": "H = 1 − y_0²/r_o²",
+          "latex": "H = 1 - \\frac{y_0^2}{r_o^2}"
+        },
+        {
+          "text": "J = [b_f·t_f³ + (d − t_f)·t_w³]/3",
+          "latex": "J = \\frac{b_f t_f^3 + (d - t_f) t_w^3}{3}"
+        }
+      ],
+      "assumptions": [
+        "The W shape is split at mid-depth without loss from the cut.",
+        "The shear centre is where the middle lines of flange and stem meet.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "Rolling tolerances and the loss of the cut are not included.",
+        "The torsion constant leaves out the fillets, so a mill table prints a higher value.",
+        "MT and ST tees and tees cut from European shapes are not in the list."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "structuralcodes 0.8.0, geometry.profiles",
+          "license_status": "open_license",
+          "publisher": "fib, International Federation for Structural Concrete",
+          "note": "Nominal dimensions of the shapes, taken over under the Apache License 2.0 (github.com/fib-international/structuralcodes) and rearranged. Read on 2026-12-22."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "E4",
+          "note": "Polar radius of gyration about the shear centre and the constant H of a singly symmetric shape. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1301",
+        "mechanical/G-1201",
+        "mechanical/G-2103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "WT shape section properties",
+        "structural tee table",
+        "WT9X17.5",
+        "tee cut from W shape",
+        "split tee centroid",
+        "WT flexural constant H",
+        "美标 T 型钢 WT",
+        "剖分 T 型钢 截面特性",
+        "T 型钢 形心"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1305-american-wt-tees",
+      "guidance": "Use this to get the dimensions and section properties of a structural tee cut from an American W shape, for example WT9X17.5 from W18X35, with the values needed for flexural-torsional buckling. It is part of the hosted service.",
+      "updated": "2026-12-22T23:30:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "40e4c789d37198f1",
+      "featured_case": "G-1305-V1",
+      "featured_cases": [
+        {
+          "id": "G-1305-V1",
+          "title": "WT9X17.5, half of W18X35",
+          "kind": "hand_calculation",
+          "source": "Flange, stem and two fillets by hand.",
+          "inputs": {
+            "profile": "WT9X17.5"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 225.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 152.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 7.6,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 10.8,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 10.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 33.1244,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 26.0027,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "centroid_distance": {
+                "value": 6.07878,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_x": {
+                "value": 1668.44,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_stem": {
+                "value": 101.602,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_flange": {
+                "value": 274.469,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_x": {
+                "value": 183.302,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_x": {
+                "value": 7.0971,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 317.018,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 41.7128,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 65.7328,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 3.09363,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 9.51683,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_polar": {
+                "value": 9.51931,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "flexural_constant": {
+                "value": 0.661455,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stem_slenderness": {
+                "value": 29.6053,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-1307",
       "name": "European I beams IPE and IPN: dimensions and section properties",
       "version": "1.0.0",
@@ -24566,6 +26779,512 @@
       ]
     },
     {
+      "id": "mechanical/G-1313",
+      "name": "Chinese hot-rolled H sections (HW, HM, HN, HT): dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 115 Chinese hot-rolled H sections of the wide, middle, narrow and thin-wall series, calculated from the nominal dimensions with the fillets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example HN400x200x8x13.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "HW100x100x6x8",
+            "HW125x125x6.5x9",
+            "HW150x150x7x10",
+            "HW175x175x7.5x11",
+            "HW200x200x8x12",
+            "HW200x204x12x12",
+            "HW244x252x11x11",
+            "HW250x250x9x14",
+            "HW250x255x14x14",
+            "HW294x302x12x12",
+            "HW300x300x10x15",
+            "HW300x305x15x15",
+            "HW338x351x13x13",
+            "HW344x348x10x16",
+            "HW344x354x16x16",
+            "HW350x350x12x19",
+            "HW350x357x19x19",
+            "HW388x402x15x15",
+            "HW394x398x11x18",
+            "HW394x405x18x18",
+            "HW400x400x13x21",
+            "HW400x408x21x21",
+            "HW414x405x18x28",
+            "HW428x407x20x35",
+            "HW458x417x30x50",
+            "HW498x432x45x70",
+            "HW492x465x15x20",
+            "HW502x465x15x25",
+            "HW502x470x20x25",
+            "HM148x100x6x9",
+            "HM194x150x6x9",
+            "HM244x175x7x11",
+            "HM294x200x8x12",
+            "HM340x250x9x14",
+            "HM390x300x10x16",
+            "HM440x300x11x18",
+            "HM482x300x11x15",
+            "HM488x300x11x18",
+            "HM544x300x11x15",
+            "HM550x300x11x18",
+            "HM582x300x12x17",
+            "HM588x300x12x20",
+            "HM594x302x14x23",
+            "HN100x50x5x7",
+            "HN125x60x6x8",
+            "HN150x75x5x7",
+            "HN175x90x5x8",
+            "HN198x99x4.5x7",
+            "HN200x100x5.5x8",
+            "HN248x124x5x8",
+            "HN250x125x6x9",
+            "HN298x149x5.5x8",
+            "HN300x150x6.5x9",
+            "HN346x174x6x9",
+            "HN350x175x7x11",
+            "HN400x150x8x13",
+            "HN396x199x7x11",
+            "HN400x200x8x13",
+            "HN446x199x8x12",
+            "HN450x200x9x14",
+            "HN496x199x9x14",
+            "HN500x200x10x16",
+            "HN506x201x11x19",
+            "HN546x199x9x14",
+            "HN550x200x10x16",
+            "HN596x199x10x15",
+            "HN600x200x11x17",
+            "HN606x201x12x20",
+            "HN646x299x10x15",
+            "HN650x300x11x17",
+            "HN656x301x12x20",
+            "HN692x300x13x20",
+            "HN700x300x13x24",
+            "HN734x299x12x16",
+            "HN742x300x13x20",
+            "HN750x300x13x24",
+            "HN758x303x16x28",
+            "HN792x300x14x22",
+            "HN800x300x14x26",
+            "HN834x298x14x19",
+            "HN842x299x15x23",
+            "HN850x300x16x27",
+            "HN858x301x17x31",
+            "HN890x299x15x23",
+            "HN900x300x16x28",
+            "HN912x302x18x34",
+            "HN970x297x16x21",
+            "HN980x298x17x26",
+            "HN990x298x17x31",
+            "HN1000x300x19x36",
+            "HN1008x302x21x40",
+            "HT95x48x3.2x4.5",
+            "HT97x49x4x5.5",
+            "HT96x99x4.5x6",
+            "HT118x58x3.2x4.5",
+            "HT120x59x4x5.5",
+            "HT119x123x4.5x6",
+            "HT145x73x3.2x4.5",
+            "HT147x74x4x5.5",
+            "HT139x97x3.2x4.5",
+            "HT142x99x4.5x6",
+            "HT168x88x3.2x4.5",
+            "HT171x89x4x6",
+            "HT167x173x5x7",
+            "HT172x175x6.5x9.5",
+            "HT193x98x3.2x4.5",
+            "HT196x99x4x6",
+            "HT188x149x4.5x6",
+            "HT192x198x6x8",
+            "HT238x173x4.5x8",
+            "HT294x148x4.5x6",
+            "HT286x198x6x8",
+            "HT340x173x4.5x6",
+            "HT390x148x6x8",
+            "HT390x198x6x8"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius between web and flange.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,y",
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the strong axis.",
+          "unit": "cm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "cm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus_z",
+          "description": "Elastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,z",
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "plastic_modulus_z",
+          "description": "Plastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,z",
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Radius of gyration about the weak axis.",
+          "unit": "cm",
+          "symbol": "i_z",
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the gain from the fillets.",
+          "unit": "cm^4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area for a load along the web.",
+          "unit": "cm^2",
+          "symbol": "A_v",
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "surface_per_length",
+          "description": "Surface per metre of length, for paint.",
+          "unit": "m^2/m",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "cm^6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus, strong axis.",
+          "unit": "1",
+          "symbol": "α_y",
+          "symbol_latex": "\\alpha_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = ∮ x dy",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "I_y = ∫ z² dA",
+          "latex": "I_y = \\int z^2\\,dA"
+        },
+        {
+          "text": "W_el,y = 2·I_y/h",
+          "latex": "W_{el,y} = \\frac{2 I_y}{h}"
+        },
+        {
+          "text": "W_pl,y = ∫ |z − z_pl| dA",
+          "latex": "W_{pl,y} = \\int |z - z_{pl}|\\,dA"
+        },
+        {
+          "text": "i_y = √(I_y/A)",
+          "latex": "i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = Σ b·t³/3",
+          "latex": "I_t = \\sum \\frac{b t^3}{3}"
+        },
+        {
+          "text": "A_v = A − 2·b·t_f + (t_w + 2·r)·t_f",
+          "latex": "A_v = A - 2 b t_f + (t_w + 2 r) t_f"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions, sharp outer corners unless the shape has a toe radius.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "GB/T 11263 itself was not read. The shear area follows Eurocode 3, not GB 50017.",
+        "Tees cut from these sections and sizes above HN1008 are not in the list.",
+        "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
+        "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
+        "A shape in this list is not always in stock. Ask the supplier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "H beam size and weight chart",
+          "license_status": "method_cited",
+          "publisher": "MachineMFG",
+          "url": "https://machinemfg.com/h-beam-size-and-weight-chart",
+          "note": "Nominal dimensions and fillets of the series HW, HM, HN and HT, read as extracted text on 2026-12-22. The weight of every size was calculated again and agrees with the printed one within 0.06 kg/m. Three HT sizes whose printed weight does not fit their dimensions were left out."
+        },
+        {
+          "title": "H section (JIS) size table",
+          "license_status": "method_cited",
+          "publisher": "kozo.info",
+          "url": "https://kozo.info/kozai/index.php?k=H&lang=en",
+          "note": "Second table: 62 of the sizes are also Japanese sizes, with the same fillets and with printed second moments."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.6(3)",
+          "note": "Shear area of rolled I and H shapes and channels, load parallel to the web, with η = 1.0. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/G-1316",
+        "mechanical/G-1312",
+        "mechanical/G-1215"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "Chinese H beam dimensions",
+        "HN400x200x8x13 section properties",
+        "GB/T 11263 H section table",
+        "HW300x300x10x15",
+        "HW HM HN HT series",
+        "国标 热轧 H 型钢",
+        "H 型钢 HW HM HN 截面特性",
+        "H 型钢 规格表 理论重量"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1313-chinese-h-sections",
+      "guidance": "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled H section of the series HW, HM, HN or HT, named by its real sizes, for example HN400x200x8x13. It is part of the hosted service.",
+      "updated": "2026-12-22T23:35:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2b694392569bd9b5",
+      "featured_case": "G-1313-V1",
+      "featured_cases": [
+        {
+          "id": "G-1313-V1",
+          "title": "HN400x200x8x13",
+          "kind": "published",
+          "source": "MachineMFG chart, printed: mass_per_length 65.4. Table of kozo.info, printed: area 83.37, inertia_y 23500, inertia_z 1740.",
+          "inputs": {
+            "profile": "HN400x200x8x13"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 400.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 200.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 13.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 13.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 83.3707,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 65.446,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 23456.6,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 1172.83,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 1312.66,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 16.7736,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_z": {
+                "value": 1735.71,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_z": {
+                "value": 173.571,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_z": {
+                "value": 266.986,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 4.5628,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 35.6763,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "shear_area": {
+                "value": 35.7907,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "surface_per_length": {
+                "value": 1.56168,
+                "unit": "m^2/m",
+                "rel_tol": 1e-05
+              },
+              "warping_constant": {
+                "value": 648999.0,
+                "unit": "cm^6",
+                "rel_tol": 1e-05
+              },
+              "shape_factor": {
+                "value": 1.11922,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-1316",
       "name": "Japanese H sections (JIS): dimensions and section properties",
       "version": "1.0.0",
@@ -24890,7 +27609,7 @@
       "group": "steel-sections",
       "slug": "g-1316-japanese-h-sections",
       "guidance": "Use this to get the dimensions and section properties of a Japanese H section, named by its real sizes, for example H400x200x8x13. Many Chinese and Korean H sections have the same sizes, but check the fillet. It is part of the hosted service.",
-      "updated": "2026-12-22T23:09:49+00:00",
+      "updated": "2026-12-22T23:12:41+00:00",
       "changes": [
         {
           "version": "1.0.0",

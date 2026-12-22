@@ -1,0 +1,132 @@
+calculation: mechanical/S-5009
+cases:
+- id: S-5009-V1
+  title: 100 mm turbine at 600 rpm
+  kind: hand_calculation
+  source: We = 1000 x 10² x 0.1³/0.04 = 2500; 2500^0.6 = 109.33621; d = 5300/109.33621 = 48.4743 µm.
+  inputs:
+    impeller_diameter: 100 mm
+    speed: 600 rpm
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 40 mN/m
+  expect:
+    no_warnings: true
+    results:
+      weber:
+        value: 2500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drop_size:
+        value: 48.4743355
+        unit: um
+        rel_tol: 1.0e-06
+      smaller_size:
+        value: 24.2371678
+        unit: um
+        rel_tol: 1.0e-06
+      greater_size:
+        value: 96.948671
+        unit: um
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 100000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 3.14159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-5009-V2
+  title: Speed for half the size, 0.5 per cent of drops
+  kind: hand_calculation
+  source: The size goes with the speed to the power -1.2, so half the size needs 2^(5/6) times the speed.
+  inputs:
+    impeller_diameter: 100 mm
+    speed: 600 rpm
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 40 mN/m
+    dispersed_share: 0.005
+    wanted_drop_size: 24.2371677521 um
+  expect:
+    no_warnings: true
+    results:
+      wanted_speed:
+        value: 1069.07846
+        unit: rpm
+        rel_tol: 1.0e-06
+      interfacial_area:
+        value: 618.884193
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: S-5009-X1
+  title: Tank of the article at 500 rpm
+  kind: cross_check
+  source: D = 0.232/3 m and water. The article prints 72 µm but not the tension. A tension of 38.1 mN/m, worked back from
+    it, lies between the 27.6 and 44.4 mN/m that the two surface tensions suggest.
+  inputs:
+    impeller_diameter: 77.3333333 mm
+    speed: 500 rpm
+    continuous_density: 997 kg/m**3
+    continuous_viscosity: 0.89 mPa*s
+    interfacial_tension: 38.1 mN/m
+  expect:
+    no_warnings: true
+    results:
+      drop_size:
+        value: 72.0
+        unit: um
+        rel_tol: 0.005
+- id: S-5009-B1
+  title: Slow and small
+  kind: boundary
+  source: Below a Reynolds number of 10,000 a warning is given.
+  inputs:
+    impeller_diameter: 100 mm
+    speed: 54 rpm
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 40 mN/m
+  expect:
+    warnings:
+    - not_turbulent
+    results:
+      reynolds:
+        value: 9000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weber:
+        value: 20.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5009-B2
+  title: Many drops
+  kind: boundary
+  source: The formula leaves out that drops merge.
+  inputs:
+    impeller_diameter: 100 mm
+    speed: 600 rpm
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 40 mN/m
+    dispersed_share: 0.2
+  expect:
+    warnings:
+    - not_dilute
+    results:
+      interfacial_area:
+        value: 24755.3677
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: S-5009-R1
+  title: No tension
+  kind: reject
+  source: Liquids that mix form no drops.
+  inputs:
+    impeller_diameter: 100 mm
+    speed: 600 rpm
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 0 mN/m
+  expect_error: out_of_scope

@@ -1,0 +1,155 @@
+calculation: mechanical/S-2301
+cases:
+- id: S-2301-V1
+  title: Drum of 3 m by 8 m after 20 min of relief
+  kind: hand_calculation
+  source: 10 m³ over 8 m are 1.25 m²; the segment, integrated numerically, is 698.6207 mm deep. Gas 2.386988 m/s, droplet
+    1.323291 m/s from the balance of forces.
+  inputs:
+    gas_flow: 50000 m**3/h
+    gas_density: 2 kg/m**3
+    gas_viscosity: 0.01 mPa*s
+    liquid_density: 700 kg/m**3
+    droplet_diameter: 400 um
+    drum_diameter: 3 m
+    drum_length: 8 m
+    relief_liquid: 30 m**3/h
+    holdup_time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      relief_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      liquid_level:
+        value: 698.620735
+        unit: mm
+        rel_tol: 1.0e-06
+      vapor_height:
+        value: 2301.37927
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 2.38698799
+        unit: m/s
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 1.32329105
+        unit: m/s
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 1.7391331
+        unit: s
+        rel_tol: 1.0e-06
+      gas_residence_time:
+        value: 3.35150408
+        unit: s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.92711189
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_droplet:
+        value: 212.153891
+        unit: um
+        rel_tol: 1.0e-05
+      maximum_gas_flow:
+        value: 96355.5943
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-2301-V2
+  title: Inlets at both ends, 500 mm of liquid at the start
+  kind: hand_calculation
+  source: Start segment 0.774371 m² plus 15/8 m² give 2.649371 m² and 1203.0756 mm. Half the gas goes over 4 m at 3.142842
+    m/s.
+  inputs:
+    gas_flow: 100000 m**3/h
+    gas_density: 2 kg/m**3
+    gas_viscosity: 0.01 mPa*s
+    liquid_density: 700 kg/m**3
+    droplet_diameter: 400 um
+    drum_diameter: 3 m
+    drum_length: 8 m
+    relief_liquid: 30 m**3/h
+    holdup_time: 30 min
+    start_level: 500 mm
+    gas_paths: 2
+  expect:
+    warnings:
+    - droplets_escape
+    results:
+      liquid_level:
+        value: 1203.07558
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 3.14284219
+        unit: m/s
+        rel_tol: 1.0e-06
+      gas_residence_time:
+        value: 1.27273333
+        unit: s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.937266256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2301-B1
+  title: Dry relief into an empty drum
+  kind: boundary
+  source: Without liquid the whole circle is free.
+  inputs:
+    gas_flow: 50000 m**3/h
+    gas_density: 2 kg/m**3
+    gas_viscosity: 0.01 mPa*s
+    liquid_density: 700 kg/m**3
+    droplet_diameter: 400 um
+    drum_diameter: 3 m
+    drum_length: 8 m
+    relief_liquid: 0 m**3/h
+    holdup_time: 20 min
+  expect:
+    results:
+      liquid_level:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      vapor_height:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1.96487584
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-2301-R1
+  title: Liquid fills the drum
+  kind: reject
+  source: 60 m³ do not fit into 56.5 m³.
+  inputs:
+    gas_flow: 50000 m**3/h
+    gas_density: 2 kg/m**3
+    gas_viscosity: 0.01 mPa*s
+    liquid_density: 700 kg/m**3
+    droplet_diameter: 400 um
+    drum_diameter: 3 m
+    drum_length: 8 m
+    relief_liquid: 180 m**3/h
+    holdup_time: 20 min
+  expect_error: out_of_scope
+- id: S-2301-R2
+  title: Gas heavier than the liquid
+  kind: reject
+  source: The droplets would rise.
+  inputs:
+    gas_flow: 50000 m**3/h
+    gas_density: 800 kg/m**3
+    gas_viscosity: 0.01 mPa*s
+    liquid_density: 700 kg/m**3
+    droplet_diameter: 400 um
+    drum_diameter: 3 m
+    drum_length: 8 m
+    relief_liquid: 30 m**3/h
+    holdup_time: 20 min
+  expect_error: out_of_scope

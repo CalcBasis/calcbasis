@@ -1,0 +1,225 @@
+calculation: mechanical/S-2002
+cases:
+- id: S-2002-P1
+  title: Example 1 of the course, rule of Svrcek and Monnery
+  kind: published
+  source: 'Printed: nozzle 3.99 in, inlet 15.99 in, gas space 38.00 in, hold-up 12 in. The least surge height of 6 in is
+    printed too; the example then takes 10.5 in by choice.'
+  inputs:
+    diameter: 889.0 mm
+    gas_flow: 340.481763422 m**3/h
+    gas_density: 38.6044967312 kg/m**3
+    liquid_flow: 0.331307105126 m**3/h
+    liquid_density: 499.776057268 kg/m**3
+    holdup_time: 3 min
+    surge_time: 3 min
+  expect:
+    warnings:
+    - stout
+    results:
+      nozzle_size:
+        value: 101.346
+        unit: mm
+        rel_tol: 0.002
+      inlet_height:
+        value: 406.146
+        unit: mm
+        rel_tol: 0.001
+      gas_height:
+        value: 965.2
+        unit: mm
+        rel_tol: 0.001
+      holdup_height:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-06
+      surge_height:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      height:
+        value: 2133.346
+        unit: mm
+        rel_tol: 0.001
+- id: S-2002-P2
+  title: The same example, rule of the GPSA
+  kind: published
+  source: 'Printed: 12, 12 and 12 in for the liquid, 8 in inlet, 35 in gas space, 6.6 ft in all.'
+  inputs:
+    diameter: 889.0 mm
+    gas_flow: 340.481763422 m**3/h
+    gas_density: 38.6044967312 kg/m**3
+    liquid_flow: 0.331307105126 m**3/h
+    liquid_density: 499.776057268 kg/m**3
+    holdup_time: 3 min
+    surge_time: 3 min
+    method: gpsa
+  expect:
+    warnings:
+    - stout
+    results:
+      inlet_height:
+        value: 203.2
+        unit: mm
+        rel_tol: 0.005
+      gas_height:
+        value: 889.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height:
+        value: 2011.68
+        unit: mm
+        rel_tol: 0.005
+- id: S-2002-V1
+  title: 1 m vessel with a mist eliminator
+  kind: hand_calculation
+  source: 0.5 and 0.3 m³ stand 636.620 and 381.972 mm high. With 304.8 + (304.8 + 200) + (609.6 + 100) + (150 + 304.8) mm
+    the sum is 2992.592 mm.
+  inputs:
+    diameter: 1 m
+    gas_flow: 1800 m**3/h
+    gas_density: 10 kg/m**3
+    liquid_flow: 6 m**3/h
+    liquid_density: 800 kg/m**3
+    holdup_time: 5 min
+    surge_time: 3 min
+    nozzle_diameter: 200 mm
+    pad_thickness: 150 mm
+  expect:
+    warnings:
+    - stout
+    results:
+      height:
+        value: 2992.59164
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 2.99259164
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 941.419772
+        unit: mm
+        rel_tol: 1.0e-06
+      high_level:
+        value: 1323.39164
+        unit: mm
+        rel_tol: 1.0e-06
+      top_height:
+        value: 454.8
+        unit: mm
+        rel_tol: 1.0e-06
+      holdup:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      surge:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2002-V2
+  title: Rounded up to 100 mm
+  kind: hand_calculation
+  source: The next full step.
+  inputs:
+    diameter: 1 m
+    gas_flow: 1800 m**3/h
+    gas_density: 10 kg/m**3
+    liquid_flow: 6 m**3/h
+    liquid_density: 800 kg/m**3
+    holdup_time: 5 min
+    surge_time: 3 min
+    nozzle_diameter: 200 mm
+    pad_thickness: 150 mm
+    height_step: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2002-V3
+  title: 1.2 m, rule of the GPSA, no eliminator
+  kind: hand_calculation
+  source: Two nozzles are 400 mm, the gas space is one diameter.
+  inputs:
+    diameter: 1.2 m
+    gas_flow: 1800 m**3/h
+    gas_density: 10 kg/m**3
+    liquid_flow: 6 m**3/h
+    liquid_density: 800 kg/m**3
+    holdup_time: 5 min
+    surge_time: 3 min
+    nozzle_diameter: 200 mm
+    pad_thickness: 0 mm
+    method: gpsa
+  expect:
+    warnings:
+    - stout
+    results:
+      inlet_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_height:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surge_height:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-06
+      holdup_height:
+        value: 442.097064
+        unit: mm
+        rel_tol: 1.0e-06
+      height:
+        value: 2651.69706
+        unit: mm
+        rel_tol: 1.0e-06
+      top_height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: S-2002-B1
+  title: Dry gas
+  kind: boundary
+  source: 'Only the least heights count: 12 + 12 + 6 in of levels.'
+  inputs:
+    diameter: 1 m
+    gas_flow: 1800 m**3/h
+    gas_density: 10 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    holdup_time: 5 min
+    surge_time: 3 min
+    nozzle_diameter: 200 mm
+    pad_thickness: 150 mm
+  expect:
+    warnings:
+    - stout
+    results:
+      high_level:
+        value: 762.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height:
+        value: 2431.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2002-R1
+  title: No flow at all
+  kind: reject
+  source: Nothing to separate.
+  inputs:
+    diameter: 1 m
+    gas_flow: 0 m**3/h
+    gas_density: 10 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    holdup_time: 5 min
+    surge_time: 3 min
+    nozzle_diameter: 200 mm
+    pad_thickness: 150 mm
+  expect_error: out_of_scope

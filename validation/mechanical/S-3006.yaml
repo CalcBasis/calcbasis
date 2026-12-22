@@ -1,0 +1,117 @@
+calculation: mechanical/S-3006
+cases:
+- id: S-3006-V1
+  title: 10 L/s through plates of 2 m by 1 m
+  kind: hand_calculation
+  source: '60 µm rise at 0.196133 mm/s: 50.98581 m² seen from above, twice that on plates at 60°. 101.972/2 give 51 plates.'
+  inputs:
+    water_flow: 36 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 900 kg/m**3
+    water_viscosity: 1 mPa*s
+    plate_length: 2 m
+    plate_width: 1 m
+    plate_spacing: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      rise_velocity:
+        value: 0.196133
+        unit: mm/s
+        rel_tol: 1.0e-06
+      projected_area:
+        value: 50.9858106
+        unit: m**2
+        rel_tol: 1.0e-06
+      plate_area:
+        value: 101.971621
+        unit: m**2
+        rel_tol: 1.0e-06
+      plates:
+        value: 51.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 9.80392157
+        unit: mm/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 392.156863
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_time:
+        value: 3.4
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-3006-V2
+  title: Few very long plates at 30°
+  kind: hand_calculation
+  source: '20 m² each: the water runs too fast between them.'
+  inputs:
+    water_flow: 36 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 900 kg/m**3
+    water_viscosity: 1 mPa*s
+    plate_angle: 30 deg
+    plate_length: 20 m
+    plate_width: 1 m
+  expect:
+    warnings:
+    - unusual_angle
+    - not_laminar
+    results:
+      plate_area:
+        value: 58.873343
+        unit: m**2
+        rel_tol: 1.0e-06
+      plates:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 6666.66667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-3006-B1
+  title: Flat plates
+  kind: boundary
+  source: At 0° the plate area is the projected area.
+  inputs:
+    water_flow: 36 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 900 kg/m**3
+    water_viscosity: 1 mPa*s
+    plate_angle: 0 deg
+  expect:
+    warnings:
+    - unusual_angle
+    results:
+      plate_area:
+        value: 50.9858106
+        unit: m**2
+        rel_tol: 1.0e-06
+      projected_area:
+        value: 50.9858106
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-3006-R1
+  title: Plate length without width
+  kind: reject
+  source: The number of plates cannot be found.
+  inputs:
+    water_flow: 36 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 900 kg/m**3
+    water_viscosity: 1 mPa*s
+    plate_length: 2 m
+  expect_error: missing_input
+- id: S-3006-R2
+  title: Oil heavier than water
+  kind: reject
+  source: It sinks and does not reach the plate above.
+  inputs:
+    water_flow: 36 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 1100 kg/m**3
+    water_viscosity: 1 mPa*s
+  expect_error: out_of_scope

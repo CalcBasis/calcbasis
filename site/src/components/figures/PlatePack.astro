@@ -1,0 +1,22 @@
+---
+/** Inclined plates between which oil rises. Slots: be (angle), lp (length of a plate), sp (gap), v (velocity in the gap), w (rise velocity), Q (flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Side view of a pack of inclined parallel plates: water runs down between them and oil droplets rise to the plate above.">
+  <Defs />
+  <path d="M50 40 V232 H390 V40" fill="none" stroke="#14232b" stroke-width="2" /><rect x="51" y="58" width="338" height="173" fill="#cfe3ee" /><path d="M51 52 H389 V60 H51 Z" fill="#e6c869" /><path d="M50 40 V232 H390 V40" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#14232b" stroke-width="3">{[0, 1, 2, 3].map((i) => <line x1={110 + 64 * i} y1="212" x2={185 + 64 * i} y2="82" />)}</g>
+  <line x1="255" y1="110" x2="232" y2="150" stroke="#2f6f8f" stroke-width="1.5" marker-end="url(#ah)" />
+  <circle cx="170" cy="184" r="4.5" fill="#d8a92c" stroke="#b93a0a" stroke-width="1.5" /><line x1="170" y1="177" x2="170" y2="150" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="14" y1="92" x2="80" y2="92" marker-end="url(#ah)" /><line x1="360" y1="206" x2="428" y2="206" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.be && <><line x1="110" y1="212" x2="164" y2="212" stroke-dasharray="4 3" /><path d="M144 212 A34 34 0 0 0 127 183" /></>}
+    {l.lp && <line x1="94" y1="206" x2="169" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.sp && <line x1="287" y1="131" x2="331" y2="157" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.be} x={146} y={202} /><Sym s={l.lp} x={122} y={136} anchor="end" /><Sym s={l.sp} x={312} y={134} /><Sym s={l.w} x={178} y={162} /><Sym s={l.v} x={246} y={150} /><Sym s={l.Q} x={24} y={84} /></g>
+  <g class="note"><text x="60" y="48">oil</text><text x="60" y="224">water</text></g>
+</svg>
