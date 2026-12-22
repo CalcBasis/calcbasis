@@ -8815,4 +8815,21 @@ STEEL = {
             r"N_s = \frac{\min(a \cos\alpha, b \sin\alpha) - l}{t}",
         ],
     },
+    "mechanical/G-1306": {
+        "group": "steel-sections",
+        "slug": "g-1306-american-hss-properties",
+        "featured_case": "G-1306-V1",
+        "guidance": (
+            "Use this for the section properties of an American square, rectangular or round HSS, or of steel pipe. Enter the outside size and the nominal wall in inches or millimetres. The design wall of AISC 360 is applied for you. For European tubes use mechanical/G-1311."
+        ),
+        "formulas_latex": [
+            r"t = 0.93 t_{nom} \text{ (A500, A53)}, \quad t = t_{nom} \text{ (A1085, A1065)}",
+            r"r_o = 2 t, \quad r_i = t",
+            r"A = 2 t (B + H - 2 t) - (4 - \pi)(r_o^2 - r_i^2)",
+            r"J = \frac{4 A_m^2 t}{p} + \frac{p t^3}{3}",
+            r"C = 2 (B - t)(H - t) t - 4.5 (4 - \pi) t^3",
+            r"b = B - 3 t, \quad h = H - 3 t, \quad A_w = 2 h t",
+            r"A = \frac{\pi (H^2 - H_i^2)}{4}, \quad J = 2 I, \quad C = \frac{2 J}{H}, \quad A_w = \frac{A}{2} \text{ (round)}",
+        ],
+    },
 }

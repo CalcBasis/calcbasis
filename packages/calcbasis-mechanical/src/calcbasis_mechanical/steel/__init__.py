@@ -30,6 +30,7 @@ from . import (  # noqa: F401
     g1217_cover_plated_section,
     g1218_tapered_member_properties,
     g1219_section_kern,
+    g1306_american_hss_properties,
     g1311_european_hollow_sections,
     g1320_plate_grating_mass,
     g1401_aisc_compression_slenderness,
