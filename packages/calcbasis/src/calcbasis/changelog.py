@@ -130,7 +130,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet "
         "per minute.",
         "reason": "Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected "
-        "mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were "
+        "mechanical/P-339, P-340, P-345, V-9603 and V-9605 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were "
         "always right. The other spellings were refused or misread.",
         "pr": 450,
     },
