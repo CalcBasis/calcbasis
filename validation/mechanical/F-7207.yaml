@@ -1,0 +1,99 @@
+calculation: mechanical/F-7207
+cases:
+- id: F-7207-P1
+  title: 'Power & Motion rule: 400 L by 20 °C in an hour'
+  kind: published
+  source: 'Power & Motion: kW = L x °C/(35 x min) = 400 x 20/(35 x 60) = 3.8095 kW. The rule has 1.714 kJ/(L·K), this oil
+    1.683.'
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 10 degC
+    target_temperature: 30 degC
+    heating_time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      required_power:
+        value: 3.80952381
+        unit: kW
+        rel_tol: 0.025
+- id: F-7207-V1
+  title: 400 L from 5 to 25 °C in 90 min, 0.5 kW lost
+  kind: hand_calculation
+  source: E = 895 x 1880 x 0.4 x 20 = 13.46080 MJ; P = 2.492741 + 0.5 = 2.992741 kW; surface P/0.7 W/cm² = 4275.3439 cm².
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 5 degC
+    target_temperature: 25 degC
+    heating_time: 90 min
+    heat_loss: 0.5 kW
+  expect:
+    no_warnings: true
+    results:
+      required_power:
+        value: 2.99274074
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_energy:
+        value: 3.73911111
+        unit: kWh
+        rel_tol: 1.0e-06
+      heater_surface:
+        value: 4275.34392
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: F-7207-V2
+  title: Time with a 2 kW heater
+  kind: hand_calculation
+  source: t = 13.46080 MJ/2 kW = 112.17333 min.
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 5 degC
+    target_temperature: 25 degC
+    heater_power: 2 kW
+  expect:
+    no_warnings: true
+    results:
+      warm_up_time:
+        value: 112.173333
+        unit: min
+        rel_tol: 1.0e-06
+- id: F-7207-B1
+  title: Heater for water
+  kind: boundary
+  source: '6 W/cm² is flagged: the surface would be 623.1852 cm², but the oil burns on it.'
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 5 degC
+    target_temperature: 25 degC
+    heating_time: 60 min
+    surface_load: 6 W/cm**2
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      heater_surface:
+        value: 623.185185
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: F-7207-R1
+  title: Heater weaker than the losses
+  kind: reject
+  source: 1 kW does not make up for 1.5 kW.
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 5 degC
+    target_temperature: 25 degC
+    heater_power: 1 kW
+    heat_loss: 1.5 kW
+  expect_error: out_of_scope
+- id: F-7207-R2
+  title: Target below the start
+  kind: reject
+  source: A heater does not cool.
+  inputs:
+    oil_volume: 400 L
+    start_temperature: 25 degC
+    target_temperature: 5 degC
+    heater_power: 1 kW
+  expect_error: out_of_scope
