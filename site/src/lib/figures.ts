@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -773,6 +773,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'planetary-set', title: 'Members of the set',
     labels: { ns: 'n_s', nr: 'n_r', nc: 'n_c', zs: 'z_s', zr: 'z_r' },
     caption: 'Power is only lost where teeth roll on each other, which is the motion seen from the carrier. If the whole set turns as a block, there is no loss.',
+  },
+  'mechanical/M-5009': {
+    figure: 'spring-group', title: 'Springs side by side and in a row',
+    labels: { F: 'F', s: 's', Fi: 'F_i' },
+    caption: 'Side by side every spring gives way by the same distance s and the forces add. In a row every spring carries the whole force F and the distances add.',
+  },
+  'mechanical/M-5101': {
+    figure: 'coil-spring', title: 'Compression spring',
+    labels: { d: 'd', D: 'D', F: 'F', s: 's', L0: 'L_0', L: 'L' },
+    caption: 'Left without load, right under the force F. D is measured from wire centre to wire centre. The wire is twisted, and the inside of the coil carries the most stress.',
+  },
+  'mechanical/M-5102': {
+    figure: 'coil-spring', title: 'Spring to be designed',
+    labels: { D: 'D', d: 'd', F: 'F', s: 's' },
+    caption: 'Force and stress fix the wire diameter d, the deflection s then fixes the number of coils. A larger coil makes the spring softer and raises the stress.',
+  },
+  'mechanical/M-5103': {
+    figure: 'coil-spring', title: 'Lengths of a compression spring',
+    labels: { d: 'd', D: 'D', p: 'm', L0: 'L_0', s: 's_n', L: 'L_n' },
+    caption: 'Left the free spring, right the shortest length allowed in use. A small gap S_a has to stay between the coils; without it the spring has its solid length L_c.',
+  },
+  'mechanical/M-5104': {
+    figure: 'spring-buckling', title: 'A slender spring bends out',
+    labels: { D: 'D', L0: 'L_0', sK: 's_K', LK: 'L_K' },
+    caption: 'After the deflection s_K the slender spring slips sideways. Below a certain ratio of length to diameter it never does.',
+  },
+  'mechanical/M-5107': {
+    figure: 'coil-spring', title: 'Spring that swings by itself',
+    labels: { d: 'd', D: 'D' },
+    caption: 'The coils between two seats can swing up and down like the air in a pipe, even when the seats stand still. More coils and a larger diameter lower the frequency.',
+  },
+  'mechanical/M-5108': {
+    figure: 'spring-side-load', title: 'Pressed and pushed sideways',
+    labels: { F: 'F', FQ: 'F_Q', sQ: 's_Q', L: 'L', D: 'D' },
+    caption: 'The seats stay parallel while the upper one moves by s_Q. The dashed line is the spring axis. The harder the spring is pressed, the less it resists sideways.',
+  },
+  'mechanical/M-5109': {
+    figure: 'coil-spring', title: 'A blow on the spring',
+    labels: { v: 'v' },
+    caption: 'The upper end suddenly moves with the speed v. The lower coils do not know yet: the stress runs down the wire as a wave.',
+  },
+  'mechanical/M-5112': {
+    figure: 'rect-wire-spring', title: 'Section through the spring',
+    labels: { b: 'b', h: 'h', D: 'D', F: 'F' },
+    caption: 'The side b lies across the axis and h along it. Flat wire fills the room better than round wire, so the spring gives more force.',
+  },
+  'mechanical/M-5114': {
+    figure: 'nested-springs', title: 'Two springs, one inside the other',
+    labels: { Da: 'D_a', Di: 'D_i', da: 'd_a', di: 'd_i', g: 'g', F: 'F' },
+    caption: 'The inner spring is shorter by g and starts to work later. After that both push together and the set is stiffer.',
+  },
+  'mechanical/M-5116': {
+    figure: 'coil-spring', title: 'Wire of a spring',
+    labels: { d: 'd', D: 'D', p: 'p' },
+    caption: 'Unrolled, one coil is a little longer than the circle π·D, because it also climbs by the pitch p.',
+  },
+  'mechanical/M-5201': {
+    figure: 'extension-spring', title: 'Extension spring',
+    labels: { F: 'F', d: 'd', D: 'D', LK: 'L_K' },
+    caption: 'The coils touch and are pressed together by the initial tension F_0. The spring only opens when the force is larger.',
+  },
+  'mechanical/M-5202': {
+    figure: 'extension-spring', title: 'Two weak points of the hook',
+    labels: { F: 'F', rh: 'r_h', rt: 'r_t', A: 'σ_A', B: 'τ_B' },
+    caption: 'At the back of the loop the wire is bent, with the most tension on the inside. Where the loop leaves the coils it is twisted around the small bend.',
+  },
+  'mechanical/M-5203': {
+    figure: 'extension-spring', title: 'Lengths of an extension spring',
+    labels: { F: 'F_1', d: 'd', D: 'D', LK: 'L_K', LH: 'L_H', L0: 'L_0' },
+    caption: 'L_0 is measured between the inner edges of the loops. The touching coils take L_K, one wire diameter each.',
+  },
+  'mechanical/M-5301': {
+    figure: 'torsion-spring', title: 'Torsion spring seen along its axis',
+    labels: { phi: 'φ', M: 'M', l1: 'l_1', l2: 'l_2', d: 'd', D: 'D' },
+    caption: 'One arm is held, the other one turns by φ. The wire is bent all along the coils, and the inside of the coil carries the most stress.',
+  },
+  'mechanical/M-5302': {
+    figure: 'torsion-spring', title: 'The coils close around the pin',
+    labels: { phi: 'φ', D: 'D', Dd: 'D_d', Dn: 'D_iφ' },
+    caption: 'Wound up by φ the spring has more and narrower coils. The dashed circle shows the new inner diameter; the hatched pin must stay smaller.',
+  },
+  'mechanical/M-5306': {
+    figure: 'torsion-bar', title: 'Torsion bar with a lever',
+    labels: { l: 'l', a: 'a', d: 'd', F: 'F', phi: 'φ' },
+    caption: 'The bar is held at the left. The force on the lever twists it over its whole length l, with the same stress everywhere on the surface.',
   },
   'mechanical/M-6001': {
     figure: 'belt-drive', title: 'Open belt drive',

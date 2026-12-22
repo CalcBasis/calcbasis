@@ -1786,7 +1786,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "moment_z",
@@ -2872,7 +2872,7 @@
             "hard_min_exclusive": true,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "assembly_preload_max",
@@ -3366,7 +3366,7 @@
           "description": "Tightening torque used.",
           "unit": "N*m",
           "symbol": "M_A",
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "embedding_loss",
@@ -10848,6 +10848,368 @@
       ]
     },
     {
+      "id": "mechanical/G-3308",
+      "name": "Elastic critical moment of a web-tapered I-beam (energy method)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic critical moment of a doubly symmetric welded I-beam whose depth varies linearly along the span (equal flanges), with fork supports, under end moments, a uniform load and a point load at chosen heights: Rayleigh-Ritz energy solution with section properties varying along the span; reports the load factor, M_cr at the largest moment and the prismatic M_cr of the shallow and deep ends.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length between fork supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth_left",
+          "description": "Overall depth at the left end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "depth_right",
+          "description": "Overall depth at the right end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width (both flanges).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "end_moment_left",
+          "description": "Moment at the left end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "end_moment_right",
+          "description": "Moment at the right end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_B",
+          "unit": "kN*m",
+          "symbol_latex": "M_{B}"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "uniform_load_height",
+          "description": "Height of q above the shear centre (top flange positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_q",
+          "unit": "mm",
+          "symbol_latex": "z_q"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of P from the left end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "point_load_height",
+          "description": "Height of P above the shear centre (top flange positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_P",
+          "unit": "mm",
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_moment",
+          "description": "M_cr at the section of largest |M|.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Critical multiplier on the loads.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "max_moment",
+          "description": "Largest |M| under the given loads.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "uniform_mcr_shallow",
+          "description": "Prismatic M_cr (uniform moment) of the shallow end.",
+          "unit": "kN*m",
+          "symbol": "M_cr,1",
+          "symbol_latex": "M_{cr,1}"
+        },
+        {
+          "name": "uniform_mcr_deep",
+          "description": "Prismatic M_cr (uniform moment) of the deep end.",
+          "unit": "kN*m",
+          "symbol": "M_cr,2",
+          "symbol_latex": "M_{cr,2}"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "h_max/h_min.",
+          "unit": "1",
+          "symbol": "h_max/h_min",
+          "symbol_latex": "h_{max}/h_{min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ²Π = ½∫(EI_z u″² + GI_t φ′² + EI_w φ″²)dx + ∫M u″φ dx − ½∫q z_q φ²dx",
+          "latex": "\\delta^2\\Pi = \\tfrac{1}{2}\\int \\left(E I_z u''^2 + G I_t \\varphi'^2 + E I_w \\varphi''^2\\right) dx + \\int M u'' \\varphi\\, dx"
+        },
+        {
+          "text": "I_w = (t_f b³/12)·h_s²/2, h_s = h − t_f",
+          "latex": "I_w = \\frac{t_f b^3}{12} \\cdot \\frac{h_s^2}{2}, \\quad h_s = h - t_f"
+        },
+        {
+          "text": "(K − α G)·a = 0, α_cr = smallest root",
+          "latex": "(K - \\alpha G)\\, a = 0, \\quad \\alpha_{cr} = \\text{smallest root}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric section, depth varying linearly, flanges constant; fork supports (lateral deflection and twist prevented, free to warp and to rotate on plan).",
+        "Thin-walled properties from the plate dimensions (fillet welds ignored); the effect of the flange slope on the shear-centre axis is neglected, which is usual for moderate tapers."
+      ],
+      "limitations": [
+        "Elastic critical moment only, no member resistance; no monosymmetric or stepped sections, no intermediate restraints."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy method for lateral-torsional buckling of a beam with section properties varying along the span (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Second variation of the total potential ½∫(EI_z(x)u″² + GI_t(x)φ′² + EI_w(x)φ″²)dx + ∫M(x)u″φ dx − ½∫q z_q φ² dx − ½P z_P φ(a)², with fork supports and 20-term sine series for u and φ. Because I_z, I_t and I_w vary, the stiffness matrices are full; they are integrated by Simpson's rule (400 strips), the problem is reduced with a Cholesky factor and the smallest load factor found by Jacobi rotations. Section properties along the span follow from the plate dimensions: I_z = 2t_f b³/12 + h_w t_w³/12, I_t = (2b t_f³ + h_w t_w³)/3, I_w = (t_f b³/12)·h_s²/2 with h_s = h − t_f. The effect of the sloping flanges on the shear-centre axis is neglected. Checked against the closed form for uniform moment and the prismatic energy solution when both depths are equal."
+        }
+      ],
+      "related": [
+        "mechanical/G-3309",
+        "mechanical/G-3307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "tapered beam critical moment",
+        "web tapered Mcr",
+        "lateral torsional buckling tapered member",
+        "变截面梁 临界弯矩",
+        "楔形梁 侧扭屈曲"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3308-tapered-beam-mcr",
+      "guidance": "Use this for the elastic critical moment of a welded I-beam or rafter whose web depth tapers along the span, for example a portal-frame rafter haunch-to-apex segment: it solves the buckling problem with the section properties varying along the length, for any mix of end moments, uniform and point loads at their heights. It is part of the hosted service.",
+      "updated": "2026-12-22T11:48:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "21fbe49873f02239",
+      "featured_case": "G-3308-V1",
+      "featured_cases": [
+        {
+          "id": "G-3308-V1",
+          "title": "Equal depths, uniform moment: closed form",
+          "kind": "hand_calculation",
+          "source": "With h₁ = h₂ = 500 mm, I_z = 1.6020e+07 mm⁴, I_t = 3.1164e+05 mm⁴, I_w = 9.5258e+11 mm⁶; a single sine term is exact for uniform moment: M_cr = (π/L)√(EI_z(GI_t + π²EI_w/L²)) = 170.5899 kN·m.",
+          "inputs": {
+            "length": "8 m",
+            "depth_left": "500 mm",
+            "depth_right": "500 mm",
+            "end_moment_left": "100 kN*m",
+            "end_moment_right": "100 kN*m",
+            "flange_width": "200 mm",
+            "flange_thickness": "12 mm",
+            "web_thickness": "8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "critical_moment": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "load_factor": {
+                "value": 1.7059,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "max_moment": {
+                "value": 100.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "uniform_mcr_shallow": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "uniform_mcr_deep": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "depth_ratio": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-3505",
       "name": "Warping torsion of a thin-walled open-section beam: twist, bimoment and stresses",
       "version": "1.0.0",
@@ -11253,6 +11615,850 @@
               "torsion_parameter": {
                 "value": 4.70836,
                 "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-3508",
+      "name": "I-beam with an eccentric load: combined bending and torsion stresses",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Simply supported doubly symmetric I-beam carrying a point load and/or a uniform load applied off the shear centre: bending stresses plus warping and St Venant torsion stresses (exact Vlasov solution, ends fork or warping-fixed) at the flange tip, flange-web junction and web mid-depth along the span, checked with the EN 1993-1-1 6.2.1(5) elastic yield criterion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span (simply supported in bending).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1(1) NOTE 2B recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "point_load",
+          "description": "Design point load (downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of P from the left end (default midspan).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "point_load_eccentricity",
+          "description": "Horizontal distance of P from the shear centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Design uniform load (downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "uniform_load_eccentricity",
+          "description": "Horizontal distance of q from the shear centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_q",
+          "unit": "mm",
+          "symbol_latex": "e_q"
+        },
+        {
+          "name": "left_end",
+          "description": "Torsion end condition at the left end: fork (warping free) or fixed (warping prevented).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fork",
+            "fixed"
+          ],
+          "default": {
+            "value": "fork",
+            "reason": "usual simple connection"
+          }
+        },
+        {
+          "name": "right_end",
+          "description": "Torsion end condition at the right end.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fork",
+            "fixed"
+          ],
+          "default": {
+            "value": "fork",
+            "reason": "usual simple connection"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_criterion",
+          "description": "Left side of EN 1993-1-1 (6.1) at the governing point (≤ 1).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "normal_stress",
+          "description": "σ_x,Ed at the governing point.",
+          "unit": "MPa",
+          "symbol": "σ_x,Ed",
+          "symbol_latex": "\\sigma_{x,Ed}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "τ_Ed at the governing point.",
+          "unit": "MPa",
+          "symbol": "τ_Ed",
+          "symbol_latex": "\\tau_{Ed}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_position",
+          "description": "Distance of the governing section from the left end.",
+          "unit": "m",
+          "symbol": "z_crit",
+          "symbol_latex": "z_{crit}"
+        },
+        {
+          "name": "critical_point",
+          "description": "Governing point: 1 flange tip, 2 flange-web junction, 3 web mid-depth.",
+          "unit": "1",
+          "symbol": "i_crit",
+          "symbol_latex": "i_{crit}"
+        },
+        {
+          "name": "bending_moment",
+          "description": "|M_y| at the governing section.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "bimoment",
+          "description": "|B| at the governing section.",
+          "unit": "kN*m**2",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress at the outer fibre there.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "warping_stress",
+          "description": "Warping normal stress at the flange tip there.",
+          "unit": "MPa",
+          "symbol": "σ_w",
+          "symbol_latex": "\\sigma_w"
+        },
+        {
+          "name": "twist_max",
+          "description": "Largest twist.",
+          "unit": "rad",
+          "symbol": "φ_max",
+          "symbol_latex": "\\varphi_{max}"
+        },
+        {
+          "name": "torsion_parameter",
+          "description": "λL.",
+          "unit": "1",
+          "symbol": "λL",
+          "symbol_latex": "\\lambda L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ = M h/(2I_y) + Bω/I_w; τ = T_t t/I_t + T_w S_ω/(I_w t) + V S/(I t)",
+          "latex": "\\sigma = \\frac{M h}{2 I_y} + \\frac{B \\omega}{I_w}, \\quad \\tau = \\frac{T_t t}{I_t} + \\frac{T_w S_\\omega}{I_w t} + \\frac{V S}{I t}"
+        },
+        {
+          "text": "(σ_x,Ed/(f_y/γ_M0))² + 3(τ_Ed/(f_y/γ_M0))² ≤ 1",
+          "latex": "\\left(\\frac{\\sigma_{x,Ed}}{f_y/\\gamma_{M0}}\\right)^2 + 3\\left(\\frac{\\tau_{Ed}}{f_y/\\gamma_{M0}}\\right)^2 \\le 1"
+        },
+        {
+          "text": "I_w = t_f b³ h_s²/24, ω = b h_s/4, S_ω = b² h_s t_f/16",
+          "latex": "I_w = \\frac{t_f b^3 h_s^2}{24}, \\quad \\omega = \\frac{b h_s}{4}, \\quad S_\\omega = \\frac{b^2 h_s t_f}{16}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric welded or rolled I-section described by its plates (root radii ignored); loads vertical, applied at mid-depth with a horizontal eccentricity from the shear centre.",
+        "Stress components at each point are added with the same sign, which is conservative; σ_z,Ed = 0.",
+        "Linear elastic, no lateral-torsional buckling (check that separately), no second-order amplification of the twist."
+      ],
+      "limitations": [
+        "Single simply supported span with one point load and one uniform load; class 1 to 3 sections only (no effective section)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bending of a simply supported beam with non-uniform torsion of a thin-walled I-section (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Moment and shear from statics of the simply supported span; the torque P·e and m = q·e_q are applied to the Vlasov equation EI_wφ'''' − GI_tφ'' = m, solved exactly per segment as in G-3505 (ends fork or warping-fixed). Plate properties: I_y = (bh³ − (b − t_w)h_w³)/12, I_t = (2bt_f³ + h_w t_w³)/3, I_w = t_f b³ h_s²/24, ω_tip = b h_s/4, S_ω,max = b² h_s t_f/16. Stresses at three points of every section (flange tip: σ = M h/(2I_y) + Bω/I_w with τ = T_t t_f/I_t; flange-web junction: bending σ with τ = T_w S_ω/(I_w t_f) + T_t t_f/I_t + V·S_f/(I_y t_f); web at mid-depth: τ = V S_y/(I_y t_w) + T_t t_w/I_t), all taken with the same sign so they add. Checked against pure bending and the closed form for a fork-supported beam with a midspan torque."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1(1) NOTE 2B; 6.2.1(5) (6.1)",
+          "note": "Elastic yield criterion (σ_x,Ed/(f_y/γ_M0))² + (σ_z,Ed/(f_y/γ_M0))² − (σ_x,Ed/(f_y/γ_M0))(σ_z,Ed/(f_y/γ_M0)) + 3(τ_Ed/(f_y/γ_M0))² ≤ 1, used here with σ_z,Ed = 0; recommended γ_M0 = 1.00. Read from the BS EN copy, PDF page 47, on 2026-12-22."
+        }
+      ],
+      "related": [
+        "mechanical/G-3505",
+        "mechanical/G-3309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 2,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "eccentric load beam torsion",
+        "bending and torsion combined stress",
+        "warping stress I beam",
+        "偏心荷载 弯扭组合应力",
+        "工字钢 偏心 扭转"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3508-eccentric-load-stresses",
+      "guidance": "Use this when a load on a simply supported I-beam sits off the web, such as a crane rail, a cladding rail or a bracket on one flange: it adds the warping and St Venant torsion stresses to the bending stresses along the span and checks the worst point with the EN 1993-1-1 elastic yield criterion. It is part of the hosted service.",
+      "updated": "2026-12-22T12:10:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "44163b072eaf775f",
+      "featured_case": "G-3508-V1",
+      "featured_cases": [
+        {
+          "id": "G-3508-V1",
+          "title": "Centric midspan load: pure bending",
+          "kind": "hand_calculation",
+          "source": "I_y = (bh³ − (b − t_w)h_w³)/12 = 7.99899e+07 mm⁴; M = PL/4 = 75 kN·m; σ = M h/(2I_y) = 140.6428 MPa at the flange tip; (6.1) with τ = 0: (σ/f_y)² = 0.156956.",
+          "inputs": {
+            "span": "6 m",
+            "point_load": "50 kN",
+            "depth": "300 mm",
+            "flange_width": "150 mm",
+            "flange_thickness": "10.7 mm",
+            "web_thickness": "7.1 mm",
+            "yield_strength": "355 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_criterion": {
+                "value": 0.156956,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "normal_stress": {
+                "value": 140.643,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "shear_stress": {
+                "value": 0.0,
+                "unit": "MPa",
+                "abs_tol": 1e-09
+              },
+              "critical_position": {
+                "value": 3.0,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "critical_point": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_moment": {
+                "value": 75.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bimoment": {
+                "value": 0.0,
+                "unit": "kN*m**2",
+                "abs_tol": 1e-09
+              },
+              "bending_stress": {
+                "value": 140.643,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "warping_stress": {
+                "value": 0.0,
+                "unit": "MPa",
+                "abs_tol": 1e-09
+              },
+              "twist_max": {
+                "value": 0.0,
+                "unit": "rad",
+                "abs_tol": 1e-09
+              },
+              "torsion_parameter": {
+                "value": 4.14396,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-3611",
+      "name": "Horizontally curved beam under vertical load (bending and torsion)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Deflection, bending moment and torque in a single-span beam curved in plan (circular arc) under a uniform vertical load and/or a point load, with each end fixed, torsionally restrained (free to rotate in bending), pinned or free: largest values, midspan values, end reactions and end moments.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the arc (to the shear centre).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "subtended_angle",
+          "description": "Angle subtended by the arc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "second_moment",
+          "description": "I about the horizontal axis (vertical bending).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant I_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_t",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "end_a",
+          "description": "End A: fixed, torsion_fixed (vertical and twist restrained, free in bending), pinned (vertical only) or free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed",
+            "torsion_fixed",
+            "pinned",
+            "free"
+          ]
+        },
+        {
+          "name": "end_b",
+          "description": "End B, same choices.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed",
+            "torsion_fixed",
+            "pinned",
+            "free"
+          ]
+        },
+        {
+          "name": "uniform_load",
+          "description": "Vertical load per arc length (downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "point_load",
+          "description": "Vertical point load (downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Angle from end A to the point load (default midspan).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_P",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_P"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_deflection",
+          "description": "Largest vertical deflection.",
+          "unit": "mm",
+          "symbol": "w_max",
+          "symbol_latex": "w_{max}"
+        },
+        {
+          "name": "max_bending_moment",
+          "description": "Largest |M|.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "max_torque",
+          "description": "Largest |T|.",
+          "unit": "kN*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "deflection_mid",
+          "description": "Deflection at midspan.",
+          "unit": "mm",
+          "symbol": "w_mid",
+          "symbol_latex": "w_{mid}"
+        },
+        {
+          "name": "moment_mid",
+          "description": "Bending moment at midspan (sagging positive).",
+          "unit": "kN*m",
+          "symbol": "M_mid",
+          "symbol_latex": "M_{mid}"
+        },
+        {
+          "name": "torque_mid",
+          "description": "Torque at midspan.",
+          "unit": "kN*m",
+          "symbol": "T_mid",
+          "symbol_latex": "T_{mid}"
+        },
+        {
+          "name": "reaction_a",
+          "description": "Vertical reaction at A (upward).",
+          "unit": "kN",
+          "symbol": "R_A",
+          "symbol_latex": "R_A"
+        },
+        {
+          "name": "reaction_b",
+          "description": "Vertical reaction at B (upward).",
+          "unit": "kN",
+          "symbol": "R_B",
+          "symbol_latex": "R_B"
+        },
+        {
+          "name": "moment_a",
+          "description": "Bending moment at A (sagging positive).",
+          "unit": "kN*m",
+          "symbol": "M_A",
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "torque_a",
+          "description": "Torque at A.",
+          "unit": "kN*m",
+          "symbol": "T_A",
+          "symbol_latex": "T_A"
+        },
+        {
+          "name": "arc_length",
+          "description": "Arc length RΘ.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K·u = F, u = (w, θ_t, θ_r) at each node",
+          "latex": "K u = F, \\quad u = (w,\\ \\theta_t,\\ \\theta_r) \\text{ at each node}"
+        },
+        {
+          "text": "K_e = F_e⁻¹, F_e = ∫(T²/GI_t + M²/EI) R dφ",
+          "latex": "K_e = F_e^{-1}, \\quad F_e = \\int \\left(\\frac{T^2}{G I_t} + \\frac{M^2}{E I}\\right) R\\, d\\varphi"
+        },
+        {
+          "text": "cantilever check: M = PR·sin ψ, T = PR(1 − cos ψ)",
+          "latex": "\\text{cantilever: } M = P R \\sin\\psi, \\quad T = P R (1 - \\cos\\psi)"
+        }
+      ],
+      "assumptions": [
+        "Thin-walled section with its shear centre on the arc; St Venant torsion only (warping torsion ignored, conservative for torque in open sections); small displacements, linear elastic.",
+        "Loads act through the shear centre; a load eccentric to it adds a torque that is not included."
+      ],
+      "limitations": [
+        "Single circular arc, constant section, 0° < Θ ≤ 300°; no intermediate supports or cross-frames, no warping, no lateral load. Largest deflection taken at the 49 nodes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stiffness analysis of a beam curved in plan under vertical load (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "The arc is divided into 48 exact circular elements, with a node at the point load. Each element's stiffness is the inverse of its cantilever flexibility, ∫(T²/GI_t + M²/EI) R dφ, integrated by 12-point Gauss quadrature on the true arc (bending stiffness EI, St Venant torsional stiffness GI_t, warping ignored), and its fixed-end actions under the uniform load come from the same integrals. Node rotations are expressed about the arc tangent and the radius, so the end conditions act on those directly. Moment and torque along each element follow from statics. Checked against closed forms derived by the unit-load method on the true arc: a circular cantilever under an end load, M = PR·sin ψ, T = PR(1 − cos ψ), w = PR³/EI·∫sin²ψ dψ + PR³/GI_t·∫(1 − cos ψ)² dψ, and a symmetric arc fixed at both ends under uniform load; and against a straight beam as R grows."
+        }
+      ],
+      "related": [
+        "mechanical/G-3505",
+        "mechanical/G-1216"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "horizontally curved beam",
+        "curved girder torsion",
+        "beam curved in plan",
+        "平面曲梁 弯扭",
+        "水平曲梁"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3611-horizontally-curved-beam",
+      "guidance": "Use this for a beam curved in plan, such as a curved balcony edge beam, walkway or box girder, under a vertical uniform or point load: it gives the deflection, bending moment and torque along the arc for fixed, torsionally restrained, pinned or free ends, which a straight-beam formula misses. It is part of the hosted service.",
+      "updated": "2026-12-22T11:39:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "920698afb54d0fdc",
+      "featured_case": "G-3611-V1",
+      "featured_cases": [
+        {
+          "id": "G-3611-V1",
+          "title": "Quarter-circle cantilever with an end load",
+          "kind": "hand_calculation",
+          "source": "Statically determinate: at angle ψ from the free end M = PR·sin ψ and T = PR(1 − cos ψ), so at the root M = T = PR = 50 kN·m and at midspan M = PR·sin 45° = 35.355 kN·m (hogging). Tip deflection by the unit-load method on the true arc: w = PR³/EI·(Θ/2 − sin2Θ/4) + PR³/GI_t·(3Θ/2 − 2 sinΘ + sin2Θ/4) = 27403.3534 mm (torsion dominates, I_t is small).",
+          "inputs": {
+            "radius": "5 m",
+            "subtended_angle": "90 deg",
+            "end_a": "fixed",
+            "end_b": "free",
+            "point_load": "10 kN",
+            "point_load_position": "90 deg",
+            "second_moment": "8356 cm**4",
+            "torsion_constant": "20.1 cm**4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "max_deflection": {
+                "value": 27403.4,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "max_bending_moment": {
+                "value": 50.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "max_torque": {
+                "value": 50.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "deflection_mid": {
+                "value": 4862.72,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "moment_mid": {
+                "value": -35.3553,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "torque_mid": {
+                "value": -14.6447,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "reaction_a": {
+                "value": 10.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "reaction_b": {
+                "value": -10.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "moment_a": {
+                "value": -50.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "torque_a": {
+                "value": -50.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "arc_length": {
+                "value": 7.85398,
+                "unit": "m",
                 "rel_tol": 1e-05
               }
             }
@@ -13468,7 +14674,7 @@
       "group": "steel-stability",
       "slug": "g-4314-frame-second-order",
       "guidance": "Use this when you want to know whether a small rigid-jointed plane frame needs second-order analysis and what the second-order moments are: give up to six nodes with supports and loads and up to six members, and it gives α_cr, the first- and second-order largest moments and sway, the amplification and the EN 1993-1-1 5.2 checks. It is part of the hosted service.",
-      "updated": "2026-12-22T11:07:58+00:00",
+      "updated": "2026-12-22T11:18:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17440,6 +18646,373 @@
               "lip_effective_width_axial": {
                 "value": 20.0,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7108",
+      "name": "Finite strip method: local, distortional and global elastic buckling (signature curve)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic buckling of a thin-walled lipped or plain channel, lipped Z or rectangular hollow section under uniform compression or major-axis bending by the semi-analytical finite strip method: the signature curve of buckling stress against half-wavelength gives the local and distortional critical stresses and half-wavelengths, and the global critical stress at the member length, for use in the direct strength or effective width methods.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cross-section shape (sharp corners, 90° lips pointing inwards).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lipped_channel",
+            "plain_channel",
+            "lipped_z",
+            "rhs"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth (outside).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Overall flange width (outside); for an RHS the overall width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lip_length",
+          "description": "Overall lip length (lipped sections).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "thickness",
+          "description": "Wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "loading",
+          "description": "Reference stress: uniform compression, or bending about the axis parallel to the flanges with compression in the top flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending_major"
+          ]
+        },
+        {
+          "name": "member_length",
+          "description": "Member length between simply supported, warping-free ends (for the global mode).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elements_per_plate",
+          "description": "Strips per web and flange (lips get half, at least 2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_e",
+          "unit": "1",
+          "default": {
+            "value": 4.0,
+            "reason": "results change by under 0.2 % from 4 to 8 strips",
+            "unit": "1"
+          },
+          "symbol_latex": "n_e"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_stress",
+          "description": "Local critical stress (first minimum of the curve), at the most compressed fibre.",
+          "unit": "MPa",
+          "symbol": "f_crl",
+          "symbol_latex": "f_{crl}"
+        },
+        {
+          "name": "local_half_wavelength",
+          "description": "Half-wavelength of the local minimum.",
+          "unit": "mm",
+          "symbol": "L_crl",
+          "symbol_latex": "L_{crl}"
+        },
+        {
+          "name": "distortional_stress",
+          "description": "Distortional critical stress (second minimum).",
+          "unit": "MPa",
+          "symbol": "f_crd",
+          "symbol_latex": "f_{crd}"
+        },
+        {
+          "name": "distortional_half_wavelength",
+          "description": "Half-wavelength of the distortional minimum.",
+          "unit": "mm",
+          "symbol": "L_crd",
+          "symbol_latex": "L_{crd}"
+        },
+        {
+          "name": "global_stress",
+          "description": "Global critical stress at a = L.",
+          "unit": "MPa",
+          "symbol": "f_cre",
+          "symbol_latex": "f_{cre}"
+        },
+        {
+          "name": "local_force",
+          "description": "Local critical axial force f_crl·A (compression).",
+          "unit": "kN",
+          "symbol": "P_crl",
+          "symbol_latex": "P_{crl}"
+        },
+        {
+          "name": "distortional_force",
+          "description": "Distortional critical axial force (compression).",
+          "unit": "kN",
+          "symbol": "P_crd",
+          "symbol_latex": "P_{crd}"
+        },
+        {
+          "name": "global_force",
+          "description": "Global critical axial force (compression).",
+          "unit": "kN",
+          "symbol": "P_cre",
+          "symbol_latex": "P_{cre}"
+        },
+        {
+          "name": "local_moment",
+          "description": "Local critical moment f_crl·I/z_max (bending).",
+          "unit": "kN*m",
+          "symbol": "M_crl",
+          "symbol_latex": "M_{crl}"
+        },
+        {
+          "name": "distortional_moment",
+          "description": "Distortional critical moment (bending).",
+          "unit": "kN*m",
+          "symbol": "M_crd",
+          "symbol_latex": "M_{crd}"
+        },
+        {
+          "name": "global_moment",
+          "description": "Global critical moment (bending).",
+          "unit": "kN*m",
+          "symbol": "M_cre",
+          "symbol_latex": "M_{cre}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area",
+          "description": "Midline area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "second_moment",
+          "description": "Midline second moment of area about the axis parallel to the flanges.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "u, w ∝ sin(πy/a), v ∝ cos(πy/a); w(x) cubic Hermite, u, v linear across a strip",
+          "latex": "u, w \\propto \\sin\\frac{\\pi y}{a}, \\quad v \\propto \\cos\\frac{\\pi y}{a}"
+        },
+        {
+          "text": "(K_m + K_b) d = λ K_g d; λ(a) = smallest positive root",
+          "latex": "(K_m + K_b)\\, d = \\lambda K_g\\, d, \\quad \\lambda(a) = \\text{smallest positive root}"
+        },
+        {
+          "text": "f_crl, f_crd = 1st and 2nd minima of λ(a); f_cre = λ(L)",
+          "latex": "f_{crl}, f_{crd} = \\text{1st and 2nd minima of } \\lambda(a); \\quad f_{cre} = \\lambda(L)"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic isotropic plates, Kirchhoff bending, midline model with sharp corners; one half sine wave along the member (simply supported, warping-free ends).",
+        "Bending stress is linear in the distance from the centroidal axis parallel to the flanges (for a Z section this is not a principal axis, as in the usual signature-curve practice).",
+        "The first minimum is reported as local and the second as distortional; check the mode type if the curve is unusual."
+      ],
+      "limitations": [
+        "Four shape templates only; no rounded corners, holes, or other end conditions; elastic critical values only, not resistances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Semi-analytical finite strip method for the elastic buckling of thin-walled members (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Each plate of the cross-section midline is divided into strips. Along the member every displacement varies as one half sine wave of length a (u, w ∝ sin πy/a, v ∝ cos πy/a), which models simply supported, warping-free ends. Across a strip the membrane displacements u, v are linear and the plate deflection w is a cubic Hermite function of w and θ = ∂w/∂x at its two edges. The strip stiffness comes from plane stress membrane energy and Kirchhoff plate bending energy, the geometric stiffness from the work of the longitudinal compressive stress (linear across the strip) on (∂u/∂y)² + (∂v/∂y)² + (∂w/∂y)², both integrated exactly by 4-point Gauss quadrature across the strip. Strips are rotated into the section plane and assembled; the buckling factor λ at each a is the smallest positive root of det(K − λK_g) = 0, found by bisection on the Sturm count of a banded LDLᵀ factorization. λ(a) over a logarithmic range of a is the signature curve: its first minimum is taken as local buckling, the second as distortional buckling, and λ at a = L as global buckling of a member of length L. Checked against the simply supported plate (k = 4) for the walls of a square hollow section, Euler and flexural-torsional buckling at long lengths, and mesh convergence."
+        }
+      ],
+      "related": [
+        "mechanical/G-7004",
+        "mechanical/G-1216"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "finite strip method",
+        "signature curve buckling",
+        "distortional buckling stress",
+        "cold formed local buckling stress",
+        "有限条法 屈曲",
+        "畸变屈曲 临界应力"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7108-finite-strip-buckling",
+      "guidance": "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service.",
+      "updated": "2026-12-22T12:18:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5ac317726c4e6128",
+      "featured_case": "G-7108-V1",
+      "featured_cases": [
+        {
+          "id": "G-7108-V1",
+          "title": "Square hollow section 100×2 in compression: walls buckle as simply supported plates",
+          "kind": "hand_calculation",
+          "source": "Midline A = 4·98·2 = 784 mm², I = 2·2·98³/12 + 2·98·2·49² = 1254922.7 mm⁴. Each wall of midline width b = 98 mm is a plate simply supported by its neighbours: f = 4π²D/(tb²) = 316.202 MPa at a half-wavelength a = b. The strip model gives a slightly lower value (the corners are not perfectly straight) and its minimum lies at a = 98.0 mm. At L = 6 m the global value compares with Euler π²EI/(AL²) = 92.155 MPa reduced for web shear (A_v = 2bt), 91.945 MPa.",
+          "inputs": {
+            "shape": "rhs",
+            "depth": "100 mm",
+            "flange_width": "100 mm",
+            "thickness": "2 mm",
+            "loading": "compression",
+            "member_length": "6 m"
+          },
+          "expect": {
+            "warnings": [
+              "distortional_not_distinct"
+            ],
+            "results": {
+              "local_stress": {
+                "value": 315.862,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "local_half_wavelength": {
+                "value": 98.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "global_stress": {
+                "value": 92.0338,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "local_force": {
+                "value": 247.636,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "global_force": {
+                "value": 72.1545,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 784.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "second_moment": {
+                "value": 1254920.0,
+                "unit": "mm**4",
                 "rel_tol": 1e-05
               }
             }
@@ -27634,7 +29207,7 @@
           "description": "Highest tension along the path with the whole string in the hole.",
           "unit": "kN",
           "symbol": "T_max",
-          "symbol_latex": "T_{\\max}"
+          "symbol_latex": "T_{max}"
         },
         {
           "name": "exit_tension",
@@ -27662,7 +29235,7 @@
           "description": "E·D/(2·R) in the tightest curve; 0 for a straight path.",
           "unit": "MPa",
           "symbol": "σ_b",
-          "symbol_latex": "\\sigma_{b}"
+          "symbol_latex": "\\sigma_b"
         },
         {
           "name": "combined_stress",
@@ -40223,7 +41796,7 @@
           "description": "Stress in the most loaded bolt.",
           "unit": "MPa",
           "symbol": "σ_b",
-          "symbol_latex": "\\sigma_{b}"
+          "symbol_latex": "\\sigma_b"
         },
         {
           "name": "bolt_force",
@@ -41751,7 +43324,7 @@
           "description": "Largest tail load over the lift.",
           "unit": "kN",
           "symbol": "T_max",
-          "symbol_latex": "T_{\\max}"
+          "symbol_latex": "T_{max}"
         },
         {
           "name": "max_tail_load_angle",

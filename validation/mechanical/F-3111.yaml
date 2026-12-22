@@ -1,0 +1,112 @@
+calculation: mechanical/F-3111
+cases:
+- id: F-3111-V1
+  title: Bore 125, groove 137, ring 12 mm wide at 160 bar
+  kind: hand_calculation
+  source: 'Force 196.34954 kN: ring 41.66667, contact 79.51654, barrel 36.59786, land 32.58603 MPa.'
+  inputs:
+    bore_diameter: 125 mm
+    barrel_outer_diameter: 160 mm
+    groove_diameter: 137 mm
+    ring_width: 12 mm
+    land_width: 14 mm
+    pressure: 160 bar
+    barrel_yield: 355 MPa
+    ring_yield: 600 MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 196.349541
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_shear:
+        value: 41.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      groove_bearing:
+        value: 79.5165394
+        unit: MPa
+        rel_tol: 1.0e-06
+      barrel_stress:
+        value: 36.5978627
+        unit: MPa
+        rel_tol: 1.0e-06
+      land_shear:
+        value: 32.5860271
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_safety:
+        value: 8.31384388
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_safety:
+        value: 4.46448
+        unit: '1'
+        rel_tol: 1.0e-06
+      barrel_safety:
+        value: 9.70002
+        unit: '1'
+        rel_tol: 1.0e-06
+      land_safety:
+        value: 6.2897924
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_safety:
+        value: 4.46448
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3111-V2
+  title: Same joint at 800 bar
+  kind: hand_calculation
+  source: All stresses grow five times; the contact reaches 397.5827 MPa, above 355 MPa. Flagged.
+  inputs:
+    bore_diameter: 125 mm
+    barrel_outer_diameter: 160 mm
+    groove_diameter: 137 mm
+    ring_width: 12 mm
+    land_width: 14 mm
+    pressure: 800 bar
+    barrel_yield: 355 MPa
+  expect:
+    warnings:
+    - joint_yields
+    results:
+      groove_bearing:
+        value: 397.582697
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_safety:
+        value: 0.892896
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3111-B1
+  title: Contact exactly at the yield strength
+  kind: boundary
+  source: The pressure that brings 355 MPa into the groove gives a safety of one there.
+  inputs:
+    bore_diameter: 125 mm
+    barrel_outer_diameter: 160 mm
+    groove_diameter: 137 mm
+    ring_width: 12 mm
+    land_width: 14 mm
+    pressure: 714.3168 bar
+    barrel_yield: 355 MPa
+  expect:
+    results:
+      bearing_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3111-R1
+  title: Groove wider than the barrel
+  kind: reject
+  source: The groove would cut the barrel through.
+  inputs:
+    bore_diameter: 125 mm
+    barrel_outer_diameter: 160 mm
+    groove_diameter: 165 mm
+    ring_width: 12 mm
+    land_width: 14 mm
+    pressure: 160 bar
+  expect_error: out_of_scope

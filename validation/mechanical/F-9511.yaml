@@ -1,0 +1,96 @@
+calculation: mechanical/F-9511
+cases:
+- id: F-9511-V1
+  title: 50 mL at 0.7 bar vacuum, blown off with 4 bar, C = 0.4
+  kind: hand_calculation
+  source: 'The atmosphere is less than 0.3 of the supply, so the flow stays choked: 0.05 x 0.7/(0.4 x 5.01325) = 0.01745375
+    s. From the atmosphere alone the same integral gives 0.1363004 s.'
+  inputs:
+    gripper_volume: 0.05 L
+    vacuum: 0.7 bar
+    supply_pressure: 4 bar
+    sonic_conductance: 0.4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    wanted_time: 5 ms
+  expect:
+    no_warnings: true
+    results:
+      release_time:
+        value: 0.0174537476
+        unit: s
+        rel_tol: 1.0e-06
+      venting_time:
+        value: 0.136300432
+        unit: s
+        rel_tol: 1.0e-05
+      time_saved:
+        value: 0.118846684
+        unit: s
+        rel_tol: 1.0e-05
+      air_used:
+        value: 0.035
+        unit: L
+        rel_tol: 1.0e-06
+      needed_conductance:
+        value: 1.39629981
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+- id: F-9511-V2
+  title: 200 mL down to 0.05 bar with 0.5 bar only
+  kind: hand_calculation
+  source: 'Partly choked, partly not: numerical integration gives 0.2510914 s.'
+  inputs:
+    gripper_volume: 0.2 L
+    vacuum: 0.6 bar
+    remaining_vacuum: 0.05 bar
+    supply_pressure: 0.5 bar
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.25
+    air_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      release_time:
+        value: 0.251091423
+        unit: s
+        rel_tol: 1.0e-05
+      air_used:
+        value: 0.106371433
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9511-B1
+  title: Valve that only opens to the atmosphere
+  kind: boundary
+  source: Without compressed air both times are the same.
+  inputs:
+    gripper_volume: 0.05 L
+    vacuum: 0.7 bar
+    supply_pressure: 0 bar
+    sonic_conductance: 0.4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect:
+    results:
+      release_time:
+        value: 0.136300432
+        unit: s
+        rel_tol: 1.0e-05
+      venting_time:
+        value: 0.136300432
+        unit: s
+        rel_tol: 1.0e-05
+      time_saved:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-09
+- id: F-9511-R1
+  title: Remaining vacuum above the first one
+  kind: reject
+  source: The vacuum can only fall.
+  inputs:
+    gripper_volume: 0.05 L
+    vacuum: 0.5 bar
+    remaining_vacuum: 0.6 bar
+    supply_pressure: 4 bar
+    sonic_conductance: 0.4 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect_error: out_of_scope

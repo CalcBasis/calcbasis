@@ -1,0 +1,114 @@
+calculation: mechanical/F-4409
+cases:
+- id: F-4409-V1
+  title: Opened by 0.02 mm against 40 bar
+  kind: hand_calculation
+  source: 'Four orifices, each with half of the pressure left: 2.8706562 L/min to the load, 10.6379617 L/min from the supply.
+    The load flow is zero at 96.551724 bar.'
+  inputs:
+    underlap: 0.05 mm
+    area_gradient: 25 mm
+    supply_pressure: 140 bar
+    density: 870 kg/m**3
+    spool_position: 0.02 mm
+    load_pressure: 40 bar
+  expect:
+    no_warnings: true
+    results:
+      load_flow:
+        value: 2.87065623
+        unit: L/min
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 10.6379617
+        unit: L/min
+        rel_tol: 1.0e-06
+      blocked_pressure:
+        value: 96.5517241
+        unit: bar
+        rel_tol: 1.0e-06
+      centre_flow:
+        value: 11.4168659
+        unit: L/min
+        rel_tol: 1.0e-06
+      centre_loss:
+        value: 2.66393538
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4409-V2
+  title: Coefficients in the centre
+  kind: hand_calculation
+  source: 'Small steps around the centre: 228.33732 L/min per mm, 0.0407745 L/min per bar, and their ratio.'
+  inputs:
+    underlap: 0.05 mm
+    area_gradient: 25 mm
+    supply_pressure: 140 bar
+    density: 870 kg/m**3
+    spool_position: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      load_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      flow_gain:
+        value: 228.337319
+        unit: L/min/mm
+        rel_tol: 1.0e-06
+      flow_pressure_coefficient:
+        value: 0.0407745212
+        unit: L/min/bar
+        rel_tol: 1.0e-06
+      pressure_gain:
+        value: 5600.0
+        unit: bar/mm
+        rel_tol: 1.0e-06
+- id: F-4409-B1
+  title: At the end of the underlap
+  kind: boundary
+  source: 'Two edges just close: the load takes all the flow, and with closed ports it sees the full pressure.'
+  inputs:
+    underlap: 0.05 mm
+    area_gradient: 25 mm
+    supply_pressure: 140 bar
+    density: 870 kg/m**3
+    spool_position: 0.05 mm
+    load_pressure: 0 bar
+  expect:
+    results:
+      load_flow:
+        value: 11.4168659
+        unit: L/min
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 11.4168659
+        unit: L/min
+        rel_tol: 1.0e-06
+      blocked_pressure:
+        value: 140.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4409-R1
+  title: Beyond the underlap
+  kind: reject
+  source: At 0.08 mm only two edges are open.
+  inputs:
+    underlap: 0.05 mm
+    area_gradient: 25 mm
+    supply_pressure: 140 bar
+    density: 870 kg/m**3
+    spool_position: 0.08 mm
+  expect_error: out_of_scope
+- id: F-4409-R2
+  title: Load above the supply
+  kind: reject
+  source: 150 bar at the load with 140 bar supply.
+  inputs:
+    underlap: 0.05 mm
+    area_gradient: 25 mm
+    supply_pressure: 140 bar
+    density: 870 kg/m**3
+    spool_position: 0.02 mm
+    load_pressure: 150 bar
+  expect_error: out_of_scope

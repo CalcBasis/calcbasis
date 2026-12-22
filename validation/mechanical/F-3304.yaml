@@ -1,0 +1,131 @@
+calculation: mechanical/F-3304
+cases:
+- id: F-3304-V1
+  title: 800 kg at 0.4 m/s into a 30 mm cushion with a 5 mm orifice
+  kind: hand_calculation
+  source: 'm·v·dv/dx = F - p·A solved in 4000 steps along the cushion: 45.13251 bar at the start, 0.3510180 m/s after 10
+    mm, 0.3438660 m/s and 33.354010 bar at the end.'
+  inputs:
+    mass: 800 kg
+    entry_speed: 0.4 m/s
+    cushion_area: 30 cm**2
+    cushion_length: 30 mm
+    orifice_diameter: 5 mm
+    driving_force: 10 kN
+    position: 10 mm
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      peak_pressure:
+        value: 4513250.8
+        unit: Pa
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 0.34386604
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 3335401.04
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_at_position:
+        value: 0.351017973
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_at_position:
+        value: 3475587.23
+        unit: Pa
+        rel_tol: 1.0e-06
+      peak_deceleration:
+        value: 4.42469052
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      end_energy:
+        value: 47.2975414
+        unit: J
+        rel_tol: 1.0e-06
+      entry_flow:
+        value: 72.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-3304-V2
+  title: Orifice for 150 bar, free mass
+  kind: hand_calculation
+  source: Trying diameters gives 3.703135 mm; solved along the cushion, 0.0000105 m/s are left.
+  inputs:
+    mass: 800 kg
+    entry_speed: 0.4 m/s
+    cushion_area: 30 cm**2
+    cushion_length: 30 mm
+    allowed_pressure: 150 bar
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      used_orifice:
+        value: 3.7031351
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 150.0
+        unit: bar
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 1.05101854e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+      creep_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      energy_share_left:
+        value: 6.90399984e-10
+        unit: '1'
+        rel_tol: 1.0e-06
+      braking_length:
+        value: 2.84444444
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3304-B1
+  title: Point at the end of the cushion
+  kind: boundary
+  source: At the last millimetre the curve gives the end speed.
+  inputs:
+    mass: 800 kg
+    entry_speed: 0.4 m/s
+    cushion_area: 30 cm**2
+    cushion_length: 30 mm
+    allowed_pressure: 150 bar
+    position: 30 mm
+    density: 870 kg/m**3
+  expect:
+    results:
+      speed_at_position:
+        value: 1.05101854e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3304-R1
+  title: Orifice too large
+  kind: reject
+  source: The push keeps the mass moving faster than it arrives.
+  inputs:
+    mass: 800 kg
+    entry_speed: 0.4 m/s
+    cushion_area: 30 cm**2
+    cushion_length: 30 mm
+    orifice_diameter: 20 mm
+    driving_force: 50 kN
+    density: 870 kg/m**3
+  expect_error: out_of_scope
+- id: F-3304-R2
+  title: No orifice and no pressure
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    mass: 800 kg
+    entry_speed: 0.4 m/s
+    cushion_area: 30 cm**2
+    cushion_length: 30 mm
+    density: 870 kg/m**3
+  expect_error: missing_input

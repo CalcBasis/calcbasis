@@ -1,0 +1,108 @@
+calculation: mechanical/F-3115
+cases:
+- id: F-3115-V1
+  title: 200 kN on two trunnions of 60 mm
+  kind: hand_calculation
+  source: '100 kN each, 21 mm from the shoulder: 2100 N·m and 99.029742 MPa of bending; shear 47.157020 MPa in the middle;
+    100 kN on 60 x 40 mm.'
+  inputs:
+    cylinder_force: 200 kN
+    trunnion_diameter: 60 mm
+    bearing_width: 40 mm
+    gap: 1 mm
+    allowable_stress: 120 MPa
+    allowable_bearing: 60 MPa
+  expect:
+    no_warnings: true
+    results:
+      trunnion_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 2100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 99.0297424
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 47.1570202
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 41.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.825247853
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 56.2789585
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3115-V2
+  title: Bore 125 at 250 bar on trunnions of 50 mm
+  kind: hand_calculation
+  source: 306.79616 kN, half on each trunnion, 15 mm from the shoulder. Too much for 90 MPa and 80 MPa; flagged twice.
+  inputs:
+    pressure: 250 bar
+    bore_diameter: 125 mm
+    trunnion_diameter: 50 mm
+    bearing_width: 30 mm
+    allowable_stress: 90 MPa
+    allowable_bearing: 80 MPa
+  expect:
+    warnings:
+    - trunnion_overloaded
+    - bearing_overloaded
+    results:
+      bending_stress:
+        value: 187.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 102.265386
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-3115-B1
+  title: 'Very narrow bearing: shear decides'
+  kind: boundary
+  source: With a 2 mm bearing there is almost no bending; √3 times the shear stress reaches 100 MPa at 38.34332 mm.
+  inputs:
+    cylinder_force: 100 kN
+    trunnion_diameter: 38.3433225972 mm
+    bearing_width: 2 mm
+    allowable_stress: 100 MPa
+  expect:
+    results:
+      needed_diameter:
+        value: 38.3433226
+        unit: mm
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3115-R1
+  title: Pressure without a bore
+  kind: reject
+  source: The bore is missing.
+  inputs:
+    pressure: 250 bar
+    trunnion_diameter: 50 mm
+    bearing_width: 30 mm
+  expect_error: missing_input
+- id: F-3115-R2
+  title: Force and pressure
+  kind: reject
+  source: Only one of them.
+  inputs:
+    cylinder_force: 100 kN
+    pressure: 250 bar
+    bore_diameter: 125 mm
+    trunnion_diameter: 50 mm
+    bearing_width: 30 mm
+  expect_error: invalid_value

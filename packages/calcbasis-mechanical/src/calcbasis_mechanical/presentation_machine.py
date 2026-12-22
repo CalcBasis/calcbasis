@@ -71,6 +71,12 @@ MACHINE_GROUPS = {
         "description": "Sprocket dimensions, chain length and centre distance, forces and shaft load, breaking "
         "safety, polygon effect and the sag of the slack span.",
     },
+    "springs": {
+        "name": "Springs",
+        "name_zh": "弹簧",
+        "description": "Rate, stress, lengths, buckling and vibration of compression springs, extension springs with their "
+        "hooks, torsion springs and torsion bars, and springs that work together.",
+    },
     "machine-fatigue": {
         "name": "Strength and fatigue of machine parts",
         "name_zh": "机械零件强度与疲劳",
@@ -129,6 +135,19 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ΔD_e": r"\Delta D_e",
+    "λ_ν": r"\lambda_{\nu}",
+    "ψ_0": r"\psi_0",
+    "ε": r"\varepsilon",
+    "D_iφ": r"D_{i\varphi}",
+    "D_eφ": r"D_{e\varphi}",
+    "τ_ka": r"\tau_{ka}",
+    "τ_ki": r"\tau_{ki}",
+    "τ_kh": r"\tau_{kh}",
+    "τ_kmax": r"\tau_{kmax}",
+    "L_K0": r"L_{K0}",
+    "d_max": r"d_{max}",
+    "φ": r"\varphi",
     "f_1−": r"f_{1-}",
     "f_1+": r"f_{1+}",
     "f_2−": r"f_{2-}",
@@ -1538,6 +1557,293 @@ MACHINE = {
             r"w = +1 \text{ if } T_s (n_s - n_c) > 0, \text{ otherwise } w = -1",
             r"\psi = \frac{|T_s (n_s - n_c)|}{\sum_{T n > 0} T n}",
             r"\eta = -\frac{\sum_{T n < 0} T n}{\sum_{T n > 0} T n}, \quad P_v = P (1 - \eta)",
+        ],
+    },
+    "mechanical/M-5009": {
+        "group": "springs",
+        "slug": "m-5009-springs-series-parallel",
+        "featured_case": "M-5009-V1",
+        "guidance": (
+            "Use this when several springs work together. Side by side they share the force and the set gets "
+            "stiffer; in a row each carries the full force and the set gets softer. Take the single rates "
+            "from mechanical/M-5101. For two springs one inside the other use mechanical/M-5114."
+        ),
+        "formulas_latex": [
+            r"R = \sum N_i R_i, \quad F_i = R_i s \quad \text{(parallel)}",
+            r"\frac{1}{R} = \sum \frac{N_i}{R_i}, \quad s_i = \frac{F}{R_i} \quad \text{(series)}",
+            r"s = \frac{F}{R}, \quad W = \frac{F s}{2}",
+        ],
+    },
+    "mechanical/M-5101": {
+        "group": "springs",
+        "slug": "m-5101-compression-spring-rate",
+        "featured_case": "M-5101-P1",
+        "guidance": (
+            "Start here with a given compression spring. Wire, mean coil diameter and active coils give the "
+            "rate and the stress. Use the stress without correction for a load that rarely changes and the "
+            "corrected one for a moving load. Add free length and solid length to see what happens when the "
+            "coils touch. For a new spring begin with mechanical/M-5102."
+        ),
+        "formulas_latex": [
+            r"R = \frac{G d^4}{8 D^3 n}, \quad F = R s",
+            r"\tau = \frac{8 D F}{\pi d^3}",
+            r"w = \frac{D}{d}, \quad k = \frac{4 w - 1}{4 w - 4} + \frac{0.615}{w}, \quad \tau_k = k \tau",
+            r"s_h = \frac{F - F_1}{R}, \quad \tau_{kh} = \frac{8 k D (F - F_1)}{\pi d^3}",
+            r"F_c = R (L_0 - L_c), \quad \tau_c = \frac{8 D F_c}{\pi d^3} \le 0.56 R_m",
+            r"W = \frac{F s}{2}",
+        ],
+    },
+    "mechanical/M-5102": {
+        "group": "springs",
+        "slug": "m-5102-compression-spring-design",
+        "featured_case": "M-5102-P1",
+        "guidance": (
+            "Use this for a new spring: give the force, the deflection, the room for the coil and the "
+            "allowable stress. It returns the wire and the number of coils. Choose the next standard wire, "
+            "enter it and run again. Then set the lengths with mechanical/M-5103 and check buckling with "
+            "mechanical/M-5104."
+        ),
+        "formulas_latex": [
+            r"d_{req} = \sqrt[3]{\frac{8 F D k}{\pi \tau_{zul}}}, \quad D = D_e - d \text{ or } D = D_i + d",
+            r"k = 1 \text{ (resting load) or } k = \frac{4 w - 1}{4 w - 4} + \frac{0.615}{w} \text{ (moving load)}",
+            r"R = \frac{F}{s}, \quad n = \frac{G d^4}{8 D^3 R}",
+            r"\tau = \frac{8 D F k}{\pi d^3}, \quad w = \frac{D}{d}",
+        ],
+    },
+    "mechanical/M-5103": {
+        "group": "springs",
+        "slug": "m-5103-spring-solid-length",
+        "featured_case": "M-5103-P1",
+        "guidance": (
+            "Use this after wire and coils are fixed. It gives the length at which the coils touch, the gap "
+            "that has to stay open and the free length to order. Give the deflection you need, or a free "
+            "length to see how much of it can be used. A moving spring needs larger gaps."
+        ),
+        "formulas_latex": [
+            r"n_t = n + 2, \quad L_c = n_t d_{max} \text{ (ground) or } (n_t + 1.5) d_{max} \quad \text{(cold)}",
+            r"n_t = n + 1.5, \quad L_c = (n_t - 0.3) d_{max} \text{ or } (n_t - 0.4) d_{max} \quad \text{(hot)}",
+            r"S_a = \left( 0.0015 \frac{D^2}{d} + 0.1 d \right) n \quad \text{(cold; moving: 1.5 times)}",
+            r"S_a = 0.02 (D + d) n \quad \text{(hot; moving: 2 times)}",
+            r"L_n = L_c + S_a, \quad L_0 = L_n + s_n, \quad s_c = L_0 - L_c",
+            r"m = \frac{L_0 - d}{n} \text{ (ground) or } m = \frac{L_0 - 2.5 d}{n} \text{ (unground)}",
+            r"\Delta D_e = \frac{0.1 (m^2 - 0.8 m d - 0.2 d^2)}{D}",
+        ],
+    },
+    "mechanical/M-5104": {
+        "group": "springs",
+        "slug": "m-5104-compression-spring-buckling",
+        "featured_case": "M-5104-X1",
+        "guidance": (
+            "Use this when a spring is more than about 2.5 times as long as its coil is wide. It gives the "
+            "deflection at which the spring bends out sideways. If your deflection is larger, guide the "
+            "spring on a pin or in a sleeve, or split it into two. The seats matter a lot, so choose them "
+            "with care."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{L_0}{D}, \quad \lambda_{\nu} = \nu \lambda, \quad \gamma = \frac{G}{E}",
+            r"s_K = \frac{0.5 L_0}{1 - \gamma} \left[ 1 - \sqrt{1 - \frac{1 - \gamma}{0.5 + \gamma} \left( \frac{\pi}{\lambda_{\nu}} \right)^2} \right]",
+            r"\lambda_s = \pi \sqrt{\frac{1 - \gamma}{0.5 + \gamma}}, \quad L_s = \frac{\lambda_s D}{\nu}",
+            r"\nu = 2 \text{ (fixed and free)}, \quad \nu = 1 \text{ (both pivoted, or fixed and sliding)}",
+            r"\nu = 0.7 \text{ (fixed and pivoted)}, \quad \nu = 0.5 \text{ (both fixed)}",
+        ],
+    },
+    "mechanical/M-5107": {
+        "group": "springs",
+        "slug": "m-5107-spring-natural-frequency",
+        "featured_case": "M-5107-X1",
+        "guidance": (
+            "Use this for valve springs, vibrating screens and other springs that work fast. The coils "
+            "themselves can swing between the seats. Keep the natural frequency far above the working "
+            "frequency, also for cams with their many harmonics. A short spring with few coils and a small "
+            "diameter has a high frequency."
+        ),
+        "formulas_latex": [
+            r"f_e = \frac{d}{2 \pi n D^2} \sqrt{\frac{G}{2 \rho}}, \quad f_2 = 2 f_e \quad \text{(both ends held)}",
+            r"f_e = \frac{d}{4 \pi n D^2} \sqrt{\frac{G}{2 \rho}}, \quad f_2 = 3 f_e \quad \text{(one end free)}",
+            r"m_f = \frac{\rho \pi^2 d^2 D n}{4}, \quad r = \frac{f_e}{f_a}",
+        ],
+    },
+    "mechanical/M-5108": {
+        "group": "springs",
+        "slug": "m-5108-spring-side-load",
+        "featured_case": "M-5108-X1",
+        "guidance": (
+            "Use this when the upper seat moves sideways, as with vibration mounts and vehicle springs. The "
+            "side rate falls as the spring is pressed and reaches zero when it buckles. Watch the seat "
+            "utilization: above 100 % the end coils lift off on one side."
+        ),
+        "formulas_latex": [
+            r"\xi = \frac{s}{L_0}, \quad \lambda = \frac{L_0}{D}, \quad B = \frac{1}{2} + \frac{G}{E}, \quad A = \frac{G}{E} + \frac{1 - \xi}{\xi}",
+            r"\eta = \frac{R_Q}{R} = \xi \left[ \xi - 1 + \frac{1}{\lambda} \sqrt{\frac{A}{B}} \tan \left( \lambda \xi \sqrt{A B} \right) \right]^{-1}",
+            r"s_Q = \frac{F_Q}{R_Q}, \quad L = L_0 - s",
+            r"\tau_{max} = \frac{8}{\pi d^3} [F (D + s_Q) + F_Q (L - d)], \quad \tau_{kmax} = k \tau_{max}",
+            r"U_s = \frac{F_Q L}{F (D - s_Q)} \le 1",
+        ],
+    },
+    "mechanical/M-5109": {
+        "group": "springs",
+        "slug": "m-5109-spring-impact-stress",
+        "featured_case": "M-5109-V1",
+        "guidance": (
+            "Use this when one end of a spring is struck or let go suddenly. A wave of shear stress then runs "
+            "along the wire, and its height depends only on the speed and the material. A stronger spring "
+            "does not help. Add the stress that the spring already has before the blow."
+        ),
+        "formulas_latex": [
+            r"\tau_{st} = v \sqrt{2 \rho G}",
+            r"\tau = \tau_1 + \tau_{st}",
+            r"v_{max} = \frac{\tau_{zul} - \tau_1}{\sqrt{2 \rho G}}",
+        ],
+    },
+    "mechanical/M-5112": {
+        "group": "springs",
+        "slug": "m-5112-rectangular-wire-spring",
+        "featured_case": "M-5112-X1",
+        "guidance": (
+            "Use this for die springs and other springs of square or flat wire, which give more force in the "
+            "same room. The rate and the solid length are complete. For the real stress at the inside of the "
+            "coil read the coefficient ψ from the diagram of the standard and enter it; without it you only "
+            "get the stress of a straight bar."
+        ),
+        "formulas_latex": [
+            r"R = \frac{b^2 h^2 G}{\varepsilon D^3 n}, \quad \varepsilon = \frac{\pi b^2 h^2}{4 J}",
+            r"\tau_0 = \frac{F D}{2 W_t}, \quad \psi_0 = \frac{b h \sqrt{b h}}{2 W_t}",
+            r"\tau = \frac{\psi D F}{b h \sqrt{b h}}",
+            r"L_c = (n + 2) h, \quad w = \frac{D}{b}",
+        ],
+    },
+    "mechanical/M-5114": {
+        "group": "springs",
+        "slug": "m-5114-nested-springs",
+        "featured_case": "M-5114-X1",
+        "guidance": (
+            "Use this to get more force into the same room with a second spring inside the first. If the "
+            "inner spring is shorter, the set starts soft and gets stiffer. Check that both springs reach "
+            "about the same stress and that the play between the coils is enough. Wind them in opposite "
+            "directions."
+        ),
+        "formulas_latex": [
+            r"R_a = \frac{G d_a^4}{8 D_a^3 n_a}, \quad R_i = \frac{G d_i^4}{8 D_i^3 n_i}, \quad R = R_a + R_i",
+            r"F = R_a s \text{ for } s \le g, \quad F = R_a s + R_i (s - g) \text{ for } s > g",
+            r"\tau_a = \frac{8 D_a F_a}{\pi d_a^3}, \quad \tau_i = \frac{8 D_i F_i}{\pi d_i^3}",
+            r"\tau_{ka} = k_a \tau_a, \quad \tau_{ki} = k_i \tau_i",
+            r"c = \frac{D_a - d_a - D_i - d_i}{2}",
+        ],
+    },
+    "mechanical/M-5116": {
+        "group": "springs",
+        "slug": "m-5116-spring-wire-length",
+        "featured_case": "M-5116-X1",
+        "guidance": (
+            "Use this to order wire or to estimate weight and cost. It works for compression, extension and "
+            "torsion springs: enter closed end coils separately, and add hooks or arms as extra length. Give "
+            "a quantity to get the wire for the whole lot."
+        ),
+        "formulas_latex": [
+            r"l_1 = \sqrt{(\pi D)^2 + p^2}, \quad \tan \alpha = \frac{p}{\pi D}",
+            r"l = n l_1 + n_e \sqrt{(\pi D)^2 + d^2} + l_x",
+            r"m = \frac{\rho \pi d^2}{4} l",
+            r"l_N = N l, \quad m_N = N m",
+        ],
+    },
+    "mechanical/M-5201": {
+        "group": "springs",
+        "slug": "m-5201-extension-spring-rate",
+        "featured_case": "M-5201-X1",
+        "guidance": (
+            "Start here with a given extension spring. Many of them are wound with initial tension, so that "
+            "nothing moves until the force is larger than F_0. Forget it and the calculated stretch is too "
+            "large. Then check the hooks with mechanical/M-5202, because they usually break first."
+        ),
+        "formulas_latex": [
+            r"R = \frac{G d^4}{8 D^3 n}, \quad F = F_0 + R s",
+            r"\tau = \frac{8 D F}{\pi d^3}, \quad \tau_0 = \frac{8 D F_0}{\pi d^3}",
+            r"w = \frac{D}{d}, \quad k = \frac{4 w + 2}{4 w - 3}, \quad \tau_k = k \tau",
+            r"L_K = (n + 1) d, \quad W = \frac{(F + F_0) s}{2}",
+        ],
+    },
+    "mechanical/M-5202": {
+        "group": "springs",
+        "slug": "m-5202-extension-spring-hook",
+        "featured_case": "M-5202-X1",
+        "guidance": (
+            "Use this for the weak point of an extension spring. The loop is bent at its back and twisted "
+            "where it leaves the coils. A smaller loop lowers the first stress and a larger bend the second "
+            "one. For a loop that sits beside the axis enter the real distance between force and wire."
+        ),
+        "formulas_latex": [
+            r"\sigma_A = \sigma_b + \sigma_t, \quad \sigma_b = q \frac{32 F r_h}{\pi d^3}, \quad \sigma_t = \frac{4 F}{\pi d^2}",
+            r"q = \frac{(r_n - r_i) d}{8 (r_h - r_n) r_i}, \quad r_i = r_h - \frac{d}{2}, \quad r_n = \frac{r_h + \sqrt{r_h^2 - d^2/4}}{2}",
+            r"\tau_B = k_B \frac{8 D F}{\pi d^3}",
+            r"w_B = \frac{2 r_t}{d}, \quad k_B = \frac{4 w_B - 1}{4 w_B - 4} + \frac{0.615}{w_B}",
+        ],
+    },
+    "mechanical/M-5203": {
+        "group": "springs",
+        "slug": "m-5203-extension-spring-length",
+        "featured_case": "M-5203-X1",
+        "guidance": (
+            "Use this to lay out an extension spring for a given length and one working point. The hooks take "
+            "part of the length and the coils fill the rest. The initial tension follows from the force you "
+            "want. If the calculation refuses because the spring is too stiff, use more coils or a larger "
+            "coil."
+        ),
+        "formulas_latex": [
+            r"L_K = L_0 - 2 L_H = (n + 1) d",
+            r"R = \frac{G d^4}{8 D^3 n}",
+            r"F_0 = F_1 - R s_1, \quad s_2 = \frac{F_2 - F_0}{R}",
+            r"\tau_0 = \frac{8 D F_0}{\pi d^3}, \quad \tau_1 = \frac{8 D F_1}{\pi d^3}, \quad \tau_2 = \frac{8 D F_2}{\pi d^3}",
+            r"L_1 = L_0 + s_1, \quad L_2 = L_0 + s_2",
+        ],
+    },
+    "mechanical/M-5301": {
+        "group": "springs",
+        "slug": "m-5301-torsion-spring-rate",
+        "featured_case": "M-5301-X1",
+        "guidance": (
+            "Start here with a torsion spring. The wire is bent, not twisted, so compare with an allowable "
+            "bending stress. Add the arms if they are long and free, since they bend too. Load the spring "
+            "only in the winding direction. The coils get narrower; check the pin with mechanical/M-5302."
+        ),
+        "formulas_latex": [
+            r"M = R_{\varphi} \varphi, \quad R_{\varphi} = \frac{E \pi d^4}{64 \left( \pi D n + \frac{l_1 + l_2}{3} \right)}",
+            r"\sigma = \frac{32 M}{\pi d^3}, \quad \sigma_q = q \sigma",
+            r"q = \frac{(r_n - r_i) d}{8 (r - r_n) r_i}, \quad r = \frac{D}{2}, \quad r_i = r - \frac{d}{2}, \quad r_n = \frac{r + \sqrt{r^2 - d^2/4}}{2}",
+            r"W = \frac{M \varphi}{2}, \quad w = \frac{D}{d}",
+        ],
+    },
+    "mechanical/M-5302": {
+        "group": "springs",
+        "slug": "m-5302-torsion-spring-mandrel",
+        "featured_case": "M-5302-V1",
+        "guidance": (
+            "Use this to choose the pin inside a torsion spring. When the spring is wound up, the coils get "
+            "narrower and the body longer. If the coils grip the pin, the stress jumps and the spring breaks "
+            "early. It also gives the angle at which that happens."
+        ),
+        "formulas_latex": [
+            r"n_{\varphi} = n \pm \frac{\varphi}{360^\circ}, \quad D_{\varphi} = \frac{D n}{n_{\varphi}}, \quad \Delta D = D_{\varphi} - D",
+            r"D_{i\varphi} = D_{\varphi} - d, \quad D_{e\varphi} = D_{\varphi} + d",
+            r"L_{K0} = (n + 1) d + n a, \quad L_K = (n_{\varphi} + 1) d + n a",
+            r"S_d = D_{i\varphi} - D_d, \quad \varphi_d = 360^\circ n \left( \frac{D}{D_d + d} - 1 \right)",
+        ],
+    },
+    "mechanical/M-5306": {
+        "group": "springs",
+        "slug": "m-5306-torsion-bar-spring",
+        "featured_case": "M-5306-X1",
+        "guidance": (
+            "Use this for torsion bars and anti-roll bars. A round bar stores the most work for its mass; a "
+            "hollow one is lighter still but costs more, and flat bars can be stacked. Give the lever to get "
+            "the force and the rate at its end. Add the bending of the bar if there is no bearing beside the "
+            "lever."
+        ),
+        "formulas_latex": [
+            r"J = \frac{\pi (d^4 - d_i^4)}{32}, \quad W_t = \frac{2 J}{d} \quad \text{(round, hollow)}",
+            r"J,\ W_t \text{ from the Saint-Venant series} \quad \text{(rectangular)}",
+            r"R_{\varphi} = \frac{G J}{l}, \quad \varphi = \frac{M}{R_{\varphi}}, \quad \tau = \frac{M}{W_t}",
+            r"F = \frac{M}{a}, \quad R_a = \frac{R_{\varphi}}{a^2}",
+            r"W = \frac{M \varphi}{2}, \quad m = \rho A l, \quad e = \frac{W}{m}",
         ],
     },
     "mechanical/M-6001": {

@@ -1,0 +1,165 @@
+calculation: mechanical/M-5114
+cases:
+- id: M-5114-V1
+  title: Equal lengths
+  kind: hand_calculation
+  source: R_a = 32.197531, R_i = 15.163436 N/mm; the force splits in this ratio. Play (60 − 8 − 36 − 5)/2 = 5.5
+    mm.
+  inputs:
+    outer_wire:
+      value: 8
+      unit: mm
+    outer_coil:
+      value: 60
+      unit: mm
+    outer_coils: 6
+    inner_wire:
+      value: 5
+      unit: mm
+    inner_coil:
+      value: 36
+      unit: mm
+    inner_coils: 9
+    force:
+      value: 1500
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 31.6716506
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_force:
+        value: 1019.74895
+        unit: N
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 480.251052
+        unit: N
+        rel_tol: 1.0e-06
+      combined_rate:
+        value: 47.360967
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_play:
+        value: 5.5
+        unit: mm
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 32.0167368
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5114-X1
+  title: Inner spring 10 mm shorter
+  kind: cross_check
+  source: 'The broken line F(s) solved by halving for 2000 N: s = 45.4305412 mm, 1462.75125 N outside and 537.24875
+    N inside.'
+  inputs:
+    outer_wire:
+      value: 8
+      unit: mm
+    outer_coil:
+      value: 60
+      unit: mm
+    outer_coils: 6
+    inner_wire:
+      value: 5
+      unit: mm
+    inner_coil:
+      value: 36
+      unit: mm
+    inner_coils: 9
+    force:
+      value: 2000
+      unit: N
+    inner_shorter_by:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 45.4305412
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_force:
+        value: 1462.75125
+        unit: N
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 537.248749
+        unit: N
+        rel_tol: 1.0e-06
+      outer_stress:
+        value: 436.507673
+        unit: MPa
+        rel_tol: 1.0e-06
+      inner_corrected_stress:
+        value: 475.328364
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5114-B1
+  title: Inner spring just touched
+  kind: boundary
+  source: At 10 mm the outer spring still carries everything.
+  inputs:
+    outer_wire:
+      value: 8
+      unit: mm
+    outer_coil:
+      value: 60
+      unit: mm
+    outer_coils: 6
+    inner_wire:
+      value: 5
+      unit: mm
+    inner_coil:
+      value: 36
+      unit: mm
+    inner_coils: 9
+    deflection:
+      value: 10
+      unit: mm
+    inner_shorter_by:
+      value: 10
+      unit: mm
+  expect:
+    warnings:
+    - inner_idle
+    results:
+      total_force:
+        value: 321.975309
+        unit: N
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      inner_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-5114-R1
+  title: Inner spring too large
+  kind: reject
+  source: 50 + 5 mm do not fit into 60 − 8 mm.
+  inputs:
+    outer_wire:
+      value: 8
+      unit: mm
+    outer_coil:
+      value: 60
+      unit: mm
+    outer_coils: 6
+    inner_wire:
+      value: 5
+      unit: mm
+    inner_coil:
+      value: 50
+      unit: mm
+    inner_coils: 9
+    force:
+      value: 100
+      unit: N
+  expect_error: invalid_value

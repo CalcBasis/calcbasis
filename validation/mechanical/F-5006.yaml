@@ -1,0 +1,99 @@
+calculation: mechanical/F-5006
+cases:
+- id: F-5006-V1
+  title: Suction line of 32 mm with 1500 mm²/s
+  kind: hand_calculation
+  source: 'Speed profile added up over rings: 0.683869 bar for 40 L/min; 0.25 bar pass 14.622686 L/min; 548.3507 mm²/s would
+    be thin enough, or 41.15363 mm wide enough. Flagged.'
+  inputs:
+    flow: 40 L/min
+    bore: 32 mm
+    length: 2 m
+    density: 880 kg/m**3
+    kinematic_viscosity: 1500 mm**2/s
+    available_pressure: 0.25 bar
+  expect:
+    warnings:
+    - flow_not_reached
+    results:
+      pressure_drop:
+        value: 68386.8896
+        unit: Pa
+        rel_tol: 1.0e-06
+      possible_flow:
+        value: 14.6226858
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.365567145
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_viscosity:
+        value: 548.350718
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      smallest_bore:
+        value: 41.1536338
+        unit: mm
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 17.6838826
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5006-V2
+  title: Same line at 300 mm²/s
+  kind: hand_calculation
+  source: '0.1367738 bar: the full flow passes.'
+  inputs:
+    flow: 40 L/min
+    bore: 32 mm
+    length: 2 m
+    density: 880 kg/m**3
+    kinematic_viscosity: 300 mm**2/s
+    available_pressure: 0.25 bar
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 13677.3779
+        unit: Pa
+        rel_tol: 1.0e-06
+      possible_flow:
+        value: 40.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5006-B1
+  title: Thin oil
+  kind: boundary
+  source: 'At 5 mm²/s the Reynolds number is 5305.2: not laminar, flagged.'
+  inputs:
+    flow: 40 L/min
+    bore: 32 mm
+    length: 2 m
+    density: 880 kg/m**3
+    kinematic_viscosity: 5 mm**2/s
+    available_pressure: 0.25 bar
+  expect:
+    warnings:
+    - not_laminar
+    results:
+      reynolds_number:
+        value: 5305.16477
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5006-R1
+  title: No pressure to spend
+  kind: reject
+  source: Without a pressure drop nothing flows.
+  inputs:
+    flow: 40 L/min
+    bore: 32 mm
+    length: 2 m
+    density: 880 kg/m**3
+    kinematic_viscosity: 300 mm**2/s
+    available_pressure: 0 bar
+  expect_error: out_of_scope
