@@ -11510,6 +11510,574 @@
       ]
     },
     {
+      "id": "mechanical/G-5007",
+      "name": "Plate and column type buckling of a compressed plate panel (EN 1993-1-5 4.5)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reduction factor ρ_c of a compressed unstiffened or longitudinally stiffened plate by EN 1993-1-5 4.5: plate type ρ from λ̄_p (σ_cr,p given, from the orthotropic plate of Annex A.1 or the one-stiffener strut of A.2.2), column type χ_c from σ_cr,c with the increased imperfection factor α_e, and the interpolation (4.13).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plate",
+          "description": "unstiffened or longitudinally stiffened panel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "unstiffened",
+            "stiffened"
+          ]
+        },
+        {
+          "name": "plate_stress_method",
+          "description": "σ_cr,p: given, orthotropic (A.1, A.2, three or more stiffeners) or single_stiffener (A.2.2).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "given",
+            "orthotropic",
+            "single_stiffener"
+          ],
+          "default": {
+            "value": "given",
+            "reason": "from charts or an analysis"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "ν.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "length",
+          "description": "Panel length a (between transverse stiffeners).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "width",
+          "description": "Panel width b (h_w for a web).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "psi",
+          "description": "Stress ratio ψ = σ_2/σ_1 for ρ (4.2) and (A.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform compression",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "plate_critical_stress",
+          "description": "σ_cr,p, for the method given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_cr,p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{cr,p}"
+        },
+        {
+          "name": "stiffener_inertia_total",
+          "description": "A.1: I_sl of the whole stiffened plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_sl",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{sl}"
+        },
+        {
+          "name": "stiffener_area_total",
+          "description": "A.1: sum A_sl of the stiffener areas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sl",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{sl}"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "I_sl,1 of the stiffener column (stiffener and adjacent plate, figure A.1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_sl,1",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{sl,1}"
+        },
+        {
+          "name": "stiffener_area",
+          "description": "A_sl,1 of the stiffener column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sl,1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{sl,1}"
+        },
+        {
+          "name": "stiffener_position",
+          "description": "A.2.2: b_1 from the edge to the stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "stiffener_eccentricity",
+          "description": "e = max(e_1, e_2) (figure A.1), for α_e.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "stiffener_type",
+          "description": "closed (α = 0.34) or open (α = 0.49) stiffener section.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "closed"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "flat or angle stiffener"
+          }
+        },
+        {
+          "name": "edge_ratio",
+          "description": "b_c/b_sl,1, extrapolation from the stiffener to the compressed edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_c/b_sl,1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "stiffener at the compressed edge",
+            "unit": "1"
+          },
+          "symbol_latex": "b_c/b_{sl,1}"
+        },
+        {
+          "name": "plate_area_ratio",
+          "description": "β_A,c = A_c,eff,loc/A_c for (4.7).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_A,c,p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "subpanels fully effective",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{A,c}"
+        },
+        {
+          "name": "stiffener_area_ratio",
+          "description": "β_A,c = A_sl,1,eff/A_sl,1 for (4.11).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_A,c,sl",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "stiffener column fully effective",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{A,c,sl}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rho_c",
+          "description": "Final reduction factor ρ_c (4.13).",
+          "unit": "1",
+          "symbol": "ρ_c",
+          "symbol_latex": "\\rho_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plate_critical_stress",
+          "description": "σ_cr,p.",
+          "unit": "MPa",
+          "symbol": "σ_cr,p",
+          "symbol_latex": "\\sigma_{cr,p}"
+        },
+        {
+          "name": "column_critical_stress",
+          "description": "σ_cr,c (4.8) or (4.9).",
+          "unit": "MPa",
+          "symbol": "σ_cr,c",
+          "symbol_latex": "\\sigma_{cr,c}"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "λ̄_p (4.7).",
+          "unit": "1",
+          "symbol": "λ̄_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "rho",
+          "description": "Plate type ρ (4.2).",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "column_slenderness",
+          "description": "λ̄_c (4.10), (4.11).",
+          "unit": "1",
+          "symbol": "λ̄_c",
+          "symbol_latex": "\\bar{\\lambda}_c"
+        },
+        {
+          "name": "imperfection_factor",
+          "description": "α or α_e (4.12).",
+          "unit": "1",
+          "symbol": "α_e",
+          "symbol_latex": "\\alpha_e"
+        },
+        {
+          "name": "chi_c",
+          "description": "Column type χ_c.",
+          "unit": "1",
+          "symbol": "χ_c",
+          "symbol_latex": "\\chi_c"
+        },
+        {
+          "name": "xi",
+          "description": "ξ = σ_cr,p/σ_cr,c − 1, limited to 0 to 1.",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "buckling_coefficient",
+          "description": "k_σ,p (A.2).",
+          "unit": "1",
+          "symbol": "k_σ,p",
+          "symbol_latex": "k_{\\sigma,p}"
+        },
+        {
+          "name": "euler_stress",
+          "description": "σ_E (A.1).",
+          "unit": "MPa",
+          "symbol": "σ_E",
+          "symbol_latex": "\\sigma_E"
+        },
+        {
+          "name": "foundation_length",
+          "description": "a_c (A.4).",
+          "unit": "mm",
+          "symbol": "a_c",
+          "symbol_latex": "a_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄_p = √(β_A,c·f_y/σ_cr,p); ρ of (4.2)",
+          "latex": "\\bar{\\lambda}_p = \\sqrt{\\beta_{A,c} f_y/\\sigma_{cr,p}}, \\quad \\rho \\text{ of (4.2)}"
+        },
+        {
+          "text": "σ_cr,c = π²Et²/[12(1 − ν²)a²] (unstiffened)",
+          "latex": "\\sigma_{cr,c} = \\frac{\\pi^2 E t^2}{12(1 - \\nu^2) a^2} \\text{ (unstiffened)}"
+        },
+        {
+          "text": "σ_cr,c = π²E·I_sl,1/(A_sl,1·a²)·b_c/b_sl,1 (stiffened)",
+          "latex": "\\sigma_{cr,c} = \\frac{\\pi^2 E I_{sl,1}}{A_{sl,1} a^2} \\cdot \\frac{b_c}{b_{sl,1}} \\text{ (stiffened)}"
+        },
+        {
+          "text": "λ̄_c = √(β_A,c·f_y/σ_cr,c); α_e = α + 0.09/(i/e)",
+          "latex": "\\bar{\\lambda}_c = \\sqrt{\\beta_{A,c} f_y/\\sigma_{cr,c}}, \\quad \\alpha_e = \\alpha + \\frac{0.09}{i/e}"
+        },
+        {
+          "text": "ξ = σ_cr,p/σ_cr,c − 1, 0 ≤ ξ ≤ 1",
+          "latex": "\\xi = \\frac{\\sigma_{cr,p}}{\\sigma_{cr,c}} - 1, \\quad 0 \\le \\xi \\le 1"
+        },
+        {
+          "text": "ρ_c = (ρ − χ_c)·ξ(2 − ξ) + χ_c",
+          "latex": "\\rho_c = (\\rho - \\chi_c)\\,\\xi(2 - \\xi) + \\chi_c"
+        },
+        {
+          "text": "A.1: σ_cr,p = k_σ,p·σ_E, k_σ,p of (A.2)",
+          "latex": "\\text{A.1: } \\sigma_{cr,p} = k_{\\sigma,p} \\sigma_E"
+        },
+        {
+          "text": "A.2.2: σ_cr,p = σ_cr,sl of (A.4)·b_c/b_sl,1",
+          "latex": "\\text{A.2.2: } \\sigma_{cr,p} = \\sigma_{cr,sl} \\cdot b_c/b_{sl,1}"
+        }
+      ],
+      "assumptions": [
+        "The plate type ρ uses the internal element formula (4.2) with ψ of the panel at λ̄_p of (4.7).",
+        "With A.2.2, σ_cr,p is the strut stress σ_cr,sl of (A.4) (with the plate acting as elastic foundation), extrapolated to the compressed edge by b_c/b_sl,1 like σ_cr,c of (4.9).",
+        "A_c, A_c,eff,loc and A_sl,1,eff are worked out by the user; the effective area A_c,eff = ρ_c·A_c,eff,loc + Σb_edge,eff·t (4.5.1) is not formed here."
+      ],
+      "limitations": [
+        "Two stiffeners in the compression zone (A.2.1(7), A.2.2(2)) need three runs with the lumped stiffener.",
+        "Shear lag, transverse stiffeners and the stiffener torsional buckling check are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.5.1(5), (6); 4.5.2 (4.7); 4.5.3 (4.8) to (4.12); 4.5.4 (4.13); 4.4(2) (4.2); Annex A.1 (A.1), (A.2); A.2.2 (A.4)",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 21, 22, 40 to 43). λ̄_p = √(β_A,c·f_y/σ_cr,p) (4.7), ρ from 4.4(2); σ_cr,c = π²Et²/[12(1 − ν²)a²] (4.8) for unstiffened plates, σ_cr,sl = π²E·I_sl,1/(A_sl,1·a²) (4.9) and σ_cr,c = σ_cr,sl·b_c/b_sl,1 (NOTE) for stiffened plates; λ̄_c = √(f_y/σ_cr,c) (4.10) or √(β_A,c·f_y/σ_cr,c), β_A,c = A_sl,1,eff/A_sl,1 (4.11); χ_c by EN 1993-1-1 6.3.1.2 with α = 0.21 (unstiffened) or α_e = α + 0.09/(i/e), i = √(I_sl,1/A_sl,1), α = 0.34 closed and 0.49 open stiffeners (4.12); ρ_c = (ρ − χ_c)ξ(2 − ξ) + χ_c, ξ = σ_cr,p/σ_cr,c − 1, 0 ≤ ξ ≤ 1 (4.13). Annex A.1: σ_cr,p = k_σ,p·σ_E, σ_E = π²Et²/[12(1 − ν²)b²] (A.1), k_σ,p of (A.2) with ψ ≥ 0.5, γ = I_sl/I_p, I_p = bt³/10.92, δ = A_sl/A_p, α = a/b ≥ 0.5, for at least three equally spaced stiffeners. A.2.2: σ_cr,sl = 1.05E·√(I_sl,1·t³·b)/(A_sl,1·b_1·b_2) for a ≥ a_c, else π²E·I_sl,1/(A_sl,1·a²) + Et³ba²/[4π²(1 − ν²)A_sl,1·b_1²·b_2²], a_c = 4.33·(I_sl,1·b_1²·b_2²/(t³b))^¼ (A.4). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5009",
+        "mechanical/G-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "column-like plate buckling",
+        "stiffened plate rho c",
+        "EN 1993-1-5 4.5",
+        "longitudinal stiffener interpolation",
+        "欧标 加劲板 柱型屈曲",
+        "板型 柱型 插值 ρc"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5007-en-stiffened-plate-buckling",
+      "guidance": "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service.",
+      "updated": "2026-12-22T03:40:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f716bebb2e674c39",
+      "featured_case": "G-5007-V1",
+      "featured_cases": [
+        {
+          "id": "G-5007-V1",
+          "title": "Unstiffened short panel: interpolation between ρ and χ_c",
+          "kind": "hand_calculation",
+          "source": "σ_cr,p = 4σ_E = 303.68 MPa (entered); σ_cr,c = π²Et²/[12(1 − ν²)·300²] = 210.89; λ̄_p = 1.0812, ρ = 0.7367; λ̄_c = 1.2974, χ_c (α = 0.21) = 0.4718; ξ = 0.4400; ρ_c = 0.6536.",
+          "inputs": {
+            "plate": "unstiffened",
+            "yield_strength": "355 MPa",
+            "length": "300 mm",
+            "width": "500 mm",
+            "thickness": "10 mm",
+            "plate_critical_stress": "303.680135 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "rho_c": {
+                "value": 0.653622,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plate_critical_stress": {
+                "value": 303.68,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "column_critical_stress": {
+                "value": 210.889,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "plate_slenderness": {
+                "value": 1.0812,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rho": {
+                "value": 0.736702,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_slenderness": {
+                "value": 1.29744,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "imperfection_factor": {
+                "value": 0.21,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_c": {
+                "value": 0.471777,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "xi": {
+                "value": 0.44,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-5009",
       "name": "Reduced stress method for stiffened and unstiffened plates (EN 1993-1-5 section 10)",
       "version": "1.0.0",
@@ -13815,7 +14383,7 @@
       "group": "steel-composite",
       "slug": "g-7604-en-composite-column",
       "guidance": "Use this for a Eurocode 4 composite column (encased, partially encased or concrete filled tube) by the simplified method of 6.7.3: from the areas, second moments of area and materials it gives N_pl,Rd, λ̄, χ and the axial check, and with M_pl,Rd the second-order moment and the N-M check (6.45). It is part of the hosted service.",
-      "updated": "2026-12-22T03:16:28+00:00",
+      "updated": "2026-12-22T03:36:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37035,7 +37603,7 @@
           "description": "Type e: flange moment reduction factor.",
           "unit": "1",
           "symbol": "ξ",
-          "symbol_latex": "ξ"
+          "symbol_latex": "\\xi"
         },
         {
           "name": "flange_factor",
@@ -40280,7 +40848,7 @@
           "description": "Acoustic resonance parameter ψ_1 (in-line) or ψ_2 (staggered).",
           "unit": "1",
           "symbol": "ψ",
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         }
       ],
       "intermediates": [
