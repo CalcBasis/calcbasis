@@ -1263,6 +1263,30 @@ _PLANNED = (
         keywords=('sectorial coordinate warping constant', 'shear centre thin-walled open section', 'warping constant channel lipped section', 'sectorial static moment', '扇性坐标 扇性静矩', '翘曲常数 剪心 薄壁开口截面'),
         related=('mechanical/G-3309', 'mechanical/G-7006'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3505',
+        name='Warping torsion of a thin-walled open-section beam: twist, bimoment and stresses',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Non-uniform torsion of a single-span I, channel or Z beam with fork, fixed (warping prevented) or free ends under a concentrated torque at any point and/or a uniform distributed torque, solved exactly by Vlasov theory: the largest twist, bimoment, warping and St Venant torques, values at a chosen point, and the warping normal, warping shear and St Venant shear stresses from ω, S_ω and t.'
+        ),
+        methods=('Non-uniform torsion of thin-walled open sections (Vlasov), exact solution',),
+        keywords=('warping torsion bimoment', 'non-uniform torsion open section', 'torsion of I beam twist angle', 'warping normal stress', '约束扭转 双力矩', '翘曲正应力 扭转角'),
+        related=('mechanical/G-1216', 'mechanical/G-3309'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-4314',
+        name='Second-order elastic analysis and α_cr of a plane frame (matrix displacement method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Linear and second-order elastic analysis of a small rigid-jointed plane frame (up to 6 nodes and 6 members, node loads and downward member loads): the elastic critical load factor α_cr, the first- and second-order largest moments and sway, the moment amplification and the EN 1993-1-1 5.2.1 and 5.2.2 checks (α_cr ≥ 10, amplifier 1/(1 − 1/α_cr)).'
+        ),
+        methods=('Matrix displacement method with geometric stiffness; EN 1993-1-1 5.2',),
+        keywords=('second order frame analysis', 'alpha cr elastic critical load factor', 'P-delta frame stiffness matrix', 'frame buckling load factor', '二阶弹性分析 框架', '临界荷载系数 αcr'),
+        related=('mechanical/G-4301', 'mechanical/G-4302'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
