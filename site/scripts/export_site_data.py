@@ -2,10 +2,10 @@
 
 For every open-source calculation this lists its verification cases and runs the
 featured case through the engine, so the numbers on a calculation page are the
-engine's own. It also parses ERRATA.md and writes short-id redirects.
+engine's own. It also parses ERRATA.md and lists the short-id addresses that forward to each page.
 
 Run from the repository root:  uv run python site/scripts/export_site_data.py
-Output (not committed):         site/src/data/generated.json, site/public/_redirects
+Output (not committed):         site/src/data/generated.json, site/src/data/short-links.json
 """
 
 from __future__ import annotations
@@ -96,13 +96,16 @@ def main() -> int:
     closed_pages = {c["id"] for c in json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]}
 
     out: dict[str, dict] = {}
-    redirects: list[str] = []
+    # Short-id addresses (/calculations/mechanical/b-01/) forward to the slug page. They are
+    # written as small forwarding pages after the build (scripts/write-short-links.mjs), not as
+    # _redirects rules: Cloudflare static assets accept at most 2000 static redirect rules.
+    redirects: list[dict[str, str]] = []
     for calc in catalog["calculations"]:
         domain, short = calc["id"].split("/")
         short_slug = short.lower()
         has_page = calc["availability"] == "available" or calc["id"] in closed_pages
         if has_page and calc["slug"] != short_slug:
-            redirects.append(f"/calculations/{domain}/{short_slug}/ /calculations/{domain}/{calc['slug']}/ 301")
+            redirects.append({"from": f"/calculations/{domain}/{short_slug}/", "to": f"/calculations/{domain}/{calc['slug']}/"})
         if calc["availability"] != "available":
             continue
         mine = by_calc.get(calc["id"], [])
@@ -134,7 +137,10 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    (SITE / "public" / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
+    (SITE / "src" / "data" / "short-links.json").write_text(json.dumps(redirects, indent=1) + "\n", encoding="utf-8")
+    stale = SITE / "public" / "_redirects"
+    if stale.exists():
+        stale.unlink()
     print(f"site data: {len(out)} calculations, {len(redirects)} redirects")
     return 0
 
