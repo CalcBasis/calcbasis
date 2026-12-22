@@ -15,7 +15,10 @@ UG16 = Source(
     "or water service; 6 mm (1/4 in) for unfired steam boilers. The rule does not apply to the plates of "
     "plate exchangers, to the inner pipe of double-pipe exchangers or to exchanger tubes and pipes of NPS 6 and "
     "smaller. The code text was not read; the values are restated from memory, and the 1/16 in and 3/32 in "
-    "values agree with the description in the Hexagon CodeCalc help page on UG-16(b).",
+    "values agree with the description in the Hexagon CodeCalc help page on UG-16(b). On 2026-12-22 the 3/32 in "
+    "(2.5 mm) value and the exception for the inner pipe of double-pipe exchangers and for enclosed tubes were "
+    "also found quoted from UG-16(b) in an Eng-Tips forum thread; the 1/4 in value for unfired steam boilers "
+    "was not found in a readable source.",
 )
 GB150 = Source(
     title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.3.6.4 (minimum thickness "

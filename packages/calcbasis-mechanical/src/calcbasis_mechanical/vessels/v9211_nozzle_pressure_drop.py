@@ -18,7 +18,9 @@ VELOCITY_HEADS = Source(
     "TEMA limits on the momentum flux ρv² in the inlet nozzle, above which an impingement plate is required, "
     "are restated from memory in SI units: 2230 kg/(m·s²) (1500 lb/(ft·s²)) for non-abrasive single-phase "
     "fluids, 740 kg/(m·s²) (500 lb/(ft·s²)) for other liquids including a liquid at its boiling point; "
-    "gases, vapours and two-phase mixtures always need protection. TEMA was not read. On 2026-12-17 the two "
+    "gases, vapours and two-phase mixtures always need protection. On 2026-12-22 the same limits, 1500 (2232) and "
+    "500 (744), and the rule for gases and vapours were found quoted from TEMA RCB-4.61 on a public page; TEMA "
+    "itself was not read. On 2026-12-17 the two "
     "limits were checked against GB/T 151-2026 clause 7.8.1.1, which gives the same 2230 and 740 kg/(m·s²); "
     "that clause requires protection regardless of ρv² for erosive gases, vapours and gas-liquid mixtures. "
     "V-8307 applies the GB/T 151 rule with the fluid kind as an input.",
