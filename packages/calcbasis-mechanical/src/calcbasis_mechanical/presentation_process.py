@@ -66,7 +66,6 @@ PROCESS_SYMBOLS = {
     "N_js": r"N_{js}",
     "r_PV": r"r_{PV}",
     "r_Re": r"r_{Re}",
-    "v_lim": r"v_{lim}",
     "Q_in": r"Q_{in}",
     "Q_out": r"Q_{out}",
     "d_50": r"d_{50}",
@@ -152,7 +151,7 @@ PROCESS = {
         ),
         "formulas_latex": [
             r"\rho_m = \frac{\rho_g Q_g + \rho_l Q_l}{Q_g + Q_l}",
-            r"v_{max} = \min\left( \sqrt{\frac{J_{max}}{\rho_m}},\, v_{lim} \right)",
+            r"v_{max} = \min\left( \sqrt{\frac{J_{max}}{\rho_m}},\, v_{\mathrm{lim}} \right)",
             r"d_{min} = \sqrt{\frac{4 (Q_g + Q_l)}{\pi\, v_{max}}}",
             r"v = \frac{4 (Q_g + Q_l)}{\pi\, d_n^2}, \quad J = \rho_m\, v^2, \quad x_v = \frac{v}{v_{max}}",
         ],
