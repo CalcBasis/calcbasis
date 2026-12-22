@@ -298,6 +298,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/G-1215",
         "mechanical/G-1217",
         "mechanical/G-1218",
+        "mechanical/G-1219",
         "mechanical/G-1401",
         "mechanical/G-1402",
         "mechanical/G-1403",

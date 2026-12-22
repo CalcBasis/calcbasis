@@ -1,0 +1,370 @@
+calculation: mechanical/G-1219
+cases:
+- id: G-1219-V1
+  title: 'Rectangle 200 × 100: the middle third'
+  kind: hand_calculation
+  source: 'k_z = h/6 = 33.3333 mm, k_y = b/6 = 16.6667 mm, i = h/√12 = 57.7350 mm, ratio 1/√12 = 0.288675. N = 100
+    kN at e_z = h/6: σ_1 = 2N/A = 10 MPa, σ_2 = 0.'
+  inputs:
+    shape: rectangle
+    depth: 200 mm
+    width: 100 mm
+    axial_force: 100 kN
+    eccentricity_z: 33.333333333333336 mm
+  expect:
+    no_warnings: true
+    results:
+      kern_z:
+        value: 33.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 16.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_near_side:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_far_side:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      radius_of_gyration_y:
+        value: 57.735
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 28.8675
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.288675
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.288675
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 66666700.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 16666700.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V2
+  title: 'Solid round bar 80 mm: kern radius D/8'
+  kind: hand_calculation
+  source: k = D/8 = 10 mm, i = D/4 = 20 mm; e = (3, 4) mm gives 5/10.
+  inputs:
+    shape: round
+    diameter: 80 mm
+    eccentricity_z: 3 mm
+    eccentricity_y: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      kern_z:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 5026.55
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 2010620.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 2010620.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V3
+  title: I-section 300 × 300 × 19 × 11 with biaxial eccentricity
+  kind: hand_calculation
+  source: A = 14282 mm²; plates by the parallel-axis theorem I_y = 241867800.7 mm⁴, I_z = 85529060.2 mm⁴; k_z =
+    W_y/A = 112.9010 mm, k_y = W_z/A = 39.9239 mm; u = 60/k_z + 20/k_y = 1.032392; σ = (500 000/A)(1 ± u).
+  inputs:
+    shape: i_section
+    depth: 300 mm
+    width: 300 mm
+    flange_thickness: 19 mm
+    web_thickness: 11 mm
+    axial_force: 500 kN
+    eccentricity_z: 60 mm
+    eccentricity_y: 20 mm
+  expect:
+    warnings:
+    - outside_kern
+    results:
+      kern_z:
+        value: 112.901
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 39.9239
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 1.03239
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_near_side:
+        value: 71.1522
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_far_side:
+        value: -1.134
+        unit: MPa
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 130.135
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 77.386
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.433784
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.257953
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 14282.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 241868000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 85529100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V4
+  title: Rectangular tube 200 × 100 × 6
+  kind: hand_calculation
+  source: A = 200·100 − 188·88 = 3456 mm²; I_y = (100·200³ − 88·188³)/12 = 17939072.0 mm⁴; k_z = I_y/(100A) = 51.9070
+    mm.
+  inputs:
+    shape: rectangular_tube
+    depth: 200 mm
+    width: 100 mm
+    wall_thickness: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      kern_z:
+        value: 51.907
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 34.6659
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      radius_of_gyration_y:
+        value: 72.0465
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 41.6329
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.360233
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.416329
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 3456.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 17939100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 5990270.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V5
+  title: 'Thin round tube: kern radius tends to D/4'
+  kind: boundary
+  source: 'D = 400 mm, t = 1 mm: k = (D² + D_i²)/(8D) = 99.5013 mm, just under D/4.'
+  inputs:
+    shape: round
+    diameter: 400 mm
+    wall_thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      kern_z:
+        value: 99.5013
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 99.5013
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      radius_of_gyration_y:
+        value: 141.068
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 141.068
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.352671
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.352671
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 1253.5
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 24944900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 24944900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V6
+  title: Force outside the kern
+  kind: boundary
+  source: 'Compression at e_z = 150 mm: the far side goes into tension.'
+  inputs:
+    shape: i_section
+    depth: 300 mm
+    width: 300 mm
+    flange_thickness: 19 mm
+    web_thickness: 11 mm
+    axial_force: -500 kN
+    eccentricity_z: 150 mm
+  expect:
+    warnings:
+    - outside_kern
+    results:
+      kern_z:
+        value: 112.901
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_y:
+        value: 39.9239
+        unit: mm
+        rel_tol: 1.0e-05
+      kern_utilization:
+        value: 1.3286
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_near_side:
+        value: -81.5221
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_far_side:
+        value: 11.5039
+        unit: MPa
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 130.135
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_z:
+        value: 77.386
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_ratio_y:
+        value: 0.433784
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio_z:
+        value: 0.257953
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 14282.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 241868000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 85529100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1219-V7
+  title: Tube without wall thickness
+  kind: reject
+  source: The wall thickness is needed.
+  inputs:
+    shape: rectangular_tube
+    depth: 200 mm
+    width: 100 mm
+  expect_error: missing_input
+- id: G-1219-V8
+  title: Flanges thicker than the section
+  kind: reject
+  source: 2t_f ≥ h.
+  inputs:
+    shape: i_section
+    depth: 300 mm
+    width: 300 mm
+    flange_thickness: 160 mm
+    web_thickness: 11 mm
+  expect_error: invalid_value

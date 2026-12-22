@@ -1046,6 +1046,7 @@ def test_published_slugs_never_change():
         "mechanical/G-9306": "g-9306-sling-angle-forces",
         "mechanical/G-9307": "g-9307-multi-point-lift",
         "mechanical/G-1218": "g-1218-tapered-member-properties",
+        "mechanical/G-1219": "g-1219-section-kern",
         "mechanical/G-2006": "g-2006-tension-rod-sag",
         "mechanical/G-2510": "g-2510-varying-axial-force-column",
         "mechanical/G-1212": "g-1212-open-section-shear-centre",
