@@ -1,0 +1,229 @@
+calculation: mechanical/M-8210
+cases:
+- id: M-8210-V1
+  title: Pump shaft with a given gland force
+  kind: hand_calculation
+  source: Equilibrium of thin slices of packing, step by step.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    box_diameter:
+      value: 56
+      unit: mm
+    packing_length:
+      value: 40
+      unit: mm
+    pressure:
+      value: 1
+      unit: MPa
+    friction_shaft: 0.08
+    radial_factor: 0.6
+    gland_stress:
+      value: 12
+      unit: MPa
+    speed:
+      value: 1450
+      unit: rpm
+    bolt_count: 2
+  expect:
+    no_warnings: true
+    results:
+      gland_force_result:
+        value: 14.4764589
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 7.23822947
+        unit: kN
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.618783392
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 4.45524042
+        unit: MPa
+        rel_tol: 1.0e-06
+      sealing_ratio:
+        value: 4.45524042
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 2.29944441
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 45.9888882
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 6.9831204
+        unit: kW
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 3.0368729
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_gland_stress:
+        value: 2.69345734
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_gland_force:
+        value: 3.24931038
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-8210-V2
+  title: Valve stem at 10 MPa
+  kind: hand_calculation
+  source: Gland force just large enough for a safety of 1.5; the box is rougher than the stem.
+  inputs:
+    shaft_diameter:
+      value: 20
+      unit: mm
+    box_diameter:
+      value: 33
+      unit: mm
+    packing_length:
+      value: 32.5
+      unit: mm
+    pressure:
+      value: 10
+      unit: MPa
+    friction_shaft: 0.1
+    radial_factor: 0.5
+    friction_box: 0.15
+    safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      gland_stress_result:
+        value: 57.7924277
+        unit: MPa
+        rel_tol: 1.0e-06
+      gland_force_result:
+        value: 31.2737559
+        unit: kN
+        rel_tol: 1.0e-06
+      sealing_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 4.3279355
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-8210-B1
+  title: Packing that just seals
+  kind: boundary
+  source: The pressure equals the pressure of the last ring.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    box_diameter:
+      value: 56
+      unit: mm
+    packing_length:
+      value: 40
+      unit: mm
+    pressure:
+      value: 4.455240421
+      unit: MPa
+    friction_shaft: 0.08
+    radial_factor: 0.6
+    gland_stress:
+      value: 12
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      sealing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_gland_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8210-W1
+  title: Long packing with a loose gland
+  kind: hand_calculation
+  source: Little of the gland stress reaches the last ring.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    box_diameter:
+      value: 50
+      unit: mm
+    packing_length:
+      value: 80
+      unit: mm
+    pressure:
+      value: 2
+      unit: MPa
+    friction_shaft: 0.1
+    radial_factor: 0.6
+    gland_force:
+      value: 3.53429173529
+      unit: kN
+  expect:
+    warnings:
+    - leaks
+    - long_packing
+    results:
+      stress_ratio:
+        value: 0.146606962
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealing_ratio:
+        value: 0.219910443
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8210-R1
+  title: No room for the packing
+  kind: reject
+  source: The box is as wide as the shaft.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    box_diameter:
+      value: 40
+      unit: mm
+    packing_length:
+      value: 40
+      unit: mm
+    pressure:
+      value: 1
+      unit: MPa
+    friction_shaft: 0.08
+    radial_factor: 0.6
+  expect_error: invalid_value
+- id: M-8210-R2
+  title: Force and stress given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    box_diameter:
+      value: 56
+      unit: mm
+    packing_length:
+      value: 40
+      unit: mm
+    pressure:
+      value: 1
+      unit: MPa
+    friction_shaft: 0.08
+    radial_factor: 0.6
+    gland_force:
+      value: 5
+      unit: kN
+    gland_stress:
+      value: 4
+      unit: MPa
+  expect_error: conflicting_inputs

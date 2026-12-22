@@ -1,0 +1,117 @@
+calculation: mechanical/S-2101
+cases:
+- id: S-2101-V1
+  title: Knock-out drum of 2.5 m for droplets of 300 µm
+  kind: hand_calculation
+  source: 'The liquid area was summed from strips: 3.554574 m² are left for the gas at 1.562932 m/s. The force balance gives
+    0.688829 m/s of fall: 2.46796 s against 3.83894 s of stay. Searched cut size 195.6036 µm.'
+  inputs:
+    gas_flow: 20000 m**3/h
+    gas_density: 5 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 700 kg/m**3
+    vessel_diameter: 2500 mm
+    liquid_level: 800 mm
+    settling_length: 6000 mm
+    droplet_diameter: 300 um
+  expect:
+    no_warnings: true
+    results:
+      gas_area:
+        value: 3.55457351
+        unit: m**2
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1.56293168
+        unit: m/s
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.688829321
+        unit: m/s
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 2.46795534
+        unit: s
+        rel_tol: 1.0e-06
+      gas_residence_time:
+        value: 3.8389394
+        unit: s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.55551413
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 3857.24558
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_droplet:
+        value: 195.603608
+        unit: um
+        rel_tol: 1.0e-06
+      maximum_gas_flow:
+        value: 31110.2826
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-2101-V2
+  title: Fine droplets escape
+  kind: hand_calculation
+  source: Droplets of 60 µm fall at 0.089934 m/s and need 18.9027 s.
+  inputs:
+    gas_flow: 20000 m**3/h
+    gas_density: 5 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 700 kg/m**3
+    vessel_diameter: 2500 mm
+    liquid_level: 800 mm
+    settling_length: 6000 mm
+    droplet_diameter: 60 um
+  expect:
+    warnings:
+    - droplets_escape
+    results:
+      settling_time:
+        value: 18.9027306
+        unit: s
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.203089145
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2101-B1
+  title: No liquid in the vessel
+  kind: boundary
+  source: The whole circle is open to the gas.
+  inputs:
+    gas_flow: 20000 m**3/h
+    gas_density: 5 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 700 kg/m**3
+    vessel_diameter: 2500 mm
+    liquid_level: 0 mm
+    settling_length: 6000 mm
+    droplet_diameter: 300 um
+  expect:
+    results:
+      gas_area:
+        value: 4.90873852
+        unit: m**2
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 3.62934609
+        unit: s
+        rel_tol: 1.0e-06
+- id: S-2101-R1
+  title: Level at the top
+  kind: reject
+  source: There is no space left for the gas.
+  inputs:
+    gas_flow: 20000 m**3/h
+    gas_density: 5 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 700 kg/m**3
+    vessel_diameter: 2500 mm
+    liquid_level: 2500 mm
+    settling_length: 6000 mm
+    droplet_diameter: 300 um
+  expect_error: invalid_value

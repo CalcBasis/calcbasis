@@ -1,0 +1,137 @@
+calculation: mechanical/S-6301
+cases:
+- id: S-6301-X1
+  title: Water through grains of 0.8 mm
+  kind: cross_check
+  source: Documentation of the fluids library, Ergun(dp=8E-4, voidage=0.4, vs=1E-3, rho=1E3, mu=1E-3) = 1338.8671875 Pa
+    for 1 m.
+  inputs:
+    superficial_velocity: 0.001 m/s
+    bed_length: 1 m
+    particle_diameter: 0.8 mm
+    void_fraction: 0.4
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      pressure_loss:
+        value: 1.33886719
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: S-6301-V1
+  title: Gas through cylinders of catalyst
+  kind: hand_calculation
+  source: Viscous 1094.59287 Pa/m and inertial 4448.99038 Pa/m over 4 m. The bed weighs 7867.6792 Pa/m in the gas.
+  inputs:
+    superficial_velocity: 0.3 m/s
+    bed_length: 4 m
+    particle_diameter: 3 mm
+    void_fraction: 0.38
+    density: 6 kg/m**3
+    viscosity: 0.02 mPa*s
+    sphericity: 0.8
+    particle_density: 1300 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_loss:
+        value: 22.174333
+        unit: kPa
+        rel_tol: 1.0e-06
+      gradient:
+        value: 5.54358325
+        unit: kPa/m
+        rel_tol: 1.0e-06
+      viscous_share:
+        value: 0.197452229
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_reynolds:
+        value: 348.387097
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_time:
+        value: 5.06666667
+        unit: s
+        rel_tol: 1.0e-06
+      lift_ratio:
+        value: 0.704602099
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6301-V2
+  title: Upward flow lifts sand
+  kind: hand_calculation
+  source: At 30 mm/s 58007.8125 Pa/m are more than 0.6 x 1650 x g = 9708.583 Pa/m.
+  inputs:
+    superficial_velocity: 0.03 m/s
+    bed_length: 1 m
+    particle_diameter: 0.8 mm
+    void_fraction: 0.4
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    particle_density: 2650 kg/m**3
+  expect:
+    warnings:
+    - bed_lifts
+    results:
+      gradient:
+        value: 58.0078125
+        unit: kPa/m
+        rel_tol: 1.0e-06
+      lift_ratio:
+        value: 5.97489969
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6301-V3
+  title: Above the tested range
+  kind: hand_calculation
+  source: The Reynolds number of the bed is 15000.0.
+  inputs:
+    superficial_velocity: 3 m/s
+    bed_length: 1 m
+    particle_diameter: 10 mm
+    void_fraction: 0.4
+    density: 6 kg/m**3
+    viscosity: 0.02 mPa*s
+  expect:
+    warnings:
+    - high_reynolds
+    results:
+      bed_reynolds:
+        value: 15000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6301-B1
+  title: Both terms equal
+  kind: boundary
+  source: At a Reynolds number of 150/1.75 the viscous and the inertial term are equal.
+  inputs:
+    superficial_velocity: 0.0642857142857 m/s
+    bed_length: 1 m
+    particle_diameter: 0.8 mm
+    void_fraction: 0.4
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect:
+    results:
+      viscous_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_reynolds:
+        value: 85.7142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6301-R1
+  title: Bed without voids
+  kind: reject
+  source: A solid block lets nothing through.
+  inputs:
+    superficial_velocity: 0.001 m/s
+    bed_length: 1 m
+    particle_diameter: 0.8 mm
+    void_fraction: 0
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+  expect_error: out_of_scope

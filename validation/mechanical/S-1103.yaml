@@ -1,0 +1,84 @@
+calculation: mechanical/S-1103
+cases:
+- id: S-1103-V1
+  title: 30 m³/h for 5 minutes, 60 % full, length four times the diameter
+  kind: hand_calculation
+  source: 30/60 x 5 = 2.5 m³ of liquid, 2.5/0.6 = 4.166667 m³ of shell; π D³ = 4.166667 gives D = 1.098701 m.
+  inputs:
+    liquid_flow: 30 m**3/h
+    residence_time: 5 min
+    fill_share: 0.6
+    length_ratio: 4
+  expect:
+    no_warnings: true
+    results:
+      liquid_volume:
+        value: 2.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      shell_volume:
+        value: 4.16666667
+        unit: m**3
+        rel_tol: 1.0e-06
+      diameter:
+        value: 1098.70128
+        unit: mm
+        rel_tol: 1.0e-06
+      length:
+        value: 4394.8051
+        unit: mm
+        rel_tol: 1.0e-06
+      minute_height:
+        value: 527.376612
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-1103-V2
+  title: Slender vessel with a fixed diameter
+  kind: hand_calculation
+  source: A diameter of 0.8 m gives 8.289320 m of length, 10.36165 diameters.
+  inputs:
+    liquid_flow: 30 m**3/h
+    residence_time: 5 min
+    fill_share: 0.6
+    vessel_diameter: 0.8 m
+  expect:
+    warnings:
+    - unusual_shape
+    results:
+      length:
+        value: 8289.31995
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 10.3616499
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1103-B1
+  title: Full vessel as long as 4/π diameters
+  kind: boundary
+  source: '1 m³ in a shell of 1 m: L = 4/π.'
+  inputs:
+    liquid_flow: 60 m**3/h
+    residence_time: 1 min
+    fill_share: 1
+    vessel_diameter: 1 m
+  expect:
+    warnings:
+    - unusual_shape
+    results:
+      length:
+        value: 1273.23954
+        unit: mm
+        rel_tol: 1.0e-06
+      minute_height:
+        value: 1273.23954
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-1103-R1
+  title: No time
+  kind: reject
+  source: Without a residence time there is no volume.
+  inputs:
+    liquid_flow: 30 m**3/h
+    residence_time: 0 min
+  expect_error: out_of_scope

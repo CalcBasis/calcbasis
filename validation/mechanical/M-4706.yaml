@@ -1,0 +1,307 @@
+calculation: mechanical/M-4706
+cases:
+- id: M-4706-V1
+  title: Wolfrom gear
+  kind: hand_calculation
+  source: Speeds and torques of all members from systems of linear equations.
+  inputs:
+    arrangement: sun_two_rings
+    gear_1_teeth: 90
+    planet_1_teeth: 36
+    planet_2_teeth: 33
+    gear_2_teeth: 87
+    input_speed:
+      value: 1500
+      unit: rpm
+    sun_teeth: 18
+    mesh_efficiency:
+      value: 99
+      unit: percent
+    input_torque:
+      value: 2
+      unit: N*m
+    module_1:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 116.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_speed:
+        value: 12.9310345
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 250.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: 625.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 72.0539748
+        unit: percent
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 167.165222
+        unit: N*m
+        rel_tol: 1.0e-06
+      held_torque:
+        value: 165.165222
+        unit: N*m
+        rel_tol: 1.0e-06
+      centre_distance_1:
+        value: 40.5
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_2:
+        value: 40.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4706-V2
+  title: Two ring gears, carrier drives
+  kind: hand_calculation
+  source: The same equations without a sun.
+  inputs:
+    arrangement: two_rings
+    gear_1_teeth: 60
+    planet_1_teeth: 20
+    planet_2_teeth: 24
+    gear_2_teeth: 64
+    input_speed:
+      value: 1500
+      unit: rpm
+    mesh_efficiency:
+      value: 98.5
+      unit: percent
+    input_torque:
+      value: 10
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: -8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_speed:
+        value: -187.5
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: 4500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 78.3576967
+        unit: percent
+        rel_tol: 1.0e-06
+      output_torque:
+        value: -62.6861573
+        unit: N*m
+        rel_tol: 1.0e-06
+      held_torque:
+        value: -72.6861573
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4706-V3
+  title: Two suns, gear 2 drives the carrier
+  kind: hand_calculation
+  source: The carrier turns faster than the input.
+  inputs:
+    arrangement: two_suns
+    gear_1_teeth: 40
+    planet_1_teeth: 30
+    planet_2_teeth: 28
+    gear_2_teeth: 42
+    input_speed:
+      value: 1500
+      unit: rpm
+    mesh_efficiency:
+      value: 99
+      unit: percent
+    input_member: gear_2
+    input_torque:
+      value: 300
+      unit: N*m
+  expect:
+    results:
+      ratio:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_speed:
+        value: 13500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 13500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: 18000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 83.7567595
+        unit: percent
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 27.9189198
+        unit: N*m
+        rel_tol: 1.0e-06
+      held_torque:
+        value: -272.08108
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4706-B1
+  title: Ratio of ten thousand
+  kind: boundary
+  source: The classic set with 99, 100, 101 and 100 teeth turns 10 000 times for one turn.
+  inputs:
+    arrangement: two_suns
+    gear_1_teeth: 99
+    planet_1_teeth: 100
+    planet_2_teeth: 101
+    gear_2_teeth: 100
+    input_speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 10000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4706-W1
+  title: The same set with real teeth
+  kind: hand_calculation
+  source: One percent loss in each mesh leaves half a percent of the power.
+  inputs:
+    arrangement: two_suns
+    gear_1_teeth: 99
+    planet_1_teeth: 100
+    planet_2_teeth: 101
+    gear_2_teeth: 100
+    input_speed:
+      value: 1500
+      unit: rpm
+    mesh_efficiency:
+      value: 99
+      unit: percent
+  expect:
+    warnings:
+    - low_efficiency
+    results:
+      efficiency:
+        value: 0.500049755
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4706-W2
+  title: The same set driven backwards
+  kind: hand_calculation
+  source: Gear 2 cannot turn the carrier.
+  inputs:
+    arrangement: two_suns
+    gear_1_teeth: 99
+    planet_1_teeth: 100
+    planet_2_teeth: 101
+    gear_2_teeth: 100
+    input_speed:
+      value: 1500
+      unit: rpm
+    mesh_efficiency:
+      value: 99
+      unit: percent
+    input_member: gear_2
+  expect:
+    warnings:
+    - cannot_drive
+    results:
+      ratio:
+        value: 0.0001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4706-W3
+  title: Centre distances that differ
+  kind: hand_calculation
+  source: Module 2 with 60 − 20 and 62 − 24 teeth.
+  inputs:
+    arrangement: two_rings
+    gear_1_teeth: 60
+    planet_1_teeth: 20
+    planet_2_teeth: 24
+    gear_2_teeth: 62
+    input_speed:
+      value: 1500
+      unit: rpm
+    module_1:
+      value: 2
+      unit: mm
+  expect:
+    warnings:
+    - needs_profile_shift
+    results:
+      centre_distance_1:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_2:
+        value: 38.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4706-R1
+  title: Both steps alike
+  kind: reject
+  source: Gear 2 stands still.
+  inputs:
+    arrangement: two_rings
+    gear_1_teeth: 60
+    planet_1_teeth: 20
+    planet_2_teeth: 30
+    gear_2_teeth: 90
+    input_speed:
+      value: 1500
+      unit: rpm
+  expect_error: invalid_value
+- id: M-4706-R2
+  title: Planet larger than its ring gear
+  kind: reject
+  source: It does not fit.
+  inputs:
+    arrangement: two_rings
+    gear_1_teeth: 60
+    planet_1_teeth: 70
+    planet_2_teeth: 30
+    gear_2_teeth: 90
+    input_speed:
+      value: 1500
+      unit: rpm
+  expect_error: invalid_value
+- id: M-4706-R3
+  title: Sun missing
+  kind: reject
+  source: The Wolfrom gear needs its sun.
+  inputs:
+    arrangement: sun_two_rings
+    gear_1_teeth: 90
+    planet_1_teeth: 36
+    planet_2_teeth: 33
+    gear_2_teeth: 87
+    input_speed:
+      value: 1500
+      unit: rpm
+  expect_error: missing_input

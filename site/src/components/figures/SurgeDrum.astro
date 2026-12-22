@@ -1,0 +1,18 @@
+---
+/** A buffer vessel between an uneven inflow and an outflow. Slots: Qin, Qout, V (working volume between low and high level). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A buffer vessel with a flow in at the top, a flow out at the bottom and the working volume between the low and the high liquid level.">
+  <Defs />
+  <path d="M150 50 A80 24 0 0 1 310 50 V196 A80 24 0 0 1 150 196 Z" fill="#ffffff" stroke="none" />
+  <path d="M150 176 V196 A80 24 0 0 0 310 196 V176 Z" fill="#cfe3ee" /><rect x="150" y="84" width="160" height="92" fill="#e3eff5" />
+  <path d="M150 50 A80 24 0 0 1 310 50 V196 A80 24 0 0 1 150 196 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5"><line x1="150" y1="84" x2="310" y2="84" stroke-dasharray="7 4" /><line x1="150" y1="176" x2="310" y2="176" stroke-dasharray="7 4" /></g>
+  <g stroke="#3a4a52" stroke-width="2" fill="none"><line x1="60" y1="60" x2="148" y2="60" marker-end="url(#ah)" /><line x1="312" y1="200" x2="400" y2="200" marker-end="url(#ah)" /></g>
+  <line x1="230" y1="86" x2="230" y2="174" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+  <g class="sym"><Sym s={l.Qin} x={76} y={50} /><Sym s={l.Qout} x={350} y={190} /><Sym s={l.V} x={238} y={136} /></g>
+  <g class="note"><text x="318" y="88">high level</text><text x="318" y="172">low level</text></g>
+</svg>

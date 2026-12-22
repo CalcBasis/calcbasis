@@ -8,6 +8,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     machine,
     piping,
     planned,
+    process,
     steel,
     tanks,
     threaded,

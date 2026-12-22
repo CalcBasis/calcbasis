@@ -1,0 +1,21 @@
+---
+/** Two similar stirred tanks of different size. Slots: D1, N1, D2, N2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A small and a large stirred tank of the same shape, each with its impeller diameter and speed.">
+  <Defs />
+  {[{ x: 90, y: 214, k: 0.6, d: l.D1, n: l.N1 }, { x: 300, y: 214, k: 1, d: l.D2, n: l.N2 }].map(({ x, y, k, d, n }) => <g>
+    <rect x={x - 80 * k} y={y - 140 * k} width={160 * k} height={140 * k} fill="#cfe3ee" />
+    <path d={`M${x - 80 * k} ${y - 165 * k} V${y} H${x + 80 * k} V${y - 165 * k}`} fill="none" stroke="#14232b" stroke-width="2" />
+    <line x1={x - 80 * k} y1={y - 140 * k} x2={x + 80 * k} y2={y - 140 * k} stroke="#2f6f8f" stroke-width="1.5" />
+    <line x1={x} y1={y - 185 * k} x2={x} y2={y - 50 * k} stroke="#14232b" stroke-width={5 * k + 1} />
+    <rect x={x - 30 * k} y={y - 56 * k} width={60 * k} height={12 * k} fill="#ffffff" stroke="#14232b" stroke-width="2" />
+    <line x1={x - 30 * k} y1={y - 28 * k} x2={x + 30 * k} y2={y - 28 * k} stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${x - 14} ${y - 172 * k} A16 5 0 1 0 ${x + 14} ${y - 172 * k}`} stroke="#3a4a52" stroke-width="1.5" fill="none" marker-end="url(#ah)" />
+    <g class="sym"><Sym s={d} x={x + 30 * k + 4} y={y - 28 * k + 5} /><Sym s={n} x={x + 24} y={y - 172 * k - 4} /></g>
+  </g>)}
+  <g class="note"><text x="90" y="238" text-anchor="middle">known tank</text><text x="300" y="238" text-anchor="middle">new tank</text></g>
+</svg>

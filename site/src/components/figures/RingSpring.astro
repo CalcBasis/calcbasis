@@ -1,0 +1,18 @@
+---
+/** Section of a ring spring with inner and outer rings on cones. Slots: F, Da, Di, Aa, Ai. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y0 = 46, h = 44, cx = 200;
+const o = (y: number, s: number) => `M${cx + s * 96} ${y + 3} H${cx + s * 78} L${cx + s * 64} ${y + h / 2} L${cx + s * 78} ${y + h - 3} H${cx + s * 96} Z`;
+const i = (y: number, s: number) => `M${cx + s * 50} ${y + 3} H${cx + s * 66.2} L${cx + s * 80.2} ${y + h / 2} L${cx + s * 66.2} ${y + h - 3} H${cx + s * 50} Z`;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Section along the axis: outer and inner rings lie in turn on each other and touch on cone faces. An axial force pushes them together.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">{[0, 1, 2, 3].map((k) => [-1, 1].map((s) => <path d={o(y0 + k * h, s)} fill="#dfe8ec" />))}{[0, 1, 2].map((k) => [-1, 1].map((s) => <path d={i(y0 + h / 2 + k * h, s)} fill="#e6b8a5" />))}</g>
+  <g stroke="#14232b" stroke-width="1.5" fill="url(#hatch)"><rect x="92" y="32" width="216" height="14" /><rect x="92" y="222" width="216" height="14" /></g>
+  <line x1={cx} y1="2" x2={cx} y2="29" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={cx} y1="46" x2={cx} y2="262" stroke-dasharray="12 4 2 4" /><path d="M113 180 V250 M287 180 V250" stroke-dasharray="2 4" /><line x1="113" y1="244" x2="287" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="138" y1="134" x2="262" y2="134" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M296 112 L340 96" /><path d="M250 156 L340 164" /></g>
+  <g class="sym halo"><Sym s={l.Da} x="176" y="258" anchor="middle" /><Sym s={l.Di} x="176" y="128" anchor="middle" /><Sym s={l.Aa} x="344" y="98" /><Sym s={l.Ai} x="344" y="169" /></g><g class="sym load halo"><Sym s={l.F} x="208" y="16" /></g>
+</svg>

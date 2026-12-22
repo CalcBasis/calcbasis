@@ -1,0 +1,29 @@
+---
+/** A horizontal decanter with the overflow leg of the heavy liquid. Slots: D, L, u (droplet velocity), H1 (light overflow), H3 (interface), H2 (heavy overflow), h1 (light layer), dH (difference of the overflows). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through a decanter: the light liquid lies on the heavy one and leaves over a weir, the heavy liquid leaves at the bottom through a leg with an overflow.">
+  <Defs />
+  <rect x="70" y="60" width="230" height="80" fill="#f3e6c8" />
+  <rect x="70" y="140" width="230" height="70" fill="#cfe3ee" />
+  <path d="M300 180 H350 V76 H366 V60" fill="none" stroke="none" />
+  <rect x="300" y="182" width="50" height="16" fill="#cfe3ee" /><rect x="340" y="78" width="16" height="120" fill="#cfe3ee" />
+  <path d="M300 182 V50 M70 50 V210 H300 V198 H356 V78 H384 M300 182 H340 V56 M356 78 V78" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="70" y1="60" x2="300" y2="60" stroke="#8a6a1c" stroke-width="1.5" />
+  <line x1="70" y1="140" x2="300" y2="140" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M340 78 H380" stroke="#2f6f8f" stroke-width="1.5" fill="none" marker-end="url(#ah)" />
+  {l.u && <g><g fill="#f3e6c8" stroke="#b93a0a" stroke-width="1.5"><circle cx="130" cy="186" r="5" /><circle cx="172" cy="190" r="5" /><circle cx="190" cy="158" r="5" /><circle cx="112" cy="166" r="5" /></g><line x1="130" y1="178" x2="130" y2="150" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <><line x1="70" y1="60" x2="32" y2="60" /><line x1="70" y1="210" x2="32" y2="210" /><line x1="40" y1="62" x2="40" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.L && <><line x1="70" y1="210" x2="70" y2="246" /><line x1="300" y1="210" x2="300" y2="246" /><line x1="72" y1="240" x2="298" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H1 && <><line x1="70" y1="60" x2="32" y2="60" /><line x1="70" y1="210" x2="32" y2="210" /><line x1="40" y1="62" x2="40" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H3 && <line x1="110" y1="142" x2="110" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.h1 && <line x1="110" y1="62" x2="110" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.H2 && <><line x1="356" y1="210" x2="420" y2="210" /><line x1="386" y1="78" x2="420" y2="78" /><line x1="412" y1="80" x2="412" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.D} x={34} y={140} anchor="end" /><Sym s={l.H1} x={34} y={140} anchor="end" /><Sym s={l.L} x={182} y={258} /><Sym s={l.H3} x={118} y={180} /><Sym s={l.h1} x={118} y={106} /><Sym s={l.H2} x={406} y={150} anchor="end" /><Sym s={l.u} x={138} y={164} /></g>
+  <g class="note"><text x="186" y="106">light liquid</text><text x="206" y="180">heavy liquid</text>{l.D ? <text x="306" y="50">overflow leg</text> : <text x="306" y="40">heavy overflow</text>}</g>
+</svg>

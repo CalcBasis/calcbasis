@@ -1,0 +1,103 @@
+calculation: mechanical/S-2001
+cases:
+- id: S-2001-V1
+  title: 8000 m³/h in a vessel of 2400 mm
+  kind: hand_calculation
+  source: 0.9 x 0.107 x √39 = 0.601393 m/s; 2.222222 m³/s need 3.889603 m² and 2225.398 mm.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_density: 800 kg/m**3
+    k_factor: 0.107 m/s
+    design_share: 0.9
+    free_share: 0.95
+    vessel_diameter: 2400 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_velocity:
+        value: 0.601393307
+        unit: m/s
+        rel_tol: 1.0e-06
+      minimum_area:
+        value: 3.88960312
+        unit: m**2
+        rel_tol: 1.0e-06
+      minimum_diameter:
+        value: 2225.39806
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.51707259
+        unit: m/s
+        rel_tol: 1.0e-06
+      k_actual:
+        value: 0.0827978792
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.859791061
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_gas_flow:
+        value: 9304.58615
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-2001-V2
+  title: Vessel too small
+  kind: hand_calculation
+  source: In 1000 mm the gas has 2.97834 m/s, more than 0.60139 m/s.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_density: 800 kg/m**3
+    k_factor: 0.107 m/s
+    design_share: 0.9
+    free_share: 0.95
+    vessel_diameter: 1000 mm
+  expect:
+    warnings:
+    - carryover
+    results:
+      gas_velocity:
+        value: 2.97833812
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.95239651
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2001-B1
+  title: Vessel of exactly the smallest size
+  kind: boundary
+  source: At the smallest diameter the use is 1.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_density: 800 kg/m**3
+    k_factor: 0.107 m/s
+    design_share: 0.9
+    free_share: 0.95
+    vessel_diameter: 2225.39805668 mm
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_gas_flow:
+        value: 8000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-2001-R1
+  title: Densities swapped
+  kind: reject
+  source: The liquid must be the denser one.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_density: 10 kg/m**3
+    k_factor: 0.107 m/s
+    design_share: 0.9
+    free_share: 0.95
+  expect_error: out_of_scope

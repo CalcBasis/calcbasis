@@ -15,6 +15,7 @@ from __future__ import annotations
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
+from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
@@ -5825,6 +5826,9 @@ SYMBOLS.update(LOAD_SYMBOLS)
 CALCULATIONS.update(MACHINE)
 GROUPS.update(MACHINE_GROUPS)
 SYMBOLS.update({k: v for k, v in MACHINE_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(PROCESS)
+GROUPS.update(PROCESS_GROUPS)
+SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
 GROUPS.update(STEEL_GROUPS)
