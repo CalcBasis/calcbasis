@@ -1,0 +1,144 @@
+calculation: mechanical/M-5108
+cases:
+- id: M-5108-X1
+  title: Column between parallel seats
+  kind: cross_check
+  source: 'The loaded spring as a column with bending and shear flexibility, solved with the matrix exponential
+    of its four state equations: R_Q = 19.8906138 N/mm.'
+  inputs:
+    wire_diameter:
+      value: 8
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    active_coils: 6
+    free_length:
+      value: 120
+      unit: mm
+    force:
+      value: 1500
+      unit: N
+    side_force:
+      value: 200
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      side_rate:
+        value: 19.8906138
+        unit: N/mm
+        rel_tol: 1.0e-06
+      rate_ratio:
+        value: 0.617768297
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_rate:
+        value: 32.1975309
+        unit: N/mm
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 73.4125767
+        unit: mm
+        rel_tol: 1.0e-06
+      side_shift:
+        value: 10.0549939
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 587.704526
+        unit: MPa
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 703.708358
+        unit: MPa
+        rel_tol: 1.0e-06
+      seat_utilization:
+        value: 19.5982428
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5108-X2
+  title: Deflection and sideways movement given
+  kind: cross_check
+  source: The same column gives R_Q = 24.2843141 N/mm; 10 mm sideways need 242.84314 N.
+  inputs:
+    wire_diameter:
+      value: 10
+      unit: mm
+    coil_diameter:
+      value: 80
+      unit: mm
+    active_coils: 5
+    free_length:
+      value: 160
+      unit: mm
+    deflection:
+      value: 40
+      unit: mm
+    side_deflection:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    results:
+      side_rate:
+        value: 24.2843141
+        unit: N/mm
+        rel_tol: 1.0e-06
+      side_load:
+        value: 242.843141
+        unit: N
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5108-B1
+  title: Ends just stay on the seats
+  kind: boundary
+  source: F_Q·L = F·(D − s_Q) at s_Q = 30.403133 mm.
+  inputs:
+    wire_diameter:
+      value: 8
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    active_coils: 6
+    free_length:
+      value: 120
+      unit: mm
+    force:
+      value: 1500
+      unit: N
+    side_deflection:
+      value: 30.4031332745
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      seat_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5108-R1
+  title: Buckles without side load
+  kind: reject
+  source: A slender spring buckles sideways under the axial force alone.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 20
+    free_length:
+      value: 300
+      unit: mm
+    deflection:
+      value: 120
+      unit: mm
+  expect_error: out_of_scope

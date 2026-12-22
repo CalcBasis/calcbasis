@@ -1,0 +1,119 @@
+calculation: mechanical/F-9406
+cases:
+- id: F-9406-V1
+  title: Ring of 200 m with three consumers, 40 mm bore, 7 bar
+  kind: hand_calculation
+  source: 'Trying each consumer as the place where the streams meet: only at 90 m are both losses equal, with 1551.53313
+    L/min from the first side. The loss is 0.2152641 of that in an open line. With λ = 0.02 the pressure falls to 6.9918744
+    bar.'
+  inputs:
+    ring_length: 200 m
+    consumers: &id001
+    - position: 40 m
+      flow: 800 L/min
+    - position: 90 m
+      flow: 1500 L/min
+    - position: 150 m
+      flow: 600 L/min
+    bore: 40 mm
+    feed_pressure: 7 bar
+    friction_factor: 0.02
+  expect:
+    no_warnings: true
+    results:
+      first_arm_flow:
+        value: 1551.53313
+        unit: L/min
+        rel_tol: 1.0e-06
+      second_arm_flow:
+        value: 1348.46687
+        unit: L/min
+        rel_tol: 1.0e-06
+      meeting_point:
+        value: 90.0
+        unit: m
+        rel_tol: 1.0e-06
+      loss_against_open_line:
+        value: 0.215264139
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_pressure:
+        value: 6.99187443
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 0.00812556995
+        unit: bar
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 2900.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9406-V2
+  title: Large consumer close to the feed
+  kind: hand_calculation
+  source: The streams meet at 10 m, 1589.47782 L/min take the short way.
+  inputs:
+    ring_length: 120 m
+    consumers:
+    - position: 10 m
+      flow: 2000 L/min
+    - position: 100 m
+      flow: 300 L/min
+  expect:
+    no_warnings: true
+    results:
+      first_arm_flow:
+        value: 1589.47782
+        unit: L/min
+        rel_tol: 1.0e-06
+      meeting_point:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      loss_against_open_line:
+        value: 0.414170447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9406-B1
+  title: One consumer half way round
+  kind: boundary
+  source: 'Half of the flow takes each way: a quarter of the loss of a single line.'
+  inputs:
+    ring_length: 100 m
+    consumers:
+    - position: 50 m
+      flow: 1000 L/min
+  expect:
+    results:
+      first_arm_flow:
+        value: 500.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      loss_against_open_line:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      meeting_point:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-9406-R1
+  title: Consumer beyond the ring
+  kind: reject
+  source: A position of 250 m does not exist in a ring of 200 m.
+  inputs:
+    ring_length: 200 m
+    consumers:
+    - position: 250 m
+      flow: 1000 L/min
+  expect_error: out_of_scope
+- id: F-9406-R2
+  title: Pressure without a bore
+  kind: reject
+  source: The bore and the friction factor are missing.
+  inputs:
+    ring_length: 200 m
+    consumers: *id001
+    feed_pressure: 7 bar
+  expect_error: missing_input

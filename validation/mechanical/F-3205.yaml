@@ -1,0 +1,129 @@
+calculation: mechanical/F-3205
+cases:
+- id: F-3205-V1
+  title: Rod of 56 mm, 1.5 m, 5 mm off centre and 2 mm bent
+  kind: hand_calculation
+  source: 'Beam equation solved step by step from one hinge to the other: 2.381431 mm more deflection, 95.01405 MPa at the
+    edge. Repeated for other loads, 355 MPa are reached at 249.27775 kN.'
+  inputs:
+    force: 100 kN
+    rod_diameter: 56 mm
+    buckling_length: 1500 mm
+    eccentricity: 5 mm
+    initial_bow: 2 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.38143068
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_stress:
+        value: 95.014055
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_load:
+        value: 249.277752
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_safety:
+        value: 2.49277752
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 444.691193
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_safety:
+        value: 4.44691193
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 0.938143068
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: F-3205-V2
+  title: Hollow rod 60/40 with 8 mm eccentricity
+  kind: hand_calculation
+  source: 'Same step-by-step solution: 2.914392 mm and 76.68018 MPa.'
+  inputs:
+    force: 60 kN
+    rod_diameter: 60 mm
+    inner_diameter: 40 mm
+    buckling_length: 2000 mm
+    eccentricity: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.9143921
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_stress:
+        value: 76.6801773
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_stress:
+        value: 38.1971863
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-3205-B1
+  title: Straight and centred
+  kind: boundary
+  source: Only the plain pressure stress is left.
+  inputs:
+    force: 100 kN
+    rod_diameter: 56 mm
+    buckling_length: 1500 mm
+    eccentricity: 0 mm
+  expect:
+    results:
+      largest_stress:
+        value: 40.6007508
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-3205-B2
+  title: Beyond the yield strength
+  kind: boundary
+  source: At 300 kN the edge would have 542.9052 MPa; flagged.
+  inputs:
+    force: 300 kN
+    rod_diameter: 56 mm
+    buckling_length: 1500 mm
+    eccentricity: 5 mm
+    initial_bow: 2 mm
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - rod_yields
+    results:
+      largest_stress:
+        value: 542.905216
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: F-3205-R1
+  title: Above the buckling load
+  kind: reject
+  source: The Euler load is 444.69 kN.
+  inputs:
+    force: 500 kN
+    rod_diameter: 56 mm
+    buckling_length: 1500 mm
+    eccentricity: 5 mm
+  expect_error: out_of_scope
+- id: F-3205-R2
+  title: Bore wider than the rod
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    force: 100 kN
+    rod_diameter: 40 mm
+    inner_diameter: 56 mm
+    buckling_length: 1500 mm
+    eccentricity: 5 mm
+  expect_error: out_of_scope

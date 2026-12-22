@@ -1,0 +1,20 @@
+---
+/** Section through a compression spring of rectangular wire. Slots: b, h (sides), D (coil), F (force), Lc (solid length, not to scale). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 214, R = 74, b = 34, h = 19, p = 33, y0 = 74, n = 4;
+const left = Array.from({ length: n + 1 }, (_, i) => y0 + i * p), right = Array.from({ length: n }, (_, i) => y0 + (i + 0.5) * p);
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Section through a compression spring wound from wire with a rectangular section.">
+  <Defs />
+  <g fill="#c3ced2" stroke="#14232b" stroke-width="1.2">{right.map((y, i) => <path d={`M${cx - R + b / 2} ${left[i + 1] - h / 2} L${cx + R - b / 2} ${y - h / 2} V${y + h / 2} L${cx - R + b / 2} ${left[i + 1] + h / 2} z`} />)}</g>
+  <g fill="url(#hatch)" stroke="#14232b" stroke-width="1.5">{left.map((y) => <rect x={cx - R - b / 2} y={y - h / 2} width={b} height={h} />)}{right.map((y) => <rect x={cx + R - b / 2} y={y - h / 2} width={b} height={h} />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1="50" x2={cx} y2="228" stroke-dasharray="12 4 2 4" />
+    <line x1={cx - R} y1={y0 - 16} x2={cx - R} y2="250" stroke-dasharray="6 4" /><line x1={cx + R} y1={y0} x2={cx + R} y2="250" stroke-dasharray="6 4" /><line x1={cx - R} y1="244" x2={cx + R} y2="244" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - R - b / 2} y1={y0 - h / 2} x2={cx - R - b / 2} y2="36" /><line x1={cx - R + b / 2} y1={y0 - h / 2} x2={cx - R + b / 2} y2="36" /><line x1={cx - R - b / 2} y1="42" x2={cx - R + b / 2} y2="42" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - R - b / 2} y1={left[2] - h / 2} x2="84" y2={left[2] - h / 2} /><line x1={cx - R - b / 2} y1={left[2] + h / 2} x2="84" y2={left[2] + h / 2} /><line x1="90" y1={left[2] - h / 2 - 20} x2="90" y2={left[2] - h / 2} marker-end="url(#ah)" /><line x1="90" y1={left[2] + h / 2 + 20} x2="90" y2={left[2] + h / 2} marker-end="url(#ah)" /></g>
+  <line x1={cx} y1="8" x2={cx} y2="48" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.b} x={cx - R} y="31" anchor="middle" /><Sym s={l.h} x="80" y={left[2] + 5} anchor="end" /><Sym s={l.D} x={cx} y="262" anchor="middle" /></g><g class="sym load halo"><Sym s={l.F} x={cx + 9} y="24" /></g>
+</svg>

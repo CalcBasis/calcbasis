@@ -1,0 +1,107 @@
+calculation: mechanical/F-9512
+cases:
+- id: F-9512-P1
+  title: 1000 m
+  kind: published
+  source: 'U.S. Standard Atmosphere 1976, table I (geopotential altitude, metric units), row 1000 m: 281.650 K, 898.74 mb,
+    P/P0 = 0.88699.'
+  inputs:
+    altitude: 1000 m
+  expect:
+    no_warnings: true
+    results:
+      atmospheric_pressure:
+        value: 0.89874
+        unit: bar
+        rel_tol: 1.0e-05
+      pressure_ratio:
+        value: 0.88699
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_temperature:
+        value: 8.5
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9512-P2
+  title: 2500 m
+  kind: published
+  source: 'U.S. Standard Atmosphere 1976, table I (geopotential altitude, metric units), row 2500 m: 271.900 K, 746.82 mb,
+    P/P0 = 0.73705.'
+  inputs:
+    altitude: 2500 m
+  expect:
+    no_warnings: true
+    results:
+      atmospheric_pressure:
+        value: 0.74682
+        unit: bar
+        rel_tol: 1.0e-05
+      pressure_ratio:
+        value: 0.73705
+        unit: '1'
+        rel_tol: 2.0e-05
+      standard_temperature:
+        value: -1.25
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9512-V1
+  title: Compressor of 10 m³/min and 80 % vacuum at 2000 m
+  kind: hand_calculation
+  source: 'Weight of the air column added up from sea level: 0.7949522 bar (table I prints 794.95 mb). At 25 °C the compressor
+    delivers 10 x 0.79495 x 293.15/298.15 of free air; 7 bar are 9.80556 times the intake pressure.'
+  inputs:
+    altitude: 2000 m
+    intake_flow: 10 m**3/min
+    ambient_temperature: 25 degC
+    gauge_pressure: 7 bar
+    sea_level_vacuum: 0.8106 bar
+  expect:
+    no_warnings: true
+    results:
+      atmospheric_pressure:
+        value: 0.794952155
+        unit: bar
+        rel_tol: 1.0e-06
+      reference_flow:
+        value: 7.81620742
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      vacuum_at_altitude:
+        value: 0.635961724
+        unit: bar
+        rel_tol: 1.0e-06
+      compression_ratio:
+        value: 9.80556139
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_ratio_sea_level:
+        value: 7.90846287
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9512-B1
+  title: Sea level
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    altitude: 0 m
+  expect:
+    results:
+      atmospheric_pressure:
+        value: 1.01325
+        unit: bar
+        rel_tol: 1.0e-06
+      suction_force_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      standard_temperature:
+        value: 15.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9512-R1
+  title: Above the troposphere
+  kind: reject
+  source: The equation holds up to 11 km.
+  inputs:
+    altitude: 12000 m
+  expect_error: out_of_scope

@@ -1,4 +1,5 @@
 import math
+from itertools import pairwise
 
 import calcbasis_mechanical  # noqa: F401
 import pytest
@@ -686,3 +687,234 @@ def test_filled_tank_gets_hotter_and_loses_pressure_when_it_cools():
     got = _run("F-9006", start_pressure="0 bar", end_pressure="6 bar")
     assert 20.0 < got["end_temperature"] < 20.0 + 0.4 * 293.15  # never above 1.4 x the supply temperature
     assert got["settled_pressure"] < 6.0
+
+
+def test_ten_equal_pumps_are_ten_decibels_louder():
+    got = _run("F-2021", sources=[{"sound_level": 72, "count": 10}])
+    assert got["total_level"] == pytest.approx(82.0)
+
+
+def test_piston_flows_add_up_to_the_displacement():
+    pump = {"pitch_circle_diameter": "80 mm", "piston_diameter": "20 mm", "swash_angle": "18 deg", "speed": "1800 rpm"}
+    one_turn = [_run("F-2108", rotation_angle=f"{angle} deg", **pump) for angle in range(0, 180, 2)]
+    # mean over a full turn of the pistons that push oil out: area x stroke x speed
+    mean = sum(got["piston_flow"] for got in one_turn) / 180.0
+    area_cm2 = 3.14159265 * 2.0**2 / 4.0
+    assert mean == pytest.approx(area_cm2 * one_turn[0]["stroke"] / 10.0 * 1.8, rel=1e-3)
+
+
+def test_eccentric_rod_yields_exactly_at_the_yield_load():
+    rod = {"rod_diameter": "56 mm", "buckling_length": "1500 mm", "eccentricity": "5 mm", "initial_bow": "2 mm"}
+    load = _run("F-3205", force="100 kN", yield_strength="355 MPa", **rod)["yield_load"]
+    assert _run("F-3205", force=f"{load} kN", **rod)["largest_stress"] == pytest.approx(355.0)
+
+
+def test_impact_at_the_allowed_speed_gives_the_allowed_force():
+    stop = {"mass": "500 kg", "driving_force": "20 kN", "stop_stiffness": "200 kN/mm"}
+    speed = _run("F-3306", speed="0.3 m/s", allowed_force="150 kN", **stop)["allowed_speed"]
+    assert _run("F-3306", speed=f"{speed} m/s", **stop)["peak_force"] == pytest.approx(150.0)
+
+
+def test_scissor_lift_work_of_the_cylinder_is_the_lifting_work():
+    lift = {
+        "load_mass": "1000 kg",
+        "arm_length": "1500 mm",
+        "fixed_side_offset": "200 mm",
+        "sliding_side_offset": "1100 mm",
+    }
+    states = [_run("F-3403", platform_height=f"{300 + step} mm", **lift) for step in range(0, 601, 10)]
+    work = sum(
+        (a["cylinder_force"] + b["cylinder_force"]) / 2.0 * (b["cylinder_length"] - a["cylinder_length"])
+        for a, b in pairwise(states)
+    )
+    assert work == pytest.approx(9.80665 * 600.0, rel=1e-4)
+
+
+def test_open_centre_valve_has_twice_the_flow_gain():
+    valve = {"area_gradient": "25 mm", "supply_pressure": "140 bar", "density": "870 kg/m**3"}
+    small = _run("F-4409", underlap="0.05 mm", spool_position="0.01 mm", **valve)
+    edge = _run("F-4409", underlap="0.05 mm", spool_position="0.05 mm", **valve)
+    assert small["load_flow"] == pytest.approx(0.01 * small["flow_gain"])
+    assert edge["load_flow"] == pytest.approx(edge["supply_flow"])
+
+
+def test_open_hose_end_pushes_with_twice_the_pressure_force():
+    got = _run("F-5112", pressure="250 bar", bore="25 mm", density="870 kg/m**3")
+    assert got["stored_reaction"] == pytest.approx(2.0 * got["pressure_force"])
+
+
+def test_smallest_released_bubble_just_reaches_the_surface():
+    tank = {
+        "oil_volume": "300 L",
+        "return_flow": "100 L/min",
+        "oil_level": "500 mm",
+        "density": "870 kg/m**3",
+        "dynamic_viscosity": "40 mPa*s",
+    }
+    size = _run("F-7003", **tank)["smallest_bubble"]
+    assert _run("F-7003", bubble_diameter=f"{size} mm", **tank)["time_reserve"] == pytest.approx(1.0)
+
+
+def test_servo_stiffness_grows_with_the_square_of_the_area():
+    axis = {"external_force": "20 kN", "loop_gain": "20 1/s", "leakage_flow": "0.8 L/min", "leakage_pressure": "70 bar"}
+    small = _run("F-8308", piston_area="25 cm**2", **axis)
+    large = _run("F-8308", piston_area="50 cm**2", **axis)
+    assert large["closed_loop_stiffness"] == pytest.approx(4.0 * small["closed_loop_stiffness"])
+    assert small["position_error"] * small["closed_loop_stiffness"] == pytest.approx(20.0)
+
+
+def test_air_spring_is_softest_away_from_the_ends():
+    cylinder = {
+        "bore_diameter": "50 mm",
+        "rod_diameter": "20 mm",
+        "stroke": "200 mm",
+        "cap_pressure": "5 bar",
+        "rod_pressure": "5 bar",
+    }
+    near_end, middle, far_end = (
+        _run("F-9117", piston_position=f"{x} mm", **cylinder)["stiffness"] for x in (10, 100, 190)
+    )
+    assert middle < near_end and middle < far_end
+
+
+def test_torque_loss_model_returns_both_tests():
+    machine = {
+        "machine": "motor",
+        "displacement": "100 cm**3/rev",
+        "low_pressure": "70 bar",
+        "low_efficiency": 0.88,
+        "high_pressure": "280 bar",
+        "high_efficiency": 0.95,
+        "tested_speed": "1500 rpm",
+        "tested_viscosity": "32 mm**2/s",
+        "speed": "1500 rpm",
+        "viscosity": "32 mm**2/s",
+        "shear_share": 0.4,
+    }
+    assert _run("F-2009", pressure="70 bar", **machine)["hydromechanical_efficiency"] == pytest.approx(0.88)
+    assert _run("F-2009", pressure="280 bar", **machine)["hydromechanical_efficiency"] == pytest.approx(0.95)
+
+
+def test_cushion_orifice_and_peak_pressure_are_inverse():
+    cushion = {
+        "mass": "800 kg",
+        "entry_speed": "0.4 m/s",
+        "cushion_area": "30 cm**2",
+        "cushion_length": "30 mm",
+        "driving_force": "5 kN",
+        "density": "870 kg/m**3",
+    }
+    hole = _run("F-3304", allowed_pressure="120 bar", **cushion)["used_orifice"]
+    back = _run("F-3304", orifice_diameter=f"{hole} mm", **cushion)
+    assert back["peak_pressure"] == pytest.approx(120.0)
+    speeds = [
+        _run("F-3304", orifice_diameter=f"{hole} mm", position=f"{x} mm", **cushion)["speed_at_position"]
+        for x in (0, 10, 20, 30)
+    ]
+    assert speeds[0] == pytest.approx(0.4) and speeds[-1] == pytest.approx(back["end_speed"])
+    assert all(a > b for a, b in pairwise(speeds))
+
+
+def test_cold_start_limits_just_let_the_flow_pass():
+    line = {"flow": "40 L/min", "length": "2 m", "density": "880 kg/m**3", "available_pressure": "0.25 bar"}
+    got = _run("F-5006", bore="32 mm", kinematic_viscosity="1500 mm**2/s", **line)
+    wide = _run("F-5006", bore=f"{got['smallest_bore']} mm", kinematic_viscosity="1500 mm**2/s", **line)
+    thin = _run("F-5006", bore="32 mm", kinematic_viscosity=f"{got['largest_viscosity']} mm**2/s", **line)
+    assert wide["pressure_drop"] == pytest.approx(0.25)
+    assert thin["pressure_drop"] == pytest.approx(0.25)
+
+
+def test_very_stiff_frame_leaves_the_oil_frequency():
+    axis = {"mass": "2000 kg", "hydraulic_stiffness": "200 kN/mm"}
+    stiff = _run("F-8309", attachment_stiffness="1e9 kN/mm", frame_mass="8000 kg", frame_stiffness="1e9 kN/mm", **axis)
+    assert stiff["frequency_share"] == pytest.approx(1.0, rel=1e-6)
+    soft = _run("F-8309", frame_mass="8000 kg", frame_stiffness="300 kN/mm", **axis)
+    assert soft["natural_frequency"] < min(soft["hydraulic_frequency"], soft["frame_frequency"])
+
+
+def test_choked_exhaust_keeps_the_piston_speed_when_the_load_changes():
+    cylinder = {
+        "bore_diameter": "50 mm",
+        "rod_diameter": "20 mm",
+        "direction": "extend",
+        "supply_pressure": "6 bar",
+        "sonic_conductance": "0.3 L/(s*bar)",
+        "critical_pressure_ratio": 0.3,
+    }
+    empty, loaded = (_run("F-9215", load_force=f"{f} N", **cylinder) for f in (0, 400))
+    assert empty["piston_speed"] == pytest.approx(loaded["piston_speed"])
+    assert empty["exhaust_pressure"] > loaded["exhaust_pressure"]
+
+
+def test_vacuum_reservoir_volume_and_vacuum_are_inverse():
+    size = _run("F-9510", gripper_volume="3 L", reservoir_vacuum="0.8 bar", wanted_vacuum="0.7 bar")
+    back = _run(
+        "F-9510", gripper_volume="3 L", reservoir_vacuum="0.8 bar", reservoir_volume=f"{size['needed_reservoir']} L"
+    )
+    assert back["vacuum_after_opening"] == pytest.approx(0.7)
+
+
+def test_tie_rods_lift_off_exactly_at_the_lift_off_pressure():
+    cylinder = {
+        "bore_diameter": "100 mm",
+        "barrel_outer_diameter": "115 mm",
+        "barrel_length": "300 mm",
+        "rod_count": 4,
+        "stress_area": "157 mm**2",
+        "rod_length": "340 mm",
+        "preload": "45 kN",
+    }
+    limit = _run("F-3108", pressure="160 bar", **cylinder)["lift_off_pressure"]
+    at_limit = _run("F-3108", pressure=f"{limit} bar", **cylinder)
+    assert at_limit["residual_clamp"] == pytest.approx(0.0, abs=1e-6)
+    assert at_limit["rod_force"] == pytest.approx(at_limit["pressure_force"] / 4.0)
+
+
+def test_warm_oil_brakes_less_in_a_plunger_gap():
+    cushion = {
+        "mass": "300 kg",
+        "entry_speed": "0.3 m/s",
+        "cushion_area": "40 cm**2",
+        "cushion_length": "20 mm",
+        "plunger_diameter": "40 mm",
+        "radial_gap": "0.6 mm",
+        "density": "870 kg/m**3",
+    }
+    speeds = [_run("F-3305", dynamic_viscosity=f"{mu} mPa*s", **cushion)["end_speed"] for mu in (10, 20, 40)]
+    assert all(a > b for a, b in pairwise(speeds))
+
+
+def test_pump_controlled_cylinder_gives_back_the_power_of_lifting():
+    cylinder = {
+        "bore_diameter": "100 mm",
+        "rod_diameter": "70 mm",
+        "speed": "0.1 m/s",
+        "charge_pressure": "25 bar",
+        "stroke": "500 mm",
+        "load_force": "60 kN",
+    }
+    up, down = (_run("F-8111", direction=d, **cylinder) for d in ("extend", "retract"))
+    assert up["hydraulic_power"] == pytest.approx(-down["hydraulic_power"])
+    # the pump sees the load less the push of the charge pressure on the rod area
+    assert up["hydraulic_power"] == pytest.approx((60.0 - up["turning_load"]) * 0.1)
+
+
+def test_ring_main_does_not_depend_on_the_direction_of_the_positions():
+    rows = [(40, 800), (90, 1500), (150, 600)]
+    one = _run("F-9406", ring_length="200 m", consumers=[{"position": f"{x} m", "flow": f"{q} L/min"} for x, q in rows])
+    two = _run(
+        "F-9406", ring_length="200 m", consumers=[{"position": f"{200 - x} m", "flow": f"{q} L/min"} for x, q in rows]
+    )
+    assert one["first_arm_flow"] == pytest.approx(two["second_arm_flow"])
+    assert one["meeting_point"] == pytest.approx(200.0 - two["meeting_point"])
+
+
+def test_blow_off_time_shrinks_with_the_supply_pressure():
+    gripper = {
+        "gripper_volume": "0.05 L",
+        "vacuum": "0.7 bar",
+        "sonic_conductance": "0.4 L/(s*bar)",
+        "critical_pressure_ratio": 0.3,
+    }
+    times = [_run("F-9511", supply_pressure=f"{p} bar", **gripper)["release_time"] for p in (0, 0.5, 2, 4)]
+    assert all(a > b for a, b in pairwise(times))

@@ -1,0 +1,252 @@
+calculation: mechanical/M-5306
+cases:
+- id: M-5306-X1
+  title: Round bar with lever
+  kind: cross_check
+  source: 'Polar moment integrated over the section: J = 38349.5197 mm⁴. 600 N·m twist 800 mm by 9.135541°.'
+  inputs:
+    diameter:
+      value: 25
+      unit: mm
+    length:
+      value: 800
+      unit: mm
+    moment:
+      value: 600
+      unit: N*m
+    lever_length:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 38349.5197
+        unit: mm**4
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 9.13554127
+        unit: deg
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 195.569594
+        unit: MPa
+        rel_tol: 1.0e-06
+      lever_force:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      wheel_rate:
+        value: 41.8116291
+        unit: N/mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 47.8335822
+        unit: J
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 3.08268779
+        unit: kg
+        rel_tol: 1.0e-06
+- id: M-5306-X2
+  title: Hollow bar
+  kind: cross_check
+  source: 'The same integral from 8 to 15 mm: J = 73087.5823 mm⁴.'
+  inputs:
+    section: hollow
+    diameter:
+      value: 30
+      unit: mm
+    bore:
+      value: 16
+      unit: mm
+    length:
+      value: 1000
+      unit: mm
+    angle:
+      value: 20
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 73087.5823
+        unit: mm**4
+        rel_tol: 1.0e-06
+      bar_moment:
+        value: 2002.72176
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 411.025039
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_rate:
+        value: 100.136088
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+- id: M-5306-P1
+  title: Stored energy of a square bar
+  kind: published
+  source: 'H. O. Fuchs, Minimum-Weight Springs, table 3: the efficiency of the section is 0.31, so 500 MPa store
+    0.31·τ²/(2·G·ρ) = 62.883 J/kg.'
+  inputs:
+    section: rectangular
+    long_side:
+      value: 20
+      unit: mm
+    short_side:
+      value: 20
+      unit: mm
+    length:
+      value: 700
+      unit: mm
+    moment:
+      value: 832.66103973
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      energy_per_mass:
+        value: 62.8828756
+        unit: J/kg
+        rel_tol: 0.02
+      shear_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 22492.3224
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: M-5306-P2
+  title: Stored energy of a 2:1 bar
+  kind: published
+  source: 'H. O. Fuchs, Minimum-Weight Springs, table 3: the efficiency of the section is 0.26, so 500 MPa store
+    0.26·τ²/(2·G·ρ) = 52.74 J/kg.'
+  inputs:
+    section: rectangular
+    long_side:
+      value: 30
+      unit: mm
+    short_side:
+      value: 15
+      unit: mm
+    length:
+      value: 700
+      unit: mm
+    moment:
+      value: 829.839404329
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      energy_per_mass:
+        value: 52.7404763
+        unit: J/kg
+        rel_tol: 0.02
+      shear_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 23154.0198
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: M-5306-P3
+  title: Stored energy of a 10:1 bar
+  kind: published
+  source: 'H. O. Fuchs, Minimum-Weight Springs, table 3: the efficiency of the section is 0.31, so 500 MPa store
+    0.31·τ²/(2·G·ρ) = 62.883 J/kg.'
+  inputs:
+    section: rectangular
+    long_side:
+      value: 60
+      unit: mm
+    short_side:
+      value: 6
+      unit: mm
+    length:
+      value: 700
+      unit: mm
+    moment:
+      value: 337.311122862
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      energy_per_mass:
+        value: 62.8828756
+        unit: J/kg
+        rel_tol: 0.02
+      shear_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 4047.73249
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: M-5306-B1
+  title: Exactly at the allowable stress
+  kind: boundary
+  source: M = π·d³·τ_zul/16.
+  inputs:
+    diameter:
+      value: 20
+      unit: mm
+    length:
+      value: 700
+      unit: mm
+    moment:
+      value: 1099.55742876
+      unit: N*m
+    allowable_stress:
+      value: 700
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5306-R1
+  title: Bore as large as the bar
+  kind: reject
+  source: No material left.
+  inputs:
+    section: hollow
+    diameter:
+      value: 30
+      unit: mm
+    bore:
+      value: 30
+      unit: mm
+    length:
+      value: 1000
+      unit: mm
+    angle:
+      value: 20
+      unit: deg
+  expect_error: invalid_value
+- id: M-5306-R2
+  title: Side missing
+  kind: reject
+  source: A rectangular bar needs both sides.
+  inputs:
+    section: rectangular
+    long_side:
+      value: 30
+      unit: mm
+    length:
+      value: 1000
+      unit: mm
+    angle:
+      value: 20
+      unit: deg
+  expect_error: missing_input

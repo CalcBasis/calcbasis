@@ -1,0 +1,26 @@
+---
+/** Compression spring between parallel seats, pushed sideways. Slots: F, FQ (forces), sQ (sideways movement), L (length), D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 180, move = 48, R = 48, t = 13, floor = 222, top = 82, y1 = floor - 14, h = floor - top - 28;
+const body = coil(5, R, (u) => ({ x: x0 + (move * (1 - Math.cos(Math.PI * u))) / 2, y: y1 - h * u, angle: -Math.PI / 2 }));
+const line = Array.from({ length: 33 }, (_, i) => i / 32).map((u, i) => `${i ? 'L' : 'M'}${(x0 + (move * (1 - Math.cos(Math.PI * u))) / 2).toFixed(1)} ${(floor - (floor - top) * u).toFixed(1)}`).join(' ');
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="A compression spring between two parallel seats; the upper seat is pushed down and sideways.">
+  <Defs />
+  <rect x="104" y={floor} width="200" height="9" fill="url(#hatch)" /><line x1="104" y1={floor} x2="304" y2={floor} stroke="#14232b" stroke-width="1.5" />
+  <Coil {...body} wire={t} />
+  <rect x={x0 + move - 66} y={top - 10} width="132" height="10" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <path d={line} fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-dasharray="7 4" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={x0} y1={floor} x2={x0} y2="26" stroke-dasharray="12 4 2 4" /><line x1={x0 + move} y1={top - 14} x2={x0 + move} y2="26" />
+    <line x1={x0} y1="32" x2={x0 + move} y2="32" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x0 + move + 70} y1={top} x2="352" y2={top} /><line x1="308" y1={floor} x2="352" y2={floor} /><line x1="346" y1={top} x2="346" y2={floor} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x0 - R} y1={floor - 14} x2={x0 - R} y2="258" /><line x1={x0 + R} y1={floor - 24} x2={x0 + R} y2="258" /><line x1={x0 - R} y1="252" x2={x0 + R} y2="252" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={x0 + move + 20} y1="22" x2={x0 + move + 20} y2={top - 12} marker-end="url(#af)" /><line x1={x0 + move - 128} y1={top - 5} x2={x0 + move - 68} y2={top - 5} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.sQ} x={x0 - 6} y="37" anchor="end" /><Sym s={l.L} x="352" y={(top + floor) / 2 + 4} /><Sym s={l.D} x={x0} y="268" anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={x0 + move + 29} y="38" /><Sym s={l.FQ} x={x0 + move - 120} y={top - 14} /></g>
+</svg>

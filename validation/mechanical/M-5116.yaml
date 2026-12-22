@@ -1,0 +1,109 @@
+calculation: mechanical/M-5116
+cases:
+- id: M-5116-X1
+  title: Compression spring, helix cut into pieces
+  kind: cross_check
+  source: 'The helix of 6 coils with 14 mm pitch cut into 60000 straight pieces: 1134.08848 mm, plus 2 closed coils.'
+  inputs:
+    wire_diameter:
+      value: 8
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 14
+      unit: mm
+    closed_coils: 2
+    quantity: 500
+  expect:
+    no_warnings: true
+    results:
+      wire_length:
+        value: 1.51141898
+        unit: m
+        rel_tol: 1.0e-06
+      spring_mass:
+        value: 0.596381803
+        unit: kg
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 189.014747
+        unit: mm
+        rel_tol: 1.0e-06
+      total_length:
+        value: 755.70949
+        unit: m
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 298.190902
+        unit: kg
+        rel_tol: 1.0e-06
+- id: M-5116-V1
+  title: Tension spring with hooks
+  kind: hand_calculation
+  source: 24·√((π·32)² + 4.25²) + 150 = 2564.898248 mm.
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    active_coils: 24
+    extra_length:
+      value: 150
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wire_length:
+        value: 2.56489825
+        unit: m
+        rel_tol: 1.0e-06
+      pitch_angle:
+        value: 2.42076808
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-5116-B1
+  title: Pitch equal to the wire diameter
+  kind: boundary
+  source: 'Touching coils: the same as without a pitch.'
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    active_coils: 24
+    pitch:
+      value: 4.25
+      unit: mm
+    extra_length:
+      value: 150
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wire_length:
+        value: 2.56489825
+        unit: m
+        rel_tol: 1.0e-06
+- id: M-5116-R1
+  title: Pitch smaller than the wire
+  kind: reject
+  source: Coils cannot lie inside each other.
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    active_coils: 24
+    pitch:
+      value: 4
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,23 @@
+---
+/** Section through two springs, one inside the other. Slots: Da, Di (coils), da, di (wires), g (length difference), c (play), F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 214, floor = 218, top = 62, Ra = 78, ra = 11, Ri = 42, ri = 7, low = top + 22;
+const rows = (n: number, r: number, y1: number, x: number) => { const p = (floor - y1 - 2 * r) / n; return { left: Array.from({ length: n + 1 }, (_, i) => floor - r - i * p), right: Array.from({ length: n }, (_, i) => floor - r - (i + 0.5) * p), x, r }; };
+const both = [rows(5, ra, top, Ra), rows(7, ri, low, Ri)];
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through two compression springs, a thinner and shorter one inside a thicker one.">
+  <Defs />
+  <rect x="106" y={floor} width="216" height="9" fill="url(#hatch)" /><line x1="106" y1={floor} x2="322" y2={floor} stroke="#14232b" stroke-width="1.5" /><rect x="110" y={top - 9} width="208" height="9" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  {both.map((s, k) => <g fill={k ? "#cfe0e6" : "#eef2f3"} stroke="#14232b" stroke-width="1.5">{s.left.map((y) => <circle cx={cx - s.x} cy={y} r={s.r} />)}{s.right.map((y) => <circle cx={cx + s.x} cy={y} r={s.r} />)}</g>)}
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={top - 14} x2={cx} y2="236" stroke-dasharray="12 4 2 4" />
+    <line x1={cx - Ri} y1={floor - 7} x2={cx - Ri} y2="246" /><line x1={cx + Ri} y1={floor - 16} x2={cx + Ri} y2="246" /><line x1={cx - Ri} y1="240" x2={cx + Ri} y2="240" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - Ra} y1={floor - 11} x2={cx - Ra} y2="268" /><line x1={cx + Ra} y1={floor - 24} x2={cx + Ra} y2="268" /><line x1={cx - Ra} y1="262" x2={cx + Ra} y2="262" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - Ri - 6} y1={low} x2={cx + 14} y2={low} /><line x1={cx - 14} y1={top} x2={cx - 14} y2={low} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx - Ra - 10} ${both[0].left[3]} L86 ${both[0].left[3] - 12}`} marker-start="url(#ah)" /><path d={`M${cx + Ri + 5} ${both[1].right[4] - 5} L${cx + 112} ${both[1].right[4] - 26}`} marker-start="url(#ah)" /></g>
+  <line x1={cx} y1="10" x2={cx} y2={top - 11} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.da} x="82" y={both[0].left[3] - 8} anchor="end" /><Sym s={l.di} x={cx + 116} y={both[1].right[4] - 23} /><Sym s={l.g} x={cx - 5} y={top + 17} /><Sym s={l.Di} x={cx + Ri + 6} y="245" /><Sym s={l.Da} x={cx + Ra + 6} y="267" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={cx + 9} y="26" /></g>
+</svg>

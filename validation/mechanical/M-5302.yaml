@@ -1,0 +1,139 @@
+calculation: mechanical/M-5302
+cases:
+- id: M-5302-V1
+  title: Half a turn
+  kind: hand_calculation
+  source: 6 coils of 25 mm become 6.5 coils of 25·6/6.5 = 23.076923 mm; the body grows from 21 to 22.5 mm. A 19
+    mm pin keeps 1.076923 mm; it is gripped at 360·6·(25/22 − 1) = 294.545455°.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    angle:
+      value: 180
+      unit: deg
+    mandrel_diameter:
+      value: 19
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      loaded_coil_diameter:
+        value: 23.0769231
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_inner_diameter:
+        value: 20.0769231
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_outer_diameter:
+        value: 26.0769231
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_coils:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_body_length:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_body_length:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-06
+      mandrel_play:
+        value: 1.07692308
+        unit: mm
+        rel_tol: 1.0e-06
+      angle_until_grip:
+        value: 294.545455
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-5302-V2
+  title: Opened by a quarter turn, coils with gaps
+  kind: hand_calculation
+  source: '6 − 0.25 = 5.75 coils: D = 150/5.75 = 26.086957 mm, body 6.75·3 + 6·0.5 = 23.25 mm.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    angle:
+      value: 90
+      unit: deg
+    direction: unwinding
+    coil_gap:
+      value: 0.5
+      unit: mm
+  expect:
+    warnings:
+    - against_winding
+    results:
+      loaded_coil_diameter:
+        value: 26.0869565
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_change:
+        value: 1.08695652
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_body_length:
+        value: 23.25
+        unit: mm
+        rel_tol: 1.0e-06
+      free_body_length:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5302-B1
+  title: Pin just gripped
+  kind: boundary
+  source: At 6·(25/22 − 1) more coils the inner diameter equals the 19 mm pin (0.1° less is used).
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    angle:
+      value: 294.445454545
+      unit: deg
+    mandrel_diameter:
+      value: 19
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel_play:
+        value: 0.000896332814
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-5302-R1
+  title: Pin too thick
+  kind: reject
+  source: A 22 mm pin does not fit into a spring with 22 mm inner diameter.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    angle:
+      value: 90
+      unit: deg
+    mandrel_diameter:
+      value: 22
+      unit: mm
+  expect_error: invalid_value

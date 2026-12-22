@@ -1,0 +1,110 @@
+calculation: mechanical/F-5112
+cases:
+- id: F-5112-V1
+  title: 25 mm hose at 250 bar with an accumulator, pump of 100 L/min
+  kind: hand_calculation
+  source: '250 bar x 4.908739 cm² = 12271.8463 N; jet 239.73165 m/s, so 102.3799 kg/s x speed = 24543.6926 N. The pump alone:
+    3.395305 m/s and 4.923193 N.'
+  inputs:
+    pressure: 250 bar
+    bore: 25 mm
+    density: 870 kg/m**3
+    pump_flow: 100 L/min
+    restraint_force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 12271.8463
+        unit: N
+        rel_tol: 1.0e-06
+      stored_reaction:
+        value: 24543.6926
+        unit: N
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 24543.6926
+        unit: N
+        rel_tol: 1.0e-06
+      stored_jet_speed:
+        value: 239.731651
+        unit: m/s
+        rel_tol: 1.0e-06
+      stored_flow:
+        value: 7060.67993
+        unit: L/min
+        rel_tol: 1.0e-06
+      pump_jet_speed:
+        value: 3.39530545
+        unit: m/s
+        rel_tol: 1.0e-06
+      pump_reaction:
+        value: 4.92319291
+        unit: N
+        rel_tol: 1.0e-06
+      restraint_safety:
+        value: 1.22230996
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5112-V2
+  title: With pipe loss, and a pinhole of 0.5 mm
+  kind: hand_calculation
+  source: 'Three velocity heads lost: half the speed, so half of p·A; then the tearing force counts. Pinhole 239.7317 m/s,
+    1.694563 L/min, 5.890486 N.'
+  inputs:
+    pressure: 250 bar
+    bore: 25 mm
+    density: 870 kg/m**3
+    loss_coefficient: 3
+    pinhole_diameter: 0.5 mm
+  expect:
+    warnings:
+    - injection_hazard
+    results:
+      stored_reaction:
+        value: 6135.92315
+        unit: N
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 12271.8463
+        unit: N
+        rel_tol: 1.0e-06
+      pinhole_jet_speed:
+        value: 239.731651
+        unit: m/s
+        rel_tol: 1.0e-06
+      pinhole_flow:
+        value: 1.69456318
+        unit: L/min
+        rel_tol: 1.0e-06
+      pinhole_reaction:
+        value: 5.89048623
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-5112-B1
+  title: Restraint too weak
+  kind: boundary
+  source: 10 kN against twice p·A; flagged.
+  inputs:
+    pressure: 250 bar
+    bore: 25 mm
+    density: 870 kg/m**3
+    restraint_force: 10 kN
+  expect:
+    warnings:
+    - restraint_too_weak
+    results:
+      restraint_safety:
+        value: 0.407436654
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5112-R1
+  title: Flow that cannot pass
+  kind: reject
+  source: 100 L/min do not go through 1 mm at 10 bar.
+  inputs:
+    pressure: 10 bar
+    bore: 1 mm
+    density: 870 kg/m**3
+    pump_flow: 100 L/min
+  expect_error: out_of_scope

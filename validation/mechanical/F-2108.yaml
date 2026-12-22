@@ -1,0 +1,123 @@
+calculation: mechanical/F-2108
+cases:
+- id: F-2108-V1
+  title: Pitch circle 80 mm, 18 degrees, 1800 rpm, 60 degrees after the dead centre
+  kind: hand_calculation
+  source: 'Slipper as a point on the plate in space, differences over 10 µs: way 6.498394 mm, 2.121620 m/s, 230.8916 m/s²,
+    7.832632 m/s on the plate. Force 250 bar x π/4 x 2² = 7853.9816 N, resolved on the plate.'
+  inputs:
+    pitch_circle_diameter: 80 mm
+    piston_diameter: 20 mm
+    swash_angle: 18 deg
+    speed: 1800 rpm
+    rotation_angle: 60 deg
+    pressure: 250 bar
+  expect:
+    no_warnings: true
+    results:
+      position:
+        value: 6.49839392
+        unit: mm
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 2.12161964
+        unit: m/s
+        rel_tol: 1.0e-05
+      piston_acceleration:
+        value: 230.89161
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      slipper_speed:
+        value: 7.83263199
+        unit: m/s
+        rel_tol: 1.0e-05
+      stroke:
+        value: 25.9935757
+        unit: mm
+        rel_tol: 1.0e-06
+      piston_flow:
+        value: 39.9915881
+        unit: L/min
+        rel_tol: 1.0e-05
+      piston_force:
+        value: 7853.98163
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 2551.91333
+        unit: N
+        rel_tol: 1.0e-06
+      slipper_force:
+        value: 8258.165
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-2108-V2
+  title: Mid-stroke, and the force that holds the slipper
+  kind: hand_calculation
+  source: 'Fastest at 90 degrees: stroke x ω/2 = 2.449837 m/s; 0.12 kg x stroke/2 x ω² = 55.41400 N.'
+  inputs:
+    pitch_circle_diameter: 80 mm
+    piston_diameter: 20 mm
+    swash_angle: 18 deg
+    speed: 1800 rpm
+    piston_mass: 0.12 kg
+  expect:
+    no_warnings: true
+    results:
+      piston_speed:
+        value: 2.44983679
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 2.44983679
+        unit: m/s
+        rel_tol: 1.0e-06
+      piston_acceleration:
+        value: 0.0
+        unit: m/s**2
+        abs_tol: 1.0e-09
+      largest_acceleration:
+        value: 461.783356
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 55.4140028
+        unit: N
+        rel_tol: 1.0e-06
+      holding_pressure:
+        value: 1.76388249
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2108-B1
+  title: Plate upright
+  kind: boundary
+  source: At 0 degrees the pistons stand still and the slipper runs on a circle.
+  inputs:
+    pitch_circle_diameter: 80 mm
+    piston_diameter: 20 mm
+    swash_angle: 0 deg
+    speed: 1800 rpm
+  expect:
+    results:
+      stroke:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      piston_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      slipper_speed:
+        value: 7.53982237
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-2108-R1
+  title: Plate too steep
+  kind: reject
+  source: 60 degrees is no swash plate machine.
+  inputs:
+    pitch_circle_diameter: 80 mm
+    piston_diameter: 20 mm
+    swash_angle: 60 deg
+    speed: 1800 rpm
+  expect_error: out_of_scope

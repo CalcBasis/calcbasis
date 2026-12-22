@@ -1,0 +1,10 @@
+---
+/** Wire of a coil spring from lib/coil, drawn as round bars: the far half turns behind the near ones. */
+import type { Piece } from "../../lib/coil";
+interface Props { near: Piece[]; far: Piece[]; wire: number }
+const { near, far, wire } = Astro.props;
+---
+<g stroke-linecap="round">
+  {far.map(([a, b, c, d]) => <g><line x1={a} y1={b} x2={c} y2={d} stroke="#14232b" stroke-width={wire} /><line x1={a} y1={b} x2={c} y2={d} stroke="#c3ced2" stroke-width={wire - 3} /></g>)}
+  {near.map(([a, b, c, d]) => <g><line x1={a} y1={b} x2={c} y2={d} stroke="#14232b" stroke-width={wire} /><line x1={a} y1={b} x2={c} y2={d} stroke="#eef2f3" stroke-width={wire - 3} /></g>)}
+</g>

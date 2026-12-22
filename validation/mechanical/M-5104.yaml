@@ -1,0 +1,132 @@
+calculation: mechanical/M-5104
+cases:
+- id: M-5104-P1
+  title: Limit of slenderness of Fig. 7
+  kind: published
+  source: 'IS 7906 (Part 1):1997, figure 7: for G/E = 78500/206000 a spring with ν·L_0/D = 2.63 or less never buckles.'
+  inputs:
+    coil_diameter:
+      value: 100
+      unit: mm
+    free_length:
+      value: 250
+      unit: mm
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      safe_slenderness:
+        value: 2.63
+        unit: '1'
+        rel_tol: 0.002
+      effective_slenderness:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_free_length:
+        value: 263.0
+        unit: mm
+        rel_tol: 0.002
+- id: M-5104-X1
+  title: Column with bending and shear flexibility
+  kind: cross_check
+  source: The loaded spring as a column with the length L_0 − s; the first root of P·(1 + P/S) = π²·B/(ν·L)² is
+    s = 26.9218060 mm.
+  inputs:
+    coil_diameter:
+      value: 40
+      unit: mm
+    free_length:
+      value: 180
+      unit: mm
+    deflection:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_deflection:
+        value: 26.921806
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 153.078194
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.2892213
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5104-X2
+  title: One end free, too much deflection
+  kind: cross_check
+  source: The same column with ν = 2 buckles at 5.7015321 mm, before the 60 mm are reached.
+  inputs:
+    coil_diameter:
+      value: 40
+      unit: mm
+    free_length:
+      value: 200
+      unit: mm
+    deflection:
+      value: 60
+      unit: mm
+    seating: fixed_free
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    warnings:
+    - spring_buckles
+    results:
+      buckling_deflection:
+        value: 5.70153209
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1052.34872
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5104-B1
+  title: At the limit of slenderness
+  kind: boundary
+  source: At the limit the root is zero and the deflection is L_0/(2·(1 − G/E)) = 0.8078·L_0.
+  inputs:
+    coil_diameter:
+      value: 40
+      unit: mm
+    free_length:
+      value: 210.64765917458035
+      unit: mm
+    seating: both_fixed
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_deflection:
+        value: 170.170266
+        unit: mm
+        rel_tol: 0.0001
+      safe_free_length:
+        value: 210.647659
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5104-R1
+  title: Deflection longer than the spring
+  kind: reject
+  source: A spring of 100 mm cannot be pressed by 120 mm.
+  inputs:
+    coil_diameter:
+      value: 40
+      unit: mm
+    free_length:
+      value: 100
+      unit: mm
+    deflection:
+      value: 120
+      unit: mm
+  expect_error: invalid_value
