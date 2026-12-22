@@ -1,0 +1,130 @@
+calculation: mechanical/T-4211
+cases:
+- id: T-4211-V1
+  title: 30 m tank with 12 vents
+  kind: hand_calculation
+  source: '0.06·30 = 1.8 m²; π·30/12 = 7.85 m, so one vent in any 10 m: 0.2 m².'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    vents: 12
+    vent_area:
+      value: 0.25
+      unit: m**2
+    centre_vent_area:
+      value: 0.03
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      required_total_area:
+        value: 1.8
+        unit: m**2
+        rel_tol: 1.0e-06
+      fewest_vents:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vent_spacing:
+        value: 7.85398163
+        unit: m
+        rel_tol: 1.0e-06
+      required_vent_area:
+        value: 0.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      open_area:
+        value: 3.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4211-V2
+  title: Many small vents
+  kind: hand_calculation
+  source: '40 vents, 2.36 m apart, 4 in any 10 m: max(1.8/40, 0.2/4) = 0.05 m².'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    vents: 40
+    vent_area:
+      value: 0.04
+      unit: m**2
+    centre_vent_area:
+      value: 0.02
+      unit: m**2
+  expect:
+    warnings:
+    - vents_too_small
+    - centre_vent_too_small
+    results:
+      required_vent_area:
+        value: 0.05
+        unit: m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4211-X1
+  title: US units
+  kind: cross_check
+  source: 0.2 ft²/ft of diameter is 0.061 m²/m; the metric rule rounds it.
+  inputs:
+    diameter:
+      value: 30.48
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      required_total_area:
+        value: 1.8580608
+        unit: m**2
+        rel_tol: 0.02
+- id: T-4211-B1
+  title: 'Small tank: four vents'
+  kind: boundary
+  source: π·8/10 = 2.5, but never fewer than 4.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fewest_vents:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_vent_area:
+        value: 0.2
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: T-4211-B2
+  title: One vent too few
+  kind: boundary
+  source: 9 vents are 10.5 m apart.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    vents: 9
+  expect:
+    warnings:
+    - too_few_vents
+    results:
+      vent_spacing:
+        value: 10.4719755
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-4211-R1
+  title: Diameter without a unit
+  kind: reject
+  source: 30 can be metres or feet.
+  inputs:
+    diameter: 30.0
+  expect_error: missing_unit

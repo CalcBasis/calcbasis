@@ -9,7 +9,7 @@ const { labels: l } = Astro.props;
 const wall = [14, 11, 8, 6, 5];
 const y = (n: number) => 230 - 34 * n;
 const mark = l.t || l.z ? 2 : -1;
-const level = l.HL ? 78 : 0;
+const level = l.HL || l.H ? 78 : 0;
 ---
 <svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section through a storage tank. The shell is built from courses of plate that get thinner towards the top.">
   <Defs />
@@ -34,6 +34,7 @@ const level = l.HL ? 78 : 0;
     {l.D && <path d="M120 240 V258 M320 240 V258" />}
     {l.HL && <><path d={`M324 ${level} H404 M344 230 H404`} /><line x1="396" y1={level + 2} x2="396" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
     {l.z && <><path d="M329 162 H372" /><line x1="362" y1="164" x2="362" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H && !l.HL && <path d={`M324 ${level} H370 M329 162 H370`} />}
     {l.H && <line x1="362" y1={level + 2} x2="362" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" />}
     {l.W && <><path d="M108 128 H70 M108 162 H70" /><line x1="78" y1="130" x2="78" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
     {l.t && <path d="M156 133 L117 143" marker-end="url(#ah)" />}

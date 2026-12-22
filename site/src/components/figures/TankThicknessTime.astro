@@ -1,0 +1,17 @@
+---
+/** Thickness of a plate over time. Slots: tp, tm, tmin, a, RCA, RL, Tu, Tv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 286" role="img" aria-label="Diagram of plate thickness over time. The line falls from the earlier reading to the reading of today and on to the smallest thickness.">
+  <Defs />
+  <path d="M60 20 V236 H420" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M60 180 H412" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M60 50 L160 94" stroke="#2f6f8f" stroke-width="3" /><path d="M160 94 L355 180" stroke="#2f6f8f" stroke-width="2.5" stroke-dasharray="8 5" />
+  <g fill="#b93a0a"><circle cx="60" cy="50" r="5" /><circle cx="160" cy="94" r="5" /></g><g fill="#fff" stroke="#b93a0a" stroke-width="2"><circle cx="209" cy="115.6" r="4.5" /><circle cx="257" cy="136.8" r="4.5" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M160 102 V262 M355 184 V262 M209 122 V210 M257 143 V232" stroke-dasharray="4 3" /><line x1="62" y1="254" x2="158" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="254" x2="353" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="206" x2="207" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="226" x2="255" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M166 94 H402" /><line x1="394" y1="96" x2="394" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="note"><text x="68" y="24">thickness</text><text x="388" y="230">time</text><text x="142" y="84">today</text></g>
+  <g class="sym"><Sym s={l.tp} x={34} y={54} /><Sym s={l.tm} x={148} y={116} /><Sym s={l.tmin} x={18} y={184} /><Sym s={l.a} x={106} y={274} /><Sym s={l.RL} x={250} y={274} /><Sym s={l.Tv} x={176} y={200} /><Sym s={l.Tu} x={262} y={224} /><Sym s={l.RCA} x={402} y={142} /></g>
+</svg>
