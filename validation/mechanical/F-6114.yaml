@@ -1,0 +1,120 @@
+calculation: mechanical/F-6114
+cases:
+- id: F-6114-V1
+  title: 20 L piston accumulator with two bottles of 50 L
+  kind: hand_calculation
+  source: The gas takes 111.34508 L at 200 bar and 107.54997 L at 210 bar. 12.45003 L of oil fit into the 20 L. For 5 L
+    of oil 138.0981 L of bottles were found by trial; 172.7705 L would fill the accumulator.
+  inputs:
+    accumulator_volume: 20 L
+    bottle_volume: 50 L
+    bottle_count: 2
+    precharge_pressure: 180 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 210 bar
+    polytropic_exponent: 1.4
+    wanted_volume: 3.5 L
+  expect:
+    no_warnings: true
+    results:
+      usable_volume:
+        value: 3.79511127
+        unit: L
+        rel_tol: 1.0e-06
+      oil_at_maximum:
+        value: 12.4500348
+        unit: L
+        rel_tol: 1.0e-06
+      fill_share:
+        value: 0.622501739
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_bottle_volume:
+        value: 172.770546
+        unit: L
+        rel_tol: 1.0e-06
+      without_bottles:
+        value: 0.632518545
+        unit: L
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 120.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6114-V2
+  title: 5 L wanted
+  kind: hand_calculation
+  source: Trial gives 138.0981 L of bottles, and 16.40273 L of oil at 210 bar that the accumulator must take.
+  inputs:
+    accumulator_volume: 20 L
+    bottle_volume: 50 L
+    bottle_count: 2
+    precharge_pressure: 180 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 210 bar
+    polytropic_exponent: 1.4
+    wanted_volume: 5 L
+  expect:
+    warnings:
+    - too_little_oil
+    results:
+      needed_bottle_volume:
+        value: 138.098131
+        unit: L
+        rel_tol: 1.0e-06
+      needed_accumulator_volume:
+        value: 16.402727
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6114-B1
+  title: No bottles
+  kind: boundary
+  source: With no bottle the accumulator works alone.
+  inputs:
+    accumulator_volume: 20 L
+    bottle_volume: 50 L
+    bottle_count: 0
+    precharge_pressure: 180 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 210 bar
+    polytropic_exponent: 1.4
+  expect:
+    results:
+      usable_volume:
+        value: 0.632518545
+        unit: L
+        rel_tol: 1.0e-06
+      without_bottles:
+        value: 0.632518545
+        unit: L
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 20.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6114-R1
+  title: Oil does not fit
+  kind: reject
+  source: With 200 L of bottles more oil than 20 L would flow in.
+  inputs:
+    accumulator_volume: 20 L
+    bottle_volume: 50 L
+    bottle_count: 4
+    precharge_pressure: 180 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 210 bar
+    polytropic_exponent: 1.4
+  expect_error: out_of_scope
+- id: F-6114-R2
+  title: Precharge above the lowest pressure
+  kind: reject
+  source: The accumulator would be empty before.
+  inputs:
+    accumulator_volume: 20 L
+    bottle_volume: 50 L
+    bottle_count: 2
+    precharge_pressure: 205 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 210 bar
+    polytropic_exponent: 1.4
+  expect_error: out_of_scope

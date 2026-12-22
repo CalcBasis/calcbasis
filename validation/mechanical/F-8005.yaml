@@ -1,0 +1,166 @@
+calculation: mechanical/F-8005
+cases:
+- id: F-8005-V1
+  title: 'Press cycle: approach, press, hold, return'
+  kind: hand_calculation
+  source: Pressures 15.9525, 163.3803, 176.7828, 30.8275 bar and flows 94.2478, 11.7810, 0.0000, 48.0664 L/min. One cycle
+    of 9.5 s takes 4.74380 L and 21.529797 kJ.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    back_pressure: 5 bar
+    cylinder_efficiency: 0.95
+    phases:
+    - stroke: 300 mm
+      duration: 1.5 s
+      force: 10 kN
+    - stroke: 100 mm
+      duration: 4 s
+      force: 120 kN
+    - stroke: 0 mm
+      duration: 2 s
+      force: 130 kN
+    - stroke: -400 mm
+      duration: 2 s
+      force: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      highest_pressure:
+        value: 176.78278
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_pressure_phase:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 94.2477796
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_flow_phase:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 3.20796387
+        unit: kW
+        rel_tol: 1.0e-06
+      corner_power:
+        value: 27.7689741
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 2.26629444
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 29.9608731
+        unit: L/min
+        rel_tol: 1.0e-06
+      oil_per_cycle:
+        value: 4.74380491
+        unit: L
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 9.5
+        unit: s
+        rel_tol: 1.0e-06
+      work_per_cycle:
+        value: 21.5297972
+        unit: kJ
+        rel_tol: 1.0e-06
+      use_of_corner_power:
+        value: 0.0816124655
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8005-V2
+  title: Lowering with a pulling load
+  kind: hand_calculation
+  source: On the way down the load of 30 kN drives the cylinder, so no pressure is needed there.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    phases:
+    - stroke: 500 mm
+      duration: 5 s
+      force: 40 kN
+    - stroke: -500 mm
+      duration: 3 s
+      force: -30 kN
+  expect:
+    warnings:
+    - load_drives
+    results:
+      highest_pressure:
+        value: 50.9295818
+        unit: bar
+        rel_tol: 1.0e-06
+      work_per_cycle:
+        value: 20.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 2.5
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-8005-B1
+  title: One phase
+  kind: boundary
+  source: With a single phase mean and corner power are the same; the cylinder does not come back, which is flagged.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    phases:
+    - stroke: 500 mm
+      duration: 5 s
+      force: 40 kN
+  expect:
+    warnings:
+    - cycle_not_closed
+    results:
+      use_of_corner_power:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-8005-R1
+  title: Cylinder never moves
+  kind: reject
+  source: Only a hold.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    back_pressure: 5 bar
+    cylinder_efficiency: 0.95
+    phases:
+    - stroke: 0 mm
+      duration: 2 s
+      force: 50 kN
+  expect_error: out_of_scope
+- id: F-8005-R2
+  title: Rod thicker than the bore
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    bore_diameter: 70 mm
+    rod_diameter: 100 mm
+    back_pressure: 5 bar
+    cylinder_efficiency: 0.95
+    phases:
+    - stroke: 300 mm
+      duration: 1.5 s
+      force: 10 kN
+    - stroke: 100 mm
+      duration: 4 s
+      force: 120 kN
+    - stroke: 0 mm
+      duration: 2 s
+      force: 130 kN
+    - stroke: -400 mm
+      duration: 2 s
+      force: 8 kN
+  expect_error: out_of_scope

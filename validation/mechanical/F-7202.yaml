@@ -1,0 +1,116 @@
+calculation: mechanical/F-7202
+cases:
+- id: F-7202-V1
+  title: 12 kW with oil at 60 °C and air at 20 °C
+  kind: hand_calculation
+  source: HANSA-FLEX takes the same 40 °C between oil and air. 12 kW x 1.15/40 = 0.345 kW/K. A cooler with 0.4 kW/K takes
+    16 kW and lets the oil settle at 50 °C; 100 L/min of oil cool by 4.27909 °C.
+  inputs:
+    heat: 12 kW
+    oil_temperature: 60 degC
+    air_temperature: 20 degC
+    reserve: 0.15
+    oil_flow: 100 L/min
+    specific_cooling: 0.4 kW/K
+  expect:
+    no_warnings: true
+    results:
+      temperature_difference:
+        value: 40.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_specific_cooling:
+        value: 0.345
+        unit: kW/K
+        rel_tol: 1.0e-06
+      oil_temperature_drop:
+        value: 4.27909188
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 16.0
+        unit: kW
+        rel_tol: 1.0e-06
+      capacity_ratio:
+        value: 1.15942029
+        unit: '1'
+        rel_tol: 1.0e-06
+      settled_oil_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_air_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7202-V2
+  title: Hot day
+  kind: hand_calculation
+  source: 'At 45 °C of air only 15 °C are left: 0.8 kW/K are needed, and with 0.4 kW/K the oil goes to 75 °C.'
+  inputs:
+    heat: 12 kW
+    oil_temperature: 60 degC
+    air_temperature: 45 degC
+    specific_cooling: 0.4 kW/K
+  expect:
+    warnings:
+    - cooler_too_small
+    results:
+      needed_specific_cooling:
+        value: 0.8
+        unit: kW/K
+        rel_tol: 1.0e-06
+      settled_oil_temperature:
+        value: 75.0
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+      highest_air_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7202-B1
+  title: Cooler that just fits
+  kind: boundary
+  source: 0.3 kW/K keep the oil exactly at 60 °C.
+  inputs:
+    heat: 12 kW
+    oil_temperature: 60 degC
+    air_temperature: 20 degC
+    specific_cooling: 0.3 kW/K
+  expect:
+    results:
+      capacity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settled_oil_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_air_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7202-R1
+  title: Air warmer than the oil
+  kind: reject
+  source: Air of 65 °C cannot cool oil of 60 °C.
+  inputs:
+    heat: 12 kW
+    oil_temperature: 60 degC
+    air_temperature: 65 degC
+  expect_error: out_of_scope
+- id: F-7202-R2
+  title: Too little oil flow
+  kind: reject
+  source: 5 L/min would have to cool by more than the 40 °C there are.
+  inputs:
+    heat: 12 kW
+    oil_temperature: 60 degC
+    air_temperature: 20 degC
+    oil_flow: 5 L/min
+  expect_error: out_of_scope

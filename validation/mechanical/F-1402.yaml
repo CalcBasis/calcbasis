@@ -1,0 +1,106 @@
+calculation: mechanical/F-1402
+cases:
+- id: F-1402-V1
+  title: Cold oil of 1000 mPa·s through 1 mm
+  kind: hand_calculation
+  source: 'The pressure drop was worked out from trial flows until it reached 20 bar: 1.625728 L/min with Re = 30.0141 and
+    C_d = 0.508787. The constant coefficient would give 1.949132 L/min. 95 % are reached at Re = 83.4845, which needs 119.2766
+    bar.'
+  inputs:
+    orifice_diameter: 1 mm
+    pressure_difference: 20 bar
+    dynamic_viscosity: 1000 mPa*s
+  expect:
+    warnings:
+    - depends_on_viscosity
+    results:
+      flow:
+        value: 1.62572757
+        unit: L/min
+        rel_tol: 1.0e-06
+      discharge_coefficient:
+        value: 0.508787309
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 30.0141392
+        unit: '1'
+        rel_tol: 1.0e-06
+      turbulent_flow:
+        value: 1.94913238
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.834077556
+        unit: '1'
+        rel_tol: 1.0e-06
+      settled_reynolds:
+        value: 83.4844663
+        unit: '1'
+        rel_tol: 1.0e-06
+      settled_pressure:
+        value: 119.276592
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1402-V2
+  title: Warm oil, own coefficients
+  kind: hand_calculation
+  source: 'With C_t = 0.65 and δ = 0.25: 10.331348 L/min, Re = 4336.04; the coefficient has settled.'
+  inputs:
+    orifice_diameter: 1.5 mm
+    pressure_difference: 100 bar
+    dynamic_viscosity: 30 mPa*s
+    density: 890 kg/m**3
+    turbulent_coefficient: 0.65
+    laminar_coefficient: 0.25
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 10.3313482
+        unit: L/min
+        rel_tol: 1.0e-06
+      discharge_coefficient:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 4336.04082
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1402-B1
+  title: Creeping flow
+  kind: boundary
+  source: 'At a very low Reynolds number C_d = δ·√Re, so C_d = 0.04 x 0.0208567: the flow is in proportion to the pressure
+    drop.'
+  inputs:
+    orifice_diameter: 0.5 mm
+    pressure_difference: 0.001 bar
+    dynamic_viscosity: 10000 mPa*s
+  expect:
+    warnings:
+    - depends_on_viscosity
+    results:
+      flow:
+        value: 4.71238898e-06
+        unit: L/min
+        rel_tol: 0.002
+- id: F-1402-R1
+  title: No pressure drop
+  kind: reject
+  source: Without a pressure drop nothing flows.
+  inputs:
+    orifice_diameter: 1 mm
+    pressure_difference: 0 bar
+    dynamic_viscosity: 30 mPa*s
+  expect_error: out_of_scope
+- id: F-1402-R2
+  title: Coefficient above 1
+  kind: reject
+  source: No hole passes more than the ideal flow.
+  inputs:
+    orifice_diameter: 1 mm
+    pressure_difference: 10 bar
+    dynamic_viscosity: 30 mPa*s
+    turbulent_coefficient: 1.2
+  expect_error: out_of_scope
