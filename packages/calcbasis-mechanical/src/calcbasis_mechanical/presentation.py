@@ -2433,6 +2433,13 @@ PIPING = {
             "Use this for a Eurocode 4 composite column (encased, partially encased or concrete filled tube) by the simplified method of 6.7.3: from the areas, second moments of area and materials it gives N_pl,Rd, λ̄, χ and the axial check, and with M_pl,Rd the second-order moment and the N-M check (6.45). It is part of the hosted service."
         ),
     },
+    "mechanical/G-5007": {
+        "group": "steel-plates",
+        "slug": "g-5007-en-stiffened-plate-buckling",
+        "guidance": (
+            "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

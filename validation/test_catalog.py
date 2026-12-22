@@ -480,6 +480,7 @@ def test_published_slugs_never_change():
         "mechanical/G-5009": "g-5009-en-reduced-stress-method",
         "mechanical/G-6503": "g-6503-en-joint-initial-stiffness",
         "mechanical/G-7604": "g-7604-en-composite-column",
+        "mechanical/G-5007": "g-5007-en-stiffened-plate-buckling",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

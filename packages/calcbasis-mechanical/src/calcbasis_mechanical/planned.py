@@ -1143,6 +1143,18 @@ _PLANNED = (
         keywords=('composite column simplified method', 'EN 1994-1-1 6.7.3', 'concrete filled tube column eurocode', 'encased composite column', '欧标 组合柱 简化法', '钢管混凝土柱 欧标', '型钢混凝土柱 欧标'),
         related=('mechanical/G-7601', 'mechanical/G-7602', 'mechanical/G-4109'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5007',
+        name='Plate and column type buckling of a compressed plate panel (EN 1993-1-5 4.5)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction factor ρ_c of a compressed unstiffened or longitudinally stiffened plate by EN 1993-1-5 4.5: plate type ρ from λ̄_p (σ_cr,p given, from the orthotropic plate of Annex A.1 or the one-stiffener strut of A.2.2), column type χ_c from σ_cr,c with the increased imperfection factor α_e, and the interpolation (4.13).'
+        ),
+        methods=('EN 1993-1-5:2006 incl. AC:2009 4.5.2 to 4.5.4 (4.7) to (4.13); Annex A.1, A.2.2',),
+        keywords=('column-like plate buckling', 'stiffened plate rho c', 'EN 1993-1-5 4.5', 'longitudinal stiffener interpolation', '欧标 加劲板 柱型屈曲', '板型 柱型 插值 ρc'),
+        related=('mechanical/G-5004', 'mechanical/G-5009', 'mechanical/G-5001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
