@@ -31,6 +31,12 @@ LOAD_GROUPS = {
         "description": "Roof snow load, shape coefficients for pitched, multi-span and cylindrical roofs, drifts "
         "at steps and obstructions, and local effects of Eurocode 1 with the recommended values as defaults.",
     },
+    "seismic-eurocode": {
+        "name": "Seismic actions to EN 1998-1",
+        "name_zh": "地震作用（欧标 EN 1998-1）",
+        "description": "Ground acceleration, elastic and design response spectra, base shear, storey forces, drift and "
+        "P-Δ checks of buildings to Eurocode 8 with the recommended values as defaults.",
+    },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
         "name_zh": "雪荷载（国标 GB 50009）",
@@ -52,6 +58,26 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "a_g/g": r"a_g / g",
+    "a_gR": r"a_{gR}",
+    "a_vg": r"a_{vg}",
+    "γ_I,used": r"\gamma_{I,used}",
+    "S_e,max": r"S_{e,max}",
+    "S_d,max": r"S_{d,max}",
+    "S_d/g": r"S_d / g",
+    "S_De": r"S_{De}",
+    "S_ve": r"S_{ve}",
+    "S_vd": r"S_{vd}",
+    "T_B,used": r"T_{B,used}",
+    "T_C,used": r"T_{C,used}",
+    "T_D,used": r"T_{D,used}",
+    "F_b/(m g)": r"F_b / (m g)",
+    "T_lim": r"T_{lim}",
+    "1/(1 − θ)": r"1/(1 - \theta)",
+    "θ/0.3": r"\theta / 0.3",
+    "ν d_r/d_lim": r"\nu d_r / d_{lim}",
+    "ν d_r": r"\nu d_r",
+    "ν_used": r"\nu_{used}",
     "w_e − w_i": r"w_e - w_i",
     "σ_a,x": r"\sigma_{a,x}",
     "Φ_1,x": r"\Phi_{1,x}",
@@ -1126,6 +1152,132 @@ LOADS = {
             r"\sigma = -\kappa\, E\, \dfrac{|\delta_0| - g}{L}\, \mathrm{sign}(\delta_0), \quad \sigma = 0\ (|\delta_0| \le g)",
             r"N = \sigma A",
             r"\delta = \delta_0 + \dfrac{\sigma L}{E}",
+        ],
+    },
+    "mechanical/L-7002": {
+        "group": "seismic-eurocode",
+        "slug": "l-7002-en-design-ground-acceleration",
+        "featured_case": "L-7002-V1",
+        "guidance": (
+            "Use this first for a Eurocode 8 design, to turn the zone map value into the design ground acceleration."
+        ),
+        "formulas_latex": [
+            r"a_g = \gamma_I\, a_{gR}, \quad \gamma_I = 0.8,\ 1.0,\ 1.2,\ 1.4\ \text{(I to IV)}",
+        ],
+    },
+    "mechanical/L-7003": {
+        "group": "seismic-eurocode",
+        "slug": "l-7003-en-elastic-response-spectrum",
+        "featured_case": "L-7003-V1",
+        "guidance": (
+            "Use this for elastic spectral acceleration and displacement, for example for isolated structures, displacement checks or damping other than 5 %."
+        ),
+        "formulas_latex": [
+            r"0 \le T \le T_B:\ S_e = a_g S \left[1 + \dfrac{T}{T_B}(2.5\, \eta - 1)\right]",
+            r"T_B \le T \le T_C:\ S_e = 2.5\, a_g S\, \eta",
+            r"T_C \le T \le T_D:\ S_e = 2.5\, a_g S\, \eta\, \dfrac{T_C}{T}",
+            r"T_D \le T \le 4\,\mathrm{s}:\ S_e = 2.5\, a_g S\, \eta\, \dfrac{T_C T_D}{T^2}",
+            r"\eta = \sqrt{\dfrac{10}{5 + \xi}} \ge 0.55",
+            r"S_{De} = S_e \left(\dfrac{T}{2\pi}\right)^2, \quad d_g = 0.025\, a_g S\, T_C T_D",
+        ],
+    },
+    "mechanical/L-7005": {
+        "group": "seismic-eurocode",
+        "slug": "l-7005-en-vertical-spectrum",
+        "featured_case": "L-7005-V1",
+        "guidance": (
+            "Use this for long spans, cantilevers and prestressed members, where the vertical earthquake can matter."
+        ),
+        "formulas_latex": [
+            r"a_{vg} = 0.90\, a_g\ \text{(Type 1)}, \quad 0.45\, a_g\ \text{(Type 2)}",
+            r"S_{ve} = a_{vg}\left[1 + \tfrac{T}{T_B}(3.0\, \eta - 1)\right],\ 3.0\, a_{vg} \eta,\ 3.0\, a_{vg} \eta \tfrac{T_C}{T},\ 3.0\, a_{vg} \eta \tfrac{T_C T_D}{T^2}",
+            r"S_{vd} = a_{vg}\left[\tfrac{2}{3} + \tfrac{T}{T_B}\left(\tfrac{2.5}{q} - \tfrac{2}{3}\right)\right],\ \tfrac{2.5\, a_{vg}}{q},\ \tfrac{2.5\, a_{vg}}{q} \tfrac{T_C}{T},\ \tfrac{2.5\, a_{vg}}{q} \tfrac{T_C T_D}{T^2} \ge \beta\, a_{vg}",
+            r"T_B = 0.05\,\mathrm{s}, \quad T_C = 0.15\,\mathrm{s}, \quad T_D = 1.0\,\mathrm{s}",
+        ],
+    },
+    "mechanical/L-7006": {
+        "group": "seismic-eurocode",
+        "slug": "l-7006-en-design-spectrum",
+        "featured_case": "L-7006-V1",
+        "guidance": ("Use this to get the spectral acceleration for a force-based design with the behaviour factor q."),
+        "formulas_latex": [
+            r"0 \le T \le T_B:\ S_d = a_g S \left[\dfrac{2}{3} + \dfrac{T}{T_B}\left(\dfrac{2.5}{q} - \dfrac{2}{3}\right)\right]",
+            r"T_B \le T \le T_C:\ S_d = \dfrac{2.5\, a_g S}{q}",
+            r"T_C \le T \le T_D:\ S_d = \dfrac{2.5\, a_g S}{q} \dfrac{T_C}{T} \ge \beta\, a_g",
+            r"T_D \le T:\ S_d = \dfrac{2.5\, a_g S}{q} \dfrac{T_C T_D}{T^2} \ge \beta\, a_g",
+        ],
+    },
+    "mechanical/L-7103": {
+        "group": "seismic-eurocode",
+        "slug": "l-7103-en-building-period",
+        "featured_case": "L-7103-V1",
+        "guidance": ("Use this for a first estimate of the period before the base shear, or to check a dynamic model."),
+        "formulas_latex": [
+            r"T_1 = C_t H^{3/4}, \quad C_t = 0.085,\ 0.075,\ 0.050, \quad H \le 40\,\mathrm{m}",
+            r"C_t = \dfrac{0.075}{\sqrt{A_c}}",
+            r"A_c = \sum A_i \left[0.2 + \left(\dfrac{l_{wi}}{H}\right)^2\right], \quad \dfrac{l_{wi}}{H} \le 0.9",
+            r"T_1 = 2\sqrt{d}, \quad d\ \text{in m}",
+        ],
+    },
+    "mechanical/L-7104": {
+        "group": "seismic-eurocode",
+        "slug": "l-7104-en-base-shear",
+        "featured_case": "L-7104-V1",
+        "guidance": (
+            "Use this for the total horizontal earthquake force on a regular building by the lateral force method."
+        ),
+        "formulas_latex": [
+            r"F_b = S_d(T_1)\, m\, \lambda",
+            r"\lambda = 0.85\ \text{if}\ T_1 \le 2\, T_C\ \text{and}\ n > 2, \quad \text{otherwise}\ 1.0",
+            r"T_1 \le \min(4\, T_C,\ 2.0\,\mathrm{s})",
+        ],
+    },
+    "mechanical/L-7105": {
+        "group": "seismic-eurocode",
+        "slug": "l-7105-en-storey-seismic-forces",
+        "featured_case": "L-7105-V1",
+        "guidance": ("Use this after the base shear, to get the force at each floor and the storey shears."),
+        "formulas_latex": [
+            r"F_i = F_b \dfrac{z_i m_i}{\sum z_j m_j}\ \text{(linear)}",
+            r"F_i = F_b \dfrac{s_i m_i}{\sum s_j m_j}\ \text{(given)}",
+            r"V_i = \sum_{j \ge i} F_j, \quad M_b = \sum F_j z_j",
+        ],
+    },
+    "mechanical/L-7110": {
+        "group": "seismic-eurocode",
+        "slug": "l-7110-en-second-order-sensitivity",
+        "featured_case": "L-7110-V1",
+        "guidance": (
+            "Use this for each storey after the seismic analysis, to see whether P-Δ effects must be included."
+        ),
+        "formulas_latex": [
+            r"d_r = q_d\, d_e",
+            r"\theta = \dfrac{P_{tot}\, d_r}{V_{tot}\, h} \le 0.3",
+            r"\theta \le 0.1:\ \text{ignore}; \quad 0.1 < \theta \le 0.2:\ \text{factor}\ \dfrac{1}{1 - \theta}",
+        ],
+    },
+    "mechanical/L-7111": {
+        "group": "seismic-eurocode",
+        "slug": "l-7111-en-interstorey-drift-limit",
+        "featured_case": "L-7111-V1",
+        "guidance": ("Use this for the damage limitation check of each storey under the more frequent earthquake."),
+        "formulas_latex": [
+            r"d_r = q_d\, d_e",
+            r"\nu = 0.5\ \text{(I, II)}, \quad 0.4\ \text{(III, IV)}",
+            r"\nu\, d_r \le 0.005\, h,\ 0.0075\, h,\ 0.010\, h",
+        ],
+    },
+    "mechanical/L-7115": {
+        "group": "seismic-eurocode",
+        "slug": "l-7115-en-nonstructural-seismic-force",
+        "featured_case": "L-7115-V1",
+        "guidance": (
+            "Use this for parapets, partitions, signs, tanks and equipment fixed to a building, to design them and their anchors."
+        ),
+        "formulas_latex": [
+            r"F_a = \dfrac{S_a W_a \gamma_a}{q_a}",
+            r"S_a = \alpha S \left[\dfrac{3(1 + z/H)}{1 + (1 - T_a/T_1)^2} - 0.5\right] \ge \alpha S",
+            r"\alpha = \dfrac{a_g}{g}",
         ],
     },
     "mechanical/L-8003": {

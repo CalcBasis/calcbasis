@@ -1,0 +1,197 @@
+calculation: mechanical/L-7104
+cases:
+- id: L-7104-V1
+  title: Five-storey concrete frame
+  kind: hand_calculation
+  source: >-
+    S_d = 1.282051 m/s2; T_1 = 0.6 <= 2 T_C = 1.0 and 5 storeys: lambda = 0.85; F_b = 1.282051 x 1500 x 0.85 = 1634.615
+    kN.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 0.6
+      unit: s
+    behaviour_factor: 3.9
+    mass:
+      value: 1500
+      unit: t
+    storeys: 5
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 1634.61538
+        unit: kN
+        rel_tol: 1.0e-06
+      base_shear_ratio:
+        value: 0.111122921
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_correction:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 2.0
+        unit: s
+        rel_tol: 1.0e-06
+      design_acceleration:
+        value: 1.28205128
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-7104-V2
+  title: Two storeys
+  kind: hand_calculation
+  source: 'lambda = 1.0; ground type A plateau: 2.5 x 2/2.5 = 2 m/s2; F_b = 2 x 300 = 600 kN.'
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: A
+    period:
+      value: 0.3
+      unit: s
+    behaviour_factor: 2.5
+    mass:
+      value: 300
+      unit: t
+    storeys: 2
+  expect:
+    results:
+      base_shear:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mass_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 1.6
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-7104-V3
+  title: Period above 2 T_C
+  kind: hand_calculation
+  source: 'T_1 = 1.2 > 1.0: lambda = 1.0; S_d = 2.5 x 2.4/3 x 0.5/1.2 = 0.833333; F_b = 833.333 kN.'
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 1.2
+      unit: s
+    behaviour_factor: 3
+    mass:
+      value: 1000
+      unit: t
+    storeys: 8
+  expect:
+    results:
+      base_shear:
+        value: 833.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      mass_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7104-V4
+  title: Period beyond the method
+  kind: hand_calculation
+  source: T_1 = 1.8 > 4 x 0.4 = 1.6 s; S_d = 2.5 x 2/2 x 0.4/1.8 = 0.555556; F_b = 555.556 kN.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: A
+    period:
+      value: 1.8
+      unit: s
+    behaviour_factor: 2
+    mass:
+      value: 1000
+      unit: t
+    storeys: 10
+  expect:
+    warnings:
+    - period_above_limit
+    results:
+      base_shear:
+        value: 555.555556
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7104-V5
+  title: Lower bound
+  kind: hand_calculation
+  source: 2.5 x 2.4/6 x 0.5/1.9 = 0.263158 < 0.4; F_b = 0.4 x 1000 = 400 kN.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 1.9
+      unit: s
+    behaviour_factor: 6
+    mass:
+      value: 1000
+      unit: t
+    storeys: 10
+  expect:
+    warnings:
+    - lower_bound_governs
+    results:
+      base_shear:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7104-B1
+  title: Period of exactly 2 T_C
+  kind: boundary
+  source: lambda = 0.85 still holds; S_d = 2.5 x 2.4/3 x 0.5 = 1.0; F_b = 850 kN.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 1
+      unit: s
+    behaviour_factor: 3
+    mass:
+      value: 1000
+      unit: t
+    storeys: 3
+  expect:
+    results:
+      base_shear:
+        value: 850.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mass_correction:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7104-R1
+  title: Zero mass
+  kind: reject
+  source: The mass must be positive.
+  inputs:
+    ground_acceleration:
+      value: 2
+      unit: m/s^2
+    ground_type: B
+    period:
+      value: 1
+      unit: s
+    behaviour_factor: 3
+    mass:
+      value: 0
+      unit: t
+    storeys: 3
+  expect_error: out_of_scope

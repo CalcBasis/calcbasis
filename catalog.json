@@ -147,6 +147,11 @@
       "name_zh": "雪荷载（欧标 EN 1991-1-3）",
       "description": "Roof snow load, shape coefficients for pitched, multi-span and cylindrical roofs, drifts at steps and obstructions, and local effects of Eurocode 1 with the recommended values as defaults."
     },
+    "seismic-eurocode": {
+      "name": "Seismic actions to EN 1998-1",
+      "name_zh": "地震作用（欧标 EN 1998-1）",
+      "description": "Ground acceleration, elastic and design response spectra, base shear, storey forces, drift and P-Δ checks of buildings to Eurocode 8 with the recommended values as defaults."
+    },
     "snow-gb": {
       "name": "Snow loads to GB 50009",
       "name_zh": "雪荷载（国标 GB 50009）",
@@ -379,7 +384,7 @@
     }
   },
   "counts": {
-    "available": 1367,
+    "available": 1377,
     "hosted": 112,
     "planned": 0
   },
@@ -198822,7 +198827,7 @@
       "group": "wind-eurocode",
       "slug": "l-3110-en-double-skin-pressure",
       "guidance": "Use this for rainscreen cladding and other walls or roofs with a closed cavity, to get the wind pressure on each skin.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -201515,7 +201520,7 @@
       "group": "wind-eurocode",
       "slug": "l-3304-en-along-wind-acceleration",
       "guidance": "Use this for the serviceability check of a flexible building, tower or chimney, when you know the resonant response R.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -202307,7 +202312,7 @@
       "group": "wind-eurocode",
       "slug": "l-3308-en-vortex-load-cycles",
       "guidance": "Use this for the number of stress cycles in the fatigue check of a chimney or mast that vibrates across the wind.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -203085,7 +203090,7 @@
       "group": "wind-eurocode",
       "slug": "l-3311-en-divergence-velocity",
       "guidance": "Use this for thin signboards, canopies and similar plates that can twist in the wind.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -205520,7 +205525,7 @@
       "group": "wind-gb",
       "slug": "l-4205-gb-circular-vortex-resonance",
       "guidance": "Use this for chimneys, towers and other round structures, to see whether vortex resonance must be designed for.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -205720,7 +205725,7 @@
       "group": "wind-gb",
       "slug": "l-4208-gb-wind-load-combinations",
       "guidance": "Use this for tall buildings that need cross-wind or torsional wind loads, to get the three load cases.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -206099,7 +206104,7 @@
       "group": "wind-gb",
       "slug": "l-4209-gb-wind-acceleration",
       "guidance": "Use this for the comfort check of a tall building under wind of a chosen return period.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208545,7 +208550,7 @@
       "group": "load-basis",
       "slug": "l-5402-gb-uniform-temperature",
       "guidance": "Use this for the temperature rise and drop that a building frame or an outdoor steel structure is designed for.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208801,7 +208806,7 @@
       "group": "load-basis",
       "slug": "l-5405-restrained-thermal-stress",
       "guidance": "Use this for the thermal movement of a structural member and the force on its supports when it cannot move freely.",
-      "updated": "2026-12-22T14:31:26+00:00",
+      "updated": "2026-12-22T14:31:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208818,6 +208823,2350 @@
         }
       ],
       "featured_case": "L-5405-V1"
+    },
+    {
+      "id": "mechanical/L-7002",
+      "name": "Design ground acceleration and importance factor (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design ground acceleration on type A ground a_g = γ_I a_gR by EN 1998-1 3.2.1(3), with the recommended importance factor of the building's importance class I to IV.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_acceleration",
+          "description": "Reference peak ground acceleration on type A ground from the national zone map.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_gR",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 8.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_{gR}"
+        },
+        {
+          "name": "importance_class",
+          "description": "I minor buildings such as farm buildings; II ordinary; III schools, assembly halls; IV hospitals, fire stations, power plants.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "importance_factor",
+          "description": "Your own importance factor, for example from a National Annex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{I}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground.",
+          "unit": "m/s^2",
+          "symbol": "a_g",
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "ground_acceleration_ratio",
+          "description": "Design ground acceleration over gravity.",
+          "unit": "1",
+          "symbol": "a_g/g",
+          "symbol_latex": "a_g / g"
+        },
+        {
+          "name": "importance_used",
+          "description": "Importance factor used.",
+          "unit": "1",
+          "symbol": "γ_I,used",
+          "symbol_latex": "\\gamma_{I,used}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_g = γ_I a_gR, γ_I = 0.8, 1.0, 1.2, 1.4 for classes I to IV",
+          "latex": "a_g = \\gamma_I\\, a_{gR}, \\quad \\gamma_I = 0.8,\\ 1.0,\\ 1.2,\\ 1.4\\ \\text{(I to IV)}"
+        }
+      ],
+      "assumptions": [
+        "a_gR belongs to the reference return period of the no-collapse requirement."
+      ],
+      "limitations": [
+        "The zone map value a_gR is an input.",
+        "Buildings with dangerous installations follow EN 1998-4 for the importance factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.1(2), (3); 4.2.5(5) and Note, Table 4.3",
+          "note": "γ_I = 1.0 for class II by definition; 0.8, 1.2 and 1.4 recommended for classes I, III and IV. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7003",
+        "mechanical/L-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7002.yaml"
+      },
+      "name_zh": "欧标设计地面加速度与重要性系数（EN 1998-1 3.2.1）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "design ground acceleration",
+        "importance class",
+        "importance factor",
+        "欧标地震",
+        "设计地面加速度",
+        "欧标重要性系数"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7002-en-design-ground-acceleration",
+      "guidance": "Use this first for a Eurocode 8 design, to turn the zone map value into the design ground acceleration.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7002-V1"
+    },
+    {
+      "id": "mechanical/L-7003",
+      "name": "Horizontal elastic response spectrum (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic spectral acceleration S_e(T) of EN 1998-1 for ground types A to E and both recommended spectrum types, with the damping correction η, the elastic displacement S_De(T) and the design ground displacement d_g.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground, a_g = γ_I a_gR (mechanical/L-7002).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "ground_type",
+          "description": "Ground type A to E of Table 3.1, or custom for your own S, T_B, T_C and T_D.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "custom"
+          ]
+        },
+        {
+          "name": "spectrum_type",
+          "description": "type_1, or type_2 where the governing earthquakes have a surface-wave magnitude not above 5.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "type_1",
+            "type_2"
+          ],
+          "default": {
+            "value": "type_1",
+            "reason": "Regions with larger earthquakes."
+          }
+        },
+        {
+          "name": "period",
+          "description": "Vibration period.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "damping",
+          "description": "Viscous damping ratio in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "Reference damping of the spectrum, η = 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "soil_factor",
+          "description": "Soil factor, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "period_tb",
+          "description": "Start of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_B",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_B"
+        },
+        {
+          "name": "period_tc",
+          "description": "End of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_C",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "period_td",
+          "description": "Start of the constant displacement branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_D",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "spectral_acceleration",
+          "description": "Elastic spectral acceleration.",
+          "unit": "m/s^2",
+          "symbol": "S_e",
+          "symbol_latex": "S_{e}"
+        },
+        {
+          "name": "spectral_displacement",
+          "description": "Elastic spectral displacement.",
+          "unit": "mm",
+          "symbol": "S_De",
+          "symbol_latex": "S_{De}"
+        },
+        {
+          "name": "ground_displacement",
+          "description": "Design ground displacement.",
+          "unit": "mm",
+          "symbol": "d_g",
+          "symbol_latex": "d_g"
+        },
+        {
+          "name": "damping_correction",
+          "description": "Damping correction factor.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "plateau_acceleration",
+          "description": "Acceleration on the constant branch.",
+          "unit": "m/s^2",
+          "symbol": "S_e,max",
+          "symbol_latex": "S_{e,max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_factor_used",
+          "description": "Soil factor.",
+          "unit": "1",
+          "symbol": "S_used",
+          "symbol_latex": "S_{\\mathrm{used}}"
+        },
+        {
+          "name": "tb_used",
+          "description": "Corner period B.",
+          "unit": "s",
+          "symbol": "T_B,used",
+          "symbol_latex": "T_{B,used}"
+        },
+        {
+          "name": "tc_used",
+          "description": "Corner period C.",
+          "unit": "s",
+          "symbol": "T_C,used",
+          "symbol_latex": "T_{C,used}"
+        },
+        {
+          "name": "td_used",
+          "description": "Corner period D.",
+          "unit": "s",
+          "symbol": "T_D,used",
+          "symbol_latex": "T_{D,used}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "0 ≤ T ≤ T_B: S_e = a_g S [1 + T/T_B (2.5 η − 1)]",
+          "latex": "0 \\le T \\le T_B:\\ S_e = a_g S \\left[1 + \\dfrac{T}{T_B}(2.5\\, \\eta - 1)\\right]"
+        },
+        {
+          "text": "T_B ≤ T ≤ T_C: S_e = 2.5 a_g S η",
+          "latex": "T_B \\le T \\le T_C:\\ S_e = 2.5\\, a_g S\\, \\eta"
+        },
+        {
+          "text": "T_C ≤ T ≤ T_D: S_e = 2.5 a_g S η T_C/T",
+          "latex": "T_C \\le T \\le T_D:\\ S_e = 2.5\\, a_g S\\, \\eta\\, \\dfrac{T_C}{T}"
+        },
+        {
+          "text": "T_D ≤ T ≤ 4 s: S_e = 2.5 a_g S η T_C T_D/T²",
+          "latex": "T_D \\le T \\le 4\\,\\mathrm{s}:\\ S_e = 2.5\\, a_g S\\, \\eta\\, \\dfrac{T_C T_D}{T^2}"
+        },
+        {
+          "text": "η = √(10/(5 + ξ)) ≥ 0.55",
+          "latex": "\\eta = \\sqrt{\\dfrac{10}{5 + \\xi}} \\ge 0.55"
+        },
+        {
+          "text": "S_De = S_e (T/2π)², d_g = 0.025 a_g S T_C T_D",
+          "latex": "S_{De} = S_e \\left(\\dfrac{T}{2\\pi}\\right)^2, \\quad d_g = 0.025\\, a_g S\\, T_C T_D"
+        }
+      ],
+      "assumptions": [
+        "Linear single-degree-of-freedom system with viscous damping."
+      ],
+      "limitations": [
+        "Periods above 4 s need Annex A of the code.",
+        "Ground types S1 and S2 need a site study; enter its values with ground type custom."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2.2, expressions (3.2) to (3.7), Tables 3.2 and 3.3; 3.2.2.4, expression (3.12)",
+          "note": "S, T_B, T_C and T_D of ground types A to E for the Type 1 and Type 2 spectra. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7002",
+        "mechanical/L-7005",
+        "mechanical/L-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-7003.yaml"
+      },
+      "name_zh": "欧标水平弹性反应谱与阻尼修正（EN 1998-1 3.2.2.2）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "elastic response spectrum",
+        "damping correction factor",
+        "displacement spectrum",
+        "soil factor",
+        "欧标反应谱",
+        "弹性反应谱",
+        "阻尼修正系数 欧标",
+        "弹性位移谱"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7003-en-elastic-response-spectrum",
+      "guidance": "Use this for elastic spectral acceleration and displacement, for example for isolated structures, displacement checks or damping other than 5 %.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7003-V1"
+    },
+    {
+      "id": "mechanical/L-7005",
+      "name": "Vertical seismic response spectrum (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical elastic spectrum S_ve(T) and vertical design spectrum S_vd(T) of EN 1998-1 from the ratio a_vg/a_g of the spectrum type, with the check whether the vertical component must be considered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground, a_g = γ_I a_gR (mechanical/L-7002).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "spectrum_type",
+          "description": "type_1, or type_2 where the governing earthquakes have a surface-wave magnitude not above 5.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "type_1",
+            "type_2"
+          ],
+          "default": {
+            "value": "type_1",
+            "reason": "Regions with larger earthquakes."
+          }
+        },
+        {
+          "name": "period",
+          "description": "Vertical vibration period.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "behaviour_factor",
+          "description": "Behaviour factor in the vertical direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "Upper value generally adopted by 3.2.2.5(6).",
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "damping",
+          "description": "Viscous damping ratio in percent, for the elastic spectrum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "Reference damping of the spectrum, η = 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "lower_bound_factor",
+          "description": "Lower bound factor of the horizontal design spectrum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "Recommended value of 3.2.2.5(4).",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elastic_acceleration",
+          "description": "Vertical elastic spectral acceleration.",
+          "unit": "m/s^2",
+          "symbol": "S_ve",
+          "symbol_latex": "S_{ve}"
+        },
+        {
+          "name": "design_acceleration",
+          "description": "Vertical design spectral acceleration.",
+          "unit": "m/s^2",
+          "symbol": "S_vd",
+          "symbol_latex": "S_{vd}"
+        },
+        {
+          "name": "vertical_ground_acceleration",
+          "description": "Vertical design ground acceleration.",
+          "unit": "m/s^2",
+          "symbol": "a_vg",
+          "symbol_latex": "a_{vg}"
+        },
+        {
+          "name": "damping_correction",
+          "description": "Damping correction factor.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_vg = 0.90 a_g (Type 1), 0.45 a_g (Type 2)",
+          "latex": "a_{vg} = 0.90\\, a_g\\ \\text{(Type 1)}, \\quad 0.45\\, a_g\\ \\text{(Type 2)}"
+        },
+        {
+          "text": "S_ve = a_vg [1 + T/T_B (3.0 η − 1)], 3.0 a_vg η, 3.0 a_vg η T_C/T, 3.0 a_vg η T_C T_D/T²",
+          "latex": "S_{ve} = a_{vg}\\left[1 + \\tfrac{T}{T_B}(3.0\\, \\eta - 1)\\right],\\ 3.0\\, a_{vg} \\eta,\\ 3.0\\, a_{vg} \\eta \\tfrac{T_C}{T},\\ 3.0\\, a_{vg} \\eta \\tfrac{T_C T_D}{T^2}"
+        },
+        {
+          "text": "S_vd = a_vg [2/3 + T/T_B (2.5/q − 2/3)], 2.5 a_vg/q, 2.5 a_vg/q T_C/T, 2.5 a_vg/q T_C T_D/T² ≥ β a_vg",
+          "latex": "S_{vd} = a_{vg}\\left[\\tfrac{2}{3} + \\tfrac{T}{T_B}\\left(\\tfrac{2.5}{q} - \\tfrac{2}{3}\\right)\\right],\\ \\tfrac{2.5\\, a_{vg}}{q},\\ \\tfrac{2.5\\, a_{vg}}{q} \\tfrac{T_C}{T},\\ \\tfrac{2.5\\, a_{vg}}{q} \\tfrac{T_C T_D}{T^2} \\ge \\beta\\, a_{vg}"
+        },
+        {
+          "text": "T_B = 0.05 s, T_C = 0.15 s, T_D = 1.0 s",
+          "latex": "T_B = 0.05\\,\\mathrm{s}, \\quad T_C = 0.15\\,\\mathrm{s}, \\quad T_D = 1.0\\,\\mathrm{s}"
+        }
+      ],
+      "assumptions": [
+        "The vertical spectrum does not depend on the ground type."
+      ],
+      "limitations": [
+        "Not for ground types S1 and S2, nor for periods above 4 s."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2.3, expressions (3.8) to (3.11), Table 3.4; 3.2.2.5(5) to (7); 4.3.3.5.2(1)",
+          "note": "Amplification 3.0 for the elastic spectrum; S = 1.0 and a_vg in place of a_g for the design spectrum. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7003",
+        "mechanical/L-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7005.yaml"
+      },
+      "name_zh": "欧标竖向弹性谱与设计谱（EN 1998-1 3.2.2.3）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "vertical seismic action",
+        "vertical response spectrum",
+        "avg",
+        "欧标竖向地震",
+        "竖向弹性反应谱",
+        "竖向设计反应谱"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7005-en-vertical-spectrum",
+      "guidance": "Use this for long spans, cantilevers and prestressed members, where the vertical earthquake can matter.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7005-V1"
+    },
+    {
+      "id": "mechanical/L-7006",
+      "name": "Horizontal design spectrum with behaviour factor (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design spectral acceleration S_d(T) of EN 1998-1 3.2.2.5 for elastic analysis, from the ground acceleration, ground type, spectrum type and behaviour factor q, with the lower bound β a_g.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground, a_g = γ_I a_gR (mechanical/L-7002).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "ground_type",
+          "description": "Ground type A to E of Table 3.1, or custom for your own S, T_B, T_C and T_D.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "custom"
+          ]
+        },
+        {
+          "name": "spectrum_type",
+          "description": "type_1, or type_2 where the governing earthquakes have a surface-wave magnitude not above 5.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "type_1",
+            "type_2"
+          ],
+          "default": {
+            "value": "type_1",
+            "reason": "Regions with larger earthquakes."
+          }
+        },
+        {
+          "name": "period",
+          "description": "Vibration period.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "behaviour_factor",
+          "description": "Behaviour factor of the structure in the direction considered (Sections 5 to 9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "lower_bound_factor",
+          "description": "Lower bound factor of the horizontal design spectrum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "Recommended value of 3.2.2.5(4).",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "soil_factor",
+          "description": "Soil factor, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "period_tb",
+          "description": "Start of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_B",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_B"
+        },
+        {
+          "name": "period_tc",
+          "description": "End of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_C",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "period_td",
+          "description": "Start of the constant displacement branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_D",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_acceleration",
+          "description": "Design spectral acceleration.",
+          "unit": "m/s^2",
+          "symbol": "S_d",
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "seismic_coefficient",
+          "description": "Design spectral acceleration over gravity.",
+          "unit": "1",
+          "symbol": "S_d/g",
+          "symbol_latex": "S_d/g"
+        },
+        {
+          "name": "plateau_acceleration",
+          "description": "Acceleration on the constant branch.",
+          "unit": "m/s^2",
+          "symbol": "S_d,max",
+          "symbol_latex": "S_{d,max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_factor_used",
+          "description": "Soil factor.",
+          "unit": "1",
+          "symbol": "S_used",
+          "symbol_latex": "S_{\\mathrm{used}}"
+        },
+        {
+          "name": "tb_used",
+          "description": "Corner period B.",
+          "unit": "s",
+          "symbol": "T_B,used",
+          "symbol_latex": "T_{B,used}"
+        },
+        {
+          "name": "tc_used",
+          "description": "Corner period C.",
+          "unit": "s",
+          "symbol": "T_C,used",
+          "symbol_latex": "T_{C,used}"
+        },
+        {
+          "name": "td_used",
+          "description": "Corner period D.",
+          "unit": "s",
+          "symbol": "T_D,used",
+          "symbol_latex": "T_{D,used}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "0 ≤ T ≤ T_B: S_d = a_g S [2/3 + T/T_B (2.5/q − 2/3)]",
+          "latex": "0 \\le T \\le T_B:\\ S_d = a_g S \\left[\\dfrac{2}{3} + \\dfrac{T}{T_B}\\left(\\dfrac{2.5}{q} - \\dfrac{2}{3}\\right)\\right]"
+        },
+        {
+          "text": "T_B ≤ T ≤ T_C: S_d = 2.5 a_g S/q",
+          "latex": "T_B \\le T \\le T_C:\\ S_d = \\dfrac{2.5\\, a_g S}{q}"
+        },
+        {
+          "text": "T_C ≤ T ≤ T_D: S_d = 2.5 a_g S/q · T_C/T ≥ β a_g",
+          "latex": "T_C \\le T \\le T_D:\\ S_d = \\dfrac{2.5\\, a_g S}{q} \\dfrac{T_C}{T} \\ge \\beta\\, a_g"
+        },
+        {
+          "text": "T_D ≤ T: S_d = 2.5 a_g S/q · T_C T_D/T² ≥ β a_g",
+          "latex": "T_D \\le T:\\ S_d = \\dfrac{2.5\\, a_g S}{q} \\dfrac{T_C T_D}{T^2} \\ge \\beta\\, a_g"
+        }
+      ],
+      "assumptions": [
+        "The behaviour factor already includes damping other than 5 %."
+      ],
+      "limitations": [
+        "Not for structures with base isolation or energy dissipation systems (3.2.2.5(8)).",
+        "The behaviour factor is an input; Sections 5 to 9 give its upper limits."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2.5, expressions (3.13) to (3.16); Tables 3.2 and 3.3",
+          "note": "Lower bound factor β = 0.2. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7003",
+        "mechanical/L-7104",
+        "mechanical/V-6403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7006.yaml"
+      },
+      "name_zh": "欧标水平设计反应谱 Sd(T)（EN 1998-1 3.2.2.5）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "design spectrum",
+        "behaviour factor",
+        "Sd(T)",
+        "欧标设计反应谱",
+        "性能系数 q",
+        "欧标地震影响系数"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7006-en-design-spectrum",
+      "guidance": "Use this to get the spectral acceleration for a force-based design with the behaviour factor q.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7006-V1"
+    },
+    {
+      "id": "mechanical/L-7103",
+      "name": "Approximate fundamental period of a building (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fundamental period T_1 by EN 1998-1 4.3.3.2.2: C_t H^(3/4) for frames and other buildings up to 40 m, C_t from the effective area of shear walls, or 2√d from the top displacement under horizontal gravity loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Moment frames of steel or concrete, eccentrically braced steel frames, other: C_t H^(3/4); shear_walls: C_t from the walls; top_displacement: 2√d.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_moment_frame",
+            "concrete_moment_frame",
+            "eccentric_braced_steel",
+            "other",
+            "shear_walls",
+            "top_displacement"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the building above the foundation or a rigid basement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "top_displacement",
+          "description": "Elastic displacement of the top under the gravity loads applied horizontally.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "walls",
+          "description": "Shear walls of the first storey in the direction considered.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Effective cross-section area A_i.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m^2"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Length l_wi along the forces.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        }
+      ],
+      "outputs": [
+        {
+          "name": "period",
+          "description": "Fundamental period.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "period_coefficient",
+          "description": "Coefficient of the period formula.",
+          "unit": "1",
+          "symbol": "C_t",
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "effective_wall_area",
+          "description": "Total effective area of the shear walls.",
+          "unit": "m^2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_1 = C_t H^(3/4), C_t = 0.085, 0.075, 0.050, H ≤ 40 m",
+          "latex": "T_1 = C_t H^{3/4}, \\quad C_t = 0.085,\\ 0.075,\\ 0.050, \\quad H \\le 40\\,\\mathrm{m}"
+        },
+        {
+          "text": "C_t = 0.075/√A_c",
+          "latex": "C_t = \\dfrac{0.075}{\\sqrt{A_c}}"
+        },
+        {
+          "text": "A_c = Σ[A_i (0.2 + (l_wi/H)²)], l_wi/H ≤ 0.9",
+          "latex": "A_c = \\sum A_i \\left[0.2 + \\left(\\dfrac{l_{wi}}{H}\\right)^2\\right], \\quad \\dfrac{l_{wi}}{H} \\le 0.9"
+        },
+        {
+          "text": "T_1 = 2√d, d in m",
+          "latex": "T_1 = 2\\sqrt{d}, \\quad d\\ \\text{in m}"
+        }
+      ],
+      "assumptions": [
+        "H in metres, T_1 in seconds."
+      ],
+      "limitations": [
+        "An estimate for the lateral force method; a dynamic analysis is more exact."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3.3.2.2(3) to (5), expressions (4.6) to (4.9)",
+          "note": "C_t = 0.085 steel moment frames, 0.075 concrete moment frames and eccentrically braced steel frames, 0.050 others; expression (4.8) as corrected by AC1. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7104",
+        "mechanical/L-7006",
+        "mechanical/L-4204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-7103.yaml"
+      },
+      "name_zh": "欧标建筑基本周期近似公式（EN 1998-1 4.3.3.2.2）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "fundamental period",
+        "approximate period",
+        "Ct H^0.75",
+        "shear wall period",
+        "欧标基本周期",
+        "建筑自振周期 欧标",
+        "近似周期公式"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7103-en-building-period",
+      "guidance": "Use this for a first estimate of the period before the base shear, or to check a dynamic model.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7103-V1"
+    },
+    {
+      "id": "mechanical/L-7104",
+      "name": "Seismic base shear of a building, lateral force method (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Base shear F_b = S_d(T_1) m λ of a building by the lateral force method of EN 1998-1 4.3.3.2, with the correction factor λ chosen from the number of storeys and the period, and the check of the period limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground, a_g = γ_I a_gR (mechanical/L-7002).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "ground_type",
+          "description": "Ground type A to E of Table 3.1, or custom for your own S, T_B, T_C and T_D.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "custom"
+          ]
+        },
+        {
+          "name": "spectrum_type",
+          "description": "type_1, or type_2 where the governing earthquakes have a surface-wave magnitude not above 5.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "type_1",
+            "type_2"
+          ],
+          "default": {
+            "value": "type_1",
+            "reason": "Regions with larger earthquakes."
+          }
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period of the building (mechanical/L-7103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "behaviour_factor",
+          "description": "Behaviour factor of the structure in the direction considered (Sections 5 to 9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "mass",
+          "description": "Total mass above the foundation or a rigid basement in the seismic design situation (3.2.4(2)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "storeys",
+          "description": "Number of storeys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "lower_bound_factor",
+          "description": "Lower bound factor of the horizontal design spectrum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "Recommended value of 3.2.2.5(4).",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "soil_factor",
+          "description": "Soil factor, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "period_tb",
+          "description": "Start of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_B",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_B"
+        },
+        {
+          "name": "period_tc",
+          "description": "End of the constant acceleration branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_C",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "period_td",
+          "description": "Start of the constant displacement branch, for ground type custom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_D",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Seismic base shear.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "base_shear_ratio",
+          "description": "Base shear over the weight.",
+          "unit": "1",
+          "symbol": "F_b/(m g)",
+          "symbol_latex": "F_b / (m g)"
+        },
+        {
+          "name": "design_acceleration",
+          "description": "Design spectral acceleration.",
+          "unit": "m/s^2",
+          "symbol": "S_d",
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "mass_correction",
+          "description": "Correction factor.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "period_limit",
+          "description": "Largest period for the method.",
+          "unit": "s",
+          "symbol": "T_lim",
+          "symbol_latex": "T_{lim}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_b = S_d(T_1) m λ",
+          "latex": "F_b = S_d(T_1)\\, m\\, \\lambda"
+        },
+        {
+          "text": "λ = 0.85 for T_1 ≤ 2 T_C and more than two storeys, otherwise 1.0",
+          "latex": "\\lambda = 0.85\\ \\text{if}\\ T_1 \\le 2\\, T_C\\ \\text{and}\\ n > 2, \\quad \\text{otherwise}\\ 1.0"
+        },
+        {
+          "text": "T_1 ≤ min(4 T_C, 2.0 s)",
+          "latex": "T_1 \\le \\min(4\\, T_C,\\ 2.0\\,\\mathrm{s})"
+        }
+      ],
+      "assumptions": [
+        "The building meets the criteria for regularity in elevation (4.2.3.3)."
+      ],
+      "limitations": [
+        "One horizontal direction at a time; torsion and the vertical component are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3.3.2.1(2), expression (4.4); 4.3.3.2.2(1), expression (4.5); 3.2.2.5, expressions (3.13) to (3.16)",
+          "note": "λ = 0.85 or 1.0; β = 0.2. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7103",
+        "mechanical/L-7105",
+        "mechanical/L-7006",
+        "mechanical/L-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7104.yaml"
+      },
+      "name_zh": "欧标侧向力法基底剪力（EN 1998-1 4.3.3.2）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "base shear",
+        "lateral force method",
+        "equivalent static",
+        "Fb = Sd m λ",
+        "欧标基底剪力",
+        "欧标底部剪力",
+        "侧向力法"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7104-en-base-shear",
+      "guidance": "Use this for the total horizontal earthquake force on a regular building by the lateral force method.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7104-V1"
+    },
+    {
+      "id": "mechanical/L-7105",
+      "name": "Distribution of seismic forces over the height (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal seismic force at each level of a building, F_i = F_b s_i m_i/Σ s_j m_j, with a first mode that rises linearly with height or with given modal displacements (EN 1998-1 4.3.3.2.3), the storey shear and the overturning moment at the base.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "base_shear",
+          "description": "Seismic base shear (mechanical/L-7104).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "mode_shape",
+          "description": "linear: displacements proportional to height; given: use the displacement column.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "linear",
+            "given"
+          ],
+          "default": {
+            "value": "linear",
+            "reason": "Approximation allowed by 4.3.3.2.3(3)."
+          }
+        },
+        {
+          "name": "levels",
+          "description": "Levels with mass, from the lowest to the highest.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height z_i above the foundation or a rigid basement.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "mass",
+              "description": "Storey mass m_i.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "t",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "t"
+              }
+            },
+            {
+              "name": "displacement",
+              "description": "First-mode displacement s_i to any scale; 0 when mode_shape is linear.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "level",
+          "description": "Row number of the level to report, 1 at the bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "The lowest level; the warning lists every level.",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "level_force",
+          "description": "Seismic force at the level.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "storey_shear",
+          "description": "Shear in the storey below the level.",
+          "unit": "kN",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment at the base.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "top_force",
+          "description": "Seismic force at the top level.",
+          "unit": "kN",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_i = F_b z_i m_i/Σ(z_j m_j) (linear)",
+          "latex": "F_i = F_b \\dfrac{z_i m_i}{\\sum z_j m_j}\\ \\text{(linear)}"
+        },
+        {
+          "text": "F_i = F_b s_i m_i/Σ(s_j m_j) (given)",
+          "latex": "F_i = F_b \\dfrac{s_i m_i}{\\sum s_j m_j}\\ \\text{(given)}"
+        },
+        {
+          "text": "V_i = Σ F_j for j ≥ i, M_b = Σ F_j z_j",
+          "latex": "V_i = \\sum_{j \\ge i} F_j, \\quad M_b = \\sum F_j z_j"
+        }
+      ],
+      "assumptions": [
+        "Floors are rigid in their plane."
+      ],
+      "limitations": [
+        "Accidental torsion is not included (4.3.3.2.4)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3.3.2.3, expressions (4.10) and (4.11)",
+          "note": "Storey shear and overturning moment follow from equilibrium. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7104",
+        "mechanical/L-7110",
+        "mechanical/L-7111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/L-7105.yaml"
+      },
+      "name_zh": "欧标水平地震力沿高度分配（EN 1998-1 4.3.3.2.3）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "storey forces",
+        "vertical distribution",
+        "lateral force method",
+        "overturning moment",
+        "欧标楼层地震力",
+        "水平地震力沿高度分布",
+        "欧标层剪力"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7105-en-storey-seismic-forces",
+      "guidance": "Use this after the base shear, to get the force at each floor and the storey shears.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7105-V1"
+    },
+    {
+      "id": "mechanical/L-7110",
+      "name": "P-Δ sensitivity coefficient of a storey under earthquake (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interstorey drift sensitivity coefficient θ = P_tot d_r/(V_tot h) of EN 1998-1 4.4.2.2 with the limits 0.1, 0.2 and 0.3, and the amplification 1/(1 − θ) of the seismic action effects.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gravity_load",
+          "description": "Total gravity load at and above the storey in the seismic design situation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_tot",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{tot}}"
+        },
+        {
+          "name": "storey_shear",
+          "description": "Total seismic storey shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_tot",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{tot}}"
+        },
+        {
+          "name": "elastic_drift",
+          "description": "Storey drift from the linear analysis with the design spectrum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "displacement_behaviour_factor",
+          "description": "Displacement behaviour factor, equal to q unless otherwise specified. Use 1 if the drift is already d_r.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "q_{d}"
+        },
+        {
+          "name": "storey_height",
+          "description": "Interstorey height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sensitivity",
+          "description": "Interstorey drift sensitivity coefficient.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "amplification",
+          "description": "Factor on the seismic action effects, for θ up to 0.2.",
+          "unit": "1",
+          "symbol": "1/(1 − θ)",
+          "symbol_latex": "1/(1 - \\theta)"
+        },
+        {
+          "name": "design_drift",
+          "description": "Design interstorey drift.",
+          "unit": "mm",
+          "symbol": "d_r",
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "utilization",
+          "description": "θ over its upper limit 0.3.",
+          "unit": "1",
+          "symbol": "θ/0.3",
+          "symbol_latex": "\\theta / 0.3"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_r = q_d d_e",
+          "latex": "d_r = q_d\\, d_e"
+        },
+        {
+          "text": "θ = P_tot d_r/(V_tot h) ≤ 0.3",
+          "latex": "\\theta = \\dfrac{P_{tot}\\, d_r}{V_{tot}\\, h} \\le 0.3"
+        },
+        {
+          "text": "θ ≤ 0.1: no second-order effects; 0.1 < θ ≤ 0.2: factor 1/(1 − θ)",
+          "latex": "\\theta \\le 0.1:\\ \\text{ignore}; \\quad 0.1 < \\theta \\le 0.2:\\ \\text{factor}\\ \\dfrac{1}{1 - \\theta}"
+        }
+      ],
+      "assumptions": [
+        "The drift is the difference of the average displacements at the top and bottom of the storey."
+      ],
+      "limitations": [
+        "One storey at a time; check every storey and both directions."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.4.2.2(2) to (4), expression (4.28); 4.3.4(1), expression (4.23)",
+          "note": "Limits 0.10, 0.2 and 0.3. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7111",
+        "mechanical/L-7105",
+        "mechanical/L-8111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7110.yaml"
+      },
+      "name_zh": "欧标楼层敏感系数 θ 与 P-Δ 放大（EN 1998-1 4.4.2.2）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "P-delta",
+        "interstorey drift sensitivity",
+        "second-order effects",
+        "欧标二阶效应系数",
+        "欧标地震 P-Δ",
+        "敏感系数 θ"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7110-en-second-order-sensitivity",
+      "guidance": "Use this for each storey after the seismic analysis, to see whether P-Δ effects must be included.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7110-V1"
+    },
+    {
+      "id": "mechanical/L-7111",
+      "name": "Interstorey drift limit for damage limitation (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Damage limitation check of a storey, d_r ν ≤ 0.005 h, 0.0075 h or 0.010 h by EN 1998-1 4.4.3.2, with d_r = q_d d_e from the linear analysis and ν from the importance class.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "elastic_drift",
+          "description": "Storey drift from the linear analysis with the design spectrum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "displacement_behaviour_factor",
+          "description": "Displacement behaviour factor, equal to q unless otherwise specified. Use 1 if the drift is already d_r.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "q_{d}"
+        },
+        {
+          "name": "storey_height",
+          "description": "Storey height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "nonstructural_elements",
+          "description": "brittle: brittle elements attached to the structure; ductile; separated_or_none: fixed so that they do not interfere, or none.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "brittle",
+            "ductile",
+            "separated_or_none"
+          ]
+        },
+        {
+          "name": "importance_class",
+          "description": "Importance class of the building (Table 4.3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "default": {
+            "value": "II",
+            "reason": "Ordinary buildings."
+          }
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Your own reduction factor, for example from a National Annex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Reduced drift over allowed drift.",
+          "unit": "1",
+          "symbol": "ν d_r/d_lim",
+          "symbol_latex": "\\nu d_r / d_{lim}"
+        },
+        {
+          "name": "reduced_drift",
+          "description": "Drift under the damage limitation earthquake.",
+          "unit": "mm",
+          "symbol": "ν d_r",
+          "symbol_latex": "\\nu d_r"
+        },
+        {
+          "name": "allowed_drift",
+          "description": "Allowed value.",
+          "unit": "mm",
+          "symbol": "d_lim",
+          "symbol_latex": "d_{lim}"
+        },
+        {
+          "name": "design_drift",
+          "description": "Design interstorey drift.",
+          "unit": "mm",
+          "symbol": "d_r",
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "reduction_used",
+          "description": "Reduction factor used.",
+          "unit": "1",
+          "symbol": "ν_used",
+          "symbol_latex": "\\nu_{used}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_r = q_d d_e",
+          "latex": "d_r = q_d\\, d_e"
+        },
+        {
+          "text": "ν = 0.5 (classes I, II), 0.4 (classes III, IV)",
+          "latex": "\\nu = 0.5\\ \\text{(I, II)}, \\quad 0.4\\ \\text{(III, IV)}"
+        },
+        {
+          "text": "ν d_r ≤ 0.005 h (brittle), 0.0075 h (ductile), 0.010 h (separated or none)",
+          "latex": "\\nu\\, d_r \\le 0.005\\, h,\\ 0.0075\\, h,\\ 0.010\\, h"
+        }
+      ],
+      "assumptions": [
+        "The damage limitation earthquake has the same spectrum shape as the design earthquake."
+      ],
+      "limitations": [
+        "Sections 5 to 9 of the code may set other limits.",
+        "For T_1 < T_C the factor q_d is generally larger than q."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.4.3.2(1), (2) and Note, expressions (4.31) to (4.33); 4.3.4(1), expression (4.23)",
+          "note": "ν = 0.4 for importance classes III and IV and 0.5 for I and II. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7110",
+        "mechanical/L-7105",
+        "mechanical/L-8109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-7111.yaml"
+      },
+      "name_zh": "欧标损伤限制层间变形验算（EN 1998-1 4.4.3.2）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "interstorey drift",
+        "damage limitation",
+        "drift limit",
+        "displacement behaviour factor",
+        "欧标层间变形限值",
+        "损伤限制",
+        "欧标地震位移"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7111-en-interstorey-drift-limit",
+      "guidance": "Use this for the damage limitation check of each storey under the more frequent earthquake.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7111-V1"
+    },
+    {
+      "id": "mechanical/L-7115",
+      "name": "Seismic force on non-structural elements and equipment (EN 1998-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal force F_a = S_a W_a γ_a/q_a on parapets, signs, partitions, tanks and equipment in a building by EN 1998-1 4.3.5, with the seismic coefficient S_a from the height in the building and the period ratio T_a/T_1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight",
+          "description": "Weight of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_a"
+        },
+        {
+          "name": "ground_acceleration",
+          "description": "Design ground acceleration on type A ground, a_g = γ_I a_gR (mechanical/L-7002).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "a_g"
+        },
+        {
+          "name": "soil_factor",
+          "description": "Soil factor of the ground type (Tables 3.2 and 3.3, see mechanical/L-7003).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "height",
+          "description": "Height of the element above the foundation or a rigid basement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "building_height",
+          "description": "Height of the building from the same level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "element_period",
+          "description": "Fundamental period of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "building_period",
+          "description": "Fundamental period of the building in the direction considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "behaviour_factor",
+          "description": "Behaviour factor of the element: up to 1.0 for cantilevering parapets, signs and masts or tanks on legs that are unbraced over more than half their height; up to 2.0 for walls, partitions, facades, braced masts and tanks, and anchorage of cabinets and ceilings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "q_a"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor of the element: at least 1.5 for life safety equipment and for tanks with toxic or explosive contents.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "All other elements (4.3.5.3(2)).",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seismic_force",
+          "description": "Horizontal seismic force at the centre of mass.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "seismic_coefficient",
+          "description": "Seismic coefficient.",
+          "unit": "1",
+          "symbol": "S_a",
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "ground_ratio",
+          "description": "Design ground acceleration over gravity.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_a = S_a W_a γ_a/q_a",
+          "latex": "F_a = \\dfrac{S_a W_a \\gamma_a}{q_a}"
+        },
+        {
+          "text": "S_a = α S {3(1 + z/H)/[1 + (1 − T_a/T_1)²] − 0.5} ≥ α S",
+          "latex": "S_a = \\alpha S \\left[\\dfrac{3(1 + z/H)}{1 + (1 - T_a/T_1)^2} - 0.5\\right] \\ge \\alpha S"
+        },
+        {
+          "text": "α = a_g/g",
+          "latex": "\\alpha = \\dfrac{a_g}{g}"
+        }
+      ],
+      "assumptions": [
+        "The force acts at the centre of mass in the most unfavourable horizontal direction."
+      ],
+      "limitations": [
+        "Elements of great importance or danger need floor response spectra (4.3.5.1(2)).",
+        "Anchor design and relative displacements between floors are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance — Part 1: General rules, seismic actions and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3.5.2(2), (3), expressions (4.24) and (4.25); 4.3.5.3; 4.3.5.4, Table 4.4",
+          "note": "q_a limits 1.0 and 2.0; γ_a at least 1.5 for the listed elements, otherwise 1.0. Recommended values; a National Annex may set others. Read from a public PDF copy of the 2004 text with corrigendum AC1; amendment A1:2013 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-7002",
+        "mechanical/L-7003",
+        "mechanical/L-8201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-7115.yaml"
+      },
+      "name_zh": "欧标非结构构件与设备地震力（EN 1998-1 4.3.5）",
+      "keywords": [
+        "EN 1998-1",
+        "Eurocode 8",
+        "non-structural elements",
+        "equipment anchorage",
+        "appendages",
+        "seismic coefficient Sa",
+        "欧标非结构构件",
+        "欧标设备抗震",
+        "附属构件地震力"
+      ],
+      "group": "seismic-eurocode",
+      "slug": "l-7115-en-nonstructural-seismic-force",
+      "guidance": "Use this for parapets, partitions, signs, tanks and equipment fixed to a building, to design them and their anchors.",
+      "updated": "2026-12-22T14:53:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 489,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/489"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-7115-V1"
     },
     {
       "id": "mechanical/L-8002",

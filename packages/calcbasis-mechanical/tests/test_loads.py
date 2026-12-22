@@ -475,3 +475,18 @@ def test_gb_acceleration_factor_is_just_below_the_code_table():
     # single points of GB 50009 Table J.1.2
     for x, zeta, table in ((5, 0.01, 4.14), (20, 0.02, 1.90), (100, 0.03, 0.91), (160, 0.05, 0.61), (300, 0.05, 0.49)):
         assert 0.97 * table < resonance_factor(x, zeta) <= table
+
+
+def test_en_seismic_spectra():
+    from calcbasis_mechanical.loads._en_seismic import SPECTRUM, design_spectrum, elastic_spectrum
+    from calcbasis_mechanical.vessels import v6403_en_design_spectrum_base_shear as vessel
+
+    for kind, grounds in SPECTRUM.items():
+        for ground, shape in grounds.items():
+            assert tuple(shape) == vessel.SPECTRUM[kind][ground]
+            # Every branch meets the next one
+            for corner in (shape.t_b, shape.t_c, shape.t_d):
+                left = elastic_spectrum(corner * (1 - 1e-12), 1.0, 2.5, shape)
+                assert abs(left - elastic_spectrum(corner * (1 + 1e-12), 1.0, 2.5, shape)) < 1e-9
+            # q = 1 gives the elastic spectrum with 5 % damping beyond T_B
+            assert abs(design_spectrum(shape.t_c, 1.0, shape, 1.0, 0.2)[0] - 2.5 * shape.soil) < 1e-12
