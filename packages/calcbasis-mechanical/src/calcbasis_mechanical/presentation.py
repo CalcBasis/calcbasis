@@ -2411,6 +2411,13 @@ PIPING = {
             "Use this for out-of-plane buckling of a tapered or non-standard member or a plane frame to Eurocode 3 when the member rules of 6.3.1 to 6.3.3 do not apply: with the load amplifiers α_ult,k and α_cr,op from an analysis it gives λ̄_op, χ_op and the check (6.63). It is part of the hosted service."
         ),
     },
+    "mechanical/G-5009": {
+        "group": "steel-plates",
+        "slug": "g-5009-en-reduced-stress-method",
+        "guidance": (
+            "Use this for a Eurocode 3 plate panel or web under longitudinal, transverse and shear stress together by the reduced stress method of EN 1993-1-5 section 10: from the stresses at the critical point and α_cr it gives α_ult,k, λ̄_p, ρ and the check ρ·α_ult,k/γ_M1 ≥ 1. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
