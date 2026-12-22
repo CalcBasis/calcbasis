@@ -1771,7 +1771,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "moment_y",
@@ -12970,7 +12970,7 @@
       "group": "steel-combined",
       "slug": "g-4005-aisc-beam-column-check",
       "guidance": "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service.",
-      "updated": "2026-12-22T16:01:01+00:00",
+      "updated": "2026-12-22T16:09:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14344,6 +14344,707 @@
               "chi_lt": {
                 "value": 0.662155,
                 "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-4209",
+      "name": "I-shaped beam-column: section grade, strength and stability in both planes (GB 50017 chapter 8)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete check of a doubly symmetric rolled H or welded I section in compression and bending about one or both axes by GB 50017-2017: width-to-thickness grade with the stress gradient of the web, section strength (8.1.1), and stability in and out of the plane of bending (8.2.1, 8.2.5) with the column and beam factors worked out from the dimensions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "rolled: hot-rolled H or I. welded_flame_cut: welded, flanges flame cut or ground. welded_rolled_edges: welded, flanges with rolled or sheared edges.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled",
+            "welded_flame_cut",
+            "welded_rolled_edges"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "Rolled sections only. Fillet radius r between web and flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fillet, as for a welded section",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield number of the steel grade, for example 235 or 355; it sets ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel for the thicker plate, from table 4.4.1 or GB 55006. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "effective_length_x",
+          "description": "Effective length l_0x in the plane of M_x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_0x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{0x}"
+        },
+        {
+          "name": "effective_length_y",
+          "description": "Effective length l_0y out of that plane, also the unbraced length of the compression flange; without it l_0x is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_0y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{0y}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression N.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment M_x about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Design moment M_y about the minor axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending about the major axis only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "beta_mx",
+          "description": "In-plane equivalent moment factor for M_x (G-4204).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the largest value of 8.2.1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{mx}"
+        },
+        {
+          "name": "beta_tx",
+          "description": "Out-of-plane equivalent moment factor for M_x (G-4204).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_tx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the largest value of 8.2.1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{tx}"
+        },
+        {
+          "name": "beta_my",
+          "description": "In-plane equivalent moment factor for M_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_my",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the largest value of 8.2.1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{my}"
+        },
+        {
+          "name": "beta_ty",
+          "description": "Out-of-plane equivalent moment factor for M_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_ty",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the largest value of 8.2.1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{ty}"
+        },
+        {
+          "name": "beam_stability_factor",
+          "description": "φ_b of appendix C (G-3205). Needed for a cantilever or λ_y above 120ε_k; otherwise C.0.5 is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_b"
+        },
+        {
+          "name": "fatigue",
+          "description": "yes: the member needs a fatigue check, so γ_x = γ_y = 1.0.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "static loading"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest of the three checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "Section strength, 8.1.1.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "stability_x",
+          "description": "Stability in the plane of M_x, (8.2.5-1).",
+          "unit": "1",
+          "symbol": "U_x",
+          "symbol_latex": "U_x"
+        },
+        {
+          "name": "stability_y",
+          "description": "Stability out of the plane of M_x, (8.2.5-2).",
+          "unit": "1",
+          "symbol": "U_y",
+          "symbol_latex": "U_y"
+        },
+        {
+          "name": "section_grade",
+          "description": "Grade of the section, 1 for S1 to 4 for S4.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flange_grade",
+          "description": "Grade of the flange.",
+          "unit": "1"
+        },
+        {
+          "name": "web_grade",
+          "description": "Grade of the web.",
+          "unit": "1"
+        },
+        {
+          "name": "phi_x",
+          "description": "Column stability factor about x.",
+          "unit": "1",
+          "symbol": "φ_x",
+          "symbol_latex": "\\varphi_x"
+        },
+        {
+          "name": "phi_y",
+          "description": "Column stability factor about y.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "phi_b",
+          "description": "Beam stability factor used.",
+          "unit": "1",
+          "symbol": "φ_bx",
+          "symbol_latex": "\\varphi_{bx}"
+        },
+        {
+          "name": "slenderness_x",
+          "description": "Slenderness about x.",
+          "unit": "1",
+          "symbol": "λ_x",
+          "symbol_latex": "\\lambda_x"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Slenderness about y.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "class_x",
+          "description": "Column class about x: 1 a, 2 b, 3 c, 4 d.",
+          "unit": "1"
+        },
+        {
+          "name": "class_y",
+          "description": "Column class about y: 1 a, 2 b, 3 c, 4 d.",
+          "unit": "1"
+        },
+        {
+          "name": "stress_gradient",
+          "description": "Stress gradient of the web.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "gamma_x",
+          "description": "Plastic development factor about x.",
+          "unit": "1",
+          "symbol": "γ_x",
+          "symbol_latex": "\\gamma_x"
+        },
+        {
+          "name": "gamma_y",
+          "description": "Plastic development factor about y.",
+          "unit": "1",
+          "symbol": "γ_y",
+          "symbol_latex": "\\gamma_y"
+        },
+        {
+          "name": "euler_x",
+          "description": "Parameter N'_Ex.",
+          "unit": "kN",
+          "symbol": "N'_Ex",
+          "symbol_latex": "N'_{Ex}"
+        },
+        {
+          "name": "euler_y",
+          "description": "Parameter N'_Ey.",
+          "unit": "kN",
+          "symbol": "N'_Ey",
+          "symbol_latex": "N'_{Ey}"
+        },
+        {
+          "name": "area",
+          "description": "Gross area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "modulus_x",
+          "description": "Elastic modulus W_x.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "modulus_y",
+          "description": "Elastic modulus W_y.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α_0 = (σ_max − σ_min)/σ_max; ε_k = √(235/f_y)",
+          "latex": "\\alpha_0 = \\frac{\\sigma_{max} - \\sigma_{min}}{\\sigma_{max}}, \\quad \\varepsilon_k = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "U_s = [N/A + M_x/(γ_x·W_x) + M_y/(γ_y·W_y)]/f",
+          "latex": "U_s = \\frac{1}{f} \\left( \\frac{N}{A} + \\frac{M_x}{\\gamma_x W_x} + \\frac{M_y}{\\gamma_y W_y} \\right)"
+        },
+        {
+          "text": "U_x = [N/(φ_x·A) + β_mx·M_x/(γ_x·W_x·ψ_x) + B_y]/f",
+          "latex": "U_x = \\frac{1}{f} \\left( \\frac{N}{\\varphi_x A} + \\frac{\\beta_{mx} M_x}{\\gamma_x W_x \\psi_x} + B_y \\right)"
+        },
+        {
+          "text": "B_y = β_ty·M_y/W_y; ψ_x = 1 − 0.8N/N'_Ex",
+          "latex": "B_y = \\frac{\\beta_{ty} M_y}{W_y}, \\quad \\psi_x = 1 - 0.8 \\frac{N}{N'_{Ex}}"
+        },
+        {
+          "text": "U_y = [N/(φ_y·A) + β_tx·M_x/(φ_bx·W_x) + C_y]/f",
+          "latex": "U_y = \\frac{1}{f} \\left( \\frac{N}{\\varphi_y A} + \\frac{\\beta_{tx} M_x}{\\varphi_{bx} W_x} + C_y \\right)"
+        },
+        {
+          "text": "C_y = β_my·M_y/(γ_y·W_y·ψ_y); ψ_y = 1 − 0.8N/N'_Ey",
+          "latex": "C_y = \\frac{\\beta_{my} M_y}{\\gamma_y W_y \\psi_y}, \\quad \\psi_y = 1 - 0.8 \\frac{N}{N'_{Ey}}"
+        },
+        {
+          "text": "N'_Ex = π²EA/(1.1λ_x²); N'_Ey = π²EA/(1.1λ_y²)",
+          "latex": "N'_{Ex} = \\frac{\\pi^2 E A}{1.1 \\lambda_x^2}, \\quad N'_{Ey} = \\frac{\\pi^2 E A}{1.1 \\lambda_y^2}"
+        },
+        {
+          "text": "φ_bx = 1.07 − λ_y²/(44000ε_k²) ≤ 1.0",
+          "latex": "\\varphi_{bx} = 1.07 - \\frac{\\lambda_y^2}{44000 \\varepsilon_k^2} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "E = 206 000 MPa. η = 1.0 for an open section and φ_by = 1.0.",
+        "Steel with f_y up to 235 MPa uses the column class of Q235; higher grades use the better class of table 7.2.1-1.",
+        "The web stress gradient comes from N and M_x at the ends of the flat part of the web.",
+        "The torsional effective length is not longer than l_0y, so torsional buckling is not looked at."
+      ],
+      "limitations": [
+        "Doubly symmetric I and H sections of grade S1 to S4 only; for a grade S5 web see G-4207.",
+        "Tension, bolt holes in the net section and shear are not covered (G-4201, G-3202).",
+        "The moments are the largest design values within the member; second-order effects of the frame belong in the analysis."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.5.1 with table 3.5.1; 6.1.2; 7.2.1 with table 7.2.1; 8.1.1 (8.1.1-1); 8.2.1; 8.2.5 (8.2.5-1) to (8.2.5-3); 8.4.1; C.0.5; D.0.5",
+          "note": "Read from a public online copy of the standard on 2026-12-22; table 3.5.1 and expressions (8.1.1-1) and (8.2.5-1) to (8.2.5-3) checked on the images. γ_x = 1.05 and γ_y = 1.20 up to grade S3, otherwise 1.0. With M_y = 0 the two expressions of 8.2.5 are the in-plane and out-of-plane checks of 8.2.1. Method cited; text not reproduced."
+        },
+        {
+          "title": "Section properties of an I shape with fillets",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Exact area and second moments of three rectangles and four circular fillets, as in G-4005."
+        }
+      ],
+      "related": [
+        "mechanical/G-4205",
+        "mechanical/G-4204",
+        "mechanical/G-4207",
+        "mechanical/G-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "GB 50017 beam-column design",
+        "Chinese steel code beam-column",
+        "压弯构件 成套校核",
+        "国标 压弯构件 稳定",
+        "H型钢柱 压弯 验算",
+        "弯矩作用平面内稳定 平面外稳定",
+        "双向压弯 工字形",
+        "GB 50017 8.2.5"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4209-gb-beam-column-check",
+      "guidance": "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service.",
+      "updated": "2026-12-22T16:12:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ce53f2634f7002b9",
+      "featured_case": "G-4209-V1",
+      "featured_cases": [
+        {
+          "id": "G-4209-V1",
+          "title": "Welded I section 400 × 300 × 20 × 12, Q355, compression and biaxial bending",
+          "kind": "hand_calculation",
+          "source": "A = 16320 mm², W_x = 2401280.0 mm³, W_y = 600345.6 mm³. λ_x = 34.9764, λ_y = 53.8485, class b: φ_x = 0.886628, φ_y = 0.773228 by D.0.5; φ_bx = 0.970447 by C.0.5. Flange 144/20 = 7.2 ≤ 9ε_k = 7.32: S1. α_0 = 1.1005. Strength 0.856063; (8.2.5-1) 0.902371; (8.2.5-2) 0.933450.",
+          "inputs": {
+            "section_type": "welded_flame_cut",
+            "depth": "400 mm",
+            "flange_width": "300 mm",
+            "flange_thickness": "20 mm",
+            "web_thickness": "12 mm",
+            "yield_strength": "355 MPa",
+            "design_strength": "295 MPa",
+            "effective_length_x": "6000 mm",
+            "effective_length_y": "4000 mm",
+            "axial_force": "1500 kN",
+            "moment_x": "300 kN*m",
+            "moment_y": "30 kN*m",
+            "beta_mx": 0.9,
+            "beta_tx": 0.85
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.93345,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strength_utilization": {
+                "value": 0.856063,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_x": {
+                "value": 0.902371,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_y": {
+                "value": 0.93345,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_grade": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "flange_grade": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_grade": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "phi_x": {
+                "value": 0.886628,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "phi_y": {
+                "value": 0.773228,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "phi_b": {
+                "value": 0.970447,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_x": {
+                "value": 34.9764,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_y": {
+                "value": 53.8485,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "class_x": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "class_y": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress_gradient": {
+                "value": 1.10046,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "gamma_x": {
+                "value": 1.05,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "gamma_y": {
+                "value": 1.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "euler_x": {
+                "value": 24657.2,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "euler_y": {
+                "value": 10402.7,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 16320.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "modulus_x": {
+                "value": 2401280.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "modulus_y": {
+                "value": 600346.0,
+                "unit": "mm**3",
                 "rel_tol": 1e-05
               }
             }

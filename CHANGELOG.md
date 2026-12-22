@@ -258,6 +258,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-4005` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
+- `mechanical/G-4209` 1.0.0 · added · First release.
 - `mechanical/G-4314` 1.0.0 · added · First release.
 - `mechanical/G-5006` 1.0.0 · added · First release.
 - `mechanical/G-5007` 1.0.0 · added · First release.

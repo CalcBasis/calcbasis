@@ -2602,6 +2602,13 @@ PIPING = {
             "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
         ),
     },
+    "mechanical/G-4209": {
+        "group": "steel-combined",
+        "slug": "g-4209-gb-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

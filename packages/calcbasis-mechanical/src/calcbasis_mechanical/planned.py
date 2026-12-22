@@ -1431,6 +1431,18 @@ _PLANNED = (
         keywords=('AISC beam-column design', 'combined compression and bending W shape', 'AISC 360 H1-1a H1-1b', 'AISC 360 H1.3', 'steel column with moment check', 'wide flange beam-column', '美标 梁柱 成套校核', '压弯构件 美标', 'H型钢 压弯 AISC'),
         related=('mechanical/G-4001', 'mechanical/G-4002', 'mechanical/G-2101', 'mechanical/G-3001'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4209',
+        name='I-shaped beam-column: section grade, strength and stability in both planes (GB 50017 chapter 8)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled H or welded I section in compression and bending about one or both axes by GB 50017-2017: width-to-thickness grade with the stress gradient of the web, section strength (8.1.1), and stability in and out of the plane of bending (8.2.1, 8.2.5) with the column and beam factors worked out from the dimensions.'
+        ),
+        methods=('GB 50017-2017 clauses 3.5.1, 7.2.1, 8.1.1, 8.2.1, 8.2.5 and C.0.5',),
+        keywords=('GB 50017 beam-column design', 'Chinese steel code beam-column', '压弯构件 成套校核', '国标 压弯构件 稳定', 'H型钢柱 压弯 验算', '弯矩作用平面内稳定 平面外稳定', '双向压弯 工字形', 'GB 50017 8.2.5'),
+        related=('mechanical/G-4205', 'mechanical/G-4204', 'mechanical/G-4207', 'mechanical/G-4005'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
