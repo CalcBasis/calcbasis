@@ -2532,6 +2532,13 @@ PIPING = {
             "Use this for the elastic critical moment of a welded I-beam or rafter whose web depth tapers along the span, for example a portal-frame rafter haunch-to-apex segment: it solves the buckling problem with the section properties varying along the length, for any mix of end moments, uniform and point loads at their heights. It is part of the hosted service."
         ),
     },
+    "mechanical/G-3508": {
+        "group": "steel-beams",
+        "slug": "g-3508-eccentric-load-stresses",
+        "guidance": (
+            "Use this when a load on a simply supported I-beam sits off the web, such as a crane rail, a cladding rail or a bracket on one flange: it adds the warping and St Venant torsion stresses to the bending stresses along the span and checks the worst point with the EN 1993-1-1 elastic yield criterion. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

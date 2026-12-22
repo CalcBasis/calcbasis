@@ -160,6 +160,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-1216` 1.0.0 · added · First release.
 - `mechanical/G-3308` 1.0.0 · added · First release.
 - `mechanical/G-3505` 1.0.0 · added · First release.
+- `mechanical/G-3508` 1.0.0 · added · First release.
 - `mechanical/G-3611` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.

@@ -1311,6 +1311,18 @@ _PLANNED = (
         keywords=('tapered beam critical moment', 'web tapered Mcr', 'lateral torsional buckling tapered member', '变截面梁 临界弯矩', '楔形梁 侧扭屈曲'),
         related=('mechanical/G-3309', 'mechanical/G-3307'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3508',
+        name='I-beam with an eccentric load: combined bending and torsion stresses',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Simply supported doubly symmetric I-beam carrying a point load and/or a uniform load applied off the shear centre: bending stresses plus warping and St Venant torsion stresses (exact Vlasov solution, ends fork or warping-fixed) at the flange tip, flange-web junction and web mid-depth along the span, checked with the EN 1993-1-1 6.2.1(5) elastic yield criterion.'
+        ),
+        methods=('Statics for bending plus exact Vlasov solution for torsion, checked with the EN 1993-1-1 (6.1) yield criterion',),
+        keywords=('eccentric load beam torsion', 'bending and torsion combined stress', 'warping stress I beam', '偏心荷载 弯扭组合应力', '工字钢 偏心 扭转'),
+        related=('mechanical/G-3505', 'mechanical/G-3309'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
