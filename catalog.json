@@ -489,7 +489,7 @@
     }
   },
   "counts": {
-    "available": 1626,
+    "available": 1629,
     "hosted": 129,
     "planned": 0
   },
@@ -20462,7 +20462,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "N_{1}"
+          "symbol_latex": "N_1"
         },
         {
           "name": "count_15_25",
@@ -35315,7 +35315,7 @@
           "description": "Share of the acceleration.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         }
       ],
       "formulas": [
@@ -38854,7 +38854,7 @@
           "description": "Force for the acceleration.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "acceleration",
@@ -44013,7 +44013,7 @@
             "reason": "bending alone",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "bearing_length",
@@ -53694,7 +53694,7 @@
           "description": "Force to accelerate the spool.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "transient_force",
@@ -55720,7 +55720,7 @@
           "description": "Push at standstill.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "largest_pull",
@@ -69270,7 +69270,7 @@
           "description": "Force for the acceleration.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         }
       ],
       "intermediates": [],
@@ -77634,7 +77634,7 @@
           "description": "Water that stays in the air per hour.",
           "unit": "kg/h",
           "symbol": "W_2",
-          "symbol_latex": "W_{2}"
+          "symbol_latex": "W_2"
         },
         {
           "name": "intake_water_content",
@@ -92122,6 +92122,600 @@
       "featured_case": "F-9513-V1"
     },
     {
+      "id": "mechanical/G-1001",
+      "name": "LRFD load combinations (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest factored effect on a member and the governing combination, from the seven strength design combinations of ASCE 7-02 section 2.3 and those with flood or ice. Effects of one kind in any consistent unit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_effect",
+          "description": "Effect of the dead load, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "1",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_effect",
+          "description": "Effect of the floor live load, with its sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "1",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roof_live_effect",
+          "description": "Effect of the roof live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_r",
+          "unit": "1",
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "snow_effect",
+          "description": "Effect of snow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "rain_effect",
+          "description": "Effect of rain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "wind_effect",
+          "description": "Effect of wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "wind_effect_reverse",
+          "description": "Effect of wind from the opposite side or of uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_2",
+          "unit": "1",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "seismic_effect",
+          "description": "Earthquake effect E, horizontal and vertical parts together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "seismic_effect_reverse",
+          "description": "Earthquake effect in the other direction. Left out, it is the opposite of E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "1",
+          "symbol_latex": "E_2"
+        },
+        {
+          "name": "fluid_effect",
+          "description": "Effect of fluids with well-defined pressures and maximum heights.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "earth_pressure_effect",
+          "description": "Effect of earth, ground water or bulk material pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "1",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "self_straining_effect",
+          "description": "Effect of temperature, settlement or shrinkage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "1",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "flood_effect",
+          "description": "Effect of flood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_a",
+          "unit": "1",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "flood_zone",
+          "description": "Flood zone, for the flood load factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "v_or_coastal_a",
+            "noncoastal_a"
+          ]
+        },
+        {
+          "name": "ice_effect",
+          "description": "Effect of the weight of atmospheric ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "1",
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "wind_on_ice_effect",
+          "description": "Effect of wind on the ice-covered structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_i",
+          "unit": "1",
+          "symbol_latex": "W_i"
+        },
+        {
+          "name": "companion_live_factor",
+          "description": "Factor on the live load in combinations 3 to 5: full is 1.0. Half (0.5) is allowed for a live load up to 100 psf (4.79 kN/m²), but not in garages or places of public assembly.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "full",
+            "half"
+          ],
+          "default": {
+            "value": "full",
+            "reason": "The larger factor."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_effect",
+          "description": "Largest factored effect.",
+          "unit": "1",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "minimum_effect",
+          "description": "Smallest factored effect.",
+          "unit": "1",
+          "symbol": "Q_min",
+          "symbol_latex": "Q_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "maximum_combination",
+          "description": "Number of the governing combination; 10 is added with flood and 20 with ice, for the largest.",
+          "unit": "1",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "minimum_combination",
+          "description": "Number of the governing combination; 10 is added with flood and 20 with ice, for the smallest.",
+          "unit": "1",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "1: 1.4(D + F)",
+          "latex": "1: \\; 1.4(D + F)"
+        },
+        {
+          "text": "2: 1.2(D + F + T) + 1.6(L + H) + 0.5(L_r or S or R)",
+          "latex": "2: \\; 1.2(D + F + T) + 1.6(L + H) + 0.5(L_r \\text{ or } S \\text{ or } R)"
+        },
+        {
+          "text": "3: 1.2D + 1.6(L_r or S or R) + (L or 0.8W)",
+          "latex": "3: \\; 1.2D + 1.6(L_r \\text{ or } S \\text{ or } R) + (L \\text{ or } 0.8W)"
+        },
+        {
+          "text": "4: 1.2D + 1.6W + L + 0.5(L_r or S or R)",
+          "latex": "4: \\; 1.2D + 1.6W + L + 0.5(L_r \\text{ or } S \\text{ or } R)"
+        },
+        {
+          "text": "5: 1.2D + 1.0E + L + 0.2S",
+          "latex": "5: \\; 1.2D + 1.0E + L + 0.2S"
+        },
+        {
+          "text": "6: 0.9D + 1.6W + 1.6H",
+          "latex": "6: \\; 0.9D + 1.6W + 1.6H"
+        },
+        {
+          "text": "7: 0.9D + 1.0E + 1.6H",
+          "latex": "7: \\; 0.9D + 1.0E + 1.6H"
+        }
+      ],
+      "assumptions": [
+        "Effects are linear in the loads, so they can be added.",
+        "A load that relieves is taken as not acting, except the dead load. Wind and earthquake do not act together.",
+        "Fluid and earth pressure act only in the combinations where the 2002 edition prints them."
+      ],
+      "limitations": [
+        "The factors belong to the 2002 edition and to loads of that edition; do not mix them with wind loads of an edition that has other wind speed maps.",
+        "Earthquake combinations with the overstrength factor and extraordinary events are not covered.",
+        "Earth pressure that resists other loads belongs in the resistance, not here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "2.2, 2.3.2 combinations 1 to 7 with exceptions 1 and 2, 2.3.3, 2.3.4",
+          "note": "With flood, 1.6W becomes 1.6W + 2.0F_a in V and coastal A zones and 0.8W + 1.0F_a in other A zones (combinations 4 and 6). With ice, 0.2D_i + 0.5S, D_i + W_i + 0.5S and D_i + W_i replace the terms of combinations 2, 4 and 6. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-1002",
+        "mechanical/G-1006",
+        "mechanical/G-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1001.yaml"
+      },
+      "name_zh": "美标 LRFD 荷载组合（ASCE 7-02 第 2.3 节）",
+      "keywords": [
+        "LRFD load combinations",
+        "ASCE 7 strength design combinations",
+        "1.2D + 1.6L",
+        "0.9D + 1.6W uplift",
+        "factored load governing combination",
+        "ASCE 7-02 2.3.2",
+        "美标 荷载组合 LRFD",
+        "ASCE 7 基本组合",
+        "控制组合 1.2D+1.6L"
+      ],
+      "group": "load-basis",
+      "slug": "g-1001-asce-lrfd-combinations",
+      "guidance": "Use this to combine the effects of dead, live, roof, wind, earthquake and other loads on a member for strength design by ASCE 7-02. Enter each nominal effect with its sign, all of one kind such as moments, and it returns the largest and smallest factored effect and the number of the governing combination. Check which edition your building code adopts. Use G-1002 for allowable stress design.",
+      "updated": "2026-12-22T18:43:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1001-V1"
+    },
+    {
+      "id": "mechanical/G-1002",
+      "name": "ASD load combinations (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest effect on a member and the governing combination, from the eight allowable stress design combinations of ASCE 7-02 section 2.4, with the factor 0.75 on simultaneous variable loads, and those with flood or ice. Effects of one kind in any consistent unit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_effect",
+          "description": "Effect of the dead load, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "1",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_effect",
+          "description": "Effect of the floor live load, with its sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "1",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roof_live_effect",
+          "description": "Effect of the roof live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_r",
+          "unit": "1",
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "snow_effect",
+          "description": "Effect of snow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "rain_effect",
+          "description": "Effect of rain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "wind_effect",
+          "description": "Effect of wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "wind_effect_reverse",
+          "description": "Effect of wind from the opposite side or of uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_2",
+          "unit": "1",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "seismic_effect",
+          "description": "Earthquake effect E, horizontal and vertical parts together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "seismic_effect_reverse",
+          "description": "Earthquake effect in the other direction. Left out, it is the opposite of E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "1",
+          "symbol_latex": "E_2"
+        },
+        {
+          "name": "fluid_effect",
+          "description": "Effect of fluids with well-defined pressures and maximum heights.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "earth_pressure_effect",
+          "description": "Effect of earth, ground water or bulk material pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "1",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "self_straining_effect",
+          "description": "Effect of temperature, settlement or shrinkage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "1",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "flood_effect",
+          "description": "Effect of flood.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_a",
+          "unit": "1",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "flood_zone",
+          "description": "Flood zone, for the flood load factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "v_or_coastal_a",
+            "noncoastal_a"
+          ]
+        },
+        {
+          "name": "ice_effect",
+          "description": "Effect of the weight of atmospheric ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "1",
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "wind_on_ice_effect",
+          "description": "Effect of wind on the ice-covered structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_i",
+          "unit": "1",
+          "symbol_latex": "W_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_effect",
+          "description": "Largest effect.",
+          "unit": "1",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "minimum_effect",
+          "description": "Smallest effect.",
+          "unit": "1",
+          "symbol": "Q_min",
+          "symbol_latex": "Q_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "maximum_combination",
+          "description": "Number of the governing combination; 10 is added with flood and 20 with ice, for the largest.",
+          "unit": "1",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "minimum_combination",
+          "description": "Number of the governing combination; 10 is added with flood and 20 with ice, for the smallest.",
+          "unit": "1",
+          "symbol": "N_2",
+          "symbol_latex": "N_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "1: D + F",
+          "latex": "1: \\; D + F"
+        },
+        {
+          "text": "2: D + H + F + L + T",
+          "latex": "2: \\; D + H + F + L + T"
+        },
+        {
+          "text": "3: D + H + F + (L_r or S or R)",
+          "latex": "3: \\; D + H + F + (L_r \\text{ or } S \\text{ or } R)"
+        },
+        {
+          "text": "4: D + H + F + 0.75(L + T) + 0.75(L_r or S or R)",
+          "latex": "4: \\; D + H + F + 0.75(L + T) + 0.75(L_r \\text{ or } S \\text{ or } R)"
+        },
+        {
+          "text": "5: D + H + F + (W or 0.7E)",
+          "latex": "5: \\; D + H + F + (W \\text{ or } 0.7E)"
+        },
+        {
+          "text": "6: D + H + F + 0.75(W or 0.7E) + 0.75L + 0.75(L_r or S or R)",
+          "latex": "6: \\; D + H + F + 0.75(W \\text{ or } 0.7E) + 0.75L + 0.75(L_r \\text{ or } S \\text{ or } R)"
+        },
+        {
+          "text": "7: 0.6D + W + H",
+          "latex": "7: \\; 0.6D + W + H"
+        },
+        {
+          "text": "8: 0.6D + 0.7E + H",
+          "latex": "8: \\; 0.6D + 0.7E + H"
+        }
+      ],
+      "assumptions": [
+        "Effects are linear in the loads, so they can be added.",
+        "A load that relieves is taken as not acting, except the dead load. Wind and earthquake do not act together.",
+        "Fluid and earth pressure act only in the combinations where the 2002 edition prints them."
+      ],
+      "limitations": [
+        "The factors belong to the 2002 edition and to loads of that edition; do not mix them with wind loads of an edition that has other wind speed maps.",
+        "Do not raise the allowable stress on top of these combinations unless the effect of load duration justifies it.",
+        "Earthquake combinations with the overstrength factor and extraordinary events are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "2.2, 2.4.1 combinations 1 to 8, 2.4.2, 2.4.3",
+          "note": "With flood, 1.5F_a in V and coastal A zones or 0.75F_a in other A zones is added to combinations 5, 6 and 7 without earthquake. With ice, 0.7D_i is added to combination 2, 0.7D_i + 0.7W_i + S replaces the roof loads of combination 3 and 0.7D_i + 0.7W_i replaces W in combination 7. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-1001",
+        "mechanical/G-1006",
+        "mechanical/G-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1002.yaml"
+      },
+      "name_zh": "美标 ASD 荷载组合（ASCE 7-02 第 2.4 节）",
+      "keywords": [
+        "ASD load combinations",
+        "allowable stress design combinations",
+        "D + 0.75L + 0.75S",
+        "0.6D + W uplift",
+        "0.7E ASD",
+        "ASCE 7-02 2.4.1",
+        "美标 荷载组合 ASD",
+        "容许应力法 荷载组合",
+        "0.75 组合系数"
+      ],
+      "group": "load-basis",
+      "slug": "g-1002-asce-asd-combinations",
+      "guidance": "Use this to combine nominal load effects on a member for allowable stress design by ASCE 7-02. It returns the largest and smallest effect and the number of the governing combination, with the factor 0.75 on variable loads that act together. Check which edition your building code adopts. Use G-1001 for strength design.",
+      "updated": "2026-12-22T18:43:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1002-V1"
+    },
+    {
       "id": "mechanical/G-1003",
       "name": "Eurocode ULS load combinations (EN 1990)",
       "version": "1.0.0",
@@ -92524,7 +93118,7 @@
       "group": "load-basis",
       "slug": "g-1003-eurocode-uls-combinations",
       "guidance": "Use this to combine the effects of permanent, imposed, snow, wind and temperature loads on a member at the ultimate limit state by EN 1990. Enter each effect with its sign, all of one kind such as moments in kN·m, and it tries every load as the leading one and returns the largest and smallest design value. Enter your National Annex factors where they differ. Use G-1004 for deflections.",
-      "updated": "2026-12-22T18:39:06+00:00",
+      "updated": "2026-12-22T18:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -92794,7 +93388,7 @@
       "group": "load-basis",
       "slug": "g-1004-eurocode-sls-combinations",
       "guidance": "Use this to combine deflections, stresses or other effects at the serviceability limit state by EN 1990. It returns the largest and smallest value in the characteristic, frequent and quasi-permanent combinations, trying every variable load as the leading one. Compare the result with the limit your project sets for that combination.",
-      "updated": "2026-12-22T18:39:06+00:00",
+      "updated": "2026-12-22T18:39:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -92811,6 +93405,446 @@
         }
       ],
       "featured_case": "G-1004-V1"
+    },
+    {
+      "id": "mechanical/G-1005",
+      "name": "Chinese load combinations, ULS and SLS (GB 50068)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest value of a member effect in the fundamental, accidental, standard, frequent and quasi-permanent combinations of GB 50068-2018 and GB 50009, with the factors 1.3 and 1.5 of GB 55001-2021, trying every variable load as the leading one. Effects of one kind in any consistent unit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "permanent_effect",
+          "description": "Effect of self-weight and other permanent loads, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_G1",
+          "unit": "1",
+          "symbol_latex": "S_{G1}"
+        },
+        {
+          "name": "second_permanent_effect",
+          "description": "Effect of another permanent load that may act against the first.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_G2",
+          "unit": "1",
+          "symbol_latex": "S_{G2}"
+        },
+        {
+          "name": "live_effect",
+          "description": "Effect of the floor live load, or of an accessible roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_L",
+          "unit": "1",
+          "symbol_latex": "S_{L}"
+        },
+        {
+          "name": "live_combination_factor",
+          "description": "Combination value factor of that live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_c"
+        },
+        {
+          "name": "live_frequent_factor",
+          "description": "Frequent value factor of that live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_f"
+        },
+        {
+          "name": "live_quasi_permanent_factor",
+          "description": "Quasi-permanent value factor of that live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_q"
+        },
+        {
+          "name": "live_load_type",
+          "description": "Industrial floors with a live load above 4 kN/m² take the factor 1.4 in place of 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "industrial_floor_over_4_kpa"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "The larger factor."
+          }
+        },
+        {
+          "name": "roof_live_effect",
+          "description": "Effect of the live load of an inaccessible roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_R",
+          "unit": "1",
+          "symbol_latex": "S_{R}"
+        },
+        {
+          "name": "snow_effect",
+          "description": "Effect of snow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_S",
+          "unit": "1",
+          "symbol_latex": "S_{S}"
+        },
+        {
+          "name": "snow_zone",
+          "description": "Snow load zone I, II or III, for the quasi-permanent factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "zone_1",
+            "zone_2",
+            "zone_3"
+          ]
+        },
+        {
+          "name": "wind_effect",
+          "description": "Effect of wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_W",
+          "unit": "1",
+          "symbol_latex": "S_{W}"
+        },
+        {
+          "name": "wind_effect_reverse",
+          "description": "Effect of wind from the opposite side or of uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_W2",
+          "unit": "1",
+          "symbol_latex": "S_{W2}"
+        },
+        {
+          "name": "temperature_effect",
+          "description": "Effect of a rise in temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_T",
+          "unit": "1",
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "temperature_effect_reverse",
+          "description": "Effect of a fall in temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_T2",
+          "unit": "1",
+          "symbol_latex": "S_{T2}"
+        },
+        {
+          "name": "life_factor",
+          "description": "Design-life factor of the floor and roof live loads, see L-1003.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Design working life of 50 years.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_L"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor of the structure, applied to the fundamental combination only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Safety class 2.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_0"
+        },
+        {
+          "name": "permanent_factor_favourable",
+          "description": "Partial factor of a permanent load that relieves; at most 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ginf",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The upper limit in the code.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{G,inf}"
+        },
+        {
+          "name": "accidental_effect",
+          "description": "Design effect of an accidental load, with its sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Ad",
+          "unit": "1",
+          "symbol_latex": "S_{Ad}"
+        },
+        {
+          "name": "accidental_main_value",
+          "description": "Value of the main variable load with the accident; the design code of the structure chooses.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "frequent",
+            "quasi_permanent"
+          ],
+          "default": {
+            "value": "frequent",
+            "reason": "The larger one."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_maximum",
+          "description": "Fundamental combination with γ_0, largest.",
+          "unit": "1",
+          "symbol": "S_d1",
+          "symbol_latex": "S_{d1}"
+        },
+        {
+          "name": "design_minimum",
+          "description": "Fundamental combination with γ_0, smallest.",
+          "unit": "1",
+          "symbol": "S_d2",
+          "symbol_latex": "S_{d2}"
+        },
+        {
+          "name": "standard_maximum",
+          "description": "Standard combination, largest.",
+          "unit": "1",
+          "symbol": "S_k1",
+          "symbol_latex": "S_{k1}"
+        },
+        {
+          "name": "standard_minimum",
+          "description": "Standard combination, smallest.",
+          "unit": "1",
+          "symbol": "S_k2",
+          "symbol_latex": "S_{k2}"
+        },
+        {
+          "name": "frequent_maximum",
+          "description": "Frequent combination, largest.",
+          "unit": "1",
+          "symbol": "S_f1",
+          "symbol_latex": "S_{f1}"
+        },
+        {
+          "name": "frequent_minimum",
+          "description": "Frequent combination, smallest.",
+          "unit": "1",
+          "symbol": "S_f2",
+          "symbol_latex": "S_{f2}"
+        },
+        {
+          "name": "quasi_permanent_maximum",
+          "description": "Quasi-permanent combination, largest.",
+          "unit": "1",
+          "symbol": "S_q1",
+          "symbol_latex": "S_{q1}"
+        },
+        {
+          "name": "quasi_permanent_minimum",
+          "description": "Quasi-permanent combination, smallest.",
+          "unit": "1",
+          "symbol": "S_q2",
+          "symbol_latex": "S_{q2}"
+        },
+        {
+          "name": "accidental_maximum",
+          "description": "Accidental combination, largest.",
+          "unit": "1",
+          "symbol": "S_a1",
+          "symbol_latex": "S_{a1}"
+        },
+        {
+          "name": "accidental_minimum",
+          "description": "Accidental combination, smallest.",
+          "unit": "1",
+          "symbol": "S_a2",
+          "symbol_latex": "S_{a2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_maximum_leading_load",
+          "description": "Leading load: 1 floor live load, 2 roof live load, 3 snow, 4 wind, 5 temperature, 0 none.",
+          "unit": "1",
+          "symbol": "L_1",
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "design_minimum_leading_load",
+          "description": "Leading load: 1 floor live load, 2 roof live load, 3 snow, 4 wind, 5 temperature, 0 none.",
+          "unit": "1",
+          "symbol": "L_2",
+          "symbol_latex": "L_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "fundamental: γ_0·(Σγ_G·S_G + γ_Q·γ_L·S_1 + Σγ_Q·γ_L·ψ_c·S_j)",
+          "latex": "\\text{fundamental: } \\gamma_0 \\left( \\sum \\gamma_G S_G + \\gamma_Q \\gamma_L S_1 + \\sum \\gamma_Q \\gamma_L \\psi_c S_j \\right)"
+        },
+        {
+          "text": "accidental: ΣS_G + S_Ad + (ψ_f or ψ_q)·S_1 + Σψ_q·S_j",
+          "latex": "\\text{accidental: } \\sum S_G + S_{Ad} + (\\psi_f \\text{ or } \\psi_q) S_1 + \\sum \\psi_q S_j"
+        },
+        {
+          "text": "standard: ΣS_G + S_1 + Σψ_c·S_j",
+          "latex": "\\text{standard: } \\sum S_G + S_1 + \\sum \\psi_c S_j"
+        },
+        {
+          "text": "frequent: ΣS_G + ψ_f·S_1 + Σψ_q·S_j",
+          "latex": "\\text{frequent: } \\sum S_G + \\psi_f S_1 + \\sum \\psi_q S_j"
+        },
+        {
+          "text": "quasi-permanent: ΣS_G + Σψ_q·S_j",
+          "latex": "\\text{quasi-permanent: } \\sum S_G + \\sum \\psi_q S_j"
+        }
+      ],
+      "assumptions": [
+        "Effects are linear in the loads, so they can be added.",
+        "γ_G is 1.3 when a permanent load is unfavourable; γ_Q is 1.5, and 0 when a variable load relieves.",
+        "The live load of an inaccessible roof does not act together with snow or wind (GB 50009 5.3.3).",
+        "γ_L is 1 for snow, wind and temperature; choose the return period of snow and wind by the design working life."
+      ],
+      "limitations": [
+        "The factors 1.2, 1.35 and 1.4 of GB 50009-2012 are no longer used; GB 55001 replaced them in 2022.",
+        "Prestress, crane and dust loads are not covered. The seismic combination is in L-8107.",
+        "Overturning, sliding and flotation take the factors of the design code of the structure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50068-2018, Unified standard for reliability design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.4, 8.2.5, 8.2.8 to 8.2.10, 8.3.2; formulas (8.2.4-2), (8.2.5-2), (8.3.2-2), (8.3.2-4), (8.3.2-6)",
+          "note": "Combinations and table 8.2.9 of partial factors. Read from a public full-text copy (yuanlin8.com building code library) on 2026-12-22."
+        },
+        {
+          "title": "GB 55001-2021, General code for engineering structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.1.13, 3.1.16, 4.2.8, 4.5.7, 4.6.10, 4.7.7",
+          "note": "Least partial factors 1.3, 1.5 and 1.4; ψ factors of inaccessible roofs, snow, wind and temperature. Read from a public full-text copy (yuanlin8.com building code library) on 2026-12-22."
+        },
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.2.3 to 3.2.10, 5.3.3",
+          "note": "Load of an inaccessible roof need not act together with snow or wind. Read from a public full-text copy (yuanlin8.com building code library) on 2026-12-22."
+        }
+      ],
+      "related": [
+        "mechanical/L-8107",
+        "mechanical/L-1003",
+        "mechanical/L-1209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-1005.yaml"
+      },
+      "name_zh": "国标荷载组合：基本、标准、频遇、准永久与偶然组合（GB 50068、GB 55001）",
+      "keywords": [
+        "GB 50068 load combination",
+        "GB 55001 partial factors 1.3 1.5",
+        "Chinese code load combination",
+        "fundamental combination",
+        "standard frequent quasi-permanent combination GB 50009",
+        "荷载组合 国标",
+        "基本组合 标准组合",
+        "频遇组合 准永久组合",
+        "分项系数 1.3 1.5",
+        "荷载效应组合设计值"
+      ],
+      "group": "load-basis",
+      "slug": "g-1005-gb-load-combinations",
+      "guidance": "Use this to combine load effects on a member by the Chinese codes, with the factors 1.3 and 1.5 in force since 2022. Enter each characteristic effect with its sign and the ψ factors of the floor live load, and it tries every variable load as the leading one and returns the largest and smallest value for strength and for deflection checks. Use L-8107 for the seismic combination.",
+      "updated": "2026-12-22T18:43:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1005-V1"
     },
     {
       "id": "mechanical/G-1006",
@@ -111257,7 +112291,7 @@
           "description": "Axial force in the more compressed limb.",
           "unit": "kN",
           "symbol": "N_1",
-          "symbol_latex": "N_{1}"
+          "symbol_latex": "N_1"
         },
         {
           "name": "limb_force_2",
@@ -217700,7 +218734,7 @@
           "description": "Design-life adjustment factor for floor and roof live loads.",
           "unit": "1",
           "symbol": "γ_L",
-          "symbol_latex": "\\gamma_{L}"
+          "symbol_latex": "\\gamma_L"
         },
         {
           "name": "wind_snow_return_period",
@@ -247733,7 +248767,7 @@
           "description": "Horizontal seismic force at the centre of mass.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "seismic_coefficient",
@@ -255584,7 +256618,7 @@
           "description": "Energy left after the impact.",
           "unit": "kJ",
           "symbol": "W_i",
-          "symbol_latex": "W_{i}"
+          "symbol_latex": "W_i"
         }
       ],
       "intermediates": [],
@@ -260024,7 +261058,7 @@
             "hard_max": 1000000000000000.0,
             "unit": "1"
           },
-          "symbol_latex": "N_{1}"
+          "symbol_latex": "N_1"
         },
         {
           "name": "stress_2",
@@ -261895,7 +262929,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -262231,7 +263265,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -262573,7 +263607,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -263291,7 +264325,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -263634,7 +264668,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -265875,7 +266909,7 @@
           "description": "Force on the support.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "support_line_load",
@@ -271687,7 +272721,7 @@
             "reason": "no axial force",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "hub_yield_strength",
@@ -273187,7 +274221,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "mean_diameter",
@@ -273577,7 +274611,7 @@
             "reason": "only torque",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "shaft_diameter",
@@ -273908,7 +274942,7 @@
             "reason": "radial load only",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "contact_angle",
@@ -274208,7 +275242,7 @@
             "reason": "radial load only",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "contact_angle",
@@ -276304,7 +277338,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -276644,7 +277678,7 @@
             "reason": "preload alone",
             "unit": "kN"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "preload_type",
@@ -284706,7 +285740,7 @@
           "description": "Axial force.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "normal_force",
@@ -285524,7 +286558,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -293277,7 +294311,7 @@
           "description": "Force of the outer spring.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "inner_force",
@@ -297381,7 +298415,7 @@
             "hard_min_exclusive": true,
             "unit": "kJ"
           },
-          "symbol_latex": "W_{2}"
+          "symbol_latex": "W_2"
         },
         {
           "name": "allowable_force",
@@ -299330,7 +300364,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "small_diameter",
@@ -312241,7 +313275,7 @@
           "description": "Force while starting upwards.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "steady_power",
@@ -312694,7 +313728,7 @@
           "description": "Force while starting.",
           "unit": "N",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "starting_power",
@@ -314058,7 +315092,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "driver_poisson_ratio",
@@ -316105,7 +317139,7 @@
             "reason": "steel",
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "poisson_ratio_2",
@@ -322467,7 +323501,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "E_{2}"
+          "symbol_latex": "E_2"
         },
         {
           "name": "glue_shear_modulus",
@@ -345479,7 +346513,7 @@
             "hard_min_exclusive": true,
             "unit": "rpm"
           },
-          "symbol_latex": "N_{1}"
+          "symbol_latex": "N_1"
         },
         {
           "name": "speed_2",
@@ -357108,7 +358142,7 @@
             "reason": "the axial term is usually small; give it for stiff, straight layouts",
             "unit": "N"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "axial_sif",
@@ -357445,7 +358479,7 @@
             "reason": "no axial force besides pressure",
             "unit": "N"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "load_case",
@@ -358404,7 +359438,7 @@
             "reason": "no external axial force",
             "unit": "N"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "bending_moment",
@@ -362760,7 +363794,7 @@
           "description": "Component along the pipe axis.",
           "unit": "kN",
           "symbol": "F_a",
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "lateral_friction_force",
@@ -379018,7 +380052,7 @@
             "hard_min_exclusive": true,
             "unit": "rpm"
           },
-          "symbol_latex": "N_{1}"
+          "symbol_latex": "N_1"
         },
         {
           "name": "criterion",
@@ -381467,7 +382501,7 @@
                 "hard_min_exclusive": true,
                 "unit": "m"
               },
-              "symbol_latex": "W_{i}"
+              "symbol_latex": "W_i"
             },
             {
               "name": "thickness",
@@ -383590,7 +384624,7 @@
                 "hard_min_exclusive": true,
                 "unit": "m"
               },
-              "symbol_latex": "W_{i}"
+              "symbol_latex": "W_i"
             },
             {
               "name": "thickness",
@@ -383854,7 +384888,7 @@
                 "hard_min_exclusive": true,
                 "unit": "m"
               },
-              "symbol_latex": "W_{i}"
+              "symbol_latex": "W_i"
             },
             {
               "name": "thickness",
@@ -384897,7 +385931,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "density",
@@ -385270,7 +386304,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "density",
@@ -387096,7 +388130,7 @@
                 "hard_min_exclusive": true,
                 "unit": "m"
               },
-              "symbol_latex": "W_{i}"
+              "symbol_latex": "W_i"
             },
             {
               "name": "thickness",
@@ -389634,7 +390668,7 @@
                 "hard_min_exclusive": true,
                 "unit": "m"
               },
-              "symbol_latex": "W_{i}"
+              "symbol_latex": "W_i"
             },
             {
               "name": "thickness",
@@ -389955,7 +390989,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "F_{a}"
+          "symbol_latex": "F_a"
         },
         {
           "name": "long_site_factor",
@@ -390509,7 +391543,7 @@
           "description": "Weight that moves with the tank.",
           "unit": "kN",
           "symbol": "W_i",
-          "symbol_latex": "W_{i}"
+          "symbol_latex": "W_i"
         },
         {
           "name": "convective_weight",
@@ -390877,7 +391911,7 @@
           "description": "Liquid that moves with the tank.",
           "unit": "kN",
           "symbol": "W_i",
-          "symbol_latex": "W_{i}"
+          "symbol_latex": "W_i"
         },
         {
           "name": "convective_weight",
