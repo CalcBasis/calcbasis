@@ -1,0 +1,87 @@
+calculation: mechanical/F-2005
+cases:
+- id: F-2005-V1
+  title: 60 L/min at 1450 rpm, 45 cm³ pump chosen, 160 bar
+  kind: hand_calculation
+  source: V_g = 60000/(1450 x 0.93) = 44.4938 cm³; the 45 cm³ pump gives 45 x 1.45 x 0.93 = 60.6825 L/min; P = 160e5 x 60.6825/6e4/0.85/1000
+    = 19.03765 kW.
+  inputs:
+    flow: 60 L/min
+    speed: 1450 rpm
+    volumetric_efficiency: 0.93
+    chosen_displacement: 45 cm**3/rev
+    pressure_difference: 160 bar
+    overall_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      required_displacement:
+        value: 44.4938821
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      delivered_flow:
+        value: 60.6825
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 1.011375
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_power:
+        value: 19.0376471
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2005-P1
+  title: University of Florida example, read backwards
+  kind: published
+  source: 'ABE 5152 chapter 6: a pump of 1.925 in³/rev at 2400 rpm with 0.90 volumetric efficiency delivers 18 gpm. Asked
+    for 18 gpm, the same displacement must come back.'
+  inputs:
+    flow: 18 gpm
+    speed: 2400 rpm
+    volumetric_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      required_displacement:
+        value: 1.925
+        unit: in**3/rev
+        rel_tol: 0.0001
+- id: F-2005-B1
+  title: Chosen pump too small
+  kind: boundary
+  source: 40 cm³ x 1.45 x 0.93 = 53.94 L/min is below the 60 L/min wanted and is flagged.
+  inputs:
+    flow: 60 L/min
+    speed: 1450 rpm
+    volumetric_efficiency: 0.93
+    chosen_displacement: 40 cm**3/rev
+  expect:
+    warnings:
+    - pump_too_small
+    results:
+      delivered_flow:
+        value: 53.94
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2005-R1
+  title: Pressure without an overall efficiency
+  kind: reject
+  source: The drive power needs both.
+  inputs:
+    flow: 60 L/min
+    speed: 1450 rpm
+    volumetric_efficiency: 0.93
+    pressure_difference: 160 bar
+  expect_error: missing_input
+- id: F-2005-R2
+  title: Overall above volumetric efficiency
+  kind: reject
+  source: The overall efficiency contains the volumetric one.
+  inputs:
+    flow: 60 L/min
+    speed: 1450 rpm
+    volumetric_efficiency: 0.85
+    pressure_difference: 160 bar
+    overall_efficiency: 0.93
+  expect_error: out_of_scope
