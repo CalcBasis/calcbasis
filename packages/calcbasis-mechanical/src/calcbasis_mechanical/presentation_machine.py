@@ -23,6 +23,18 @@ MACHINE_GROUPS = {
         "description": "Rating life of ball and roller bearings to ISO 281, equivalent load of a duty cycle, and "
         "the load rating a bearing needs for a required life.",
     },
+    "machine-fatigue": {
+        "name": "Fatigue of machine parts",
+        "name_zh": "机械零件疲劳强度",
+        "description": "Fatigue limit of a real part from the value of a test bar, and the damage of a load "
+        "spectrum by Miner's rule.",
+    },
+    "shaft-vibration": {
+        "name": "Critical speeds and shaft vibration",
+        "name_zh": "临界转速与轴系振动",
+        "description": "Bending critical speeds of shafts with and without disks, combined by the Rayleigh and "
+        "Dunkerley methods, and torsional natural frequencies of drive trains.",
+    },
 }
 
 MACHINE_SYMBOLS = {
@@ -46,6 +58,29 @@ MACHINE_SYMBOLS = {
     "C/P": r"C/P",
     "C_req/P": r"C_{req}/P",
     "L_n/L_req": r"L_n/L_{req}",
+    "σ_f*": r"\sigma_f^*",
+    "σ_f,t": r"\sigma_{f,t}",
+    "σ_a,i": r"\sigma_{a,i}",
+    "σ_max": r"\sigma_{max}",
+    "σ_eq": r"\sigma_{eq}",
+    "τ_max": r"\tau_{max}",
+    "k_eb": r"k_{eb}",
+    "k_et": r"k_{et}",
+    "K_tb": r"K_{tb}",
+    "K_tt": r"K_{tt}",
+    "d_req": r"d_{req}",
+    "d_ref": r"d_{ref}",
+    "L_eq": r"L_{eq}",
+    "L_max": r"L_{max}",
+    "μ_a": r"\mu_a",
+    "n/n_c": r"n/n_c",
+    "n/n_1": r"n/n_1",
+    "n/n_r": r"n/n_r",
+    "φ_2/φ_1": r"\varphi_2/\varphi_1",
+    "φ_3/φ_1": r"\varphi_3/\varphi_1",
+    "F_a/F_r": r"F_a/F_r",
+    "1/D": r"1/D",
+    "1/b": r"1/b",
 }
 
 MACHINE = {
@@ -122,6 +157,47 @@ MACHINE = {
             r"S_{max,t} = S_{max} + \Delta S, \quad S_{min,t} = S_{min} + \Delta S",
         ],
     },
+    "mechanical/M-1301": {
+        "group": "machine-fatigue",
+        "slug": "m-1301-shaft-fatigue-limit",
+        "featured_case": "M-1301-V1",
+        "guidance": (
+            "Use this to find the fatigue limit a real shaft section has, starting from the limit of a "
+            "polished test bar or, if none is known, from the tensile strength of the steel. Read the surface "
+            "factor from a chart for the finish and strength; give the stress concentration factors of the "
+            "shoulder, groove or keyway with the notch sensitivity. Go on with mechanical/M-2007 for the "
+            "safety factor, or with mechanical/M-1306 for a load spectrum."
+        ),
+        "formulas_latex": [
+            r"\sigma_f = k_a\, k_b\, k_c\, k_d\, k_{eb}\, k_x\, \sigma_f^*",
+            r"\sigma_{f,t} = k_a\, k_b\, k_c\, k_d\, k_{et}\, k_x\, \sigma_f^*",
+            r"\sigma_f^* = 0.5\, \sigma_u \le 700\ \text{MPa} \quad \text{(if not given)}",
+            r"k_b = \left( \frac{d}{7.6} \right)^{-0.068} \quad (d \le 50\ \text{mm})",
+            r"k_b = 1.85\, d^{-0.19} \quad (50 < d \le 250\ \text{mm})",
+            r"k_c = 1 - z(S)\, s",
+            r"k_e = \frac{1}{1 + q\,(K_t - 1)}",
+        ],
+    },
+    "mechanical/M-1306": {
+        "group": "machine-fatigue",
+        "slug": "m-1306-miner-damage-sum",
+        "featured_case": "M-1306-P1",
+        "guidance": (
+            "Use this when the load changes and the part sees only a limited number of large cycles, so that "
+            "designing for endless life would be wasteful. List each stress amplitude with its number of "
+            "cycles, for example from a rainflow count, and give the fatigue limit of the part, notch "
+            "included. It returns the damage sum and by how much all stresses could rise. Keep a margin: real "
+            "parts fail at damage sums well away from 1. Welded joints have their own curves, see "
+            "mechanical/W-09."
+        ),
+        "formulas_latex": [
+            r"b = \frac{\log(\sigma_1/\sigma_f)}{\log N_f}",
+            r"N_i = N_f \left( \frac{\sigma_f}{\sigma_{a,i}} \right)^{1/b}",
+            r"D = \sum \frac{n_i}{N_i}",
+            r"FS = D^{-b}",
+            r"\sigma_{eq} = \left( \frac{\sum n_i\, \sigma_{a,i}^{1/b}}{\sum n_i} \right)^{b}",
+        ],
+    },
     "mechanical/M-2001": {
         "group": "shafts",
         "slug": "m-2001-power-torque-speed",
@@ -179,6 +255,140 @@ MACHINE = {
             r"M_e = \sigma_{eq}\, Z",
         ],
     },
+    "mechanical/M-2007": {
+        "group": "shafts",
+        "slug": "m-2007-shaft-fatigue-safety",
+        "featured_case": "M-2007-V1",
+        "guidance": (
+            "Use this for a shaft that turns under a bending load, the usual case for gear and belt drives: "
+            "the moment is then fully alternating and the driving torque steady. Take the fatigue limit of "
+            "the section from mechanical/M-1301, notch included, and check each shoulder and keyway in turn. "
+            "Give a required safety factor to get the diameter. When the diameter changes much, correct the "
+            "size factor and run it again."
+        ),
+        "formulas_latex": [
+            r"Z = \frac{\pi d^3}{32} \left[ 1 - \left( \frac{d_i}{d} \right)^4 \right]",
+            r"m = \frac{M_m}{\sigma_u} + \frac{M_a}{\sigma_f}",
+            r"t = \frac{T_m}{\sigma_y} + \frac{T_a}{\sigma_{f,t}}",
+            r"n_f = \frac{Z}{\sqrt{m^2 + \frac{3}{4} t^2}}",
+            r"\sigma_{max} = \frac{\sqrt{(M_m + M_a)^2 + \frac{3}{4} (T_m + T_a)^2}}{Z}",
+            r"n_y = \frac{\sigma_y}{\sigma_{max}}",
+            r"d_{req} = d \left( \frac{FS}{\min(n_f,\, n_y)} \right)^{1/3}",
+        ],
+    },
+    "mechanical/M-2103": {
+        "group": "shafts",
+        "slug": "m-2103-stepped-shaft-twist",
+        "featured_case": "M-2103-V1",
+        "guidance": (
+            "Use this for a shaft with shoulders: list its steps from the point where the torque enters to "
+            "the point where it leaves. It returns the stiffness that a torsional vibration model needs "
+            "(mechanical/M-2109), the twist under a torque, and which step gives most of it, which is the one "
+            "worth making thicker. For a single diameter with allowable values use mechanical/M-2005."
+        ),
+        "formulas_latex": [
+            r"I_i = \frac{\pi (D_i^4 - b_i^4)}{32}",
+            r"\frac{1}{k_t} = \sum \frac{L_i}{G\, I_i}",
+            r"\theta = \frac{T}{k_t}",
+            r"\tau_{max} = \max \frac{T\, D_i}{2\, I_i}",
+            r"L_{eq} = \sum L_i\, \frac{\pi d_{ref}^4 / 32}{I_i}",
+        ],
+    },
+    "mechanical/M-2104": {
+        "group": "shaft-vibration",
+        "slug": "m-2104-single-disk-critical-speed",
+        "featured_case": "M-2104-V1",
+        "guidance": (
+            "Use this for a rotor with one dominant mass, such as a fan, pump or grinding wheel, on a shaft "
+            "that is light by comparison. Choose where the disk sits and how the bearings hold the shaft; "
+            "when in doubt calculate both the hinged and the clamped case. Add the bearing stiffness if you "
+            "know it, since soft bearings lower the speed. Keep the operating speed at least 20 % away from "
+            "the result."
+        ),
+        "formulas_latex": [
+            r"b = L - a, \quad I = \frac{\pi (d^4 - d_i^4)}{64}",
+            r"\frac{1}{k} = \frac{a^2 b^2}{3 E I L} \quad \text{(between hinged bearings)}",
+            r"\frac{1}{k} = \frac{a^3 b^3}{3 E I L^3} \quad \text{(between clamped bearings)}",
+            r"\frac{1}{k} = \frac{a^2 (L + a)}{3 E I} \quad \text{(overhung)}",
+            r"\frac{1}{k} = \frac{a^3}{3 E I} \quad \text{(cantilever)}",
+            r"\omega = \sqrt{\frac{k}{m}}, \quad n_c = \frac{60\, \omega}{2 \pi}",
+            r"\delta = \frac{m\, g}{k}",
+        ],
+    },
+    "mechanical/M-2105": {
+        "group": "shaft-vibration",
+        "slug": "m-2105-rayleigh-critical-speed",
+        "featured_case": "M-2105-V2",
+        "guidance": (
+            "Use this when a shaft carries several gears, pulleys or disks and its static deflections under "
+            "the weights are known, from a beam calculation or a finite element model. Enter mass and "
+            "deflection of each body, with the shaft divided into a few lengths if it is heavy. The answer is "
+            "very close, slightly on the high side. If you have critical speeds instead of deflections, use "
+            "mechanical/M-2106, which errs on the low side."
+        ),
+        "formulas_latex": [
+            r"\omega = \sqrt{\frac{g \sum m_i\, \delta_i}{\sum m_i\, \delta_i^2}}",
+            r"n_c = \frac{60\, \omega}{2 \pi}",
+            r"\delta_e = \frac{\sum m_i\, \delta_i^2}{\sum m_i\, \delta_i}",
+        ],
+    },
+    "mechanical/M-2106": {
+        "group": "shaft-vibration",
+        "slug": "m-2106-dunkerley-critical-speed",
+        "featured_case": "M-2106-V1",
+        "guidance": (
+            "Use this to combine critical speeds that were found one mass at a time: each disk alone on the "
+            "massless shaft from mechanical/M-2104, and the bare shaft from mechanical/M-2107. The result is "
+            "always below the true value, so it is on the safe side for a machine that runs below its first "
+            "critical speed. The largest share shows which mass to move or lighten."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{n_c^2} = \sum \frac{1}{n_i^2}",
+            r"f_1 = \frac{n_c}{60}",
+        ],
+    },
+    "mechanical/M-2107": {
+        "group": "shaft-vibration",
+        "slug": "m-2107-uniform-shaft-critical-speed",
+        "featured_case": "M-2107-V1",
+        "guidance": (
+            "Use this for long shafts without heavy parts on them: drive shafts, cardan tubes, line shafts "
+            "and screws. It returns the first three critical speeds and, for a given operating speed, the "
+            "longest length between supports. A tube of the same outside diameter reaches a higher speed than "
+            "a solid bar. For a sleeve or filling add its mass per length; for disks go on with "
+            "mechanical/M-2106."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi (d^4 - d_i^4)}{64}, \quad \mu = \rho\, \frac{\pi (d^2 - d_i^2)}{4} + \mu_a",
+            r"\omega_i = \lambda_i^2 \sqrt{\frac{E I}{\mu L^4}}, \quad n_i = \frac{60\, \omega_i}{2 \pi}",
+            r"\sin \lambda = 0 \quad \text{(hinged, hinged)}",
+            r"\tan \lambda = \tanh \lambda \quad \text{(clamped, hinged)}",
+            r"\cos \lambda \cosh \lambda = 1 \quad \text{(clamped, clamped)}",
+            r"\cos \lambda \cosh \lambda = -1 \quad \text{(cantilever)}",
+            r"L_{max} = L \sqrt{\frac{n_1}{n}}",
+        ],
+    },
+    "mechanical/M-2109": {
+        "group": "shaft-vibration",
+        "slug": "m-2109-torsional-natural-frequency",
+        "featured_case": "M-2109-V1",
+        "guidance": (
+            "Use this for a drive train that can be reduced to a motor, a machine and perhaps a coupling half "
+            "or gearbox between them. Take shaft stiffness from mechanical/M-2103 and coupling stiffness from "
+            "the catalogue; parts behind a gear are referred to one shaft with the speed ratio squared. Set "
+            "the excitation order to the pulses per revolution, such as the number of blades or firings, and "
+            "keep the operating speed clear of the resonance speeds."
+        ),
+        "formulas_latex": [
+            r"\omega^2 = \frac{k_1 (J_1 + J_2)}{J_1 J_2} \quad \text{(two inertias)}",
+            r"\omega^4 - p\, \omega^2 + q = 0 \quad \text{(three inertias)}",
+            r"p = \frac{k_1}{J_1} + \frac{k_1 + k_2}{J_2} + \frac{k_2}{J_3}",
+            r"q = \frac{k_1 k_2 (J_1 + J_2 + J_3)}{J_1 J_2 J_3}",
+            r"f = \frac{\omega}{2 \pi}, \quad n = \frac{60 f}{h}",
+            r"\frac{\varphi_2}{\varphi_1} = 1 - \frac{\omega_1^2 J_1}{k_1}",
+            r"x_n = \frac{J_2}{J_1 + J_2}",
+        ],
+    },
     "mechanical/M-2205": {
         "group": "shafts",
         "slug": "m-2205-parallel-key-strength",
@@ -196,6 +406,25 @@ MACHINE = {
             r"h_c = \frac{h}{2} \quad \text{(when not given)}",
             r"p = \frac{F_t}{h_c\, l_e\, n_k}",
             r"\tau = \frac{F_t}{b\, l_e\, n_k}",
+        ],
+    },
+    "mechanical/M-3005": {
+        "group": "rolling-bearings",
+        "slug": "m-3005-bearing-equivalent-load",
+        "featured_case": "M-3005-V1",
+        "guidance": (
+            "Use this before a life calculation when a bearing carries an axial load as well as a radial one. "
+            "Tapered, spherical and other roller bearings and self-aligning ball bearings need only the "
+            "contact angle. For deep groove and angular contact ball bearings choose factors_from_catalogue "
+            "and enter e, X and Y of the bearing. Remember the axial force that a tapered bearing at the "
+            "other end of the shaft adds. Go on with mechanical/M-3101 for the life."
+        ),
+        "formulas_latex": [
+            r"P = X F_r + Y F_a",
+            r"e = 1.5 \tan \alpha",
+            r"X = 1,\ Y = 0 \mid 0.45 \cot \alpha \mid 0.42 \cot \alpha \quad (F_a/F_r \le e)",
+            r"X = 0.4 \mid 0.67 \mid 0.65 \quad (F_a/F_r > e)",
+            r"Y = 0.4 \cot \alpha \mid 0.67 \cot \alpha \mid 0.65 \cot \alpha \quad (F_a/F_r > e)",
         ],
     },
     "mechanical/M-3101": {

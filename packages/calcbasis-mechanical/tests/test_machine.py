@@ -144,3 +144,99 @@ def test_equivalent_load_lies_between_the_steps_and_ignores_their_order():
     two = _run("M-3106", bearing_type="ball", steps=steps[::-1])["equivalent_load"]
     assert one == pytest.approx(two)
     assert 0.6 * 4 + 0.4 * 9 < one < 9
+
+
+SHAFT_FATIGUE = {
+    "outer_diameter": "40 mm",
+    "inner_diameter": "0 mm",
+    "tensile_strength": "700 MPa",
+    "yield_strength": "500 MPa",
+    "fatigue_limit_bending": "150 MPa",
+}
+
+
+def test_required_shaft_diameter_gives_the_wanted_safety_factor():
+    loads = {"moment_alternating": "300 N*m", "torque_mean": "400 N*m"}
+    first = _run("M-2007", **SHAFT_FATIGUE, **loads, required_safety_factor=2.5)
+    sized = {**SHAFT_FATIGUE, "outer_diameter": f"{first['required_diameter']} mm"}
+    second = _run("M-2007", **sized, **loads)
+    assert min(second["safety_factor_fatigue"], second["safety_factor_yield"]) == pytest.approx(2.5)
+
+
+def test_uniform_stepped_shaft_twists_like_a_plain_one():
+    step = {"length": "500 mm", "outer_diameter": "50 mm", "inner_diameter": "20 mm"}
+    stepped = _run("M-2103", sections=[step, step], torque="1000 N*m", shear_modulus="79300 MPa")
+    plain = _run(
+        "M-2005",
+        torque="1000 N*m",
+        outer_diameter="50 mm",
+        inner_diameter="20 mm",
+        length="1 m",
+        shear_modulus="79300 MPa",
+    )
+    assert stepped["twist_angle"] == pytest.approx(plain["twist_angle"])
+
+
+def test_static_deflection_of_one_disk_gives_the_same_critical_speed():
+    disk = _run(
+        "M-2104",
+        arrangement="overhung",
+        disk_mass="12 kg",
+        disk_position="150 mm",
+        bearing_span="600 mm",
+        outer_diameter="45 mm",
+        inner_diameter="0 mm",
+        bearing_stiffness="80 kN/mm",
+    )
+    row = {"mass": "12 kg", "deflection": f"{disk['static_deflection']} mm"}
+    assert _run("M-2105", masses=[row])["critical_speed"] == pytest.approx(disk["critical_speed"])
+
+
+@pytest.mark.parametrize(
+    ("supports", "first", "second"),
+    [
+        ("hinged_hinged", math.pi, 2.0),
+        ("clamped_hinged", 3.926602, 7.068583 / 3.926602),
+        ("clamped_clamped", 4.730041, 7.853205 / 4.730041),
+        ("cantilever", 1.875104, 4.694091 / 1.875104),
+    ],
+)
+def test_beam_eigenvalues(supports, first, second):
+    r = _run("M-2107", supports=supports, length="1 m", outer_diameter="40 mm", inner_diameter="0 mm")
+    assert r["eigenvalue"] == pytest.approx(first, rel=1e-6)
+    assert math.sqrt(r["second_critical_speed"] / r["critical_speed"]) == pytest.approx(second, rel=1e-6)
+
+
+def test_heavy_third_rotor_acts_as_a_wall():
+    # Rotors 1 and 2 behind an immovable third one: ω² from the 2 x 2 problem.
+    r = _run(
+        "M-2109",
+        inertia_1="0.1 kg*m**2",
+        inertia_2="0.1 kg*m**2",
+        inertia_3="1e7 kg*m**2",
+        stiffness_1="1000 N*m/rad",
+        stiffness_2="1000 N*m/rad",
+    )
+    low = 1e4 * (3 - math.sqrt(5)) / 2
+    assert r["first_natural_frequency"] * 2 * math.pi == pytest.approx(math.sqrt(low), rel=1e-6)
+
+
+def test_equivalent_load_is_continuous_at_the_limit_for_double_row_rollers():
+    limit = 1.5 * math.tan(math.radians(12))
+    loads = [
+        _run(
+            "M-3005",
+            bearing_type="double_row_roller",
+            radial_load="10 kN",
+            axial_load=f"{10 * limit * factor} kN",
+            contact_angle="12 deg",
+        )["equivalent_load"]
+        for factor in (1 - 1e-9, 1 + 1e-9)
+    ]
+    assert loads[0] == pytest.approx(loads[1], rel=1e-6)
+
+
+@pytest.mark.parametrize(("kind", "low", "x", "high"), [("roller", 0.45, 0.67, 0.67), ("ball", 0.42, 0.65, 0.65)])
+def test_iso_281_factors_meet_at_e(kind, low, x, high):
+    # 1 + 1.5·low against x + 1.5·high: the factors of the standard are rounded, the step stays within 0.5 %.
+    assert 1 + 1.5 * low == pytest.approx(x + 1.5 * high, rel=5e-3)

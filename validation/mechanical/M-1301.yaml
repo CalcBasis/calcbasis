@@ -1,0 +1,191 @@
+calculation: mechanical/M-1301
+cases:
+- id: M-1301-P1
+  title: Notched shaft of Fig. 8 in NASA RP-1123
+  kind: published
+  source: 'NASA RP-1123, Fig. 8: K_t = 1.76 and q = 0.79 give k = 0.63; table III: k_c = 0.897 for 90 % at 8 % standard
+    deviation; Fig. 4 and eq. (21): (50/7.6)^(−0.068) = 0.880.'
+  inputs:
+    tensile_strength:
+      value: 724
+      unit: MPa
+    diameter:
+      value: 50
+      unit: mm
+    surface_factor: 0.8
+    stress_concentration_bending: 1.76
+    notch_sensitivity: 0.79
+    reliability:
+      value: 90
+      unit: percent
+  expect:
+    warnings:
+    - estimated_specimen_limit
+    results:
+      notch_factor_bending:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.01
+      reliability_factor:
+        value: 0.897
+        unit: '1'
+        rel_tol: 0.001
+      size_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 0.001
+      specimen_fatigue_limit_used:
+        value: 362.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1301-P2
+  title: Reliability of 99.9 % at 8 % standard deviation
+  kind: published
+  source: 'NASA RP-1123, table III: k_c = 0.753 for 99.9 % and 8 %.'
+  inputs:
+    tensile_strength:
+      value: 724
+      unit: MPa
+    diameter:
+      value: 50
+      unit: mm
+    surface_factor: 0.8
+    reliability:
+      value: 99.9
+      unit: percent
+    specimen_fatigue_limit:
+      value: 323
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reliability_factor:
+        value: 0.753
+        unit: '1'
+        rel_tol: 0.001
+      specimen_fatigue_limit_used:
+        value: 323.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1301-V1
+  title: 50 mm shaft with a shoulder, 99 % reliability
+  kind: hand_calculation
+  source: k_b = (50/7.6)^(−0.068) = 0.879762, k_c = 1 − 2.326348 x 0.08 = 0.813892. K_e = 1 + 0.85 x 0.8 = 1.68
+    in bending and 1 + 0.85 x 0.4 = 1.34 in torsion. σ_f = 0.8 x 0.879762 x 0.813892 x 323/1.68 = 110.1325 MPa.
+  inputs:
+    tensile_strength:
+      value: 724
+      unit: MPa
+    diameter:
+      value: 50
+      unit: mm
+    surface_factor: 0.8
+    specimen_fatigue_limit:
+      value: 323
+      unit: MPa
+    reliability:
+      value: 99
+      unit: percent
+    stress_concentration_bending: 1.8
+    stress_concentration_torsion: 1.4
+    notch_sensitivity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      fatigue_limit_bending:
+        value: 110.132491
+        unit: MPa
+        rel_tol: 1.0e-06
+      fatigue_limit_torsion:
+        value: 138.076556
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_factor_bending:
+        value: 0.340967464
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_factor_bending:
+        value: 0.595238095
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_factor_torsion:
+        value: 0.746268657
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1301-V2
+  title: Large shaft of very strong steel
+  kind: hand_calculation
+  source: 'σ_u = 1600 MPa is above 1400 MPa: σ_f* = 700 MPa. k_b = 1.85 x 150^(−0.19) = 0.714027. Collar factor
+    0.4. σ_f = 0.6 x 0.714027 x 0.4 x 700 = 119.9565 MPa.'
+  inputs:
+    tensile_strength:
+      value: 1600
+      unit: MPa
+    diameter:
+      value: 150
+      unit: mm
+    surface_factor: 0.6
+    other_factors: 0.4
+  expect:
+    warnings:
+    - estimated_specimen_limit
+    results:
+      specimen_fatigue_limit_used:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.714026597
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_limit_bending:
+        value: 119.956468
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1301-B1
+  title: Small polished specimen
+  kind: boundary
+  source: At 7.6 mm, polished, at 50 % reliability and without a notch every factor is 1.
+  inputs:
+    tensile_strength:
+      value: 800
+      unit: MPa
+    diameter:
+      value: 7.6
+      unit: mm
+    surface_factor: 1.0
+    specimen_fatigue_limit:
+      value: 400
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_limit_bending:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_factor_bending:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1301-R1
+  title: Shaft above 250 mm
+  kind: reject
+  source: The size factor is given up to 250 mm.
+  inputs:
+    tensile_strength:
+      value: 724
+      unit: MPa
+    diameter:
+      value: 300
+      unit: mm
+    surface_factor: 0.8
+  expect_error: out_of_scope
