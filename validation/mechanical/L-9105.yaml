@@ -1,0 +1,125 @@
+calculation: mechanical/L-9105
+cases:
+- id: L-9105-V1
+  title: Passenger lift
+  kind: hand_calculation
+  source: 6 x 25 = 150 kN.
+  inputs:
+    case: lift
+    lift_weight:
+      value: 25
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9105-V2
+  title: Slow lift with a chosen factor
+  kind: hand_calculation
+  source: 4.5 x 30 = 135 kN.
+  inputs:
+    case: lift
+    lift_weight:
+      value: 30
+      unit: kN
+    lift_factor: 4.5
+    lift_speed:
+      value: 1
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9105-V3
+  title: Fast lift with a low factor
+  kind: hand_calculation
+  source: 5 x 40 = 200 kN; the speed of 4 m/s calls for 6.
+  inputs:
+    case: lift
+    lift_weight:
+      value: 40
+      unit: kN
+    lift_factor: 5
+    lift_speed:
+      value: 4
+      unit: m/s
+  expect:
+    warnings:
+    - high_speed_lift
+    results:
+      impact_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9105-V4
+  title: Helicopter of 4900 kg
+  kind: hand_calculation
+  source: 3 sqrt(4900) = 210 kN; 210/4 = 52.5 kN/m2.
+  inputs:
+    case: helicopter
+    helicopter_mass:
+      value: 4900
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_pressure:
+        value: 52.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9105-B1
+  title: Lowest lift factor
+  kind: boundary
+  source: 4 x 25 = 100 kN.
+  inputs:
+    case: lift
+    lift_weight:
+      value: 25
+      unit: kN
+    lift_factor: 4
+  expect:
+    results:
+      impact_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9105-R1
+  title: Factor below 4
+  kind: reject
+  source: The code allows 4 to 6.
+  inputs:
+    case: lift
+    lift_weight:
+      value: 25
+      unit: kN
+    lift_factor: 3
+  expect_error: out_of_scope
+- id: L-9105-R2
+  title: Mass missing
+  kind: reject
+  source: The helicopter needs its mass.
+  inputs:
+    case: helicopter
+  expect_error: missing_input

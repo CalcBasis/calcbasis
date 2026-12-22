@@ -48,6 +48,7 @@ _WEAK_FIELDS = ("group:", "summary:")
 _PASSING_FIELDS = ("summary:", "source:")
 Q_BONUS = 0.35
 Q_SCATTERED = 0.5
+MAX_GROUPS = 12  # groups listed in matches_by_group, those with the most matches first
 
 # Organisation prefixes that may be left out of a designation: "EN 1993-1-8" also matches "1993-1-8".
 _ORG_PREFIXES = frozenset(
@@ -154,10 +155,6 @@ def code_keys(token: str) -> set[str]:
         keys.add(match.group(2))
         keys.add(match.group(1) + match.group(2))
     return keys
-
-
-# Groups listed in matches_by_group of a search reply, those with the most matches first.
-MAX_GROUPS = 12
 
 
 @dataclass
@@ -668,7 +665,6 @@ class SearchIndex:
             "strong_matches": len(scored) if strong is None else strong,
             "offset": offset,
             "next_offset": offset + len(top) if offset + len(top) < len(scored) else None,
-            # The largest groups only: a broad query touches dozens, most of them with a single match.
             "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))[:MAX_GROUPS]),
             "spelling_corrections": corrections,
             # Designations in the query that no calculation cites ("EN 13445"): the results follow others.
