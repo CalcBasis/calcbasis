@@ -1,0 +1,486 @@
+calculation: mechanical/G-9408
+cases:
+- id: G-9408-V1
+  title: Table at 30° in wind
+  kind: hand_calculation
+  source: w_k = 1.3·0.4 = 0.52 kPa; force on a bay 0.52·3.3·3 = 5.1480 kN; V = 1.4·5.1480·0.5 = 3.60360 kN; M =
+    1.4·5.1480·(1.8·0.5 + 0.3) = 8.64864 kN·m; purlin (1.2·0.2·cos 30° + 1.4·0.52)·0.825 kN/m over 3 m.
+  inputs:
+    tilt: 30 deg
+    table_width: 3.3 m
+    post_spacing: 3 m
+    post_height: 1.8 m
+    purlin_count: '4'
+    module_load: 0.2 kPa
+    snow_load: 0.3 kPa
+    wind_pressure: 0.4 kPa
+    wind_eccentricity: 0.3 m
+    purlin_modulus_x: 16000 mm**3
+    purlin_modulus_y: 6000 mm**3
+    purlin_inertia: 900000 mm**4
+    purlin_stability_factor: '0.9'
+    post_area: 1900 mm**2
+    post_modulus: 75000 mm**3
+    post_inertia: 5200000 mm**4
+    design_strength: 205 MPa
+    module_type: framed
+  expect:
+    warnings:
+    - uplift
+    results:
+      utilization:
+        value: 0.846225
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_strength_utilization:
+        value: 0.846225
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection_utilization:
+        value: 0.229359
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_strength_utilization:
+        value: 0.556192
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_drift_utilization:
+        value: 0.233563
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_slenderness_utilization:
+        value: 0.382301
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection:
+        value: 3.44039
+        unit: mm
+        rel_tol: 1.0e-05
+      post_drift:
+        value: 7.00689
+        unit: mm
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 8.93978
+        unit: kN
+        rel_tol: 1.0e-05
+      base_uplift:
+        value: 3.99315
+        unit: kN
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 3.6036
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 8.64864
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_x:
+        value: 1.10223
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_y:
+        value: 0.636375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.52
+        unit: kPa
+        rel_tol: 1.0e-05
+      post_slenderness:
+        value: 68.8141
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9408-V2
+  title: Heavy snow with a tie at mid-span
+  kind: cross_check
+  source: Loads resolved as vectors, deflections by virtual work with numerical integration.
+  inputs:
+    tilt: 10 deg
+    table_width: 4 m
+    post_spacing: 4 m
+    post_height: 1.5 m
+    purlin_count: '4'
+    module_load: 0.2 kPa
+    snow_load: 1.2 kPa
+    wind_pressure: 0.3 kPa
+    wind_eccentricity: 0.2 m
+    purlin_modulus_x: 20000 mm**3
+    purlin_modulus_y: 7000 mm**3
+    purlin_inertia: 1200000 mm**4
+    purlin_stability_factor: '1'
+    post_area: 1900 mm**2
+    post_modulus: 75000 mm**3
+    post_inertia: 5200000 mm**4
+    design_strength: 205 MPa
+    module_type: frameless
+    sag_rod: midspan
+  expect:
+    warnings:
+    - limit_exceeded
+    - uplift
+    results:
+      utilization:
+        value: 1.14683
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_strength_utilization:
+        value: 0.973484
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection_utilization:
+        value: 1.14683
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_strength_utilization:
+        value: 0.27956
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_drift_utilization:
+        value: 0.0979466
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_slenderness_utilization:
+        value: 0.318584
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection:
+        value: 18.3492
+        unit: mm
+        rel_tol: 1.0e-05
+      post_drift:
+        value: 2.44867
+        unit: mm
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 30.5801
+        unit: kN
+        rel_tol: 1.0e-05
+      base_uplift:
+        value: 5.17956
+        unit: kN
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 1.51699
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 4.02269
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_x:
+        value: 3.73139
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_y:
+        value: 0.164486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.39
+        unit: kPa
+        rel_tol: 1.0e-05
+      post_slenderness:
+        value: 57.3451
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9408-V3
+  title: Calm site, maintenance load governs the purlin
+  kind: cross_check
+  source: Loads resolved as vectors, deflections by virtual work with numerical integration.
+  inputs:
+    tilt: 20 deg
+    table_width: 2 m
+    post_spacing: 6 m
+    post_height: 1.2 m
+    purlin_count: '4'
+    module_load: 0.15 kPa
+    snow_load: 0.0 kPa
+    wind_pressure: 0.1 kPa
+    wind_eccentricity: 0.1 m
+    purlin_modulus_x: 20000 mm**3
+    purlin_modulus_y: 5000 mm**3
+    purlin_inertia: 1200000 mm**4
+    purlin_stability_factor: '1'
+    post_area: 1500 mm**2
+    post_modulus: 45000 mm**3
+    post_inertia: 2300000 mm**4
+    design_strength: 205 MPa
+    module_type: framed
+  expect:
+    warnings:
+    - limit_exceeded
+    - uplift
+    results:
+      utilization:
+        value: 1.33949
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_strength_utilization:
+        value: 1.33949
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection_utilization:
+        value: 0.730571
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_strength_utilization:
+        value: 0.147001
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_drift_utilization:
+        value: 0.0442851
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_slenderness_utilization:
+        value: 0.340503
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection:
+        value: 21.9171
+        unit: mm
+        rel_tol: 1.0e-05
+      post_drift:
+        value: 0.885702
+        unit: mm
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 4.38185
+        unit: kN
+        rel_tol: 1.0e-05
+      base_uplift:
+        value: 0.110989
+        unit: kN
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 0.746972
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 1.31557
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_x:
+        value: 2.35393
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_y:
+        value: 0.85676
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.13
+        unit: kPa
+        rel_tol: 1.0e-05
+      post_slenderness:
+        value: 61.2905
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9408-V4
+  title: Strong wind that lifts the table
+  kind: cross_check
+  source: Loads resolved as vectors, deflections by virtual work with numerical integration.
+  inputs:
+    tilt: 35 deg
+    table_width: 3.3 m
+    post_spacing: 3.5 m
+    post_height: 2.0 m
+    purlin_count: '4'
+    module_load: 0.2 kPa
+    snow_load: 0.3 kPa
+    wind_pressure: 0.6 kPa
+    wind_eccentricity: 0.4 m
+    purlin_modulus_x: 16000 mm**3
+    purlin_modulus_y: 6000 mm**3
+    purlin_inertia: 900000 mm**4
+    purlin_stability_factor: '0.7'
+    post_area: 1500 mm**2
+    post_modulus: 45000 mm**3
+    post_inertia: 2300000 mm**4
+    design_strength: 205 MPa
+    module_type: framed
+  expect:
+    warnings:
+    - limit_exceeded
+    - uplift
+    results:
+      utilization:
+        value: 2.05089
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_strength_utilization:
+        value: 1.19495
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection_utilization:
+        value: 0.468933
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_strength_utilization:
+        value: 2.05089
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_drift_utilization:
+        value: 1.32884
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_slenderness_utilization:
+        value: 0.567504
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection:
+        value: 8.20633
+        unit: mm
+        rel_tol: 1.0e-05
+      post_drift:
+        value: 44.2946
+        unit: mm
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 13.3862
+        unit: kN
+        rel_tol: 1.0e-05
+      base_uplift:
+        value: 7.78614
+        unit: kN
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 7.23429
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 19.5136
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_x:
+        value: 1.25182
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_y:
+        value: 0.876532
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.78
+        unit: kPa
+        rel_tol: 1.0e-05
+      post_slenderness:
+        value: 102.151
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9408-V5
+  title: Flat table
+  kind: boundary
+  source: 'Tilt 0°: no shear on the post; the wind only turns it through the eccentricity.'
+  inputs:
+    tilt: 0 deg
+    table_width: 3.3 m
+    post_spacing: 3 m
+    post_height: 1.8 m
+    purlin_count: '4'
+    module_load: 0.2 kPa
+    snow_load: 0.3 kPa
+    wind_pressure: 0.4 kPa
+    wind_eccentricity: 0.3 m
+    purlin_modulus_x: 16000 mm**3
+    purlin_modulus_y: 6000 mm**3
+    purlin_inertia: 900000 mm**4
+    purlin_stability_factor: '0.9'
+    post_area: 1900 mm**2
+    post_modulus: 75000 mm**3
+    post_inertia: 5200000 mm**4
+    design_strength: 205 MPa
+    module_type: framed
+  expect:
+    warnings:
+    - uplift
+    results:
+      utilization:
+        value: 0.409591
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_strength_utilization:
+        value: 0.409591
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection_utilization:
+        value: 0.264841
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_strength_utilization:
+        value: 0.157756
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_drift_utilization:
+        value: 0.0778544
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_slenderness_utilization:
+        value: 0.382301
+        unit: '1'
+        rel_tol: 1.0e-05
+      purlin_deflection:
+        value: 3.97262
+        unit: mm
+        rel_tol: 1.0e-05
+      post_drift:
+        value: 2.33563
+        unit: mm
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 9.90536
+        unit: kN
+        rel_tol: 1.0e-05
+      base_uplift:
+        value: 4.95873
+        unit: kN
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_moment:
+        value: 2.31
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_x:
+        value: 1.27275
+        unit: kN*m
+        rel_tol: 1.0e-05
+      purlin_moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_load:
+        value: 0.52
+        unit: kPa
+        rel_tol: 1.0e-05
+      post_slenderness:
+        value: 68.8141
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9408-V6
+  title: Wind resultant off the table
+  kind: reject
+  source: Not possible.
+  inputs:
+    tilt: 30 deg
+    table_width: 3.3 m
+    post_spacing: 3 m
+    post_height: 1.8 m
+    purlin_count: '4'
+    module_load: 0.2 kPa
+    snow_load: 0.3 kPa
+    wind_pressure: 0.4 kPa
+    wind_eccentricity: 2 m
+    purlin_modulus_x: 16000 mm**3
+    purlin_modulus_y: 6000 mm**3
+    purlin_inertia: 900000 mm**4
+    purlin_stability_factor: '0.9'
+    post_area: 1900 mm**2
+    post_modulus: 75000 mm**3
+    post_inertia: 5200000 mm**4
+    design_strength: 205 MPa
+    module_type: framed
+  expect_error: invalid_value

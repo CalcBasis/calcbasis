@@ -1,0 +1,423 @@
+calculation: mechanical/G-8106
+cases:
+- id: G-8106-V1
+  title: First term at resonance on a one-way floor
+  kind: hand_calculation
+  source: 'One person jumping at 3 Hz on fixed seats, f_n = 3 Hz: F_1 = 1.65·600 = 990 N, M = 0.5·500·100 = 25000
+    kg, a_1 = (2/π)·990/25000/(2·0.03) = 0.4202 m/s².'
+  inputs:
+    activity: jumping_fixed_seats
+    people: 1
+    natural_frequency: 3 Hz
+    damping: 3 %
+    floor_area: 100 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+    load_frequency: 3 Hz
+  expect:
+    warnings:
+    - resonance
+    results:
+      acceleration:
+        value: 0.422386
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 3.0
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 25000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 0.99
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 0.528
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.420169
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 0.0179129
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V2
+  title: Aerobics class at a fixed beat
+  kind: cross_check
+  source: 'Separate script with complex amplitudes, 40000 points in one period and load frequencies in steps of
+    0.01 Hz. 40 people: C is interpolated with 35/45.'
+  inputs:
+    activity: jumping_no_seats
+    people: 40
+    natural_frequency: 6 Hz
+    damping: 3 %
+    floor_area: 120 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+    coordination: medium
+    load_frequency: 2 Hz
+  expect:
+    warnings:
+    - resonance
+    results:
+      acceleration:
+        value: 3.0173
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 2.0
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 30000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 32.112
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 17.8933
+        unit: kN
+        rel_tol: 1.0e-05
+      force_3:
+        value: 7.552
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.0851582
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 0.302982
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_3:
+        value: 2.67097
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V3
+  title: Dance floor, worst beat
+  kind: cross_check
+  source: Separate script with complex amplitudes, 40000 points in one period and load frequencies in steps of 0.01
+    Hz. The third term meets 7 Hz.
+  inputs:
+    activity: jumping_no_seats
+    people: 100
+    natural_frequency: 7 Hz
+    damping: 3 %
+    floor_area: 200 m^2
+    floor_mass: 450 kg/m^2
+    mode: beam
+    coordination: high
+  expect:
+    warnings:
+    - resonance
+    results:
+      acceleration:
+        value: 7.15792
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 3.5
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 45000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 75.6
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 28.542
+        unit: kN
+        rel_tol: 1.0e-05
+      force_3:
+        value: 2.85
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.356222
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 6.72978
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_3:
+        value: 0.0723873
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V4
+  title: Stand at a concert
+  kind: cross_check
+  source: 'Separate script with complex amplitudes, 40000 points in one period and load frequencies in steps of
+    0.01 Hz. '
+  inputs:
+    activity: concert_or_match
+    people: 300
+    natural_frequency: 5 Hz
+    damping: 2 %
+    floor_area: 150 m^2
+    floor_mass: 600 kg/m^2
+    mode: panel
+  expect:
+    warnings:
+    - above_gravity
+    - resonance
+    results:
+      acceleration:
+        value: 21.275
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 2.5
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 22500.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-05
+      force_3:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.540188
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 20.2642
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_3:
+        value: 0.874408
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V5
+  title: Walking crowd in a hall
+  kind: cross_check
+  source: Separate script with complex amplitudes, 40000 points in one period and load frequencies in steps of 0.01
+    Hz. The load grows with √N.
+  inputs:
+    activity: walking_crowd
+    people: 64
+    natural_frequency: 4.4 Hz
+    damping: 2 %
+    floor_area: 250 m^2
+    floor_mass: 550 kg/m^2
+    mode: beam
+    acceleration_limit: 0.15 m/s^2
+  expect:
+    warnings:
+    - resonance
+    results:
+      acceleration:
+        value: 0.119355
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.795703
+        unit: '1'
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 2.2
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 68750.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 2.1312
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 0.48
+        unit: kN
+        rel_tol: 1.0e-05
+      force_3:
+        value: 0.288
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.00657591
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 0.111119
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_3:
+        value: 0.00479482
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V6
+  title: Stiff floor far from resonance
+  kind: cross_check
+  source: 'Separate script with complex amplitudes, 40000 points in one period and load frequencies in steps of
+    0.01 Hz. '
+  inputs:
+    activity: jumping_fixed_seats
+    people: 50
+    natural_frequency: 20 Hz
+    damping: 3 %
+    floor_area: 100 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.103699
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 3.5
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 25000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 47.25
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 21.3
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.0380103
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 0.075698
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V7
+  title: Exactly five and fifty people
+  kind: boundary
+  source: 'At 50 people C is the table value: F_1 = (2.1 − 0.3)·600·50·0.8 = 43.2 kN, F_3 = (1.25 − 0.66)·600·50·0.5
+    = 8.85 kN.'
+  inputs:
+    activity: jumping_no_seats
+    people: 50
+    natural_frequency: 8 Hz
+    damping: 3 %
+    floor_area: 100 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+    coordination: high
+    load_frequency: 2 Hz
+  expect:
+    warnings:
+    - resonance
+    results:
+      acceleration:
+        value: 0.5191
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      worst_frequency:
+        value: 2.0
+        unit: Hz
+        rel_tol: 1.0e-05
+      largest_term:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modal_mass:
+        value: 25000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      force_1:
+        value: 43.2
+        unit: kN
+        rel_tol: 1.0e-05
+      force_2:
+        value: 24.522
+        unit: kN
+        rel_tol: 1.0e-05
+      force_3:
+        value: 8.85
+        unit: kN
+        rel_tol: 1.0e-05
+      acceleration_1:
+        value: 0.0733292
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_2:
+        value: 0.207983
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_3:
+        value: 0.288232
+        unit: m/s**2
+        rel_tol: 1.0e-05
+- id: G-8106-V8
+  title: Load frequency outside the range
+  kind: reject
+  source: Table 12.1.3 ends at 3 Hz for concerts.
+  inputs:
+    activity: concert_or_match
+    people: 100
+    natural_frequency: 6 Hz
+    damping: 3 %
+    floor_area: 100 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+    load_frequency: 3.4 Hz
+  expect_error: out_of_scope
+- id: G-8106-V9
+  title: No coordination given
+  kind: reject
+  source: Jumping without seats needs the coordination of the crowd.
+  inputs:
+    activity: jumping_no_seats
+    people: 30
+    natural_frequency: 6 Hz
+    damping: 3 %
+    floor_area: 100 m^2
+    floor_mass: 500 kg/m^2
+    mode: beam
+  expect_error: missing_input
