@@ -1647,6 +1647,18 @@ _PLANNED = (
         keywords=('fatigue load model 3', 'FLM3 EN 1991-2', 'bridge fatigue vehicle moment range', 'number of heavy vehicles per year fatigue', 'fatigue cycles estimate bridge girder', '疲劳荷载模型 3', '公路桥 疲劳车辆 应力幅', '循环次数估算 重车', '桥梁疲劳 EN 1991-2'),
         related=('mechanical/G-8302', 'mechanical/G-8212', 'mechanical/G-8305'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7204',
+        name='Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.'
+        ),
+        methods=('GB 50018-2002 appendix B, tables B.1.1-1, -4, -5 and -6',),
+        keywords=('GB 50018 section properties', 'Chinese cold-formed C section table', 'lipped channel C160x60x20x2.5', 'Z purlin section properties China', 'cold-formed square tube properties GB', '冷弯薄壁型钢 截面特性表', 'C 型钢 截面特性', 'Z 型钢 檩条 截面特性', '斜卷边 Z 形钢', '方管 惯性矩 截面模量'),
+        related=('mechanical/G-7201', 'mechanical/G-7108', 'mechanical/G-7203'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

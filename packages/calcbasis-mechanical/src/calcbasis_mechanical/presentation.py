@@ -2730,6 +2730,13 @@ PIPING = {
             "Use this at the start of a fatigue check of a steel road bridge girder to the Eurocodes. Enter the span, the share of the vehicle that the girder carries, the traffic category and the design life. It moves the four-axle vehicle of Fatigue Load Model 3 across the span and returns the stress range, the number of vehicles and the equivalent range at 2 million cycles. Compare that range with the detail category of the weld or plate. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7204": {
+        "group": "steel-cold-formed",
+        "slug": "g-7204-gb-cold-formed-sections",
+        "guidance": (
+            "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

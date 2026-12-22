@@ -387,6 +387,7 @@ from . import (  # noqa: F401
     g9006_vierendeel_girder_approximate,
     g9009_gb_tower_angle_slenderness,
     g9101_portal_frame_forces,
+    g9102_floor_frame_gravity,
     g9103_portal_method_frame,
     g9104_bent_shear_distribution,
     g9105_frame_storey_drift,
