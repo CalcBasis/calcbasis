@@ -1,0 +1,35 @@
+---
+/** Belt around three pulleys with an idler on its back. Slots: d (diameter of the first pulley), beta (its arc of contact), span (longest free span). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+// counterclockwise in a frame with y upwards; the idler has a negative radius
+const p = [[90, 80, 46], [340, 70, 58], [250, 128, -20], [150, 196, 30]];
+const out = p.map(([x, y, r], i) => {
+  const [X, Y, Q] = p[(i + 1) % p.length];
+  const h = Math.atan2(Y - y, X - x) - Math.asin((Q - r) / Math.hypot(X - x, Y - y));
+  const n = [Math.sin(h), -Math.cos(h)];
+  return { a: [x + r * n[0], y + r * n[1]], b: [X + Q * n[0], Y + Q * n[1]], h };
+});
+const f = (v: number) => v.toFixed(1), up = (v: number) => f(250 - v);
+const path = out.map((o, i) => {
+  const k = (i + 1) % p.length, q = out[k], r = p[k][2];
+  const turn = ((q.h - o.h) * Math.sign(r) + 4 * Math.PI) % (2 * Math.PI);
+  return `L${f(o.b[0])} ${up(o.b[1])} A${Math.abs(r)} ${Math.abs(r)} 0 ${turn > Math.PI ? 1 : 0} ${r > 0 ? 0 : 1} ${f(q.a[0])} ${up(q.a[1])}`;
+}).join(" ");
+const first = out[0], last = out[out.length - 1];
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A belt that runs around three pulleys, with a fourth pulley pressing on its back from outside.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">{p.map(([x, y, r]) => <circle cx={x} cy={up(y)} r={Math.abs(r) - 2} fill={r > 0 ? "#eef2f3" : "#fff"} />)}</g>
+  <path d={`M${f(first.a[0])} ${up(first.a[1])} ${path} z`} fill="none" stroke="#1f6f8b" stroke-width="4" />
+  <g fill="#14232b">{p.map(([x, y]) => <circle cx={x} cy={up(y)} r="2.5" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="90" y1={up(80)} x2={f(first.a[0])} y2={up(first.a[1])} /><line x1="90" y1={up(80)} x2={f(last.b[0])} y2={up(last.b[1])} />
+    <line x1={f(first.a[0])} y1={f(250 - first.a[1] + 14)} x2={f(first.b[0])} y2={f(250 - first.b[1] + 14)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={f(340 - 41)} y1={up(70 + 41)} x2={f(340 + 41)} y2={up(70 - 41)} marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.beta} x="70" y={up(76)} anchor="middle" /><Sym s={l.span} x="120" y="250" anchor="middle" /><Sym s={l.d} x="350" y={up(76)} /></g>
+  <g class="note"><text x="278" y={up(136)}>idler on the back</text></g>
+</svg>

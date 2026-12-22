@@ -1,0 +1,45 @@
+---
+/** Teeth of an external gear in detail. Slots: d, da, db, df (circles), s (thickness on the reference circle), sa (thickness at the tip), dy, sy, ey (any circle, tooth and space on it), sc, hc (chord and its height), scc, hcc (constant chord and its height; these four draw one large tooth). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline, point } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const one = Boolean(l.sc), z = 16, m = one ? 62 : 34, cx = 220, cy = (one ? 142 : 112) + (z * m) / 2;
+const g = gear(z, m), n = one ? 0 : 1, up = -Math.PI / 2, st = (2 * Math.PI) / z;
+const body = `${outline(cx, cy, z, m, 0, up, -n, n)} L${cx + (one ? 118 : 118)} 262 L${cx - (one ? 118 : 118)} 262 z`;
+const ry = g.r + 0.45 * m;
+const arc = (R: number, a: number, b: number) => { const p = point(cx, cy, R, up + a), q = point(cx, cy, R, up + b); return `M${p[0].toFixed(1)} ${p[1].toFixed(1)} A${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+const level = (R: number, dx: number) => cy - Math.sqrt(R * R - dx * dx);
+const circles = [[l.da, g.ra], [l.dy, ry], [l.d, g.r], [l.db, g.rb], [l.df, g.rf]].filter((c) => c[0]) as [string, number][];
+const wide = 168;
+const chord = point(cx, cy, g.r, up + g.half(g.r)), tip = cy - g.ra;
+const scc = (m * Math.PI) / 2 * Math.cos(Math.PI / 9) ** 2, ycc = tip + m - (scc / 2) * Math.tan(Math.PI / 9);
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label={one ? "Gear tooth with its chord and its constant chord, both measured from the tip." : "Teeth of a gear with the circles on which diameters and tooth thickness are measured."}>
+  <Defs />
+  <path d={body} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  {one && <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <path d={arc(g.r, -0.17, 0.17)} stroke-dasharray="12 4 2 4" />
+    <line x1={2 * cx - chord[0]} y1={chord[1]} x2={chord[0]} y2={chord[1]} stroke="#1f6f8b" stroke-width="1.8" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - scc / 2} y1={ycc} x2={cx + scc / 2} y2={ycc} stroke="#1f6f8b" stroke-width="1.8" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - 30} y1={tip} x2="92" y2={tip} /><line x1={cx + 30} y1={tip} x2="348" y2={tip} />
+    <line x1={chord[0] + 5} y1={chord[1]} x2="348" y2={chord[1]} /><line x1={cx - scc / 2 - 5} y1={ycc} x2="92" y2={ycc} />
+    <line x1="342" y1={tip} x2="342" y2={chord[1]} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="98" y1={tip} x2="98" y2={ycc} marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>}
+  {!one && <g fill="none" stroke="#3a4a52" stroke-width="1">
+    {circles.map(([s, R]) => <path d={arc(R, -Math.asin(wide / R), Math.asin(wide / R))} stroke-dasharray={s === l.d ? '12 4 2 4' : '5 4'} />)}
+    {l.s && <path d={arc(g.r, -g.half(g.r), g.half(g.r))} stroke="#1f6f8b" stroke-width="2.4" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.sy && <path d={arc(ry, -g.half(ry), g.half(ry))} stroke="#1f6f8b" stroke-width="2.4" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.ey && <path d={arc(ry, g.half(ry), st - g.half(ry))} stroke="#b93a0a" stroke-width="2.4" marker-start="url(#af)" marker-end="url(#af)" />}
+    {l.sa && <g><line x1={cx - g.ra * Math.sin(g.half(g.ra))} y1={tip} x2={cx - g.ra * Math.sin(g.half(g.ra))} y2={tip - 24} /><line x1={cx + g.ra * Math.sin(g.half(g.ra))} y1={tip} x2={cx + g.ra * Math.sin(g.half(g.ra))} y2={tip - 24} /><line x1={cx - 46} y1={tip - 18} x2={cx - g.ra * Math.sin(g.half(g.ra))} y2={tip - 18} marker-end="url(#ah)" /><line x1={cx + 46} y1={tip - 18} x2={cx + g.ra * Math.sin(g.half(g.ra))} y2={tip - 18} marker-end="url(#ah)" /></g>}
+  </g>}
+  <g class="sym">
+    {!one && circles.map(([s, R]) => <Sym s={s} x={cx + wide + 6} y={level(R, wide) + 6} />)}
+    <g class="halo"><Sym s={l.s} x={cx} y={cy - g.r + 26} anchor="middle" /></g>
+    <Sym s={l.sy} x={cx} y={cy - ry + 24} anchor="middle" />
+    <Sym s={l.sa} x={cx + 52} y={tip - 14} />
+    {l.sc && <g><Sym s={l.sc} x={cx} y={chord[1] + 24} anchor="middle" /><Sym s={l.scc} x={cx} y={ycc - 10} anchor="middle" /><Sym s={l.hc} x="350" y={(tip + chord[1]) / 2 + 5} /><Sym s={l.hcc} x="90" y={(tip + ycc) / 2 + 5} anchor="end" /></g>}
+  </g>
+  <g class="sym load">{l.ey && <Sym s={l.ey} x={point(cx, cy, ry + 16, up + st / 2)[0]} y={point(cx, cy, ry + 16, up + st / 2)[1]} anchor="middle" />}</g>
+</svg>

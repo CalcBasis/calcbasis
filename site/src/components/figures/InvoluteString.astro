@@ -1,0 +1,31 @@
+---
+/** Involute drawn by a string that unwinds from the base circle. Slots: db, dy (base circle, circle through the point), alpha (pressure angle), inv (involute function), xi (roll angle), rho (radius of curvature). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 130, cy = 152, r = 112, t0 = 0.17, t = 1.2;
+const at = (R: number, a: number) => [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+const curve = (u: number) => { const f = t0 - u; return [cx + r * (Math.cos(f) - u * Math.sin(f)), cy + r * (Math.sin(f) + u * Math.cos(f))]; };
+const path = Array.from({ length: 31 }, (_, i) => curve((i / 30) * 1.42)).map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+const T = at(r, t0 - t), Q = curve(t), S = at(r, t0), aq = Math.atan2(Q[1] - cy, Q[0] - cx), R = r * Math.hypot(1, t);
+const arc = (q: number, a: number, b: number) => { const u = at(q, a), v = at(q, b); return `M${u[0].toFixed(1)} ${u[1].toFixed(1)} A${q} ${q} 0 0 0 ${v[0].toFixed(1)} ${v[1].toFixed(1)}`; };
+const mid = (q: number, a: number, b: number) => at(q, (a + b) / 2);
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Involute drawn by the end of a taut string that unwinds from the base circle.">
+  <Defs />
+  <circle cx={cx} cy={cy} r={r} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <path d={arc(R, 0.5, -0.78)} fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d={path} fill="none" stroke="#14232b" stroke-width="2.6" />
+  <line x1={T[0]} y1={T[1]} x2={Q[0]} y2={Q[1]} stroke="#1f6f8b" stroke-width="2.4" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <line x1={cx} y1={cy} x2={T[0]} y2={T[1]} /><line x1={cx} y1={cy} x2={Q[0]} y2={Q[1]} /><line x1={cx} y1={cy} x2={S[0]} y2={S[1]} />
+    <path d={arc(44, aq, t0 - t)} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={arc(66, t0, aq)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={arc(92, t0, t0 - t)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - r * 0.8} y1={cy + r * 0.6} x2={cx} y2={cy} marker-start="url(#ah)" />
+  </g>
+  <circle cx={Q[0]} cy={Q[1]} r="4" fill="#b93a0a" /><circle cx={cx} cy={cy} r="3" fill="#14232b" />
+  <g class="sym"><Sym s={l.alpha} x={mid(58, aq, t0 - t)[0]} y={mid(58, aq, t0 - t)[1] + 3} anchor="middle" /><Sym s={l.xi} x={mid(102, aq, t0 - t)[0]} y={mid(102, aq, t0 - t)[1] + 4} anchor="middle" /><Sym s={l.rho} x={(T[0] + Q[0]) / 2 + 8} y={(T[1] + Q[1]) / 2 - 10} />
+    <Sym s={l.inv} x="312" y="212" /><Sym s={l.dy} x={at(R, -0.62)[0] + 8} y={at(R, -0.62)[1] + 2} /><Sym s={l.db} x={cx - 58} y={cy + 26} anchor="end" /></g>
+  <path d={`M306 204 L${mid(66, t0, aq)[0] + 3} ${mid(66, t0, aq)[1] + 2}`} fill="none" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+</svg>

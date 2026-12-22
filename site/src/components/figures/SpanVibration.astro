@@ -1,0 +1,20 @@
+---
+/** Free span of a belt that vibrates between two pulleys. Slots: l (length of the span), F (tension), f (frequency). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 228" role="img" aria-label="Free span of a belt between two pulleys, vibrating up and down after a tap.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5"><circle cx="86" cy="142" r="46" /><circle cx="354" cy="142" r="46" /></g>
+  <path d="M86 188 A46 46 0 0 1 86 96" fill="none" stroke="#1f6f8b" stroke-width="4" /><path d="M354 96 A46 46 0 0 1 354 188" fill="none" stroke="#1f6f8b" stroke-width="4" />
+  <line x1="86" y1="188" x2="354" y2="188" stroke="#1f6f8b" stroke-width="4" />
+  <path d="M86 96 Q220 44 354 96" fill="none" stroke="#1f6f8b" stroke-width="4" /><path d="M86 96 Q220 148 354 96" fill="none" stroke="#1f6f8b" stroke-width="2" stroke-dasharray="6 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="86" y1="96" x2="354" y2="96" stroke-dasharray="12 4 2 4" /><line x1="86" y1="92" x2="86" y2="22" /><line x1="354" y1="92" x2="354" y2="22" /><line x1="86" y1="30" x2="354" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="220" y1="76" x2="220" y2="116" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <circle cx="86" cy="142" r="2.5" fill="#14232b" /><circle cx="354" cy="142" r="2.5" fill="#14232b" />
+  <line x1="170" y1="172" x2="122" y2="172" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="270" y1="172" x2="318" y2="172" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.l} x="220" y="22" anchor="middle" /><Sym s={l.f} x="160" y="148" /></g>
+  <g class="note"><text x="172" y="148">times per second</text></g>
+  <g class="sym load"><Sym s={l.F} x="220" y="177" anchor="middle" /></g>
+</svg>

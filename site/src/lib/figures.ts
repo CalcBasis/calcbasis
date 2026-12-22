@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -643,6 +643,141 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'thread-profile', title: 'Basic thread profile, half section',
     labels: { major: 'd', P: 'P' },
     caption: 'The limits of size are measured from this basic profile. The fundamental deviation moves the tolerance zone away from it and the tolerance grade sets its width.',
+  },
+  'mechanical/M-4002': {
+    figure: 'involute-string', title: 'String that unwinds from the base circle',
+    labels: { db: 'd_b', dy: 'd_y', alpha: 'α', xi: 'ξ', rho: 'ρ', inv: 'inv α' },
+    caption: 'The end of a taut string draws the involute. Its free length is the radius of curvature ρ, and inv α is the angle the point lags behind the string.',
+  },
+  'mechanical/M-4003': {
+    figure: 'gear-tooth', title: 'Gear tooth and its circles',
+    labels: { da: 'd_a', d: 'd', db: 'd_b', df: 'd_f', s: 's_n', sa: 's_an' },
+    caption: 'The involute flank starts at the base circle d_b. Half a pitch of tooth and half a pitch of space meet on the reference circle d when there is no profile shift.',
+  },
+  'mechanical/M-4005': {
+    figure: 'gear-mesh', title: 'Gears at their working centre distance',
+    labels: { a: 'a', d1: 'd_w1', d2: 'd_w2', alpha: 'α_wt' },
+    caption: 'The working pitch circles touch on the line of centres. If the gears move apart, the line of action gets steeper and α_wt grows.',
+  },
+  'mechanical/M-4006': {
+    figure: 'gear-mesh', title: 'Pinion and gear',
+    labels: { z1: 'z_1', z2: 'z_2', x1: 'x_1', x2: 'x_2' },
+    caption: 'The pinion usually gets the larger share, because its teeth have the weaker foot and come into mesh more often.',
+  },
+  'mechanical/M-4007': {
+    figure: 'contact-path', title: 'Path of contact',
+    labels: { gf: 'g_f', ga: 'g_a', da1: 'd_a1', da2: 'd_a2' },
+    caption: 'The pinion below drives. Contact runs along the red line, from the tip circle of the gear to the tip circle of the pinion, past the pitch point in the middle.',
+  },
+  'mechanical/M-4008': {
+    figure: 'shifted-teeth', title: 'One tooth, three profile shifts',
+    labels: { min: 'x_min', max: 'x_max', sharp: 'x_sp' },
+    caption: 'More profile shift gives a stronger foot and a thinner tip. Below x_min the cutter undercuts the foot, at x_sp the tooth ends in a point.',
+  },
+  'mechanical/M-4011': {
+    figure: 'contact-path', title: 'Start and end of contact',
+    labels: { start: 'ζ_A1', end: 'ζ_E1', n: 'n_1' },
+    caption: 'The pinion below drives. Its foot meets the tip of the gear at the lower left, where the sliding is worst. At the pitch point the flanks roll without sliding.',
+  },
+  'mechanical/M-4012': {
+    figure: 'gear-tooth', title: 'Tooth and space on any circle',
+    labels: { dy: 'd_y', sy: 's_yt', ey: 'e_yt' },
+    caption: 'The tooth gets thinner towards the tip. Tooth and space together always fill one pitch of the circle d_y.',
+  },
+  'mechanical/M-4018': {
+    figure: 'rack-pinion', title: 'Pinion on a rack',
+    labels: { a: 'a', a0: 'a_0', h0: 'h_0', d: 'd', n: 'n', T: 'T', F: 'F_t' },
+    caption: 'The reference circle rolls on the rack. With profile shift the shaft moves away from the datum line, but the travel per turn stays π·d.',
+  },
+  'mechanical/M-4101': {
+    figure: 'gear-gauge', title: 'Span over three teeth',
+    labels: { W: 'W_k', k: 'k', dM: 'd_M' },
+    caption: 'Two flat jaws touch the flanks on a line that is tangent to the base circle, so a small tilt of the micrometer does not change the reading.',
+  },
+  'mechanical/M-4102': {
+    figure: 'gear-gauge', title: 'Dimension over two pins',
+    labels: { M: 'M_R', D: 'D_M', dK: 'd_K' },
+    caption: 'The pins lie in opposite spaces and stand out over the tip circle. The thinner the teeth, the deeper the pins sink in.',
+  },
+  'mechanical/M-4103': {
+    figure: 'gear-tooth', title: 'Chord and constant chord',
+    labels: { sc: 's_c', hc: 'h_c', scc: 's_cc', hcc: 'h_cc' },
+    caption: 'The caliper rests on the tip and measures a straight chord. The upper chord lies where a rack tooth would touch, the lower one on the reference circle.',
+  },
+  'mechanical/M-4201': {
+    figure: 'gear-forces', title: 'Forces on the driven gear',
+    labels: { Ft: 'F_t', Fr: 'F_r', Fa: 'F_a', beta: 'β', T: 'T' },
+    caption: 'Left along the axis, right from above. The force stands at right angles to the flank, so slanted teeth add an axial part F_a.',
+  },
+  'mechanical/M-6001': {
+    figure: 'belt-drive', title: 'Open belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β_1', span: 'l_f' },
+    caption: 'The belt lies on the small pulley over the arc β_1, which shrinks as the pulleys get more different or closer together.',
+  },
+  'mechanical/M-6002': {
+    figure: 'belt-loop', title: 'Belt around several pulleys',
+    labels: { d: 'd_i', beta: 'β_1', span: 'l_max' },
+    caption: 'Pulleys inside the loop turn the same way. An idler on the back bends the belt the other way and raises the arcs of contact beside it.',
+  },
+  'mechanical/M-6003': {
+    figure: 'belt-drive', title: 'Tensions of a belt drive',
+    labels: { tight: 'T_1', slack: 'T_2', beta: 'β', v: 'v' },
+    caption: 'The belt pulls harder on the tight side. How far the two tensions can differ depends on friction and on the arc of contact β.',
+  },
+  'mechanical/M-6004': {
+    figure: 'belt-power-curve', title: 'Power over belt speed',
+    labels: { best: 'v_opt', power: 'P_opt', end: 'v_0' },
+    caption: 'Up to v_opt more speed brings more power. Beyond it the centrifugal force takes away more tension than the speed brings, until nothing is left at v_0.',
+  },
+  'mechanical/M-6005': {
+    figure: 'belt-drive', title: 'Shaft load of a belt drive',
+    labels: { tight: 'T_1', shaft: 'F_s', beta: 'β' },
+    caption: 'Both spans pull the shafts together. The load on the shaft is the vector sum of the span forces.',
+  },
+  'mechanical/M-6006': {
+    figure: 'belt-drive', title: 'Creep between tight and slack side',
+    labels: { d: 'd_1', D: 'd_2', n1: 'n_1', n2: 'n_2', tight: 'T_1', slack: 'T_2' },
+    caption: 'The belt is stretched more on the tight side and moves a little faster there. The driven pulley follows the slower slack side.',
+  },
+  'mechanical/M-6007': {
+    figure: 'span-vibration', title: 'Free span after a tap',
+    labels: { l: 'l', F: 'F', f: 'f' },
+    caption: 'The span between the points where the belt leaves the pulleys swings like a string. The tighter it is, the higher the frequency.',
+  },
+  'mechanical/M-6103': {
+    figure: 'belt-drive', title: 'V-belt drive',
+    labels: { d: 'd', D: 'D', C: 'C', beta: 'β', v: 'v' },
+    caption: 'Pitch diameters, centre distance and arc of contact on the small pulley. These values lead to the rating and the factors in the tables.',
+  },
+  'mechanical/M-6202': {
+    figure: 'belt-drive', title: 'Synchronous belt drive',
+    labels: { d: 'd_1', D: 'd_2', C: 'C', beta: 'β', toothed: 'z_b' },
+    caption: 'The pitch line of the belt runs on the pitch circles. The teeth on the arc β of the small pulley carry the load.',
+  },
+  'mechanical/M-6302': {
+    figure: 'sprocket', title: 'Chain wheel with three rollers',
+    labels: { p: 'p', d: 'd', df: 'd_f', da: 'd_a,max', roller: 'd_r' },
+    caption: 'The rollers sit on the pitch circle d, one pitch p apart. The root diameter d_f is measured at the bottom of the gaps, the tip diameter d_a over the teeth.',
+  },
+  'mechanical/M-6303': {
+    figure: 'belt-drive', title: 'Chain drive',
+    labels: { C: 'C', n1: 'z_1', n2: 'z_2', beta: 'β', toothed: 'X' },
+    caption: 'The chain has to have a whole, best an even, number of links X, so the centre distance C follows from the chain.',
+  },
+  'mechanical/M-6306': {
+    figure: 'sprocket', title: 'Chain leaving its wheel',
+    labels: { p: 'p', h: 'h' },
+    caption: 'A roller leaves the wheel at the top of its path, and half a tooth later the chain lies lower by h (dashed). Its speed along the span changes in the same rhythm.',
+  },
+  'mechanical/M-6307': {
+    figure: 'belt-drive', title: 'Forces in a chain drive',
+    labels: { tight: 'F_1', shaft: 'F_s', v: 'v', sag: 'f/l', toothed: 'q' },
+    caption: 'The lower span pulls, the upper one hangs through under its own weight. The sag keeps a small tension in the slack side.',
+  },
+  'mechanical/M-6311': {
+    figure: 'hanging-chain', title: 'Chain between two points',
+    labels: { l: 'l', f: 'f', H: 'H', T: 'T', angle: 'θ', s: 's' },
+    caption: 'The tension is smallest in the middle, where it is horizontal, and largest at the supports. The flatter the chain hangs, the larger both get.',
   },
   'mechanical/P-101': {
     figure: 'pipe-section', title: 'Pipe cross section',

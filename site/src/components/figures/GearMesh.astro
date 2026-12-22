@@ -1,0 +1,26 @@
+---
+/** Two gears in mesh. Slots: a (centre distance), d1, d2 (working pitch diameters), z1, z2 (numbers of teeth), x1, x2 (profile shifts), alpha (working pressure angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 12, n1 = 12, n2 = 18, cy = 134, g1 = gear(n1, m), g2 = gear(n2, m), c1 = 102, c2 = c1 + g1.r + g2.r, cp = c1 + g1.r;
+const A = Math.PI / 9, dx = 116 * Math.sin(A), dy = 116 * Math.cos(A);
+---
+<svg class="fig" viewBox={`0 0 440 ${l.a ? 296 : 268}`} role="img" aria-label="Pinion and gear in mesh, touching on the line of action through the pitch point.">
+  <Defs />
+  <path d={outline(c1, cy, n1, m, 0, -Math.PI / (2 * n1))} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <path d={outline(c2, cy, n2, m, 0, Math.PI - Math.PI / (2 * n2))} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={c1} cy={cy} r={g1.r} stroke-dasharray="12 4 2 4" /><circle cx={c2} cy={cy} r={g2.r} stroke-dasharray="12 4 2 4" />
+    {l.a && <g><line x1={c1} y1={cy + 6} x2={c1} y2="286" /><line x1={c2} y1={cy + 6} x2={c2} y2="286" /><line x1={c1} y1="280" x2={c2} y2="280" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d1 && <g><line x1={c1 - g1.r * 0.6} y1={cy - g1.r * 0.8} x2={c1 + g1.r * 0.6} y2={cy + g1.r * 0.8} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={c2 + g2.r * 0.6} y1={cy - g2.r * 0.8} x2={c2 - g2.r * 0.6} y2={cy + g2.r * 0.8} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.alpha && <g><line x1={cp} y1={cy + 112} x2={cp} y2={cy - 122} /><path d={`M${cp - 96 * Math.sin(A)} ${cy - 96 * Math.cos(A)} A96 96 0 0 1 ${cp} ${cy - 96}`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  </g>
+  {l.alpha && <line x1={cp - dx} y1={cy - dy} x2={cp + dx} y2={cy + dy} stroke="#b93a0a" stroke-width="2" />}
+  <circle cx={cp} cy={cy} r="3.5" fill="#b93a0a" /><circle cx={c1} cy={cy} r="4" fill="#14232b" /><circle cx={c2} cy={cy} r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.a} x={(c1 + c2) / 2 - 30} y="273" anchor="middle" /><Sym s={l.alpha} x={cp + 6} y={cy - 104} />
+    <Sym s={l.d1} x={c1 + 2} y={cy - 24} /><Sym s={l.d2} x={c2 - 6} y={cy - 40} anchor="end" />
+    <Sym s={l.z1} x={c1 - 10} y={cy + (l.d1 ? 30 : -18)} anchor={l.d1 ? 'end' : 'middle'} /><Sym s={l.z2} x={c2 + (l.d1 ? 14 : 0)} y={cy + (l.d1 ? 40 : -26)} anchor={l.d1 ? 'start' : 'middle'} />
+    <Sym s={l.x1} x={c1} y={cy + 30} anchor="middle" /><Sym s={l.x2} x={c2} y={cy + 36} anchor="middle" /></g>
+</svg>

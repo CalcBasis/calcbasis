@@ -1,0 +1,133 @@
+calculation: mechanical/M-6306
+cases:
+- id: M-6306-X1
+  title: Wheel with 17 teeth, followed over one pitch
+  kind: cross_check
+  source: 'The joint is followed from −180°/z to +180°/z in 200 000 steps: speed 2.134367 to 2.171338 m/s, mean
+    2.159000 m/s, largest acceleration 12.53440 m/s², rise 1.176828 mm.'
+  inputs:
+    pitch:
+      value: 25.4
+      unit: mm
+    teeth: 17
+    speed:
+      value: 300
+      unit: rpm
+    moving_mass:
+      value: 50
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      max_speed:
+        value: 2.17133776
+        unit: m/s
+        rel_tol: 1.0e-06
+      min_speed:
+        value: 2.13436661
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 2.159
+        unit: m/s
+        rel_tol: 1.0e-06
+      peak_acceleration:
+        value: 12.5343976
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      chain_rise:
+        value: 1.17682831
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_variation:
+        value: 1.71242018
+        unit: percent
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 626.719879
+        unit: N
+        rel_tol: 1.0e-06
+      meshing_frequency:
+        value: 85.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: M-6306-V1
+  title: Hexagonal wheel
+  kind: hand_calculation
+  source: 'z = 6, p = 20 mm: d = 40 mm. At 60 rpm v_max = π·0.04 = 0.125664 m/s, v_min = v_max·cos 30°, mean 6·0.02·1
+    = 0.12 m/s, h = 20·(1 − cos 30°) = 2.679492 mm, a_max = (2π)²·0.01 = 0.394784 m/s².'
+  inputs:
+    pitch:
+      value: 20
+      unit: mm
+    teeth: 6
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      max_speed:
+        value: 0.125663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      min_speed:
+        value: 0.108827962
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 0.12
+        unit: m/s
+        rel_tol: 1.0e-06
+      chain_rise:
+        value: 2.67949192
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_acceleration:
+        value: 0.394784176
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      meshing_frequency:
+        value: 6.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: M-6306-B1
+  title: 'Many teeth: almost no variation'
+  kind: boundary
+  source: For 150 teeth the variation tends to π²/(2·z²) = 0.021932 %.
+  inputs:
+    pitch:
+      value: 10
+      unit: mm
+    teeth: 150
+    speed:
+      value: 100
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      speed_variation:
+        value: 0.0219324542
+        unit: percent
+        rel_tol: 0.0002
+      mean_speed:
+        value: 2.5
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-6306-R1
+  title: Four teeth
+  kind: reject
+  source: A chain wheel needs at least five teeth here.
+  inputs:
+    pitch:
+      value: 20
+      unit: mm
+    teeth: 4
+    speed:
+      value: 60
+      unit: rpm
+  expect_error: invalid_value

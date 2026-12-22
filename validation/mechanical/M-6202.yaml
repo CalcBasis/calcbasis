@@ -1,0 +1,165 @@
+calculation: mechanical/M-6202
+cases:
+- id: M-6202-V1
+  title: Equal pulleys
+  kind: hand_calculation
+  source: 'z = 40, p = 5 mm: d = 200/π = 63.661977 mm. With C = 300 mm the belt needs 40 + 2·300/5 = 160 teeth.
+    20 teeth are in mesh.'
+  inputs:
+    pitch:
+      value: 5
+      unit: mm
+    teeth_1: 40
+    teeth_2: 40
+    centre_distance:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      belt_teeth_result:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_mesh:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch_diameter_1:
+        value: 63.6619772
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_small:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6202-X1
+  title: Centre distance for a belt with 180 teeth
+  kind: cross_check
+  source: 'The perimeter of the convex hull of the two pitch circles is set to 180·8 = 1440 mm by varying the centre
+    distance: C = 524.4349 mm. Arc on the small pulley 166.6156°, so 24·166.6156/360 = 11.108 teeth are in mesh.'
+  inputs:
+    pitch:
+      value: 8
+      unit: mm
+    teeth_1: 24
+    teeth_2: 72
+    belt_teeth: 180
+  expect:
+    no_warnings: true
+    results:
+      centre_distance_result:
+        value: 524.434879
+        unit: mm
+        rel_tol: 2.0e-06
+      wrap_small:
+        value: 166.615556
+        unit: deg
+        rel_tol: 2.0e-06
+      teeth_in_mesh:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pitch_diameter_2:
+        value: 183.346494
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_length:
+        value: 1440.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6202-V2
+  title: Wanted centre distance between two belts
+  kind: hand_calculation
+  source: For C = 500 mm the hull of the pitch circles gives 173.9349 belt teeth. The shorter belt has 173 teeth.
+  inputs:
+    pitch:
+      value: 8
+      unit: mm
+    teeth_1: 72
+    teeth_2: 24
+    centre_distance:
+      value: 500
+      unit: mm
+    rounding: shorter
+  expect:
+    no_warnings: true
+    results:
+      belt_teeth_result:
+        value: 173.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_teeth_exact:
+        value: 173.934944
+        unit: '1'
+        rel_tol: 2.0e-06
+      speed_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6202-B1
+  title: Wanted centre distance fits a belt exactly
+  kind: boundary
+  source: C = 302.5 mm needs exactly 161 teeth with 40 on each pulley; nothing is rounded up to 162.
+  inputs:
+    pitch:
+      value: 5
+      unit: mm
+    teeth_1: 40
+    teeth_2: 40
+    centre_distance:
+      value: 302.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      belt_teeth_result:
+        value: 161.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 302.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6202-R1
+  title: Half a tooth
+  kind: reject
+  source: Teeth are counted in whole numbers.
+  inputs:
+    pitch:
+      value: 5
+      unit: mm
+    teeth_1: 40.5
+    teeth_2: 40
+    centre_distance:
+      value: 300
+      unit: mm
+  expect_error: invalid_value
+- id: M-6202-R2
+  title: Belt too short
+  kind: reject
+  source: A belt of 60 teeth cannot go around two pulleys of 40 teeth that do not touch.
+  inputs:
+    pitch:
+      value: 5
+      unit: mm
+    teeth_1: 40
+    teeth_2: 40
+    belt_teeth: 60
+  expect_error: invalid_value

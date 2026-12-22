@@ -1,0 +1,194 @@
+calculation: mechanical/M-4007
+cases:
+- id: M-4007-V1
+  title: Standard spur pair, m = 4 mm, 18/40 teeth
+  kind: hand_calculation
+  source: √(40² − 33.8289²) + √(84² − 75.1754²) − 116·sin 20° = 21.344864 + 37.478764 − 39.674337 = 19.149291 mm;
+    p_b = 4·π·cos 20° = 11.808526 mm; ε_α = 1.621650.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 18
+    teeth_2: 40
+  expect:
+    no_warnings: true
+    results:
+      path_of_contact:
+        value: 19.1492914
+        unit: mm
+        rel_tol: 1.0e-06
+      base_pitch:
+        value: 11.8085257
+        unit: mm
+        rel_tol: 1.0e-06
+      transverse_contact_ratio:
+        value: 1.62164963
+        unit: '1'
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      centre_distance_result:
+        value: 116.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_clearance_1:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_clearance_2:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      approach_path:
+        value: 10.1171529
+        unit: mm
+        rel_tol: 1.0e-06
+      recess_path:
+        value: 9.03213841
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4007-X1
+  title: Helical pair with profile shift, points found by coordinates
+  kind: cross_check
+  source: m_n = 3 mm, 21/64 teeth, β = 15°, x = 0.4 and 0.1, b = 40 mm. The line of action cuts the tip circles
+    5.508260 mm before and 8.110171 mm after the pitch point (searched numerically in x–y coordinates); base pitch
+    9.130552 mm. ε_β = 40·sin 15°/(3·π) = 1.098462.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 21
+    teeth_2: 64
+    helix_angle:
+      value: 15
+      unit: deg
+    profile_shift_1: 0.4
+    profile_shift_2: 0.1
+    face_width:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      approach_path:
+        value: 5.50826032
+        unit: mm
+        rel_tol: 1.0e-06
+      recess_path:
+        value: 8.11017131
+        unit: mm
+        rel_tol: 1.0e-06
+      transverse_contact_ratio:
+        value: 1.49152333
+        unit: '1'
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 1.09846214
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_contact_ratio:
+        value: 2.58998548
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 133.443851
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4007-V2
+  title: Wider centre distance and given tip diameters
+  kind: hand_calculation
+  source: 'm = 2 mm, 24/24 teeth at a = 48.5 mm: cos α_w = 48·cos 20°/48.5, α_w = 21.56439°. d_a = 51.8 and 51.6
+    mm: g_α = 7.440068 mm, ε_α = 1.260118. Clearances 48.5 − 25.9 − 21.5 = 1.1 and 1.2 mm.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth_1: 24
+    teeth_2: 24
+    centre_distance:
+      value: 48.5
+      unit: mm
+    tip_diameter_1:
+      value: 51.8
+      unit: mm
+    tip_diameter_2:
+      value: 51.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      working_pressure_angle:
+        value: 21.564395
+        unit: deg
+        rel_tol: 1.0e-06
+      path_of_contact:
+        value: 7.44006789
+        unit: mm
+        rel_tol: 1.0e-06
+      transverse_contact_ratio:
+        value: 1.26011799
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_clearance_1:
+        value: 1.1
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_clearance_2:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4007-B1
+  title: Interference
+  kind: boundary
+  source: '12 teeth against 40 without shift: the gear tip needs √(84² − 75.1754²) = 37.4788 mm of the line of action,
+    but the base circles are only 104·sin 20° = 35.5701 mm apart along it.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 12
+    teeth_2: 40
+  expect:
+    warnings:
+    - interference
+    results:
+      centre_distance_result:
+        value: 104.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4007-B2
+  title: Contact lost
+  kind: boundary
+  source: 'Stub teeth, h_a* = 0.5 on 20/20 teeth: the path of contact is shorter than one base pitch.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth_1: 20
+    teeth_2: 20
+    addendum_coefficient: 0.5
+  expect:
+    warnings:
+    - contact_lost
+    results:
+      transverse_contact_ratio:
+        value: 0.856766812
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4007-R1
+  title: Teeth jam
+  kind: reject
+  source: 18/40 teeth, m = 4 mm need 116 mm; at 115 mm the flanks jam.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 18
+    teeth_2: 40
+    centre_distance:
+      value: 115
+      unit: mm
+  expect_error: invalid_value

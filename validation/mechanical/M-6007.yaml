@@ -1,0 +1,146 @@
+calculation: mechanical/M-6007
+cases:
+- id: M-6007-V1
+  title: Tension from a measured frequency
+  kind: hand_calculation
+  source: F = 4·q·l²·f² = 4·0.1·0.5²·50² = 250 N. Wave speed √(250/0.1) = 50 m/s = 2·l·f.
+  inputs:
+    span_length:
+      value: 500
+      unit: mm
+    mass_per_length:
+      value: 0.1
+      unit: kg/m
+    frequency:
+      value: 50
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      span_tension_result:
+        value: 250.0
+        unit: N
+        rel_tol: 1.0e-06
+      frequency_result:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      string_tension:
+        value: 250.0
+        unit: N
+        rel_tol: 1.0e-06
+      wave_speed:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-6007-X1
+  title: Stiff belt against a finite difference model
+  kind: cross_check
+  source: A hinged span of 400 mm with EI = 0.8 N·m², 0.12 kg/m and 300 N is cut into 200 and 400 pieces. The lowest
+    eigenvalue, extrapolated to zero step, gives 67.44481 Hz.
+  inputs:
+    span_length:
+      value: 400
+      unit: mm
+    mass_per_length:
+      value: 0.12
+      unit: kg/m
+    span_tension:
+      value: 300
+      unit: N
+    bending_stiffness:
+      value: 0.8
+      unit: N*m**2
+  expect:
+    warnings:
+    - stiff_span
+    results:
+      frequency_result:
+        value: 67.4448099
+        unit: Hz
+        rel_tol: 1.0e-06
+      string_tension:
+        value: 349.348022
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6007-V2
+  title: Second mode
+  kind: hand_calculation
+  source: In the second mode 100 Hz belong to the same 250 N as 50 Hz in the first.
+  inputs:
+    span_length:
+      value: 500
+      unit: mm
+    mass_per_length:
+      value: 0.1
+      unit: kg/m
+    frequency:
+      value: 100
+      unit: Hz
+    mode: 2
+  expect:
+    no_warnings: true
+    results:
+      span_tension_result:
+        value: 250.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6007-B1
+  title: Bending stiffness just below a tenth
+  kind: boundary
+  source: 'EI is chosen so that π²·EI/l² = 25 N. With F = 250 N the share is 25/275 = 9.09 %, below the limit of
+    10 %: no warning. f = 1/(2·0.5)·√(275/0.1) = 52.4404 Hz.'
+  inputs:
+    span_length:
+      value: 500
+      unit: mm
+    mass_per_length:
+      value: 0.1
+      unit: kg/m
+    span_tension:
+      value: 250
+      unit: N
+    bending_stiffness:
+      value: 0.633257397765
+      unit: N*m**2
+  expect:
+    no_warnings: true
+    results:
+      frequency_result:
+        value: 52.4404424
+        unit: Hz
+        rel_tol: 1.0e-06
+      string_tension:
+        value: 275.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6007-R1
+  title: Frequency below that of the unstretched belt
+  kind: reject
+  source: With EI = 2 N·m² the span of 500 mm vibrates at more than 28 Hz even without tension; 10 Hz is not possible.
+  inputs:
+    span_length:
+      value: 500
+      unit: mm
+    mass_per_length:
+      value: 0.1
+      unit: kg/m
+    frequency:
+      value: 10
+      unit: Hz
+    bending_stiffness:
+      value: 2
+      unit: N*m**2
+  expect_error: invalid_value
+- id: M-6007-R2
+  title: Neither frequency nor tension
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    span_length:
+      value: 500
+      unit: mm
+    mass_per_length:
+      value: 0.1
+      unit: kg/m
+  expect_error: missing_input
