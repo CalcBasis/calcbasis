@@ -1,0 +1,97 @@
+calculation: mechanical/S-5012
+cases:
+- id: S-5012-V1
+  title: 60 rpm in a tank of 3 m
+  kind: hand_calculation
+  source: 0.75 m³/s over 2.25 π m² are 6.366198 m/min; over 1.8288 m/min that is 3.481079. Level 6 needs 103.41620 rpm.
+  inputs:
+    flow_number: 0.75
+    impeller_diameter: 1 m
+    tank_diameter: 3 m
+    speed: 60 rpm
+    wanted_scale: 6
+  expect:
+    no_warnings: true
+    results:
+      scale:
+        value: 3.48107925
+        unit: '1'
+        rel_tol: 1.0e-06
+      bulk_velocity:
+        value: 6.36619772
+        unit: m/min
+        rel_tol: 1.0e-06
+      pumping_rate:
+        value: 2700.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 103.416204
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_per_level:
+        value: 17.2360339
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: S-5012-P1
+  title: Speeds of the source
+  kind: published
+  source: 'Printed: level 3.5 at 100 rpm and 8.8 at 250 rpm. The impeller here is set so that 100 rpm give 3.5; 250 rpm
+    then give 8.75.'
+  inputs:
+    flow_number: 0.4524458907846947
+    impeller_diameter: 1 m
+    tank_diameter: 3 m
+    speed: 250 rpm
+  expect:
+    no_warnings: true
+    results:
+      scale:
+        value: 8.8
+        unit: '1'
+        rel_tol: 0.01
+- id: S-5012-V2
+  title: Slow impeller
+  kind: hand_calculation
+  source: At 10 rpm the level is a sixth of the first case.
+  inputs:
+    flow_number: 0.75
+    impeller_diameter: 1 m
+    tank_diameter: 3 m
+    speed: 10 rpm
+  expect:
+    warnings:
+    - too_mild
+    results:
+      scale:
+        value: 0.580179874
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5012-B1
+  title: Top of the scale from the wanted level
+  kind: boundary
+  source: Without a speed the result is for the needed speed, so the level comes back.
+  inputs:
+    flow_number: 0.75
+    impeller_diameter: 1 m
+    tank_diameter: 3 m
+    wanted_scale: 10
+  expect:
+    results:
+      scale:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bulk_velocity:
+        value: 18.288
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: S-5012-R1
+  title: Neither speed nor level
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    flow_number: 0.75
+    impeller_diameter: 1 m
+    tank_diameter: 3 m
+  expect_error: missing_input

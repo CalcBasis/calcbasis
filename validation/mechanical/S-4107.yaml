@@ -1,0 +1,152 @@
+calculation: mechanical/S-4107
+cases:
+- id: S-4107-P1
+  title: Hydrogen chloride scrubber of the EPA manual
+  kind: published
+  source: 'EPA Air Pollution Control Cost Manual, Section 5.2, chapter 1, example problem: 0.00187 to 0.0000187, no back
+    pressure, 2.24 ft per transfer unit. Printed: 4.6 units and 10.3 ft.'
+  inputs:
+    gas_flow: 1 kmol/h
+    liquid_flow: 1 kmol/h
+    equilibrium_slope: 1.0e-09
+    inlet: 0.00187
+    outlet: 1.87e-05
+    own_film_height: 2.24 ft
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 4.6
+        unit: '1'
+        rel_tol: 0.002
+      height_of_transfer_unit:
+        value: 2.24
+        unit: ft
+        rel_tol: 1.0e-06
+      packed_height:
+        value: 10.3
+        unit: ft
+        rel_tol: 0.002
+- id: S-4107-V1
+  title: Absorber with both films
+  kind: hand_calculation
+  source: 'The integral of dZ over the distance to equilibrium, Z - 0.0002 - (Z - 0.001)/1.6, was added up by Simpson''s
+    rule: 6.1151090. H_tu = 0.5 + 0.4/1.6 = 0.75 m.'
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 160 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.001
+    other_inlet: 0.0002
+    own_film_height: 0.5 m
+    other_film_height: 0.4 m
+    height_margin: 1.2
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 6.11510899
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_of_transfer_unit:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      packed_height:
+        value: 5.50359809
+        unit: m
+        rel_tol: 1.0e-06
+      height_of_plate:
+        value: 0.940007258
+        unit: m
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 4.87903865
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4107-B1
+  title: Factor of exactly one
+  kind: boundary
+  source: 'With parallel lines a transfer unit equals an ideal stage: 0.018/0.002 = 9.'
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 100 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.002
+    own_film_height: 0.6 m
+  expect:
+    results:
+      transfer_units:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_of_plate:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      packed_height:
+        value: 5.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4107-V2
+  title: Stripping
+  kind: hand_calculation
+  source: S = 40 x 100/3200 = 1.25; N_tu = ln(10 x 0.2 + 0.8)/0.2 = 5.148097.
+  inputs:
+    duty: stripping
+    gas_flow: 100 kmol/h
+    liquid_flow: 3200 kmol/h
+    equilibrium_slope: 40
+    inlet: 0.01
+    outlet: 0.001
+    own_film_height: 0.8 m
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 5.14809709
+        unit: '1'
+        rel_tol: 1.0e-06
+      packed_height:
+        value: 4.11847767
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4107-R1
+  title: Outlet out of reach
+  kind: reject
+  source: With A = 0.5 at most half of the solute is removed.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 50 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.005
+    own_film_height: 0.6 m
+  expect_error: out_of_scope
+- id: S-4107-R2
+  title: Outlet below the equilibrium
+  kind: reject
+  source: The wash liquid already holds as much as 0.003 in the gas.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 150 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.002
+    other_inlet: 0.003
+    own_film_height: 0.6 m
+  expect_error: invalid_value

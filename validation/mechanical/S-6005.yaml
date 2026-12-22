@@ -1,0 +1,116 @@
+calculation: mechanical/S-6005
+cases:
+- id: S-6005-P1
+  title: Grinding circuit of the source
+  kind: published
+  source: 'Arterburn, example: at 50 kPa and solids of 2.9 the factors are printed as 1.1 and 0.93. The base cut of 37 µm
+    belongs to a cyclone of about 49 cm.'
+  inputs:
+    pressure_drop: 50 kPa
+    wanted_cut: 37.70535613 um
+    solid_density: 2900 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 0.007
+      density_factor:
+        value: 0.93
+        unit: '1'
+        rel_tol: 0.003
+      base_cut:
+        value: 37.0
+        unit: um
+        rel_tol: 1.0e-06
+      diameter:
+        value: 490.0
+        unit: mm
+        rel_tol: 0.01
+- id: S-6005-V1
+  title: Cyclone of 250 mm with 20 % solids
+  kind: hand_calculation
+  source: 2.84 x 25^0.66 = 23.766145 µm; factors 1.968972, 0.900633 and 1. Each takes 0.0094 x 10 x 625 = 58.75 m³/h, so
+    200 m³/h need 4.
+  inputs:
+    pressure_drop: 100 kPa
+    body_diameter: 250 mm
+    solids_fraction: 0.2
+    feed_flow: 200 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      cut_size:
+        value: 42.145
+        unit: um
+        rel_tol: 1.0e-06
+      solids_factor:
+        value: 1.96897209
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.900632786
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 58.75
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      cyclones:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6005-V2
+  title: Dense feed
+  kind: hand_calculation
+  source: At 0.4 solids by volume the factor is (0.13/0.53)^-1.43.
+  inputs:
+    pressure_drop: 100 kPa
+    body_diameter: 250 mm
+    solids_fraction: 0.4
+  expect:
+    warnings:
+    - dense_feed
+    results:
+      solids_factor:
+        value: 7.46062996
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6005-B1
+  title: Base conditions
+  kind: boundary
+  source: At 69 kPa, thin feed and solids of 2.65 all factors are 1 within 0.1 %.
+  inputs:
+    pressure_drop: 69 kPa
+    body_diameter: 100 mm
+  expect:
+    results:
+      cut_size:
+        value: 12.9813046
+        unit: um
+        rel_tol: 0.001
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.001
+- id: S-6005-R1
+  title: Light solids
+  kind: reject
+  source: They leave at the top.
+  inputs:
+    pressure_drop: 69 kPa
+    body_diameter: 100 mm
+    solid_density: 900 kg/m**3
+  expect_error: out_of_scope
+- id: S-6005-R2
+  title: Neither diameter nor cut size
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    pressure_drop: 69 kPa
+  expect_error: missing_input

@@ -1,0 +1,111 @@
+calculation: mechanical/S-4005
+cases:
+- id: S-4005-P1
+  title: Top tray of the acetone column at 70 % load
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), top section. Printed: 12.6 m/s against
+    10 m/s in the holes, so the tray weeps.'
+  inputs:
+    vapor_flow: 17604.0 m**3/h
+    vapor_density: 2.08 kg/m**3
+    hole_area: 0.489 m**2
+    hole_diameter: 12 mm
+    weep_constant: 30.3
+  expect:
+    warnings:
+    - weeping
+    results:
+      weep_velocity:
+        value: 12.6
+        unit: m/s
+        rel_tol: 0.005
+      hole_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 0.001
+- id: S-4005-P2
+  title: Bottom tray of the acetone column at 70 % load
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), bottom section. Printed: 21.8 m/s against
+    22.7 m/s in the holes.'
+  inputs:
+    vapor_flow: 39924.0 m**3/h
+    vapor_density: 0.693 kg/m**3
+    hole_area: 0.489 m**2
+    hole_diameter: 12 mm
+    weep_constant: 30.2
+  expect:
+    no_warnings: true
+    results:
+      weep_velocity:
+        value: 21.8
+        unit: m/s
+        rel_tol: 0.002
+      hole_velocity:
+        value: 22.7
+        unit: m/s
+        rel_tol: 0.002
+- id: S-4005-V1
+  title: Holes of 5 mm
+  kind: hand_calculation
+  source: (30 - 0.9 x 20.4)/√4 = 5.8200 m/s; 1.8 m³/s through 0.2 m² are 9 m/s.
+  inputs:
+    vapor_flow: 6480 m**3/h
+    vapor_density: 4 kg/m**3
+    hole_area: 0.2 m**2
+    hole_diameter: 5 mm
+    weep_constant: 30
+  expect:
+    no_warnings: true
+    results:
+      weep_velocity:
+        value: 5.82
+        unit: m/s
+        rel_tol: 1.0e-06
+      hole_velocity:
+        value: 9.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.54639175
+        unit: '1'
+        rel_tol: 1.0e-06
+      weep_flow:
+        value: 4190.4
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turndown:
+        value: 0.646666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_hole_area:
+        value: 0.309278351
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-4005-B1
+  title: Holes of one inch
+  kind: boundary
+  source: 'At 25.4 mm the second term vanishes: 30/√1 = 30 m/s.'
+  inputs:
+    vapor_flow: 36000 m**3/h
+    vapor_density: 1 kg/m**3
+    hole_area: 0.2 m**2
+    hole_diameter: 25.4 mm
+    weep_constant: 30
+  expect:
+    results:
+      weep_velocity:
+        value: 30.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-4005-R1
+  title: Constant too small
+  kind: reject
+  source: The formula would give a negative velocity.
+  inputs:
+    vapor_flow: 6480 m**3/h
+    vapor_density: 4 kg/m**3
+    hole_area: 0.2 m**2
+    hole_diameter: 5 mm
+    weep_constant: 15
+  expect_error: out_of_scope

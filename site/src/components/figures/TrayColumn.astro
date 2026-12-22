@@ -1,0 +1,25 @@
+---
+/** A column with trays, a condenser stream and a sump. Slots: D (diameter), Ht (tray spacing), Z (height), N (number of trays), F, Dd (feed, distillate), R (reflux), v (vapour velocity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="Section through an upright column with horizontal trays, a feed at the side, vapour leaving at the top, reflux coming back and liquid leaving at the bottom.">
+  <Defs />
+  <clipPath id="tc-c"><path d="M160 70 A50 24 0 0 1 260 70 V260 A50 24 0 0 1 160 260 Z" /></clipPath>
+  <rect x="150" y="244" width="120" height="50" fill="#cfe3ee" clip-path="url(#tc-c)" />
+  <path d="M160 70 A50 24 0 0 1 260 70 V260 A50 24 0 0 1 160 260 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="160" y1="244" x2="260" y2="244" stroke="#2f6f8f" stroke-width="1.5" />
+  {[84, 108, 132, 156, 180, 204].map((y, i) => <g><rect x={i % 2 ? 176 : 161} y={y - 5} width="83" height="5" fill="#cfe3ee" /><line x1={i % 2 ? 176 : 160} y1={y} x2={i % 2 ? 260 : 244} y2={y} stroke="#14232b" stroke-width="2" stroke-dasharray="5 2" /><line x1={i % 2 ? 176 : 244} y1={y - 8} x2={i % 2 ? 176 : 244} y2={y + 15} stroke="#14232b" stroke-width="1.5" /></g>)}
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="210" y1="46" x2="210" y2="16" marker-end="url(#ah)" /><line x1="210" y1="284" x2="210" y2="314" marker-end="url(#ah)" /><line x1="104" y1="144" x2="156" y2="144" marker-end="url(#ah)" /><line x1="318" y1="70" x2="264" y2="70" marker-end="url(#ah)" /><line x1="318" y1="226" x2="264" y2="226" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <line x1="162" y1="236" x2="258" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.Ht && <><line x1="260" y1="132" x2="300" y2="132" /><line x1="260" y1="156" x2="300" y2="156" /><line x1="292" y1="112" x2="292" y2="130" marker-end="url(#ah)" /><line x1="292" y1="176" x2="292" y2="158" marker-end="url(#ah)" /></>}
+    {l.N && <><line x1="260" y1="84" x2="300" y2="84" /><line x1="260" y1="204" x2="300" y2="204" /><line x1="292" y1="86" x2="292" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Z && <><line x1="160" y1="70" x2="52" y2="70" /><line x1="160" y1="260" x2="52" y2="260" /><line x1="60" y1="72" x2="60" y2="258" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.v && <g stroke="#b93a0a" stroke-width="1.5">{[190, 210, 230].map((x) => <line x1={x} y1="230" x2={x} y2="210" marker-end="url(#af)" />)}</g>}
+  </g>
+  <g class="sym"><Sym s={l.D} x={268} y={250} /><Sym s={l.Ht} x={304} y={149} /><Sym s={l.Z} x={54} y={170} anchor="end" /><Sym s={l.N} x={300} y={149} /><Sym s={l.F} x={108} y={136} /><Sym s={l.Dd} x={198} y={30} anchor="end" /><Sym s={l.R} x={286} y={62} /><Sym s={l.v} x={152} y={222} anchor="end" /></g>
+  <g class="note"><text x="220" y="24">vapour to condenser</text><text x="322" y="75">reflux</text><text x="104" y="162">feed</text><text x="322" y="222">vapour from</text><text x="322" y="236">reboiler</text><text x="220" y="310">bottom product</text></g>
+</svg>

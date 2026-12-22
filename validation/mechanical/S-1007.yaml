@@ -1,0 +1,138 @@
+calculation: mechanical/S-1007
+cases:
+- id: S-1007-V1
+  title: Sand of 100 µm, 20 % by volume
+  kind: hand_calculation
+  source: The force balance gives 7.729999 mm/s for one grain (Re = 0.773000); n = 4.35 Re^-0.03 = 4.383731; 0.8^n = 0.3759868.
+  inputs:
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 0.2
+    particle_diameter: 100 um
+  expect:
+    no_warnings: true
+    results:
+      single_velocity:
+        value: 0.00772999861
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 0.772999861
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 4.38373078
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 0.375986796
+        unit: '1'
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.00290637741
+        unit: m/s
+        rel_tol: 1.0e-06
+      solids_flux:
+        value: 1.51131625
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      maximum_flux:
+        value: 1.51658817
+        unit: kg/(m**2*s)
+        rel_tol: 1.0e-06
+      suspension_density:
+        value: 1320.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: S-1007-V2
+  title: Fine silt in a narrow tube
+  kind: hand_calculation
+  source: 'Re = 0.006937 is below 0.2: n = 4.65 + 19.5 x 0.02/10 = 4.689.'
+  inputs:
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 0.2
+    particle_diameter: 20 um
+    vessel_diameter: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 4.689
+        unit: '1'
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.000121826607
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1007-V3
+  title: Gravel
+  kind: hand_calculation
+  source: Re = 2561.7 is above 500, so n = 2.39.
+  inputs:
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 0.2
+    particle_diameter: 5000 um
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 2.39
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 0.586658097
+        unit: '1'
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.300564022
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-1007-V4
+  title: Coarse sand
+  kind: hand_calculation
+  source: 'Re = 38.7522: n = 4.45 Re^-0.1.'
+  inputs:
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 0.2
+    particle_diameter: 500 um
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 3.08695544
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1007-B1
+  title: Almost clear liquid
+  kind: boundary
+  source: With very few particles each settles as if alone.
+  inputs:
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 1.0e-07
+    particle_diameter: 100 um
+  expect:
+    results:
+      velocity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1007-R1
+  title: Floating particles
+  kind: reject
+  source: The solid must be the denser one.
+  inputs:
+    particle_density: 900 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    solids_fraction: 0.2
+    particle_diameter: 100 um
+  expect_error: out_of_scope

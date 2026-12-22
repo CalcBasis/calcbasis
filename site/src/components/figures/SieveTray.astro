@@ -1,0 +1,29 @@
+---
+/** A sieve tray between two downcomers. Slots: hw (weir height), hwc (crest over the weir), hb (liquid in the downcomer), Ht (tray spacing), ha (gap under the apron), uh (velocity in the holes), weep (set: drops fall through the holes). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Section through two sieve trays: liquid flows across each tray, over the weir and down the downcomer, while vapour rises through the holes.">
+  <Defs />
+  <rect x="41" y="78" width="289" height="14" fill="#cfe3ee" /><rect x="110" y="194" width="230" height="14" fill="#cfe3ee" /><rect x="331" y="130" width="68" height="78" fill="#cfe3ee" />
+  <path d="M40 20 V270 M400 20 V270" stroke="#14232b" stroke-width="2" fill="none" />
+  <path d="M120 92 H330 M110 208 H330" stroke="#14232b" stroke-width="3" stroke-dasharray="9 5" fill="none" />
+  <path d="M40 92 H120 M330 208 H400" stroke="#14232b" stroke-width="3" fill="none" />
+  <path d="M330 82 V192 M110 198 V262 M110 20 V76" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <path d="M332 78 C352 76 362 94 364 120" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" />
+  <path d="M364 150 C364 190 352 201 300 201" stroke="#2f6f8f" stroke-width="2" fill="none" marker-end="url(#ah)" />
+  <line x1="180" y1="85" x2="280" y2="85" stroke="#2f6f8f" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{[150, 192, 234, 276].map((x) => <line x1={x} y1="188" x2={x} y2="102" marker-end="url(#af)" />)}</g>
+  {l.weep && <g fill="#2f6f8f">{[[164, 218], [206, 228], [248, 220], [178, 240], [220, 246], [262, 238], [290, 226]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}</g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.Ht && <><line x1="70" y1="94" x2="70" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="60" y1="208" x2="110" y2="208" /></>}
+    {l.hb && <><line x1="400" y1="130" x2="424" y2="130" /><line x1="400" y1="208" x2="424" y2="208" /><line x1="416" y1="132" x2="416" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.ha && <path d="M330 200 L306 234" stroke="#b93a0a" />}
+    {l.hw && <path d="M330 87 L300 48" stroke="#b93a0a" />}
+    {l.hwc && <path d="M332 79 L352 48" stroke="#b93a0a" />}
+  </g>
+  <g class="sym"><Sym s={l.Ht} x={78} y={154} /><Sym s={l.hb} x={422} y={174} /><Sym s={l.ha} x={300} y={248} anchor="middle" /><Sym s={l.hw} x={294} y={42} anchor="middle" /><Sym s={l.hwc} x={358} y={42} anchor="middle" /><Sym s={l.uh} x={242} y={154} /></g>
+  <g class="note"><text x="150" y="68">liquid</text><text x="134" y="270">vapour from below</text><text x="452" y="112" text-anchor="end">down-</text><text x="452" y="126" text-anchor="end">comer</text></g>
+</svg>
