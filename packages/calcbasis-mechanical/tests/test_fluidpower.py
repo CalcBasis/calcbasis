@@ -1032,3 +1032,30 @@ def test_long_stop_tube_meets_the_allowed_bearing_force():
     cylinder = {"stroke": "2000 mm", "bearing_distance": "120 mm", "side_load": "0.5 kN"}
     need = _run("F-3206", **cylinder, allowable_bearing_force="3 kN")["needed_length"]
     assert _run("F-3206", **cylinder, stop_tube=f"{need} mm")["bearing_force"] == pytest.approx(3.0)
+
+
+def test_conductance_fit_gives_back_the_valve_that_made_the_flows():
+    valve = {"sonic_conductance": "3.1 L/(s*bar)", "critical_pressure_ratio": 0.27}
+    points = []
+    for outlet in (0, 1, 3, 5, 5.8):
+        pressures = {"inlet_pressure": "6 bar", "outlet_pressure": f"{outlet} bar"}
+        points.append({**pressures, "flow": f"{_run('F-9201', **valve, **pressures)['flow_rate']} L/min"})
+    fit = _run("F-9212", points=points)
+    assert fit["sonic_conductance"] == pytest.approx(3.1, rel=1e-6)
+    assert fit["critical_pressure_ratio"] == pytest.approx(0.27, rel=1e-5)
+
+
+def test_nitrogen_comes_close_to_the_ideal_gas_at_low_pressure():
+    ratios = [
+        _run(
+            "F-6003",
+            accumulator_volume="10 L",
+            precharge_pressure=f"{0.45 * p} bar",
+            minimum_pressure=f"{0.5 * p} bar",
+            maximum_pressure=f"{p} bar",
+            discharge="slow",
+        )["ratio_to_ideal"]
+        for p in (10, 200, 400)
+    ]
+    assert ratios[0] == pytest.approx(1.0, abs=0.01)
+    assert ratios[0] > ratios[1] > ratios[2]

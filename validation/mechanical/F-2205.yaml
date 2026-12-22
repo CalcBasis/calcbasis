@@ -1,0 +1,108 @@
+calculation: mechanical/F-2205
+cases:
+- id: F-2205-V1
+  title: 500 cm³ motor with a 4:1 gear
+  kind: hand_calculation
+  source: The motor gives 1591.5494 N·m without losses and 1273.2395 N·m from standstill. The load asks for 1263.1579 N·m,
+    so 198.4164 bar start it and 143.7800 bar keep it running.
+  inputs:
+    displacement: 500 cm3/rev
+    pressure_difference: 200 bar
+    starting_efficiency: 0.8
+    running_efficiency: 0.92
+    load_torque: 4000 N*m
+    breakaway_factor: 1.2
+    gear_ratio: 4
+    gear_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      specific_torque:
+        value: 7.95774715
+        unit: N*m/bar
+        rel_tol: 1.0e-06
+      ideal_torque:
+        value: 1591.54943
+        unit: N*m
+        rel_tol: 1.0e-06
+      starting_torque:
+        value: 1273.23954
+        unit: N*m
+        rel_tol: 1.0e-06
+      running_torque:
+        value: 1464.22548
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_load_torque:
+        value: 1263.15789
+        unit: N*m
+        rel_tol: 1.0e-06
+      starting_reserve:
+        value: 1.00798131
+        unit: '1'
+        rel_tol: 1.0e-06
+      starting_pressure:
+        value: 198.416378
+        unit: bar
+        rel_tol: 1.0e-06
+      running_pressure:
+        value: 143.779984
+        unit: bar
+        rel_tol: 1.0e-06
+      needed_displacement:
+        value: 496.040945
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2205-V2
+  title: Too much load
+  kind: hand_calculation
+  source: 1400 N·m on the shaft are more than the 1273.240 N·m from standstill.
+  inputs:
+    displacement: 500 cm3/rev
+    pressure_difference: 200 bar
+    starting_efficiency: 0.8
+    load_torque: 1400 N*m
+  expect:
+    warnings:
+    - does_not_start
+    results:
+      starting_reserve:
+        value: 0.909456818
+        unit: '1'
+        rel_tol: 1.0e-06
+      starting_pressure:
+        value: 219.911486
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2205-B1
+  title: Exactly enough
+  kind: boundary
+  source: At the torque the motor gives from standstill the reserve is 1 and the needed pressure is that given.
+  inputs:
+    displacement: 500 cm3/rev
+    pressure_difference: 200 bar
+    starting_efficiency: 0.8
+    load_torque: 1273.23954474 N*m
+  expect:
+    results:
+      starting_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      starting_pressure:
+        value: 200.0
+        unit: bar
+        rel_tol: 1.0e-06
+      needed_displacement:
+        value: 500.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2205-R1
+  title: Efficiency above 1
+  kind: reject
+  source: No motor gives more than its ideal torque.
+  inputs:
+    displacement: 500 cm3/rev
+    pressure_difference: 200 bar
+    starting_efficiency: 1.1
+  expect_error: out_of_scope

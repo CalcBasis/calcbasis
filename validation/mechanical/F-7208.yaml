@@ -1,0 +1,104 @@
+calculation: mechanical/F-7208
+cases:
+- id: F-7208-V1
+  title: Three rods of 8.5 mm, 0.6 kW
+  kind: hand_calculation
+  source: '961.3274 cm² carry 600 W: 0.624137 W/cm². With 100 W/(m²·K) the surface is 62.4137 °C warmer than the oil.'
+  inputs:
+    heater_power: 0.6 kW
+    element_diameter: 8.5 mm
+    heated_length: 1200 mm
+    element_count: 3
+    film_coefficient: 100 W/(m**2*K)
+    oil_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      surface_load:
+        value: 0.624137032
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      use:
+        value: 0.891624331
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface:
+        value: 0.0961327352
+        unit: m**2
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 0.672929146
+        unit: kW
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 1069.9492
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 82.4137032
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7208-V2
+  title: A water heater in oil
+  kind: hand_calculation
+  source: A rod of 6 W/cm² as used in water carries more than eight times what the oil stands.
+  inputs:
+    heater_power: 1.60221225333 kW
+    element_diameter: 8.5 mm
+    heated_length: 1000 mm
+  expect:
+    warnings:
+    - oil_can_crack
+    results:
+      surface_load:
+        value: 6.0
+        unit: W/cm**2
+        rel_tol: 1.0e-06
+      use:
+        value: 8.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 8571.42857
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-7208-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: At the largest power the use is 1.
+  inputs:
+    heater_power: 0.672929146399 kW
+    element_diameter: 8.5 mm
+    heated_length: 1200 mm
+    element_count: 3
+  expect:
+    results:
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-7208-R1
+  title: Film coefficient without the oil temperature
+  kind: reject
+  source: The surface temperature needs both.
+  inputs:
+    heater_power: 0.6 kW
+    element_diameter: 8.5 mm
+    heated_length: 1200 mm
+    element_count: 3
+    film_coefficient: 100 W/(m**2*K)
+  expect_error: missing_input
+- id: F-7208-R2
+  title: No rod
+  kind: reject
+  source: At least one rod is needed.
+  inputs:
+    heater_power: 0.6 kW
+    element_diameter: 8.5 mm
+    heated_length: 1200 mm
+    element_count: 0
+  expect_error: out_of_scope

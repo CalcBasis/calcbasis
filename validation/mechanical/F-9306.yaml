@@ -1,0 +1,95 @@
+calculation: mechanical/F-9306
+cases:
+- id: F-9306-P1
+  title: SMC example 1
+  kind: published
+  source: 'SMC catalog ES30-19 (IDF), model selection. 6.0 m³/min, factors 0.78, 1.05, 0.92 and 1.00. Printed: 7.96 m³/min,
+    covered by a dryer of 8.6 m³/min.'
+  inputs:
+    flow: 6 m**3/min
+    inlet_factor: 0.78
+    ambient_factor: 1.05
+    pressure_factor: 0.92
+    dew_point_factor: 1
+    rated_flow: 8.6 m**3/min
+  expect:
+    no_warnings: true
+    results:
+      needed_rated_flow:
+        value: 7.96
+        unit: m**3/min
+        rel_tol: 0.001
+- id: F-9306-P2
+  title: SMC example 2
+  kind: published
+  source: 'SMC catalog ES30-19 (IDF), model selection. A dryer of 5.3 m³/min with the factors 1.00, 0.94, 0.92 and 1.00.
+    Printed: 4.6 m³/min.'
+  inputs:
+    flow: 4 m**3/min
+    ambient_factor: 0.94
+    pressure_factor: 0.92
+    rated_flow: 5.3 m**3/min
+  expect:
+    no_warnings: true
+    results:
+      dryer_capacity:
+        value: 4.6
+        unit: m**3/min
+        rel_tol: 0.005
+- id: F-9306-V1
+  title: Dryer too small
+  kind: hand_calculation
+  source: 0.78 x 1.05 x 0.92 x 0.5 = 0.37674; 6 m³/min need 15.926103 m³/min, and a dryer of 8.6 m³/min dries only 3.239964
+    m³/min.
+  inputs:
+    flow: 6 m**3/min
+    inlet_factor: 0.78
+    ambient_factor: 1.05
+    pressure_factor: 0.92
+    dew_point_factor: 0.5
+    rated_flow: 8.6 m**3/min
+  expect:
+    warnings:
+    - dryer_too_small
+    results:
+      total_factor:
+        value: 0.37674
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 15.926103
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      dryer_capacity:
+        value: 3.239964
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      use:
+        value: 1.85187243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9306-B1
+  title: Rated conditions
+  kind: boundary
+  source: At the rated conditions all factors are 1.
+  inputs:
+    flow: 5 m**3/min
+    rated_flow: 5 m**3/min
+  expect:
+    results:
+      needed_rated_flow:
+        value: 5.0
+        unit: m**3/min
+        rel_tol: 1.0e-06
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9306-R1
+  title: Factor of zero
+  kind: reject
+  source: A dryer with a factor of zero dries nothing.
+  inputs:
+    flow: 5 m**3/min
+    inlet_factor: 0
+  expect_error: out_of_scope
