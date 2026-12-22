@@ -2539,6 +2539,13 @@ PIPING = {
             "Use this when a load on a simply supported I-beam sits off the web, such as a crane rail, a cladding rail or a bracket on one flange: it adds the warping and St Venant torsion stresses to the bending stresses along the span and checks the worst point with the EN 1993-1-1 elastic yield criterion. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7108": {
+        "group": "steel-cold-formed",
+        "slug": "g-7108-finite-strip-buckling",
+        "guidance": (
+            "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

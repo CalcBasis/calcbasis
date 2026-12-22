@@ -1323,6 +1323,18 @@ _PLANNED = (
         keywords=('eccentric load beam torsion', 'bending and torsion combined stress', 'warping stress I beam', '偏心荷载 弯扭组合应力', '工字钢 偏心 扭转'),
         related=('mechanical/G-3505', 'mechanical/G-3309'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7108',
+        name='Finite strip method: local, distortional and global elastic buckling (signature curve)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic buckling of a thin-walled lipped or plain channel, lipped Z or rectangular hollow section under uniform compression or major-axis bending by the semi-analytical finite strip method: the signature curve of buckling stress against half-wavelength gives the local and distortional critical stresses and half-wavelengths, and the global critical stress at the member length, for use in the direct strength or effective width methods.'
+        ),
+        methods=('Semi-analytical finite strip method (signature curve)',),
+        keywords=('finite strip method', 'signature curve buckling', 'distortional buckling stress', 'cold formed local buckling stress', '有限条法 屈曲', '畸变屈曲 临界应力'),
+        related=('mechanical/G-7004', 'mechanical/G-1216'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
