@@ -2609,6 +2609,13 @@ PIPING = {
             "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service."
         ),
     },
+    "mechanical/G-4110": {
+        "group": "steel-combined",
+        "slug": "g-4110-en-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel column that carries compression and bending, to EN 1993-1-1. Give the section dimensions, steel, buckling lengths and design loads; it finds the section class, the buckling resistances and the cross-section and member interaction ratios with annex B. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

@@ -1,0 +1,109 @@
+calculation: mechanical/F-5107
+cases:
+- id: F-5107-V1
+  title: 800 mm between the fittings
+  kind: hand_calculation
+  source: '833.333333 mm shrink to 800 mm and grow to 850.0000 mm. The radius of the arc was searched: it bows out by 100.6220
+    mm at rest and 123.6144 mm at most.'
+  inputs:
+    distance: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      least_length:
+        value: 833.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slack_at_rest:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      rise_at_rest:
+        value: 100.621972
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_rise:
+        value: 123.614398
+        unit: mm
+        rel_tol: 1.0e-05
+- id: F-5107-V2
+  title: Hose cut too short
+  kind: hand_calculation
+  source: 820 mm shrink to 787.2 mm and pull on the fittings.
+  inputs:
+    distance: 800 mm
+    hose_length: 820 mm
+  expect:
+    warnings:
+    - hose_pulls_on_fittings
+    results:
+      shortest_length:
+        value: 787.2
+        unit: mm
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 836.4
+        unit: mm
+        rel_tol: 1.0e-06
+      rise_at_rest:
+        value: 77.7492918
+        unit: mm
+        rel_tol: 1.0e-05
+- id: F-5107-V3
+  title: Hose with ±2 % and 30 mm more
+  kind: hand_calculation
+  source: 600/0.98 + 30 = 642.24490 mm.
+  inputs:
+    distance: 600 mm
+    shortening: 0.02
+    lengthening: 0.02
+    extra_length: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      hose_length_used:
+        value: 642.244898
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_length:
+        value: 629.4
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_rise:
+        value: 112.850981
+        unit: mm
+        rel_tol: 1.0e-05
+- id: F-5107-B1
+  title: Hose that does not change
+  kind: boundary
+  source: Without any change the hose is as long as the distance and stays straight.
+  inputs:
+    distance: 500 mm
+    shortening: 0
+    lengthening: 0
+  expect:
+    results:
+      least_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_rise:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-5107-R1
+  title: Hose shorter than the distance
+  kind: reject
+  source: It does not reach the second fitting.
+  inputs:
+    distance: 800 mm
+    hose_length: 780 mm
+  expect_error: out_of_scope

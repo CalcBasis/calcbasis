@@ -1,0 +1,118 @@
+calculation: mechanical/F-9403
+cases:
+- id: F-9403-P1
+  title: Sharp elbow of 50 mm
+  kind: published
+  source: The Engineering ToolBox prints 1.0 m for an elbow of 50 mm; the middle ratio 22 gives 1.1 m.
+  inputs:
+    bore: 50 mm
+    pipe_length: 10 m
+    elbows: 1
+  expect:
+    no_warnings: true
+    results:
+      fitting_length:
+        value: 1.0
+        unit: m
+        rel_tol: 0.11
+      total_length:
+        value: 11.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-9403-P2
+  title: Branch of a tee of 25 mm
+  kind: published
+  source: The Engineering ToolBox prints 1.4 m for the side outlet of a tee of 25 mm.
+  inputs:
+    bore: 25 mm
+    pipe_length: 5 m
+    tees_side: 1
+  expect:
+    no_warnings: true
+    results:
+      tee_length:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      total_length:
+        value: 6.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-9403-V1
+  title: Line with all parts
+  kind: hand_calculation
+  source: (12·6 + 22·2 + 16·4 + 56·1)·0.08 = 236·0.08 = 18.88 m; others 10·0.08 + 5 = 5.8 m. 124.68 m at 0.0008 bar/m are
+    0.099744 bar.
+  inputs:
+    bore: 80 mm
+    pipe_length: 100 m
+    bends: 6
+    elbows: 2
+    tees_run: 4
+    tees_side: 1
+    other_ratio: 10
+    other_length: 5 m
+    drop_per_length: 0.0008 bar/m
+    allowed_drop: 0.09 bar
+  expect:
+    warnings:
+    - drop_too_high
+    results:
+      bend_length:
+        value: 9.28
+        unit: m
+        rel_tol: 1.0e-06
+      tee_length:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      fitting_length:
+        value: 24.68
+        unit: m
+        rel_tol: 1.0e-06
+      total_length:
+        value: 124.68
+        unit: m
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.2468
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 0.099744
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_drop:
+        value: 1.10826667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9403-B1
+  title: No fittings
+  kind: boundary
+  source: Plain pipe keeps its length.
+  inputs:
+    bore: 50 mm
+    pipe_length: 30 m
+  expect:
+    results:
+      fitting_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      total_length:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9403-R1
+  title: Half an elbow
+  kind: reject
+  source: Fittings are counted in whole numbers.
+  inputs:
+    bore: 50 mm
+    pipe_length: 30 m
+    elbows: 1.5
+  expect_error: out_of_scope

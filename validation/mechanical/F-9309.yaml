@@ -1,0 +1,139 @@
+calculation: mechanical/F-9309
+cases:
+- id: F-9309-V1
+  title: 10 m³/min cooled from 180 to 35 °C
+  kind: hand_calculation
+  source: 'By volumes and partial densities: 0.188389 kg/s of dry air, 9.73423 kg/h of condensate with 2426.958 kJ/kg from
+    the numerical slope of the vapour pressure; 27444.28 + 945.02 + 6562.38 W.'
+  inputs:
+    intake_flow: 10 m**3/min
+    intake_temperature: 30 degC
+    relative_humidity: 0.7
+    pressure: 7 bar
+    inlet_temperature: 180 degC
+    outlet_temperature: 35 degC
+    coolant_temperature: 25 degC
+    water_temperature_rise: 10 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      heat_load:
+        value: 34951.6796
+        unit: W
+        rel_tol: 2.0e-05
+      dry_air_heat:
+        value: 27444.2834
+        unit: W
+        rel_tol: 1.0e-05
+      vapour_heat:
+        value: 945.017269
+        unit: W
+        rel_tol: 1.0e-05
+      condensation_heat:
+        value: 6562.37889
+        unit: W
+        rel_tol: 1.0e-05
+      condensate:
+        value: 9.73422761
+        unit: kg/h
+        rel_tol: 1.0e-05
+      air_mass_flow:
+        value: 0.188388851
+        unit: kg/s
+        rel_tol: 1.0e-05
+      cooling_water_flow:
+        value: 50.169875
+        unit: L/min
+        rel_tol: 2.0e-05
+      approach:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: F-9309-V2
+  title: Dry winter air
+  kind: hand_calculation
+  source: 'By volumes and partial densities: 0.214729 kg/s of dry air, 0.00000 kg/h of condensate; 25888.19 + 89.50 + 0.00
+    W.'
+  inputs:
+    intake_flow: 10 m**3/min
+    intake_temperature: 0 degC
+    relative_humidity: 0.5
+    pressure: 7 bar
+    inlet_temperature: 150 degC
+    outlet_temperature: 30 degC
+  expect:
+    warnings:
+    - no_condensate
+    results:
+      heat_load:
+        value: 25977.6899
+        unit: W
+        rel_tol: 2.0e-05
+      dry_air_heat:
+        value: 25888.186
+        unit: W
+        rel_tol: 1.0e-05
+      vapour_heat:
+        value: 89.5039356
+        unit: W
+        rel_tol: 1.0e-05
+      condensation_heat:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      condensate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      air_mass_flow:
+        value: 0.214729482
+        unit: kg/s
+        rel_tol: 1.0e-05
+- id: F-9309-B1
+  title: Absolutely dry air
+  kind: boundary
+  source: 'Without water only the air counts: mass flow x 1004.7 J/(kg·K) x 100 K.'
+  inputs:
+    intake_flow: 1 m**3/min
+    intake_temperature: 20 degC
+    relative_humidity: 0
+    pressure: 7 bar
+    inlet_temperature: 130 degC
+    outlet_temperature: 30 degC
+  expect:
+    warnings:
+    - no_condensate
+    results:
+      heat_load:
+        value: 2016.24595
+        unit: W
+        rel_tol: 1.0e-05
+      condensate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: F-9309-R1
+  title: Air that leaves hotter
+  kind: reject
+  source: A cooler does not heat.
+  inputs:
+    intake_flow: 1 m**3/min
+    intake_temperature: 20 degC
+    relative_humidity: 0.5
+    pressure: 7 bar
+    inlet_temperature: 30 degC
+    outlet_temperature: 40 degC
+  expect_error: out_of_scope
+- id: F-9309-R2
+  title: Colder than the coolant
+  kind: reject
+  source: The air cannot leave below 25 °C.
+  inputs:
+    intake_flow: 1 m**3/min
+    intake_temperature: 20 degC
+    relative_humidity: 0.5
+    pressure: 7 bar
+    inlet_temperature: 130 degC
+    outlet_temperature: 22 degC
+    coolant_temperature: 25 degC
+  expect_error: out_of_scope

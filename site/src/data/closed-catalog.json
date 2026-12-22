@@ -14352,6 +14352,921 @@
       ]
     },
     {
+      "id": "mechanical/G-4110",
+      "name": "I-shaped beam-column: class, cross-section and member buckling with annex B (EN 1993-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete check of a doubly symmetric rolled or welded I section in compression and bending about one or both axes by EN 1993-1-1: section class under the actual stresses, cross-section resistance (6.2.9), flexural, torsional and lateral-torsional buckling (6.3.1, 6.3.2) and the member interaction formulae (6.61) and (6.62) with annex B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fabrication",
+          "description": "rolled: hot-rolled section. welded: welded from three plates.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled",
+            "welded"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "Rolled sections only. Fillet radius r between web and flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fillet, as for a welded section",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 460.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "buckling_length_y",
+          "description": "Buckling length L_cr,y about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cr,y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cr,y}"
+        },
+        {
+          "name": "buckling_length_z",
+          "description": "Buckling length L_cr,z about the minor axis; without it L_cr,y is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cr,z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cr,z}"
+        },
+        {
+          "name": "torsional_length",
+          "description": "Buckling length for torsion L_T; without it L_cr,z is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_T"
+        },
+        {
+          "name": "lateral_restraint",
+          "description": "none: the member can twist and buckle sideways. full: the compression flange is held along the member, so χ_LT = 1 and table B.1 applies.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "full"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "the safe case"
+          }
+        },
+        {
+          "name": "ltb_length",
+          "description": "Length L between lateral restraints of the compression flange, with fork ends; without it L_cr,z is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "c1",
+          "description": "Factor C_1 of the critical moment for the moment diagram (G-3302).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the conservative value",
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "c2",
+          "description": "Factor C_2 for transverse loads (G-3301).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no transverse load",
+            "unit": "1"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "load_height",
+          "description": "Height z_g of the transverse load above the shear centre, positive when it destabilises.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_g",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "load at the shear centre",
+            "unit": "mm"
+          },
+          "symbol_latex": "z_g"
+        },
+        {
+          "name": "ltb_method",
+          "description": "general: 6.3.2.2. rolled: 6.3.2.3 for rolled sections or equivalent welded sections, with f.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "rolled"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "valid for every section and on the safe side"
+          }
+        },
+        {
+          "name": "kc",
+          "description": "Correction factor k_c of table 6.6, used with ltb_method = rolled.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant I_T from a section table; without it Σb·t³/3 is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_T"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression N_Ed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Design moment M_y,Ed about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,Ed}"
+        },
+        {
+          "name": "moment_z",
+          "description": "Design moment M_z,Ed about the minor axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending about the major axis only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z,Ed}"
+        },
+        {
+          "name": "c_my",
+          "description": "Equivalent uniform moment factor C_my of table B.3 (G-4108).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_my",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.4,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the largest value of table B.3",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{my}"
+        },
+        {
+          "name": "c_mz",
+          "description": "Equivalent uniform moment factor C_mz.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mz",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.4,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the largest value of table B.3",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{mz}"
+        },
+        {
+          "name": "c_mlt",
+          "description": "Equivalent uniform moment factor C_mLT.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mLT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.4,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the largest value of table B.3",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{mLT}"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0 for the cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1 for member instability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest of the three checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "section_utilization",
+          "description": "Cross-section check, 6.2.9.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "stability_y",
+          "description": "Member check (6.61).",
+          "unit": "1",
+          "symbol": "U_y",
+          "symbol_latex": "U_y"
+        },
+        {
+          "name": "stability_z",
+          "description": "Member check (6.62).",
+          "unit": "1",
+          "symbol": "U_z",
+          "symbol_latex": "U_z"
+        },
+        {
+          "name": "section_class",
+          "description": "Class of the section, 1 to 3.",
+          "unit": "1"
+        },
+        {
+          "name": "axial_resistance_y",
+          "description": "Buckling resistance about y-y.",
+          "unit": "kN",
+          "symbol": "N_b,y,Rd",
+          "symbol_latex": "N_{b,y,Rd}"
+        },
+        {
+          "name": "axial_resistance_z",
+          "description": "Buckling resistance about z-z, torsion included.",
+          "unit": "kN",
+          "symbol": "N_b,z,Rd",
+          "symbol_latex": "N_{b,z,Rd}"
+        },
+        {
+          "name": "ltb_resistance",
+          "description": "Lateral-torsional buckling resistance.",
+          "unit": "kN*m",
+          "symbol": "M_b,Rd",
+          "symbol_latex": "M_{b,Rd}"
+        },
+        {
+          "name": "reduced_moment_y",
+          "description": "Major-axis section resistance with N_Ed.",
+          "unit": "kN*m",
+          "symbol": "M_N,y,Rd",
+          "symbol_latex": "M_{N,y,Rd}"
+        },
+        {
+          "name": "reduced_moment_z",
+          "description": "Minor-axis section resistance with N_Ed.",
+          "unit": "kN*m",
+          "symbol": "M_N,z,Rd",
+          "symbol_latex": "M_{N,z,Rd}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flange_class",
+          "description": "Class of the flange.",
+          "unit": "1"
+        },
+        {
+          "name": "web_class",
+          "description": "Class of the web.",
+          "unit": "1"
+        },
+        {
+          "name": "chi_y",
+          "description": "Reduction factor about y-y.",
+          "unit": "1",
+          "symbol": "χ_y",
+          "symbol_latex": "\\chi_y"
+        },
+        {
+          "name": "chi_z",
+          "description": "Reduction factor about z-z, the lower of flexure and torsion.",
+          "unit": "1",
+          "symbol": "χ_z",
+          "symbol_latex": "\\chi_z"
+        },
+        {
+          "name": "chi_lt",
+          "description": "Reduction factor for lateral-torsional buckling.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "\\chi_{LT}"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Non-dimensional slenderness about y-y.",
+          "unit": "1",
+          "symbol": "λ̄_y",
+          "symbol_latex": "\\bar{\\lambda}_y"
+        },
+        {
+          "name": "slenderness_z",
+          "description": "Non-dimensional slenderness about z-z.",
+          "unit": "1",
+          "symbol": "λ̄_z",
+          "symbol_latex": "\\bar{\\lambda}_z"
+        },
+        {
+          "name": "slenderness_t",
+          "description": "Non-dimensional slenderness for torsion.",
+          "unit": "1",
+          "symbol": "λ̄_T",
+          "symbol_latex": "\\bar{\\lambda}_T"
+        },
+        {
+          "name": "slenderness_lt",
+          "description": "Non-dimensional slenderness for bending.",
+          "unit": "1",
+          "symbol": "λ̄_LT",
+          "symbol_latex": "\\bar{\\lambda}_{LT}"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "k_yy",
+          "description": "Interaction factor k_yy.",
+          "unit": "1",
+          "symbol": "k_yy",
+          "symbol_latex": "k_{yy}"
+        },
+        {
+          "name": "k_yz",
+          "description": "Interaction factor k_yz.",
+          "unit": "1",
+          "symbol": "k_yz",
+          "symbol_latex": "k_{yz}"
+        },
+        {
+          "name": "k_zy",
+          "description": "Interaction factor k_zy.",
+          "unit": "1",
+          "symbol": "k_zy",
+          "symbol_latex": "k_{zy}"
+        },
+        {
+          "name": "k_zz",
+          "description": "Interaction factor k_zz.",
+          "unit": "1",
+          "symbol": "k_zz",
+          "symbol_latex": "k_{zz}"
+        },
+        {
+          "name": "plastic_zone",
+          "description": "Compressed fraction of the web, plastic.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Elastic edge stress ratio of the web.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "area",
+          "description": "Area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "modulus_y",
+          "description": "Section modulus W_y for the class.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "modulus_z",
+          "description": "Section modulus W_z for the class.",
+          "unit": "mm**3",
+          "symbol": "W_z",
+          "symbol_latex": "W_z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α = 0.5(1 + N_Ed/(c·t_w·f_y)) ≤ 1",
+          "latex": "\\alpha = 0.5 \\left( 1 + \\frac{N_{Ed}}{c t_w f_y} \\right) \\le 1"
+        },
+        {
+          "text": "class 1, 2: (M_y,Ed/M_N,y,Rd)² + (M_z,Ed/M_N,z,Rd)^β ≤ 1",
+          "latex": "\\left( \\frac{M_{y,Ed}}{M_{N,y,Rd}} \\right)^2 + \\left( \\frac{M_{z,Ed}}{M_{N,z,Rd}} \\right)^{\\beta} \\le 1"
+        },
+        {
+          "text": "class 3: N_Ed/N_Rd + M_y,Ed/M_y,Rd + M_z,Ed/M_z,Rd ≤ 1",
+          "latex": "\\frac{N_{Ed}}{N_{Rd}} + \\frac{M_{y,Ed}}{M_{y,Rd}} + \\frac{M_{z,Ed}}{M_{z,Rd}} \\le 1"
+        },
+        {
+          "text": "χ = 1/(Φ + √(Φ² − λ̄²)) ≤ 1; λ̄ = √(A·f_y/N_cr)",
+          "latex": "\\chi = \\frac{1}{\\Phi + \\sqrt{\\Phi^2 - \\bar{\\lambda}^2}} \\le 1, \\quad \\bar{\\lambda} = \\sqrt{\\frac{A f_y}{N_{cr}}}"
+        },
+        {
+          "text": "λ̄_LT = √(W_y·f_y/M_cr); M_b,Rd = χ_LT·W_y·f_y/γ_M1",
+          "latex": "\\bar{\\lambda}_{LT} = \\sqrt{\\frac{W_y f_y}{M_{cr}}}, \\quad M_{b,Rd} = \\frac{\\chi_{LT} W_y f_y}{\\gamma_{M1}}"
+        },
+        {
+          "text": "n_y = N_Ed/N_b,y,Rd; n_z = N_Ed/N_b,z,Rd",
+          "latex": "n_y = \\frac{N_{Ed}}{N_{b,y,Rd}}, \\quad n_z = \\frac{N_{Ed}}{N_{b,z,Rd}}"
+        },
+        {
+          "text": "m_y = M_y,Ed/M_b,Rd; m_z = γ_M1·M_z,Ed/(W_z·f_y)",
+          "latex": "m_y = \\frac{M_{y,Ed}}{M_{b,Rd}}, \\quad m_z = \\frac{\\gamma_{M1} M_{z,Ed}}{W_z f_y}"
+        },
+        {
+          "text": "U_y = n_y + k_yy·m_y + k_yz·m_z",
+          "latex": "U_y = n_y + k_{yy} m_y + k_{yz} m_z \\le 1"
+        },
+        {
+          "text": "U_z = n_z + k_zy·m_y + k_zz·m_z",
+          "latex": "U_z = n_z + k_{zy} m_y + k_{zz} m_z \\le 1"
+        }
+      ],
+      "assumptions": [
+        "E = 210 000 MPa, G = 81 000 MPa, I_w = t_f·b³(h − t_f)²/24.",
+        "β = 5N_Ed/N_pl,Rd, not below 1. With one moment only, the class 1 and 2 check is M_Ed/M_N,Rd; U_s is never below N_Ed/N_pl,Rd.",
+        "The flange is classed as if evenly compressed; the web by N_Ed and M_y,Ed.",
+        "Buckling curves by table 6.2, with the S460 column at f_y = 460 MPa; torsion uses the z-z curve and enters χ_z only.",
+        "M_cr is for fork ends, k = k_w = 1."
+      ],
+      "limitations": [
+        "Doubly symmetric I and H sections of class 1 to 3 only.",
+        "Tension, shear (G-3406) and its effect on bending, and bolt holes are not covered.",
+        "Interaction factors by annex B; for annex A see G-4106. Check the National Annex.",
+        "The moments are the largest design values within the member, with the second-order effects of the frame."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.6; 5.5.2 with table 5.2; 6.2.9.1 (6.31) to (6.38), (6.41); 6.2.9.2 (6.42); 6.3.1 (6.46) to (6.52) with table 6.2; 6.3.2.2, 6.3.2.3 (6.56) to (6.58) with tables 6.3 to 6.5; 6.3.3 (6.61), (6.62) with table 6.7; annex B, tables B.1 and B.2",
+          "note": "Read from a public copy of the standard on 2026-12-22. Recommended values of the notes; the National Annex may set others. Resistances use the same functions as the open calculations G-1403, G-1404, G-2202 to G-2204, G-3104, G-3105, G-4101 and G-4107. Method cited; text not reproduced."
+        },
+        {
+          "title": "Section properties, web compression zone and critical moment",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Area, second moments and plastic moduli of three rectangles and four circular fillets as in G-4005. Plastic compression zone of the web by equilibrium, α = 0.5(1 + N/(c·t_w·f_y)) ≤ 1. M_cr of a doubly symmetric section with fork ends as in G-3301."
+        }
+      ],
+      "related": [
+        "mechanical/G-4105",
+        "mechanical/G-4106",
+        "mechanical/G-4101",
+        "mechanical/G-4209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "Eurocode 3 beam-column design",
+        "EN 1993-1-1 6.3.3 check",
+        "6.61 6.62 annex B",
+        "IPE HEA HEB column with moment",
+        "combined bending and axial compression Eurocode",
+        "欧标 压弯构件 成套校核",
+        "欧标 梁柱 稳定 附录 B",
+        "H型钢柱 欧标 压弯"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4110-en-beam-column-check",
+      "guidance": "Use this for a complete check of a rolled or welded I-shaped steel column that carries compression and bending, to EN 1993-1-1. Give the section dimensions, steel, buckling lengths and design loads; it finds the section class, the buckling resistances and the cross-section and member interaction ratios with annex B. It is part of the hosted service.",
+      "updated": "2026-12-22T16:21:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "03de50abe0a88aff",
+      "featured_case": "G-4110-V1",
+      "featured_cases": [
+        {
+          "id": "G-4110-V1",
+          "title": "Welded I section 400 × 300 × 20 × 12, S355, compression and biaxial bending",
+          "kind": "hand_calculation",
+          "source": "A = 16320 mm², W_pl,y = 2668800.0 mm³, W_pl,z = 912960.0 mm³; flange 7.2 ≤ 9ε = 7.32 and web 30 with α = 0.9890 between 27.17 and 31.29: class 2. λ̄_y = 0.45775, λ̄_z = 0.70474, λ̄_T = 0.59692; curves b and c: χ_y = 0.902469, χ_z = 0.721753. M_cr = 2574.521 kN·m, λ̄_LT = 0.60663, curve c: χ_LT = 0.781448. Annex B: k_yy = 0.966551, k_yz = 0.735514, k_zy = 0.961107, k_zz = 1.225856. (6.41) 0.204078, below N_Ed/N_pl,Rd = 0.258906, which is reported; (6.61) 0.769316, (6.62) 0.899459.",
+          "inputs": {
+            "fabrication": "welded",
+            "depth": "400 mm",
+            "flange_width": "300 mm",
+            "flange_thickness": "20 mm",
+            "web_thickness": "12 mm",
+            "yield_strength": "355 MPa",
+            "buckling_length_y": "6000 mm",
+            "buckling_length_z": "4000 mm",
+            "axial_force": "1500 kN",
+            "moment_y": "300 kN*m",
+            "moment_z": "40 kN*m",
+            "c_my": 0.9,
+            "c_mz": 0.95,
+            "c_mlt": 0.9
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.899459,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_utilization": {
+                "value": 0.258906,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_y": {
+                "value": 0.769316,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_z": {
+                "value": 0.899459,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_class": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_resistance_y": {
+                "value": 5228.54,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "axial_resistance_z": {
+                "value": 4181.55,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "ltb_resistance": {
+                "value": 740.362,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "reduced_moment_y": {
+                "value": 809.234,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "reduced_moment_z": {
+                "value": 324.101,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "flange_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_class": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_y": {
+                "value": 0.902469,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_z": {
+                "value": 0.721753,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_lt": {
+                "value": 0.781448,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_y": {
+                "value": 0.457751,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_z": {
+                "value": 0.704739,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_t": {
+                "value": 0.596923,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_lt": {
+                "value": 0.60663,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_moment": {
+                "value": 2574.52,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "k_yy": {
+                "value": 0.966551,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_yz": {
+                "value": 0.735514,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_zy": {
+                "value": 0.961107,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_zz": {
+                "value": 1.22586,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plastic_zone": {
+                "value": 0.989045,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress_ratio": {
+                "value": -0.100456,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 16320.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "modulus_y": {
+                "value": 2668800.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "modulus_z": {
+                "value": 912960.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-4209",
       "name": "I-shaped beam-column: section grade, strength and stability in both planes (GB 50017 chapter 8)",
       "version": "1.0.0",
@@ -14900,7 +15815,7 @@
       "group": "steel-combined",
       "slug": "g-4209-gb-beam-column-check",
       "guidance": "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service.",
-      "updated": "2026-12-22T16:12:07+00:00",
+      "updated": "2026-12-22T16:21:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39864,7 +40779,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "C_{2}"
+          "symbol_latex": "C_2"
         },
         {
           "name": "inner_nominal_thickness",
@@ -48224,7 +49139,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{T}"
+          "symbol_latex": "L_T"
         },
         {
           "name": "tail_lug_offset",

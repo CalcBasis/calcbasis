@@ -1443,6 +1443,18 @@ _PLANNED = (
         keywords=('GB 50017 beam-column design', 'Chinese steel code beam-column', '压弯构件 成套校核', '国标 压弯构件 稳定', 'H型钢柱 压弯 验算', '弯矩作用平面内稳定 平面外稳定', '双向压弯 工字形', 'GB 50017 8.2.5'),
         related=('mechanical/G-4205', 'mechanical/G-4204', 'mechanical/G-4207', 'mechanical/G-4005'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4110',
+        name='I-shaped beam-column: class, cross-section and member buckling with annex B (EN 1993-1-1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled or welded I section in compression and bending about one or both axes by EN 1993-1-1: section class under the actual stresses, cross-section resistance (6.2.9), flexural, torsional and lateral-torsional buckling (6.3.1, 6.3.2) and the member interaction formulae (6.61) and (6.62) with annex B.'
+        ),
+        methods=('EN 1993-1-1 clauses 5.5.2, 6.2.9, 6.3.1, 6.3.2 and 6.3.3 with annex B',),
+        keywords=('Eurocode 3 beam-column design', 'EN 1993-1-1 6.3.3 check', '6.61 6.62 annex B', 'IPE HEA HEB column with moment', 'combined bending and axial compression Eurocode', '欧标 压弯构件 成套校核', '欧标 梁柱 稳定 附录 B', 'H型钢柱 欧标 压弯'),
+        related=('mechanical/G-4105', 'mechanical/G-4106', 'mechanical/G-4101', 'mechanical/G-4209'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

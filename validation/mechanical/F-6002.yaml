@@ -1,0 +1,178 @@
+calculation: mechanical/F-6002
+cases:
+- id: F-6002-P1
+  title: 300 K and 100 atm
+  kind: published
+  source: 'NASA CR-128525, summary tables for nitrogen. Printed at 300 K and 100 atm: c_v 21.39 and c_p 33.49 J/(mol·K),
+    4.04 mol/L, speed of sound 380 m/s. The exponent follows as density x speed² / pressure = 1.6129.'
+  inputs:
+    pressure: 100.31175 bar
+    gas_temperature: 300 K
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 1.61286407
+        unit: '1'
+        rel_tol: 0.005
+      heat_capacity_volume:
+        value: 21.39
+        unit: J/(mol*K)
+        rel_tol: 0.001
+      heat_capacity_pressure:
+        value: 33.49
+        unit: J/(mol*K)
+        rel_tol: 0.005
+- id: F-6002-P2
+  title: 300 K and 400 atm
+  kind: published
+  source: 'NASA CR-128525, summary tables for nitrogen. Printed at 300 K and 400 atm: c_v 22.45 and c_p 38.27 J/(mol·K),
+    12.96 mol/L, speed of sound 547 m/s. The exponent follows as density x speed² / pressure = 2.6802.'
+  inputs:
+    pressure: 404.28675 bar
+    gas_temperature: 300 K
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 2.68021031
+        unit: '1'
+        rel_tol: 0.006
+      heat_capacity_volume:
+        value: 22.45
+        unit: J/(mol*K)
+        rel_tol: 0.03
+      heat_capacity_pressure:
+        value: 38.27
+        unit: J/(mol*K)
+        rel_tol: 0.003
+- id: F-6002-P3
+  title: 400 K and 400 atm
+  kind: published
+  source: 'NASA CR-128525, summary tables for nitrogen. Printed at 400 K and 400 atm: c_v 22.01 and c_p 34.64 J/(mol·K),
+    9.807 mol/L, speed of sound 561 m/s. The exponent follows as density x speed² / pressure = 2.1333.'
+  inputs:
+    pressure: 404.28675 bar
+    gas_temperature: 400 K
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 2.13329599
+        unit: '1'
+        rel_tol: 0.03
+      heat_capacity_volume:
+        value: 22.01
+        unit: J/(mol*K)
+        rel_tol: 0.04
+      heat_capacity_pressure:
+        value: 34.64
+        unit: J/(mol*K)
+        rel_tol: 0.01
+- id: F-6002-P4
+  title: 300 K and 1 atm
+  kind: published
+  source: 'NASA CR-128525, summary tables for nitrogen. Printed at 300 K and 1 atm: c_v 20.8 and c_p 29.15 J/(mol·K), 0.04063
+    mol/L, speed of sound 353 m/s. The exponent follows as density x speed² / pressure = 1.3997.'
+  inputs:
+    pressure: 0 bar
+    gas_temperature: 300 K
+  expect:
+    no_warnings: true
+    results:
+      exponent:
+        value: 1.39973378
+        unit: '1'
+        rel_tol: 0.006
+      heat_capacity_volume:
+        value: 20.8
+        unit: J/(mol*K)
+        rel_tol: 0.002
+      heat_capacity_pressure:
+        value: 29.15
+        unit: J/(mol*K)
+        rel_tol: 0.003
+- id: F-6002-V1
+  title: From 315 to 200 bar at 50 °C
+  kind: hand_calculation
+  source: 'The gas was followed in small steps without heat exchange, with the heat capacity from numerical derivatives
+    of the gas equation: it ends at 10.6450 °C, mean exponent 2.106264. A step of ±0.05 % around the start gives 2.23499.'
+  inputs:
+    pressure: 315 bar
+    gas_temperature: 50 degC
+    end_pressure: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      mean_exponent:
+        value: 2.10626439
+        unit: '1'
+        rel_tol: 2.0e-05
+      end_temperature:
+        value: 10.6449562
+        unit: degC
+        rel_tol: 0.0003
+      exponent:
+        value: 2.23499272
+        unit: '1'
+        rel_tol: 0.0001
+      compressibility:
+        value: 1.16004264
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6002-V2
+  title: Compressed from 100 to 250 bar
+  kind: hand_calculation
+  source: 'The gas was followed in small steps without heat exchange, with the heat capacity from numerical derivatives
+    of the gas equation: it ends at 110.1176 °C, mean exponent 1.731937. A step of ±0.05 % around the start gives 1.61441.'
+  inputs:
+    pressure: 100 bar
+    gas_temperature: 20 degC
+    end_pressure: 250 bar
+  expect:
+    no_warnings: true
+    results:
+      mean_exponent:
+        value: 1.73193725
+        unit: '1'
+        rel_tol: 2.0e-05
+      end_temperature:
+        value: 110.117553
+        unit: degC
+        rel_tol: 0.0003
+      exponent:
+        value: 1.61441272
+        unit: '1'
+        rel_tol: 0.0001
+      compressibility:
+        value: 0.999501113
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6002-B1
+  title: Gas at the pressure of the atmosphere
+  kind: boundary
+  source: 'Without gauge pressure nitrogen is nearly ideal: 7/5 for both exponents.'
+  inputs:
+    pressure: 0 bar
+  expect:
+    results:
+      exponent:
+        value: 1.4
+        unit: '1'
+        rel_tol: 0.003
+      heat_capacity_ratio:
+        value: 1.4
+        unit: '1'
+        rel_tol: 0.004
+      compressibility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.001
+- id: F-6002-R1
+  title: Same pressure at both ends
+  kind: reject
+  source: Without a change there is no mean exponent.
+  inputs:
+    pressure: 200 bar
+    end_pressure: 200 bar
+  expect_error: out_of_scope

@@ -1,0 +1,180 @@
+calculation: mechanical/F-4411
+cases:
+- id: F-4411-V1
+  title: 20 % overlap, 1 m/s²
+  kind: hand_calculation
+  source: The jump is 2 V; behind it 8 V give 600 mm/s, so 300 mm/s take 2 + 4 = 6 V. 1000 mm/s² mean 13.3333 V/s and 8/13.3333
+    = 0.6 s from 0 to full. 0.3 s and 300·0.3/2 = 45 mm to reach the speed.
+  inputs:
+    speed: 300 mm/s
+    full_speed: 600 mm/s
+    overlap: 0.2
+    acceleration: 1 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      signal:
+        value: 6.0
+        unit: V
+        rel_tol: 1.0e-06
+      dead_band_signal:
+        value: 2.0
+        unit: V
+        rel_tol: 1.0e-06
+      ramp_setting:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+      time_to_speed:
+        value: 0.3
+        unit: s
+        rel_tol: 1.0e-06
+      distance_to_speed:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_time:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-09
+      total_time:
+        value: 0.3
+        unit: s
+        rel_tol: 1.0e-06
+      speed_per_volt:
+        value: 75.0
+        unit: mm/(s*V)
+        rel_tol: 1.0e-06
+- id: F-4411-V2
+  title: The same valve without the jump
+  kind: hand_calculation
+  source: '10 V in 0.75 s are 13.3333 V/s: 0.15 s pass in the dead band, then 0.3 s on the ramp at 1 m/s².'
+  inputs:
+    speed: 300 mm/s
+    full_speed: 600 mm/s
+    overlap: 0.2
+    ramp_time: 0.75 s
+    dead_band_compensated: 'no'
+  expect:
+    no_warnings: true
+    results:
+      signal:
+        value: 6.0
+        unit: V
+        rel_tol: 1.0e-06
+      acceleration_used:
+        value: 1.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      dead_time:
+        value: 0.15
+        unit: s
+        rel_tol: 1.0e-06
+      total_time:
+        value: 0.45
+        unit: s
+        rel_tol: 1.0e-06
+      distance_to_speed:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ramp_setting:
+        value: 0.75
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-4411-V3
+  title: Ramp of 0.5 s with the jump and 24 V
+  kind: hand_calculation
+  source: The jump of 10 % is 2.4 V; the other 21.6 V in 0.5 s are 43.2 V/s. 400 mm/s of 500 are reached at 2.4 + 17.28
+    = 19.68 V after 0.4 s, 1 m/s², 80 mm.
+  inputs:
+    speed: 400 mm/s
+    full_speed: 500 mm/s
+    overlap: 0.1
+    ramp_time: 0.5 s
+    full_signal: 24 V
+  expect:
+    no_warnings: true
+    results:
+      signal:
+        value: 19.68
+        unit: V
+        rel_tol: 1.0e-06
+      dead_band_signal:
+        value: 2.4
+        unit: V
+        rel_tol: 1.0e-06
+      acceleration_used:
+        value: 1.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      time_to_speed:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+      distance_to_speed:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4411-B1
+  title: Valve without overlap at full speed
+  kind: boundary
+  source: No jump, and full speed takes the full signal.
+  inputs:
+    speed: 600 mm/s
+    full_speed: 600 mm/s
+    overlap: 0
+    ramp_time: 1 s
+    dead_band_compensated: 'no'
+  expect:
+    results:
+      signal:
+        value: 10.0
+        unit: V
+        rel_tol: 1.0e-06
+      dead_band_signal:
+        value: 0.0
+        unit: V
+        abs_tol: 1.0e-09
+      dead_time:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-09
+      total_time:
+        value: 1.0
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration_used:
+        value: 0.6
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: F-4411-R1
+  title: Faster than the valve allows
+  kind: reject
+  source: The valve is fully open at 600 mm/s.
+  inputs:
+    speed: 700 mm/s
+    full_speed: 600 mm/s
+    overlap: 0.2
+    acceleration: 1 m/s**2
+  expect_error: out_of_scope
+- id: F-4411-R2
+  title: Neither ramp nor acceleration
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    speed: 300 mm/s
+    full_speed: 600 mm/s
+    overlap: 0.2
+  expect_error: missing_input
+- id: F-4411-R3
+  title: Both ramp and acceleration
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    speed: 300 mm/s
+    full_speed: 600 mm/s
+    overlap: 0.2
+    ramp_time: 1 s
+    acceleration: 1 m/s**2
+  expect_error: invalid_value

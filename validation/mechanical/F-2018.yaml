@@ -1,0 +1,129 @@
+calculation: mechanical/F-2018
+cases:
+- id: F-2018-V1
+  title: Pump of 71 cm³, drain line of 16 mm
+  kind: hand_calculation
+  source: '6 % of 106.5 L/min leak: 6.39000 L/min or 2662.5000 W. The drain line is laminar (Re 184.24) and takes 0.0794929
+    bar.'
+  inputs:
+    displacement: 71 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 250 bar
+    volumetric_efficiency: 0.94
+    length: 3 m
+    machine: pump
+    bore: 16 mm
+    kinematic_viscosity: 46 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      leakage_flow:
+        value: 6.39
+        unit: L/min
+        rel_tol: 1.0e-06
+      case_drain_flow:
+        value: 6.39
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_heat:
+        value: 2662.5
+        unit: W
+        rel_tol: 1.0e-06
+      drain_line_loss:
+        value: 0.0794928583
+        unit: bar
+        rel_tol: 1.0e-06
+      case_pressure:
+        value: 0.0794928583
+        unit: bar
+        rel_tol: 1.0e-06
+      leakage_temperature_rise:
+        value: 15.2849107
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: F-2018-V2
+  title: Cold motor, drain line of 8 mm
+  kind: hand_calculation
+  source: 'A motor takes in 1/0.94 of its ideal flow: 6.797872 L/min leak. At 300 mm²/s the line takes 8.824369 bar, more
+    than 3 bar.'
+  inputs:
+    displacement: 71 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 250 bar
+    volumetric_efficiency: 0.94
+    length: 3 m
+    machine: motor
+    bore: 8 mm
+    kinematic_viscosity: 300 mm**2/s
+  expect:
+    warnings:
+    - case_pressure_too_high
+    results:
+      leakage_flow:
+        value: 6.79787234
+        unit: L/min
+        rel_tol: 1.0e-06
+      case_pressure:
+        value: 8.8243691
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_limit:
+        value: 2.94145637
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2018-V3
+  title: Flushed case, half of the leakage inside
+  kind: hand_calculation
+  source: 'Half of the leakage goes back to the suction side: 3.195000 L/min plus 8 L/min of flushing.'
+  inputs:
+    displacement: 71 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 250 bar
+    volumetric_efficiency: 0.94
+    machine: pump
+    case_share: 0.5
+    flushing_flow: 8 L/min
+  expect:
+    no_warnings: true
+    results:
+      case_drain_flow:
+        value: 11.195
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_heat:
+        value: 1331.25
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2018-B1
+  title: Machine without leakage
+  kind: boundary
+  source: At an efficiency of 1 nothing leaves the case.
+  inputs:
+    displacement: 71 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 250 bar
+    volumetric_efficiency: 1
+    length: 3 m
+    machine: pump
+  expect:
+    results:
+      case_drain_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      leakage_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-2018-R1
+  title: Efficiency above 1
+  kind: reject
+  source: No pump delivers more than its displacement.
+  inputs:
+    displacement: 71 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 250 bar
+    volumetric_efficiency: 1.02
+    length: 3 m
+    machine: pump
+  expect_error: out_of_scope

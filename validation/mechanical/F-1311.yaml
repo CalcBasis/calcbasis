@@ -1,0 +1,131 @@
+calculation: mechanical/F-1311
+cases:
+- id: F-1311-P1
+  title: Constant of ISO 23309
+  kind: published
+  source: 'ISO 23309:2020, free sample: Re = 21220·q/(ν·d). 1 L/min through 1 mm at 21 220 mm²/s has Re = 1; scaled to 25
+    mm and 20 mm²/s, Re = 4000 takes 4000·25·20/21220 = 94.251 L/min.'
+  inputs:
+    bore: 25 mm
+    kinematic_viscosity: 20 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      flushing_flow:
+        value: 94.2507069
+        unit: L/min
+        rel_tol: 0.0001
+      reynolds:
+        value: 4000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1311-V1
+  title: 38 mm return line, 100 L/min in service
+  kind: hand_calculation
+  source: Turbulence takes 107.44247 L/min, 1.5 times the service flow 150 L/min. Then v = 2.204362 m/s, Re = 5584.384,
+    and 40 m of pipe take 0.813345 bar. In service Re = 1213.997. A pump of 90 L/min needs oil thinner than 12.56486 mm²/s.
+  inputs:
+    bore: 38 mm
+    kinematic_viscosity: 15 mm**2/s
+    service_flow: 100 L/min
+    service_viscosity: 46 mm**2/s
+    length: 40 m
+    available_flow: 90 L/min
+    oil_temperature: 50 degC
+  expect:
+    warnings:
+    - flushing_pump_too_small
+    results:
+      flushing_flow:
+        value: 150.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_by_reynolds:
+        value: 107.442469
+        unit: L/min
+        rel_tol: 1.0e-06
+      velocity:
+        value: 2.20436209
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 5584.38397
+        unit: '1'
+        rel_tol: 1.0e-06
+      service_reynolds:
+        value: 1213.99651
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_drop:
+        value: 0.813344969
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 0.203336242
+        unit: kW
+        rel_tol: 1.0e-06
+      reached_reynolds:
+        value: 3350.63038
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_viscosity:
+        value: 12.5648639
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1311-V2
+  title: Line that is turbulent in service
+  kind: hand_calculation
+  source: 'In service Re = 21220.66·200/(20·20) = 10610.330, so flushing oil of 40 mm²/s needs the same number: 400.0000
+    L/min, more than 1.5·200.'
+  inputs:
+    bore: 20 mm
+    kinematic_viscosity: 40 mm**2/s
+    service_flow: 200 L/min
+    service_viscosity: 20 mm**2/s
+    oil_temperature: 30 degC
+  expect:
+    warnings:
+    - oil_too_cold
+    results:
+      flushing_flow:
+        value: 400.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      service_reynolds:
+        value: 10610.3295
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 10610.3295
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1311-B1
+  title: Both demands equal
+  kind: boundary
+  source: With a service flow of exactly 1/1.5 of the turbulent flow both rules give the same.
+  inputs:
+    bore: 30 mm
+    kinematic_viscosity: 15 mm**2/s
+    service_flow: 56.548667764616 L/min
+  expect:
+    results:
+      flushing_flow:
+        value: 84.8230016
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_by_reynolds:
+        value: 84.8230016
+        unit: L/min
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 4000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1311-R1
+  title: No bore
+  kind: reject
+  source: A pipe needs a bore.
+  inputs:
+    bore: 0 mm
+    kinematic_viscosity: 15 mm**2/s
+  expect_error: out_of_scope
