@@ -1,0 +1,358 @@
+calculation: mechanical/M-5204
+cases:
+- id: M-5204-V1
+  title: Wire 2 mm, coil 16 mm
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    coil_diameter:
+      value: 16.0
+      unit: mm
+    lowest_force:
+      value: 20.0
+      unit: N
+    highest_force:
+      value: 50.0
+      unit: N
+    transition_radius:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 900.0
+      unit: MPa
+    shear_endurance:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    bending_endurance:
+      value: 550.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      body_safety:
+        value: 2.15416556
+        unit: '1'
+        rel_tol: 1.0e-06
+      body_amplitude:
+        value: 90.4523014
+        unit: MPa
+        rel_tol: 1.0e-06
+      body_mean_stress:
+        value: 211.05537
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_safety:
+        value: 1.76479177
+        unit: '1'
+        rel_tol: 1.0e-06
+      transition_amplitude:
+        value: 107.238601
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_mean_stress:
+        value: 250.223402
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_safety:
+        value: 2.07267922
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_amplitude:
+        value: 173.248838
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_mean_stress:
+        value: 404.247289
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_safety:
+        value: 1.76479177
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_highest_force:
+        value: 72.9437531
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5204-V2
+  title: Smaller hook, test with mean stress
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    coil_diameter:
+      value: 24.0
+      unit: mm
+    lowest_force:
+      value: 50.0
+      unit: N
+    highest_force:
+      value: 140.0
+      unit: N
+    hook_radius:
+      value: 8.0
+      unit: mm
+    transition_radius:
+      value: 5.0
+      unit: mm
+    shear_endurance_mean:
+      value: 350.0
+      unit: MPa
+    bending_endurance_mean:
+      value: 500.0
+      unit: MPa
+    safety_factor: 1.1
+    shear_strength:
+      value: 850.0
+      unit: MPa
+    shear_endurance:
+      value: 220.0
+      unit: MPa
+    tensile_strength:
+      value: 1600.0
+      unit: MPa
+    bending_endurance:
+      value: 380.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      body_safety:
+        value: 1.81402296
+        unit: '1'
+        rel_tol: 1.0e-06
+      body_amplitude:
+        value: 120.603069
+        unit: MPa
+        rel_tol: 1.0e-06
+      body_mean_stress:
+        value: 254.606478
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_safety:
+        value: 1.35367968
+        unit: '1'
+        rel_tol: 1.0e-06
+      transition_amplitude:
+        value: 153.392625
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_mean_stress:
+        value: 323.828874
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_safety:
+        value: 2.21657545
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_amplitude:
+        value: 164.20211
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_mean_stress:
+        value: 346.648898
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_safety:
+        value: 1.35367968
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_highest_force:
+        value: 160.75561
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5204-W1
+  title: Hook breaks first
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    coil_diameter:
+      value: 16.0
+      unit: mm
+    lowest_force:
+      value: 20.0
+      unit: N
+    highest_force:
+      value: 90.0
+      unit: N
+    transition_radius:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 900.0
+      unit: MPa
+    shear_endurance:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    bending_endurance:
+      value: 550.0
+      unit: MPa
+  expect:
+    warnings:
+    - fatigue
+    results:
+      body_safety:
+        value: 0.923213813
+        unit: '1'
+        rel_tol: 1.0e-06
+      body_amplitude:
+        value: 211.05537
+        unit: MPa
+        rel_tol: 1.0e-06
+      body_mean_stress:
+        value: 331.658439
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_safety:
+        value: 0.75633933
+        unit: '1'
+        rel_tol: 1.0e-06
+      transition_amplitude:
+        value: 250.223402
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_mean_stress:
+        value: 393.208202
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_safety:
+        value: 0.888291095
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_amplitude:
+        value: 404.247289
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_mean_stress:
+        value: 635.245741
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_safety:
+        value: 0.75633933
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_highest_force:
+        value: 72.9437531
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5204-B1
+  title: From zero force
+  kind: boundary
+  source: 'With no lowest force the safety of the stroke is that of the load: twice the force, half the safety.'
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    coil_diameter:
+      value: 16.0
+      unit: mm
+    lowest_force:
+      value: 0.0
+      unit: N
+    highest_force:
+      value: 30.0
+      unit: N
+    transition_radius:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 900.0
+      unit: MPa
+    shear_endurance:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    bending_endurance:
+      value: 550.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 2.0981251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5204-R1
+  title: Forces exchanged
+  kind: reject
+  source: The highest force is not above the lowest.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    coil_diameter:
+      value: 16.0
+      unit: mm
+    lowest_force:
+      value: 50.0
+      unit: N
+    highest_force:
+      value: 20.0
+      unit: N
+    transition_radius:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 900.0
+      unit: MPa
+    shear_endurance:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    bending_endurance:
+      value: 550.0
+      unit: MPa
+  expect_error: invalid_value
+- id: M-5204-R2
+  title: Preload breaks the wire
+  kind: reject
+  source: The lowest force alone is above the strength.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    coil_diameter:
+      value: 16.0
+      unit: mm
+    lowest_force:
+      value: 300.0
+      unit: N
+    highest_force:
+      value: 320.0
+      unit: N
+    transition_radius:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 900.0
+      unit: MPa
+    shear_endurance:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    bending_endurance:
+      value: 550.0
+      unit: MPa
+  expect_error: out_of_scope

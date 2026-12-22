@@ -1,0 +1,334 @@
+calculation: mechanical/M-3307
+cases:
+- id: M-3307-V1
+  title: Bearing with 80 mm shaft
+  kind: cross_check
+  source: Speed at which mechanical/M-3301 gives the limit film, by bisection.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    viscosity:
+      value: 20.0
+      unit: mPa*s
+    roughness_shaft:
+      value: 0.4
+      unit: um
+    roughness_bearing:
+      value: 0.8
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      transition_speed:
+        value: 58.4936261
+        unit: rpm
+        rel_tol: 1.0e-05
+      limit_film_result:
+        value: 2.68328157
+        unit: um
+        rel_tol: 1.0e-06
+      transition_eccentricity:
+        value: 0.95527864
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_speed:
+        value: 0.245017528
+        unit: m/s
+        rel_tol: 1.0e-05
+      mean_pressure:
+        value: 1.04166667
+        unit: MPa
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 17.0958798
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_at_transition:
+        value: 85.4793989
+        unit: kN
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 21.3698004
+        unit: um
+        rel_tol: 1.0e-05
+- id: M-3307-V2
+  title: Slow large bearing, limit film given
+  kind: cross_check
+  source: Speed at which mechanical/M-3301 gives the limit film, by bisection.
+  inputs:
+    load:
+      value: 150.0
+      unit: kN
+    diameter:
+      value: 300.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    radial_clearance:
+      value: 200.0
+      unit: um
+    viscosity:
+      value: 150.0
+      unit: mPa*s
+    limit_film:
+      value: 15.0
+      unit: um
+    speed:
+      value: 100.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      transition_speed:
+        value: 20.8853158
+        unit: rpm
+        rel_tol: 1.0e-05
+      limit_film_result:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      transition_eccentricity:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_speed:
+        value: 0.328065773
+        unit: m/s
+        rel_tol: 1.0e-05
+      mean_pressure:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 4.78805306
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_at_transition:
+        value: 718.207959
+        unit: kN
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 49.2767683
+        unit: um
+        rel_tol: 1.0e-05
+- id: M-3307-V3
+  title: Slanted shaft
+  kind: cross_check
+  source: Speed at which mechanical/M-3301 gives the limit film, by bisection.
+  inputs:
+    load:
+      value: 3.0
+      unit: kN
+    diameter:
+      value: 50.0
+      unit: mm
+    width:
+      value: 40.0
+      unit: mm
+    radial_clearance:
+      value: 30.0
+      unit: um
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    roughness_shaft:
+      value: 0.3
+      unit: um
+    roughness_bearing:
+      value: 0.5
+      unit: um
+    film_ratio: 2.0
+    shaft_sag:
+      value: 3.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      transition_speed:
+        value: 141.976879
+        unit: rpm
+        rel_tol: 1.0e-05
+      limit_film_result:
+        value: 4.16619038
+        unit: um
+        rel_tol: 1.0e-06
+      transition_eccentricity:
+        value: 0.861126987
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_speed:
+        value: 0.371694599
+        unit: m/s
+        rel_tol: 1.0e-05
+      mean_pressure:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3307-B1
+  title: Half the viscosity, twice the speed
+  kind: boundary
+  source: Speed and viscosity only count as a product.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    viscosity:
+      value: 10.0
+      unit: mPa*s
+    limit_film:
+      value: 5.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      transition_speed:
+        value: 249.811443
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3307-W1
+  title: Working speed just above
+  kind: cross_check
+  source: Speed at which mechanical/M-3301 gives the limit film, by bisection.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    viscosity:
+      value: 20.0
+      unit: mPa*s
+    limit_film:
+      value: 5.0
+      unit: um
+    speed:
+      value: 149.886866018
+      unit: rpm
+  expect:
+    warnings:
+    - close_to_transition
+    results:
+      speed_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_at_transition:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3307-W2
+  title: Working speed too low
+  kind: cross_check
+  source: Speed at which mechanical/M-3301 gives the limit film, by bisection.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    viscosity:
+      value: 20.0
+      unit: mPa*s
+    limit_film:
+      value: 5.0
+      unit: um
+    speed:
+      value: 62.4528608407
+      unit: rpm
+  expect:
+    warnings:
+    - mixed_friction
+    results:
+      speed_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_at_transition:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3307-R1
+  title: Only one roughness
+  kind: reject
+  source: Both surfaces count.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    viscosity:
+      value: 20.0
+      unit: mPa*s
+    roughness_shaft:
+      value: 0.4
+      unit: um
+  expect_error: missing_input
+- id: M-3307-R2
+  title: Limit film thicker than the clearance
+  kind: reject
+  source: The shaft would have no room.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 20.0
+      unit: um
+    viscosity:
+      value: 20.0
+      unit: mPa*s
+    limit_film:
+      value: 25.0
+      unit: um
+  expect_error: out_of_scope

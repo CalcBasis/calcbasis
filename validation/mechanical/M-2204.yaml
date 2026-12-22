@@ -1,0 +1,326 @@
+calculation: mechanical/M-2204
+cases:
+- id: M-2204-P1
+  title: Shaft of 100 mm in the table
+  kind: published
+  source: 'ISO 3117:1977, table: t = 9, b = 28.6, t_2 = 9.3, b_2 = 29.0 mm.'
+  inputs:
+    shaft_diameter:
+      value: 100.0
+      unit: mm
+    key_height:
+      value: 9.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      key_width:
+        value: 28.6
+        unit: mm
+        rel_tol: 0.002
+      shaft_depth:
+        value: 9.3
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 29.0
+        unit: mm
+        rel_tol: 0.002
+- id: M-2204-P2
+  title: Shaft of 120 mm in the table
+  kind: published
+  source: 'ISO 3117:1977, table: t = 10, b = 33.2, t_2 = 10.3, b_2 = 33.6 mm.'
+  inputs:
+    shaft_diameter:
+      value: 120.0
+      unit: mm
+    key_height:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      key_width:
+        value: 33.2
+        unit: mm
+        rel_tol: 0.002
+      shaft_depth:
+        value: 10.3
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 33.6
+        unit: mm
+        rel_tol: 0.002
+- id: M-2204-V1
+  title: Hub of a rolling mill drive
+  kind: hand_calculation
+  source: Widths from the half chord of the shaft circle at the depth t; pressure from equilibrium by hand.
+  inputs:
+    shaft_diameter:
+      value: 100.0
+      unit: mm
+    key_height:
+      value: 9.0
+      unit: mm
+    hub_length:
+      value: 150.0
+      unit: mm
+    torque:
+      value: 5000.0
+      unit: N*m
+    chamfer:
+      value: 0.7
+      unit: mm
+    allowable_pressure:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      key_height_result:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_width:
+        value: 28.618176
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_depth:
+        value: 9.3
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 29.0432436
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_low:
+        value: 165.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_high:
+        value: 172.5
+        unit: mm
+        rel_tol: 1.0e-06
+      key_force:
+        value: 109.89011
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure:
+        value: 88.2651485
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.882651485
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 5664.75
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2204-V2
+  title: Severe shocks
+  kind: hand_calculation
+  source: Widths from the half chord of the shaft circle at the depth t; pressure from equilibrium by hand.
+  inputs:
+    shaft_diameter:
+      value: 250.0
+      unit: mm
+    proportion: severe_shocks
+    hub_length:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      key_height_result:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_width:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_depth:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 75.5303912
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_low:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_high:
+        value: 345.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2204-V3
+  title: Very large shaft
+  kind: hand_calculation
+  source: Widths from the half chord of the shaft circle at the depth t; pressure from equilibrium by hand.
+  inputs:
+    shaft_diameter:
+      value: 800.0
+      unit: mm
+    proportion: large_shaft
+  expect:
+    no_warnings: true
+    results:
+      key_height_result:
+        value: 54.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_width:
+        value: 200.708744
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_depth:
+        value: 54.5
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 201.568227
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2204-B1
+  title: Just above the table
+  kind: boundary
+  source: 0.068·640 = 43.52, rounded down to 43 mm.
+  inputs:
+    shaft_diameter:
+      value: 640.0
+      unit: mm
+    proportion: large_shaft
+  expect:
+    no_warnings: true
+    results:
+      key_height_result:
+        value: 43.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_width:
+        value: 160.221721
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_depth:
+        value: 43.4
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 160.91128
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2204-W1
+  title: Hub too short
+  kind: hand_calculation
+  source: Widths from the half chord of the shaft circle at the depth t; pressure from equilibrium by hand.
+  inputs:
+    shaft_diameter:
+      value: 100.0
+      unit: mm
+    key_height:
+      value: 9.0
+      unit: mm
+    hub_length:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 9000.0
+      unit: N*m
+    chamfer:
+      value: 0.7
+      unit: mm
+    allowable_pressure:
+      value: 100.0
+      unit: MPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      key_height_result:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_width:
+        value: 28.618176
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_depth:
+        value: 9.3
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_width:
+        value: 29.0432436
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_low:
+        value: 66.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_length_high:
+        value: 69.0
+        unit: mm
+        rel_tol: 1.0e-06
+      key_force:
+        value: 197.802198
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure:
+        value: 397.193168
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.97193168
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 2265.9
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2204-R1
+  title: Height missing
+  kind: reject
+  source: Up to 630 mm the table is needed.
+  inputs:
+    shaft_diameter:
+      value: 100.0
+      unit: mm
+  expect_error: missing_input
+- id: M-2204-R2
+  title: Rule for large shafts on a small one
+  kind: reject
+  source: The rule starts at 630 mm.
+  inputs:
+    shaft_diameter:
+      value: 300.0
+      unit: mm
+    proportion: large_shaft
+  expect_error: out_of_scope
+- id: M-2204-R3
+  title: Height and rule
+  kind: reject
+  source: The rule gives the height.
+  inputs:
+    shaft_diameter:
+      value: 300.0
+      unit: mm
+    key_height:
+      value: 20.0
+      unit: mm
+    proportion: severe_shocks
+  expect_error: conflicting_inputs
+- id: M-2204-R4
+  title: Key far too high
+  kind: reject
+  source: Height of a third of the shaft.
+  inputs:
+    shaft_diameter:
+      value: 90.0
+      unit: mm
+    key_height:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value

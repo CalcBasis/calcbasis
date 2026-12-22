@@ -1,0 +1,410 @@
+calculation: mechanical/M-2402
+cases:
+- id: M-2402-V1
+  title: Gear on a solid shaft
+  kind: hand_calculation
+  source: Boundary conditions of the two rings solved as linear equations (Lamé constants); stresses taken from
+    that solution.
+  inputs:
+    joint_diameter:
+      value: 60.0
+      unit: mm
+    hub_diameter:
+      value: 100.0
+      unit: mm
+    joint_length:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 1200.0
+      unit: N*m
+    friction_coefficient: 0.12
+    slip_safety: 1.5
+    shaft_roughness:
+      value: 6.3
+      unit: um
+    hub_roughness:
+      value: 10.0
+      unit: um
+    hub_yield_strength:
+      value: 400.0
+      unit: MPa
+    shaft_yield_strength:
+      value: 500.0
+      unit: MPa
+    yield_safety: 1.2
+    hole_tolerance:
+      value: 30.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      required_pressure:
+        value: 44.2097064
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_interference:
+        value: 40.2394172
+        unit: um
+        rel_tol: 1.0e-06
+      flattening_loss:
+        value: 13.04
+        unit: um
+        rel_tol: 1.0e-06
+      min_interference:
+        value: 53.2794172
+        unit: um
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 120.590835
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 122.801076
+        unit: um
+        rel_tol: 1.0e-06
+      interference_range:
+        value: 69.5216584
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_lower_deviation:
+        value: 83.2794172
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_upper_deviation:
+        value: 122.801076
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_tolerance:
+        value: 39.5216584
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2402-V2
+  title: Bronze rim on a hollow shaft, torque and axial force
+  kind: hand_calculation
+  source: Boundary conditions of the two rings solved as linear equations (Lamé constants); stresses taken from
+    that solution.
+  inputs:
+    joint_diameter:
+      value: 80.0
+      unit: mm
+    hub_diameter:
+      value: 110.0
+      unit: mm
+    shaft_bore:
+      value: 40.0
+      unit: mm
+    joint_length:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 500.0
+      unit: N*m
+    axial_load:
+      value: 8.0
+      unit: kN
+    friction_coefficient: 0.1
+    shaft_roughness:
+      value: 4.0
+      unit: um
+    hub_roughness:
+      value: 6.3
+      unit: um
+    flattening_factor: 0.4
+    extra_loss:
+      value: 5.0
+      unit: um
+    hub_yield_strength:
+      value: 180.0
+      unit: MPa
+    shaft_yield_strength:
+      value: 350.0
+      unit: MPa
+    hub_modulus:
+      value: 110000.0
+      unit: MPa
+    hub_poisson_ratio: 0.34
+  expect:
+    no_warnings: true
+    results:
+      required_pressure:
+        value: 11.809951
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_interference:
+        value: 37.0651016
+        unit: um
+        rel_tol: 1.0e-06
+      flattening_loss:
+        value: 9.12
+        unit: um
+        rel_tol: 1.0e-06
+      min_interference:
+        value: 46.1851016
+        unit: um
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 14.8408221
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 46.8210129
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 156.066046
+        unit: um
+        rel_tol: 1.0e-06
+      interference_range:
+        value: 109.880945
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2402-V3
+  title: Without strengths
+  kind: hand_calculation
+  source: Boundary conditions of the two rings solved as linear equations (Lamé constants); stresses taken from
+    that solution.
+  inputs:
+    joint_diameter:
+      value: 30.0
+      unit: mm
+    hub_diameter:
+      value: 50.0
+      unit: mm
+    joint_length:
+      value: 25.0
+      unit: mm
+    axial_load:
+      value: 10.0
+      unit: kN
+    friction_coefficient: 0.08
+    hole_tolerance:
+      value: 21.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      required_pressure:
+        value: 53.0516477
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_interference:
+        value: 24.1436503
+        unit: um
+        rel_tol: 1.0e-06
+      flattening_loss:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      min_interference:
+        value: 24.1436503
+        unit: um
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_lower_deviation:
+        value: 45.1436503
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2402-B1
+  title: Interference check with the pressure formula
+  kind: boundary
+  source: 'Smooth surfaces: the whole interference makes pressure.'
+  inputs:
+    joint_diameter:
+      value: 50.0
+      unit: mm
+    hub_diameter:
+      value: 100.0
+      unit: mm
+    joint_length:
+      value: 31.4159265359
+      unit: mm
+    torque:
+      value: 123.370055014
+      unit: N*m
+    friction_coefficient: 0.1
+  expect:
+    no_warnings: true
+    results:
+      flattening_loss:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      required_pressure:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2402-W1
+  title: Hub too weak
+  kind: hand_calculation
+  source: Boundary conditions of the two rings solved as linear equations (Lamé constants); stresses taken from
+    that solution.
+  inputs:
+    joint_diameter:
+      value: 40.0
+      unit: mm
+    hub_diameter:
+      value: 50.0
+      unit: mm
+    joint_length:
+      value: 20.0
+      unit: mm
+    torque:
+      value: 600.0
+      unit: N*m
+    friction_coefficient: 0.1
+    hub_yield_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_elastic_fit
+    results:
+      required_pressure:
+        value: 119.366207
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_interference:
+        value: 128.766135
+        unit: um
+        rel_tol: 1.0e-06
+      flattening_loss:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      min_interference:
+        value: 128.766135
+        unit: um
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 38.992473
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 42.0630777
+        unit: um
+        rel_tol: 1.0e-06
+      interference_range:
+        value: -86.7030575
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2402-W2
+  title: Hole tolerance too wide
+  kind: hand_calculation
+  source: Boundary conditions of the two rings solved as linear equations (Lamé constants); stresses taken from
+    that solution.
+  inputs:
+    joint_diameter:
+      value: 60.0
+      unit: mm
+    hub_diameter:
+      value: 100.0
+      unit: mm
+    joint_length:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 1200.0
+      unit: N*m
+    friction_coefficient: 0.12
+    slip_safety: 1.5
+    hub_yield_strength:
+      value: 300.0
+      unit: MPa
+    hole_tolerance:
+      value: 150.0
+      unit: um
+  expect:
+    warnings:
+    - hole_tolerance_too_wide
+    results:
+      required_pressure:
+        value: 44.2097064
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_interference:
+        value: 40.2394172
+        unit: um
+        rel_tol: 1.0e-06
+      flattening_loss:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      min_interference:
+        value: 40.2394172
+        unit: um
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 108.531752
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 98.7849681
+        unit: um
+        rel_tol: 1.0e-06
+      interference_range:
+        value: 58.5455508
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_lower_deviation:
+        value: 190.239417
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_upper_deviation:
+        value: 98.7849681
+        unit: um
+        rel_tol: 1.0e-06
+      shaft_tolerance:
+        value: -91.4544492
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2402-R1
+  title: No load
+  kind: reject
+  source: Without a load there is no required interference.
+  inputs:
+    joint_diameter:
+      value: 60.0
+      unit: mm
+    hub_diameter:
+      value: 100.0
+      unit: mm
+    joint_length:
+      value: 60.0
+      unit: mm
+    friction_coefficient: 0.12
+  expect_error: missing_input
+- id: M-2402-R2
+  title: Hub smaller than the joint
+  kind: reject
+  source: The diameters must rise outwards.
+  inputs:
+    joint_diameter:
+      value: 60.0
+      unit: mm
+    hub_diameter:
+      value: 55.0
+      unit: mm
+    joint_length:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 10.0
+      unit: N*m
+    friction_coefficient: 0.12
+  expect_error: out_of_scope

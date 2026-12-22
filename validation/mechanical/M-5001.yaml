@@ -1,0 +1,227 @@
+calculation: mechanical/M-5001
+cases:
+- id: M-5001-V1
+  title: SH wire of 4 mm with its stress
+  kind: hand_calculation
+  source: Equations of the notes to the table, worked with natural logarithms.
+  inputs:
+    wire_diameter:
+      value: 4.0
+      unit: mm
+    grade: SH
+    shear_stress:
+      value: 700.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1736.31081
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 1928.14601
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_range:
+        value: 191.835201
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_share:
+        value: 0.403153627
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5001-V2
+  title: SL wire of 2.5 mm
+  kind: hand_calculation
+  source: Equations of the notes to the table, worked with natural logarithms.
+  inputs:
+    wire_diameter:
+      value: 2.5
+      unit: mm
+    grade: SL
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1457.35959
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 1671.54499
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_range:
+        value: 214.185399
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5001-V3
+  title: DM wire of 0.5 mm
+  kind: hand_calculation
+  source: Equations of the notes to the table, worked with natural logarithms.
+  inputs:
+    wire_diameter:
+      value: 0.5
+      unit: mm
+    grade: DM
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 2202.7622
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 2466.8446
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_range:
+        value: 264.0824
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5001-P-SL2
+  title: 'Printed table: SL, 2 mm'
+  kind: published
+  source: 'IS 4454 (Part 1):2001, table of mechanical properties, SL, 2 mm: 1520 to 1750 MPa.'
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    grade: SL
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1520.0
+        unit: MPa
+        rel_tol: 0.01
+      largest_strength:
+        value: 1750.0
+        unit: MPa
+        rel_tol: 0.01
+- id: M-5001-P-SM4
+  title: 'Printed table: SM, 4 mm'
+  kind: published
+  source: 'IS 4454 (Part 1):2001, table of mechanical properties, SM, 4 mm: 1530 to 1730 MPa.'
+  inputs:
+    wire_diameter:
+      value: 4.0
+      unit: mm
+    grade: SM
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1530.0
+        unit: MPa
+        rel_tol: 0.01
+      largest_strength:
+        value: 1730.0
+        unit: MPa
+        rel_tol: 0.01
+- id: M-5001-P-DH0p5
+  title: 'Printed table: DH, 0.5 mm'
+  kind: published
+  source: 'IS 4454 (Part 1):2001, table of mechanical properties, DH, 0.5 mm: 2480 to 2740 MPa.'
+  inputs:
+    wire_diameter:
+      value: 0.5
+      unit: mm
+    grade: DH
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 2480.0
+        unit: MPa
+        rel_tol: 0.01
+      largest_strength:
+        value: 2740.0
+        unit: MPa
+        rel_tol: 0.01
+- id: M-5001-P-DH10
+  title: 'Printed table: DH, 10 mm'
+  kind: published
+  source: 'IS 4454 (Part 1):2001, table of mechanical properties, DH, 10 mm: 1410 to 1570 MPa.'
+  inputs:
+    wire_diameter:
+      value: 10.0
+      unit: mm
+    grade: DH
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1410.0
+        unit: MPa
+        rel_tol: 0.01
+      largest_strength:
+        value: 1570.0
+        unit: MPa
+        rel_tol: 0.01
+- id: M-5001-B1
+  title: Wire of 1 mm
+  kind: boundary
+  source: 'The logarithm is zero: the constants themselves.'
+  inputs:
+    wire_diameter:
+      value: 1.0
+      unit: mm
+    grade: SL
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 1720.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 1970.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_range:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5001-W1
+  title: High shear stress
+  kind: hand_calculation
+  source: Equations of the notes to the table, worked with natural logarithms.
+  inputs:
+    wire_diameter:
+      value: 6.0
+      unit: mm
+    grade: SM
+    shear_stress:
+      value: 900.0
+      unit: MPa
+  expect:
+    warnings:
+    - high_shear_stress
+    results:
+      least_strength:
+        value: 1404.16807
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 1581.91597
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_range:
+        value: 177.7479
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_share:
+        value: 0.640948912
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5001-R1
+  title: SL wire too thin
+  kind: reject
+  source: The equations of SL start at 1 mm.
+  inputs:
+    wire_diameter:
+      value: 0.5
+      unit: mm
+    grade: SL
+  expect_error: out_of_scope

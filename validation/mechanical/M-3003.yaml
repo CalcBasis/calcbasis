@@ -1,0 +1,362 @@
+calculation: mechanical/M-3003
+cases:
+- id: M-3003-P1
+  title: Factor f_cm of a ball bearing, γ = 0.05
+  kind: published
+  source: NASA/TP-2013-215305, table I (standards of 1990).
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 200.0
+      unit: mm
+    elements: 6
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor_result:
+        value: 60.71
+        unit: '1'
+        rel_tol: 0.002
+      gamma:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-P2
+  title: Factor f_cm of a ball bearing, γ = 0.16
+  kind: published
+  source: NASA/TP-2013-215305, table I (standards of 1990).
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 62.5
+      unit: mm
+    elements: 6
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor_result:
+        value: 77.58
+        unit: '1'
+        rel_tol: 0.002
+      gamma:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-P3
+  title: Factor f_cm of a ball bearing, γ = 0.4
+  kind: published
+  source: NASA/TP-2013-215305, table I (standards of 1990).
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 25.0
+      unit: mm
+    elements: 6
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor_result:
+        value: 62.92
+        unit: '1'
+        rel_tol: 0.002
+      gamma:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-P4
+  title: Factor f_cm of a cylindrical roller bearing, γ = 0.1
+  kind: published
+  source: NASA/TP-2013-215305, table I (standards of 1990).
+  inputs:
+    bearing_type: radial_roller
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 100.0
+      unit: mm
+    elements: 20
+    roller_length:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor_result:
+        value: 92.62
+        unit: '1'
+        rel_tol: 0.001
+- id: M-3003-P5
+  title: Deep groove ball bearing 6205
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 2, column ISO.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 7.9
+      unit: mm
+    pitch_diameter:
+      value: 39.0
+      unit: mm
+    elements: 9
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 14.0
+        unit: kN
+        rel_tol: 0.01
+- id: M-3003-P6
+  title: Angular contact ball bearing 7308
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 2, column ISO.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 15.9
+      unit: mm
+    pitch_diameter:
+      value: 65.0
+      unit: mm
+    elements: 12
+    contact_angle:
+      value: 40.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 49.3
+        unit: kN
+        rel_tol: 0.002
+- id: M-3003-P7
+  title: Cylindrical roller bearing NU 408
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 2, column ISO.
+  inputs:
+    bearing_type: radial_roller
+    element_diameter:
+      value: 17.0
+      unit: mm
+    pitch_diameter:
+      value: 75.0
+      unit: mm
+    elements: 10
+    roller_length:
+      value: 15.68
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 96.8
+        unit: kN
+        rel_tol: 0.005
+- id: M-3003-P8
+  title: Thrust ball factor at 60°, grooves 0.53
+  kind: published
+  source: 'NREL DG03, table 1: γ = 0.03, f_cm = 60.12.'
+  inputs:
+    bearing_type: thrust_ball
+    element_diameter:
+      value: 30.0
+      unit: mm
+    pitch_diameter:
+      value: 500.0
+      unit: mm
+    elements: 40
+    contact_angle:
+      value: 60.0
+      unit: deg
+    inner_groove: 0.53
+    outer_groove: 0.53
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor_result:
+        value: 60.12
+        unit: '1'
+        rel_tol: 0.003
+      gamma:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-V1
+  title: Two rows, balls above 25.4 mm, f_cm from a table
+  kind: hand_calculation
+  source: Written out with logarithms; f_cm entered.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 30.0
+      unit: mm
+    pitch_diameter:
+      value: 180.0
+      unit: mm
+    elements: 16
+    rows: 2
+    contact_angle:
+      value: 25.0
+      unit: deg
+    geometry_factor: 60.0
+    equivalent_load:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 246.386791
+        unit: kN
+        rel_tol: 2.0e-06
+      life:
+        value: 69.2466089
+        unit: '1'
+        rel_tol: 5.0e-06
+- id: M-3003-V2
+  title: Flat thrust roller bearing
+  kind: hand_calculation
+  source: Written out with logarithms; f_cm entered.
+  inputs:
+    bearing_type: thrust_roller
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 90.0
+      unit: mm
+    elements: 20
+    contact_angle:
+      value: 90.0
+      unit: deg
+    roller_length:
+      value: 15.0
+      unit: mm
+    geometry_factor: 150.0
+    equivalent_load:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 168.159729
+        unit: kN
+        rel_tol: 2.0e-06
+      life:
+        value: 119.914958
+        unit: '1'
+        rel_tol: 5.0e-06
+      gamma:
+        value: 0.133333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-B1
+  title: Ball of exactly 25.4 mm
+  kind: boundary
+  source: 'Both size formulas agree within 0.01 %: 3.647 = 25.4^0.4.'
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 25.4
+      unit: mm
+    pitch_diameter:
+      value: 160.0
+      unit: mm
+    elements: 12
+    geometry_factor: 70.0
+  expect:
+    no_warnings: true
+    results:
+      dynamic_rating:
+        value: 123.952466
+        unit: kN
+        rel_tol: 0.0002
+- id: M-3003-W1
+  title: Slim ring, heavy load, wide grooves
+  kind: hand_calculation
+  source: 'Ball over pitch circle: 5/200.'
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 5.0
+      unit: mm
+    pitch_diameter:
+      value: 200.0
+      unit: mm
+    elements: 60
+    inner_groove: 0.55
+    outer_groove: 0.55
+    equivalent_load:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - outside_table
+    - open_groove
+    - heavy_load
+    results:
+      gamma:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3003-R1
+  title: Thrust roller bearing without f_cm
+  kind: reject
+  source: No free table was found.
+  inputs:
+    bearing_type: thrust_roller
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 90.0
+      unit: mm
+    elements: 20
+    contact_angle:
+      value: 90.0
+      unit: deg
+    roller_length:
+      value: 15.0
+      unit: mm
+  expect_error: missing_input
+- id: M-3003-R2
+  title: Too many balls
+  kind: reject
+  source: 15 balls of 10 mm do not fit on 40 mm.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 40.0
+      unit: mm
+    elements: 15
+  expect_error: invalid_value
+- id: M-3003-R3
+  title: Radial bearing with 60°
+  kind: reject
+  source: The angle belongs to a thrust bearing.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 60.0
+      unit: mm
+    elements: 12
+    contact_angle:
+      value: 60.0
+      unit: deg
+  expect_error: conflicting_inputs

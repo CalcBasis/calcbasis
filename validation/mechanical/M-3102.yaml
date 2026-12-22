@@ -1,0 +1,410 @@
+calculation: mechanical/M-3102
+cases:
+- id: M-3102-V1
+  title: Ball bearing with a good film
+  kind: hand_calculation
+  source: Written out with logarithms; needed rating by bisection.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 0.8
+      unit: kN
+    viscosity_ratio: 1.5
+    contamination_factor: 0.6
+    reliability: '90'
+    speed:
+      value: 1500.0
+      unit: rpm
+    wanted_life:
+      value: 20000.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      life_factor:
+        value: 7.12000357
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 7120.00357
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 11111.1111
+        unit: h
+        rel_tol: 1.0e-06
+      modified_life_hours:
+        value: 79111.1508
+        unit: h
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 18.9693312
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3102-V2
+  title: Roller bearing, 95 % reliability
+  kind: hand_calculation
+  source: Written out with logarithms; needed rating by bisection.
+  inputs:
+    bearing_type: roller
+    dynamic_rating:
+      value: 120.0
+      unit: kN
+    equivalent_load:
+      value: 12.0
+      unit: kN
+    fatigue_limit:
+      value: 14.0
+      unit: kN
+    viscosity_ratio: 2.5
+    contamination_factor: 0.8
+    reliability: '95'
+    speed:
+      value: 900.0
+      unit: rpm
+    wanted_life:
+      value: 30000.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      life_factor:
+        value: 14.4187039
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 2154.43469
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 19881.0597
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 39896.9387
+        unit: h
+        rel_tol: 1.0e-06
+      modified_life_hours:
+        value: 368167.773
+        unit: h
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 56.5592825
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3102-V3
+  title: Ball bearing, κ = 0.6, 99 %
+  kind: hand_calculation
+  source: Written out with logarithms; needed rating by bisection.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 50.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 2.0
+      unit: kN
+    viscosity_ratio: 0.6
+    contamination_factor: 0.8
+    reliability: '99'
+    speed:
+      value: 600.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      life_factor:
+        value: 5.51681922
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 4629.62963
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 6385.20744
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 128600.823
+        unit: h
+        rel_tol: 1.0e-06
+      modified_life_hours:
+        value: 177366.873
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3102-V4
+  title: Roller bearing, κ = 0.25
+  kind: hand_calculation
+  source: Written out with logarithms; needed rating by bisection.
+  inputs:
+    bearing_type: roller
+    dynamic_rating:
+      value: 100.0
+      unit: kN
+    equivalent_load:
+      value: 10.0
+      unit: kN
+    fatigue_limit:
+      value: 12.0
+      unit: kN
+    viscosity_ratio: 0.25
+    contamination_factor: 0.9
+    reliability: '90'
+    speed:
+      value: 300.0
+      unit: rpm
+  expect:
+    warnings:
+    - poor_lubrication
+    results:
+      life_factor:
+        value: 0.213884511
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 2154.43469
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 460.800211
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 119690.816
+        unit: h
+        rel_tol: 1.0e-06
+      modified_life_hours:
+        value: 25600.0117
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3102-B1
+  title: Very dirty oil
+  kind: boundary
+  source: e_C = 0 leaves a_ISO = 0.1.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 0.8
+      unit: kN
+    viscosity_ratio: 1.0
+    contamination_factor: 0.0
+  expect:
+    warnings:
+    - poor_lubrication
+    results:
+      life_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3102-B2
+  title: Load below the fatigue limit
+  kind: boundary
+  source: a_ISO stops at 50; κ counts as 4.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 1.0
+      unit: kN
+    fatigue_limit:
+      value: 1.2
+      unit: kN
+    viscosity_ratio: 6.0
+    contamination_factor: 1.0
+  expect:
+    warnings:
+    - factor_capped
+    - kappa_limited
+    results:
+      life_factor:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 1350000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3102-B3
+  title: κ = 4 and κ = 8 give the same
+  kind: boundary
+  source: κ counts up to 4.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 0.8
+      unit: kN
+    viscosity_ratio: 8.0
+    contamination_factor: 0.4
+  expect:
+    warnings:
+    - kappa_limited
+    results:
+      life_factor:
+        value: 8.11063452
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3102-W1
+  title: Heavy load, short life
+  kind: hand_calculation
+  source: Written out with logarithms; needed rating by bisection.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 20.0
+      unit: kN
+    equivalent_load:
+      value: 12.0
+      unit: kN
+    fatigue_limit:
+      value: 0.6
+      unit: kN
+    viscosity_ratio: 1.1
+    contamination_factor: 0.3
+    reliability: '90'
+    speed:
+      value: 1000.0
+      unit: rpm
+    wanted_life:
+      value: 5000.0
+      unit: h
+  expect:
+    warnings:
+    - life_short
+    - heavy_load
+    - poor_lubrication
+    results:
+      life_factor:
+        value: 0.491573077
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 4.62962963
+        unit: '1'
+        rel_tol: 1.0e-06
+      modified_life:
+        value: 2.27580128
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 77.1604938
+        unit: h
+        rel_tol: 1.0e-06
+      modified_life_hours:
+        value: 37.9300214
+        unit: h
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 101.786997
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3102-R1
+  title: Viscosity ratio 0.05
+  kind: reject
+  source: The factor is not defined below 0.1.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 0.8
+      unit: kN
+    viscosity_ratio: 0.05
+    contamination_factor: 0.5
+  expect_error: out_of_scope
+- id: M-3102-R2
+  title: Wanted life without speed
+  kind: reject
+  source: Hours need the speed.
+  inputs:
+    bearing_type: ball
+    dynamic_rating:
+      value: 30.0
+      unit: kN
+    equivalent_load:
+      value: 3.0
+      unit: kN
+    fatigue_limit:
+      value: 0.8
+      unit: kN
+    viscosity_ratio: 1.0
+    contamination_factor: 0.5
+    wanted_life:
+      value: 10000.0
+      unit: h
+  expect_error: missing_input
