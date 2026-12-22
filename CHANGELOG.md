@@ -55,6 +55,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7004` 1.0.0 · added · First release.
 - `mechanical/G-7005` 1.0.0 · added · First release.
 - `mechanical/G-7006` 1.0.0 · added · First release.
+- `mechanical/G-7303` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.0.0 · added · First release.
 - `mechanical/G-7604` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.

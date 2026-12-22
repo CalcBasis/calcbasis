@@ -1215,6 +1215,18 @@ _PLANNED = (
         keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
         related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7303',
+        name='Purlin restrained by sheeting: free flange method (EN 1993-1-3 10.1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Purlin with its top flange fastened to sheeting, checked by the equivalent lateral load method of EN 1993-1-3 10.1: q_h,Ed = k_h·q_Ed on the free flange, lateral spring K (10.13), R (10.6), M_fz,Ed from table 10.1, cross-section stresses (10.3a), (10.3b) and free flange buckling (10.7) with l_fz of (10.9) or (10.10a).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.4, 10.1.5.1, tables 10.1, 10.2a, 10.2b',),
+        keywords=('purlin free flange lateral load', 'sheeting restrained purlin eurocode', 'EN 1993-1-3 10.1', 'k_h equivalent lateral load', '檩条 自由翼缘 等效侧向荷载', '受屋面板约束的檩条'),
+        related=('mechanical/G-7302', 'mechanical/G-7304', 'mechanical/G-7301'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
