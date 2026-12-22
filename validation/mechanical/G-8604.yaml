@@ -1,0 +1,165 @@
+calculation: mechanical/G-8604
+cases:
+- id: G-8604-V1
+  title: Bridge girder web, 100 years, both sides
+  kind: hand_calculation
+  source: 40·[20^0.4 + 0.4·20^(−0.6)·80] µm by hand.
+  inputs:
+    first_year_loss: 40 um
+    time_exponent: 0.4
+    design_life: 100 year
+    exposed_sides: two
+    thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 689.406
+        unit: um
+        rel_tol: 1.0e-05
+      loss_per_side:
+        value: 344.703
+        unit: um
+        rel_tol: 1.0e-05
+      steady_rate:
+        value: 2.65156
+        unit: um/year
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 11.3106
+        unit: mm
+        rel_tol: 1.0e-05
+      loss_share:
+        value: 0.0574505
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rate_20:
+        value: 6.62891
+        unit: um/year
+        rel_tol: 1.0e-05
+- id: G-8604-V2
+  title: Fifteen years
+  kind: hand_calculation
+  source: 30·15^0.3 µm.
+  inputs:
+    first_year_loss: 30 um
+    time_exponent: 0.3
+    design_life: 15 year
+    exposed_sides: one
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 67.6003
+        unit: um
+        rel_tol: 1.0e-05
+      loss_per_side:
+        value: 67.6003
+        unit: um
+        rel_tol: 1.0e-05
+      steady_rate:
+        value: 1.10541
+        unit: um/year
+        rel_tol: 1.0e-05
+      average_rate_20:
+        value: 3.68468
+        unit: um/year
+        rel_tol: 1.0e-05
+- id: G-8604-V3
+  title: Twenty years
+  kind: boundary
+  source: 'End of the power law: 40·√20 µm.'
+  inputs:
+    first_year_loss: 40 um
+    time_exponent: 0.5
+    design_life: 20 year
+    exposed_sides: one
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 178.885
+        unit: um
+        rel_tol: 1.0e-05
+      loss_per_side:
+        value: 178.885
+        unit: um
+        rel_tol: 1.0e-05
+      steady_rate:
+        value: 4.47214
+        unit: um/year
+        rel_tol: 1.0e-05
+      average_rate_20:
+        value: 8.94427
+        unit: um/year
+        rel_tol: 1.0e-05
+- id: G-8604-V4
+  title: Coast, rust layer does not protect
+  kind: hand_calculation
+  source: 80·0.6·20^(−0.4) = 14.5 µm a year.
+  inputs:
+    first_year_loss: 80 um
+    time_exponent: 0.6
+    design_life: 50 year
+    exposed_sides: one
+  expect:
+    warnings:
+    - high_exponent
+    - rate_too_high
+    results:
+      total_loss:
+        value: 917.195
+        unit: um
+        rel_tol: 1.0e-05
+      loss_per_side:
+        value: 917.195
+        unit: um
+        rel_tol: 1.0e-05
+      steady_rate:
+        value: 14.482
+        unit: um/year
+        rel_tol: 1.0e-05
+      average_rate_20:
+        value: 24.1367
+        unit: um/year
+        rel_tol: 1.0e-05
+- id: G-8604-V5
+  title: Straight line (n = 1)
+  kind: boundary
+  source: 'n = 1 gives A·T: 5·60 = 300 µm.'
+  inputs:
+    first_year_loss: 5 um
+    time_exponent: 1
+    design_life: 60 year
+    exposed_sides: one
+  expect:
+    warnings:
+    - high_exponent
+    results:
+      total_loss:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-05
+      loss_per_side:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-05
+      steady_rate:
+        value: 5.0
+        unit: um/year
+        rel_tol: 1.0e-05
+      average_rate_20:
+        value: 5.0
+        unit: um/year
+        rel_tol: 1.0e-05
+- id: G-8604-V6
+  title: Sheet rusts through
+  kind: reject
+  source: 2 × 100 µm·… on 0.5 mm.
+  inputs:
+    first_year_loss: 100 um
+    time_exponent: 0.6
+    design_life: 100 year
+    exposed_sides: two
+    thickness: 0.5 mm
+  expect_error: invalid_value

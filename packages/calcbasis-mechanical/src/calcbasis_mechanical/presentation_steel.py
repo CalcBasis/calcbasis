@@ -8672,4 +8672,35 @@ STEEL = {
             r"\mathrm{EXC}_B = f(CC, SC, PC)",
         ],
     },
+    "mechanical/G-7113": {
+        "group": "steel-cold-formed",
+        "slug": "g-7113-ssma-stud-properties",
+        "featured_case": "G-7113-V1",
+        "guidance": (
+            "Use this when a drawing gives a stud, joist or track by its SSMA designation and you need the gross properties. The torsion values go into mechanical/G-7103. Effective properties are not given."
+        ),
+        "formulas_latex": [
+            r"D = d \text{ (stud)}, \quad D = d + 2t + R \text{ (track)}",
+            r"A = t L",
+            r"I_x = t \int y^2 \, ds, \quad I_y = t \int (x - x_c)^2 \, ds",
+            r"J = \frac{A t^2}{3}",
+            r"C_w = t \int \omega^2 \, ds",
+            r"x_o = x_c + m",
+            r"r_o = \sqrt{r_x^2 + r_y^2 + x_o^2}, \quad \beta = 1 - \left(\frac{x_o}{r_o}\right)^2",
+        ],
+    },
+    "mechanical/G-8604": {
+        "group": "steel-systems",
+        "slug": "g-8604-weathering-steel-loss",
+        "featured_case": "G-8604-V1",
+        "guidance": (
+            "Use this for the extra thickness of unpainted weathering steel. The first-year loss and the exponent come from exposure data of the region. If the steady rate is above 6 µm a year, paint the steel."
+        ),
+        "formulas_latex": [
+            r"D = A T^n \quad (T \le 20)",
+            r"D = A \left[20^n + n \, 20^{n-1} (T - 20)\right] \quad (T > 20)",
+            r"v_s = A n \, 20^{n-1}",
+            r"\Delta T = k D, \quad t_r = t_0 - \Delta T, \quad s = \frac{\Delta T}{t_0}",
+        ],
+    },
 }
