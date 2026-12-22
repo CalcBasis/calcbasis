@@ -961,3 +961,31 @@ def test_flood_and_ice_limits_of_asce_7_02_agree_in_both_unit_systems():
     assert 0.133 * 0.376 == pytest.approx(0.05, rel=0.001)
     assert 280.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(4.09, abs=0.005)
     assert 400.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(5.84, abs=0.005)
+
+
+def test_petrochemical_frame_factors_reproduce_the_commentary_examples():
+    """GB 51006-2014, commentary to Appendix B: two frames with their floor and equipment factors."""
+    rows = [(4.133, 0.30, 23.686, 6.045, 0.949, 0.1447), (3.13, 0.314, 15.5, 6.42, 0.917, 0.2556)]
+    for coefficient, solidity, area, beam, floor, equipment in rows:
+        r = _run(
+            "L-4401",
+            basic_wind_pressure="0.5 kN/m^2",
+            height_factor=1.0,
+            frame_coefficient=coefficient,
+            solidity=solidity,
+            level_area=f"{area} m^2",
+            floor_beam_area=f"{beam} m^2",
+            equipment_shielded="yes",
+        )
+        assert round(r["floor_factor"], 3) == floor
+        assert round(r["equipment_factor"], 4) == equipment
+
+
+def test_restraint_factor_of_pipe_racks_is_continuous_and_grows_with_the_hot_pipe():
+    from calcbasis_mechanical.loads.l5406_gb_pipe_rack_thermal_thrust import restraint_factor
+
+    for count in (3, 4, 20):
+        values = [restraint_factor(count, i / 1000.0) for i in range(1, 1001)]
+        steps = [b - a for a, b in zip(values, values[1:], strict=False)]
+        assert min(steps) >= 0.0 and max(steps) < 0.02
+        assert values[0] >= 0.2 and values[-1] == 1.0

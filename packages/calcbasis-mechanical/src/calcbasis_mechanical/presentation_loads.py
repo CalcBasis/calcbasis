@@ -63,8 +63,8 @@ LOAD_GROUPS = {
         "progressive collapse, loads while concrete is cast, flowing water, floods and waves.",
     },
     "snow-gb": {
-        "name": "Snow loads to GB 50009",
-        "name_zh": "雪荷载（国标 GB 50009）",
+        "name": "Snow and ice loads to GB 50009 and GB 50135",
+        "name_zh": "雪荷载与覆冰（国标 GB 50009、GB 50135）",
         "description": "Roof snow distribution coefficients and the characteristic roof snow load of the "
         "Chinese load code from the basic snow pressure.",
     },
@@ -73,6 +73,12 @@ LOAD_GROUPS = {
         "name_zh": "地震作用（国标 GB 50011、GB 55002）",
         "description": "Seismic influence coefficients, the design response curve, gravity representative values, "
         "the base shear method and the minimum seismic shear of the Chinese seismic codes.",
+    },
+    "load-petro-gb": {
+        "name": "Petrochemical structure loads to GB 51006",
+        "name_zh": "石油化工构筑物荷载（国标 GB 51006）",
+        "description": "Wind on open frames, pipe racks, cable trays, towers, exchangers, spheres and air coolers, "
+        "platform live loads and thermal thrust of pipes and equipment.",
     },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
@@ -83,6 +89,54 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "A_e": r"A_{e}",
+    "A_f": r"A_{f}",
+    "A_v": r"A_{v}",
+    "B_s": r"B_{s}",
+    "D_e": r"D_{e}",
+    "D_o": r"D_{o}",
+    "F + q_2": r"F + q_{2}",
+    "F_1": r"F_{1}",
+    "F_2": r"F_{2}",
+    "F_B": r"F_{B}",
+    "F_L": r"F_{L}",
+    "F_dk": r"F_{dk}",
+    "F_e": r"F_{e}",
+    "F_f": r"F_{f}",
+    "F_gk": r"F_{gk}",
+    "F_k": r"F_{k}",
+    "F_l": r"F_{l}",
+    "F_uk": r"F_{uk}",
+    "F_vk": r"F_{vk}",
+    "F_y": r"F_{y}",
+    "G_1": r"G_{1}",
+    "G_k": r"G_{k}",
+    "I_0": r"I_{0}",
+    "I_d": r"I_{d}",
+    "I_m": r"I_{m}",
+    "L_b": r"L_{b}",
+    "d_e": r"d_{e}",
+    "f_t": r"f_{t}",
+    "h_0": r"h_{0}",
+    "h_s": r"h_{s}",
+    "k_j": r"k_{j}",
+    "k_t": r"k_{t}",
+    "n_t": r"n_{t}",
+    "q_0": r"q_{0}",
+    "q_2": r"q_{2}",
+    "q_a": r"q_{a}",
+    "q_d": r"q_{d}",
+    "q_k": r"q_{k}",
+    "q_l": r"q_{l}",
+    "t_0": r"t_{0}",
+    "t_i": r"t_{i}",
+    "w_0": r"w_{0}",
+    "w_d": r"w_{d}",
+    "w_k": r"w_{k}",
+    "γ_I": r"\gamma_{I}",
+    "η_e": r"\eta_{e}",
+    "η_f": r"\eta_{f}",
+    "μ_sw": r"\mu_{sw}",
     "1.3 F_c": r"1.3 F_{c}",
     "A_o/A": r"A_{o}/A",
     "A_p": r"A_{p}",
@@ -844,6 +898,20 @@ LOADS = {
             r"\gamma_L = 0.9,\ 1.0,\ 1.1 \quad (T_L = 5,\ 50,\ 100\ \text{years, linear between})",
         ],
     },
+    "mechanical/L-1004": {
+        "group": "seismic-gb",
+        "slug": "l-1004-gb-protection-category",
+        "featured_case": "L-1004-V1",
+        "guidance": (
+            "Use this first for earthquake design in China, to fix the intensity for measures, details and actions."
+        ),
+        "formulas_latex": [
+            r"\text{measures: } I_m = I_0 + 1 \text{ (special, key)}, \ I_m = I_0 \text{ (standard, moderate)}",
+            r"\text{details, site class I: } I_d = I_0 \text{ (special, key)}, \ \max(6,\ I_0 - 1) \text{ (standard)}; \ \text{otherwise } I_d = I_m",
+            r"\text{actions: } I_a = I_0 \text{; special: approved safety evaluation, above } I_0",
+            r"\text{urban bridges: } \gamma_I \ge 2.0,\ 1.7,\ 1.3,\ 1.0",
+        ],
+    },
     "mechanical/L-1005": {
         "group": "load-basis",
         "slug": "l-1005-return-period-exceedance-probability",
@@ -1069,6 +1137,21 @@ LOADS = {
         "formulas_latex": [
             r"M_{i-1}L_i + 2M_i(L_i + L_{i+1}) + M_{i+1}L_{i+1} = -\dfrac{w_iL_i^3 + w_{i+1}L_{i+1}^3}{4}",
             r"w_j = \gamma_G g + \gamma_Q q\,p_j, \ p_j \in \{0, 1\}",
+        ],
+    },
+    "mechanical/L-1219": {
+        "group": "load-petro-gb",
+        "slug": "l-1219-gb-petrochemical-platform-load",
+        "featured_case": "L-1219-V1",
+        "guidance": (
+            "Use this for the live load on slabs, frame beams, columns and foundations of process structures and plant buildings."
+        ),
+        "formulas_latex": [
+            r"q_d = \eta q_0, \quad Q = q_d A",
+            r"\text{structure platforms: } \eta = 0.5 \text{ for main members}",
+            r"\text{buildings, } A > 50\ \text{m}^2 \text{, operation: } \eta = 0.7",
+            r"\text{maintenance: } \eta = 0.7 \ (q \le 10), \ q_d = \max(0.5 q,\ 7) \ (q > 10); \ \text{storage } 0.85",
+            r"q_0 \ge 5.0,\ 3.0,\ 3.5,\ 2.0\ \text{kN/m}^2 \text{ (storage, laboratory, stairs, other)}",
         ],
     },
     "mechanical/L-1301": {
@@ -2061,6 +2144,18 @@ LOADS = {
             r"a_{L,z} = \dfrac{2.8\, g\, w_R\, \mu_H B}{m}\, \varphi_{L1}(z) \sqrt{\dfrac{\pi\, S_{F_L} C_{sm}}{4(\zeta_1 + \zeta_{a1})}}",
         ],
     },
+    "mechanical/L-4210": {
+        "group": "wind-gb",
+        "slug": "l-4210-gb-lattice-tower-wind",
+        "featured_case": "L-4210-V1",
+        "guidance": ("Use this panel by panel for telecom towers, flare towers and guyed masts."),
+        "formulas_latex": [
+            r"w_k = \beta_z \mu_s \mu_z w_d, \quad w_d = \max(w_0,\ 0.35), \quad F = w_k A",
+            r"\text{angles: } \mu_s = \mu_a; \quad \text{tubes, round bars: } \mu_s = k_r \mu_a",
+            r"m = \mu_z w_d d^2\text{: } k_r = 0.8 \ (m \le 0.002), \ 0.6 \ (m \ge 0.015), \text{ linear between}",
+            r"\text{masts up to 150 m: } \beta_z = 1.6, \ 2.1 \text{ above the last guys}",
+        ],
+    },
     "mechanical/L-4307": {
         "group": "wind-gb",
         "slug": "l-4307-hk-along-wind-load",
@@ -2076,6 +2171,112 @@ LOADS = {
             r"S_{q,h} = 0.5 + \sqrt{(S_s(B) - 0.5)^2 + \dfrac{0.25}{B^{0.5} H N_x^2 \xi_x}}, \quad S_{q,z} = S_{q,h} - 1.2\left[S_{q,h} - \left(\dfrac{10}{H}\right)^{0.14}\right]\left(1 - \dfrac{Z}{H}\right)",
             r"W_z = Q_z C_f S_{q,z} B, \quad V_b = \int_0^H W_z\,dZ, \quad M_b = \int_0^H W_z Z\,dZ",
             r"\Delta T_z = e W_z, \quad e = 0.05 B\ (B/D \le 1)\ \text{to}\ 0.20 B\ (B/D = 6)",
+        ],
+    },
+    "mechanical/L-4401": {
+        "group": "load-petro-gb",
+        "slug": "l-4401-gb-open-frame-wind",
+        "featured_case": "L-4401-V1",
+        "guidance": (
+            "Use this level by level for steel or concrete frames that carry vessels and exchangers in the open."
+        ),
+        "formulas_latex": [
+            r"F_f = \eta_f \mu_{sw} \beta_z \mu_z w_d A_s, \quad \eta_f = 1 - 0.2 \dfrac{A_f}{A_s}",
+            r"F_e = \eta_e \beta_z \mu_z w_d A_e, \quad \eta_e = \exp\left[-1.4 (\mu_{sw} \phi)^{1.5}\right]",
+            r"F = F_f + F_e, \quad F_y = 0.5 F_c",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4402": {
+        "group": "load-petro-gb",
+        "slug": "l-4402-gb-pipe-rack-wind",
+        "featured_case": "L-4402-V1",
+        "guidance": ("Use this for each pipe level of a pipe rack, per rack frame."),
+        "formulas_latex": [
+            r"d_e = D_{max} + 2 t_i + 0.1 L_b",
+            r"A_p = d_e s, \quad F_p = 0.7 \mu_z w_d A_p",
+            r"A_v = 0.9 L_b h_r, \quad F_r = 1.3 \mu_z w_d A_v",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4403": {
+        "group": "load-petro-gb",
+        "slug": "l-4403-gb-cable-tray-wind",
+        "featured_case": "L-4403-V1",
+        "guidance": ("Use this for the cable level of a pipe rack or for a separate cable bridge."),
+        "formulas_latex": [
+            r"\text{single layer: } A_t = (h_t + 0.1 L_b) s",
+            r"\text{stacked: } A_t = h_t s",
+            r"F_t = 1.3 \mu_z w_d A_t, \quad f_t = \dfrac{F_t}{s}",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4404": {
+        "group": "load-petro-gb",
+        "slug": "l-4404-gb-vertical-vessel-wind",
+        "featured_case": "L-4404-V1",
+        "guidance": ("Use this section by section over the height of a column, reactor or small vertical vessel."),
+        "formulas_latex": [
+            r"F = k \mu_s \beta_z \mu_z w_d D_e h",
+            r"\mu_s = 0.6 \text{ (tower)}, \ 0.5 \text{ or } 0.6 \text{ (reactor, } H/D_o \le 7 \text{ or above)}, \ 0.7 \text{ (small)}",
+            r"\text{tower with platforms: } k = k_t \min\left(1,\ \dfrac{3.5}{h_s}\right) \ge 1, \quad D_e = D_o + 2 t_i",
+            r"\text{reactor: } k = 1.2 \ (D_i \ge 8.5), \ 1.3 \ (D_i \le 5.0), \ 1.25 \text{ between}, \quad D_e = D_o + 2 t_i",
+            r"\text{no platforms: } k = 1, \quad D_e = D_o + 2 t_i + 0.45\ \text{m}",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4405": {
+        "group": "load-petro-gb",
+        "slug": "l-4405-gb-horizontal-vessel-wind",
+        "featured_case": "L-4405-V1",
+        "guidance": (
+            "Use this for drums and exchangers on a frame or on their own foundation, for wind across and along them."
+        ),
+        "formulas_latex": [
+            r"D_e = D_o + 2 t_i + 0.45\ \text{m}",
+            r"F_1 = \mu_s \beta_z \mu_z w_d D_e L n_t, \quad \mu_s = 0.7 \text{ (one)}, \ 1.2 \text{ (stacked)}",
+            r"F_t = \min(n,\ 3)\, F_1",
+            r"F_l = 1.3 \beta_z \mu_z w_d \dfrac{\pi}{4} D_e^2 n_t",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4406": {
+        "group": "load-petro-gb",
+        "slug": "l-4406-gb-sphere-wind",
+        "featured_case": "L-4406-V1",
+        "guidance": (
+            "Use this for LPG and other pressurised spheres that stand on columns, with braces and platforms added on their own."
+        ),
+        "formulas_latex": [
+            r"A = \dfrac{\pi (D_o + 2 t_i)^2}{4}",
+            r"F = 0.45 \beta_z \mu_z w_d A",
+            r"M = F h_0",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4407": {
+        "group": "load-petro-gb",
+        "slug": "l-4407-gb-air-cooler-loads",
+        "featured_case": "L-4407-V1",
+        "guidance": ("Use this for the frame below air coolers, for the wind and for the running fans."),
+        "formulas_latex": [
+            r"F_L = 1.3 \beta_z \mu_z w_d L h, \quad F_B = 1.3 \beta_z \mu_z w_d B h",
+            r"F_{vk} = 1.5 G_k",
+            r"F_{dk} = 0.3 G_k \ (n = 1), \ 0.6 G_k \ (n = 2), \ 0.3 G_k \max(2,\ \sqrt{n}) \ (n > 2)",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
+        ],
+    },
+    "mechanical/L-4408": {
+        "group": "load-petro-gb",
+        "slug": "l-4408-gb-member-ladder-wind",
+        "featured_case": "L-4408-V1",
+        "guidance": ("Use this for the bare steel of a frame or platform, item by item."),
+        "formulas_latex": [
+            r"F = \mu_s \beta_z \mu_z w_d A",
+            r"\mu_s = 0.7 \text{ (tube)}, \ 1.3 \text{ (sections, ladders, stairs)}, \ 1.3 \text{ or } 1.0 \text{ (handrail)}",
+            r"A = 0.26 l \text{ (handrail)}, \ 0.13 l \text{ (ladder)}, \ 0.20 l \text{ (caged ladder)}, \ 1.0 l \text{ (stair, side)}",
+            r"A = b l \text{ (member)}, \quad A = 0.5 b l \text{ (stair, front)}",
+            r"w_d = \max(w_0,\ 0.35), \ 0.15 \text{ in the water test}, \ 0.30 \text{ with an outdoor crane}",
         ],
     },
     "mechanical/L-5002": {
@@ -2385,6 +2586,17 @@ LOADS = {
             r"b_i = b + 2 t_d",
         ],
     },
+    "mechanical/L-5303": {
+        "group": "snow-gb",
+        "slug": "l-5303-gb-tower-ice-load",
+        "featured_case": "L-5303-V1",
+        "guidance": ("Use this for lattice towers, guyed masts, guys and cables in ice zones."),
+        "formulas_latex": [
+            r"t = \alpha_1 \alpha_2 b, \quad q_l = \pi t (d + t) \gamma",
+            r"t = \alpha_2 b, \quad q_a = 0.6 \alpha_2 b \gamma",
+            r"d_i = d + 2 t",
+        ],
+    },
     "mechanical/L-5402": {
         "group": "load-basis",
         "slug": "l-5402-gb-uniform-temperature",
@@ -2442,6 +2654,21 @@ LOADS = {
             r"\sigma = -\kappa\, E\, \dfrac{|\delta_0| - g}{L}\, \mathrm{sign}(\delta_0), \quad \sigma = 0\ (|\delta_0| \le g)",
             r"N = \sigma A",
             r"\delta = \delta_0 + \dfrac{\sigma L}{E}",
+        ],
+    },
+    "mechanical/L-5406": {
+        "group": "load-petro-gb",
+        "slug": "l-5406-gb-rack-thermal-thrust",
+        "featured_case": "L-5406-V1",
+        "guidance": (
+            "Use this for the horizontal load along the pipes on rack beams and columns, and for sliding vessel supports."
+        ),
+        "formulas_latex": [
+            r"\text{equipment: } F_k = \mu G_k \ (T \ge 80\ ^\circ\text{C})",
+            r"\text{rack: } F_{gk} = k_j \mu G_k, \quad F_{uk} = \dfrac{3 B_s k_j \Delta}{H^3}, \quad F_k = \min(F_{gk},\ F_{uk})",
+            r"a = \dfrac{G_1}{G_k}; \quad n < 3\text{: } k_j = 1; \quad n = 3\text{: } 0.5 \ (a \le 0.5) \text{ to } 1 \ (a \ge 0.7)",
+            r"n \ge 4\text{: } k_j = \dfrac{13 a - 1}{21 a + 1} \ge 0.2 \ (a \le 0.6), \text{ linear to } 1 \text{ at } a = 0.8",
+            r"F_k = 0 \text{ for } T \le 40\ ^\circ\text{C}, \text{ for } n \ge 10 \text{ with } T < 130\ ^\circ\text{C}, \text{ or for } a < 0.15",
         ],
     },
     "mechanical/L-6001": {
@@ -3458,6 +3685,18 @@ LOADS = {
             r"q_{in} = q_{cf} + q_{cc} + q_{ca,in}",
             r"q_{out} = q_{cf} + q_{cc} + q_{ca}",
             r"L_w = \min(3\ \text{m},\ L)",
+        ],
+    },
+    "mechanical/L-9202": {
+        "group": "load-accidental",
+        "slug": "l-9202-gb-formwork-pressure",
+        "featured_case": "L-9202-V1",
+        "guidance": ("Use this to size the sheathing, studs, walers and ties of wall and column formwork."),
+        "formulas_latex": [
+            r"F_1 = 0.28 \gamma_c t_0 \beta \sqrt{V}, \quad F_2 = \gamma_c H",
+            r"F = \min(F_1,\ F_2); \quad F = F_2 \text{ for } V > 10\ \text{m/h or a slump above } 180\ \text{mm}",
+            r"t_0 = \dfrac{200}{T + 15}; \quad \beta = 0.85,\ 0.9,\ 1.0 \text{ (slump up to 90, 130, 180 mm)}",
+            r"h = \dfrac{F}{\gamma_c}, \quad P = F \left(H - \dfrac{h}{2}\right) + q_2 h",
         ],
     },
     "mechanical/L-9203": {
