@@ -1672,7 +1672,6 @@ CATALOG_CHANGES = {
             ),
             "reason": "5.5.3.4.2(4) covers flanges with three or more equal stiffeners.",
             "effect_on_results": "None for one or two stiffeners.",
-            "pr": 470,
         },
     ],
     'mechanical/G-7303': [
