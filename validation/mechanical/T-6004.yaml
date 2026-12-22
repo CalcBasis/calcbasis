@@ -1,0 +1,190 @@
+calculation: mechanical/T-6004
+cases:
+- id: T-6004-P1
+  title: Example 4, base shear and ringwall moment
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 4: V_i = 1,379,600 lb, V_c =
+    383,100 lb, V = 1,431,800 lb, M_rw = 22,888,400 ft·lbf.'
+  inputs:
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    impulsive_acceleration: 0.21
+    convective_acceleration: 0.054
+    shell_weight:
+      value: 949.695314858
+      unit: kN
+    shell_centroid:
+      value: 5.4864
+      unit: m
+    roof_weight:
+      value: 454.163426918
+      unit: kN
+    roof_centroid:
+      value: 12.4968
+      unit: m
+    bottom_weight:
+      value: 359.861128675
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      impulsive_shear:
+        value: 6136.76654
+        unit: kN
+        rel_tol: 0.002
+      convective_shear:
+        value: 1704.1137
+        unit: kN
+        rel_tol: 0.002
+      base_shear:
+        value: 6368.96371
+        unit: kN
+        rel_tol: 0.002
+      ringwall_moment:
+        value: 31032.5035
+        unit: kN*m
+        rel_tol: 0.003
+- id: T-6004-V1
+  title: 30 m tank with a fixed roof
+  kind: hand_calculation
+  source: Parts from the formulas with cosh and sinh, then the root of the squares.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.06
+    shell_weight:
+      value: 900.0
+      unit: kN
+    shell_centroid:
+      value: 5.5
+      unit: m
+    roof_weight:
+      value: 350.0
+      unit: kN
+    roof_centroid:
+      value: 12.8
+      unit: m
+    bottom_weight:
+      value: 420.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 7046.01984
+        unit: kN
+        rel_tol: 1.0e-06
+      ringwall_moment:
+        value: 34048.9381
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 80613.0393
+        unit: kN*m
+        rel_tol: 1.0e-06
+      local_shear:
+        value: 149.521185
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-6004-B1
+  title: Slim open tank without roof and bottom
+  kind: boundary
+  source: D/H = 0.8, all optional weights zero.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.0
+    impulsive_acceleration: 0.15
+    convective_acceleration: 0.04
+    shell_weight:
+      value: 400.0
+      unit: kN
+    shell_centroid:
+      value: 7.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 2123.80646
+        unit: kN
+        rel_tol: 1.0e-06
+      ringwall_moment:
+        value: 13624.8187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 17416.0723
+        unit: kN*m
+        rel_tol: 1.0e-06
+      local_shear:
+        value: 112.671432
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-6004-B2
+  title: Roof weight without a height
+  kind: boundary
+  source: The roof adds shear but no moment, so a warning is given.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.06
+    shell_weight:
+      value: 900.0
+      unit: kN
+    shell_centroid:
+      value: 5.5
+      unit: m
+    roof_weight:
+      value: 350.0
+      unit: kN
+  expect:
+    warnings:
+    - roof_height_missing
+    results:
+      ringwall_moment:
+        value: 33248.321
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: T-6004-R1
+  title: Zero acceleration
+  kind: reject
+  source: The impulsive acceleration has to be above zero.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    impulsive_acceleration: 0.0
+    convective_acceleration: 0.06
+    shell_weight:
+      value: 900.0
+      unit: kN
+    shell_centroid:
+      value: 5.5
+      unit: m
+  expect_error: out_of_scope

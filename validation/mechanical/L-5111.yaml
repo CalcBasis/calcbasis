@@ -1,0 +1,250 @@
+calculation: mechanical/L-5111
+cases:
+- id: L-5111-V1
+  title: Valley between equal spans of 20 m
+  kind: hand_calculation
+  source: '2 x 3/1 = 6; 2 x 30/20 = 3; limit 5: 3.0 kN/m2 over 10 m.'
+  inputs:
+    case: multispan_valley
+    height:
+      value: 3
+      unit: m
+    ground_snow_load:
+      value: 1
+      unit: kN/m^2
+    width_1:
+      value: 10
+      unit: m
+    width_2:
+      value: 10
+      unit: m
+    width_3:
+      value: 30
+      unit: m
+  expect:
+    warnings:
+    - accidental
+    results:
+      drift_coefficient:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      second_drift_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5111-V2
+  title: Lower roof of 20 degrees against a taller hall
+  kind: hand_calculation
+  source: >-
+    l_s = min(10, 8, 15) = 8 m; min(4/0.8 = 5, 2 x 20/8 = 5, 8) = 5; wall 5 x 0.8 = 4 kN/m2; ridge 5 x 10/15 = 3.333333.
+  inputs:
+    case: taller_structure
+    height:
+      value: 2
+      unit: m
+    ground_snow_load:
+      value: 0.8
+      unit: kN/m^2
+    width_1:
+      value: 8
+      unit: m
+    width_2:
+      value: 20
+      unit: m
+    roof_pitch:
+      value: 20
+      unit: deg
+  expect:
+    results:
+      drift_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      ridge_coefficient:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ridge_load:
+        value: 2.66666667
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5111-V3
+  title: Steep lower roof
+  kind: hand_calculation
+  source: '45 degrees: 5 x 15/30 = 2.5 at the eaves, nothing at the ridge.'
+  inputs:
+    case: taller_structure
+    height:
+      value: 2
+      unit: m
+    ground_snow_load:
+      value: 0.8
+      unit: kN/m^2
+    width_1:
+      value: 8
+      unit: m
+    width_2:
+      value: 20
+      unit: m
+    roof_pitch:
+      value: 45
+      unit: deg
+  expect:
+    results:
+      drift_coefficient:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      limiting_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ridge_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-5111-V4
+  title: Parapet of 0.9 m
+  kind: hand_calculation
+  source: 'l_s = min(4.5, 20, 15) = 4.5 m; min(1.8/0.6 = 3, 40/4.5, 8) = 3: 1.8 kN/m2.'
+  inputs:
+    case: parapet
+    height:
+      value: 0.9
+      unit: m
+    ground_snow_load:
+      value: 0.6
+      unit: kN/m^2
+    width_1:
+      value: 20
+      unit: m
+    width_2:
+      value: 20
+      unit: m
+  expect:
+    results:
+      drift_coefficient:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_load:
+        value: 1.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5111-V5
+  title: Canopy over a door
+  kind: hand_calculation
+  source: 'h = 4 m, b_1 = 3 m, b_2 = 12 m: l_s = 3; min(8/0.6, 5, 24/3 = 8) = 5: 3.0 kN/m2.'
+  inputs:
+    case: door_canopy
+    height:
+      value: 4
+      unit: m
+    ground_snow_load:
+      value: 0.6
+      unit: kN/m^2
+    width_1:
+      value: 3
+      unit: m
+    width_2:
+      value: 12
+      unit: m
+  expect:
+    results:
+      drift_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5111-B1
+  title: Obstruction of 1 m
+  kind: boundary
+  source: 2 x 1/0.5 = 4 below 5; l_s = min(5, 12) = 5 m.
+  inputs:
+    case: obstruction
+    height:
+      value: 1
+      unit: m
+    ground_snow_load:
+      value: 0.5
+      unit: kN/m^2
+    width_1:
+      value: 12
+      unit: m
+  expect:
+    results:
+      drift_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5111-R1
+  title: Obstruction above 1 m
+  kind: reject
+  source: B4(2) stops at 1 m.
+  inputs:
+    case: obstruction
+    height:
+      value: 1.2
+      unit: m
+    ground_snow_load:
+      value: 0.5
+      unit: kN/m^2
+    width_1:
+      value: 12
+      unit: m
+  expect_error: out_of_scope
+- id: L-5111-R2
+  title: Width missing
+  kind: reject
+  source: The valley needs b_3.
+  inputs:
+    case: multispan_valley
+    height:
+      value: 3
+      unit: m
+    ground_snow_load:
+      value: 1
+      unit: kN/m^2
+    width_1:
+      value: 10
+      unit: m
+    width_2:
+      value: 10
+      unit: m
+  expect_error: missing_input

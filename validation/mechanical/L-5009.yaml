@@ -1,0 +1,226 @@
+calculation: mechanical/L-5009
+cases:
+- id: L-5009-V1
+  title: 'Commentary example 2: vault over a theatre'
+  kind: published
+  source: >-
+    ASCE 7-02 commentary C7, example 2: crown 9, 30° point 38, eaves 27 lb/ft² (rounded there); 0.5 x 17, 2 x 17/0.9,
+    2 x 17 x 0.725/0.9
+  inputs:
+    roof: curved
+    flat_roof_load: &id002
+      value: 17.0
+      unit: lbf/ft^2
+    exposure_factor: 0.9
+    thermal: heated
+    surface: other
+    eave_slope:
+      value: 41.0
+      unit: deg
+    eave_crown_angle:
+      value: 20.556
+      unit: deg
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      crown_load:
+        value: 0.406982201
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      point_30_load:
+        value: 1.80880978
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      eaves_load:
+        value: 1.31138709
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      balanced_eaves:
+        value: 0.590124192
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      case_number:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5009-V2
+  title: Low arch, eaves at 25°
+  kind: hand_calculation
+  source: 'Case 1: 2 p_f C_s/C_e at the eaves with C_s = 1'
+  inputs:
+    roof: curved
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    exposure_factor: 1.0
+    thermal: heated
+    surface: other
+    eave_slope:
+      value: 25.0
+      unit: deg
+    eave_crown_angle:
+      value: 12.5
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      crown_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      eaves_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      case_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5009-V3
+  title: Dome with vertical eaves on the ground
+  kind: hand_calculation
+  source: >-
+    Case 3: zero at the 70° point, but constant from the 30° point where the ground abuts; slippery cold surface
+    C_s(30°) = 1 - 15/55
+  inputs:
+    roof: dome
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    exposure_factor: 1.0
+    thermal: unheated_or_below_freezing
+    surface: slippery
+    eave_slope:
+      value: 90.0
+      unit: deg
+    eave_crown_angle:
+      value: 35.0
+      unit: deg
+    abutting: 'yes'
+  expect:
+    warnings:
+    - abutting
+    - dome_sector
+    results:
+      crown_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      point_30_load:
+        value: 1.45454545
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      eaves_load:
+        value: 1.45454545
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      case_number:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5009-V4
+  title: Sawtooth roof with a shallow valley
+  kind: hand_calculation
+  source: gamma = 0.13 x 30 + 14 = 17.9 lb/ft³; valley limited to 0.5 p_f + gamma x 1 ft instead of 2 p_f
+  inputs:
+    roof: folded_sawtooth_barrel
+    flat_roof_load:
+      value: 21.0
+      unit: lbf/ft^2
+    exposure_factor: 1.0
+    slope:
+      value: 5.0
+      unit: deg
+    ridge_height:
+      value: 1.0
+      unit: ft
+    ground_snow_load:
+      value: 30.0
+      unit: lbf/ft^2
+  expect:
+    warnings:
+    - valley_limited
+    results:
+      crown_load:
+        value: 0.502742719
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      valley_load:
+        value: 1.35979936
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5009-V5
+  title: Sawtooth roof, deep valley
+  kind: hand_calculation
+  source: 2 p_f/C_e at the valley
+  inputs:
+    roof: folded_sawtooth_barrel
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    exposure_factor: 0.8
+    slope:
+      value: 25.0
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      crown_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      valley_load:
+        value: 2.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      balanced_load:
+        value: 1.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5009-V6
+  title: Rise angle of exactly 10°
+  kind: boundary
+  source: Unbalanced snow is left out only below 10°
+  inputs:
+    roof: curved
+    flat_roof_load:
+      value: 0.9
+      unit: kN/m^2
+    exposure_factor: 0.9
+    thermal: heated
+    surface: other
+    eave_slope:
+      value: 20.0
+      unit: deg
+    eave_crown_angle:
+      value: 10.0
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      crown_load:
+        value: 0.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      eaves_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5009-V7
+  title: Chord steeper than the eaves
+  kind: reject
+  source: A convex roof is steepest at the eaves
+  inputs:
+    roof: curved
+    flat_roof_load: *id002
+    exposure_factor: 0.9
+    thermal: heated
+    surface: other
+    eave_slope:
+      value: 20.0
+      unit: deg
+    eave_crown_angle:
+      value: 25.0
+      unit: deg
+  expect_error: conflicting_inputs

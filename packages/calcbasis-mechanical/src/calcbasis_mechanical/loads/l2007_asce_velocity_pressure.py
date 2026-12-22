@@ -6,6 +6,8 @@ import math
 
 from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
+from ._asce7_02 import asce7_02, warn_edition
+
 CALC_ID = "mechanical/L-2007"
 MPH = 0.44704  # m/s
 PSF = 47.880259  # Pa
@@ -34,7 +36,16 @@ def _formula(v, ctx):
             f"{CALC_ID}: give elevation_factor or ground_elevation, not both.",
             hint="ground_elevation is turned into K_e here; elevation_factor is a K_e you already have.",
         )
-    if elevation is not None:
+    if edition == "asce_7_02":
+        warn_edition(ctx)
+        if ke is not None or elevation is not None:
+            raise CalcError(
+                "conflicting_inputs",
+                f"{CALC_ID}: ASCE 7-02 has no ground elevation factor in Eq. 6-15.",
+                hint="Leave out elevation_factor and ground_elevation with edition asce_7_02.",
+            )
+        ke = 1.0
+    elif elevation is not None:
         ke = math.exp(-0.0000362 * elevation / FT)
     elif ke is None:
         ke = 1.0
@@ -42,15 +53,29 @@ def _formula(v, ctx):
             "elevation_factor", 1.0, None, "K_e = 1.0 is permitted at any elevation and is the sea-level value"
         )
     factors = v["exposure_coefficient"] * v["topographic_factor"] * ke
-    if edition == "asce_7_16":
+    if edition != "asce_7_02" and v["importance_factor"] is not None:
+        raise CalcError(
+            "conflicting_inputs",
+            f"{CALC_ID}: only ASCE 7-02 has an importance factor in the velocity pressure.",
+            hint="In the later editions the wind speed map already belongs to the risk category.",
+        )
+    if edition != "asce_7_22":
         if kd is None:
             raise CalcError(
                 "missing_input",
-                f"{CALC_ID}: ASCE 7-16 has the directionality factor K_d in the velocity pressure, so "
-                "directionality_factor is needed with edition asce_7_16.",
-                hint="K_d is 0.85 for buildings; other structures have their own values in Table 26.6-1.",
+                f"{CALC_ID}: ASCE 7-16 and 7-02 have the directionality factor K_d in the velocity pressure, so "
+                f"directionality_factor is needed with edition {edition}.",
+                hint="K_d is 0.85 for buildings; other structures have their own values (mechanical/L-2002).",
             )
         factors *= kd
+        if edition == "asce_7_02":
+            if v["importance_factor"] is None:
+                raise CalcError(
+                    "missing_input",
+                    f"{CALC_ID}: ASCE 7-02 has the importance factor I in the velocity pressure.",
+                    hint="Take importance_factor from mechanical/L-2002; it is 1.0 for ordinary buildings.",
+                )
+            factors *= v["importance_factor"]
     elif kd is not None:
         ctx.warn(
             "directionality_not_in_velocity_pressure",
@@ -69,12 +94,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Velocity pressure q_z (ASCE 7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Velocity pressure q_z (q_h at the mean roof height) of ASCE 7 from the basic wind speed, the "
             "exposure coefficient K_z, the topographic factor K_zt and the ground elevation factor K_e. "
             "ASCE 7-16 includes the directionality factor K_d in the velocity pressure and ASCE 7-22 does "
-            "not, so the edition has to be chosen. It is the starting value of every ASCE 7 wind pressure "
+            "not, so the edition has to be chosen; ASCE 7-02 has K_d and an importance factor. It is the starting value of every ASCE 7 wind pressure "
             "and force; the pressure coefficients are separate calculations."
         ),
         keywords=(
@@ -99,7 +124,7 @@ register(
                 "edition",
                 "Edition of ASCE 7. No default: 7-16 has K_d in the velocity pressure, 7-22 does not.",
                 kind="choice",
-                choices=("asce_7_22", "asce_7_16"),
+                choices=("asce_7_22", "asce_7_16", "asce_7_02"),
             ),
             Param(
                 "wind_speed",
@@ -148,11 +173,19 @@ register(
             ),
             Param(
                 "directionality_factor",
-                "Wind directionality factor K_d. Needed with asce_7_16 only.",
+                "Wind directionality factor K_d. Needed with asce_7_16 and asce_7_02.",
                 symbol="K_d",
                 required=False,
                 hard_min=0.5,
                 hard_max=1.0,
+            ),
+            Param(
+                "importance_factor",
+                "Wind importance factor I (mechanical/L-2002). Needed with asce_7_02 only.",
+                symbol="I",
+                required=False,
+                hard_min=0.5,
+                hard_max=1.5,
             ),
             Param(
                 "equation_units",
@@ -172,6 +205,7 @@ register(
         formulas=(
             "q_z = 0.00256·K_z·K_zt·K_e·V² (lb/ft², V in mi/h), ASCE 7-22",
             "q_z = 0.00256·K_z·K_zt·K_d·K_e·V² (lb/ft², V in mi/h), ASCE 7-16",
+            "q_z = 0.00256·K_z·K_zt·K_d·V²·I (lb/ft², V in mi/h), ASCE 7-02",
             "q_z = 0.613·K_z·K_zt·K_e·V² (N/m², V in m/s), SI form",
             "K_e = exp(−0.0000362·z_e), z_e in ft",
         ),
@@ -185,8 +219,11 @@ register(
             "ASCE 7-22, K_d are applied afterwards.",
             "Not the tornado velocity pressure of ASCE 7-22 Chapter 32.",
         ),
-        sources=(ASCE_7,),
-        related=("mechanical/L-2006", "mechanical/L-3005", "mechanical/L-4005"),
+        sources=(
+            ASCE_7,
+            asce7_02("6.5.10, Eq. 6-15", "Velocity pressure with K_z, K_zt, K_d and the importance factor."),
+        ),
+        related=("mechanical/L-2006", "mechanical/L-2002", "mechanical/L-3005", "mechanical/L-4005"),
         formula=_formula,
     )
 )

@@ -1,0 +1,177 @@
+calculation: mechanical/T-4007
+cases:
+- id: T-4007-V1
+  title: 20 m tank with 1 kPa
+  kind: hand_calculation
+  source: U = 314.2 kN lies between 125 kN and 575 kN.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    internal_pressure:
+      value: 1.0
+      unit: kPa
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+    framing_weight:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stage:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift:
+        value: 314.159265
+        unit: kN
+        rel_tol: 1.0e-06
+      total_weight:
+        value: 575.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.636394
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_pressure:
+        value: 1.83028185
+        unit: kPa
+        rel_tol: 1.0e-06
+      roof_pressure:
+        value: 0.397887358
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-4007-V2
+  title: 5 kPa needs anchors
+  kind: hand_calculation
+  source: U = 1570.8 kN; U_1 = 1.5·U + 300 − 485; U_2 = 1.5625·U − 525; U_3 = 1.5·8·314.16 − 525 − 900.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    internal_pressure:
+      value: 5.0
+      unit: kPa
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+    corrosion_loss:
+      value: 40.0
+      unit: kN
+    wind_uplift:
+      value: 300.0
+      unit: kN
+    failure_pressure:
+      value: 8.0
+      unit: kPa
+    liquid_weight:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - anchors_needed
+    results:
+      stage:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_case:
+        value: 2171.19449
+        unit: kN
+        rel_tol: 1.0e-06
+      test_case:
+        value: 1929.36926
+        unit: kN
+        rel_tol: 1.0e-06
+      failure_case:
+        value: 2344.91118
+        unit: kN
+        rel_tol: 1.0e-06
+      counterweight:
+        value: 2344.91118
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_volume:
+        value: 99.7834547
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-4007-V3
+  title: Without the case of failure
+  kind: hand_calculation
+  source: The wind case decides.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    internal_pressure:
+      value: 5.0
+      unit: kPa
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+    wind_uplift:
+      value: 300.0
+      unit: kN
+  expect:
+    warnings:
+    - anchors_needed
+    - failure_case_missing
+    results:
+      counterweight:
+        value: 2131.19449
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4007-B1
+  title: Less than the roof plates weigh
+  kind: boundary
+  source: '0.3 kPa·314 m² = 94 kN < 125 kN: basic design.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    internal_pressure:
+      value: 0.3
+      unit: kPa
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4007-R1
+  title: 19 kPa
+  kind: reject
+  source: Outside Appendix F.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    internal_pressure:
+      value: 19.0
+      unit: kPa
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+  expect_error: out_of_scope

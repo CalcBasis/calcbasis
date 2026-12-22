@@ -1,0 +1,30 @@
+---
+/** Side view of a tank with a cone roof and its liquid levels.
+ *  Slots: D (diameter), H (design liquid level), hn (normal fill level), ho (height kept free for overfill), hmin (lowest level). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Side view of a storage tank with a cone roof. The design liquid level, the normal fill level, the height kept free for overfill and the lowest level are marked.">
+  <Defs />
+  <rect x="100" y="96" width="220" height="124" fill="#cfe3ee" />
+  <rect x="100" y="196" width="220" height="24" fill="#a9c8d8" />
+  <path d="M100 60 L100 220 L320 220 L320 60 L210 34 Z" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <line x1="100" y1="96" x2="320" y2="96" stroke="#2f6f8f" stroke-width="1.5" />
+  <line x1="100" y1="78" x2="320" y2="78" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <line x1="100" y1="196" x2="320" y2="196" stroke="#2f6f8f" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="60" y1="221.5" x2="400" y2="221.5" stroke="#3a4a52" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M322 78 H392 M322 96 H352" />
+    <line x1="384" y1="80" x2="384" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="344" y1="98" x2="344" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M98 78 H66 M98 96 H66 M98 196 H66" />
+    <line x1="74" y1="54" x2="74" y2="76" marker-end="url(#ah)" /><line x1="74" y1="120" x2="74" y2="98" marker-end="url(#ah)" />
+    <line x1="74" y1="198" x2="74" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M100 224 V248 M320 224 V248" />
+    <line x1="102" y1="242" x2="318" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={204} y={262} /><Sym s={l.H} x={392} y={154} /><Sym s={l.hn} x={352} y={164} /><Sym s={l.ho} x={42} y={92} /><Sym s={l.hmin} x={30} y={213} /></g>
+  <g class="note"><text x="172" y="152">working volume</text><text x="178" y="213">stays in tank</text></g>
+</svg>

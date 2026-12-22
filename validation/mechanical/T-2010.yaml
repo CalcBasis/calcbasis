@@ -1,0 +1,282 @@
+calculation: mechanical/T-2010
+cases:
+- id: T-2010-P1
+  title: Table A-2a, largest height for a 30 m tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a, column 12: 10.8 m for E = 0.85 and
+    145 MPa. The printed heights belong to a plate of 12.5 mm.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    courses:
+    - height:
+        value: 20.0
+        unit: m
+      thickness:
+        value: 12.5
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+    joint_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      maximum_level:
+        value: 10.8
+        unit: m
+        rel_tol: 0.01
+- id: T-2010-P2
+  title: Table A-2a, largest height for a 18 m tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a, column 12: 17.8 m for E = 0.85 and
+    145 MPa. The printed heights belong to a plate of 12.5 mm.'
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    courses:
+    - height:
+        value: 20.0
+        unit: m
+      thickness:
+        value: 12.5
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+    joint_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      maximum_level:
+        value: 17.8
+        unit: m
+        rel_tol: 0.01
+- id: T-2010-P3
+  title: Table A-2a, largest height for a 60 m tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a, column 12: 5.5 m for E = 0.85 and
+    145 MPa. The printed heights belong to a plate of 12.5 mm.'
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    courses:
+    - height:
+        value: 20.0
+        unit: m
+      thickness:
+        value: 12.5
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+    joint_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      maximum_level:
+        value: 5.5
+        unit: m
+        rel_tol: 0.01
+- id: T-2010-V1
+  title: Four courses with corrosion
+  kind: hand_calculation
+  source: Level at which each course needs exactly its thickness, by bisection of the thickness formula.
+  inputs:
+    diameter:
+      value: 28.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    specific_gravity: 0.95
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    corrosion_allowance:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strength_level:
+        value: 11.8515728
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_level:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      governing_course:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_level:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5911.22074
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-2010-V2
+  title: Weaker steel in the second course
+  kind: hand_calculation
+  source: Each course by hand; level wanted 9 m.
+  inputs:
+    diameter:
+      value: 50.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 14.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+      course_stress:
+        value: 120.0
+        unit: MPa
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 160.0
+      unit: MPa
+    wanted_level:
+      value: 9.0
+      unit: m
+  expect:
+    warnings:
+    - level_too_high
+    results:
+      strength_level:
+        value: 8.57755102
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_level:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-2010-B1
+  title: 'Strong shell: full to the top'
+  kind: boundary
+  source: A 10 m tank of 10 mm plate holds far more than its height.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 8.0
+        unit: m
+      thickness:
+        value: 10.0
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      maximum_level:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      strength_level:
+        value: 29.8918367
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-2010-R1
+  title: Plate gone after corrosion
+  kind: reject
+  source: 4 mm allowance on a 4 mm plate.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 8.0
+        unit: m
+      thickness:
+        value: 4.0
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+    corrosion_allowance:
+      value: 4.0
+      unit: mm
+  expect_error: invalid_value
+- id: T-2010-R2
+  title: Tank of 80 m
+  kind: reject
+  source: The 1-foot method ends at 61 m.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    courses:
+    - height:
+        value: 8.0
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    specific_gravity: 1.0
+    design_stress:
+      value: 145.0
+      unit: MPa
+  expect_error: out_of_scope

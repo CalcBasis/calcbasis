@@ -10,6 +10,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     planned,
     process,
     steel,
+    tanks,
     threaded,
     vessels,
     welds,

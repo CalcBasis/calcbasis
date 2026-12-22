@@ -1,0 +1,20 @@
+---
+/** Design spectrum with the impulsive and the sloshing period of a tank. Slots: SDS, SD1, TS, TC, TL, Ai, Ac. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Design spectrum: flat for short periods, then falling with the period and later with its square. The stiff part of the tank lies on the flat part, the sloshing liquid far out on the falling part.">
+  <Defs />
+  <path d="M60 24 V220 H420" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M60 120 L78 62 H150 C165 100 190 128 225 144 C262 160 290 167 318 172 C345 184 380 194 410 199" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="4 3">
+    <path d="M60 62 H78 M150 62 V220 M250 154 V220 M60 154 H250 M318 172 V220" />
+  </g>
+  <circle cx="106" cy="62" r="6" fill="#b93a0a" /><circle cx="250" cy="154" r="6" fill="#b93a0a" />
+  <g class="sym">{l.SDS && <Sym s={l.SDS} x={16} y={67} />}<Sym s={l.TS} x={142} y={240} /><Sym s={l.TL} x={310} y={240} /></g>
+  <g class="sym"><Sym s={l.TC} x={242} y={240} /></g>
+  <g class="sym load"><Sym s={l.Ai} x={98} y={48} /><Sym s={l.Ac} x={256} y={142} /></g>
+  <g class="note"><text x="122" y="48">stiff part</text><text x="284" y="142">sloshing part</text><text x="376" y="240">period</text><text x="66" y="22">acceleration</text></g>
+</svg>

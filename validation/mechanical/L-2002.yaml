@@ -1,0 +1,108 @@
+calculation: mechanical/L-2002
+cases:
+- id: L-2002-V1
+  title: Office building
+  kind: hand_calculation
+  source: 'Tables 6-4 and 6-1: 0.85 and 1.00'
+  inputs:
+    structure: building_main_frame
+    occupancy_category: II
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      directionality_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2002-V2
+  title: Round stack of a hospital
+  kind: hand_calculation
+  source: 0.95 x 1.15
+  inputs:
+    structure: round_chimney_or_tank
+    occupancy_category: IV
+  expect:
+    warnings: *id001
+    results:
+      directionality_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 1.0925
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2002-V3
+  title: Barn in a hurricane-prone region, 120 mph
+  kind: hand_calculation
+  source: 'Category I above 100 mph: 0.77'
+  inputs:
+    structure: building_main_frame
+    occupancy_category: I
+    hurricane_prone: 'yes'
+    wind_speed:
+      value: 120.0
+      unit: mph
+  expect:
+    warnings: *id001
+    results:
+      importance_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 0.6545
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2002-V4
+  title: Square tank, other load combinations
+  kind: hand_calculation
+  source: K_d = 1.0 outside the combinations of ASCE 7
+  inputs:
+    structure: square_chimney_or_tank
+    load_combinations: other
+  expect:
+    warnings:
+    - not_calibrated
+    results:
+      directionality_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2002-V5
+  title: Category I at exactly 100 mph
+  kind: boundary
+  source: The factor 0.77 needs more than 100 mph
+  inputs:
+    structure: building_cladding
+    occupancy_category: I
+    hurricane_prone: 'yes'
+    wind_speed:
+      value: 100.0
+      unit: mph
+  expect:
+    warnings: *id001
+    results:
+      importance_factor:
+        value: 0.87
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2002-V6
+  title: Negative wind speed
+  kind: reject
+  source: A speed is positive
+  inputs:
+    structure: building_cladding
+    wind_speed:
+      value: -10.0
+      unit: mph
+  expect_error: out_of_scope

@@ -1,0 +1,27 @@
+---
+/** Cone, dome and single slope over a circular tank.
+ *  Slots: D, h (rise), th (slope at the edge), R (sphere radius), V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="Three shapes side by side: a cone, a spherical dome and a single slope, each over the same circular tank, with diameter, rise, edge angle and sphere radius marked.">
+  <Defs />
+  <g fill="#cfe3ee" stroke="#14232b" stroke-width="2">
+    <path d="M20 90 L75 58 L130 90 Z" />
+    <path d="M165 90 A70 70 0 0 1 275 90 Z" />
+    <path d="M310 90 L420 50 L420 90 Z" />
+  </g>
+  <g fill="none" stroke="#9aa7ac" stroke-width="2"><path d="M20 92 V150 M130 92 V150 M165 92 V150 M275 92 V150 M310 92 V150 M420 92 V150" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="22" y1="142" x2="128" y2="142" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="75" y1="61" x2="75" y2="88" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M52 90 A32 32 0 0 0 47.7 73.9" />
+    <line x1="220" y1="133.3" x2="256" y2="75" marker-end="url(#ah)" />
+    <circle cx="220" cy="133.3" r="2" fill="#3a4a52" />
+    <path d="M350 90 A40 40 0 0 0 347.6 76.3" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={70} y={160} /><Sym s={l.h} x={80} y={82} /><Sym s={l.th} x={56} y={87} /><Sym s={l.R} x={244} y={116} /><Sym s={l.th} x={354} y={88} /><Sym s={l.V} x={208} y={82} /></g>
+  <g class="note"><text x="60" y="190">cone</text><text x="204" y="190">dome</text><text x="332" y="190">single slope</text></g>
+</svg>

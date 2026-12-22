@@ -1,0 +1,192 @@
+calculation: mechanical/L-1205
+cases:
+- id: L-1205-V1
+  title: Interior column, 50 lb/ft², 900 ft², one floor
+  kind: hand_calculation
+  source: 0.25 + 15/sqrt(3600) = 0.50
+  inputs:
+    live_load:
+      value: 50.0
+      unit: lbf/ft^2
+    element: interior_column
+    tributary_area:
+      value: 900.0
+      unit: ft^2
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      reduction_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_live_load:
+        value: 1.19700647
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      influence_area:
+        value: 334.450944
+        unit: m^2
+        rel_tol: 1.0e-06
+      member_load:
+        value: 100.084986
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1205-V2
+  title: Interior beam, 600 ft²
+  kind: hand_calculation
+  source: 'K_LL = 2: 0.25 + 15/sqrt(1200)'
+  inputs:
+    live_load:
+      value: 80.0
+      unit: lbf/ft^2
+    element: interior_beam
+    tributary_area:
+      value: 600.0
+      unit: ft^2
+  expect:
+    warnings: *id001
+    results:
+      reduction_factor:
+        value: 0.683012702
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_live_load:
+        value: 2.616226
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1205-V3
+  title: 'Column under five floors: held at 0.40'
+  kind: hand_calculation
+  source: 0.25 + 15/sqrt(4 x 5000) = 0.356 < 0.40
+  inputs:
+    live_load:
+      value: 50.0
+      unit: lbf/ft^2
+    element: interior_column
+    tributary_area:
+      value: 5000.0
+      unit: ft^2
+    floors_supported: 5
+  expect:
+    warnings:
+    - least_value
+    results:
+      reduction_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      equation_factor:
+        value: 0.356066017
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1205-V4
+  title: Storage, 6 kN/m², column under two floors
+  kind: hand_calculation
+  source: 'Above 4.79 kN/m²: 20 % off for two or more floors'
+  inputs:
+    live_load:
+      value: 6.0
+      unit: kN/m^2
+    element: interior_column
+    tributary_area:
+      value: 100.0
+      unit: m^2
+    floors_supported: 2
+  expect:
+    warnings:
+    - limited_reduction
+    results:
+      reduced_live_load:
+        value: 4.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      member_load:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1205-V5
+  title: Influence area of exactly 400 ft²
+  kind: boundary
+  source: '0.25 + 15/20 = 1.0: the reduction starts here'
+  inputs:
+    live_load:
+      value: 50.0
+      unit: lbf/ft^2
+    element: interior_column
+    tributary_area:
+      value: 100.0
+      unit: ft^2
+  expect:
+    warnings: *id001
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1205-V6
+  title: Assembly hall
+  kind: hand_calculation
+  source: No reduction for public assembly
+  inputs:
+    live_load:
+      value: 100.0
+      unit: lbf/ft^2
+    element: interior_beam
+    tributary_area:
+      value: 900.0
+      unit: ft^2
+    occupancy: public_assembly
+  expect:
+    warnings:
+    - no_reduction
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1205-V7
+  title: One-way slab, wide strip
+  kind: hand_calculation
+  source: The area is limited to 1.5 x 8² = 96 m²
+  inputs:
+    live_load:
+      value: 2.0
+      unit: kN/m^2
+    element: one_way_slab
+    tributary_area:
+      value: 200.0
+      unit: m^2
+    slab_span:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - slab_area_limited
+    results:
+      influence_area:
+        value: 96.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.716627796
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1205-V8
+  title: No floors
+  kind: reject
+  source: A member supports at least one floor
+  inputs:
+    live_load:
+      value: 2.0
+      unit: kN/m^2
+    element: interior_beam
+    tributary_area:
+      value: 50.0
+      unit: m^2
+    floors_supported: 0
+  expect_error: out_of_scope

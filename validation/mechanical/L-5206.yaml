@@ -1,0 +1,102 @@
+calculation: mechanical/L-5206
+cases:
+- id: L-5206-V1
+  title: Mountain site
+  kind: hand_calculation
+  source: 1.2 x 0.5 = 0.6 kN/m2; roof 0.8 x 0.6 = 0.48.
+  inputs:
+    basis: nearby_station
+    nearby_pressure:
+      value: 0.5
+      unit: kN/m^2
+    roof_coefficient: 0.8
+  expect:
+    warnings:
+    - survey_first
+    results:
+      site_snow_pressure:
+        value: 0.6
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      mountain_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_snow_load:
+        value: 0.48
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5206-V2
+  title: Flat site
+  kind: hand_calculation
+  source: 'No increase: 0.5 kN/m2.'
+  inputs:
+    basis: nearby_station
+    nearby_pressure:
+      value: 0.5
+      unit: kN/m^2
+    mountain_site: 'no'
+  expect:
+    no_warnings: true
+    results:
+      site_snow_pressure:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      mountain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5206-V3
+  title: From snow depth
+  kind: hand_calculation
+  source: 0.4 x 150 x 9.8/1000 = 0.588 kN/m2.
+  inputs:
+    basis: snow_depth
+    snow_depth:
+      value: 0.4
+      unit: m
+    snow_density:
+      value: 150
+      unit: kg/m^3
+  expect:
+    warnings:
+    - measured_on_site
+    results:
+      site_snow_pressure:
+        value: 0.588
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      mountain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5206-B1
+  title: No snow
+  kind: boundary
+  source: Depth 0 gives 0.
+  inputs:
+    basis: snow_depth
+    snow_depth:
+      value: 0
+      unit: m
+    snow_density:
+      value: 150
+      unit: kg/m^3
+    mountain_site: 'no'
+  expect:
+    results:
+      site_snow_pressure:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-5206-R1
+  title: Density missing
+  kind: reject
+  source: The depth alone is not enough.
+  inputs:
+    basis: snow_depth
+    snow_depth:
+      value: 0.4
+      unit: m
+  expect_error: missing_input

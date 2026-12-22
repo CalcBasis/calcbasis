@@ -1,0 +1,187 @@
+calculation: mechanical/T-5205
+cases:
+- id: T-5205-V1
+  title: 1 kPa of vacuum over 0.2 m of oil
+  kind: hand_calculation
+  source: p_b = 0.462 kPa, oil 1.569 kPa.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+    external_pressure:
+      value: 1.0
+      unit: kPa
+    liquid_level:
+      value: 0.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      plate_pressure:
+        value: 0.461893215
+        unit: kPa
+        rel_tol: 1.0e-06
+      holding_pressure:
+        value: 2.03095721
+        unit: kPa
+        rel_tol: 1.0e-06
+      vacuum_net:
+        value: -1.03095721
+        unit: kPa
+        rel_tol: 1.0e-06
+      level_for_vacuum:
+        value: 0.0685895266
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 49.2378664
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-5205-V2
+  title: Flood of 1.5 m around a tank with 1 m of oil
+  kind: hand_calculation
+  source: p_f = 14.71 kPa against 0.462 + 7.845 kPa; the tank of 600 kN floats.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+    liquid_level:
+      value: 1.0
+      unit: m
+    flood_level:
+      value: 1.5
+      unit: m
+    tank_weight:
+      value: 600.0
+      unit: kN
+  expect:
+    warnings:
+    - flood_lifts_bottom
+    - tank_floats
+    results:
+      flood_pressure:
+        value: 14.709975
+        unit: kPa
+        rel_tol: 1.0e-06
+      flood_net:
+        value: 6.40276179
+        unit: kPa
+        rel_tol: 1.0e-06
+      level_for_flood:
+        value: 1.816125
+        unit: m
+        rel_tol: 1.0e-06
+      buoyancy_net:
+        value: 1556.59497
+        unit: kN
+        rel_tol: 1.0e-06
+      level_against_floating:
+        value: 1.63156069
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-5205-X1
+  title: Archimedes
+  kind: cross_check
+  source: 'The tank floats when it is lighter than the displaced water: net force = 1000·g·V_out − 800·g·V_in −
+    W.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+    liquid_level:
+      value: 1.0
+      unit: m
+    flood_level:
+      value: 1.5
+      unit: m
+    tank_weight:
+      value: 600.0
+      unit: kN
+  expect:
+    results:
+      buoyancy_net:
+        value: 1556.59497
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-5205-B1
+  title: Empty tank under vacuum
+  kind: boundary
+  source: The plates alone hold 0.46 kPa.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+    external_pressure:
+      value: 0.6
+      unit: kPa
+  expect:
+    warnings:
+    - vacuum_lifts_bottom
+    results:
+      holding_pressure:
+        value: 0.461893215
+        unit: kPa
+        rel_tol: 1.0e-06
+      vacuum_net:
+        value: 0.138106785
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-5205-B2
+  title: No vacuum and no flood
+  kind: boundary
+  source: Nothing lifts the bottom.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      level_for_vacuum:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      level_for_flood:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-5205-R1
+  title: 10 kPa of vacuum
+  kind: reject
+  source: Outside Appendix V.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    specific_gravity: 0.8
+    external_pressure:
+      value: 10.0
+      unit: kPa
+  expect_error: out_of_scope

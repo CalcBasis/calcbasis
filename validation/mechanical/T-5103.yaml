@@ -1,0 +1,423 @@
+calculation: mechanical/T-5103
+cases:
+- id: T-5103-V1
+  title: Design pressure
+  kind: hand_calculation
+  source: U = 78.5·(5 − 0.4) − 100 = 261.1 kN on 12 anchors with 105 MPa.
+  inputs:
+    load_case: design_pressure
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 5.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    anchor_area:
+      value: 300.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      net_uplift:
+        value: 261.1
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_load:
+        value: 21.7583333
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 207.222222
+        unit: mm**2
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 105.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 72.5277778
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.0740741
+        unit: percent
+        rel_tol: 1.0e-06
+      shell_stress_limit:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fewest_anchors:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_spacing:
+        value: 2.61799388
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-5103-V2
+  title: Test pressure
+  kind: hand_calculation
+  source: U = 78.5·(6.25 − 0.4) − 100 kN.
+  inputs:
+    load_case: test_pressure
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 6.25
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+  expect:
+    results:
+      net_uplift:
+        value: 359.225
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shell_stress_limit:
+        value: 170.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-V3
+  title: Failure pressure
+  kind: hand_calculation
+  source: U = 78.5·(1.5·6 − 0.4) − 100 kN with the full yield strength.
+  inputs:
+    load_case: failure_pressure
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 6.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    shell_yield:
+      value: 240.0
+      unit: MPa
+  expect:
+    results:
+      net_uplift:
+        value: 575.1
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shell_stress_limit:
+        value: 240.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-V4
+  title: Wind
+  kind: hand_calculation
+  source: U = 78.5·1.44 + 4·350/10 − 150 = 103.04 kN.
+  inputs:
+    load_case: wind
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 150.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    roof_wind_pressure:
+      value: 1.44
+      unit: kPa
+    overturning_moment:
+      value: 350.0
+      unit: kN*m
+  expect:
+    results:
+      net_uplift:
+        value: 103.04
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-V5
+  title: Earthquake
+  kind: hand_calculation
+  source: U = 4·2000/10 − 150·0.96 = 656 kN.
+  inputs:
+    load_case: seismic
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 150.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    overturning_moment:
+      value: 2000.0
+      unit: kN*m
+    vertical_acceleration: 0.1
+  expect:
+    results:
+      net_uplift:
+        value: 656.0
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 273.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-5103-V6
+  title: Pressure with wind
+  kind: hand_calculation
+  source: U = 78.5·(2 + 1.44 − 0.4) + 140 − 100 = 278.64 kN.
+  inputs:
+    load_case: pressure_wind
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 5.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    roof_wind_pressure:
+      value: 1.44
+      unit: kPa
+    overturning_moment:
+      value: 350.0
+      unit: kN*m
+  expect:
+    results:
+      net_uplift:
+        value: 278.64
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-V7
+  title: Pressure with an earthquake
+  kind: hand_calculation
+  source: U = 78.5·(2 − 0.4) + 800 − 96 = 829.6 kN.
+  inputs:
+    load_case: pressure_seismic
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 5.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    overturning_moment:
+      value: 2000.0
+      unit: kN*m
+    vertical_acceleration: 0.1
+  expect:
+    results:
+      net_uplift:
+        value: 829.6
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-V8
+  title: Frangible roof
+  kind: hand_calculation
+  source: U = 78.5·(3·1 − 0.4) − 100 = 104.1 kN.
+  inputs:
+    load_case: frangible_roof
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 1.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+  expect:
+    results:
+      net_uplift:
+        value: 104.1
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-X1
+  title: Wind case by the formula in US units
+  kind: cross_check
+  source: U = P_WR·D²·4.08 + 4·M_WH/D − W_2 with P_WR in inches of water, D in ft, M_WH in ft·lbf and W_2 in lbf.
+  inputs:
+    load_case: wind
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 150.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    roof_wind_pressure:
+      value: 1.44
+      unit: kPa
+    overturning_moment:
+      value: 350.0
+      unit: kN*m
+  expect:
+    results:
+      net_uplift:
+        value: 102.934016
+        unit: kN
+        rel_tol: 0.003
+- id: T-5103-B1
+  title: The dead load is enough
+  kind: boundary
+  source: U = 78.5·0.1 − 100 is negative.
+  inputs:
+    load_case: design_pressure
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 0.1
+      unit: kPa
+  expect:
+    warnings:
+    - no_uplift
+    results:
+      net_uplift:
+        value: -92.15
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: T-5103-B2
+  title: Too few and too small anchors
+  kind: boundary
+  source: Eight anchors stand 3.93 m apart.
+  inputs:
+    load_case: design_pressure
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 100.0
+      unit: kN
+    anchors: 8
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    pressure:
+      value: 5.0
+      unit: kPa
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    anchor_area:
+      value: 200.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_few_anchors
+    - anchor_too_small
+    results:
+      fewest_anchors:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 163.1875
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-5103-R1
+  title: Wind without a moment
+  kind: reject
+  source: The wind case needs the moment and the pressure on the roof.
+  inputs:
+    load_case: wind
+    diameter:
+      value: 10.0
+      unit: m
+    dead_load:
+      value: 150.0
+      unit: kN
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+  expect_error: missing_input

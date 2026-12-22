@@ -1,0 +1,371 @@
+calculation: mechanical/T-6006
+cases:
+- id: T-6006-P1
+  title: Example 5, annular plate of 0.25 in
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 5: w_a = 1810 lbf/ft, w_t =
+    875 lbf/ft, J = 0.853.'
+  inputs:
+    ringwall_moment:
+      value: 31032.5035286
+      unit: kN*m
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    shell_weight:
+      value: 949.695314858
+      unit: kN
+    annular_thickness:
+      value: 6.35
+      unit: mm
+    annular_yield:
+      value: 206.842718795
+      unit: MPa
+    roof_weight:
+      value: 272.675985015
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      liquid_load:
+        value: 26.4149643
+        unit: kN/m
+        rel_tol: 0.005
+      shell_load:
+        value: 12.7696651
+        unit: kN/m
+        rel_tol: 0.001
+      anchorage_ratio:
+        value: 0.853
+        unit: '1'
+        rel_tol: 0.005
+      state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6006-P2
+  title: Example 5, annular plate of 0.4375 in
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 5: w_a = 3168 lbf/ft, w_t =
+    875 lbf/ft, J = 0.566.'
+  inputs:
+    ringwall_moment:
+      value: 31032.5035286
+      unit: kN*m
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    shell_weight:
+      value: 949.695314858
+      unit: kN
+    annular_thickness:
+      value: 11.1125
+      unit: mm
+    annular_yield:
+      value: 206.842718795
+      unit: MPa
+    roof_weight:
+      value: 272.675985015
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      liquid_load:
+        value: 46.2334845
+        unit: kN/m
+        rel_tol: 0.005
+      shell_load:
+        value: 12.7696651
+        unit: kN/m
+        rel_tol: 0.001
+      anchorage_ratio:
+        value: 0.566
+        unit: '1'
+        rel_tol: 0.005
+      state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_width:
+        value: 0.941832
+        unit: m
+        rel_tol: 0.005
+- id: T-6006-V1
+  title: Vertical acceleration and internal pressure
+  kind: hand_calculation
+  source: G_e = 0.96·G; w_int = 1 kPa·30 m/4 = 7.5 kN/m.
+  inputs:
+    ringwall_moment:
+      value: 30000.0
+      unit: kN*m
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    shell_weight:
+      value: 900.0
+      unit: kN
+    annular_thickness:
+      value: 8.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    roof_weight:
+      value: 300.0
+      unit: kN
+    vertical_acceleration: 0.1
+    internal_pressure:
+      value: 1.0
+      unit: kPa
+  expect:
+    results:
+      anchorage_ratio:
+        value: 0.688575835
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 39.1859959
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shell_load:
+        value: 12.7323954
+        unit: kN/m
+        rel_tol: 1.0e-06
+      pressure_uplift:
+        value: 7.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.7127165
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-6006-V2
+  title: Narrow annular plate
+  kind: hand_calculation
+  source: w_a = 5742·12·0.85·0.3 N/m = 17.57 kN/m.
+  inputs:
+    ringwall_moment:
+      value: 20000.0
+      unit: kN*m
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    shell_weight:
+      value: 900.0
+      unit: kN
+    annular_thickness:
+      value: 8.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    roof_weight:
+      value: 300.0
+      unit: kN
+    annular_width:
+      value: 0.3
+      unit: m
+  expect:
+    results:
+      liquid_load:
+        value: 17.57052
+        unit: kN/m
+        rel_tol: 1.0e-06
+      anchorage_ratio:
+        value: 0.733336113
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6006-B1
+  title: 'Small tank: the limit with the diameter counts'
+  kind: boundary
+  source: w_a = 201.1·H·D·G and L = 0.035·D = 0.21 m.
+  inputs:
+    ringwall_moment:
+      value: 100.0
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+    liquid_level:
+      value: 5.0
+      unit: m
+    specific_gravity: 1.0
+    shell_weight:
+      value: 60.0
+      unit: kN
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      liquid_load:
+        value: 6.033
+        unit: kN/m
+        rel_tol: 1.0e-06
+      ring_width:
+        value: 0.21
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-6006-B2
+  title: Not stable without anchors
+  kind: boundary
+  source: The first tank with four times the moment.
+  inputs:
+    ringwall_moment:
+      value: 124130.014114
+      unit: kN*m
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    shell_weight:
+      value: 949.695314858
+      unit: kN
+    annular_thickness:
+      value: 6.35
+      unit: mm
+    annular_yield:
+      value: 206.842718795
+      unit: MPa
+    roof_weight:
+      value: 272.675985015
+      unit: kN
+  expect:
+    warnings:
+    - anchors_needed
+    results:
+      state:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_ratio:
+        value: 3.412
+        unit: '1'
+        rel_tol: 0.005
+- id: T-6006-B3
+  title: Annular plate thicker than the shell
+  kind: boundary
+  source: Only the thickness of the shell may count.
+  inputs:
+    ringwall_moment:
+      value: 20000.0
+      unit: kN*m
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    shell_weight:
+      value: 900.0
+      unit: kN
+    annular_thickness:
+      value: 12.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    roof_weight:
+      value: 300.0
+      unit: kN
+    shell_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - plate_above_shell
+    results:
+      shell_load:
+        value: 12.7323954
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-6006-B4
+  title: Gas pressure that lifts the shell alone
+  kind: boundary
+  source: 0.4·w_int = 30 kN/m is more than the weight and the liquid hold.
+  inputs:
+    ringwall_moment:
+      value: 100.0
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+    liquid_level:
+      value: 5.0
+      unit: m
+    specific_gravity: 1.0
+    shell_weight:
+      value: 60.0
+      unit: kN
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    internal_pressure:
+      value: 50.0
+      unit: kPa
+  expect:
+    warnings:
+    - no_resistance
+    results:
+      pressure_uplift:
+        value: 75.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      state:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6006-R1
+  title: No shell weight
+  kind: reject
+  source: The shell weight has to be above zero.
+  inputs:
+    ringwall_moment:
+      value: 20000.0
+      unit: kN*m
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    shell_weight:
+      value: 0.0
+      unit: kN
+    annular_thickness:
+      value: 12.0
+      unit: mm
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    roof_weight:
+      value: 300.0
+      unit: kN
+  expect_error: out_of_scope

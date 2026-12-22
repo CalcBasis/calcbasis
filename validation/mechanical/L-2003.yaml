@@ -1,0 +1,140 @@
+calculation: mechanical/L-2003
+cases:
+- id: L-2003-V1
+  title: Suburb, 1000 m deep, 40 m building
+  kind: hand_calculation
+  source: 'max(2630, 1312) ft = 801.6 m < 1000 m: exposure B'
+  inputs:
+    upwind_surface: urban_suburban_wooded
+    fetch:
+      value: 1000.0
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+  expect:
+    warnings:
+    - exposure_b
+    results:
+      exposure_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_for_b:
+        value: 801.624
+        unit: m
+        rel_tol: 1.0e-06
+      length_for_d:
+        value: 1524.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2003-V2
+  title: The same suburb with a 120 m tower
+  kind: hand_calculation
+  source: '10 h = 1200 m > 1000 m: exposure C'
+  inputs:
+    upwind_surface: urban_suburban_wooded
+    fetch:
+      value: 1000.0
+      unit: m
+    height:
+      value: 120.0
+      unit: m
+  expect:
+    warnings:
+    - exposure_c
+    results:
+      exposure_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_for_b:
+        value: 1200.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2003-V3
+  title: Suburb 150 m from a large lake
+  kind: hand_calculation
+  source: 'Inland distance max(201 m, 10 x 15 m) > 150 m and water fetch > 1524 m: exposure D'
+  inputs:
+    upwind_surface: urban_suburban_wooded
+    fetch:
+      value: 150.0
+      unit: m
+    height:
+      value: 15.0
+      unit: m
+    water_fetch:
+      value: 3000.0
+      unit: m
+  expect:
+    warnings:
+    - exposure_d
+    - shoreline
+    results:
+      exposure_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inland_distance:
+        value: 201.168
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2003-V4
+  title: Sea front in a hurricane-prone region
+  kind: hand_calculation
+  source: Water counts as roughness C there
+  inputs:
+    upwind_surface: water
+    fetch:
+      value: 5000.0
+      unit: m
+    height:
+      value: 15.0
+      unit: m
+    hurricane_prone: 'yes'
+  expect:
+    warnings:
+    - hurricane_water
+    results:
+      exposure_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2003-V5
+  title: House with exactly 1500 ft of suburb upwind
+  kind: boundary
+  source: The reduced length for h up to 30 ft
+  inputs:
+    upwind_surface: urban_suburban_wooded
+    fetch:
+      value: 1500.0
+      unit: ft
+    height:
+      value: 30.0
+      unit: ft
+  expect:
+    warnings:
+    - exposure_b
+    results:
+      exposure_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_for_b:
+        value: 457.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-2003-V6
+  title: Zero height
+  kind: reject
+  source: The height is positive
+  inputs:
+    upwind_surface: open_country
+    fetch:
+      value: 100.0
+      unit: m
+    height:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

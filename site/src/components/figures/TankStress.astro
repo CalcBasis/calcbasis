@@ -1,0 +1,17 @@
+---
+/** Stress-strain curve of the shell plate with the two allowable stresses. Slots: Fy, Fu, Sd, St. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Stress over strain of a steel plate. The allowable stresses for the product and for the water test lie well below the yield strength.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="215" x2="70" y2="24" marker-end="url(#ah)" /><line x1="70" y1="215" x2="410" y2="215" marker-end="url(#ah)" /></g>
+  <path d="M70 215 L96 101 L150 101 C190 60 250 40 300 41 C340 42 366 56 380 74" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <g stroke="#56666e" stroke-width="1" stroke-dasharray="4 3"><line x1="64" y1="101" x2="96" y2="101" /><line x1="64" y1="41" x2="300" y2="41" /></g>
+  <g stroke="#b93a0a" stroke-width="2"><line x1="64" y1="139" x2="310" y2="139" /><line x1="64" y1="129" x2="310" y2="129" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.Fy} x={38} y={106} /><Sym s={l.Fu} x={38} y={46} /></g>
+  <g class="sym load"><Sym s={l.Sd} x={316} y={150} /><Sym s={l.St} x={316} y={130} /></g>
+  <g class="note"><text x="78" y="22">stress</text><text x="372" y="234">strain</text><text x="190" y="156">product</text><text x="190" y="122">water test</text></g>
+</svg>

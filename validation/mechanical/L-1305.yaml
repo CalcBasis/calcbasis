@@ -1,0 +1,156 @@
+calculation: mechanical/L-1305
+cases:
+- id: L-1305-V1
+  title: 'Commentary example 1: 4 in. secondary drain'
+  kind: published
+  source: >-
+    ASCE 7-02 commentary C8, example 1: R = 5.2 (2 + 1.19) = 16.6 lb/ft²; Q = 0.0104 x 2500 x 3.75 = 97.5 gal/min
+    = 6.2 L/s
+  inputs:
+    static_head:
+      value: 2.0
+      unit: in
+    hydraulic_head:
+      value: 1.19
+      unit: in
+    roof_area:
+      value: 2500.0
+      unit: ft^2
+    rainfall_intensity:
+      value: 3.75
+      unit: in/h
+    slope:
+      value: 1.2
+      unit: deg
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      rain_load:
+        value: 0.794237736
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drain_flow:
+        value: 6.145149
+        unit: L/s
+        rel_tol: 1.0e-06
+      water_depth:
+        value: 81.026
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-1305-V2
+  title: 'Commentary example 2: 12 in. channel scupper'
+  kind: published
+  source: 'ASCE 7-02 commentary C8, example 2: R = 5.2 (2 + 3) = 26 lb/ft²; Q = 179 gal/min = 11.3 L/s'
+  inputs:
+    static_head:
+      value: 2.0
+      unit: in
+    hydraulic_head:
+      value: 3.0
+      unit: in
+    roof_area:
+      value: 11500.0
+      unit: ft^2
+    rainfall_intensity:
+      value: 1.5
+      unit: in/h
+  expect:
+    warnings: *id001
+    results:
+      rain_load:
+        value: 1.24488673
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drain_flow:
+        value: 11.3070742
+        unit: L/s
+        rel_tol: 1.0e-06
+      static_load:
+        value: 0.497954693
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1305-V3
+  title: Metric heads
+  kind: hand_calculation
+  source: 5.2 lb/ft² per inch = 0.009802 kN/m² per mm; 130 mm
+  inputs:
+    static_head:
+      value: 100.0
+      unit: mm
+    hydraulic_head:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings: *id001
+    results:
+      rain_load:
+        value: 1.27429351
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1305-V4
+  title: Nearly flat roof
+  kind: hand_calculation
+  source: 'Slope of 0.6° is below 1.19°: ponding check'
+  inputs:
+    static_head:
+      value: 50.0
+      unit: mm
+    hydraulic_head:
+      value: 25.0
+      unit: mm
+    slope:
+      value: 0.6
+      unit: deg
+  expect:
+    warnings:
+    - check_ponding
+    results:
+      rain_load:
+        value: 0.735169331
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1305-V5
+  title: Overflow along the whole edge
+  kind: boundary
+  source: The hydraulic head is zero
+  inputs:
+    static_head:
+      value: 50.0
+      unit: mm
+    hydraulic_head:
+      value: 0.0
+      unit: mm
+    roof_area:
+      value: 200.0
+      unit: m^2
+    rainfall_intensity:
+      value: 90.0
+      unit: mm/h
+  expect:
+    warnings:
+    - head_zero
+    results:
+      rain_load:
+        value: 0.490112887
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drain_flow:
+        value: 5.0
+        unit: L/s
+        rel_tol: 1.0e-06
+- id: L-1305-V6
+  title: Roof area without rainfall
+  kind: reject
+  source: The flow needs both
+  inputs:
+    static_head:
+      value: 50.0
+      unit: mm
+    hydraulic_head:
+      value: 20.0
+      unit: mm
+    roof_area:
+      value: 200.0
+      unit: m^2
+  expect_error: missing_input
