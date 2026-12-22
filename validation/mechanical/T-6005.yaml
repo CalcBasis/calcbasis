@@ -1,0 +1,242 @@
+calculation: mechanical/T-6005
+cases:
+- id: T-6005-P1
+  title: Example 6, bottom course of the 100 ft tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 6: N_h = 7098, N_i = 1312 and
+    N_c = 163 lbf/in, σ_T = 15,449 psi. The example rounds A_i to 0.210 but calculates with 0.214.'
+  inputs:
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    depth:
+      value: 12.192
+      unit: m
+    thickness:
+      value: 14.2875
+      unit: mm
+    impulsive_acceleration: 0.2139
+    convective_acceleration: 0.054
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    vertical_acceleration: 0.125
+  expect:
+    no_warnings: true
+    results:
+      static_force:
+        value: 1243.05028
+        unit: N/mm
+        rel_tol: 0.002
+      impulsive_force:
+        value: 229.766408
+        unit: N/mm
+        rel_tol: 0.002
+      convective_force:
+        value: 28.5456741
+        unit: N/mm
+        rel_tol: 0.01
+      hoop_stress:
+        value: 106.517105
+        unit: MPa
+        rel_tol: 0.002
+- id: T-6005-V1
+  title: Second course of a 30 m tank
+  kind: hand_calculation
+  source: All parts by hand for Y/H = 0.8.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    depth:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 12.0
+      unit: mm
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.06
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    vertical_acceleration: 0.1
+    joint_efficiency: 0.85
+  expect:
+    results:
+      static_force:
+        value: 1162.035
+        unit: N/mm
+        rel_tol: 1.0e-06
+      impulsive_force:
+        value: 242.633445
+        unit: N/mm
+        rel_tol: 1.0e-06
+      convective_force:
+        value: 38.6368496
+        unit: N/mm
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 119.484994
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 180.88
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.057604
+        unit: percent
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 7.92691248
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-6005-V2
+  title: Slim tank, deep course
+  kind: hand_calculation
+  source: 'D/H = 0.5 and Y above 0.75·D: N_i = 2.6·A_i·G·D².'
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    liquid_level:
+      value: 16.0
+      unit: m
+    specific_gravity: 1.0
+    depth:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 8.0
+      unit: mm
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.05
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      impulsive_force:
+        value: 33.28
+        unit: N/mm
+        rel_tol: 1.0e-06
+      static_force:
+        value: 458.64
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: T-6005-V3
+  title: Slim tank, high course
+  kind: hand_calculation
+  source: Y = 3 m = 0.375·D, so Y/(0.75·D) = 0.5.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    liquid_level:
+      value: 16.0
+      unit: m
+    specific_gravity: 1.0
+    depth:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.05
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      impulsive_force:
+        value: 25.056
+        unit: N/mm
+        rel_tol: 1.0e-06
+      convective_force:
+        value: 1.48935396
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: T-6005-B1
+  title: Thin shell above the limit
+  kind: boundary
+  source: The same course with 6 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    depth:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.06
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    vertical_acceleration: 0.1
+    joint_efficiency: 0.85
+  expect:
+    warnings:
+    - overstressed
+    results:
+      hoop_stress:
+        value: 238.969988
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-6005-R1
+  title: Depth larger than the level
+  kind: reject
+  source: Y counts down from the surface.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    depth:
+      value: 12.5
+      unit: m
+    thickness:
+      value: 12.0
+      unit: mm
+    impulsive_acceleration: 0.2
+    convective_acceleration: 0.06
+    design_stress:
+      value: 160.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

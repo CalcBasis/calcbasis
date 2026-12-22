@@ -96,3 +96,97 @@ def test_more_wind_asks_for_more():
     ]
     assert ratios[1] / ratios[0] == pytest.approx(2.25)
     assert ratios[2] / ratios[0] == pytest.approx(4.0)
+
+
+QUAKE = {"impulsive_acceleration": 0.2, "convective_acceleration": 0.05}
+
+
+@pytest.mark.parametrize(("diameter", "level"), [(40.0, 10.0), (12.0, 15.0)])
+def test_the_base_shear_uses_the_effective_weights(diameter, level):
+    tank = {"diameter": q(diameter, "m"), "liquid_level": q(level, "m"), "specific_gravity": 0.9}
+    liquid = out("T-6003", **tank)
+    force = out("T-6004", shell_weight=q(500.0, "kN"), shell_centroid=q(5.0, "m"), **QUAKE, **tank)
+    assert force["impulsive_shear"] == pytest.approx(0.2 * (500.0 + liquid["impulsive_weight"]))
+    assert force["convective_shear"] == pytest.approx(0.05 * liquid["convective_weight"])
+    assert force["slab_moment"] > force["ringwall_moment"]
+
+
+def test_the_effective_weights_hardly_jump_where_the_formulas_change():
+    wide, slim = (
+        out("T-6003", diameter=q(20.0, "m"), liquid_level=q(level, "m"), specific_gravity=1.0)
+        for level in (14.999, 15.001)
+    )
+    for name in ("impulsive_weight", "convective_weight", "impulsive_arm", "impulsive_slab_arm"):
+        assert wide[name] == pytest.approx(slim[name], rel=0.01)
+
+
+def test_the_two_anchor_calculations_agree_for_an_earthquake():
+    seismic = out(
+        "T-6008",
+        ringwall_moment=q(3000.0, "kN*m"),
+        diameter=q(10.0, "m"),
+        shell_load=q(150.0 / (3.141592653589793 * 10.0), "kN/m"),
+        anchors=12,
+        anchor_yield=q(250.0, "MPa"),
+        vertical_acceleration=0.1,
+    )
+    table = out(
+        "T-5103",
+        load_case="seismic",
+        overturning_moment=q(3000.0, "kN*m"),
+        diameter=q(10.0, "m"),
+        dead_load=q(150.0, "kN"),
+        anchors=12,
+        anchor_yield=q(250.0, "MPa"),
+        vertical_acceleration=0.1,
+    )
+    # The code rounds 4/π to 1.273.
+    assert seismic["anchor_load"] == pytest.approx(table["anchor_load"], rel=1e-3)
+    assert seismic["required_area"] == pytest.approx(table["required_area"], rel=1e-3)
+
+
+def test_the_shell_compression_with_and_without_uplift_meets_at_the_limit():
+    given = {
+        "diameter": q(30.0, "m"),
+        "liquid_level": q(12.0, "m"),
+        "specific_gravity": 0.85,
+    }
+    ratio = out(
+        "T-6006",
+        ringwall_moment=q(30000.0, "kN*m"),
+        shell_weight=q(900.0, "kN"),
+        annular_thickness=q(8.0, "mm"),
+        annular_yield=q(250.0, "MPa"),
+        **given,
+    )
+    moment = 0.7851 * 900.0 * (ratio["shell_load"] + ratio["liquid_load"])
+    shell = {
+        "ringwall_moment": q(moment, "kN*m"),
+        "shell_load": q(ratio["shell_load"], "kN/m"),
+        "shell_thickness": q(12.0, "mm"),
+        "yield_strength": q(250.0, "MPa"),
+        **given,
+    }
+    without = out("T-6007", **shell)
+    lifted = out("T-6007", anchorage_ratio=0.7851, liquid_load=q(ratio["liquid_load"], "kN/m"), **shell)
+    assert lifted["compression_force"] == pytest.approx(without["compression_force"], rel=0.02)
+
+
+def test_the_wave_height_follows_from_the_design_values():
+    period = out("T-6002", diameter=q(30.0, "m"), liquid_level=q(12.0, "m"))["convective_period"]
+    design = out(
+        "T-6001",
+        peak_acceleration=0.2,
+        short_site_factor=1.2,
+        long_site_factor=1.6,
+        convective_period=q(period, "s"),
+    )
+    wave = out(
+        "T-6009",
+        diameter=q(30.0, "m"),
+        convective_period=q(period, "s"),
+        design_second_acceleration=design["design_second_acceleration"],
+        design_short_acceleration=design["design_short_acceleration"],
+    )
+    # The sloshing force is reduced by R_wc = 2, the wave is not.
+    assert wave["wave_acceleration"] == pytest.approx(2.0 * design["convective_acceleration"])

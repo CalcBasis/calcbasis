@@ -1,0 +1,101 @@
+calculation: mechanical/T-6002
+cases:
+- id: T-6002-P1
+  title: Example 1, 100 ft tank with 40 ft of liquid
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 1: 6.09 s from the formula in
+    US units; the rounded factor of the SI formula gives 0.6 % less.'
+  inputs:
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+  expect:
+    results:
+      convective_period:
+        value: 6.09
+        unit: s
+        rel_tol: 0.01
+- id: T-6002-V1
+  title: Both periods of a 30 m tank
+  kind: hand_calculation
+  source: tanh(1.472) from exponentials; T_i = C_i·H·√(ρ·D·1000/(E·t_u))/√(2000)/√(1000).
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    impulsive_coefficient: 6.4
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    specific_gravity: 0.85
+  expect:
+    results:
+      convective_period:
+        value: 6.0068914
+        unit: s
+        rel_tol: 1.0e-06
+      impulsive_period:
+        value: 0.177015254
+        unit: s
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6002-X1
+  title: Sloshing period by wave theory
+  kind: cross_check
+  source: T = 2π·√(D/(2·1.8412·g·tanh(1.8412·2·H/D))), the first mode of a round tank.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+  expect:
+    results:
+      convective_period:
+        value: 4.69464246
+        unit: s
+        rel_tol: 0.01
+- id: T-6002-B1
+  title: 'Deep tank: the depth no longer matters'
+  kind: boundary
+  source: tanh is 1 for H/D = 6, so K_s = 0.578.
+  inputs:
+    diameter:
+      value: 4.0
+      unit: m
+    liquid_level:
+      value: 24.0
+      unit: m
+  expect:
+    results:
+      convective_period:
+        value: 2.0808
+        unit: s
+        rel_tol: 1.0e-06
+      sloshing_coefficient:
+        value: 0.578
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6002-R1
+  title: Coefficient without a thickness
+  kind: reject
+  source: The impulsive period needs both.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    impulsive_coefficient: 6.4
+  expect_error: missing_input

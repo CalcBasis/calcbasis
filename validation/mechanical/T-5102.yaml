@@ -1,0 +1,153 @@
+calculation: mechanical/T-5102
+cases:
+- id: T-5102-V1
+  title: Empty 10 m tank at 190 km/h
+  kind: hand_calculation
+  source: F_s = 0.86·10·8 = 68.8 kN; F_u = 1.44·78.54 = 113.1 kN; N = 250 − 113.1.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    shell_height:
+      value: 8.0
+      unit: m
+    tank_weight:
+      value: 250.0
+      unit: kN
+  expect:
+    warnings:
+    - sliding
+    results:
+      side_force:
+        value: 68.8
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_uplift:
+        value: 113.097336
+        unit: kN
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 136.902664
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_resistance:
+        value: 54.7610658
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.636707
+        unit: percent
+        rel_tol: 1.0e-06
+      level_against_sliding:
+        value: 0.0455683801
+        unit: m
+        rel_tol: 1.0e-06
+      speed_at_sliding:
+        value: 177.920924
+        unit: km/hour
+        rel_tol: 1.0e-06
+- id: T-5102-X1
+  title: At the level that just holds the tank
+  kind: cross_check
+  source: The liquid level found for the first tank brings the utilization to 100 %.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    shell_height:
+      value: 8.0
+      unit: m
+    tank_weight:
+      value: 250.0
+      unit: kN
+    liquid_level:
+      value: 0.0455683801407
+      unit: m
+  expect:
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      speed_at_sliding:
+        value: 190.0
+        unit: km/hour
+        rel_tol: 1.0e-06
+- id: T-5102-V2
+  title: Open tank, half the speed, on smooth ground
+  kind: hand_calculation
+  source: 'F_s = 0.86/4·20·12 = 51.6 kN, no uplift, μ = 0.2: F_f = 100 kN.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    tank_weight:
+      value: 500.0
+      unit: kN
+    wind_speed:
+      value: 95.0
+      unit: km/hour
+    roof: open
+    friction: 0.2
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 51.6
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      utilization:
+        value: 51.6
+        unit: percent
+        rel_tol: 1.0e-06
+      level_against_sliding:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-5102-B1
+  title: Wind lifts the light tank
+  kind: boundary
+  source: The uplift of 113 kN is more than 100 kN.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    shell_height:
+      value: 8.0
+      unit: m
+    tank_weight:
+      value: 100.0
+      unit: kN
+  expect:
+    warnings:
+    - lifted
+    results:
+      normal_force:
+        value: -13.0973355
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-5102-R1
+  title: Liquid above the shell
+  kind: reject
+  source: 9 m of liquid in a shell of 8 m.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    shell_height:
+      value: 8.0
+      unit: m
+    tank_weight:
+      value: 250.0
+      unit: kN
+    liquid_level:
+      value: 9.0
+      unit: m
+  expect_error: invalid_value

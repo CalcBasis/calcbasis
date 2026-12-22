@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
@@ -1763,6 +1763,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-wind', title: 'Forces on a tank in the wind',
     labels: { D: 'D', Hs: 'H_s', H: 'H', Ws: 'W_s', Wr: 'W_r', wL: 'w_L', Fs: 'F_s', Fu: 'F_u' },
     caption: 'The forces in red tip the tank about its far edge. The weights and a band of liquid along the shell hold it down.',
+  },
+  'mechanical/T-5102': {
+    figure: 'tank-slide', title: 'Tank pushed by the wind',
+    labels: { F: 'F_s', R: 'F_f', W: 'W', Fu: 'F_u', H: 'H', Hs: 'H_s', D: 'D' },
+    caption: 'The wind pushes the shell and lifts the roof. Only the weight that is left makes friction under the bottom.',
+  },
+  'mechanical/T-5103': {
+    figure: 'tank-anchor', title: 'Loads on the anchors',
+    labels: { M: 'M', P: 'P', Pw: 'P_WR', W: 'W', T: 'T_b', D: 'D', s: 's' },
+    caption: 'Pressure, wind and earthquake lift the shell. The dead load holds it down, and the anchors take the rest.',
+  },
+  'mechanical/T-6001': {
+    figure: 'tank-spectrum', title: 'Design spectrum of the site',
+    labels: { SDS: 'S_DS', TS: 'T_S', TC: 'T_C', TL: 'T_L', Ai: 'A_i', Ac: 'A_c' },
+    caption: 'The accelerations of the tank follow from the spectrum at the two periods, divided by the reduction for ductility.',
+  },
+  'mechanical/T-6002': {
+    figure: 'tank-slosh', title: 'First sloshing wave',
+    labels: { D: 'D', H: 'H', TC: 'T_C' },
+    caption: 'The surface swings from one side to the other and back in the time T_C.',
+  },
+  'mechanical/T-6003': {
+    figure: 'tank-seismic', title: 'Model of the liquid',
+    labels: { D: 'D', H: 'H', Wi: 'W_i', Wc: 'W_c', Xi: 'X_i', Xc: 'X_c' },
+    caption: 'One part of the liquid moves as if fixed to the shell, the other as if held by springs.',
+  },
+  'mechanical/T-6004': {
+    figure: 'tank-seismic', title: 'Weights, shear and moment',
+    labels: { D: 'D', H: 'H', Wi: 'W_i', Wc: 'W_c', Ws: 'W_s', Wr: 'W_r', V: 'V', M: 'M_rw' },
+    caption: 'Each weight pushes sideways at its own height. The sums are the base shear and the moment.',
+  },
+  'mechanical/T-6005': {
+    figure: 'tank-dynamic-hoop', title: 'Hoop forces over the depth',
+    labels: { H: 'H', Y: 'Y', t: 't', Nh: 'N_h', Ni: 'N_i', Nc: 'N_c' },
+    caption: 'The three parts at the depth Y make the hoop stress there. The widths are not to one scale.',
+  },
+  'mechanical/T-6006': {
+    figure: 'tank-uplift', title: 'Edge that lifts',
+    labels: { wt: 'w_t', wa: 'w_a', L: 'L', ta: 't_a', H: 'H' },
+    caption: 'The shell pulls up a strip of the bottom plate. The liquid on this strip helps to hold it down. The uplift is drawn much too large.',
+  },
+  'mechanical/T-6007': {
+    figure: 'tank-buckle', title: 'Compressed side of the shell',
+    labels: { s: 'σ_c', ts: 't_s', D: 'D', H: 'H', M: 'M_rw', p: 'P_f' },
+    caption: 'The overturning moment presses on one side of the shell. The bulge is drawn much too large.',
+  },
+  'mechanical/T-6008': {
+    figure: 'tank-anchor', title: 'Anchors in an earthquake',
+    labels: { M: 'M_rw', P: 'P_i', W: 'w_t', T: 'P_AB', D: 'D', s: 's' },
+    caption: 'The moment lifts one side of the shell. The weight of shell and roof holds it down, and the anchors take the rest.',
+  },
+  'mechanical/T-6009': {
+    figure: 'tank-slosh', title: 'Wave height and freeboard',
+    labels: { D: 'D', d: 'δ_s', hf: 'h_f', TC: 'T_C' },
+    caption: 'The wave rises above the design level. The freeboard is the height from this level to the top of the shell.',
+  },
+  'mechanical/T-6010': {
+    figure: 'tank-slide', title: 'Tank on its foundation',
+    labels: { F: 'V', R: 'V_s', W: 'W_p', D: 'D', Wfd: 'W_fd', M: 'M_s' },
+    caption: 'Friction under the bottom holds the tank. The foundation adds weight against tipping.',
+  },
+  'mechanical/T-6011': {
+    figure: 'tank-uplift', title: 'Movement at the edge of the tank',
+    labels: { L: 'L', ta: 't_b', y: 'u_1' },
+    caption: 'A tank without anchors lifts on one side, and the pipes there have to follow. The uplift is drawn much too large.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',

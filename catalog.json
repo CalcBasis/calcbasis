@@ -303,9 +303,14 @@
       "description": "Plate thickness of self-supporting cone, dome and umbrella roofs under dead load, live load, snow and vacuum."
     },
     "tank-wind": {
-      "name": "Wind on tanks",
-      "name_zh": "储罐抗风",
-      "description": "Top and intermediate wind girders, buckling of the empty shell, and overturning of tanks without anchors."
+      "name": "Wind and anchorage of tanks",
+      "name_zh": "储罐抗风与锚固",
+      "description": "Top and intermediate wind girders, buckling of the empty shell, overturning and sliding of tanks without anchors, and the anchor bolts for pressure, wind and earthquake."
+    },
+    "tank-seismic": {
+      "name": "Tanks in earthquakes",
+      "name_zh": "储罐抗震",
+      "description": "Design accelerations, sloshing period, moving and sloshing liquid, base shear and overturning moment, hoop stress, uplift, shell buckling, anchors, wave height, sliding and pipe movements by Appendix E of API 650."
     },
     "steel-sections": {
       "name": "Steel materials and section properties",
@@ -419,7 +424,7 @@
     }
   },
   "counts": {
-    "available": 1428,
+    "available": 1441,
     "hosted": 112,
     "planned": 0
   },
@@ -25824,7 +25829,7 @@
             "reason": "no limit given",
             "unit": "rpm"
           },
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         }
       ],
       "outputs": [
@@ -35789,7 +35794,7 @@
           "description": "Equivalent stress (maximum shear) in the chosen wall.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "von_mises_stress",
@@ -144094,7 +144099,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         },
         {
           "name": "limit_ratio",
@@ -170809,7 +170814,7 @@
           "description": "Fewest connectors allowed (50 % of n_f), rounded up.",
           "unit": "1",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "connection_degree",
@@ -198802,7 +198807,7 @@
           "description": "Smallest leg force; negative means tension.",
           "unit": "kN",
           "symbol": "N_min",
-          "symbol_latex": "N_{\\min}"
+          "symbol_latex": "N_{min}"
         },
         {
           "name": "anchor_tension",
@@ -220406,7 +220411,7 @@
       "group": "fits-tolerances",
       "slug": "m-1013-process-capability",
       "guidance": "Use this to judge whether a machine can hold a tolerance. C_p shows what the process could reach with a centred mean, and C_pk what it reaches now. If C_p is good and C_pk is not, move the mean; if both are poor, the scatter has to go down. Values of 1.33 or 1.67 are common demands.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -221270,7 +221275,7 @@
       "group": "machine-fatigue",
       "slug": "m-1115-stress-strength-reliability",
       "guidance": "Use this when a safety factor alone does not say enough: two designs with the same factor can have very different failure rates if their scatter differs. Take the deviations from tests. Without tests, 5 to 8 % of the mean is a common guess for the strength of steel.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -221594,7 +221599,7 @@
       "group": "machine-fatigue",
       "slug": "m-1213-curved-beam",
       "guidance": "Use this for hooks, C-frames, clamps and links whose radius is less than about ten times the height of the section. The stress at the inside is clearly higher than a straight beam formula gives. More width at the inside helps, which is why crane hooks have a trapezoidal section.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223217,7 +223222,7 @@
       "group": "machine-fatigue",
       "slug": "m-1305-strain-life",
       "guidance": "Use this for parts that yield a little at a notch in every cycle, with lives up to about 100 000 cycles. Above that the stress-life method is simpler. Take the local strain at the notch from a strain gauge, a finite element model or a notch rule.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223752,7 +223757,7 @@
       "group": "machine-fatigue",
       "slug": "m-1308-equivalent-load",
       "guidance": "Use this to turn a measured or planned load spectrum into one design load, for example for a gearbox or a bearing. High loads count far more than their share of the time: with an exponent of 6 a load of 1.4 does as much damage as eight cycles at 1.0. Give loads as a share of the nominal load.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -224049,7 +224054,7 @@
       "group": "machine-fatigue",
       "slug": "m-1315-life-distribution",
       "guidance": "Use this to read a life with a wanted reliability from a handful of tests. Parts that did not fail count too: enter them as stopped, or the life comes out too low. A shape above 1 means wear or fatigue, a shape below 1 early failures. For bearings with a known rating see mechanical/M-3108.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -224202,7 +224207,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         },
         {
           "name": "yield_strength",
@@ -224361,7 +224366,7 @@
       "group": "machine-fatigue",
       "slug": "m-1319-impact-factor",
       "guidance": "Use this for dropped loads, stops and hits when the stiffness of the struck part is known. A soft part gets a much lower force than a stiff one. Even a load that is put on suddenly without any fall gives twice its weight. For stops with rubber or springs see mechanical/M-5606.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -226976,7 +226981,7 @@
       "group": "shafts",
       "slug": "m-1501-shaft-section",
       "guidance": "Use this for the nominal stress of a shaft end with keyways or flats, or for the weight and stiffness of a hollow shaft. A normal keyway takes about 10 to 15 % off the section modulus. The notch effect of the keyway comes on top and is usually larger.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -227266,7 +227271,7 @@
       "group": "machine-fatigue",
       "slug": "m-1502-bar-torsion",
       "guidance": "Use this for square and flat drive bars, hexagonal keys and other solid bars that are not round. The highest stress lies in the middle of the long side, where the edge is closest to the axis, and not in the corners. A round bar of the same area is always stiffer.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -227624,7 +227629,7 @@
       "group": "machine-fatigue",
       "slug": "m-1503-column-buckling",
       "guidance": "Use this for push rods, piston rods, screws and struts in machines. Long rods fail by Euler and only the stiffness counts; a stronger steel does not help. Short rods follow the parabola, where the yield strength counts. An off-centre load of a few tenths of the radius lowers the load a lot.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -228109,7 +228114,7 @@
       "group": "shafts",
       "slug": "m-2003-shaft-reactions",
       "guidance": "Use this as the first step of a shaft design. Put the forces of gears and belts in as they act on the shaft, with their signs. The result gives the loads for the bearing choice and the moment for a first diameter. Then check the notches with mechanical/M-2009 and the deflection with mechanical/M-2101.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -229341,7 +229346,7 @@
           "description": "Smaller safety factor of the chosen line and yielding.",
           "unit": "1",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "safety_goodman",
@@ -229515,7 +229520,7 @@
       "group": "shafts",
       "slug": "m-2009-shaft-diameter-criteria",
       "guidance": "Use this to compare the common design lines for one section of a shaft. Goodman is a good choice for most steels, Gerber comes closer to tests on ductile steel, and Soderberg is the strictest. A single section that is already sized with corrected fatigue limits can also be checked with mechanical/M-2007.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -232797,7 +232802,7 @@
       "group": "shafts",
       "slug": "m-2208-woodruff-key",
       "guidance": "Use this for small shafts and tapered shaft ends, where a Woodruff key is easy to fit and cannot tip out. Only a narrow strip of the key stands in the hub, so the pressure there usually decides. The deep slot costs shaft strength.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -233143,7 +233148,7 @@
       "group": "shafts",
       "slug": "m-2307-spline-pressure",
       "guidance": "Use this for a first check of a splined shaft with straight or involute teeth. For a joint that slides under load, as in a gearbox or a cardan shaft, use a far lower allowable pressure than for a fixed one. Long splines do not help much, because the shaft twists and the first part takes most of the torque.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -233496,7 +233501,7 @@
           "description": "Equivalent stress in the shaft.",
           "unit": "MPa",
           "symbol": "σ_s",
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         },
         {
           "name": "hub_yield_safety",
@@ -234791,7 +234796,7 @@
       "group": "interference-fits",
       "slug": "m-2407-press-fit-speed",
       "guidance": "Use this for impellers, rotors, couplings and grinding wheels that are shrunk on a shaft and run fast. The hub grows more than the shaft, so the grip falls with the square of the speed. Check also the start, when a light hub warms up before the shaft.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -235143,7 +235148,7 @@
       "group": "interference-fits",
       "slug": "m-2413-taper-joint",
       "guidance": "Use this for tapered shaft ends, tool tapers and hubs that a nut pulls onto a cone. A slim cone gives a high pressure for a small force and holds itself, but it needs a puller to come off. A steep cone comes off by itself when the nut is loosened. Use the lowest likely friction for the torque and the highest for the puller.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -235481,7 +235486,7 @@
       "group": "shafts",
       "slug": "m-2503-pin-hub-joint",
       "guidance": "Use this for levers, collars and small gears that are held by a pin. The pin is often meant to be the weakest part and to shear first. The hole weakens the shaft, so a pin of a quarter of the shaft diameter is a common size. A lengthwise pin in the joint line needs shaft and hub of similar hardness, or the drill runs off.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -237484,7 +237489,7 @@
       "group": "rolling-bearings",
       "slug": "m-3113-bearing-load-distribution",
       "guidance": "Use this to find the load of the most loaded ball or roller for a contact stress check, or to see how clearance narrows the load zone. The often used rule Q = 5 F/n already covers a normal clearance. A slight preload spreads the load over more elements and makes the bearing stiffer.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -240818,7 +240823,7 @@
       "group": "linear-motion",
       "slug": "m-3503-linear-carriage-loads",
       "guidance": "Use this to choose the size and the spacing of the carriages of a machine table. Run it once for each load case: steady running, speeding up with the inertia force at the centre of gravity, and working. A longer spacing lowers the load from tilting. Put the drive close to the line of the forces.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -259926,7 +259931,7 @@
       "group": "ropes-hoists",
       "slug": "m-6403-rope-reeving",
       "guidance": "Use this to choose rope, drum and motor of a hoist or a winch with a tackle. More falls lower the rope pull but make the rope longer and faster, and every sheave costs a few percent. When the load goes down the rope pull at the drum is lower than when it goes up.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260193,7 +260198,7 @@
       "group": "ropes-hoists",
       "slug": "m-6404-capstan-rope",
       "guidance": "Use this for capstans, bollards, belt winches and friction sheaves, and to see how many dead turns take the load off a rope clamp. Each extra turn multiplies the holding power, so three turns are often enough to hold tonnes by hand. Because friction sits in the exponent, a small error in it changes the result a lot.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260552,7 +260557,7 @@
       "group": "ropes-hoists",
       "slug": "m-6406-rope-stretch",
       "guidance": "Use this to see how far a hook or a lift car sinks when it is loaded, or to get the stiffness of a rope for a vibration check. New ropes also settle by a few tenths of a percent and stay longer. Take modulus and metal area from the data sheet of the rope; both differ a lot between types.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260945,7 +260950,7 @@
       "group": "ropes-hoists",
       "slug": "m-6407-rope-drum",
       "guidance": "Use this to size the drum of a winch or a hoist. In the last layer the torque is highest and the rope runs fastest, so check the motor there. The wall is squeezed by the rope like a pipe under outside pressure; for more than one layer the real stress is higher than shown.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262361,7 +262366,7 @@
           "description": "Lowest speed of the driven shaft.",
           "unit": "rpm",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "nonuniformity",
@@ -262749,7 +262754,7 @@
           "description": "Lowest speed of the driven shaft.",
           "unit": "rpm",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "output_acceleration",
@@ -265552,7 +265557,7 @@
           "description": "Friction coefficient needed to grip.",
           "unit": "1",
           "symbol": "μ_req",
-          "symbol_latex": "\\mu_{\\mathrm{req}}"
+          "symbol_latex": "\\mu_{req}"
         },
         {
           "name": "normal_force",
@@ -268452,7 +268457,7 @@
       "group": "clutches-brakes",
       "slug": "m-7211-vehicle-braking",
       "guidance": "Use this for cars, trailers with their own frame, carts and test rigs with two axles. Braking presses the front axle down and lifts the rear one, so the front brakes have to do most of the work. If the rear wheels lock first the vehicle can turn round; then raise the front share.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -269357,7 +269362,7 @@
           "description": "Speed at which it occurs.",
           "unit": "rpm",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "largest_acceleration",
@@ -271364,7 +271369,7 @@
           "description": "Lowest speed.",
           "unit": "rpm",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "energy_swing",
@@ -272667,7 +272672,7 @@
       "group": "drive-selection",
       "slug": "m-7313-friction-wheel-drive",
       "guidance": "Use this for turntables, drum drives, test benches and small feeders. The drive is quiet and slips when it is overloaded, but the contact force is many times the driving force and loads the bearings. V-grooves lower it at the price of more wear.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -279591,7 +279596,7 @@
       "group": "bonded-joints",
       "slug": "m-8301-bonded-joint",
       "guidance": "Use this for a first size of a glued joint. Choose the overlap so that the sheet gives way before the bond, but not much longer, because the middle of a long overlap hardly carries. Load the glue in shear and avoid peeling. The strength in the data sheet comes from a small test piece, so keep a clear reserve.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -279937,7 +279942,7 @@
       "group": "bonded-joints",
       "slug": "m-8302-bond-shear-distribution",
       "guidance": "Use this to see why a longer overlap soon stops helping. The sheets stretch, so the glue at the ends has to follow and carries the most. Thicker or stiffer sheets, a softer glue and a thicker glue line spread the stress. If the two sheets differ, the peak sits at the end of the softer one.",
-      "updated": "2026-12-22T15:04:16+00:00",
+      "updated": "2026-12-22T15:03:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -283386,7 +283391,7 @@
           "description": "Design stress MRS/C.",
           "unit": "MPa",
           "symbol": "σ_s",
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         }
       ],
       "formulas": [
@@ -292314,7 +292319,7 @@
           "description": "Hydrostatic design stress at the reference temperature.",
           "unit": "MPa",
           "symbol": "σ_s",
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         },
         {
           "name": "minimum_wall_thickness",
@@ -298174,7 +298179,7 @@
           "description": "Fewest stages that meet the allowable index.",
           "unit": "1",
           "symbol": "n_min",
-          "symbol_latex": "n_{\\min}"
+          "symbol_latex": "n_{min}"
         },
         {
           "name": "stage_sigma",
@@ -313763,7 +313768,7 @@
           "description": "Axial stress of the fully restrained pipe: compressive when the result is positive (heated), tensile when negative (cooled).",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "anchor_force",
@@ -315798,7 +315803,7 @@
           "description": "−E·α·ΔT in restrained pipe.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "poisson_stress",
@@ -336856,6 +336861,3806 @@
       "featured_case": "T-5101-V1"
     },
     {
+      "id": "mechanical/T-5102",
+      "name": "Wind sliding of a storage tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Whether the wind can push an empty or partly filled storage tank off its place, and the liquid level that holds it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_height",
+          "description": "Height of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "tank_weight",
+          "description": "Weight of the empty tank with bottom and roof, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Liquid level during the storm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "empty tank",
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the liquid, water = 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "water",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Design wind speed, 3-second gust.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "km/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "km/hour"
+          },
+          "default": {
+            "value": 190.0,
+            "reason": "the design wind speed of API 650, 5.2.1 k where the purchaser gives no other",
+            "unit": "km/hour"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "roof",
+          "description": "fixed for a tank with a roof, open for an open-top tank without uplift.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed",
+            "open"
+          ],
+          "default": {
+            "value": "fixed",
+            "reason": "wind lifts the roof, on the safe side"
+          }
+        },
+        {
+          "name": "friction",
+          "description": "Friction between tank bottom and foundation, at most 0.4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.4,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the largest value that API 650 allows",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Wind force over friction.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "side_force",
+          "description": "Wind force on the shell.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "sliding_resistance",
+          "description": "Force that friction can hold.",
+          "unit": "kN",
+          "symbol": "F_f",
+          "symbol_latex": "F_f"
+        },
+        {
+          "name": "roof_uplift",
+          "description": "Wind uplift on the roof.",
+          "unit": "kN",
+          "symbol": "F_u",
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "normal_force",
+          "description": "Force on the foundation, less the uplift.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "level_against_sliding",
+          "description": "Liquid level that just holds the tank.",
+          "unit": "m",
+          "symbol": "H_min",
+          "symbol_latex": "H_{\\min}"
+        },
+        {
+          "name": "speed_at_sliding",
+          "description": "Wind speed at which the tank starts to slide.",
+          "unit": "km/hour",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_s = 0.86·(V/190)²·D·H_s, F_u = 1.44·(V/190)²·π·D²/4, lengths in m, V in km/h, forces in kN",
+          "latex": "F_s = 0.86 \\left( \\frac{V}{190} \\right)^2 D H_s, \\quad F_u = 1.44 \\left( \\frac{V}{190} \\right)^2 \\frac{\\pi D^2}{4}, \\quad \\text{m, km/h, kN}"
+        },
+        {
+          "text": "N = W + γ·H − F_u, γ = G·ρ_w·g·π·D²/4, ρ_w = 1000 kg/m³, g = 9.80665 m/s²",
+          "latex": "N = W + \\gamma H - F_u, \\quad \\gamma = G \\rho_w g \\frac{\\pi D^2}{4}, \\quad \\rho_w = 1000 \\text{ kg/m}^3, \\; g = 9.80665 \\text{ m/s}^2"
+        },
+        {
+          "text": "F_f = μ·N, η = F_s/F_f",
+          "latex": "F_f = \\mu N, \\quad \\eta = \\frac{F_s}{F_f}"
+        },
+        {
+          "text": "H_min = (F_s/μ + F_u − W)/γ, not below 0",
+          "latex": "H_{min} = \\frac{F_s / \\mu + F_u - W}{\\gamma} \\ge 0"
+        },
+        {
+          "text": "V_s = V·√((W + γ·H)/(F_s/μ + F_u))",
+          "latex": "V_s = V \\sqrt{\\frac{W + \\gamma H}{F_s / \\mu + F_u}}"
+        }
+      ],
+      "assumptions": [
+        "The tank slides as a whole on a flat foundation. V is a 3-second gust."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Pipes and stairs are not counted as a hold. Overturning is a separate check, see mechanical/T-5101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.2.1 k and 5.11.4",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Wind pressures and the friction of 0.40. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-5101",
+        "mechanical/T-6010",
+        "mechanical/T-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-5102.yaml"
+      },
+      "name_zh": "储罐在风载下的抗滑移",
+      "keywords": [
+        "tank sliding wind",
+        "wind friction empty tank",
+        "empty tank blown away",
+        "储罐风载滑移",
+        "空罐抗滑移",
+        "风推动储罐",
+        "empty tank pushed away by a storm",
+        "空罐被台风吹移位"
+      ],
+      "group": "tank-wind",
+      "slug": "t-5102-wind-sliding",
+      "guidance": "Use this for empty and new tanks before a storm. A light tank slides long before its shell is overloaded, and pipes break first. Often a little water in the bottom is enough: fill the tank to the level that holds it. Smooth or lined foundations hold less than 0.4.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-5102-V1"
+    },
+    {
+      "id": "mechanical/T-5103",
+      "name": "API 650 anchor loads of a storage tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Net uplift of a storage tank by internal pressure, wind or earthquake, the load and root area of each anchor bolt, and the allowable stress of each load case of API 650.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_case",
+          "description": "Uplift load case of Table 5-21a.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "design_pressure",
+            "test_pressure",
+            "failure_pressure",
+            "wind",
+            "seismic",
+            "pressure_wind",
+            "pressure_seismic",
+            "frangible_roof"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "dead_load",
+          "description": "Dead load on the shell that holds the tank down in this case.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "anchors",
+          "description": "Number of anchors, equally spaced.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "anchor_yield",
+          "description": "Yield strength of the anchors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure of the case: design, test or failure pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "roof_thickness",
+          "description": "Thickness of the roof plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "roof plate not counted, on the safe side",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "roof_wind_pressure",
+          "description": "Wind uplift pressure on the roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_WR",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{WR}"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Moment of the wind on the shell, or the ringwall moment of the earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, for the cases with an earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "anchor_area",
+          "description": "Corroded root area of one anchor, for a check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "shell_yield",
+          "description": "Yield strength of the bottom shell course, for the failure and the frangible roof case.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ty",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ty}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_uplift",
+          "description": "Net uplift; negative where the dead load is larger.",
+          "unit": "kN",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "anchor_load",
+          "description": "Load of one anchor.",
+          "unit": "kN",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "required_area",
+          "description": "Smallest root area of one anchor.",
+          "unit": "mm**2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tension of the anchor.",
+          "unit": "MPa",
+          "symbol": "σ_all",
+          "symbol_latex": "\\sigma_{all}"
+        },
+        {
+          "name": "anchor_stress",
+          "description": "Tension in the given anchor.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Tension over allowable tension.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "shell_stress_limit",
+          "description": "Allowable local stress in the shell at the anchor.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "fewest_anchors",
+          "description": "Smallest number of anchors.",
+          "unit": "1",
+          "symbol": "N_min",
+          "symbol_latex": "N_{min}"
+        },
+        {
+          "name": "anchor_spacing",
+          "description": "Distance between the anchors along the shell.",
+          "unit": "m",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "pressure: U = 0.785·D²·(f·P − 0.08·t_h) − W; f = 1 for design and test, 1.5 for failure, 3 for a frangible roof",
+          "latex": "\\text{pressure: } U = 0.785 \\, D^2 (f P - 0.08 \\, t_h) - W, \\quad f = 1 \\text{ (design, test)}, \\; 1.5 \\text{ (failure)}, \\; 3 \\text{ (frangible roof)}"
+        },
+        {
+          "text": "wind: U = 0.785·D²·P_WR + 4·M/D − W",
+          "latex": "\\text{wind: } U = 0.785 \\, D^2 P_{WR} + \\frac{4 M}{D} - W"
+        },
+        {
+          "text": "earthquake: U = 4·M/D − W·(1 − 0.4·A_v)",
+          "latex": "\\text{earthquake: } U = \\frac{4 M}{D} - W (1 - 0.4 A_v)"
+        },
+        {
+          "text": "pressure and wind: U = 0.785·D²·(0.4·P + P_WR − 0.08·t_h) + 4·M/D − W",
+          "latex": "\\text{pressure and wind: } U = 0.785 \\, D^2 (0.4 P + P_{WR} - 0.08 \\, t_h) + \\frac{4 M}{D} - W"
+        },
+        {
+          "text": "pressure and earthquake: U = 0.785·D²·(0.4·P − 0.08·t_h) + 4·M/D − W·(1 − 0.4·A_v)",
+          "latex": "\\text{pressure and earthquake: } U = 0.785 \\, D^2 (0.4 P - 0.08 \\, t_h) + \\frac{4 M}{D} - W (1 - 0.4 A_v)"
+        },
+        {
+          "text": "T_b = U/N, A_req = T_b/σ_all, σ_b = T_b/A_b, η = σ_b/σ_all, P in kPa, t_h in mm, D in m, U in kN",
+          "latex": "T_b = \\frac{U}{N}, \\quad A_{req} = \\frac{T_b}{\\sigma_{all}}, \\quad \\sigma_b = \\frac{T_b}{A_b}, \\quad \\eta = \\frac{\\sigma_b}{\\sigma_{all}}, \\quad P \\text{ in kPa}, \\; t_h \\text{ in mm}, \\; D \\text{ in m}, \\; U \\text{ in kN}"
+        },
+        {
+          "text": "σ_all = 105 MPa for design pressure, 140 MPa for test pressure and pressure with wind, F_y for failure and frangible roof, 0.8·F_y for the others",
+          "latex": "\\sigma_{all} = \\begin{cases} 105 \\text{ MPa} & \\text{design pressure} \\\\ 140 \\text{ MPa} & \\text{test pressure, pressure with wind} \\\\ F_y & \\text{failure, frangible roof} \\\\ 0.8 F_y & \\text{other cases} \\end{cases}"
+        },
+        {
+          "text": "N_min = max(4, π·D/3 m rounded up), s = π·D/N",
+          "latex": "N_{min} = \\max \\left( 4, \\frac{\\pi D}{3 \\text{ m}} \\right) \\text{ rounded up}, \\quad s = \\frac{\\pi D}{N}"
+        }
+      ],
+      "assumptions": [
+        "The anchors share the uplift like bolts of a circular flange. 0.08·t_h is the weight of the roof plate in kPa.",
+        "The liquid does not hold the shell down."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "W is the shell with the dead load on it: without the roof plate for the cases with pressure, with it for wind or earthquake alone. Use nominal thicknesses for the failure and the frangible roof case, corroded ones for the others.",
+        "Run every load case that applies; the largest root area counts. Bolts need a diameter of at least 25 mm plus corrosion allowance.",
+        "Anchor chairs, embedment and foundation need their own checks. Appendix E asks for at least six anchors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.12 with Table 5-21a",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Uplift load cases, allowable stresses, number and spacing of anchors. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-5101",
+        "mechanical/T-6008",
+        "mechanical/T-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 8,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-5103.yaml"
+      },
+      "name_zh": "储罐锚栓上拔力（API 650 各荷载工况）",
+      "keywords": [
+        "tank anchor bolt",
+        "tank anchorage uplift",
+        "net uplift load cases",
+        "anchor bolt tank pressure wind",
+        "储罐锚栓",
+        "储罐地脚螺栓",
+        "锚栓上拔力",
+        "储罐锚固",
+        "anchor bolts of a pressurized storage tank",
+        "带压储罐地脚螺栓大小"
+      ],
+      "group": "tank-wind",
+      "slug": "t-5103-anchor-loads",
+      "guidance": "Use this to size the anchor bolts of a tank. Run it once for every load case that applies, with the dead load that belongs to the case, and keep the largest root area. Tanks with internal pressure usually need the bolts for pressure; tall, slim tanks for wind or earthquake.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-5103-V1"
+    },
+    {
+      "id": "mechanical/T-6001",
+      "name": "API 650 seismic design accelerations of a tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Impulsive, convective and vertical design accelerations of a storage tank from map values or from the peak ground acceleration, by Appendix E of API 650.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "short_acceleration",
+          "description": "Mapped acceleration at 0.2 s in g, 5 % damping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{S}"
+        },
+        {
+          "name": "one_second_acceleration",
+          "description": "Mapped acceleration at 1 s in g, 5 % damping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "peak_acceleration",
+          "description": "Peak ground acceleration in g, for sites without map values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{P}"
+        },
+        {
+          "name": "short_site_factor",
+          "description": "Site factor F_a, from Table E-1 or ASCE 7.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "long_site_factor",
+          "description": "Site factor F_v, from Table E-2 or ASCE 7.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "site_class",
+          "description": "A_D for firm soils, E_F for soft soils, which have a lower limit of their own.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A_D",
+            "E_F"
+          ],
+          "default": {
+            "value": "A_D",
+            "reason": "soil of site class A to D"
+          }
+        },
+        {
+          "name": "convective_period",
+          "description": "Sloshing period, from mechanical/T-6002.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_C",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "transition_period",
+          "description": "Long-period transition period. Needed with map values; otherwise 4 s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_L",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_L"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor: 1.0, 1.25 or 1.5 for seismic use group I, II or III.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "seismic use group I",
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "anchorage",
+          "description": "self for a tank without anchors, mechanical for one with anchor bolts or straps.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "self",
+            "mechanical"
+          ],
+          "default": {
+            "value": "self",
+            "reason": "gives the higher acceleration"
+          }
+        },
+        {
+          "name": "scaling_factor",
+          "description": "Factor from the mapped to the design earthquake. Left out, it is 2/3 with map values and 1 with the peak.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "damping_factor",
+          "description": "Factor from 5 % to 0.5 % damping for sloshing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "the value of API 650, Appendix E",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "impulsive_acceleration",
+          "description": "Impulsive design acceleration in g.",
+          "unit": "1",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "convective_acceleration",
+          "description": "Convective design acceleration in g.",
+          "unit": "1",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Smallest vertical acceleration in g, where one is specified.",
+          "unit": "1",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "design_short_acceleration",
+          "description": "Design spectral value at short periods in g.",
+          "unit": "1",
+          "symbol": "S_DS",
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "design_second_acceleration",
+          "description": "Design spectral value at 1 s in g.",
+          "unit": "1",
+          "symbol": "S_D1",
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "corner_period",
+          "description": "End of the flat part of the spectrum.",
+          "unit": "s",
+          "symbol": "T_S",
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "impulsive_factor",
+          "description": "Response modification factor of the impulsive part.",
+          "unit": "1",
+          "symbol": "R_wi",
+          "symbol_latex": "R_{wi}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_DS = Q·F_a·S_S, S_D1 = Q·F_v·S_1, T_S = S_D1/S_DS",
+          "latex": "S_{DS} = Q F_a S_S, \\quad S_{D1} = Q F_v S_1, \\quad T_S = \\frac{S_{D1}}{S_{DS}}"
+        },
+        {
+          "text": "S_S = 2.5·S_P and S_1 = 1.25·S_P where only the peak ground acceleration is known",
+          "latex": "S_S = 2.5 \\, S_P, \\quad S_1 = 1.25 \\, S_P \\quad \\text{where only the peak ground acceleration is known}"
+        },
+        {
+          "text": "A_i = S_DS·I/R_wi, at least 0.007, and at least 0.5·S_1·I/R_wi for site class E or F",
+          "latex": "A_i = \\frac{S_{DS} I}{R_{wi}} \\ge 0.007, \\quad A_i \\ge \\frac{0.5 \\, S_1 I}{R_{wi}} \\text{ for site class E or F}"
+        },
+        {
+          "text": "A_c = K·S_D1/T_C·min(1, T_L/T_C)·I/2, not above A_i",
+          "latex": "A_c = \\frac{K S_{D1}}{T_C} \\min \\left( 1, \\frac{T_L}{T_C} \\right) \\frac{I}{2} \\le A_i"
+        },
+        {
+          "text": "R_wi = 3.5 without and 4 with anchors, A_v = 0.14·S_DS",
+          "latex": "R_{wi} = 3.5 \\text{ without anchors}, \\; 4 \\text{ with anchors}, \\quad A_v = 0.14 \\, S_{DS}"
+        }
+      ],
+      "assumptions": [
+        "The impulsive period lies on the flat part of the spectrum.",
+        "The results are for allowable stress design."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Site class F needs a study of the site. Take F_a and F_v for your site class from the tables of the standard or of ASCE 7.",
+        "Not for site-specific spectra; there, read the two accelerations from the spectrum itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.4.3 to E.5.1",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Spectral parameters, limits, response modification and importance. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6002",
+        "mechanical/T-6004",
+        "mechanical/T-6009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-6001.yaml"
+      },
+      "name_zh": "储罐抗震设计加速度（API 650 附录 E）",
+      "keywords": [
+        "tank seismic acceleration",
+        "API 650 Appendix E",
+        "impulsive spectral acceleration",
+        "convective spectral acceleration",
+        "储罐地震加速度",
+        "储罐抗震 谱加速度",
+        "附录 E",
+        "脉冲加速度",
+        "seismic acceleration for an oil tank",
+        "油罐地震加速度取值"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6001-seismic-acceleration",
+      "guidance": "Use this first in the earthquake design of a tank. The liquid near the bottom moves with the stiff shell and gets the high acceleration; the liquid near the top sloshes slowly and gets a low one. Take the site factors for your soil from the standard or from ASCE 7 and the sloshing period from mechanical/T-6002.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6001-P1"
+    },
+    {
+      "id": "mechanical/T-6002",
+      "name": "Sloshing and impulsive period of a storage tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Natural period of the first sloshing wave in a storage tank and of the shell that moves with the liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "impulsive_coefficient",
+          "description": "Coefficient C_i, read from Figure E-1 for H/D. Only for the impulsive period.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{i}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Equivalent uniform thickness of the shell. Only for the impulsive period.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the liquid, water = 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "water",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "carbon steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "convective_period",
+          "description": "Period of the first sloshing wave.",
+          "unit": "s",
+          "symbol": "T_C",
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "impulsive_period",
+          "description": "Period of the shell with the liquid that moves with it.",
+          "unit": "s",
+          "symbol": "T_i",
+          "symbol_latex": "T_{i}"
+        },
+        {
+          "name": "sloshing_coefficient",
+          "description": "Sloshing period coefficient.",
+          "unit": "1",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "level_ratio",
+          "description": "Liquid level over diameter, to read C_i.",
+          "unit": "1",
+          "symbol": "H/D",
+          "symbol_latex": "H/D"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_s = 0.578/√(tanh(3.68·H/D))",
+          "latex": "K_s = \\frac{0.578}{\\sqrt{\\tanh(3.68 H / D)}}"
+        },
+        {
+          "text": "T_C = 1.8·K_s·√D, D in m, T_C in s",
+          "latex": "T_C = 1.8 \\, K_s \\sqrt{D}, \\quad D \\text{ in m}, \\; T_C \\text{ in s}"
+        },
+        {
+          "text": "T_i = C_i·H·√ρ/(√2000·√(t_u/D)·√E), ρ = 1000·G in kg/m³, H and D in m, t_u in mm, E in MPa",
+          "latex": "T_i = \\frac{C_i H}{\\sqrt{2000} \\sqrt{t_u / D}} \\sqrt{\\frac{\\rho}{E}}, \\quad \\rho = 1000 \\, G \\text{ in kg/m}^3, \\; H, D \\text{ in m}, \\; t_u \\text{ in mm}, \\; E \\text{ in MPa}"
+        }
+      ],
+      "assumptions": [
+        "The tank is circular, with a flat bottom on the ground. Waves are small."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "The factor 1.8 is rounded; the same formula in US units gives a period 0.6 % longer.",
+        "Floating roofs, columns and baffles change the sloshing period."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.4.5",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Both periods in SI units. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6001",
+        "mechanical/T-6003",
+        "mechanical/T-6009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6002.yaml"
+      },
+      "name_zh": "储罐液体晃动周期与脉冲周期",
+      "keywords": [
+        "sloshing period",
+        "convective period",
+        "impulsive period",
+        "tank natural period",
+        "储罐晃动周期",
+        "液体晃动周期",
+        "对流周期",
+        "脉冲周期",
+        "seconds for a tank to slosh back and forth",
+        "储罐液体来回晃几秒"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6002-tank-periods",
+      "guidance": "Use this for the slow period of the liquid surface, which decides the sloshing force and the wave height. It lies between about 3 and 12 seconds and hardly depends on the level in deep tanks. The impulsive period of steel tanks is a fraction of a second; you need it only for a site spectrum.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6002-V1"
+    },
+    {
+      "id": "mechanical/T-6003",
+      "name": "Impulsive and convective liquid weight in a tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "The part of the liquid that moves with the tank in an earthquake and the part that sloshes, with the heights at which their forces act.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "impulsive_weight",
+          "description": "Weight that moves with the tank.",
+          "unit": "kN",
+          "symbol": "W_i",
+          "symbol_latex": "W_{i}"
+        },
+        {
+          "name": "convective_weight",
+          "description": "Weight that sloshes.",
+          "unit": "kN",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "impulsive_arm",
+          "description": "Height of the impulsive force for the moment in the shell.",
+          "unit": "m",
+          "symbol": "X_i",
+          "symbol_latex": "X_{i}"
+        },
+        {
+          "name": "convective_arm",
+          "description": "Height of the convective force for the moment in the shell.",
+          "unit": "m",
+          "symbol": "X_c",
+          "symbol_latex": "X_{c}"
+        },
+        {
+          "name": "impulsive_slab_arm",
+          "description": "Height of the impulsive force for the moment on the slab.",
+          "unit": "m",
+          "symbol": "X_is",
+          "symbol_latex": "X_{is}"
+        },
+        {
+          "name": "convective_slab_arm",
+          "description": "Height of the convective force for the moment on the slab.",
+          "unit": "m",
+          "symbol": "X_cs",
+          "symbol_latex": "X_{cs}"
+        },
+        {
+          "name": "liquid_weight",
+          "description": "Weight of all the liquid.",
+          "unit": "kN",
+          "symbol": "W_p",
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "impulsive_share",
+          "description": "Impulsive share of the liquid.",
+          "unit": "percent",
+          "symbol": "W_i/W_p",
+          "symbol_latex": "W_i / W_p"
+        },
+        {
+          "name": "convective_share",
+          "description": "Convective share of the liquid.",
+          "unit": "percent",
+          "symbol": "W_c/W_p",
+          "symbol_latex": "W_c/W_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W_p = G·ρ_w·g·π·D²·H/4, ρ_w = 1000 kg/m³, g = 9.80665 m/s², a = 0.866·D/H, b = 3.67·H/D",
+          "latex": "W_p = G \\rho_w g \\frac{\\pi D^2 H}{4}, \\quad \\rho_w = 1000 \\text{ kg/m}^3, \\; g = 9.80665 \\text{ m/s}^2, \\quad a = \\frac{0.866 D}{H}, \\quad b = \\frac{3.67 H}{D}"
+        },
+        {
+          "text": "D/H ≥ 4/3: W_i = W_p·tanh(a)/a, X_i = 0.375·H, X_is = 0.375·H·(1 + 1.333·(a/tanh(a) − 1))",
+          "latex": "\\frac{D}{H} \\ge \\frac{4}{3}: \\; W_i = W_p \\frac{\\tanh a}{a}, \\quad X_i = 0.375 H, \\quad X_{is} = 0.375 H \\left[ 1 + 1.333 \\left( \\frac{a}{\\tanh a} - 1 \\right) \\right]"
+        },
+        {
+          "text": "D/H < 4/3: W_i = W_p·(1 − 0.218·D/H), X_i = H·(0.5 − 0.094·D/H), X_is = H·(0.5 + 0.06·D/H)",
+          "latex": "\\frac{D}{H} < \\frac{4}{3}: \\; W_i = W_p \\left( 1 - 0.218 \\frac{D}{H} \\right), \\quad X_i = H \\left( 0.5 - 0.094 \\frac{D}{H} \\right), \\quad X_{is} = H \\left( 0.5 + 0.06 \\frac{D}{H} \\right)"
+        },
+        {
+          "text": "W_c = 0.23·W_p·D/H·tanh(b)",
+          "latex": "W_c = 0.23 \\, W_p \\frac{D}{H} \\tanh b"
+        },
+        {
+          "text": "X_c = H·(1 − (cosh(b) − 1)/(b·sinh(b))), X_cs = H·(1 − (cosh(b) − 1.937)/(b·sinh(b)))",
+          "latex": "X_c = H \\left[ 1 - \\frac{\\cosh b - 1}{b \\sinh b} \\right], \\quad X_{cs} = H \\left[ 1 - \\frac{\\cosh b - 1.937}{b \\sinh b} \\right]"
+        }
+      ],
+      "assumptions": [
+        "The tank wall is stiff and the tank stands on the ground.",
+        "The slab heights include the liquid pressure on the bottom, the others only that on the shell."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "The two parts do not add up to the whole weight exactly, because they are fitted formulas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.1.1 and E.6.1.2",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Effective weights and centres of action. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6004",
+        "mechanical/T-6002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6003.yaml"
+      },
+      "name_zh": "地震时储液的脉冲质量与对流质量",
+      "keywords": [
+        "impulsive mass",
+        "convective mass",
+        "effective liquid weight",
+        "Housner tank model",
+        "sloshing mass",
+        "脉冲质量",
+        "对流质量",
+        "储罐抗震 有效质量",
+        "晃动质量",
+        "liquid that moves with the tank shell",
+        "液体跟着罐壁一起动"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6003-effective-liquid",
+      "guidance": "Use this to see how much of the liquid pushes with the tank and how much only sloshes. In wide, flat tanks more than half of the liquid sloshes; in slim tanks nearly all of it moves with the shell. Use the shell heights for shell and anchors and the larger slab heights for a slab or for piles.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6003-V1"
+    },
+    {
+      "id": "mechanical/T-6004",
+      "name": "Seismic base shear and overturning moment of a tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal earthquake force on a storage tank and its overturning moment, at the shell and on the whole slab, by Appendix E of API 650.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "impulsive_acceleration",
+          "description": "Impulsive design acceleration in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "convective_acceleration",
+          "description": "Convective design acceleration in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "shell_weight",
+          "description": "Weight of the shell and what is fixed to it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "shell_centroid",
+          "description": "Height of the centre of gravity of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "X_{s}"
+        },
+        {
+          "name": "roof_weight",
+          "description": "Weight of the roof with 10 % of the snow load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without a fixed roof",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_r"
+        },
+        {
+          "name": "roof_centroid",
+          "description": "Height of the centre of gravity of the roof above the tank bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without a fixed roof",
+            "unit": "m"
+          },
+          "symbol_latex": "X_{r}"
+        },
+        {
+          "name": "bottom_weight",
+          "description": "Weight of the tank bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_f",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Horizontal force at the base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "ringwall_moment",
+          "description": "Moment at the base of the shell, for shell, anchors and ringwall.",
+          "unit": "kN*m",
+          "symbol": "M_rw",
+          "symbol_latex": "M_{rw}"
+        },
+        {
+          "name": "slab_moment",
+          "description": "Moment on the whole base, for slab and piles.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "impulsive_shear",
+          "description": "Impulsive part of the force.",
+          "unit": "kN",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "convective_shear",
+          "description": "Convective part of the force.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "local_shear",
+          "description": "Largest shear along the shell.",
+          "unit": "kN/m",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "impulsive_weight",
+          "description": "Liquid that moves with the tank.",
+          "unit": "kN",
+          "symbol": "W_i",
+          "symbol_latex": "W_{i}"
+        },
+        {
+          "name": "convective_weight",
+          "description": "Liquid that sloshes.",
+          "unit": "kN",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = √(V_i² + V_c²), V_i = A_i·(W_s + W_r + W_f + W_i), V_c = A_c·W_c",
+          "latex": "V = \\sqrt{V_i^2 + V_c^2}, \\quad V_i = A_i (W_s + W_r + W_f + W_i), \\quad V_c = A_c W_c"
+        },
+        {
+          "text": "M_rw = √((A_i·(W_i·X_i + W_s·X_s + W_r·X_r))² + (A_c·W_c·X_c)²)",
+          "latex": "M_{rw} = \\sqrt{[A_i (W_i X_i + W_s X_s + W_r X_r)]^2 + [A_c W_c X_c]^2}"
+        },
+        {
+          "text": "M_s = √((A_i·(W_i·X_is + W_s·X_s + W_r·X_r))² + (A_c·W_c·X_cs)²)",
+          "latex": "M_s = \\sqrt{[A_i (W_i X_{is} + W_s X_s + W_r X_r)]^2 + [A_c W_c X_{cs}]^2}"
+        },
+        {
+          "text": "V_max = 2·V/(π·D)",
+          "latex": "V_{max} = \\frac{2 V}{\\pi D}"
+        },
+        {
+          "text": "W_i, W_c and the heights X from mechanical/T-6003",
+          "latex": "W_i, W_c, X_i, X_c, X_{is}, X_{cs} \\text{ from mechanical/T-6003}"
+        }
+      ],
+      "assumptions": [
+        "The impulsive and the convective part do not peak together, so their squares are added.",
+        "The tank stands on the ground on a flat bottom."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Some national rules ask for the plain sum of the two parts.",
+        "Interaction with the soil is not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.1, E.6.1.5 and E.7.7",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Base shear, both moments and the shear along the shell. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6001",
+        "mechanical/T-6003",
+        "mechanical/T-6006",
+        "mechanical/T-6010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6004.yaml"
+      },
+      "name_zh": "储罐地震基底剪力与倾覆力矩",
+      "keywords": [
+        "tank seismic base shear",
+        "ringwall moment",
+        "slab moment",
+        "tank earthquake overturning moment",
+        "储罐地震力",
+        "储罐基底剪力",
+        "储罐倾覆力矩",
+        "环墙力矩",
+        "earthquake tips a storage tank",
+        "油罐地震水平力"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6004-base-shear-moment",
+      "guidance": "Use this for the two numbers that every later earthquake check needs: the horizontal force and the overturning moment. The ringwall moment goes to the shell, the anchors and the ringwall; the slab moment is larger because the liquid also presses unevenly on the bottom, and belongs to slabs and piles only.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6004-V1"
+    },
+    {
+      "id": "mechanical/T-6005",
+      "name": "Seismic hoop stress of a tank shell",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hoop stress in a course of a storage tank from the liquid at rest and from the impulsive, sloshing and vertical motion in an earthquake, against the allowable stress of API 650.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the lower edge of the course below the liquid surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "thickness",
+          "description": "Corroded thickness of the course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "impulsive_acceleration",
+          "description": "Impulsive design acceleration in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "convective_acceleration",
+          "description": "Convective design acceleration in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, where the purchaser asks for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "design_stress",
+          "description": "Allowable stress for the product, from mechanical/T-1101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Smaller yield strength of plate and weld metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency of the vertical welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "API 650, 5.6.3 has none; Appendix A uses 0.85, or 0.70 without spot radiography",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hoop_stress",
+          "description": "Largest hoop stress.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_T"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable hoop stress with an earthquake.",
+          "unit": "MPa",
+          "symbol": "σ_all",
+          "symbol_latex": "\\sigma_{all}"
+        },
+        {
+          "name": "utilization",
+          "description": "Hoop stress over allowable stress.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "static_force",
+          "description": "Hoop force of the liquid at rest.",
+          "unit": "N/mm",
+          "symbol": "N_h",
+          "symbol_latex": "N_{h}"
+        },
+        {
+          "name": "impulsive_force",
+          "description": "Impulsive hoop force.",
+          "unit": "N/mm",
+          "symbol": "N_i",
+          "symbol_latex": "N_i"
+        },
+        {
+          "name": "convective_force",
+          "description": "Convective hoop force.",
+          "unit": "N/mm",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "dynamic_force",
+          "description": "Dynamic hoop force, all parts.",
+          "unit": "N/mm",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Smallest corroded thickness.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_h = 4.9·D·(Y − 0.3)·G, lengths in m, N in N/mm",
+          "latex": "N_h = 4.9 D (Y - 0.3) G, \\quad \\text{lengths in m}, \\; N \\text{ in N/mm}"
+        },
+        {
+          "text": "D/H ≥ 4/3: N_i = 8.48·A_i·G·D·H·(Y/H − 0.5·(Y/H)²)·tanh(0.866·D/H)",
+          "latex": "\\frac{D}{H} \\ge \\frac{4}{3}: \\; N_i = 8.48 A_i G D H \\left[ \\frac{Y}{H} - \\frac{1}{2} \\left( \\frac{Y}{H} \\right)^2 \\right] \\tanh \\left( \\frac{0.866 D}{H} \\right)"
+        },
+        {
+          "text": "D/H < 4/3: N_i = 5.22·A_i·G·D²·(x − 0.5·x²), x = Y/(0.75·D); N_i = 2.6·A_i·G·D² for x ≥ 1",
+          "latex": "\\frac{D}{H} < \\frac{4}{3}: \\; N_i = 5.22 A_i G D^2 \\left( x - \\frac{x^2}{2} \\right), \\; x = \\frac{Y}{0.75 D}, \\quad N_i = 2.6 A_i G D^2 \\text{ for } x \\ge 1"
+        },
+        {
+          "text": "N_c = 1.85·A_c·G·D²·cosh(3.68·(H − Y)/D)/cosh(3.68·H/D)",
+          "latex": "N_c = 1.85 A_c G D^2 \\frac{\\cosh[3.68 (H - Y) / D]}{\\cosh(3.68 H / D)}"
+        },
+        {
+          "text": "N_s = √(N_i² + N_c² + (A_v·N_h)²), σ_T = (N_h + N_s)/t",
+          "latex": "N_s = \\sqrt{N_i^2 + N_c^2 + (A_v N_h)^2}, \\quad \\sigma_T = \\frac{N_h + N_s}{t}"
+        },
+        {
+          "text": "σ_all = E·min(1.33·S_d, 0.9·F_y), η = σ_T/σ_all, t_req = (N_h + N_s)/σ_all",
+          "latex": "\\sigma_{all} = E \\min(1.33 S_d, 0.9 F_y), \\quad \\eta = \\frac{\\sigma_T}{\\sigma_{all}}, \\quad t_{req} = \\frac{N_h + N_s}{\\sigma_{all}}"
+        }
+      ],
+      "assumptions": [
+        "The liquid at rest is taken 0.3 m above the lower edge of the course, as in the 1-foot method.",
+        "The parts do not peak together, so their squares are added."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Hydrostatic design with corrosion allowance and the water test need their own check, see mechanical/T-2001."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.1.4 and E.6.2.4",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Dynamic hoop forces in SI units and the allowable stress; Annex EC, example 6. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2001",
+        "mechanical/T-6001",
+        "mechanical/T-6007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6005.yaml"
+      },
+      "name_zh": "地震时罐壁环向应力（动液压）",
+      "keywords": [
+        "hydrodynamic hoop stress",
+        "seismic hoop stress",
+        "dynamic liquid hoop force",
+        "tank shell earthquake stress",
+        "动液压环向应力",
+        "地震环向应力",
+        "罐壁动水压力",
+        "竖向地震 罐壁",
+        "earthquake stress in a tank wall",
+        "地震时罐壁应力"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6005-seismic-hoop-stress",
+      "guidance": "Use this for each shell course after the thickness for the liquid at rest is known. The earthquake may use a third more stress, so weak earthquakes do not change the shell. In strong ones the lower courses get thicker. Count the depth from the liquid surface to the lower edge of the course.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6005-V1"
+    },
+    {
+      "id": "mechanical/T-6006",
+      "name": "Seismic anchorage ratio of an unanchored tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Whether a storage tank stays stable in an earthquake without anchors, from the overturning moment, the weight of the shell and the liquid that the annular plate holds down, with the width of that plate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ringwall_moment",
+          "description": "Overturning moment at the base of the shell, from mechanical/T-6004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rw",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{rw}"
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "shell_weight",
+          "description": "Weight of the shell and what is fixed to it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "roof_weight",
+          "description": "Part of the roof weight, with 10 % of the snow load, that rests on the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_rs",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted, on the safe side",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{rs}"
+        },
+        {
+          "name": "annular_thickness",
+          "description": "Corroded thickness of the bottom plate under the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "annular_yield",
+          "description": "Yield strength of this plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "annular_width",
+          "description": "Width of this plate inside the shell, if it is smaller than the ring width found here.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Corroded thickness of the bottom shell course, for a check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, where the purchaser asks for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Design pressure above the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_i",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without internal pressure",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchorage_ratio",
+          "description": "Anchorage ratio.",
+          "unit": "1",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "state",
+          "description": "1 = no uplift, 2 = uplift but stable, 3 = not stable without anchors.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "utilization",
+          "description": "Anchorage ratio over its limit of 1.54.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "shell_load",
+          "description": "Weight of shell and roof along the shell.",
+          "unit": "kN/m",
+          "symbol": "w_t",
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "liquid_load",
+          "description": "Liquid that holds the shell down.",
+          "unit": "kN/m",
+          "symbol": "w_a",
+          "symbol_latex": "w_{a}"
+        },
+        {
+          "name": "pressure_uplift",
+          "description": "Uplift by the internal pressure.",
+          "unit": "kN/m",
+          "symbol": "w_int",
+          "symbol_latex": "w_{int}"
+        },
+        {
+          "name": "ring_width",
+          "description": "Width inside the shell of a plate that is thicker than the bottom.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G_e = G·(1 − 0.4·A_v), w_t = (W_s + W_rs)/(π·D), w_int = P_i·D/4",
+          "latex": "G_e = G (1 - 0.4 A_v), \\quad w_t = \\frac{W_s + W_{rs}}{\\pi D}, \\quad w_{int} = \\frac{P_i D}{4}"
+        },
+        {
+          "text": "w_a = min(99·t_a·√(F_y·H·G_e), 201.1·H·D·G_e) in N/m, t_a in mm, F_y in MPa, H and D in m",
+          "latex": "w_a = \\min \\left( 99 \\, t_a \\sqrt{F_y H G_e}, \\; 201.1 H D G_e \\right) \\text{ in N/m}, \\quad t_a \\text{ in mm}, \\; F_y \\text{ in MPa}, \\; H, D \\text{ in m}"
+        },
+        {
+          "text": "w_a ≤ 5742·H·G_e·L_s for a narrower plate",
+          "latex": "w_a \\le 5742 H G_e L_s \\quad \\text{for a narrower plate}"
+        },
+        {
+          "text": "J = M_rw/(D²·(w_t·(1 − 0.4·A_v) + w_a − 0.4·w_int))",
+          "latex": "J = \\frac{M_{rw}}{D^2 [w_t (1 - 0.4 A_v) + w_a - 0.4 w_{int}]}"
+        },
+        {
+          "text": "k = 1 for J ≤ 0.785, 2 for J ≤ 1.54, 3 above, η = J/1.54",
+          "latex": "k = \\begin{cases} 1 & J \\le 0.785 \\\\ 2 & J \\le 1.54 \\\\ 3 & J > 1.54 \\end{cases}, \\quad \\eta = \\frac{J}{1.54}"
+        },
+        {
+          "text": "L = 0.01723·t_a·√(F_y/(H·G_e)), or 0.035·D if the limit of w_a counts; at least 0.45 m, at most 0.035·D",
+          "latex": "L = 0.01723 \\, t_a \\sqrt{\\frac{F_y}{H G_e}}, \\text{ or } 0.035 D \\text{ at the limit of } w_a, \\quad 0.45 \\text{ m} \\le L \\le 0.035 D"
+        }
+      ],
+      "assumptions": [
+        "The shell lifts on one side and takes along a strip of the bottom plate with the liquid on it.",
+        "The foundation is firm under the whole edge."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "A self-anchored tank also has to pass the shell compression check, see mechanical/T-6007, and its pipes must follow the uplift."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.2.1.1",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Anchorage ratio, its limits and the annular plate in SI units; Annex EC, example 5. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6004",
+        "mechanical/T-6007",
+        "mechanical/T-6008",
+        "mechanical/T-6011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6006.yaml"
+      },
+      "name_zh": "自锚固储罐的地震锚固比",
+      "keywords": [
+        "anchorage ratio J",
+        "self-anchored tank earthquake",
+        "tank uplift earthquake",
+        "annular plate seismic",
+        "锚固比",
+        "自锚固储罐",
+        "储罐地震提离",
+        "地震 边缘板宽度",
+        "storage tank anchors needed for an earthquake",
+        "储罐抗震要不要锚栓"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6006-anchorage-ratio",
+      "guidance": "Use this to decide whether a tank needs anchors against an earthquake. Most wide tanks do without: the shell lifts a little on one side and the liquid on the bottom plate holds it. When the ratio is too high, a thicker annular plate helps up to a limit; after that take anchors or a wider, lower tank.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6006-V1"
+    },
+    {
+      "id": "mechanical/T-6007",
+      "name": "Seismic compression of a tank shell",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial compression at the foot of a storage tank shell in an earthquake, with or without uplift, against the buckling stress that API 650 allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ringwall_moment",
+          "description": "Overturning moment at the base of the shell, from mechanical/T-6004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rw",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{rw}"
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_load",
+          "description": "Weight of shell and roof along the shell, from mechanical/T-6006.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_t",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Corroded thickness of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ty",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ty}"
+        },
+        {
+          "name": "anchorage_ratio",
+          "description": "Anchorage ratio, from mechanical/T-6006. Leave out for a tank with anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "liquid_load",
+          "description": "Liquid that holds the shell down, from mechanical/T-6006. Leave out for a tank with anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_a",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{a}"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, where the purchaser asks for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compression_stress",
+          "description": "Largest axial compression in the shell.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable compression with an earthquake.",
+          "unit": "MPa",
+          "symbol": "F_C",
+          "symbol_latex": "F_{C}"
+        },
+        {
+          "name": "utilization",
+          "description": "Compression over allowable compression.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "compression_force",
+          "description": "Largest compression along the shell.",
+          "unit": "kN/m",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "ringwall_force",
+          "description": "Load on the ringwall by the formula without uplift.",
+          "unit": "kN/m",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "pressure_parameter",
+          "description": "Parameter for the support by the liquid pressure, limit 44.",
+          "unit": "1",
+          "symbol": "G·H·D²/t²",
+          "symbol_latex": "G H D^2 / t_s^2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_f = w_t·(1 + 0.4·A_v) + 1.273·M_rw/D²",
+          "latex": "P_f = w_t (1 + 0.4 A_v) + \\frac{1.273 M_{rw}}{D^2}"
+        },
+        {
+          "text": "n_c = P_f with anchors or for J ≤ 0.785",
+          "latex": "n_c = P_f \\quad \\text{with anchors or for } J \\le 0.785"
+        },
+        {
+          "text": "n_c = (w_t·(1 + 0.4·A_v) + w_a)/(0.607 − 0.18667·J^2.3) − w_a for 0.785 < J ≤ 1.54",
+          "latex": "n_c = \\frac{w_t (1 + 0.4 A_v) + w_a}{0.607 - 0.18667 J^{2.3}} - w_a \\quad \\text{for } 0.785 < J \\le 1.54"
+        },
+        {
+          "text": "σ_c = n_c/t_s, η = σ_c/F_C",
+          "latex": "\\sigma_c = \\frac{n_c}{t_s}, \\quad \\eta = \\frac{\\sigma_c}{F_C}"
+        },
+        {
+          "text": "F_C = 83·t_s/D for G·H·D²/t_s² ≥ 44, else 83·t_s/(2.5·D) + 7.5·√(G·H); t_s in mm, D and H in m, F_C in MPa",
+          "latex": "F_C = \\begin{cases} \\dfrac{83 t_s}{D} & \\dfrac{G H D^2}{t_s^2} \\ge 44 \\\\ \\dfrac{83 t_s}{2.5 D} + 7.5 \\sqrt{G H} & \\text{otherwise} \\end{cases} \\quad t_s \\text{ in mm}, \\; D, H \\text{ in m}, \\; F_C \\text{ in MPa}"
+        },
+        {
+          "text": "F_C ≤ 0.5·F_ty",
+          "latex": "F_C \\le 0.5 F_{ty}"
+        }
+      ],
+      "assumptions": [
+        "The allowable stress holds the 33 % increase for earthquakes and the support of the shell by the liquid."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Only the bottom course is checked. If the earthquake makes it thicker, API 650 asks for thicker upper courses in the same ratio, or for a check of each course."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.2.2 and E.6.2.3",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Shell compression, allowable stress and ringwall load in SI units. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6006",
+        "mechanical/T-6004",
+        "mechanical/T-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-6007.yaml"
+      },
+      "name_zh": "地震时罐壁底部轴向压应力",
+      "keywords": [
+        "tank shell compression earthquake",
+        "elephant foot buckling",
+        "seismic shell buckling",
+        "longitudinal shell compression",
+        "罐壁轴向压应力",
+        "象足屈曲",
+        "地震 罐壁屈曲",
+        "罐壁许用压应力",
+        "tank shell buckles at the bottom in an earthquake",
+        "罐壁底部鼓包"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6007-shell-compression",
+      "guidance": "Use this after mechanical/T-6006. In an earthquake one side of the shell carries most of the load and can bulge outward just above the bottom, like the foot of an elephant. Uplift makes it worse, because less of the shell touches the ground. If the check fails, take a thicker bottom course or anchors.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6007-V1"
+    },
+    {
+      "id": "mechanical/T-6008",
+      "name": "Seismic load of tank anchors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Uplift along the shell of an anchored storage tank in an earthquake, load and root area of each anchor and the load for chair and embedment, by Appendix E of API 650.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ringwall_moment",
+          "description": "Overturning moment at the base of the shell, from mechanical/T-6004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rw",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{rw}"
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_load",
+          "description": "Weight of shell and roof along the shell, from mechanical/T-6006.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_t",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "anchors",
+          "description": "Number of anchors, equally spaced.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{A}"
+        },
+        {
+          "name": "anchor_yield",
+          "description": "Yield strength of the anchors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "anchor_area",
+          "description": "Corroded root area of one anchor, for a check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, where the purchaser asks for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Internal pressure that acts with the earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_i",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without internal pressure",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uplift",
+          "description": "Uplift along the shell; negative where the weight is larger.",
+          "unit": "kN/m",
+          "symbol": "w_AB",
+          "symbol_latex": "w_{AB}"
+        },
+        {
+          "name": "anchor_load",
+          "description": "Design load of one anchor.",
+          "unit": "kN",
+          "symbol": "P_AB",
+          "symbol_latex": "P_{AB}"
+        },
+        {
+          "name": "required_area",
+          "description": "Smallest root area of one anchor.",
+          "unit": "mm**2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "attachment_load",
+          "description": "Design load of chair, embedment and weld to the shell.",
+          "unit": "kN",
+          "symbol": "P_A",
+          "symbol_latex": "P_{A}"
+        },
+        {
+          "name": "utilization",
+          "description": "Needed over given root area.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "anchor_spacing",
+          "description": "Distance between the anchors along the shell.",
+          "unit": "m",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "fewest_anchors",
+          "description": "Smallest number of anchors.",
+          "unit": "1",
+          "symbol": "n_min",
+          "symbol_latex": "n_{min}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tension of the anchor.",
+          "unit": "MPa",
+          "symbol": "σ_all",
+          "symbol_latex": "\\sigma_{all}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_AB = 1.273·M_rw/D² − w_t·(1 − 0.4·A_v) + P_i·D/4",
+          "latex": "w_{AB} = \\frac{1.273 M_{rw}}{D^2} - w_t (1 - 0.4 A_v) + \\frac{P_i D}{4}"
+        },
+        {
+          "text": "P_AB = w_AB·π·D/n_A, s = π·D/n_A, n_min = max(6, π·D/3 m rounded up)",
+          "latex": "P_{AB} = \\frac{w_{AB} \\pi D}{n_A}, \\quad s = \\frac{\\pi D}{n_A}, \\quad n_{min} = \\max \\left( 6, \\frac{\\pi D}{3 \\text{ m}} \\right) \\text{ rounded up}"
+        },
+        {
+          "text": "σ_all = 0.8·F_y, A_req = P_AB/σ_all, η = A_req/A_b",
+          "latex": "\\sigma_{all} = 0.8 F_y, \\quad A_{req} = \\frac{P_{AB}}{\\sigma_{all}}, \\quad \\eta = \\frac{A_{req}}{A_b}"
+        },
+        {
+          "text": "P_A = min(F_y·A_b, 3·P_AB)",
+          "latex": "P_A = \\min(F_y A_b, 3 P_{AB})"
+        }
+      ],
+      "assumptions": [
+        "The shell stays round and the anchors share the uplift like bolts of a circular flange.",
+        "The liquid does not count against the uplift, as the standard asks."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Other load cases, such as wind and pressure, are in mechanical/T-5103.",
+        "Bolts need a corroded shank of at least 25 mm. Hooked bolts are not allowed where the tank is designed for earthquakes.",
+        "The local stress in the shell at the anchor may not exceed 170 MPa; it needs its own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.6.2.1.2 and E.7.1.2",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Anchor uplift, loads, allowable stress and spacing. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6004",
+        "mechanical/T-6006",
+        "mechanical/T-5103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6008.yaml"
+      },
+      "name_zh": "储罐抗震锚栓拉力",
+      "keywords": [
+        "tank anchor bolt earthquake",
+        "seismic anchor load tank",
+        "anchor attachment design load",
+        "mechanically anchored tank",
+        "储罐地震锚栓",
+        "地震 锚栓拉力",
+        "储罐地脚螺栓 抗震",
+        "tension of tank anchors in an earthquake",
+        "地震时储罐锚栓拉力"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6008-seismic-anchors",
+      "guidance": "Use this for a tank that cannot stand an earthquake on its own weight. Many smaller anchors are better than a few large ones, because each one pulls on the thin shell. Design the chair and the embedment for the larger attachment load, so that the bolt stretches before anything else breaks.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6008-V1"
+    },
+    {
+      "id": "mechanical/T-6009",
+      "name": "Sloshing wave height and freeboard of a tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height of the sloshing wave in a storage tank in an earthquake and the freeboard that API 650 requires or recommends.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "convective_period",
+          "description": "Sloshing period, from mechanical/T-6002.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_C",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_C"
+        },
+        {
+          "name": "design_second_acceleration",
+          "description": "Design spectral value at 1 s in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "design_short_acceleration",
+          "description": "Design spectral value at short periods in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "use_group",
+          "description": "Seismic use group of the tank.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ],
+          "default": {
+            "value": "I",
+            "reason": "tank without special importance"
+          }
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor: 1.0, 1.25 or 1.5 for seismic use group I, II or III.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "seismic use group I",
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "transition_period",
+          "description": "Long-period transition period. Only used for group III; the other groups use 4 s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_L",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_L"
+        },
+        {
+          "name": "damping_factor",
+          "description": "Factor from 5 % to 0.5 % damping for sloshing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "the value of API 650, Appendix E",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "freeboard",
+          "description": "Height from the design liquid level to the top of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wave_height",
+          "description": "Height of the sloshing wave above the design level.",
+          "unit": "m",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "required_freeboard",
+          "description": "Freeboard that the standard requires.",
+          "unit": "m",
+          "symbol": "h_req",
+          "symbol_latex": "h_{req}"
+        },
+        {
+          "name": "recommended_freeboard",
+          "description": "Freeboard that it requires or recommends.",
+          "unit": "m",
+          "symbol": "h_rec",
+          "symbol_latex": "h_{rec}"
+        },
+        {
+          "name": "wave_acceleration",
+          "description": "Acceleration for the wave height in g.",
+          "unit": "1",
+          "symbol": "A_f",
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "utilization",
+          "description": "Wave height over given freeboard.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_f = K·S_D1·I/T_C·min(1, 4 s/T_C) for groups I and II",
+          "latex": "A_f = \\frac{K S_{D1} I}{T_C} \\min \\left( 1, \\frac{4 \\text{ s}}{T_C} \\right) \\quad \\text{groups I and II}"
+        },
+        {
+          "text": "A_f = K·S_D1/T_C·min(1, T_L/T_C) for group III",
+          "latex": "A_f = \\frac{K S_{D1}}{T_C} \\min \\left( 1, \\frac{T_L}{T_C} \\right) \\quad \\text{group III}"
+        },
+        {
+          "text": "δ_s = 0.5·D·A_f, η = δ_s/h_f",
+          "latex": "\\delta_s = 0.5 D A_f, \\quad \\eta = \\frac{\\delta_s}{h_f}"
+        },
+        {
+          "text": "h_req = δ_s for group III, 0.7·δ_s for group II with S_DS ≥ 0.33, else 0",
+          "latex": "h_{req} = \\begin{cases} \\delta_s & \\text{group III} \\\\ 0.7 \\, \\delta_s & \\text{group II, } S_{DS} \\ge 0.33 \\\\ 0 & \\text{otherwise} \\end{cases}"
+        },
+        {
+          "text": "h_rec = max(h_req, 0.7·δ_s)",
+          "latex": "h_{rec} = \\max(h_{req}, 0.7 \\, \\delta_s)"
+        }
+      ],
+      "assumptions": [
+        "Only the first sloshing wave counts, and the liquid surface is free."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Less freeboard is allowed where a second containment holds the spill, or where roof and shell are designed for the wave."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.7.2 with Table E-7",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Wave height and freeboard. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6002",
+        "mechanical/T-6001",
+        "mechanical/T-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-6009.yaml"
+      },
+      "name_zh": "储罐地震晃动波高与干舷",
+      "keywords": [
+        "sloshing wave height",
+        "seismic freeboard",
+        "tank freeboard earthquake",
+        "slosh height",
+        "晃动波高",
+        "储罐干舷",
+        "地震晃动高度",
+        "液面晃动",
+        "freeboard for the earthquake wave in a tank",
+        "地震晃动要留多少干舷"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6009-sloshing-freeboard",
+      "guidance": "Use this to set the highest filling level in earthquake country. If the wave reaches the roof, it can tear the joint of roof and shell or push liquid over the rim of an open tank. Strong soils and long sloshing periods matter most, so take the design value at one second with care.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6009-V1"
+    },
+    {
+      "id": "mechanical/T-6010",
+      "name": "Seismic sliding and stability ratio of a tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction that holds a storage tank in place in an earthquake, and the overturning stability ratio of an anchored tank with its foundation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "base_shear",
+          "description": "Horizontal force at the base, from mechanical/T-6004.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tank_weight",
+          "description": "Weight of shell and roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{T}"
+        },
+        {
+          "name": "bottom_weight",
+          "description": "Weight of the tank bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_f",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted, on the safe side",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{f}"
+        },
+        {
+          "name": "liquid_weight",
+          "description": "Weight of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "friction",
+          "description": "Friction between tank bottom and foundation, at most 0.4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.4,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the largest value that API 650 allows; use less on smooth or lined foundations",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical design acceleration in g, where the purchaser asks for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "vertical acceleration not specified",
+            "unit": "1"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "slab_moment",
+          "description": "Moment on the whole base, from mechanical/T-6004.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_s",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "diameter",
+          "description": "Tank diameter, with slab_moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "foundation_weight",
+          "description": "Weight of the foundation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_fd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{fd}"
+        },
+        {
+          "name": "soil_weight",
+          "description": "Weight of the soil above the footing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_g",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sliding_resistance",
+          "description": "Force that friction can hold.",
+          "unit": "kN",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "utilization",
+          "description": "Base shear over friction.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "required_friction",
+          "description": "Friction coefficient that would be just enough.",
+          "unit": "1",
+          "symbol": "μ_req",
+          "symbol_latex": "\\mu_{req}"
+        },
+        {
+          "name": "stability_ratio",
+          "description": "Overturning stability ratio, at least 2 for anchored tanks.",
+          "unit": "1",
+          "symbol": "S_o",
+          "symbol_latex": "S_{o}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_s = μ·(W_T + W_f + W_p)·(1 − 0.4·A_v), η = V/V_s, μ_req = μ·V/V_s",
+          "latex": "V_s = \\mu (W_T + W_f + W_p) (1 - 0.4 A_v), \\quad \\eta = \\frac{V}{V_s}, \\quad \\mu_{req} = \\frac{\\mu V}{V_s}"
+        },
+        {
+          "text": "S_o = 0.5·D·(W_p + W_f + W_T + W_fd + W_g)/M_s",
+          "latex": "S_o = \\frac{0.5 D (W_p + W_f + W_T + W_{fd} + W_g)}{M_s}"
+        }
+      ],
+      "assumptions": [
+        "The bottom lies flat on the foundation. Vertical acceleration counts for sliding only."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Anchored tanks need no check of sliding by the standard. Strongly crowned bottoms and tanks on grillages are outside it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.7.6 and E.6.2.3",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Sliding resistance and stability ratio; Annex EC, example 7. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6004",
+        "mechanical/T-5102",
+        "mechanical/T-6006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-6010.yaml"
+      },
+      "name_zh": "储罐地震抗滑移与基础抗倾覆",
+      "keywords": [
+        "tank sliding earthquake",
+        "overturning stability ratio",
+        "tank friction base shear",
+        "tank foundation overturning",
+        "储罐抗滑移",
+        "储罐地震滑移",
+        "基础抗倾覆 储罐",
+        "earthquake slides a storage tank",
+        "地震时储罐滑动"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6010-seismic-sliding",
+      "guidance": "Use this after mechanical/T-6004 to see whether friction holds a tank without anchors in place, and whether an anchored tank tips together with its foundation. A leak detection liner under the bottom lowers the friction, so ask its maker for the value. A heavier or wider foundation raises the stability ratio.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6010-V1"
+    },
+    {
+      "id": "mechanical/T-6011",
+      "name": "Seismic movement of tank pipe connections",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest upward, downward and horizontal movement that pipes at a storage tank must take in an earthquake, and an estimate of the uplift of a tank without anchors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "anchorage",
+          "description": "self for a tank without anchors, mechanical for one with anchor bolts or straps.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "self",
+            "mechanical"
+          ],
+          "default": {
+            "value": "self",
+            "reason": "gives the larger movements"
+          }
+        },
+        {
+          "name": "anchorage_ratio",
+          "description": "Anchorage ratio, from mechanical/T-6006, for a tank without anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "foundation",
+          "description": "ringwall for a concrete ringwall or mat, berm for a foundation of compacted fill.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ringwall",
+            "berm"
+          ],
+          "default": {
+            "value": "berm",
+            "reason": "gives the larger movement"
+          }
+        },
+        {
+          "name": "design_short_acceleration",
+          "description": "Design spectral value at short periods in g, from mechanical/T-6001.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "annular_yield",
+          "description": "Yield strength of the annular plate, for the uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "annular_width",
+          "description": "Ring width, from mechanical/T-6006, for the uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "annular_thickness",
+          "description": "Thickness of the annular plate, for the uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upward",
+          "description": "Upward movement at the tank.",
+          "unit": "mm",
+          "symbol": "u_1",
+          "symbol_latex": "u_{1}"
+        },
+        {
+          "name": "downward",
+          "description": "Downward movement at the tank.",
+          "unit": "mm",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "horizontal",
+          "description": "Horizontal movement, radial and tangential.",
+          "unit": "mm",
+          "symbol": "u_3",
+          "symbol_latex": "u_{3}"
+        },
+        {
+          "name": "estimated_uplift",
+          "description": "Estimated largest uplift of a tank without anchors.",
+          "unit": "mm",
+          "symbol": "y_u",
+          "symbol_latex": "y_{u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "with anchors: u_1 = 25 mm, u_2 = 13 mm, u_3 = 13 mm",
+          "latex": "\\text{with anchors: } u_1 = 25 \\text{ mm}, \\quad u_2 = 13 \\text{ mm}, \\quad u_3 = 13 \\text{ mm}"
+        },
+        {
+          "text": "without anchors: u_1 = 25 mm for J ≤ 0.785, else 100 mm; u_2 = 13 mm on a ringwall, 25 mm on a berm; u_3 = 50 mm",
+          "latex": "\\text{without anchors: } u_1 = \\begin{cases} 25 \\text{ mm} & J \\le 0.785 \\\\ 100 \\text{ mm} & J > 0.785 \\end{cases}, \\quad u_2 = \\begin{cases} 13 \\text{ mm} & \\text{ringwall} \\\\ 25 \\text{ mm} & \\text{berm} \\end{cases}, \\quad u_3 = 50 \\text{ mm}"
+        },
+        {
+          "text": "all three times 0.7 for S_DS < 0.1",
+          "latex": "\\text{all three} \\times 0.7 \\text{ for } S_{DS} < 0.1"
+        },
+        {
+          "text": "y_u = 12.1·F_y·L²/t_b, F_y in MPa, L in m, t_b and y_u in mm",
+          "latex": "y_u = \\frac{12.1 F_y L^2}{t_b}, \\quad F_y \\text{ in MPa}, \\; L \\text{ in m}, \\; t_b, y_u \\text{ in mm}"
+        }
+      ],
+      "assumptions": [
+        "The movements are for allowable stress design, relative to the pipe support or the foundation."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Without breaking, the pipes must take 1.4 times the deflection amplification factor times these movements.",
+        "Settlement and movement of the pipe supports themselves come on top. For points high on the shell add the drift of the tank."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E, E.7.3 with Table E-8",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Design movements and the estimate of the uplift. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6006",
+        "mechanical/T-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-6011.yaml"
+      },
+      "name_zh": "储罐接管的地震位移要求",
+      "keywords": [
+        "tank piping flexibility earthquake",
+        "pipe displacement tank seismic",
+        "tank uplift estimate",
+        "储罐管道柔性 地震",
+        "地震 接管位移",
+        "储罐提离高度",
+        "pipes at a tank move in an earthquake",
+        "储罐接管地震位移"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6011-piping-displacement",
+      "guidance": "Use this to give the piping designer the movements at the tank nozzles. Broken pipes, not broken shells, cause most spills after an earthquake. Leave the first support some distance from the tank or use a flexible connection. A tank that lifts needs pipes that can follow by 100 mm or more.",
+      "updated": "2026-12-22T15:22:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-6011-V1"
+    },
+    {
       "id": "mechanical/V-1001",
       "name": "Design pressure from working pressure and relief device (GB/T 150.1)",
       "version": "1.1.0",
@@ -343835,7 +347640,7 @@
           "description": "Membrane stress in the cylindrical shell at the test pressure.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "stress_limit",
@@ -344087,7 +347892,7 @@
           "description": "Membrane stress of the governing component in the test.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "stress_limit",
@@ -370814,7 +374619,7 @@
           "description": "Axial stress in the shell (tension positive).",
           "unit": "MPa",
           "symbol": "σ_s",
-          "symbol_latex": "\\sigma_{s}"
+          "symbol_latex": "\\sigma_s"
         },
         {
           "name": "tube_stress",

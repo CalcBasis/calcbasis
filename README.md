@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,540** in total: 1,428 open source, 112 closed source in the hosted service |
-| **Verification cases** | **9,508**: 718 from published literature, 4,099 hand calculations, 318 cross-checks, 1,907 boundary and 2,466 reject cases |
+| **Calculations** | **1,553** in total: 1,441 open source, 112 closed source in the hosted service |
+| **Verification cases** | **9,591**: 729 from published literature, 4,128 hand calculations, 323 cross-checks, 1,928 boundary and 2,483 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -176,7 +176,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 14 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 27 open, more being added</summary>
 
 <br>
 
@@ -186,13 +186,16 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 | [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 5 |
 | [Tank bottoms](https://calcbasis.com/calculations/mechanical/tank-bottoms/) | 1 |
 | [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 2 |
-| [Wind on tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 3 |
+| [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 5 |
+| [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 11 |
 
 Capacity, working volume, diameter and height, volume of cone and dome roofs and bottoms, mass of steel and liquid and
 the pressure on the ground, allowable stresses for product and water test, shell course thickness by the 1-foot method,
 smallest plates, the highest liquid level of a given shell, hoop stress and radial growth, bottom and annular plates,
-self-supporting cone, dome and umbrella roofs, top and intermediate wind girders, and wind overturning of tanks without
-anchors, to API 650 (11th edition with Addendum 3).
+self-supporting cone, dome and umbrella roofs, top and intermediate wind girders, wind overturning and sliding, anchor
+bolts for eight load cases, and earthquakes: design accelerations, sloshing period, base shear and overturning moment,
+hoop stress, anchorage ratio, shell buckling, anchors, wave height and freeboard, sliding and pipe movements, to API 650
+(11th edition with Addendum 3).
 
 </details>
 
@@ -465,7 +468,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,428 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,441 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

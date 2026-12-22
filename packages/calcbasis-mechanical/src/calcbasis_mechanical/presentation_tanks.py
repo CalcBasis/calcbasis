@@ -35,10 +35,20 @@ TANK_GROUPS = {
         ),
     },
     "tank-wind": {
-        "name": "Wind on tanks",
-        "name_zh": "储罐抗风",
+        "name": "Wind and anchorage of tanks",
+        "name_zh": "储罐抗风与锚固",
         "description": (
-            "Top and intermediate wind girders, buckling of the empty shell, and overturning of tanks without anchors."
+            "Top and intermediate wind girders, buckling of the empty shell, overturning and sliding of tanks "
+            "without anchors, and the anchor bolts for pressure, wind and earthquake."
+        ),
+    },
+    "tank-seismic": {
+        "name": "Tanks in earthquakes",
+        "name_zh": "储罐抗震",
+        "description": (
+            "Design accelerations, sloshing period, moving and sloshing liquid, base shear and overturning "
+            "moment, hoop stress, uplift, shell buckling, anchors, wave height, sliding and pipe movements by "
+            "Appendix E of API 650."
         ),
     },
 }
@@ -289,6 +299,236 @@ TANKS = {
             r"L = \max \left( 0.45, \; 0.0291 \, t_b \sqrt{\frac{F_{by}}{H}} \right) \le 0.035 D, \quad \text{in m}",
         ],
     },
+    "mechanical/T-5102": {
+        "group": "tank-wind",
+        "slug": "t-5102-wind-sliding",
+        "featured_case": "T-5102-V1",
+        "guidance": (
+            "Use this for empty and new tanks before a storm. A light tank slides long before its shell is "
+            "overloaded, and pipes break first. Often a little water in the bottom is enough: fill the tank "
+            "to the level that holds it. Smooth or lined foundations hold less than 0.4."
+        ),
+        "formulas_latex": [
+            r"F_s = 0.86 \left( \frac{V}{190} \right)^2 D H_s, \quad F_u = 1.44 \left( \frac{V}{190} \right)^2 \frac{\pi D^2}{4}, \quad \text{m, km/h, kN}",
+            r"N = W + \gamma H - F_u, \quad \gamma = G \rho_w g \frac{\pi D^2}{4}, \quad \rho_w = 1000 \text{ kg/m}^3, \; g = 9.80665 \text{ m/s}^2",
+            r"F_f = \mu N, \quad \eta = \frac{F_s}{F_f}",
+            r"H_{min} = \frac{F_s / \mu + F_u - W}{\gamma} \ge 0",
+            r"V_s = V \sqrt{\frac{W + \gamma H}{F_s / \mu + F_u}}",
+        ],
+    },
+    "mechanical/T-5103": {
+        "group": "tank-wind",
+        "slug": "t-5103-anchor-loads",
+        "featured_case": "T-5103-V1",
+        "guidance": (
+            "Use this to size the anchor bolts of a tank. Run it once for every load case that applies, with "
+            "the dead load that belongs to the case, and keep the largest root area. Tanks with internal "
+            "pressure usually need the bolts for pressure; tall, slim tanks for wind or earthquake."
+        ),
+        "formulas_latex": [
+            r"\text{pressure: } U = 0.785 \, D^2 (f P - 0.08 \, t_h) - W, \quad f = 1 \text{ (design, test)}, \; 1.5 \text{ (failure)}, \; 3 \text{ (frangible roof)}",
+            r"\text{wind: } U = 0.785 \, D^2 P_{WR} + \frac{4 M}{D} - W",
+            r"\text{earthquake: } U = \frac{4 M}{D} - W (1 - 0.4 A_v)",
+            r"\text{pressure and wind: } U = 0.785 \, D^2 (0.4 P + P_{WR} - 0.08 \, t_h) + \frac{4 M}{D} - W",
+            r"\text{pressure and earthquake: } U = 0.785 \, D^2 (0.4 P - 0.08 \, t_h) + \frac{4 M}{D} - W (1 - 0.4 A_v)",
+            r"T_b = \frac{U}{N}, \quad A_{req} = \frac{T_b}{\sigma_{all}}, \quad \sigma_b = \frac{T_b}{A_b}, \quad \eta = \frac{\sigma_b}{\sigma_{all}}, \quad P \text{ in kPa}, \; t_h \text{ in mm}, \; D \text{ in m}, \; U \text{ in kN}",
+            r"\sigma_{all} = \begin{cases} 105 \text{ MPa} & \text{design pressure} \\ 140 \text{ MPa} & \text{test pressure, pressure with wind} \\ F_y & \text{failure, frangible roof} \\ 0.8 F_y & \text{other cases} \end{cases}",
+            r"N_{min} = \max \left( 4, \frac{\pi D}{3 \text{ m}} \right) \text{ rounded up}, \quad s = \frac{\pi D}{N}",
+        ],
+    },
+    "mechanical/T-6001": {
+        "group": "tank-seismic",
+        "slug": "t-6001-seismic-acceleration",
+        "featured_case": "T-6001-P1",
+        "guidance": (
+            "Use this first in the earthquake design of a tank. The liquid near the bottom moves with the "
+            "stiff shell and gets the high acceleration; the liquid near the top sloshes slowly and gets a "
+            "low one. Take the site factors for your soil from the standard or from ASCE 7 and the sloshing "
+            "period from mechanical/T-6002."
+        ),
+        "formulas_latex": [
+            r"S_{DS} = Q F_a S_S, \quad S_{D1} = Q F_v S_1, \quad T_S = \frac{S_{D1}}{S_{DS}}",
+            r"S_S = 2.5 \, S_P, \quad S_1 = 1.25 \, S_P \quad \text{where only the peak ground acceleration is known}",
+            r"A_i = \frac{S_{DS} I}{R_{wi}} \ge 0.007, \quad A_i \ge \frac{0.5 \, S_1 I}{R_{wi}} \text{ for site class E or F}",
+            r"A_c = \frac{K S_{D1}}{T_C} \min \left( 1, \frac{T_L}{T_C} \right) \frac{I}{2} \le A_i",
+            r"R_{wi} = 3.5 \text{ without anchors}, \; 4 \text{ with anchors}, \quad A_v = 0.14 \, S_{DS}",
+        ],
+    },
+    "mechanical/T-6002": {
+        "group": "tank-seismic",
+        "slug": "t-6002-tank-periods",
+        "featured_case": "T-6002-V1",
+        "guidance": (
+            "Use this for the slow period of the liquid surface, which decides the sloshing force and the "
+            "wave height. It lies between about 3 and 12 seconds and hardly depends on the level in deep "
+            "tanks. The impulsive period of steel tanks is a fraction of a second; you need it only for a "
+            "site spectrum."
+        ),
+        "formulas_latex": [
+            r"K_s = \frac{0.578}{\sqrt{\tanh(3.68 H / D)}}",
+            r"T_C = 1.8 \, K_s \sqrt{D}, \quad D \text{ in m}, \; T_C \text{ in s}",
+            r"T_i = \frac{C_i H}{\sqrt{2000} \sqrt{t_u / D}} \sqrt{\frac{\rho}{E}}, \quad \rho = 1000 \, G \text{ in kg/m}^3, \; H, D \text{ in m}, \; t_u \text{ in mm}, \; E \text{ in MPa}",
+        ],
+    },
+    "mechanical/T-6003": {
+        "group": "tank-seismic",
+        "slug": "t-6003-effective-liquid",
+        "featured_case": "T-6003-V1",
+        "guidance": (
+            "Use this to see how much of the liquid pushes with the tank and how much only sloshes. In wide, "
+            "flat tanks more than half of the liquid sloshes; in slim tanks nearly all of it moves with the "
+            "shell. Use the shell heights for shell and anchors and the larger slab heights for a slab or for "
+            "piles."
+        ),
+        "formulas_latex": [
+            r"W_p = G \rho_w g \frac{\pi D^2 H}{4}, \quad \rho_w = 1000 \text{ kg/m}^3, \; g = 9.80665 \text{ m/s}^2, \quad a = \frac{0.866 D}{H}, \quad b = \frac{3.67 H}{D}",
+            r"\frac{D}{H} \ge \frac{4}{3}: \; W_i = W_p \frac{\tanh a}{a}, \quad X_i = 0.375 H, \quad X_{is} = 0.375 H \left[ 1 + 1.333 \left( \frac{a}{\tanh a} - 1 \right) \right]",
+            r"\frac{D}{H} < \frac{4}{3}: \; W_i = W_p \left( 1 - 0.218 \frac{D}{H} \right), \quad X_i = H \left( 0.5 - 0.094 \frac{D}{H} \right), \quad X_{is} = H \left( 0.5 + 0.06 \frac{D}{H} \right)",
+            r"W_c = 0.23 \, W_p \frac{D}{H} \tanh b",
+            r"X_c = H \left[ 1 - \frac{\cosh b - 1}{b \sinh b} \right], \quad X_{cs} = H \left[ 1 - \frac{\cosh b - 1.937}{b \sinh b} \right]",
+        ],
+    },
+    "mechanical/T-6004": {
+        "group": "tank-seismic",
+        "slug": "t-6004-base-shear-moment",
+        "featured_case": "T-6004-V1",
+        "guidance": (
+            "Use this for the two numbers that every later earthquake check needs: the horizontal force and "
+            "the overturning moment. The ringwall moment goes to the shell, the anchors and the ringwall; the "
+            "slab moment is larger because the liquid also presses unevenly on the bottom, and belongs to "
+            "slabs and piles only."
+        ),
+        "formulas_latex": [
+            r"V = \sqrt{V_i^2 + V_c^2}, \quad V_i = A_i (W_s + W_r + W_f + W_i), \quad V_c = A_c W_c",
+            r"M_{rw} = \sqrt{[A_i (W_i X_i + W_s X_s + W_r X_r)]^2 + [A_c W_c X_c]^2}",
+            r"M_s = \sqrt{[A_i (W_i X_{is} + W_s X_s + W_r X_r)]^2 + [A_c W_c X_{cs}]^2}",
+            r"V_{max} = \frac{2 V}{\pi D}",
+            r"W_i, W_c, X_i, X_c, X_{is}, X_{cs} \text{ from mechanical/T-6003}",
+        ],
+    },
+    "mechanical/T-6005": {
+        "group": "tank-seismic",
+        "slug": "t-6005-seismic-hoop-stress",
+        "featured_case": "T-6005-V1",
+        "guidance": (
+            "Use this for each shell course after the thickness for the liquid at rest is known. The "
+            "earthquake may use a third more stress, so weak earthquakes do not change the shell. In strong "
+            "ones the lower courses get thicker. Count the depth from the liquid surface to the lower edge of "
+            "the course."
+        ),
+        "formulas_latex": [
+            r"N_h = 4.9 D (Y - 0.3) G, \quad \text{lengths in m}, \; N \text{ in N/mm}",
+            r"\frac{D}{H} \ge \frac{4}{3}: \; N_i = 8.48 A_i G D H \left[ \frac{Y}{H} - \frac{1}{2} \left( \frac{Y}{H} \right)^2 \right] \tanh \left( \frac{0.866 D}{H} \right)",
+            r"\frac{D}{H} < \frac{4}{3}: \; N_i = 5.22 A_i G D^2 \left( x - \frac{x^2}{2} \right), \; x = \frac{Y}{0.75 D}, \quad N_i = 2.6 A_i G D^2 \text{ for } x \ge 1",
+            r"N_c = 1.85 A_c G D^2 \frac{\cosh[3.68 (H - Y) / D]}{\cosh(3.68 H / D)}",
+            r"N_s = \sqrt{N_i^2 + N_c^2 + (A_v N_h)^2}, \quad \sigma_T = \frac{N_h + N_s}{t}",
+            r"\sigma_{all} = E \min(1.33 S_d, 0.9 F_y), \quad \eta = \frac{\sigma_T}{\sigma_{all}}, \quad t_{req} = \frac{N_h + N_s}{\sigma_{all}}",
+        ],
+    },
+    "mechanical/T-6006": {
+        "group": "tank-seismic",
+        "slug": "t-6006-anchorage-ratio",
+        "featured_case": "T-6006-V1",
+        "guidance": (
+            "Use this to decide whether a tank needs anchors against an earthquake. Most wide tanks do "
+            "without: the shell lifts a little on one side and the liquid on the bottom plate holds it. When "
+            "the ratio is too high, a thicker annular plate helps up to a limit; after that take anchors or a "
+            "wider, lower tank."
+        ),
+        "formulas_latex": [
+            r"G_e = G (1 - 0.4 A_v), \quad w_t = \frac{W_s + W_{rs}}{\pi D}, \quad w_{int} = \frac{P_i D}{4}",
+            r"w_a = \min \left( 99 \, t_a \sqrt{F_y H G_e}, \; 201.1 H D G_e \right) \text{ in N/m}, \quad t_a \text{ in mm}, \; F_y \text{ in MPa}, \; H, D \text{ in m}",
+            r"w_a \le 5742 H G_e L_s \quad \text{for a narrower plate}",
+            r"J = \frac{M_{rw}}{D^2 [w_t (1 - 0.4 A_v) + w_a - 0.4 w_{int}]}",
+            r"k = \begin{cases} 1 & J \le 0.785 \\ 2 & J \le 1.54 \\ 3 & J > 1.54 \end{cases}, \quad \eta = \frac{J}{1.54}",
+            r"L = 0.01723 \, t_a \sqrt{\frac{F_y}{H G_e}}, \text{ or } 0.035 D \text{ at the limit of } w_a, \quad 0.45 \text{ m} \le L \le 0.035 D",
+        ],
+    },
+    "mechanical/T-6007": {
+        "group": "tank-seismic",
+        "slug": "t-6007-shell-compression",
+        "featured_case": "T-6007-V1",
+        "guidance": (
+            "Use this after mechanical/T-6006. In an earthquake one side of the shell carries most of the "
+            "load and can bulge outward just above the bottom, like the foot of an elephant. Uplift makes it "
+            "worse, because less of the shell touches the ground. If the check fails, take a thicker bottom "
+            "course or anchors."
+        ),
+        "formulas_latex": [
+            r"P_f = w_t (1 + 0.4 A_v) + \frac{1.273 M_{rw}}{D^2}",
+            r"n_c = P_f \quad \text{with anchors or for } J \le 0.785",
+            r"n_c = \frac{w_t (1 + 0.4 A_v) + w_a}{0.607 - 0.18667 J^{2.3}} - w_a \quad \text{for } 0.785 < J \le 1.54",
+            r"\sigma_c = \frac{n_c}{t_s}, \quad \eta = \frac{\sigma_c}{F_C}",
+            r"F_C = \begin{cases} \dfrac{83 t_s}{D} & \dfrac{G H D^2}{t_s^2} \ge 44 \\ \dfrac{83 t_s}{2.5 D} + 7.5 \sqrt{G H} & \text{otherwise} \end{cases} \quad t_s \text{ in mm}, \; D, H \text{ in m}, \; F_C \text{ in MPa}",
+            r"F_C \le 0.5 F_{ty}",
+        ],
+    },
+    "mechanical/T-6008": {
+        "group": "tank-seismic",
+        "slug": "t-6008-seismic-anchors",
+        "featured_case": "T-6008-V1",
+        "guidance": (
+            "Use this for a tank that cannot stand an earthquake on its own weight. Many smaller anchors are "
+            "better than a few large ones, because each one pulls on the thin shell. Design the chair and the "
+            "embedment for the larger attachment load, so that the bolt stretches before anything else "
+            "breaks."
+        ),
+        "formulas_latex": [
+            r"w_{AB} = \frac{1.273 M_{rw}}{D^2} - w_t (1 - 0.4 A_v) + \frac{P_i D}{4}",
+            r"P_{AB} = \frac{w_{AB} \pi D}{n_A}, \quad s = \frac{\pi D}{n_A}, \quad n_{min} = \max \left( 6, \frac{\pi D}{3 \text{ m}} \right) \text{ rounded up}",
+            r"\sigma_{all} = 0.8 F_y, \quad A_{req} = \frac{P_{AB}}{\sigma_{all}}, \quad \eta = \frac{A_{req}}{A_b}",
+            r"P_A = \min(F_y A_b, 3 P_{AB})",
+        ],
+    },
+    "mechanical/T-6009": {
+        "group": "tank-seismic",
+        "slug": "t-6009-sloshing-freeboard",
+        "featured_case": "T-6009-V1",
+        "guidance": (
+            "Use this to set the highest filling level in earthquake country. If the wave reaches the roof, "
+            "it can tear the joint of roof and shell or push liquid over the rim of an open tank. Strong "
+            "soils and long sloshing periods matter most, so take the design value at one second with care."
+        ),
+        "formulas_latex": [
+            r"A_f = \frac{K S_{D1} I}{T_C} \min \left( 1, \frac{4 \text{ s}}{T_C} \right) \quad \text{groups I and II}",
+            r"A_f = \frac{K S_{D1}}{T_C} \min \left( 1, \frac{T_L}{T_C} \right) \quad \text{group III}",
+            r"\delta_s = 0.5 D A_f, \quad \eta = \frac{\delta_s}{h_f}",
+            r"h_{req} = \begin{cases} \delta_s & \text{group III} \\ 0.7 \, \delta_s & \text{group II, } S_{DS} \ge 0.33 \\ 0 & \text{otherwise} \end{cases}",
+            r"h_{rec} = \max(h_{req}, 0.7 \, \delta_s)",
+        ],
+    },
+    "mechanical/T-6010": {
+        "group": "tank-seismic",
+        "slug": "t-6010-seismic-sliding",
+        "featured_case": "T-6010-V1",
+        "guidance": (
+            "Use this after mechanical/T-6004 to see whether friction holds a tank without anchors in place, "
+            "and whether an anchored tank tips together with its foundation. A leak detection liner under the "
+            "bottom lowers the friction, so ask its maker for the value. A heavier or wider foundation raises "
+            "the stability ratio."
+        ),
+        "formulas_latex": [
+            r"V_s = \mu (W_T + W_f + W_p) (1 - 0.4 A_v), \quad \eta = \frac{V}{V_s}, \quad \mu_{req} = \frac{\mu V}{V_s}",
+            r"S_o = \frac{0.5 D (W_p + W_f + W_T + W_{fd} + W_g)}{M_s}",
+        ],
+    },
+    "mechanical/T-6011": {
+        "group": "tank-seismic",
+        "slug": "t-6011-piping-displacement",
+        "featured_case": "T-6011-V1",
+        "guidance": (
+            "Use this to give the piping designer the movements at the tank nozzles. Broken pipes, not broken "
+            "shells, cause most spills after an earthquake. Leave the first support some distance from the "
+            "tank or use a flexible connection. A tank that lifts needs pipes that can follow by 100 mm or "
+            "more."
+        ),
+        "formulas_latex": [
+            r"\text{with anchors: } u_1 = 25 \text{ mm}, \quad u_2 = 13 \text{ mm}, \quad u_3 = 13 \text{ mm}",
+            r"\text{without anchors: } u_1 = \begin{cases} 25 \text{ mm} & J \le 0.785 \\ 100 \text{ mm} & J > 0.785 \end{cases}, \quad u_2 = \begin{cases} 13 \text{ mm} & \text{ringwall} \\ 25 \text{ mm} & \text{berm} \end{cases}, \quad u_3 = 50 \text{ mm}",
+            r"\text{all three} \times 0.7 \text{ for } S_{DS} < 0.1",
+            r"y_u = \frac{12.1 F_y L^2}{t_b}, \quad F_y \text{ in MPa}, \; L \text{ in m}, \; t_b, y_u \text{ in mm}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
@@ -298,17 +538,38 @@ TANK_SYMBOLS = {
     "C_max": r"C_{max}",
     "C_net": r"C_{net}",
     "F_by": r"F_{by}",
+    "F_ty": r"F_{ty}",
+    "G·H·D²/t²": r"G H D^2 / t_s^2",
+    "H/D": r"H / D",
     "H_max": r"H_{max}",
+    "H_min": r"H_{min}",
     "H_tr": r"H_{tr}",
     "M_DL": r"M_{DL}",
     "M_DLR": r"M_{DLR}",
     "M_Pi": r"M_{Pi}",
+    "M_rw": r"M_{rw}",
+    "N_min": r"N_{min}",
+    "P_AB": r"P_{AB}",
+    "P_WR": r"P_{WR}",
+    "R_wi": r"R_{wi}",
+    "S_D1": r"S_{D1}",
+    "S_DS": r"S_{DS}",
     "S_du": r"S_{du}",
     "S_dy": r"S_{dy}",
     "S_tu": r"S_{tu}",
     "S_ty": r"S_{ty}",
+    "V_max": r"V_{max}",
+    "W_c/W_p": r"W_c / W_p",
+    "W_fd": r"W_{fd}",
+    "W_i/W_p": r"W_i / W_p",
+    "W_rs": r"W_{rs}",
+    "X_cs": r"X_{cs}",
+    "X_is": r"X_{is}",
     "Z_61": r"Z_{61}",
     "h_min": r"h_{min}",
+    "h_rec": r"h_{rec}",
+    "h_req": r"h_{req}",
+    "n_min": r"n_{min}",
     "r_r/D": r"r_r / D",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
@@ -317,16 +578,26 @@ TANK_SYMBOLS = {
     "t_req": r"t_{req}",
     "t_rmin": r"t_{rmin}",
     "t_smin": r"t_{smin}",
+    "w_AB": r"w_{AB}",
+    "w_int": r"w_{int}",
+    "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",
     "η_2": r"\eta_2",
     "θ": r"\theta",
+    "μ": r"\mu",
+    "μ_req": r"\mu_{req}",
     "ν": r"\nu",
     "ρ": r"\rho",
     "σ": r"\sigma",
+    "σ_T": r"\sigma_T",
     "σ_a": r"\sigma_a",
+    "σ_all": r"\sigma_{all}",
+    "σ_b": r"\sigma_b",
+    "σ_c": r"\sigma_c",
     "σ_d": r"\sigma_d",
     "σ_h": r"\sigma_h",
+    "σ_s": r"\sigma_s",
     "σ_t": r"\sigma_t",
     "σ_v": r"\sigma_v",
     "ψ": r"\psi",

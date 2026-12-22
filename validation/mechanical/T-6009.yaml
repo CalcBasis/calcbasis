@@ -1,0 +1,140 @@
+calculation: mechanical/T-6009
+cases:
+- id: T-6009-V1
+  title: Group I, 30 m tank
+  kind: hand_calculation
+  source: A_f = 1.5·0.4/6·4/6 = 1/15; δ_s = 15/15 = 1 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    convective_period:
+      value: 6.0
+      unit: s
+    design_second_acceleration: 0.4
+    design_short_acceleration: 0.7
+    freeboard:
+      value: 1.25
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      wave_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      recommended_freeboard:
+        value: 0.7
+        unit: m
+        rel_tol: 1.0e-06
+      required_freeboard:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      wave_acceleration:
+        value: 0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-6009-V2
+  title: Group III with a long T_L
+  kind: hand_calculation
+  source: A_f = 1.5·0.4/6·1 = 0.1, the importance factor does not count; δ_s = 1.5 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    convective_period:
+      value: 6.0
+      unit: s
+    design_second_acceleration: 0.4
+    design_short_acceleration: 0.7
+    use_group: III
+    importance_factor: 1.5
+    transition_period:
+      value: 12.0
+      unit: s
+  expect:
+    results:
+      wave_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      required_freeboard:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-6009-V3
+  title: Group II with a strong earthquake
+  kind: hand_calculation
+  source: A_f = 1.5·0.4·1.25/3 = 0.25; δ_s = 1.25 m; 0.7·δ_s = 0.875 m.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    convective_period:
+      value: 3.0
+      unit: s
+    design_second_acceleration: 0.4
+    design_short_acceleration: 0.7
+    use_group: II
+    importance_factor: 1.25
+    freeboard:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - wave_reaches_roof
+    results:
+      wave_height:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+      required_freeboard:
+        value: 0.875
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-6009-B1
+  title: Group II exactly at S_DS = 0.33
+  kind: boundary
+  source: The freeboard is required from this value on.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    convective_period:
+      value: 3.0
+      unit: s
+    design_second_acceleration: 0.2
+    design_short_acceleration: 0.33
+    use_group: II
+    importance_factor: 1.25
+    freeboard:
+      value: 0.3
+      unit: m
+  expect:
+    warnings:
+    - freeboard_too_small
+    results:
+      required_freeboard:
+        value: 0.4375
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-6009-R1
+  title: Group III without T_L
+  kind: reject
+  source: The long-period transition is needed.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    convective_period:
+      value: 6.0
+      unit: s
+    design_second_acceleration: 0.4
+    design_short_acceleration: 0.7
+    use_group: III
+  expect_error: missing_input
