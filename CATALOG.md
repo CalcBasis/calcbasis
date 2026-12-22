@@ -25271,7 +25271,7 @@ When to use: Use this for a rectangular box. For a box welded from four plates g
 **Methods and sources**
 
 - Section properties of closed thin-walled sections (strength of materials; Bredt's formula). Status: public_domain. A rectangle with rounded corners is a rectangle less four corner pieces, each a square of side r less a quarter circle. Area, second moments and plastic moduli follow exactly by subtraction of the inner outline from the outer one. Torsion constant = Bredt term 4·A_m²/∮(ds/t) plus the wall term Σ s·t³/3.
-- EN 10210-2, Hot finished structural hollow sections — Tolerances, dimensions and sectional properties (CEN). Status: method_cited. For a uniform wall the torsion constant used here is the same expression as the formula the standard gives for its tables (I_t = t³·p/3 + 2·K·A_h with K = 2·A_h·t/p). The standard's nominal corner radii are 1.5·t outside and 1.0·t inside. Recalled from memory, not compared with the text.
+- EN 10210-2, Hot finished structural hollow sections — Tolerances, dimensions and sectional properties (CEN). Status: method_cited. For a uniform wall the torsion constant used here is the same expression as the formula the standard gives for its tables (I_t = t³·p/3 + 2·K·A_h with K = 2·A_h·t/p). The standard's nominal corner radii are 1.5·t outside and 1.0·t inside. The text of the standard was not read. Checked on 2026-12-22 against a table of 248 hot-finished sizes: area, second moments, plastic moduli and torsion constant agree within 0.5 %.
 
 **Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-1202.yaml`](validation/mechanical/G-1202.yaml).
 

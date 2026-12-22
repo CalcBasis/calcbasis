@@ -8542,7 +8542,7 @@ STEEL = {
         ),
         "formulas_latex": [
             r"r_o = 1.5 t, \quad r_i = 1.0 t \text{ (hot finished)}",
-            r"r_o = 2.0 t,\ 2.5 t,\ 3.0 t \text{ for } t \le 6,\ t \le 10,\ t > 10 \text{ mm}, \quad r_i = r_o - t \text{ (cold formed)}",
+            r"\begin{aligned} r_o &= 2.0 t,\ 2.5 t,\ 3.0 t \text{ for } t \le 6,\ t \le 10,\ t > 10 \text{ mm} \\ r_i &= r_o - t \text{ (cold formed)} \end{aligned}",
             r"A = 2 t (b + h - 2 t) - (4 - \pi)(r_o^2 - r_i^2)",
             r"I_t = \frac{4 A_m^2 t}{p} + \frac{p t^3}{3}",
             r"W_t = \frac{I_t}{t + 2 A_m / p}",
