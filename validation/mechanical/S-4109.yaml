@@ -1,0 +1,129 @@
+calculation: mechanical/S-4109
+cases:
+- id: S-4109-P1
+  title: Orifice equation of the source
+  kind: published
+  source: '19.636 x 0.707 x 0.25² x √(4 in = 0.3333 ft) = 0.500947 US gal/min per hole. Wave of a quarter inch at 2 in of
+    depth: 12.6 %.'
+  inputs:
+    liquid_flow: 11.3777452957 m**3/h
+    column_diameter: 1500 mm
+    points: 100
+    hole_diameter: 0.25 in
+    turndown: '0.707106781186548'
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 101.6
+        unit: mm
+        rel_tol: 0.001
+      head_at_turndown:
+        value: 50.8
+        unit: mm
+        rel_tol: 0.001
+      flow_spread:
+        value: 0.126
+        unit: '1'
+        rel_tol: 0.006
+      point_flow:
+        value: 113.777453
+        unit: L/h
+        rel_tol: 1.0e-06
+- id: S-4109-V1
+  title: Holes for a depth of 100 mm
+  kind: hand_calculation
+  source: 75 per m² on π/4 m² are 59 points; each passes 0.01/59 m³/s at √(2g x 0.1) = 1.400475 m/s.
+  inputs:
+    liquid_flow: 36 m**3/h
+    column_diameter: 1 m
+    liquid_head: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      points:
+        value: 59.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole:
+        value: 14.76324
+        unit: mm
+        rel_tol: 1.0e-06
+      head:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      points_per_area:
+        value: 75.1211331
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 45.8366236
+        unit: m/h
+        rel_tol: 1.0e-06
+      flow_spread:
+        value: 0.0635320626
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4109-V2
+  title: Half load with a shallow pool
+  kind: hand_calculation
+  source: A quarter of 120 mm are 30 mm; 10 mm of wave change the flow by √(4/3) - √(2/3).
+  inputs:
+    liquid_flow: 36 m**3/h
+    column_diameter: 1 m
+    liquid_head: 120 mm
+    point_density: 30 1/m**2
+    turndown: 0.5
+    level_tolerance: 10 mm
+  expect:
+    warnings:
+    - shallow
+    - point_density_range
+    results:
+      points:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_at_turndown:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_spread:
+        value: 0.338203957
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4109-B1
+  title: Wave as deep as the pool
+  kind: boundary
+  source: Some points run dry, so no spread is given; the depth is returned.
+  inputs:
+    liquid_flow: 36 m**3/h
+    column_diameter: 1 m
+    liquid_head: 5 mm
+  expect:
+    warnings:
+    - shallow
+    results:
+      head:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4109-R1
+  title: Hole and depth given
+  kind: reject
+  source: Only one can be free.
+  inputs:
+    liquid_flow: 36 m**3/h
+    column_diameter: 1 m
+    liquid_head: 100 mm
+    hole_diameter: 8 mm
+  expect_error: invalid_value
+- id: S-4109-R2
+  title: Neither hole nor depth
+  kind: reject
+  source: One is needed.
+  inputs:
+    liquid_flow: 36 m**3/h
+    column_diameter: 1 m
+  expect_error: missing_input

@@ -1,0 +1,21 @@
+---
+/** A pan with holes above a packing. Slots: D (column), h (liquid depth), d (hole), Q (feed), q (flow of one hole). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section through a column: a feed pipe fills a pan with holes, and even jets fall on the packing below.">
+  <Defs />
+  <path d="M110 30 V276 M330 30 V276" fill="none" stroke="#14232b" stroke-width="2" /><path d="M122 96 V146 H318 V96" stroke="#14232b" stroke-width="2.5" fill="#fff" /><rect x="123" y="112" width="194" height="33" fill="#cfe3ee" /><line x1="123" y1="112" x2="317" y2="112" stroke="#2f6f8f" stroke-width="1.5" />
+  <g>{[140, 172, 204, 236, 268, 300].map((x) => <><line x1={x - 4} y1="146" x2={x + 4} y2="146" stroke="#fff" stroke-width="4" /><line x1={x} y1="146" x2={x} y2="204" stroke="#2f6f8f" stroke-width="2" /></>)}</g>
+  <rect x="111" y="206" width="218" height="70" fill="#dfe5e8" /><g stroke="#8a9ca5" stroke-width="1">{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <><line x1={114 + 22 * i} y1="276" x2={132 + 22 * i} y2="206" /><line x1={132 + 22 * i} y1="276" x2={114 + 22 * i} y2="206" /></>)}</g>
+  <path d="M60 60 H220 V92" stroke="#14232b" stroke-width="6" fill="none" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="24" y1="60" x2="56" y2="60" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.h && <line x1="156" y1="114" x2="156" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.D && <line x1="112" y1="40" x2="328" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.d && <><line x1="240" y1="148" x2="352" y2="164" /></>}
+  </g>
+  <g class="sym"><Sym s={l.h} x={164} y={134} /><Sym s={l.D} x={220} y={33} anchor="middle" /><Sym s={l.d} x={356} y={169} /><Sym s={l.Q} x={30} y={50} /><Sym s={l.q} x={212} y={184} /></g>
+  <g class="note"><text x="338" y="246">packing</text></g>
+</svg>

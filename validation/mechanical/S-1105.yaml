@@ -1,0 +1,137 @@
+calculation: mechanical/S-1105
+cases:
+- id: S-1105-V1
+  title: 20 m³ at 10 bar with 3 mm of corrosion allowance
+  kind: hand_calculation
+  source: With L expressed by D the mass is ρ(kD + c)(4V/D + qD²), q = 2 x 1.0840 - π/3. Its derivative is zero at D = 1.9208826
+    m, L/D = 3.259505.
+  inputs:
+    volume: 20 m**3
+    pressure: 1 MPa
+    allowable_stress: 140 MPa
+    joint_efficiency: 0.85
+    corrosion_allowance: 3 mm
+    length_ratio: 3
+  expect:
+    no_warnings: true
+    results:
+      best_ratio:
+        value: 3.25950472
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter:
+        value: 1.92088261
+        unit: m
+        rel_tol: 1.0e-05
+      length:
+        value: 6.26112593
+        unit: m
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 11.0709353
+        unit: mm
+        rel_tol: 1.0e-05
+      mass:
+        value: 3978.85067
+        unit: kg
+        rel_tol: 1.0e-06
+      head_share:
+        value: 0.174723525
+        unit: '1'
+        rel_tol: 1.0e-05
+      chosen_diameter:
+        value: 1.96949004
+        unit: m
+        rel_tol: 1.0e-06
+      chosen_thickness:
+        value: 11.2751683
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_mass:
+        value: 3980.03312
+        unit: kg
+        rel_tol: 1.0e-06
+      extra_cost:
+        value: 0.000297184893
+        unit: '1'
+        rel_tol: 0.0001
+- id: S-1105-V2
+  title: Heads cost half as much again per mass
+  kind: hand_calculation
+  source: 'q = 1.5 x 2 x 1.0840 - π/3 moves the zero to D = 1.606577 m: the vessel gets longer.'
+  inputs:
+    volume: 20 m**3
+    pressure: 1 MPa
+    allowable_stress: 140 MPa
+    joint_efficiency: 0.85
+    corrosion_allowance: 3 mm
+    head_cost_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      best_ratio:
+        value: 5.807613
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter:
+        value: 1.60657722
+        unit: m
+        rel_tol: 1.0e-05
+      mass:
+        value: 4032.75118
+        unit: kg
+        rel_tol: 1.0e-05
+- id: S-1105-B1
+  title: No pressure, least thickness of 5 mm
+  kind: boundary
+  source: 'With a constant wall only the surface counts: 4V/D + qD² is least at D = (2V/q)^(1/3) = 3.292411 m.'
+  inputs:
+    volume: 20 m**3
+    pressure: 0 MPa
+    allowable_stress: 140 MPa
+    joint_efficiency: 0.85
+    corrosion_allowance: 0 mm
+    minimum_thickness: 5 mm
+  expect:
+    results:
+      diameter:
+        value: 3.29241138
+        unit: m
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      best_ratio:
+        value: 0.380172998
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: S-1105-B2
+  title: No additions to the wall
+  kind: boundary
+  source: The mass falls with the length without end, so the limit is returned.
+  inputs:
+    volume: 20 m**3
+    pressure: 1 MPa
+    allowable_stress: 140 MPa
+    joint_efficiency: 0.85
+    corrosion_allowance: 0 mm
+  expect:
+    warnings:
+    - no_optimum
+    results:
+      best_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1105-R1
+  title: No volume
+  kind: reject
+  source: Nothing to proportion.
+  inputs:
+    volume: 0 m**3
+    pressure: 1 MPa
+    allowable_stress: 140 MPa
+    joint_efficiency: 0.85
+    corrosion_allowance: 3 mm
+  expect_error: out_of_scope

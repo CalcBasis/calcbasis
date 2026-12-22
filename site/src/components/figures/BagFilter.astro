@@ -1,0 +1,22 @@
+---
+/** A housing with filter bags. Slots: Q (gas), db (bag diameter), lb (bag length), v (filter velocity), W (dust). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="Section through a filter housing: dusty gas enters below, passes through the walls of hanging bags and leaves at the top; dust falls into a hopper.">
+  <Defs />
+  <path d="M120 40 H320 V220 L236 292 H204 L120 220 Z" fill="#e6e1d6" /><rect x="121" y="41" width="198" height="37" fill="#eef4f7" /><path d="M120 40 H320 V220 L236 292 H204 L120 220 Z" fill="none" stroke="#14232b" stroke-width="2" /><line x1="120" y1="78" x2="320" y2="78" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <g>{[146, 194, 242, 290].map((x) => <><path d={`M${x - 14} 78 V196 A14 8 0 0 0 ${x + 14} 196 V78`} fill="#eef4f7" stroke="#8a6a1c" stroke-width="3" /><line x1={x} y1="100" x2={x} y2="58" stroke="#2f6f8f" stroke-width="1.5" marker-end="url(#ah)" /></>)}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="212" x2="136" y2="212" marker-end="url(#ah)" /><line x1="322" y1="58" x2="378" y2="58" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5"><line x1="212" y1="150" x2="224" y2="150" marker-end="url(#af)" /></g>
+  <g fill="#8a6a1c">{[[170, 220], [186, 236], [214, 226], [246, 232], [262, 216], [204, 252], [228, 256], [220, 274]].map(([x, y]) => <circle cx={x} cy={y} r="2" />)}</g>
+  <line x1="220" y1="294" x2="220" y2="322" stroke="#8a6a1c" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.lb && <><line x1="304" y1="202" x2="356" y2="202" /><line x1="320" y1="78" x2="356" y2="78" /><line x1="348" y1="80" x2="348" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.db && <line x1="134" y1="130" x2="158" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.Q} x={62} y={202} /><Sym s={l.lb} x={356} y={146} /><Sym s={l.db} x={108} y={134} anchor="end" /><Sym s={l.v} x={218} y={142} anchor="middle" /><Sym s={l.W} x={230} y={318} /></g>
+  <g class="note"><text x="384" y="62">clean</text></g>
+</svg>

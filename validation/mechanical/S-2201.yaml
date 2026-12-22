@@ -1,0 +1,163 @@
+calculation: mechanical/S-2201
+cases:
+- id: S-2201-P1
+  title: Example of the AMACS manual
+  kind: published
+  source: '200 ft³/s, 0.31 and 42.5 lb/ft³, K = 0.35 ft/s. Printed: 4.10 ft/s, 48.8 ft², 7.88 ft.'
+  inputs:
+    gas_flow: 20388.12955 m**3/h
+    gas_density: 4.965723646 kg/m**3
+    liquid_density: 680.7846934 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      k_used:
+        value: 0.10668
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 1.24968
+        unit: m/s
+        rel_tol: 0.005
+      needed_area:
+        value: 4.53366835
+        unit: m**2
+        rel_tol: 0.005
+      needed_diameter:
+        value: 2.401824
+        unit: m
+        rel_tol: 0.003
+- id: S-2201-V1
+  title: Vane pack with gas from the side and a reduction
+  kind: hand_calculation
+  source: 0.8 x 0.65 ft/s x √900 = 4.754880 m/s; 1 m³/s needs 0.2103102 m².
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_density: 901 kg/m**3
+    element: vane
+    flow_direction: horizontal
+    derating: 0.8
+    face_area: 0.25 m**2
+  expect:
+    no_warnings: true
+    results:
+      k_used:
+        value: 0.158496
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 4.75488
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 0.21031025
+        unit: m**2
+        rel_tol: 1.0e-06
+      velocity:
+        value: 4.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      load_share:
+        value: 0.841240999
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_flow:
+        value: 1283.8176
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      maximum_flow:
+        value: 4707.3312
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-2201-V2
+  title: Own K value, element too small
+  kind: hand_calculation
+  source: 0.1 x 30 = 3 m/s; through 0.2 m² the gas has 5 m/s.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_density: 901 kg/m**3
+    k_factor: 0.1 m/s
+    face_area: 0.2 m**2
+  expect:
+    warnings:
+    - flooded
+    results:
+      design_velocity:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 0.333333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 651.470016
+        unit: mm
+        rel_tol: 1.0e-06
+      load_share:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2201-V3
+  title: Element far too large
+  kind: hand_calculation
+  source: 'Double-pocket vanes: 0.3048 x 30 = 9.144 m/s, but the gas has only 1 m/s.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_density: 901 kg/m**3
+    element: double_pocket_vane
+    face_area: 1 m**2
+  expect:
+    warnings:
+    - too_slow
+    results:
+      design_velocity:
+        value: 9.144
+        unit: m/s
+        rel_tol: 1.0e-06
+      load_share:
+        value: 0.10936133
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2201-B1
+  title: Exactly at the design velocity
+  kind: boundary
+  source: The load is 1 when the area is the one needed.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_density: 901 kg/m**3
+    flow_direction: horizontal
+    face_area: 0.260384118652 m**2
+  expect:
+    results:
+      load_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 0.260384119
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-2201-R1
+  title: Densities swapped
+  kind: reject
+  source: The gas would be heavier than the liquid.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 901 kg/m**3
+    liquid_density: 1 kg/m**3
+  expect_error: out_of_scope
+- id: S-2201-R2
+  title: Reduction above 1
+  kind: reject
+  source: The factor only lowers K.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1 kg/m**3
+    liquid_density: 901 kg/m**3
+    derating: 1.2
+  expect_error: out_of_scope

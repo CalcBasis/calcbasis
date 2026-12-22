@@ -1,0 +1,148 @@
+calculation: mechanical/S-7006
+cases:
+- id: S-7006-P1
+  title: Boiler feedwater from 85 to 105 °C
+  kind: published
+  source: '9311 kg/h at 85 °C, deaerator at 0.2 bar gauge, steam at 10 bar gauge. Printed: 334 kg/h of steam. The feedwater
+    that leaves is 9311 + 334 = 9645 kg/h; the vent is left out.'
+  inputs:
+    feedwater_flow: 9645 kg/h
+    deaerator_pressure: 121.3 kPa
+    steam_pressure: 1101.3 kPa
+    makeup_temperature: 85 degC
+    vent_share: 0
+  expect:
+    no_warnings: true
+    results:
+      steam_flow:
+        value: 334.0
+        unit: kg/h
+        rel_tol: 0.01
+      makeup_flow:
+        value: 9311.0
+        unit: kg/h
+        rel_tol: 0.001
+      water_temperature:
+        value: 105.0
+        unit: degC
+        rel_tol: 0.002
+- id: S-7006-V1
+  title: 60 % condensate at 80 °C, make-up at 20 °C
+  kind: hand_calculation
+  source: 'Values of the iapws package for Python: 439.299 and 2683.058 kJ/kg at 120 kPa, 2777.120 at 1 MPa, 84.031 and
+    335.006 for the water. Mixed 234.616 kJ/kg; steam 814.676 kg/h.'
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 1 MPa
+    makeup_temperature: 20 degC
+    condensate_share: 0.6
+    condensate_temperature: 80 degC
+    usable_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      steam_flow:
+        value: 814.6761
+        unit: kg/h
+        rel_tol: 0.0003
+      steam_per_water:
+        value: 0.08146761
+        unit: '1'
+        rel_tol: 0.0003
+      vent_flow:
+        value: 10.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 3678.12956
+        unit: kg/h
+        rel_tol: 0.0001
+      condensate_flow:
+        value: 5517.19434
+        unit: kg/h
+        rel_tol: 0.0001
+      water_temperature:
+        value: 104.78
+        unit: degC
+        rel_tol: 0.0001
+      stored_volume:
+        value: 2.61816375
+        unit: m**3
+        rel_tol: 0.0001
+      tank_volume:
+        value: 3.27270469
+        unit: m**3
+        rel_tol: 0.0001
+- id: S-7006-V2
+  title: Superheated steam and a small tank
+  kind: hand_calculation
+  source: With 2900 kJ/kg the same balance gives 1270.851 kg/h.
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 1 MPa
+    steam_enthalpy: 2900 kJ/kg
+    makeup_temperature: 20 degC
+    storage_time: 5 min
+  expect:
+    warnings:
+    - little_storage
+    results:
+      steam_flow:
+        value: 1270.85103
+        unit: kg/h
+        rel_tol: 0.0003
+      stored_volume:
+        value: 0.87272125
+        unit: m**3
+        rel_tol: 0.0001
+- id: S-7006-B1
+  title: Water that is hot already, no vent
+  kind: boundary
+  source: At 104.78 °C hardly any steam is needed.
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 1 MPa
+    makeup_temperature: 104.7 degC
+    vent_share: 0
+  expect:
+    results:
+      makeup_flow:
+        value: 10000.0
+        unit: kg/h
+        rel_tol: 0.0005
+- id: S-7006-R1
+  title: Steam below the deaerator pressure
+  kind: reject
+  source: It cannot flow in.
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 100 kPa
+    makeup_temperature: 20 degC
+  expect_error: out_of_scope
+- id: S-7006-R2
+  title: Condensate without a temperature
+  kind: reject
+  source: Its heat is unknown.
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 1 MPa
+    makeup_temperature: 20 degC
+    condensate_share: 0.5
+  expect_error: missing_input
+- id: S-7006-R3
+  title: Condensate hotter than the deaerator
+  kind: reject
+  source: It would flash.
+  inputs:
+    feedwater_flow: 10000 kg/h
+    deaerator_pressure: 120 kPa
+    steam_pressure: 1 MPa
+    makeup_temperature: 20 degC
+    condensate_share: 0.5
+    condensate_temperature: 150 degC
+  expect_error: out_of_scope

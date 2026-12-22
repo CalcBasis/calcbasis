@@ -1,0 +1,154 @@
+calculation: mechanical/S-5013
+cases:
+- id: S-5013-V1
+  title: Pitched blade in a tank of 3 m
+  kind: hand_calculation
+  source: D = 990 mm; 0.67, 0.3 and 0.7 of it; one impeller up to 1.2 x 3 m; baffles 3000/12 and a sixth of that.
+  inputs:
+    tank_diameter: 3 m
+    liquid_height: 3.3 m
+  expect:
+    no_warnings: true
+    results:
+      impeller_diameter:
+        value: 990.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance:
+        value: 663.3
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_low:
+        value: 297.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_high:
+        value: 693.0
+        unit: mm
+        rel_tol: 1.0e-06
+      impellers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_height:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_number:
+        value: 1.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      baffle_width:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      baffle_gap:
+        value: 41.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 23.3263255
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-5013-V2
+  title: Two hydrofoils for solids
+  kind: hand_calculation
+  source: 1.5 diameters of liquid are more than 1.2 and less than 1.9.
+  inputs:
+    tank_diameter: 2 m
+    liquid_height: 3 m
+    impeller: hydrofoil
+    duty: solids
+    diameter_ratio: 0.4
+  expect:
+    no_warnings: true
+    results:
+      impellers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      single_height:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-5013-V3
+  title: Large disc turbine
+  kind: hand_calculation
+  source: Half the tank diameter is more than usual.
+  inputs:
+    tank_diameter: 1 m
+    liquid_height: 1 m
+    impeller: disc_turbine
+    diameter_ratio: 0.5
+  expect:
+    warnings:
+    - unusual_size
+    results:
+      impeller_diameter:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      impellers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_number:
+        value: 4.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5013-B1
+  title: Liquid exactly at the limit for one impeller
+  kind: boundary
+  source: 'Flat blades for solids: 0.7 tank diameters.'
+  inputs:
+    tank_diameter: 1 m
+    liquid_height: 0.7 m
+    impeller: flat_blade
+    duty: solids
+  expect:
+    results:
+      impellers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_height:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      power_number:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5013-R1
+  title: Tall tank
+  kind: reject
+  source: Two impellers do not reach 2.5 diameters.
+  inputs:
+    tank_diameter: 1 m
+    liquid_height: 2.5 m
+  expect_error: out_of_scope
+- id: S-5013-R2
+  title: Impeller as wide as the tank and more
+  kind: reject
+  source: The ratio cannot be above 1.
+  inputs:
+    tank_diameter: 1 m
+    liquid_height: 1 m
+    diameter_ratio: 1.1
+  expect_error: out_of_scope

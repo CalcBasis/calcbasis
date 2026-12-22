@@ -20122,6 +20122,268 @@
       ]
     },
     {
+      "id": "mechanical/G-1108",
+      "name": "Comparable structural steel grades: Q355, S355, A572 Gr. 50, A992, SN490",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the steel grades of the European, Chinese, American and Japanese standards whose yield strength is nearest to a given grade at the same thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Your grade.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "S235",
+            "S275",
+            "S355",
+            "S450",
+            "S460",
+            "S550",
+            "S690",
+            "Q235",
+            "Q355",
+            "Q390",
+            "Q420",
+            "Q460",
+            "A36",
+            "A572-50",
+            "A992",
+            "A913-50",
+            "A913-60",
+            "A913-65",
+            "SN400B",
+            "SN400C",
+            "SN490B"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the thickest part of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "rule",
+          "description": "nearest: smallest difference in yield strength. not_weaker: smallest strength that is not lower.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "nearest",
+            "not_weaker"
+          ],
+          "default": {
+            "value": "nearest",
+            "reason": "A comparison usually asks for the nearest grade."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "en_strength",
+          "description": "Yield strength of the European grade found.",
+          "unit": "MPa",
+          "symbol": "f_y,EN",
+          "symbol_latex": "f_{y,\\mathrm{EN}}"
+        },
+        {
+          "name": "en_ratio",
+          "description": "Yield strength of the European grade over that of your grade.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_strength",
+          "description": "Yield strength of the Chinese grade found.",
+          "unit": "MPa",
+          "symbol": "f_y,GB",
+          "symbol_latex": "f_{y,\\mathrm{GB}}"
+        },
+        {
+          "name": "gb_ratio",
+          "description": "Yield strength of the Chinese grade over that of your grade.",
+          "unit": "1"
+        },
+        {
+          "name": "astm_strength",
+          "description": "Yield strength of the American grade found.",
+          "unit": "MPa",
+          "symbol": "f_y,ASTM",
+          "symbol_latex": "f_{y,\\mathrm{ASTM}}"
+        },
+        {
+          "name": "astm_ratio",
+          "description": "Yield strength of the American grade over that of your grade.",
+          "unit": "1"
+        },
+        {
+          "name": "jis_strength",
+          "description": "Yield strength of the Japanese grade found.",
+          "unit": "MPa",
+          "symbol": "f_y,JIS",
+          "symbol_latex": "f_{y,\\mathrm{JIS}}"
+        },
+        {
+          "name": "jis_ratio",
+          "description": "Yield strength of the Japanese grade over that of your grade.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of your grade at this thickness.",
+          "unit": "MPa",
+          "symbol": "f_y",
+          "symbol_latex": "f_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_y,i = min |f_y,i(t) − f_y(t)| (nearest)",
+          "latex": "f_{y,i} = \\min |f_{y,i}(t) - f_y(t)| \\text{ (nearest)}"
+        },
+        {
+          "text": "f_y,i = min f_y,i(t) ≥ f_y(t) (not weaker)",
+          "latex": "f_{y,i} = \\min f_{y,i}(t) \\ge f_y(t) \\text{ (not weaker)}"
+        }
+      ],
+      "assumptions": [
+        "Least yield strength for the thickness, not the design strength of any one code."
+      ],
+      "limitations": [
+        "The names are in the note grades, because a result can only be a number.",
+        "A comparable strength does not make two steels equal. Impact energy, chemistry and tolerances are not compared.",
+        "Q355 has the values that GB 50017-2017 gives for Q345, up to 10 MPa below the newer product standard.",
+        "Weathering steels, Q550, Q690, tubes to ASTM A500 and Australian grades are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011 (2023 Edition), Buildings Department, Hong Kong",
+          "license_status": "method_cited",
+          "publisher": "Buildings Department, HKSAR Government",
+          "section": "3.1.2, tables 3.2, 3.4 and 3.6; table 4.1",
+          "note": "Strength by grade and thickness for steels to BS EN, ASTM and JIS G 3136, read from the PDF of the Buildings Department on 2026-12-22. With the material factor 1.0 of table 4.1 it is the least yield strength. Values cited; text not reproduced."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "table 4.4.1",
+          "note": "Yield strength column, the same table as in mechanical/G-1104. Values cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1101",
+        "mechanical/G-1102",
+        "mechanical/G-1104",
+        "mechanical/G-1106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "published": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "equivalent steel grade",
+        "Q355 equivalent S355",
+        "A572 grade 50 equivalent",
+        "S275 equivalent ASTM",
+        "steel grade comparison chart",
+        "SN490 equivalent",
+        "钢材牌号 对照",
+        "Q355 对应 国外 牌号",
+        "S355 相当于 国标",
+        "各国钢材 近似牌号"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1108-steel-grade-comparison",
+      "guidance": "Use this to find which steel of another standard is nearest to yours, for example which American grade compares with S355 or Q355. Give the thickness, because the yield strength falls with it. The note names the grades. It compares strength only, so check toughness and weldability before you replace a steel. It is part of the hosted service.",
+      "updated": "2026-12-22T22:26:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e46a6a6176e9df67",
+      "featured_case": "G-1108-V1",
+      "featured_cases": [
+        {
+          "id": "G-1108-V1",
+          "title": "S355 at 12 mm",
+          "kind": "published",
+          "source": "Read by hand from the tables: S355 355, Q355 345 (Q390 390), A572-50, A992 and A913-50 345, SN490 325 MPa.",
+          "inputs": {
+            "grade": "S355",
+            "thickness": "12 mm"
+          },
+          "expect": {
+            "warnings": [
+              "grades",
+              "strength_only"
+            ],
+            "results": {
+              "gb_strength": {
+                "value": 345.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "gb_ratio": {
+                "value": 0.971831,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "astm_strength": {
+                "value": 345.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "astm_ratio": {
+                "value": 0.971831,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "jis_strength": {
+                "value": 325.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "jis_ratio": {
+                "value": 0.915493,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_strength": {
+                "value": 355.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-1216",
       "name": "Sectorial coordinates and warping constant of a thin-walled open section",
       "version": "1.0.0",
@@ -24304,6 +24566,902 @@
       ]
     },
     {
+      "id": "mechanical/G-1316",
+      "name": "Japanese H sections (JIS): dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 63 Japanese H sections, calculated from the nominal dimensions with the fillets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example H400x200x8x13.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "H100x50x5x7",
+            "H100x100x6x8",
+            "H125x60x6x8",
+            "H125x125x6.5x9",
+            "H150x75x5x7",
+            "H148x100x6x9",
+            "H150x150x7x10",
+            "H175x90x5x8",
+            "H175x175x7.5x11",
+            "H198x99x4.5x7",
+            "H200x100x5.5x8",
+            "H194x150x6x9",
+            "H200x200x8x12",
+            "H200x204x12x12",
+            "H248x124x5x8",
+            "H250x125x6x9",
+            "H244x175x7x11",
+            "H250x250x9x14",
+            "H250x255x14x14",
+            "H298x149x5.5x8",
+            "H300x150x6.5x9",
+            "H294x200x8x12",
+            "H294x302x12x12",
+            "H300x300x10x15",
+            "H300x305x15x15",
+            "H346x174x6x9",
+            "H350x175x7x11",
+            "H340x250x9x14",
+            "H344x348x10x16",
+            "H350x350x12x19",
+            "H396x199x7x11",
+            "H400x200x8x13",
+            "H390x300x10x16",
+            "H388x402x15x15",
+            "H394x398x11x18",
+            "H400x400x13x21",
+            "H400x408x21x21",
+            "H414x405x18x28",
+            "H428x407x20x35",
+            "H458x417x30x50",
+            "H498x432x45x70",
+            "H446x199x8x12",
+            "H450x200x9x14",
+            "H440x300x11x18",
+            "H496x199x9x14",
+            "H500x200x10x16",
+            "H506x201x11x19",
+            "H482x300x11x15",
+            "H488x300x11x18",
+            "H596x199x10x15",
+            "H600x200x11x17",
+            "H606x201x12x20",
+            "H582x300x12x17",
+            "H588x300x12x20",
+            "H594x302x14x23",
+            "H692x300x13x20",
+            "H700x300x13x24",
+            "H792x300x14x22",
+            "H800x300x14x26",
+            "H890x299x15x23",
+            "H900x300x16x28",
+            "H912x302x18x34",
+            "H918x303x19x37"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius between web and flange.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,y",
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the strong axis.",
+          "unit": "cm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "cm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus_z",
+          "description": "Elastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,z",
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "plastic_modulus_z",
+          "description": "Plastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,z",
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Radius of gyration about the weak axis.",
+          "unit": "cm",
+          "symbol": "i_z",
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the gain from the fillets.",
+          "unit": "cm^4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area for a load along the web.",
+          "unit": "cm^2",
+          "symbol": "A_v",
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "surface_per_length",
+          "description": "Surface per metre of length, for paint.",
+          "unit": "m^2/m",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "cm^6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus, strong axis.",
+          "unit": "1",
+          "symbol": "α_y",
+          "symbol_latex": "\\alpha_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = ∮ x dy",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "I_y = ∫ z² dA",
+          "latex": "I_y = \\int z^2\\,dA"
+        },
+        {
+          "text": "W_el,y = 2·I_y/h",
+          "latex": "W_{el,y} = \\frac{2 I_y}{h}"
+        },
+        {
+          "text": "W_pl,y = ∫ |z − z_pl| dA",
+          "latex": "W_{pl,y} = \\int |z - z_{pl}|\\,dA"
+        },
+        {
+          "text": "i_y = √(I_y/A)",
+          "latex": "i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = Σ b·t³/3",
+          "latex": "I_t = \\sum \\frac{b t^3}{3}"
+        },
+        {
+          "text": "A_v = A − 2·b·t_f + (t_w + 2·r)·t_f",
+          "latex": "A_v = A - 2 b t_f + (t_w + 2 r) t_f"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions, sharp outer corners unless the shape has a toe radius.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "JIS G 3192 itself was not read. The shear area follows Eurocode 3, not a Japanese rule.",
+        "Channels, I-beams with sloped flanges and angles of the same standard are not in the list.",
+        "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
+        "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
+        "A shape in this list is not always in stock. Ask the supplier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "H section (JIS) size table",
+          "license_status": "method_cited",
+          "publisher": "kozo.info",
+          "url": "https://kozo.info/kozai/index.php?k=H&lang=en",
+          "note": "Nominal dimensions, read as extracted text on 2026-12-22. Areas, second moments and elastic moduli were calculated again and agree with the printed values within 0.6 %. Two entries follow the second table, because they give the printed area: a fillet of 8 mm (not 9 mm) for H100x50x5x7 and a width of 300 mm (not 299 mm) for H792x300x14x22."
+        },
+        {
+          "title": "Specification table of H sections, JIS G 3192",
+          "license_status": "method_cited",
+          "publisher": "Sekido Kohan",
+          "url": "https://www.sekidou-kouhan.com/kouzai-zukan/spec/h-beam.html",
+          "note": "Second table for the dimensions, the fillets and the areas of 53 sizes. Read on 2026-12-22."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.6(3)",
+          "note": "Shear area of rolled I and H shapes and channels, load parallel to the web, with η = 1.0. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/G-1204",
+        "mechanical/G-1312",
+        "mechanical/G-1215"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "JIS H beam dimensions",
+        "H400x200x8x13 section properties",
+        "JIS G 3192 H section table",
+        "H-300x300x10x15",
+        "Japanese wide flange shapes",
+        "日标 H 型钢",
+        "日本 H 型钢 截面特性",
+        "JIS H 型钢 尺寸表"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1316-japanese-h-sections",
+      "guidance": "Use this to get the dimensions and section properties of a Japanese H section, named by its real sizes, for example H400x200x8x13. Many Chinese and Korean H sections have the same sizes, but check the fillet. It is part of the hosted service.",
+      "updated": "2026-12-22T23:09:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8052da9250d9fec9",
+      "featured_case": "G-1316-V1",
+      "featured_cases": [
+        {
+          "id": "G-1316-V1",
+          "title": "H400x200x8x13",
+          "kind": "published",
+          "source": "Table of kozo.info, printed: area 83.37, inertia_y 23500, inertia_z 1740, elastic_modulus_y 1170, elastic_modulus_z 174.",
+          "inputs": {
+            "profile": "H400x200x8x13"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 400.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 200.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 13.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 13.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 83.3707,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 65.446,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 23456.6,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 1172.83,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 1312.66,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 16.7736,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_z": {
+                "value": 1735.71,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_z": {
+                "value": 173.571,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_z": {
+                "value": 266.986,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 4.5628,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 35.6763,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "shear_area": {
+                "value": 35.7907,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "surface_per_length": {
+                "value": 1.56168,
+                "unit": "m^2/m",
+                "rel_tol": 1e-05
+              },
+              "warping_constant": {
+                "value": 648999.0,
+                "unit": "cm^6",
+                "rel_tol": 1e-05
+              },
+              "shape_factor": {
+                "value": 1.11922,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-1317",
+      "name": "Australian sections UB, UC and PFC: dimensions and section properties",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions and section properties of 28 Australian universal beams, 13 universal columns and 10 parallel flange channels, calculated from the nominal dimensions with the fillets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Name of the shape, for example 310UB40.4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "610UB125",
+            "610UB113",
+            "610UB101",
+            "530UB92.4",
+            "530UB82.0",
+            "460UB82.1",
+            "460UB74.6",
+            "460UB67.1",
+            "410UB59.7",
+            "410UB53.7",
+            "360UB56.7",
+            "360UB50.7",
+            "360UB44.7",
+            "310UB46.2",
+            "310UB40.4",
+            "310UB32.0",
+            "250UB37.3",
+            "250UB31.4",
+            "250UB25.7",
+            "200UB29.8",
+            "200UB25.4",
+            "200UB22.3",
+            "200UB18.2",
+            "180UB22.2",
+            "180UB18.1",
+            "180UB16.1",
+            "150UB18.0",
+            "150UB14.0",
+            "310UC158",
+            "310UC137",
+            "310UC118",
+            "310UC96.8",
+            "250UC89.5",
+            "250UC72.9",
+            "200UC59.5",
+            "200UC52.2",
+            "200UC46.2",
+            "150UC37.2",
+            "150UC30.0",
+            "150UC23.4",
+            "100UC14.8",
+            "380PFC",
+            "300PFC",
+            "250PFC",
+            "230PFC",
+            "200PFC",
+            "180PFC",
+            "150PFC",
+            "125PFC",
+            "100PFC",
+            "75PFC"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "unit": "mm",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "root_radius",
+          "description": "Fillet radius between web and flange.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "cm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre calculated from the area.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,y",
+          "symbol_latex": "W_{el,y}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus about the strong axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration about the strong axis.",
+          "unit": "cm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "cm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus_z",
+          "description": "Elastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_el,z",
+          "symbol_latex": "W_{el,z}"
+        },
+        {
+          "name": "plastic_modulus_z",
+          "description": "Plastic modulus about the weak axis.",
+          "unit": "cm^3",
+          "symbol": "W_pl,z",
+          "symbol_latex": "W_{pl,z}"
+        },
+        {
+          "name": "gyration_radius_z",
+          "description": "Radius of gyration about the weak axis.",
+          "unit": "cm",
+          "symbol": "i_z",
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the plates, without the gain from the fillets.",
+          "unit": "cm^4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area for a load along the web.",
+          "unit": "cm^2",
+          "symbol": "A_v",
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "surface_per_length",
+          "description": "Surface per metre of length, for paint.",
+          "unit": "m^2/m",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Distance from the back of a channel to the centroid.",
+          "unit": "cm",
+          "symbol": "c_z",
+          "symbol_latex": "c_{z}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "cm^6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus, strong axis.",
+          "unit": "1",
+          "symbol": "α_y",
+          "symbol_latex": "\\alpha_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = ∮ x dy",
+          "latex": "A = \\oint x\\,dy"
+        },
+        {
+          "text": "I_y = ∫ z² dA",
+          "latex": "I_y = \\int z^2\\,dA"
+        },
+        {
+          "text": "W_el,y = 2·I_y/h",
+          "latex": "W_{el,y} = \\frac{2 I_y}{h}"
+        },
+        {
+          "text": "W_pl,y = ∫ |z − z_pl| dA",
+          "latex": "W_{pl,y} = \\int |z - z_{pl}|\\,dA"
+        },
+        {
+          "text": "i_y = √(I_y/A)",
+          "latex": "i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = Σ b·t³/3",
+          "latex": "I_t = \\sum \\frac{b t^3}{3}"
+        },
+        {
+          "text": "A_v = A − 2·b·t_f + (t_w + n·r)·t_f, n = 2 for UB and UC, 1 for PFC",
+          "latex": "A_v = A - 2 b t_f + (t_w + n r) t_f,\\ n = 2 \\text{ for UB and UC, } 1 \\text{ for PFC}"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions, sharp outer corners unless the shape has a toe radius.",
+        "Steel density 7850 kg/m³."
+      ],
+      "limitations": [
+        "The list follows the InfraBuild catalogue of 2019. AS/NZS 3679.1 was not read. The shear area follows Eurocode 3, not AS 4100.",
+        "The shear centre of the PFC lies outside the web and is not given.",
+        "Rolling tolerances are not included. The fillet radius differs between mills, so a mill table can differ by one or two per cent.",
+        "The torsion constant leaves out the fillets. The value in a mill table is higher, for small shapes by up to about 30 %.",
+        "A shape in this list is not always in stock. Ask the supplier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hot rolled and structural steel products, edition 9, 2019",
+          "license_status": "method_cited",
+          "publisher": "InfraBuild",
+          "url": "https://www.infrabuild.com/wp-content/uploads/sites/8/2022/02/Hot20Rolled20Cat_Edition9_2019.pdf",
+          "note": "Nominal dimensions of the shapes, read as extracted text on 2026-12-22. Areas, second moments and moduli were calculated again and agree with the printed values within 0.8 % for every shape."
+        },
+        {
+          "title": "Section properties from the outline of the shape, own derivation",
+          "license_status": "own_derivation",
+          "note": "Area, second moments and plastic moduli by integration along the outline with its fillets. The properties are calculated from the dimensions, not copied from a table."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.6(3)",
+          "note": "Shear area of rolled I and H shapes and channels, load parallel to the web, with η = 1.0. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/G-1204",
+        "mechanical/G-1312",
+        "mechanical/G-1215"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "Australian universal beam dimensions",
+        "310UB40.4 section properties",
+        "Australian universal column table",
+        "200UC46.2",
+        "AS/NZS 3679.1 sections",
+        "澳标 型钢 UB UC",
+        "澳大利亚 工字钢 截面特性",
+        "澳标 槽钢 PFC"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1317-australian-ub-uc-pfc",
+      "guidance": "Use this to get the dimensions and section properties of an Australian universal beam, universal column or parallel flange channel, named as in the trade, for example 310UB40.4. For British shapes use mechanical/G-1312. It is part of the hosted service.",
+      "updated": "2026-12-22T23:09:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "897b2654c8557db6",
+      "featured_case": "G-1317-V1",
+      "featured_cases": [
+        {
+          "id": "G-1317-V1",
+          "title": "310UB40.4",
+          "kind": "published",
+          "source": "InfraBuild catalogue, printed: area 52.1, inertia_y 8640, plastic_modulus_y 633, inertia_z 765, warping_constant 165000.",
+          "inputs": {
+            "profile": "310UB40.4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 304.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 165.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_thickness": {
+                "value": 6.1,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_thickness": {
+                "value": 10.2,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "root_radius": {
+                "value": 11.4,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 52.0752,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "mass_per_length": {
+                "value": 40.879,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 8642.49,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_y": {
+                "value": 568.585,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 632.655,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 12.8826,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "inertia_z": {
+                "value": 764.598,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus_z": {
+                "value": 92.6786,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_z": {
+                "value": 142.11,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_z": {
+                "value": 3.83179,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant": {
+                "value": 13.819,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "shear_area": {
+                "value": 21.363,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "surface_per_length": {
+                "value": 1.23623,
+                "unit": "m^2/m",
+                "rel_tol": 1e-05
+              },
+              "warping_constant": {
+                "value": 164795.0,
+                "unit": "cm^6",
+                "rel_tol": 1e-05
+              },
+              "shape_factor": {
+                "value": 1.11268,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-1318",
       "name": "Lightest rolled I or H section for a required section modulus or inertia",
       "version": "1.0.0",
@@ -26395,7 +27553,7 @@
       "group": "steel-columns",
       "slug": "g-2107-lightest-w-column",
       "guidance": "Use this to pick the lightest W or HP column for an axial force and its effective lengths, or to get the strength of one named shape. Give the weak-axis length when that axis is braced. The note names the shape and the next three. For a column with bending use mechanical/G-4005. It is part of the hosted service.",
-      "updated": "2026-12-22T22:10:49+00:00",
+      "updated": "2026-12-22T22:10:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27853,7 +29011,7 @@
       "group": "steel-beams",
       "slug": "g-3015-lightest-w-beam",
       "guidance": "Use this to pick the lightest W beam for a moment when you know the distance between lateral braces, or to check one named shape. You can add the shear, the least inertia for deflection and the greatest depth. The note names the shape and the next three. It is part of the hosted service.",
-      "updated": "2026-12-22T22:10:49+00:00",
+      "updated": "2026-12-22T22:10:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47587,6 +48745,543 @@
       ]
     },
     {
+      "id": "mechanical/G-7406",
+      "name": "Continuous strength method (CSM): cross-section strength with strain hardening",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Compression and bending strength of I-sections and square or rectangular hollow sections from the strain that local buckling allows, with strain hardening. For carbon steel, stainless steel and aluminium.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Kind of material: hot_rolled or cold_formed carbon steel, austenitic_duplex or ferritic stainless steel, aluminium.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hot_rolled",
+            "cold_formed",
+            "austenitic_duplex",
+            "ferritic",
+            "aluminium"
+          ]
+        },
+        {
+          "name": "bending",
+          "description": "Section and axis: i_major, i_minor or hollow (square or rectangular).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_major",
+            "i_minor",
+            "hollow"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength or 0.2 % proof stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "local_buckling_stress",
+          "description": "Elastic local buckling stress of the full cross-section under this loading.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{cr}}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the cross-section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "elastic_section_modulus",
+          "description": "Elastic modulus about the bending axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_el",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W_{\\mathrm{el}}"
+        },
+        {
+          "name": "plastic_section_modulus",
+          "description": "Plastic modulus about the bending axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_pl",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W_{\\mathrm{pl}}"
+        },
+        {
+          "name": "strain_limit",
+          "description": "Largest strain you accept, in yield strains.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 15.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "Value that the source recommends.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Omega"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor. The source uses 1.0 for carbon steel and 1.1 for stainless steel and aluminium.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_resistance",
+          "description": "Design moment resistance.",
+          "unit": "kN*m",
+          "symbol": "M_csm,Rd",
+          "symbol_latex": "M_{\\mathrm{csm},\\mathrm{Rd}}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Design compression resistance of the cross-section.",
+          "unit": "kN",
+          "symbol": "N_csm,Rd",
+          "symbol_latex": "N_{\\mathrm{csm},\\mathrm{Rd}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Sum of the force ratios, for what you entered.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_gain",
+          "description": "Moment resistance over plastic moment.",
+          "unit": "1",
+          "symbol": "m_csm",
+          "symbol_latex": "m_{\\mathrm{csm}}"
+        },
+        {
+          "name": "axial_gain",
+          "description": "Compression resistance over yield force.",
+          "unit": "1",
+          "symbol": "n_csm",
+          "symbol_latex": "n_{\\mathrm{csm}}"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Limiting strain in yield strains.",
+          "unit": "1",
+          "symbol": "e_csm",
+          "symbol_latex": "e_{\\mathrm{csm}}"
+        },
+        {
+          "name": "design_stress",
+          "description": "Stress at the limiting strain.",
+          "unit": "MPa",
+          "symbol": "σ_csm",
+          "symbol_latex": "\\sigma_{\\mathrm{csm}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "local_slenderness",
+          "description": "Local slenderness of the cross-section.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\lambda_p"
+        },
+        {
+          "name": "hardening_modulus",
+          "description": "Slope of the hardening line.",
+          "unit": "MPa",
+          "symbol": "E_sh",
+          "symbol_latex": "E_{\\mathrm{sh}}"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Strain at the tensile strength.",
+          "unit": "1",
+          "symbol": "ε_u",
+          "symbol_latex": "\\varepsilon_u"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_p = √(f_y/σ_cr), ε_y = f_y/E",
+          "latex": "\\lambda_p = \\sqrt{\\frac{f_y}{\\sigma_{cr}}}, \\quad \\varepsilon_y = \\frac{f_y}{E}"
+        },
+        {
+          "text": "e_csm = min(0.25/λ_p^3.6, Ω, C_1·ε_u/ε_y) for λ_p ≤ 0.68",
+          "latex": "e_{csm} = \\min\\left(\\frac{0.25}{\\lambda_p^{3.6}}, \\Omega, \\frac{C_1 \\varepsilon_u}{\\varepsilon_y}\\right) \\text{ for } \\lambda_p \\le 0.68"
+        },
+        {
+          "text": "e_csm = (1 − 0.222/λ_p^1.05)/λ_p^1.05 for 0.68 < λ_p ≤ 1.60",
+          "latex": "e_{csm} = \\left(1 - \\frac{0.222}{\\lambda_p^{1.05}}\\right) \\frac{1}{\\lambda_p^{1.05}} \\text{ for } 0.68 < \\lambda_p \\le 1.60"
+        },
+        {
+          "text": "ε_u = C_3·(1 − f_y/f_u) + C_4, ε_u ≥ 0.06 (hot-rolled)",
+          "latex": "\\varepsilon_u = C_3 \\left(1 - \\frac{f_y}{f_u}\\right) + C_4, \\quad \\varepsilon_u \\ge 0.06 \\text{ (hot-rolled)}"
+        },
+        {
+          "text": "ε_sh = 0.1·f_y/f_u − 0.055, 0.015 ≤ ε_sh ≤ 0.03 (hot-rolled), else ε_y",
+          "latex": "\\varepsilon_{sh} = 0.1 \\frac{f_y}{f_u} - 0.055, \\quad 0.015 \\le \\varepsilon_{sh} \\le 0.03 \\text{ (hot-rolled)}"
+        },
+        {
+          "text": "E_sh = (f_u − f_y)/(C_2·ε_u − ε_sh)",
+          "latex": "E_{sh} = \\frac{f_u - f_y}{C_2 \\varepsilon_u - \\varepsilon_{sh}}"
+        },
+        {
+          "text": "N_csm,Rd = A·σ_csm/γ_M0",
+          "latex": "N_{csm,Rd} = \\frac{A \\sigma_{csm}}{\\gamma_{M0}}"
+        },
+        {
+          "text": "σ_csm = f_y + E_sh·(ε_csm − ε_sh) ≥ f_y for e_csm > 1, else E·ε_csm",
+          "latex": "\\sigma_{csm} = f_y + E_{sh} (\\varepsilon_{csm} - \\varepsilon_{sh}) \\ge f_y \\text{ for } e_{csm} > 1, \\text{ else } E \\varepsilon_{csm}"
+        },
+        {
+          "text": "M_csm,Rd = W_pl·f_y/γ_M0·[1 − (1 − W_el/W_pl)/e_csm^α + h] for e_csm > 1",
+          "latex": "M_{csm,Rd} = \\frac{W_{pl} f_y}{\\gamma_{M0}} \\left[1 - \\frac{1 - W_{el}/W_{pl}}{e_{csm}^{\\alpha}} + h\\right] \\text{ for } e_{csm} > 1"
+        },
+        {
+          "text": "h = β·[(ε_csm − ε_sh)/ε_y]²·E_sh/E for ε_csm > ε_sh (hot-rolled)",
+          "latex": "h = \\beta \\left(\\frac{\\varepsilon_{csm} - \\varepsilon_{sh}}{\\varepsilon_y}\\right)^2 \\frac{E_{sh}}{E} \\text{ (hot-rolled)}"
+        },
+        {
+          "text": "h = (E_sh/E)·(W_el/W_pl)·(e_csm − 1) (other materials)",
+          "latex": "h = \\frac{E_{sh}}{E} \\frac{W_{el}}{W_{pl}} (e_{csm} - 1) \\text{ (other materials)}"
+        },
+        {
+          "text": "M_csm,Rd = e_csm·W_el·f_y/γ_M0 for e_csm ≤ 1",
+          "latex": "M_{csm,Rd} = \\frac{e_{csm} W_{el} f_y}{\\gamma_{M0}} \\text{ for } e_{csm} \\le 1"
+        },
+        {
+          "text": "U = N_Ed/N_csm,Rd + M_Ed/M_csm,Rd",
+          "latex": "U = \\frac{N_{Ed}}{N_{csm,Rd}} + \\frac{M_{Ed}}{M_{csm,Rd}}"
+        }
+      ],
+      "assumptions": [
+        "α = 1.2 and β = 0.05 for an I-section about its minor axis, α = 2 and β = 0.08 otherwise.",
+        "The straight interaction line is on the safe side for compact sections.",
+        "The elastic buckling stress is that of the whole section, for example from mechanical/G-7108."
+      ],
+      "limitations": [
+        "Cross-section strength only. Flexural and lateral-torsional buckling of the member are not covered.",
+        "Round tubes, angles, channels and tees are not covered.",
+        "It is a research method. Check that your code or client accepts it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The continuous strength method, review and outlook, Engineering Structures (L. Gardner, X. Yun, F. Walport)",
+          "license_status": "method_cited",
+          "publisher": "Elsevier, open access copy at White Rose Research Online",
+          "section": "Equations (1), (2), (13) to (20), (24) to (28), Table 1, section 5.3.1",
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/198057/7/1-s2.0-S0141029622010008-main.pdf",
+          "note": "Read as extracted text on 2026-12-22. The interaction coefficients of Table 2 could not be read with certainty, so a straight line is used for axial force with bending. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7108",
+        "mechanical/G-7401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "continuous strength method",
+        "CSM cross-section resistance",
+        "strain hardening bending resistance",
+        "deformation based design steel",
+        "stainless steel CSM moment",
+        "base curve local slenderness strain",
+        "连续强度法",
+        "应变硬化 截面承载力",
+        "不锈钢 连续强度法 受弯"
+      ],
+      "group": "steel-stainless",
+      "slug": "g-7406-continuous-strength-method",
+      "guidance": "Use this when a stocky cross-section should be allowed to go past its plastic moment or its yield force, most of all in stainless steel. You need the elastic local buckling stress of the whole section, which mechanical/G-7108 can give. Member buckling is a separate check. It is part of the hosted service.",
+      "updated": "2026-12-22T23:09:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a7c719f2283dab95",
+      "featured_case": "G-7406-V1",
+      "featured_cases": [
+        {
+          "id": "G-7406-V1",
+          "title": "IPE 220 in S355, example of the paper",
+          "kind": "published",
+          "source": "The paper gives λ_p = 0.35 and a strain of 10.5 yield strains for σ_cr = 2837 MPa.",
+          "inputs": {
+            "material": "hot_rolled",
+            "bending": "i_major",
+            "yield_strength": "355 MPa",
+            "tensile_strength": "490 MPa",
+            "elastic_modulus": "210000 MPa",
+            "local_buckling_stress": "2837 MPa",
+            "area": "3337 mm^2",
+            "elastic_section_modulus": "252000 mm^3",
+            "plastic_section_modulus": "285400 mm^3",
+            "gamma_m0": 1.0
+          },
+          "expect": {
+            "warnings": [
+              "check_deflection"
+            ],
+            "results": {
+              "moment_resistance": {
+                "value": 101.214,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "axial_resistance": {
+                "value": 1187.39,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "moment_gain": {
+                "value": 0.998986,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_gain": {
+                "value": 1.00233,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strain_ratio": {
+                "value": 10.536,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_stress": {
+                "value": 355.826,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "local_slenderness": {
+                "value": 0.35374,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "hardening_modulus": {
+                "value": 2282.61,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "ultimate_strain": {
+                "value": 0.165306,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-7406-V2",
+          "title": "Austenitic hollow section with stocky walls",
+          "kind": "hand_calculation",
+          "source": "λ_p = 0.2, so Ω = 15 governs; W_el/W_pl = 0.85.",
+          "inputs": {
+            "material": "austenitic_duplex",
+            "bending": "hollow",
+            "yield_strength": "230 MPa",
+            "tensile_strength": "540 MPa",
+            "elastic_modulus": "200000 MPa",
+            "local_buckling_stress": "5750 MPa",
+            "area": "2000 mm^2",
+            "elastic_section_modulus": "85000 mm^3",
+            "plastic_section_modulus": "100000 mm^3",
+            "gamma_m0": 1.1,
+            "axial_force": "200 kN",
+            "moment": "10 kN*m"
+          },
+          "expect": {
+            "warnings": [
+              "check_deflection",
+              "strain_capped"
+            ],
+            "results": {
+              "moment_resistance": {
+                "value": 25.1472,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "axial_resistance": {
+                "value": 518.23,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.783588,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "moment_gain": {
+                "value": 1.20269,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_gain": {
+                "value": 1.23925,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "strain_ratio": {
+                "value": 15.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_stress": {
+                "value": 285.026,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "local_slenderness": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "hardening_modulus": {
+                "value": 3417.79,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "ultimate_strain": {
+                "value": 0.574074,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-7517",
       "name": "Composite beam with headed studs: bending, shear, studs, construction stage, deflection (AISC 360 I)",
       "version": "1.0.0",
@@ -65977,7 +67672,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2003-vertical-separator-design",
       "guidance": "Use this for a first complete size of an upright separator or knock-out drum. When the height comes out far below three diameters, the horizontal drum of mechanical/S-2103 is often cheaper. The gas velocity alone is in mechanical/S-1003. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66557,7 +68252,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2103-horizontal-separator-design",
       "guidance": "Use this for reflux drums, flash drums and separators with much liquid. It weighs the room for liquid against the room for gas, which is tedious by hand. To check a drum you have, take mechanical/S-2101 and mechanical/S-2102. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67028,7 +68723,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2307-slug-catcher",
       "guidance": "Use this at the end of a two-phase pipeline to see how much liquid may arrive at once and how many bottles hold it. A flow simulation or a pigging study gives a better slug: enter it as slug_length. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67652,7 +69347,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3101-three-phase-separator-weir",
       "guidance": "Use this for the common production separator with one weir and an interface controller. The droplet sizes decide much, so take them from a sample or from operation. With little water compare mechanical/S-3102. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68297,7 +69992,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3102-separator-water-boot",
       "guidance": "Use this for reflux drums and gas separators in which only a little water settles out. When the boot becomes wide, a drum with a weir as in mechanical/S-3101 fits better. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68952,7 +70647,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3103-bucket-and-weir-separator",
       "guidance": "Use this when the interface should hold itself without a controller. A small difference between the densities makes the interface sensitive to the height of the weirs; interface_shift shows by how much. With an interface controller take mechanical/S-3101. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69579,7 +71274,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3104-vertical-three-phase-separator",
       "guidance": "Use this where the ground is scarce, sand has to be drained or gas prevails. When a liquid sets the diameter, a horizontal drum such as mechanical/S-3101 is usually smaller. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70172,7 +71867,7 @@
       "group": "tray-columns",
       "slug": "s-4009-tray-operating-range",
       "guidance": "Use this after the tray is laid out, to see how far the column can be turned up and down. Run it once for each ratio of liquid to vapour to draw the performance diagram. The single limits are explained in mechanical/S-4001, mechanical/S-4003 and mechanical/S-4005. It is part of the hosted service.",
-      "updated": "2026-12-22T21:39:34+00:00",
+      "updated": "2026-12-22T22:13:21+00:00",
       "changes": [
         {
           "version": "1.0.0",

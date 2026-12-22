@@ -1,0 +1,24 @@
+---
+/** An upright vessel with four liquid levels. Slots: h1 (low trip), h2 (low alarm), h3 (high alarm), h4 (high trip), hn (normal), D (diameter), Q (flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 330" role="img" aria-label="Section through an upright vessel with the low trip, low alarm, normal level, high alarm and high trip above each other.">
+  <Defs />
+  <clipPath id="ls-c"><path d="M90 50 A60 24 0 0 1 210 50 V280 A60 24 0 0 1 90 280 Z" /></clipPath><rect x="80" y="180" width="140" height="130" fill="#cfe3ee" clip-path="url(#ls-c)" />
+  <path d="M90 50 A60 24 0 0 1 210 50 V280 A60 24 0 0 1 90 280 Z" fill="none" stroke="#14232b" stroke-width="2" /><line x1="90" y1="180" x2="210" y2="180" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5"><line x1="90" y1="100" x2="210" y2="100" /><line x1="90" y1="250" x2="210" y2="250" /></g><g stroke="#a07a1c" stroke-width="1.5" stroke-dasharray="6 4"><line x1="90" y1="140" x2="210" y2="140" /><line x1="90" y1="216" x2="210" y2="216" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="30" y1="74" x2="86" y2="74" marker-end="url(#ah)" /><line x1="150" y1="304" x2="150" y2="326" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="210" y1="280" x2="420" y2="280" />
+    {l.h1 && <><line x1="210" y1="250" x2="246" y2="250" /><line x1="238" y1="252" x2="238" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.h2 && <><line x1="210" y1="216" x2="282" y2="216" /><line x1="274" y1="218" x2="274" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.hn && <><line x1="210" y1="180" x2="318" y2="180" /><line x1="310" y1="182" x2="310" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.h3 && <><line x1="210" y1="140" x2="354" y2="140" /><line x1="346" y1="142" x2="346" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.h4 && <><line x1="210" y1="100" x2="390" y2="100" /><line x1="382" y1="102" x2="382" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <line x1="92" y1="62" x2="208" y2="62" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.h1} x={243} y={270} /><Sym s={l.h2} x={279} y={252} /><Sym s={l.hn} x={315} y={234} /><Sym s={l.h3} x={351} y={214} /><Sym s={l.h4} x={388} y={194} /><Sym s={l.D} x={150} y={56} anchor="middle" /><Sym s={l.Q} x={40} y={64} /></g>
+  <g class="note"><text x="218" y="94">high trip</text><text x="218" y="134">high alarm</text><text x="218" y="174">normal</text><text x="94" y="210">low alarm</text><text x="94" y="244">low trip</text></g>
+</svg>
