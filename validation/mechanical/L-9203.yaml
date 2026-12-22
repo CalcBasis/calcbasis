@@ -1,0 +1,117 @@
+calculation: mechanical/L-9203
+cases:
+- id: L-9203-V1
+  title: Wall in moving water
+  kind: hand_calculation
+  source: d = 2.0 m; d_h = 1.25 x 4/19.62 = 0.2548 m; 19.6 + 9.8 x 0.2548 x 2
+  inputs:
+    flood_depth: &id001
+      value: 1.7
+      unit: m
+    velocity: &id002
+      value: 2.0
+      unit: m/s
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      total_force:
+        value: 24.5949032
+        unit: kN
+        rel_tol: 1.0e-06
+      hydrostatic_force:
+        value: 19.6
+        unit: kN
+        rel_tol: 1.0e-06
+      hydrodynamic_force:
+        value: 4.99490316
+        unit: kN
+        rel_tol: 1.0e-06
+      surcharge_depth:
+        value: 0.254841998
+        unit: m
+        rel_tol: 1.0e-06
+      design_depth:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      base_pressure:
+        value: 22.0974516
+        unit: kPa
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 18.0615698
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-9203-V2
+  title: Log of 4.5 kN
+  kind: hand_calculation
+  source: pi x 4.5 x 2 x 0.8 x 1.8/(2 x 9.81 x 0.03)
+  inputs:
+    flood_depth: *id001
+    velocity: *id002
+    debris_weight:
+      value: 4.5
+      unit: kN
+  expect:
+    warnings: *id003
+    results:
+      impact_force:
+        value: 69.1726823
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9203-V3
+  title: Log against an essential, flexible building
+  kind: hand_calculation
+  source: C_I = 1.3, C_D = 0.75, C_B = 0.6, R_max = 0.4
+  inputs:
+    flood_depth: *id001
+    velocity: *id002
+    debris_weight:
+      value: 4.5
+      unit: kN
+    structure_category: IV
+    depth_coefficient: 0.75
+    blockage_coefficient: 0.6
+    response_ratio: 0.4
+  expect:
+    warnings: *id003
+    results:
+      impact_force:
+        value: 8.9924487
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9203-V4
+  title: Still water inside a building
+  kind: boundary
+  source: 'No speed and no extra 0.30 m: 4.9 x 1.7²'
+  inputs:
+    flood_depth: *id001
+    velocity:
+      value: 0.0
+      unit: m/s
+    free_water: 'no'
+    width:
+      value: 5.0
+      unit: m
+  expect:
+    warnings: *id003
+    results:
+      total_force:
+        value: 70.805
+        unit: kN
+        rel_tol: 1.0e-06
+      hydrodynamic_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-9203-V5
+  title: Fast water
+  kind: reject
+  source: Above 3.05 m/s a detailed analysis is needed
+  inputs:
+    flood_depth: *id001
+    velocity:
+      value: 4.0
+      unit: m/s
+  expect_error: out_of_scope

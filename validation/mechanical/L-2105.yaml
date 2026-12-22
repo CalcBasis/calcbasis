@@ -1,0 +1,147 @@
+calculation: mechanical/L-2105
+cases:
+- id: L-2105-V1
+  title: Rigid building 20 m by 40 m
+  kind: hand_calculation
+  source: F = 24 and 40 kN/m; e = 3 and 6 m; M_4 = 0.563 (72 + 240)
+  inputs:
+    pressure_x: &id001
+      value: 1.2
+      unit: kN/m^2
+    pressure_y: &id002
+      value: 1.0
+      unit: kN/m^2
+    width_x: &id003
+      value: 20.0
+      unit: m
+    width_y: &id004
+      value: 40.0
+      unit: m
+  expect:
+    warnings: &id005
+    - edition_2002
+    results:
+      case_1_x:
+        value: 24.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_1_y:
+        value: 40.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_x:
+        value: 18.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_torsion_x:
+        value: 54.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      case_2_y:
+        value: 30.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_torsion_y:
+        value: 180.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      case_3_x:
+        value: 18.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_3_y:
+        value: 30.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_4_x:
+        value: 13.512
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_4_y:
+        value: 22.52
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_4_torsion:
+        value: 175.656
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: L-2105-V2
+  title: Flexible building with its own eccentricities
+  kind: hand_calculation
+  source: 0.75 x 24 x 5 and 0.563 (24 x 5 + 40 x 8)
+  inputs:
+    pressure_x: *id001
+    pressure_y: *id002
+    width_x: *id003
+    width_y: *id004
+    eccentricity_x:
+      value: 5.0
+      unit: m
+    eccentricity_y:
+      value: 8.0
+      unit: m
+  expect:
+    warnings: *id005
+    results:
+      case_2_torsion_x:
+        value: 90.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      case_4_torsion:
+        value: 247.72
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: L-2105-V3
+  title: Eccentricity below the rule
+  kind: hand_calculation
+  source: A warning; 0.75 x 24 x 1
+  inputs:
+    pressure_x: *id001
+    pressure_y: *id002
+    width_x: *id003
+    width_y: *id004
+    eccentricity_x:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - small_eccentricity
+    results:
+      case_2_torsion_x:
+        value: 18.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: L-2105-V4
+  title: Wind along x only
+  kind: boundary
+  source: 'P_y = 0: no force along y; M_4 = 0.563 x 72'
+  inputs:
+    pressure_x: *id001
+    pressure_y:
+      value: 0.0
+      unit: kN/m^2
+    width_x: *id003
+    width_y: *id004
+  expect:
+    warnings: *id005
+    results:
+      case_3_y:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      case_4_torsion:
+        value: 40.536
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: L-2105-V5
+  title: Zero width
+  kind: reject
+  source: The face needs a width
+  inputs:
+    pressure_x: *id001
+    pressure_y: *id002
+    width_x:
+      value: 0.0
+      unit: m
+    width_y: *id004
+  expect_error: out_of_scope

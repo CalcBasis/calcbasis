@@ -1,0 +1,108 @@
+calculation: mechanical/L-6012
+cases:
+- id: L-6012-V1
+  title: Building and one level
+  kind: hand_calculation
+  source: 1 % of 20000 and 5000 kN; 0.133 x 0.5 = 0.0665
+  inputs:
+    total_weight:
+      value: 20000.0
+      unit: kN
+    s_ds: 0.5
+    level_weight:
+      value: 5000.0
+      unit: kN
+    portion_weight:
+      value: 1000.0
+      unit: kN
+    beam_reaction:
+      value: 200.0
+      unit: kN
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      base_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_coefficient:
+        value: 0.0665
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 66.5
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_connection_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6012-V2
+  title: Low hazard, 5 % governs the tie
+  kind: hand_calculation
+  source: 0.133 x 0.1 = 0.0133 < 0.05
+  inputs:
+    total_weight:
+      value: 20000.0
+      unit: kN
+    s_ds: 0.1
+    portion_weight:
+      value: 1000.0
+      unit: kN
+  expect:
+    warnings: *id001
+    results:
+      tie_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6012-V3
+  title: Base force only
+  kind: hand_calculation
+  source: 1 % of 850 kN
+  inputs:
+    total_weight:
+      value: 850.0
+      unit: kN
+    s_ds: 0.1
+  expect:
+    warnings: *id001
+    results:
+      base_force:
+        value: 8.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6012-V4
+  title: Both tie rules nearly equal
+  kind: boundary
+  source: 0.05/0.133 = 0.3759398
+  inputs:
+    total_weight:
+      value: 100.0
+      unit: kN
+    s_ds: 0.37593984962406013
+    portion_weight:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings: *id001
+    results:
+      tie_force:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6012-V5
+  title: No weight
+  kind: reject
+  source: The weight must be positive
+  inputs:
+    total_weight:
+      value: 0.0
+      unit: kN
+    s_ds: 0.1
+  expect_error: out_of_scope

@@ -1,0 +1,141 @@
+calculation: mechanical/L-6208
+cases:
+- id: L-6208-V1
+  title: Middle floor
+  kind: hand_calculation
+  source: 530/2800 x 900 = 170.4 kN; limits 108 and 216 kN
+  inputs:
+    levels_above: &id002
+    - force:
+        value: 150.0
+        unit: kN
+      weight:
+        value: 1000.0
+        unit: kN
+    - force:
+        value: 200.0
+        unit: kN
+      weight:
+        value: 1000.0
+        unit: kN
+    - force:
+        value: 180.0
+        unit: kN
+      weight:
+        value: 800.0
+        unit: kN
+    diaphragm_weight: &id001
+      value: 900.0
+      unit: kN
+    s_ds: 0.6
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      diaphragm_force:
+        value: 170.357143
+        unit: kN
+        rel_tol: 1.0e-06
+      calculated_force:
+        value: 170.357143
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 216.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 0.189285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6208-V2
+  title: Roof with a high force
+  kind: hand_calculation
+  source: 300/800 x 800 = 300 > 192 kN, plus a transfer force of 50 kN
+  inputs:
+    levels_above:
+    - force:
+        value: 300.0
+        unit: kN
+      weight:
+        value: 800.0
+        unit: kN
+    diaphragm_weight:
+      value: 800.0
+      unit: kN
+    s_ds: 0.6
+    transfer_force:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - upper_limit
+    results:
+      diaphragm_force:
+        value: 242.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6208-V3
+  title: Low forces, importance 1.5
+  kind: hand_calculation
+  source: 0.05 x 900 = 45 < 0.2 x 0.6 x 1.5 x 900 = 162 kN
+  inputs:
+    levels_above:
+    - force:
+        value: 50.0
+        unit: kN
+      weight:
+        value: 1000.0
+        unit: kN
+    diaphragm_weight: *id001
+    s_ds: 0.6
+    importance_factor: 1.5
+  expect:
+    warnings:
+    - lower_limit
+    results:
+      diaphragm_force:
+        value: 162.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6208-V4
+  title: No seismic force given
+  kind: boundary
+  source: The lower limit remains
+  inputs:
+    levels_above:
+    - force:
+        value: 0.0
+        unit: kN
+      weight:
+        value: 1000.0
+        unit: kN
+    diaphragm_weight: *id001
+    s_ds: 0.6
+  expect:
+    warnings:
+    - lower_limit
+    results:
+      calculated_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      diaphragm_force:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6208-V5
+  title: Weight of zero
+  kind: reject
+  source: The diaphragm needs a weight
+  inputs:
+    levels_above: *id002
+    diaphragm_weight:
+      value: 0.0
+      unit: kN
+    s_ds: 0.6
+  expect_error: out_of_scope

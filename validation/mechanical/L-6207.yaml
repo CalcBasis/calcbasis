@@ -1,0 +1,125 @@
+calculation: mechanical/L-6207
+cases:
+- id: L-6207-V1
+  title: Corner column
+  kind: hand_calculation
+  source: 400 + 90 = 490; 120 + 300 = 420; 400/1500 = 27 %
+  inputs:
+    effect_x: &id001
+      value: 400.0
+      unit: kN
+    effect_y: &id002
+      value: 300.0
+      unit: kN
+    design_category: D
+    shared_member: 'yes'
+    axial_strength:
+      value: 1500.0
+      unit: kN
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      design_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combined_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+      effect_x_governs:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+      effect_y_governs:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6207-V2
+  title: Lightly loaded column
+  kind: hand_calculation
+  source: 400/3000 = 13 % < 20 %
+  inputs:
+    effect_x: *id001
+    effect_y: *id002
+    design_category: D
+    shared_member: 'yes'
+    axial_strength:
+      value: 3000.0
+      unit: kN
+  expect:
+    warnings:
+    - combination_not_required
+    results:
+      design_effect:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combined_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6207-V3
+  title: Nonparallel system in category C
+  kind: hand_calculation
+  source: Type 5 irregularity
+  inputs:
+    effect_x: *id001
+    effect_y: *id002
+    design_category: C
+    nonparallel_system: 'yes'
+  expect:
+    warnings: *id003
+    results:
+      design_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6207-V4
+  title: Exactly 20 % of the strength
+  kind: boundary
+  source: The rule holds from 20 % on
+  inputs:
+    effect_x: *id001
+    effect_y: *id002
+    design_category: D
+    shared_member: 'yes'
+    axial_strength:
+      value: 2000.0
+      unit: kN
+  expect:
+    warnings: *id003
+    results:
+      design_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6207-V5
+  title: Strength not known
+  kind: hand_calculation
+  source: Combined to be safe
+  inputs:
+    effect_x: *id001
+    effect_y: *id002
+    design_category: D
+    shared_member: 'yes'
+  expect:
+    warnings:
+    - axial_ratio_unknown
+    results:
+      design_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6207-V6
+  title: Negative effect
+  kind: reject
+  source: Give the size without sign
+  inputs:
+    effect_x:
+      value: -1.0
+      unit: kN
+    effect_y: *id002
+    design_category: D
+  expect_error: out_of_scope

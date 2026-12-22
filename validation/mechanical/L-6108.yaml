@@ -1,0 +1,140 @@
+calculation: mechanical/L-6108
+cases:
+- id: L-6108-V1
+  title: Regular building
+  kind: hand_calculation
+  source: 0.05 x 40 x 800 = 1600; 1.5 x 800 = 1200; ratio 1.1
+  inputs:
+    force: &id001
+      value: 800.0
+      unit: kN
+    dimension: &id002
+      value: 40.0
+      unit: m
+    eccentricity: &id003
+      value: 1.5
+      unit: m
+    design_category: D
+    max_displacement:
+      value: 22.0
+      unit: mm
+    other_displacement:
+      value: 18.0
+      unit: mm
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      design_torsion:
+        value: 2800.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion_opposite:
+        value: -400.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      accidental_torsion:
+        value: 1600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inherent_torsion:
+        value: 1200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6108-V2
+  title: Torsionally irregular building
+  kind: hand_calculation
+  source: 'Ratio 1.32: A_x = 1.1² = 1.21'
+  inputs:
+    force: *id001
+    dimension: *id002
+    eccentricity: *id003
+    design_category: D
+    max_displacement:
+      value: 33.0
+      unit: mm
+    other_displacement:
+      value: 17.0
+      unit: mm
+  expect:
+    warnings:
+    - irregular
+    results:
+      design_torsion:
+        value: 3136.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6108-V3
+  title: The same building in category B
+  kind: hand_calculation
+  source: No amplification below category C
+  inputs:
+    force: *id001
+    dimension: *id002
+    eccentricity: *id003
+    design_category: B
+    max_displacement:
+      value: 33.0
+      unit: mm
+    other_displacement:
+      value: 17.0
+      unit: mm
+  expect:
+    warnings:
+    - irregular
+    results:
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6108-V4
+  title: Displacement ratio of exactly 1.2
+  kind: boundary
+  source: 'Not more than 1.2: regular'
+  inputs:
+    force: *id001
+    dimension: *id002
+    eccentricity: *id003
+    design_category: D
+    max_displacement:
+      value: 24.0
+      unit: mm
+    other_displacement:
+      value: 16.0
+      unit: mm
+  expect:
+    warnings: *id004
+    results:
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6108-V5
+  title: One displacement only
+  kind: reject
+  source: Both ends are needed
+  inputs:
+    force: *id001
+    dimension: *id002
+    eccentricity: *id003
+    design_category: D
+    max_displacement:
+      value: 24.0
+      unit: mm
+  expect_error: missing_input
