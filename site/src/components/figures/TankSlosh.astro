@@ -1,0 +1,24 @@
+---
+/** Sloshing wave in a tank. Slots: D, H, d (wave height), hf (freeboard), TC. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section of a tank with a sloshing wave. The liquid rises on one side above the design level and falls on the other side.">
+  <Defs />
+  <path d="M110 78 C160 80 190 98 220 110 C250 122 280 140 330 142 V220 H110 Z" fill="#cfe3ee" />
+  <path d="M110 78 C160 80 190 98 220 110 C250 122 280 140 330 142" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <path d="M110 142 C160 140 190 122 220 110 C250 98 280 80 330 78" fill="none" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d="M60 110 H372" stroke="#3a4a52" stroke-width="1" stroke-dasharray="8 4" />
+  <path d="M110 44 V220 H330 V44" fill="none" stroke="#14232b" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.d && <><path d="M106 78 H72" /><line x1="82" y1="80" x2="82" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H && <><path d="M334 220 H372" /><line x1="362" y1="112" x2="362" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.hf && <><path d="M334 44 H372" /><line x1="362" y1="46" x2="362" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    <path d="M110 226 V256 M330 226 V256" /><line x1="112" y1="248" x2="328" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <line x1="180" y1="180" x2="260" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-start="url(#af)" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.d} x={54} y={98} /><Sym s={l.H} x={370} y={170} /><Sym s={l.hf} x={370} y={80} /><Sym s={l.D} x={214} y={268} /></g>
+  <g class="sym load"><Sym s={l.TC} x={210} y={170} /></g>
+</svg>

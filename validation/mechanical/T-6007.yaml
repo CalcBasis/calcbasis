@@ -1,0 +1,257 @@
+calculation: mechanical/T-6007
+cases:
+- id: T-6007-X1
+  title: Shell of example 5 by the formulas in US units
+  kind: cross_check
+  source: API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 5, with the US formulas σ_c =
+    n_c/(12·t_s) and F_C = 10⁶·t_s/(2.5·D) + 600·√(G·H). The example itself prints 993 psi, for a doubled moment,
+    and 4,925 psi, for a thickness of 0.4375 in instead of 0.5625 in; both do not fit its own data.
+  inputs:
+    ringwall_moment:
+      value: 31032.5035286
+      unit: kN*m
+    shell_load:
+      value: 12.7696650701
+      unit: kN/m
+    shell_thickness:
+      value: 14.2875
+      unit: mm
+    yield_strength:
+      value: 248.211262554
+      unit: MPa
+    diameter:
+      value: 30.48
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    specific_gravity: 0.7
+    anchorage_ratio: 0.566
+    liquid_load:
+      value: 46.2334845051
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      compression_stress:
+        value: 3.86994384
+        unit: MPa
+        rel_tol: 0.001
+      allowable_stress:
+        value: 37.4033797
+        unit: MPa
+        rel_tol: 0.005
+      ringwall_force:
+        value: 55.2918226
+        unit: kN/m
+        rel_tol: 0.001
+- id: T-6007-V1
+  title: Uplift, J = 1.1
+  kind: hand_calculation
+  source: J^2.3 from logarithms; G·H·D²/t² = 10.2·900/144 = 63.75.
+  inputs:
+    ringwall_moment:
+      value: 40000.0
+      unit: kN*m
+    shell_load:
+      value: 13.0
+      unit: kN/m
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    anchorage_ratio: 1.1
+    liquid_load:
+      value: 30.0
+      unit: kN/m
+    vertical_acceleration: 0.1
+  expect:
+    results:
+      compression_force:
+        value: 86.1841571
+        unit: kN/m
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 7.18201309
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 33.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 21.6325695
+        unit: percent
+        rel_tol: 1.0e-06
+      ringwall_force:
+        value: 70.0977778
+        unit: kN/m
+        rel_tol: 1.0e-06
+      pressure_parameter:
+        value: 63.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6007-V2
+  title: Anchored tank
+  kind: hand_calculation
+  source: 'No anchorage ratio: the plain formula. G·H·D²/t² = 5·36/64 = 2.81.'
+  inputs:
+    ringwall_moment:
+      value: 500.0
+      unit: kN*m
+    shell_load:
+      value: 4.0
+      unit: kN/m
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 6.0
+      unit: m
+    liquid_level:
+      value: 5.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      compression_force:
+        value: 21.6805556
+        unit: kN/m
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 61.0371765
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-6007-B1
+  title: Half the yield strength limits a stocky shell
+  kind: boundary
+  source: 83·20/(2.5·3) + 7.5·√5 = 238 MPa is above 125 MPa.
+  inputs:
+    ringwall_moment:
+      value: 100.0
+      unit: kN*m
+    shell_load:
+      value: 4.0
+      unit: kN/m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 3.0
+      unit: m
+    liquid_level:
+      value: 5.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      allowable_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-6007-B2
+  title: Shell that buckles
+  kind: boundary
+  source: Large moment on a thin shell.
+  inputs:
+    ringwall_moment:
+      value: 200000.0
+      unit: kN*m
+    shell_load:
+      value: 13.0
+      unit: kN/m
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    warnings:
+    - buckling
+    results:
+      compression_stress:
+        value: 36.9861111
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 22.1333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-6007-R1
+  title: J above 1.54
+  kind: reject
+  source: Such a tank is not stable.
+  inputs:
+    ringwall_moment:
+      value: 40000.0
+      unit: kN*m
+    shell_load:
+      value: 13.0
+      unit: kN/m
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    anchorage_ratio: 1.6
+    liquid_load:
+      value: 30.0
+      unit: kN/m
+  expect_error: out_of_scope
+- id: T-6007-R2
+  title: J without the liquid load
+  kind: reject
+  source: Both belong together.
+  inputs:
+    ringwall_moment:
+      value: 40000.0
+      unit: kN*m
+    shell_load:
+      value: 13.0
+      unit: kN/m
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    anchorage_ratio: 1.1
+  expect_error: missing_input

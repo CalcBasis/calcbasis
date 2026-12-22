@@ -1,0 +1,132 @@
+calculation: mechanical/T-2003
+cases:
+- id: T-2003-P1
+  title: 30 m tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.6.1.1: 6 mm from 15 m to less than 36 m; bottom
+    6 mm (5.4.1), roof 5 mm (5.10.2.2).'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bottom_course_minimum:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper_course_minimum:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_plate_minimum:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_plate_minimum:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_maximum:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2003-P2
+  title: '10 m tank: the bottom course is thicker'
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.6.1.1 with note 4: 5 mm below 15 m, but 6 mm
+    in the lowest course above 3.2 m.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      bottom_course_minimum:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper_course_minimum:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2003-V1
+  title: Chosen plates with corrosion allowances
+  kind: hand_calculation
+  source: Ratios 8/10, 8/8, 9/10 and 6.5/6.
+  inputs:
+    diameter:
+      value: 48.0
+      unit: m
+    bottom_allowance:
+      value: 3.0
+      unit: mm
+    roof_allowance:
+      value: 1.5
+      unit: mm
+    bottom_course:
+      value: 10.0
+      unit: mm
+    upper_course:
+      value: 8.0
+      unit: mm
+    bottom_plate:
+      value: 10.0
+      unit: mm
+    roof_plate:
+      value: 6.0
+      unit: mm
+  expect:
+    warnings:
+    - roof_plate_too_thin
+    results:
+      bottom_plate_minimum:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_plate_minimum:
+        value: 6.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-2003-B1
+  title: 60 m still counts to the 8 mm range
+  kind: boundary
+  source: '36 m to 60 m: 8 mm; just above 60 m it is 10 mm.'
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+  expect:
+    results:
+      upper_course_minimum:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2003-B2
+  title: 15 m belongs to the 6 mm range
+  kind: boundary
+  source: 'Below 15 m: 5 mm; from 15 m: 6 mm.'
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+  expect:
+    results:
+      upper_course_minimum:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2003-R1
+  title: No diameter
+  kind: reject
+  source: The diameter has to be above 0.
+  inputs:
+    diameter:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

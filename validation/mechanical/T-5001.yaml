@@ -1,0 +1,121 @@
+calculation: mechanical/T-5001
+cases:
+- id: T-5001-V1
+  title: 40 m tank, 14.4 m high, 160 km/h
+  kind: hand_calculation
+  source: D²·H/17 = 1355.29 cm³ times (160/190)².
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    wind_speed:
+      value: 160.0
+      unit: km/hour
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    given_modulus:
+      value: 1000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 961.094998
+        unit: cm**3
+        rel_tol: 1.0e-06
+      wind_factor:
+        value: 0.709141274
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_width:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.1094998
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-5001-X1
+  title: Section modulus by the US formula
+  kind: cross_check
+  source: 0.0001·D²·H·(V/120)² in feet, mph and in³, converted, at 100/120 of the reference speed of either system.
+  inputs:
+    diameter:
+      value: 50.0
+      unit: m
+    shell_height:
+      value: 16.0
+      unit: m
+    wind_speed:
+      value: 158.333333333
+      unit: km/hour
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 1607.51029
+        unit: cm**3
+        rel_tol: 0.02
+- id: T-5001-B1
+  title: Tank of 61 m
+  kind: boundary
+  source: At 61 m the lower bound for large tanks meets the formula; default wind.
+  inputs:
+    diameter:
+      value: 61.0
+      unit: m
+    shell_height:
+      value: 17.0
+      unit: m
+  expect:
+    results:
+      section_modulus:
+        value: 3721.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      smallest_modulus:
+        value: 3721.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: T-5001-W1
+  title: Tank of 80 m
+  kind: hand_calculation
+  source: 80²·17/17 and 61²·17/17 cm³.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 17.0
+      unit: m
+  expect:
+    warnings:
+    - large_diameter
+    results:
+      section_modulus:
+        value: 6400.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      smallest_modulus:
+        value: 3721.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: T-5001-R1
+  title: Wind speed of 0
+  kind: reject
+  source: A wind speed is needed.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 10.0
+      unit: m
+    wind_speed:
+      value: 0.0
+      unit: km/hour
+  expect_error: out_of_scope

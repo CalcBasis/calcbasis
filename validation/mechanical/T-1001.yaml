@@ -1,0 +1,174 @@
+calculation: mechanical/T-1001
+cases:
+- id: T-1001-P1
+  title: Table A-1a, 24 m tank with 10.8 m shell
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-1a: 4,886 m³, 452 m³ for each metre.'
+  inputs:
+    diameter:
+      value: 24.0
+      unit: m
+    liquid_height:
+      value: 10.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      maximum_capacity:
+        value: 4886.0
+        unit: m**3
+        rel_tol: 0.0003
+      volume_per_height:
+        value: 452.0
+        unit: m**2
+        rel_tol: 0.002
+- id: T-1001-P2
+  title: Table A-1a, 36 m tank with 9 m shell
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-1a: 9,161 m³.'
+  inputs:
+    diameter:
+      value: 36.0
+      unit: m
+    liquid_height:
+      value: 9.0
+      unit: m
+  expect:
+    results:
+      maximum_capacity:
+        value: 9161.0
+        unit: m**3
+        rel_tol: 0.0003
+- id: T-1001-V1
+  title: Working capacity of a 20 m tank
+  kind: hand_calculation
+  source: 'Areas and heights by hand: 12 m design level, 0.5 m overfill height, 1 m lowest level.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    minimum_level:
+      value: 1.0
+      unit: m
+    overfill_height:
+      value: 0.5
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      maximum_capacity:
+        value: 3769.91118
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_working_capacity:
+        value: 3298.67229
+        unit: m**3
+        rel_tol: 1.0e-06
+      normal_fill_level:
+        value: 11.5
+        unit: m
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 3204.42451
+        unit: t
+        rel_tol: 1.0e-06
+- id: T-1001-V2
+  title: Diameter and level for 5000 m³ with H/D = 0.8
+  kind: hand_calculation
+  source: Diameter found by bisection.
+  inputs:
+    capacity:
+      value: 5000.0
+      unit: m**3
+    height_ratio: 0.8
+  expect:
+    results:
+      tank_diameter:
+        value: 19.9647271
+        unit: m
+        rel_tol: 1.0e-06
+      design_liquid_level:
+        value: 15.9717817
+        unit: m
+        rel_tol: 1.0e-06
+      maximum_capacity:
+        value: 5000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1001-V3
+  title: Diameter for a volume and level
+  kind: hand_calculation
+  source: D = 2·√(V/(π·H)).
+  inputs:
+    capacity:
+      value: 1000.0
+      unit: m**3
+    liquid_height:
+      value: 9.0
+      unit: m
+  expect:
+    results:
+      tank_diameter:
+        value: 11.8941608
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1001-B1
+  title: As high as wide
+  kind: boundary
+  source: 'D = H = 10 m given by level and ratio: V = 250·π.'
+  inputs:
+    liquid_height:
+      value: 10.0
+      unit: m
+    height_ratio: 1.0
+  expect:
+    results:
+      maximum_capacity:
+        value: 785.398163
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_working_capacity:
+        value: 785.398163
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1001-R1
+  title: Three sizes given
+  kind: reject
+  source: Two sizes fix the tank.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    liquid_height:
+      value: 9.0
+      unit: m
+    capacity:
+      value: 700.0
+      unit: m**3
+  expect_error: invalid_value
+- id: T-1001-R2
+  title: No working volume
+  kind: reject
+  source: The lowest level is above the normal fill level.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    liquid_height:
+      value: 2.0
+      unit: m
+    minimum_level:
+      value: 1.5
+      unit: m
+    overfill_height:
+      value: 0.6
+      unit: m
+  expect_error: invalid_value

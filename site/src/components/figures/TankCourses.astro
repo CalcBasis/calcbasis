@@ -1,0 +1,47 @@
+---
+/** Section through a tank with shell courses. Plate thickness is drawn much too large.
+ *  Slots: D, HL (liquid level), z (lower edge of the marked course), H (liquid above that edge), W (height of a course), t (thickness of the marked course),
+ *  t1 (bottom course), tb (bottom plate), tr (roof plate), th (roof slope), zg and hg (wind girder from the top and from the bottom). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const wall = [14, 11, 8, 6, 5];
+const y = (n: number) => 230 - 34 * n;
+const mark = l.t || l.z ? 2 : -1;
+const level = l.HL ? 78 : 0;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section through a storage tank. The shell is built from courses of plate that get thinner towards the top.">
+  <Defs />
+  {level > 0 && <><rect x="120" y={level} width="200" height={230 - level} fill="#cfe3ee" /><line x1="120" y1={level} x2="320" y2={level} stroke="#2f6f8f" stroke-width="1.5" /></>}
+  {wall.map((w, n) => (
+    <g fill={n === mark ? '#e9b9a5' : '#dfe5e7'} stroke="#14232b" stroke-width="1.5">
+      <rect x={120 - w} y={y(n + 1)} width={w} height="34" /><rect x="320" y={y(n + 1)} width={w} height="34" />
+    </g>
+  ))}
+  <rect x="98" y="230" width="244" height="6" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  {l.tr && <path d="M113 60 L220 32 L327 60" fill="none" stroke="#14232b" stroke-width="4" />}
+  {l.th && <path d="M160 60 A44 44 0 0 0 158 48.3 M118 60 H186" fill="none" stroke="#3a4a52" stroke-width="1" />}
+  {l.zg && (
+    <Fragment>
+      <g fill="#b93a0a" stroke="#b93a0a"><rect x="84" y="112" width="28" height="5" /><rect x="328" y="112" width="28" height="5" /><rect x="84" y="106" width="4" height="17" /><rect x="352" y="106" width="4" height="17" /></g>
+      <g stroke="#b93a0a" stroke-width="2">{[84, 188, 214].map((h) => <line x1="22" y1={h} x2="92" y2={h} marker-end="url(#af)" />)}</g>
+    </Fragment>
+  )}
+  <line x1="60" y1="237" x2="400" y2="237" stroke="#3a4a52" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <line x1="122" y1="252" x2="318" y2="252" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.D && <path d="M120 240 V258 M320 240 V258" />}
+    {l.HL && <><path d={`M324 ${level} H404 M344 230 H404`} /><line x1="396" y1={level + 2} x2="396" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.z && <><path d="M329 162 H372" /><line x1="362" y1="164" x2="362" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H && <line x1="362" y1={level + 2} x2="362" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.W && <><path d="M108 128 H70 M108 162 H70" /><line x1="78" y1="130" x2="78" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.t && <path d="M156 133 L117 143" marker-end="url(#ah)" />}
+    {l.t1 && <path d="M156 203 L114 213" marker-end="url(#ah)" />}
+    {l.tb && <path d="M220 214 V229" marker-end="url(#ah)" />}
+    {l.tr && <path d="M262 24 L248 37" marker-end="url(#ah)" />}
+    {l.zg && <><path d="M328 60 H384 M360 114 H384" /><line x1="376" y1="62" x2="376" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="376" y1="116" x2="376" y2="235" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.D} x={214} y={267} /><Sym s={l.HL} x={402} y={158} /><Sym s={l.z} x={368} y={200} /><Sym s={l.H} x={368} y={124} /><Sym s={l.W} x={46} y={150} /><Sym s={l.t} x={160} y={136} /><Sym s={l.t1} x={160} y={206} /><Sym s={l.tb} x={214} y={208} /><Sym s={l.tr} x={266} y={24} /><Sym s={l.th} x={168} y={58} /><Sym s={l.zg} x={384} y={92} /><Sym s={l.hg} x={384} y={180} /></g>
+  {l.zg && <g class="note"><text x="22" y="72">wind</text></g>}
+</svg>

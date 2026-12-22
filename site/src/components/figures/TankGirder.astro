@@ -1,0 +1,27 @@
+---
+/** Top wind girder on the edge of an open tank. Slots: H (shell height), D, t (shell thickness), b (width of shell that counts), V (wind). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Left: an open-top tank in the wind with a stiffening ring near its top. Right: section through the ring with the part of the shell above and below it that works with the ring.">
+  <Defs />
+  <path d="M70 60 V216 H220 V60" fill="none" stroke="#14232b" stroke-width="3" />
+  <g fill="#b93a0a"><rect x="54" y="72" width="16" height="5" /><rect x="220" y="72" width="16" height="5" /></g>
+  <g stroke="#b93a0a" stroke-width="2">{[100, 136, 172].map((h) => <line x1="8" y1={h} x2="60" y2={h} marker-end="url(#af)" />)}</g>
+  <circle cx="228" cy="75" r="19" fill="none" stroke="#56666e" stroke-width="1" /><path d="M246 68 L286 52" stroke="#56666e" stroke-width="1" />
+  <rect x="300" y="24" width="12" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <rect x="300" y="58" width="12" height="110" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M312 108 H396 V140 H388 V118 H312 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M298 58 H276 M298 108 H276 M298 118 H276 M298 168 H276" />
+    <line x1="284" y1="60" x2="284" y2="106" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="284" y1="120" x2="284" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="276" y1="206" x2="298" y2="206" marker-end="url(#ah)" /><line x1="336" y1="206" x2="314" y2="206" marker-end="url(#ah)" />
+    <line x1="72" y1="240" x2="218" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 220 V246 M220 220 V246" />
+    <line x1="180" y1="62" x2="180" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M172 60 H218" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={138} y={258} /><Sym s={l.H} x={154} y={144} /><Sym s={l.b} x={266} y={88} /><Sym s={l.b} x={266} y={148} /><Sym s={l.t} x={342} y={210} /></g>
+  <g class="sym load"><Sym s={l.V} x={22} y={92} /></g>
+  <g class="note"><text x="334" y="98">wind girder</text></g>
+</svg>

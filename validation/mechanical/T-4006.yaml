@@ -1,0 +1,296 @@
+calculation: mechanical/T-4006
+cases:
+- id: T-4006-V1
+  title: 20 m tank in the wind
+  kind: hand_calculation
+  source: P = 0.781 + 0.397; P_max = 0.849 + 0.397 − 0.287; P_f = 1.6·P − 0.233.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    joint_area:
+      value: 4000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_weight:
+      value: 400.0
+      unit: kN
+    roof_weight:
+      value: 125.0
+      unit: kN
+    wind_moment:
+      value: 1500.0
+      unit: kN*m
+    design_pressure:
+      value: 0.8
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      joint_pressure:
+        value: 1.178125
+        unit: kPa
+        rel_tol: 1.0e-06
+      uplift_pressure:
+        value: 0.959
+        unit: kPa
+        rel_tol: 1.0e-06
+      failure_pressure:
+        value: 1.651875
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 0.959
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 0.959
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.4202294
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4006-X1
+  title: The formulas in US units
+  kind: cross_check
+  source: P = 0.962·A·F_y·tan θ/D² + 0.245·D_LR/D², P_max = 0.1632·D_LS/D² + 0.245·D_LR/D² − 0.2938·M_w/D³ and P_f
+    = 1.6·P − 0.147·D_LR/D² in inches of water.
+  inputs:
+    diameter:
+      value: 18.288
+      unit: m
+    joint_area:
+      value: 2580.64
+      unit: mm**2
+    yield_strength:
+      value: 248.211262554
+      unit: MPa
+    roof_slope:
+      value: 4.76364169073
+      unit: deg
+    shell_weight:
+      value: 266.893296916
+      unit: kN
+    roof_weight:
+      value: 88.9644323052
+      unit: kN
+    wind_moment:
+      value: 271.163589666
+      unit: kN*m
+  expect:
+    results:
+      joint_pressure:
+        value: 1.13778274
+        unit: kPa
+        rel_tol: 0.005
+      uplift_pressure:
+        value: 0.948798071
+        unit: kPa
+        rel_tol: 0.005
+      failure_pressure:
+        value: 1.61702979
+        unit: kPa
+        rel_tol: 0.01
+- id: T-4006-V2
+  title: Frangible roof keeps a margin
+  kind: hand_calculation
+  source: 'Heavy shell: 0.8·P_f decides.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    joint_area:
+      value: 1000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_weight:
+      value: 900.0
+      unit: kN
+    roof_weight:
+      value: 200.0
+      unit: kN
+    wind_moment:
+      value: 0.0
+      unit: kN*m
+    frangible: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 0.7644
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4006-V3
+  title: Anchored tank
+  kind: hand_calculation
+  source: No uplift limit; tested with 1.25 times the pressure.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    joint_area:
+      value: 5000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 11.309932474
+      unit: deg
+    shell_weight:
+      value: 100.0
+      unit: kN
+    roof_weight:
+      value: 20.0
+      unit: kN
+    wind_moment:
+      value: 0.0
+      unit: kN*m
+    anchored: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 12.754
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 15.9425
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-4006-B1
+  title: Limit of 18 kPa
+  kind: boundary
+  source: The joint could take more.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    joint_area:
+      value: 8000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 11.309932474
+      unit: deg
+    shell_weight:
+      value: 100.0
+      unit: kN
+    roof_weight:
+      value: 0.0
+      unit: kN
+    wind_moment:
+      value: 0.0
+      unit: kN*m
+    anchored: 'yes'
+  expect:
+    results:
+      allowable_pressure:
+        value: 18.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4006-B2
+  title: Wind lifts the tank
+  kind: boundary
+  source: The moment uses up the weight.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    joint_area:
+      value: 5000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 11.309932474
+      unit: deg
+    shell_weight:
+      value: 30.0
+      unit: kN
+    roof_weight:
+      value: 0.0
+      unit: kN
+    wind_moment:
+      value: 2000.0
+      unit: kN*m
+    design_pressure:
+      value: 0.5
+      unit: kPa
+  expect:
+    warnings:
+    - no_pressure
+    - pressure_too_high
+    results:
+      allowable_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      uplift_pressure:
+        value: -2.8053
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-4006-R1
+  title: Design pressure above 18 kPa
+  kind: reject
+  source: Outside Appendix F.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    joint_area:
+      value: 5000.0
+      unit: mm**2
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    roof_slope:
+      value: 11.309932474
+      unit: deg
+    shell_weight:
+      value: 100.0
+      unit: kN
+    roof_weight:
+      value: 0.0
+      unit: kN
+    wind_moment:
+      value: 0.0
+      unit: kN*m
+    design_pressure:
+      value: 25.0
+      unit: kPa
+  expect_error: out_of_scope

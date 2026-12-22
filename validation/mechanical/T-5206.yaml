@@ -1,0 +1,346 @@
+calculation: mechanical/T-5206
+cases:
+- id: T-5206-P1
+  title: Example V.10, 75 ft tank
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: H_TS = 43.54 ft, H_safe = 5.84 ft, needed
+    thickness 0.698 in. Step 4 also prints 1.35 in, which its own numbers do not give.'
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    courses:
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 8.3312
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 7.9375
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 7.9375
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 7.9375
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 7.9375
+        unit: mm
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    wind_speed:
+      value: 193.12128
+      unit: km/hour
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    yield_strength:
+      value: 248.211262554
+      unit: MPa
+  expect:
+    warnings:
+    - shell_buckles
+    results:
+      transformed_height:
+        value: 13.270992
+        unit: m
+        rel_tol: 0.001
+      safe_height:
+        value: 1.780032
+        unit: m
+        rel_tol: 0.01
+      required_thickness:
+        value: 17.7292
+        unit: mm
+        rel_tol: 0.01
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5206-P2
+  title: Example V.10, uniform shell of 0.395 in
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: H_safe = 10.48 ft.'
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    courses:
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    - height:
+        value: 2.4384
+        unit: m
+      thickness:
+        value: 10.033
+        unit: mm
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    wind_speed:
+      value: 193.12128
+      unit: km/hour
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    yield_strength:
+      value: 248.211262554
+      unit: MPa
+  expect:
+    warnings:
+    - shell_buckles
+    results:
+      transformed_height:
+        value: 14.6304
+        unit: m
+        rel_tol: 0.0001
+      safe_height:
+        value: 3.194304
+        unit: m
+        rel_tol: 0.01
+- id: T-5206-V1
+  title: 10 m tank, 8 mm, 0.5 kPa
+  kind: hand_calculation
+  source: P_0 = E/(15203·0.6·1.25^2.5) = 12.55 kPa; ψ·P_s = 1.263·1.68 kPa.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 3.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 3.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    external_pressure:
+      value: 0.5
+      unit: kPa
+    wind_speed:
+      value: 190.0
+      unit: km/hour
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_vacuum:
+        value: 4.18362898
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_combined:
+        value: 9.93611882
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.9080104
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_pressure:
+        value: 1.68
+        unit: kPa
+        rel_tol: 1.0e-06
+      elastic_criterion:
+        value: 0.0250777614
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_height:
+        value: 35.4861387
+        unit: m
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 3.92940677
+        unit: mm
+        rel_tol: 0.001
+- id: T-5206-X1
+  title: Short-cylinder buckling with factor 0.8
+  kind: cross_check
+  source: p_cr = 2.42·E·(t/D)^2.5/((1 − ν²)^0.75·(H/D)), times 0.8, over ψ = 3.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 6.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    external_pressure:
+      value: 1.0
+      unit: kPa
+    wind_speed:
+      value: 100.0
+      unit: km/hour
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      allowable_vacuum:
+        value: 4.17933099
+        unit: kPa
+        rel_tol: 0.02
+- id: T-5206-B1
+  title: Vacuum of 0.7 kPa
+  kind: boundary
+  source: 'The first formula for ψ still counts: 1.4/0.95.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 3.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 3.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    external_pressure:
+      value: 0.7
+      unit: kPa
+    wind_speed:
+      value: 190.0
+      unit: km/hour
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.47368421
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5206-R1
+  title: Small thick shell
+  kind: reject
+  source: 2 m wide and 0.5 m high with 20 mm plate does not buckle elastically.
+  inputs:
+    diameter:
+      value: 2.0
+      unit: m
+    courses:
+    - height:
+        value: 0.5
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    external_pressure:
+      value: 1.0
+      unit: kPa
+    wind_speed:
+      value: 100.0
+      unit: km/hour
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: T-5206-R2
+  title: 8 kPa
+  kind: reject
+  source: Outside Appendix V.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 6.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    external_pressure:
+      value: 8.0
+      unit: kPa
+    wind_speed:
+      value: 100.0
+      unit: km/hour
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope
