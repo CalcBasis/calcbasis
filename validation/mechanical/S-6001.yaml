@@ -1,0 +1,129 @@
+calculation: mechanical/S-6001
+cases:
+- id: S-6001-P1
+  title: Lapple cyclone of 1 m
+  kind: published
+  source: 'Lecture slides on the Lapple method: D = 1 m, 150 m³/min, 1600 kg/m³. Printed: 20 m/s, 6 turns, cut size 5.79
+    µm and 42.7 % for 5 µm. The slides do not print the viscosity; 0.018 mPa·s of air is used.'
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    particle_density: 1600 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    particle_diameter: 5 um
+  expect:
+    no_warnings: true
+    results:
+      inlet_velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      turns:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cut_diameter:
+        value: 5.79
+        unit: um
+        rel_tol: 0.002
+      efficiency:
+        value: 0.427
+        unit: '1'
+        rel_tol: 0.003
+- id: S-6001-P2
+  title: Coarse dust in the same cyclone
+  kind: published
+  source: 'Lecture slides on the Lapple method: D = 1 m, 150 m³/min, 1600 kg/m³. Printed: 85.4 % for 14 µm.'
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    particle_density: 1600 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    particle_diameter: 14 um
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.854
+        unit: '1'
+        rel_tol: 0.002
+- id: S-6001-V1
+  title: Narrow inlet and hot gas
+  kind: hand_calculation
+  source: 'Inlet 350 by 140 mm: 22.675737 m/s; five turns are given. The cut size is 4.121305 µm.'
+  inputs:
+    gas_flow: 4000 m**3/h
+    body_diameter: 700 mm
+    particle_density: 2500 kg/m**3
+    gas_density: 0.8 kg/m**3
+    gas_viscosity: 0.024 mPa*s
+    inlet_width_ratio: 0.2
+    effective_turns: 5
+    particle_diameter: 10 um
+  expect:
+    no_warnings: true
+    results:
+      inlet_velocity:
+        value: 22.675737
+        unit: m/s
+        rel_tol: 1.0e-06
+      cut_diameter:
+        value: 4.1213049
+        unit: um
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.85480932
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6001-V2
+  title: Gas too slow
+  kind: hand_calculation
+  source: A quarter of the flow gives 5 m/s and doubles the cut size.
+  inputs:
+    gas_flow: 2250 m**3/h
+    body_diameter: 1 m
+    particle_density: 1600 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+  expect:
+    warnings:
+    - inlet_velocity
+    results:
+      inlet_velocity:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      cut_diameter:
+        value: 11.5925741
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-6001-B1
+  title: Particle of the cut size
+  kind: boundary
+  source: By definition half of it is caught.
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    particle_density: 1600 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    particle_diameter: 5.79628704569 um
+  expect:
+    results:
+      efficiency:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6001-R1
+  title: Particle lighter than the gas
+  kind: reject
+  source: The densities were swapped.
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    particle_density: 1 kg/m**3
+    gas_density: 1.2 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+  expect_error: out_of_scope

@@ -1,0 +1,144 @@
+calculation: mechanical/S-5011
+cases:
+- id: S-5011-P1
+  title: Equal power per volume
+  kind: published
+  source: 'OpenExamPrep study guide, scale-up from 0.30 m to 1.20 m at 300 rpm. Printed: 119 rpm, 64 times the power, tip
+    speed from 4.71 to 7.47 m/s.'
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 1200 mm
+    speed_1: 300 rpm
+  expect:
+    no_warnings: true
+    results:
+      speed_2:
+        value: 119.0
+        unit: rpm
+        rel_tol: 0.002
+      power_ratio:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed_ratio:
+        value: 1.58598726
+        unit: '1'
+        rel_tol: 0.002
+- id: S-5011-V1
+  title: Equal tip speed with a known power
+  kind: hand_calculation
+  source: 'A quarter of the speed: 75 rpm. The power grows by 4⁵/4³ = 16, the volume by 64, the torque by 4⁵/4² = 64.'
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 1200 mm
+    speed_1: 300 rpm
+    criterion: tip_speed
+    power_1: 0.5 kW
+  expect:
+    no_warnings: true
+    results:
+      speed_2:
+        value: 75.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power_2:
+        value: 8.0
+        unit: kW
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_power_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      blend_time_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_ratio:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5011-V2
+  title: Equal blend time
+  kind: hand_calculation
+  source: The same speed in a tank four times as large asks for 4² = 16 times the power per volume.
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 1200 mm
+    speed_1: 300 rpm
+    criterion: blend_time
+  expect:
+    warnings:
+    - much_power
+    results:
+      speed_2:
+        value: 300.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      specific_power_ratio:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_ratio:
+        value: 1024.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5011-V3
+  title: Solids just suspended
+  kind: hand_calculation
+  source: 300/4^0.85 = 92.335831 rpm.
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 1200 mm
+    speed_1: 300 rpm
+    criterion: solids_suspension
+  expect:
+    no_warnings: true
+    results:
+      speed_2:
+        value: 92.335831
+        unit: rpm
+        rel_tol: 1.0e-06
+      specific_power_ratio:
+        value: 0.466516496
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5011-B1
+  title: Same size
+  kind: boundary
+  source: Without a change of size nothing changes, whatever is kept.
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 300 mm
+    speed_1: 300 rpm
+    criterion: reynolds
+  expect:
+    results:
+      speed_2:
+        value: 300.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5011-R1
+  title: No size
+  kind: reject
+  source: The new impeller needs a diameter.
+  inputs:
+    impeller_diameter_1: 300 mm
+    impeller_diameter_2: 0 mm
+    speed_1: 300 rpm
+  expect_error: out_of_scope

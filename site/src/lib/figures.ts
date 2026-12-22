@@ -13,7 +13,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
+  | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -2033,5 +2034,110 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'rolling-bearing', title: 'Rolling bearing under load',
     labels: { P: 'P', n: 'n' },
     caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
+  },
+  'mechanical/S-1001': {
+    figure: 'settling-droplet', title: 'Forces on a falling droplet',
+    labels: { d: 'd', w: 'w' },
+    caption: 'The droplet speeds up until drag and buoyancy balance its weight. From then on it falls with the steady velocity w. A particle lighter than the fluid rises in the same way.',
+  },
+  'mechanical/S-1003': {
+    figure: 'vertical-separator', title: 'Gas velocity below a mesh pad',
+    labels: { v: 'v_max' },
+    caption: 'Above v_max the gas tears the liquid out of the pad and carries droplets to the outlet. The velocity counts over the free cross-section of the vessel.',
+  },
+  'mechanical/S-1005': {
+    figure: 'settling-droplet', title: 'Droplet that just hangs in the gas',
+    labels: { d: 'd_c', v: 'v_g' },
+    caption: 'The gas flows upwards as fast as this droplet falls, so it stays where it is. Larger droplets drop out, smaller ones leave with the gas.',
+  },
+  'mechanical/S-1103': {
+    figure: 'vessel-level', title: 'Vessel with its liquid',
+    labels: { D: 'D', Lt: 'L' },
+    caption: 'The volume between the tangent lines counts; the heads are a reserve. Drawn upright; the numbers hold for a horizontal vessel as well.',
+  },
+  'mechanical/S-1201': {
+    figure: 'vertical-separator', title: 'Inlet nozzle of a separator',
+    labels: { dn: 'd_min', v: 'v_max' },
+    caption: 'A fast jet from the inlet breaks the liquid into fine droplets, which are hard to separate. The limit on the momentum keeps the nozzle large enough.',
+  },
+  'mechanical/S-2001': {
+    figure: 'vertical-separator', title: 'Vertical separator',
+    labels: { D: 'D_min', v: 'v_max' },
+    caption: 'The gas rises to the outlet, the liquid falls to the bottom. The diameter must keep the gas slow enough for the droplets to fall or to be caught in the mesh pad.',
+  },
+  'mechanical/S-2101': {
+    figure: 'gas-drum', title: 'Path of a droplet in a horizontal separator',
+    labels: { D: 'D', h: 'h_l', L: 'L_s', v: 'v_g', w: 'w', d: 'd' },
+    caption: 'The gas carries the droplet along while it falls. It is caught if it reaches the liquid before the gas reaches the outlet.',
+  },
+  'mechanical/S-2102': {
+    figure: 'vessel-level', title: 'Gas and liquid in a horizontal vessel',
+    labels: { D: 'D', Lt: 'L', hz: 'h' },
+    caption: 'The liquid takes the segment below the level h, the gas the rest of the circle. Near the middle the area changes fastest with the level.',
+  },
+  'mechanical/S-3001': {
+    figure: 'settling-droplet', title: 'Droplet in another liquid',
+    labels: { d: 'd', w: 'u_d' },
+    caption: 'Drawn for a droplet heavier than the liquid around it, such as water in oil. Oil droplets in water rise instead, and all the arrows turn round.',
+  },
+  'mechanical/S-3002': {
+    figure: 'decanter', title: 'Horizontal decanter',
+    labels: { D: 'D', L: 'L', u: 'u_d' },
+    caption: 'Drawn with the light liquid as droplets in the heavy one. The droplets must reach the interface before the heavy liquid leaves, so the area of the interface sets the size.',
+  },
+  'mechanical/S-3004': {
+    figure: 'decanter', title: 'Interface and overflow leg',
+    labels: { H1: 'H_1', H3: 'H_i', h1: 'h_1', H2: 'H_o' },
+    caption: 'The short column of heavy liquid in the leg balances the taller column of both liquids in the vessel. Raising the leg by a little raises the interface by much more.',
+  },
+  'mechanical/S-5001': {
+    figure: 'stirred-tank', title: 'Stirred tank',
+    labels: { D: 'D', N: 'N' },
+    caption: 'Baffles at the wall keep the liquid from turning with the shaft. Without them a vortex forms and the power number is smaller.',
+  },
+  'mechanical/S-5004': {
+    figure: 'stirred-tank', title: 'Flow through the impeller',
+    labels: { D: 'D', N: 'N', T: 'T_k', Q: 'Q' },
+    caption: 'The impeller moves the flow Q, which returns along the wall. The contents of the tank have turned over once when their volume has passed the impeller.',
+  },
+  'mechanical/S-5006': {
+    figure: 'stirred-tank', title: 'Solids kept off the bottom',
+    labels: { D: 'D', N: 'N_js', dp: 'd_p' },
+    caption: 'At the speed N_js no particle rests on the bottom for more than a second or two. The solids are not yet spread evenly up to the surface.',
+  },
+  'mechanical/S-5011': {
+    figure: 'similar-tanks', title: 'Tank and larger copy',
+    labels: { D1: 'D_1', N1: 'N_1', D2: 'D_2', N2: 'N_2' },
+    caption: 'All lengths grow by the same factor. The larger impeller turns more slowly unless the blend time has to stay the same.',
+  },
+  'mechanical/S-6001': {
+    figure: 'cyclone', title: 'Gas cyclone',
+    labels: { D: 'D', Q: 'Q', v: 'v_i' },
+    caption: 'The gas spirals down along the wall and up again in the middle. Particles that reach the wall during the outer turns slide down to the dust outlet.',
+  },
+  'mechanical/S-6002': {
+    figure: 'cyclone', title: 'Gas cyclone',
+    labels: { D: 'D', Q: 'Q', v: 'v_i' },
+    caption: 'Most of the pressure is lost in the vortex and in the outlet pipe. The loss is counted in velocity heads of the inlet.',
+  },
+  'mechanical/S-6301': {
+    figure: 'particle-bed', title: 'Fixed bed',
+    labels: { L: 'L', u: 'u', d: 'd', dp: 'Δ p' },
+    caption: 'The velocity u counts over the empty vessel; between the particles the fluid is faster. Drawn with downward flow, which cannot lift the bed.',
+  },
+  'mechanical/S-6302': {
+    figure: 'particle-bed', title: 'Fluidized bed',
+    labels: { L: 'H', u: 'u_mf', d: 'd', dp: 'Δ p', up: 'u_mf' },
+    caption: 'The upward flow carries the weight of the particles. From this velocity on the pressure loss stays the same and the bed moves like a liquid.',
+  },
+  'mechanical/S-7001': {
+    figure: 'surge-drum', title: 'Buffer vessel',
+    labels: { Qin: 'Q_in', Qout: 'Q_out', V: 'V_w' },
+    caption: 'The working volume lies between the low and the high level. It takes up the difference between the two flows.',
+  },
+  'mechanical/S-7002': {
+    figure: 'expansion-tank', title: 'Diaphragm tank, cold and hot',
+    labels: { p1: 'p_1', p2: 'p_2', Ve: 'V_e' },
+    caption: 'When cold the gas fills the whole tank at the pressure p_1. The water that expands pushes the diaphragm up and compresses the gas to p_2.',
   },
 };

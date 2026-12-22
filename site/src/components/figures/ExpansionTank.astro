@@ -1,0 +1,21 @@
+---
+/** A diaphragm expansion tank cold and hot. Slots: p1 (pressure when cold), p2 (pressure when hot), Ve (water taken up), Vt (tank volume). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A diaphragm expansion tank in two states: cold with only gas in it, and hot with water behind the diaphragm and the gas compressed.">
+  <Defs />
+  <path d="M60 80 A50 40 0 0 1 160 80 V140 A50 40 0 0 1 60 140 Z" fill="#f6efe0" stroke="#14232b" stroke-width="2" />
+  <path d="M62 142 A50 36 0 0 0 158 142" fill="none" stroke="#b93a0a" stroke-width="2" />
+  <clipPath id="et-c"><path d="M270 80 A50 40 0 0 1 370 80 V140 A50 40 0 0 1 270 140 Z" /></clipPath>
+  <path d="M270 80 A50 40 0 0 1 370 80 V140 A50 40 0 0 1 270 140 Z" fill="#f6efe0" />
+  <path d="M270 116 Q320 96 370 116 V190 H270 Z" fill="#cfe3ee" clip-path="url(#et-c)" />
+  <path d="M270 116 Q320 96 370 116" fill="none" stroke="#b93a0a" stroke-width="2" />
+  <path d="M270 80 A50 40 0 0 1 370 80 V140 A50 40 0 0 1 270 140 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M30 206 H190 M240 206 H400 M110 180 V206 M320 180 V206" stroke="#2f6f8f" stroke-width="4" fill="none" />
+  <line x1="200" y1="110" x2="236" y2="110" stroke="#3a4a52" stroke-width="2" marker-end="url(#ah)" />
+  <g class="sym"><Sym s={l.p1} x={110} y={98} anchor="middle" /><Sym s={l.p2} x={320} y={82} anchor="middle" /><Sym s={l.Ve} x={320} y={146} anchor="middle" /></g>
+  <g class="note"><text x="110" y="28" text-anchor="middle">cold</text><text x="320" y="28" text-anchor="middle">hot</text><text x="110" y="124" text-anchor="middle">gas</text><text x="218" y="100" text-anchor="middle">heating</text></g>
+</svg>
