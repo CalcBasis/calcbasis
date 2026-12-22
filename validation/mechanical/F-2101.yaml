@@ -1,0 +1,78 @@
+calculation: mechanical/F-2101
+cases:
+- id: F-2101-P1
+  title: Esposito Example 5.2
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 5.2: 75 mm and 50 mm diameter, 25 mm wide, 1000 rpm, 90 %. Printed: 55.3
+    L/min.'
+  inputs:
+    outside_diameter: 75 mm
+    inside_diameter: 50 mm
+    gear_width: 25 mm
+    speed: 1000 rpm
+    volumetric_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 55.3
+        unit: L/min
+        rel_tol: 0.002
+- id: F-2101-P2
+  title: NPTEL Example 1.8
+  kind: published
+  source: 'NPTEL 112106175, Module 1, Lecture 8, Example 1.8: 82.6 mm and 57.2 mm, 25.4 mm wide, 1800 rpm. Printed: theoretical
+    flow 2.125e-3 m³/s.'
+  inputs:
+    outside_diameter: 82.6 mm
+    inside_diameter: 57.2 mm
+    gear_width: 25.4 mm
+    speed: 1800 rpm
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 0.002125
+        unit: m**3/s
+        rel_tol: 0.002
+- id: F-2101-V1
+  title: Module 4 gears with 10 teeth
+  kind: hand_calculation
+  source: 'D_o = 48 mm, D_i = 32 mm, b = 20 mm: π/4 x (4.8² - 3.2²) x 2 = 20.1061930 cm³, the same as 2π·m²·z·b = 2π x 0.16
+    x 10 x 2 cm³.'
+  inputs:
+    outside_diameter: 48 mm
+    inside_diameter: 32 mm
+    gear_width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 20.106193
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2101-B1
+  title: Whole flow at 100 %
+  kind: boundary
+  source: 20.106193 cm³ x 1450 rpm without leakage.
+  inputs:
+    outside_diameter: 48 mm
+    inside_diameter: 32 mm
+    gear_width: 20 mm
+    speed: 1450 rpm
+    volumetric_efficiency: 1
+  expect:
+    results:
+      flow:
+        value: 29.1539798
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2101-R1
+  title: Diameters swapped
+  kind: reject
+  source: The inside diameter must be the smaller one.
+  inputs:
+    outside_diameter: 50 mm
+    inside_diameter: 75 mm
+    gear_width: 25 mm
+  expect_error: out_of_scope

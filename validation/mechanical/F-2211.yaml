@@ -1,0 +1,111 @@
+calculation: mechanical/F-2211
+cases:
+- id: F-2211-P1
+  title: Parker web winder example
+  kind: published
+  source: 'Parker, hydraulic motor application example of a winder: 288 lbf at a roll of 72 in, 2000 ft/min, motor of 23.3
+    in³/rev. Printed: 864 lbf·ft, 106 rpm, 2800 psi, 10.7 gpm. The roll is entered as a drum of 71 in with a rope of 1 in.'
+  inputs:
+    rope_pull: 288 lbf
+    drum_diameter: 71 in
+    rope_diameter: 1 in
+    rope_speed: 2000 ft/min
+    displacement: 23.3 in**3/rev
+  expect:
+    no_warnings: true
+    results:
+      drum_torque:
+        value: 864.0
+        unit: ft*lbf
+        rel_tol: 1.0e-06
+      drum_speed:
+        value: 106.0
+        unit: rpm
+        rel_tol: 0.002
+      pressure_difference:
+        value: 2800.0
+        unit: psi
+        rel_tol: 0.002
+      motor_flow:
+        value: 10.7
+        unit: gal/min
+        rel_tol: 0.002
+- id: F-2211-V1
+  title: Third layer with a planetary gearbox
+  kind: hand_calculation
+  source: D_z = 300 + 12 + 2 x 24 = 360 mm; T = 50 kN x 180.0 mm = 9000.0 N·m; motor 9000.0/(25 x 0.92) = 391.304348 N·m;
+    drum 26.5258238 rpm; Δp = 241.872871 bar; Q = 73.913103 L/min; power 50 kN x 0.5 m/s = 25 kW.
+  inputs:
+    rope_pull: 50 kN
+    drum_diameter: 300 mm
+    rope_diameter: 12 mm
+    layer: 3
+    gear_ratio: 25
+    gear_efficiency: 0.92
+    rope_speed: 30 m/min
+    displacement: 107 cm**3/rev
+    motor_mechanical_efficiency: 0.95
+    motor_volumetric_efficiency: 0.96
+  expect:
+    no_warnings: true
+    results:
+      drum_torque:
+        value: 9000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 391.304348
+        unit: N*m
+        rel_tol: 1.0e-06
+      drum_speed:
+        value: 26.5258238
+        unit: rpm
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 663.145596
+        unit: rpm
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 24187287.1
+        unit: Pa
+        rel_tol: 1.0e-06
+      motor_flow:
+        value: 73.9131029
+        unit: L/min
+        rel_tol: 1.0e-06
+      rope_power:
+        value: 25.0
+        unit: kW
+        rel_tol: 1.0e-06
+      first_layer_pull:
+        value: 57.6923077
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-2211-B1
+  title: First layer
+  kind: boundary
+  source: 'On the bare drum the pull of the first layer is the pull itself: 10 kN x 0.156 m = 1560 N·m.'
+  inputs:
+    rope_pull: 10 kN
+    drum_diameter: 300 mm
+    rope_diameter: 12 mm
+  expect:
+    results:
+      drum_torque:
+        value: 1560.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      first_layer_pull:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-2211-R1
+  title: Layer zero
+  kind: reject
+  source: The first layer is number 1.
+  inputs:
+    rope_pull: 10 kN
+    drum_diameter: 300 mm
+    rope_diameter: 12 mm
+    layer: 0
+  expect_error: out_of_scope

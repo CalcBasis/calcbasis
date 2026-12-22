@@ -1,0 +1,87 @@
+calculation: mechanical/F-1306
+cases:
+- id: F-1306-P1
+  title: MP Filtri catalogue example
+  kind: published
+  source: 'MP Filtri, filter sizing example: Y = 2.00, 120 L/min, 46 mm²/s, housing 0.03 bar. Printed: element 0.37 bar,
+    total 0.4 bar.'
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 46 mm**2/s
+    element_factor: 2 mbar/(L/min)
+    housing_pressure_drop: 0.03 bar
+    allowed_pressure_drop: 0.5 bar
+  expect:
+    no_warnings: true
+    results:
+      element_pressure_drop:
+        value: 0.37
+        unit: bar
+        rel_tol: 0.006
+      pressure_drop:
+        value: 0.4
+        unit: bar
+        rel_tol: 0.006
+- id: F-1306-V1
+  title: Other reference viscosity and density
+  kind: hand_calculation
+  source: 1.5 x 200 x 68/32 = 637.5 mbar; 0.12 x 890/860 = 0.12418605 bar; sum 0.76168605 bar, over 1.5 bar 0.50779070.
+  inputs:
+    flow: 200 L/min
+    kinematic_viscosity: 68 mm**2/s
+    element_factor: 1.5 mbar/(L/min)
+    housing_pressure_drop: 0.12 bar
+    reference_viscosity: 32 mm**2/s
+    density: 890 kg/m**3
+    allowed_pressure_drop: 1.5 bar
+  expect:
+    no_warnings: true
+    results:
+      element_pressure_drop:
+        value: 0.6375
+        unit: bar
+        rel_tol: 1.0e-06
+      housing_drop:
+        value: 0.124186047
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 0.761686047
+        unit: bar
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.507790698
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1306-B1
+  title: Cold start above the allowed drop
+  kind: boundary
+  source: '2 x 120 x 460/30 = 3680 mbar, plus 0.03 bar: 3.71 bar against 0.5 bar; flagged.'
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 460 mm**2/s
+    element_factor: 2 mbar/(L/min)
+    housing_pressure_drop: 0.03 bar
+    allowed_pressure_drop: 0.5 bar
+  expect:
+    warnings:
+    - filter_too_small
+    results:
+      pressure_drop:
+        value: 3.71
+        unit: bar
+        rel_tol: 1.0e-06
+      used_share:
+        value: 7.42
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1306-R1
+  title: No viscosity
+  kind: reject
+  source: The viscosity must be positive.
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 0 mm**2/s
+    element_factor: 2 mbar/(L/min)
+    housing_pressure_drop: 0.03 bar
+  expect_error: out_of_scope

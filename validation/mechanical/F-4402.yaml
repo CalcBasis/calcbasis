@@ -1,0 +1,107 @@
+calculation: mechanical/F-4402
+cases:
+- id: F-4402-P1
+  title: NPTEL Example 1.4
+  kind: published
+  source: 'NPTEL 112106175, Module 3, Lecture 27, Example 1.4: a valve of 56 L/min at 65 bar in a 130 bar system with one
+    third of the pressure (43.3 bar) across the valve. Printed: 45 L/min, rounded down from 45.7.'
+  inputs:
+    rated_flow: 56 L/min
+    rated_pressure_drop: 65 bar
+    supply_pressure: 130 bar
+    load_pressure:
+      value: 86.6666667
+      unit: bar
+  expect:
+    no_warnings: true
+    results:
+      load_flow:
+        value: 45.0
+        unit: L/min
+        rel_tol: 0.02
+      valve_pressure_drop:
+        value: 43.3
+        unit: bar
+        rel_tol: 0.001
+- id: F-4402-V1
+  title: 63 L/min valve 60 % open, 210 bar supply
+  kind: hand_calculation
+  source: Δp = 210 - 5 - 85 = 120 bar; Q_L = 0.6 x 63 x √(120/70) = 49.491818 L/min; Q_0 = 64.687402 L/min; P = 85 bar x
+    Q_L = 7.0113408 kW; greatest power 8.506883 kW, found by trying every load pressure in steps of 0.001 bar, at 136.6667
+    bar.
+  inputs:
+    rated_flow: 63 L/min
+    rated_pressure_drop: 70 bar
+    supply_pressure: 210 bar
+    return_pressure: 5 bar
+    load_pressure: 85 bar
+    opening: 0.6
+  expect:
+    no_warnings: true
+    results:
+      load_flow:
+        value: 49.4918175
+        unit: L/min
+        rel_tol: 1.0e-06
+      no_load_flow:
+        value: 64.6874022
+        unit: L/min
+        rel_tol: 1.0e-06
+      load_power:
+        value: 7.01134081
+        unit: kW
+        rel_tol: 1.0e-06
+      best_load_pressure:
+        value: 136.666667
+        unit: bar
+        rel_tol: 1.0e-06
+      greatest_power:
+        value: 8.50688251
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4402-B1
+  title: No load at the rated drop
+  kind: boundary
+  source: The rated flow comes back.
+  inputs:
+    rated_flow: 63 L/min
+    rated_pressure_drop: 70 bar
+    supply_pressure: 70 bar
+    load_pressure: 0 bar
+  expect:
+    results:
+      load_flow:
+        value: 63.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      load_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-4402-B2
+  title: Load above two thirds
+  kind: boundary
+  source: 180 of 210 bar are 86 %; flagged.
+  inputs:
+    rated_flow: 63 L/min
+    rated_pressure_drop: 70 bar
+    supply_pressure: 210 bar
+    load_pressure: 180 bar
+  expect:
+    warnings:
+    - load_pressure_high
+    results:
+      load_flow:
+        value: 41.2431813
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4402-R1
+  title: Load takes the whole pressure
+  kind: reject
+  source: No pressure is left for the valve.
+  inputs:
+    rated_flow: 63 L/min
+    rated_pressure_drop: 70 bar
+    supply_pressure: 210 bar
+    load_pressure: 210 bar
+  expect_error: out_of_scope

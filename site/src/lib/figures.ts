@@ -54,6 +54,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F', v: 'v' },
     caption: 'Drawn while extending: the pressure on the piston has to carry the steady load, the back pressure on the ring around the rod, and the force that brings the mass up to speed. When retracting, the two sides change places.',
   },
+  'mechanical/F-4203': {
+    figure: 'cylinder-section', title: 'Cylinder with a throttle in its lines',
+    labels: { D: 'D', d: 'd', rod: 'p_2', F: 'F', v: 'v', qin: 'Q_v' },
+    caption: 'Drawn while extending with the throttle in the inlet. In the outlet the throttle sits in the line of the rod side and builds up the pressure there; as a bypass it takes part of the pump flow away before the cylinder.',
+  },
+  'mechanical/F-8301': {
+    figure: 'cylinder-section', title: 'Cylinder as a spring of oil',
+    labels: { cap: 'A_1', rod: 'A_2' },
+    caption: 'With the valve closed, the oil on both sides of the piston acts as two springs that hold the mass. Each spring is as stiff as its piston area squared over its oil volume. The volumes include the lines up to the valve. The drive is softest near the middle of the stroke.',
+  },
   'mechanical/F-3202': {
     figure: 'column-buckling', title: 'Extended cylinder with pivots at both ends',
     labels: { L: 'L', N: 'F' },

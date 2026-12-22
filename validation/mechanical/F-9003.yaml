@@ -1,0 +1,105 @@
+calculation: mechanical/F-9003
+cases:
+- id: F-9003-P1
+  title: 'Atlas Copco: +2 °C at 7 bar'
+  kind: published
+  source: 'Atlas Copco Compressed Air Manual, 9th edition: a pressure dew point of +2 °C at 7 bar equals about -23 °C at
+    atmospheric pressure. The formula gives -23.9 °C over water and -21.5 °C over ice.'
+  inputs:
+    dew_point: 2 degC
+    pressure: 7 bar
+    new_pressure: 0 bar
+  expect:
+    no_warnings: true
+    results:
+      new_dew_point:
+        value: -23.0
+        unit: degC
+        rel_tol: 0.05
+- id: F-9003-V1
+  title: 10 °C at 7 bar to the open air
+  kind: hand_calculation
+  source: e = 12.260302 mbar x 1.01325/8.01325 = 1.5502762 mbar; searching the temperature with this saturation pressure
+    gives -17.561091 °C over water and -15.692709 °C over ice.
+  inputs:
+    dew_point: 10 degC
+    pressure: 7 bar
+    new_pressure: 0 bar
+  expect:
+    no_warnings: true
+    results:
+      new_dew_point:
+        value: -17.5610913
+        unit: degC
+        rel_tol: 1.0e-06
+      new_frost_point:
+        value: -15.6927085
+        unit: degC
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 1.55027624
+        unit: mbar
+        rel_tol: 1.0e-06
+      water_content:
+        value: 1.31429022
+        unit: g/m**3
+        rel_tol: 1.0e-06
+- id: F-9003-V2
+  title: Outdoor air compressed to 7 bar
+  kind: hand_calculation
+  source: 'A dew point of 12 °C outdoors becomes 47.832449 °C at 7 bar: below that temperature water falls out.'
+  inputs:
+    dew_point: 12 degC
+    pressure: 0 bar
+    new_pressure: 7 bar
+  expect:
+    no_warnings: true
+    results:
+      new_dew_point:
+        value: 47.8324486
+        unit: degC
+        rel_tol: 1.0e-06
+      vapour_pressure:
+        value: 110.716617
+        unit: mbar
+        rel_tol: 1.0e-06
+- id: F-9003-B1
+  title: Same pressure
+  kind: boundary
+  source: The dew point stays.
+  inputs:
+    dew_point: 3 degC
+    pressure: 7 bar
+    new_pressure: 7 bar
+  expect:
+    results:
+      new_dew_point:
+        value: 3.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9003-B2
+  title: Adsorption dryer
+  kind: boundary
+  source: -40 °C at 7 bar become -58.1381 °C in the open air, outside the range of the formula; flagged.
+  inputs:
+    dew_point: -40 degC
+    pressure: 7 bar
+    new_pressure: 0 bar
+  expect:
+    warnings:
+    - outside_magnus_range
+    results:
+      new_dew_point:
+        value: -58.1381036
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9003-R1
+  title: Dew point above the boiling point
+  kind: reject
+  source: At 100 °C and 0.9 bar the vapour pressure is above the whole pressure.
+  inputs:
+    dew_point: 100 degC
+    pressure: 0 bar
+    new_pressure: 7 bar
+    atmospheric_pressure: 0.9 bar
+  expect_error: out_of_scope

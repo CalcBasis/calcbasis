@@ -1,0 +1,131 @@
+calculation: mechanical/F-3401
+cases:
+- id: F-3401-V1
+  title: Right angle, 300 and 400 mm
+  kind: hand_calculation
+  source: '3-4-5 triangle: L = 500 mm, h = 300 x 400/500 = 240 mm; 12 kN·m/0.24 m = 50 kN.'
+  inputs:
+    base_distance: 300 mm
+    arm_distance: 400 mm
+    angle: 90 deg
+    load_moment: 12 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pin_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      required_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3401-V2
+  title: Tipper from 30° to 100°
+  kind: hand_calculation
+  source: 'From the coordinates of the pins: L = 484.45079 and 1165.13520 mm, stroke 680.68441 mm; distance of the pivot
+    from the line of the cylinder 557.33215 and 456.42445 mm; 20 kN·m and 8 kN·m need 35.88524 and 17.52754 kN; 60 kN give
+    33.43993 kN·m.'
+  inputs:
+    base_distance: 900 mm
+    arm_distance: 600 mm
+    angle: 30 deg
+    end_angle: 100 deg
+    load_moment: 20 kN*m
+    end_load_moment: 8 kN*m
+    cylinder_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      pin_distance:
+        value: 484.450786
+        unit: mm
+        rel_tol: 1.0e-06
+      end_pin_distance:
+        value: 1165.1352
+        unit: mm
+        rel_tol: 1.0e-06
+      stroke:
+        value: 680.684413
+        unit: mm
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 557.332154
+        unit: mm
+        rel_tol: 1.0e-06
+      end_lever_arm:
+        value: 456.424445
+        unit: mm
+        rel_tol: 1.0e-06
+      required_force:
+        value: 35.8852434
+        unit: kN
+        rel_tol: 1.0e-06
+      end_required_force:
+        value: 17.527545
+        unit: kN
+        rel_tol: 1.0e-06
+      available_moment:
+        value: 33.4399292
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: F-3401-B1
+  title: Cylinder too long for the pins
+  kind: boundary
+  source: '484.4508 - 680.6844 - 200 = -396.2336 mm: the retracted cylinder does not fit; flagged.'
+  inputs:
+    base_distance: 900 mm
+    arm_distance: 600 mm
+    angle: 30 deg
+    end_angle: 100 deg
+    fixed_length: 200 mm
+  expect:
+    warnings:
+    - cylinder_does_not_fit
+    results:
+      spare_length:
+        value: -396.233627
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3401-B2
+  title: Force too small at the start
+  kind: boundary
+  source: 30 kN give 16.71996 kN·m, less than 20 kN·m; flagged.
+  inputs:
+    base_distance: 900 mm
+    arm_distance: 600 mm
+    angle: 30 deg
+    load_moment: 20 kN*m
+    cylinder_force: 30 kN
+  expect:
+    warnings:
+    - force_too_small_first_angle
+    results:
+      available_moment:
+        value: 16.7199646
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: F-3401-R1
+  title: Pins in line
+  kind: reject
+  source: At 180° there is no lever arm.
+  inputs:
+    base_distance: 900 mm
+    arm_distance: 600 mm
+    angle: 180 deg
+  expect_error: out_of_scope
+- id: F-3401-R2
+  title: End moment without an end angle
+  kind: reject
+  source: The second moment needs its angle.
+  inputs:
+    base_distance: 900 mm
+    arm_distance: 600 mm
+    angle: 30 deg
+    load_moment: 20 kN*m
+    end_load_moment: 8 kN*m
+  expect_error: missing_input

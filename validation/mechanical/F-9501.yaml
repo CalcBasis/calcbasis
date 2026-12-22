@@ -1,0 +1,118 @@
+calculation: mechanical/F-9501
+cases:
+- id: F-9501-P1
+  title: 60 % vacuum
+  kind: published
+  source: 'Orange Coast Pneumatics, vacuum conversion table. Printed: 60 % = 17.95 inHg = 405.2 mbar absolute = 304 Torr.'
+  inputs:
+    vacuum_percent: 60 %
+  expect:
+    no_warnings: true
+    results:
+      vacuum_mercury:
+        value: 17.95
+        unit: inHg
+        rel_tol: 0.001
+      absolute:
+        value: 405.2
+        unit: mbar
+        rel_tol: 0.001
+      absolute_torr:
+        value: 304.0
+        unit: torr
+        rel_tol: 0.001
+- id: F-9501-P2
+  title: 23.94 inHg
+  kind: published
+  source: 'Orange Coast Pneumatics, vacuum conversion table. Printed: 80 % = 23.94 inHg = 202.6 mbar absolute = 152 Torr.'
+  inputs:
+    vacuum: 23.94 inHg
+  expect:
+    no_warnings: true
+    results:
+      vacuum_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 0.001
+      absolute:
+        value: 202.6
+        unit: mbar
+        rel_tol: 0.001
+      absolute_torr:
+        value: 152.0
+        unit: torr
+        rel_tol: 0.001
+- id: F-9501-V1
+  title: Site at 1500 m
+  kind: hand_calculation
+  source: '0.845 bar ambient and 0.2 bar left: 0.645 bar below, 0.645/0.845 = 76.33 %, 6.45 N on each square centimetre.'
+  inputs:
+    absolute_pressure: 200 mbar
+    ambient_pressure: 0.845 bar
+  expect:
+    no_warnings: true
+    results:
+      vacuum_level:
+        value: 0.645
+        unit: bar
+        rel_tol: 1.0e-06
+      vacuum_share:
+        value: 0.763313609
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_pressure:
+        value: 6.45
+        unit: N/cm**2
+        rel_tol: 1.0e-06
+- id: F-9501-B1
+  title: Full vacuum
+  kind: boundary
+  source: 100 % leaves nothing.
+  inputs:
+    vacuum_percent: 100 %
+  expect:
+    results:
+      vacuum_level:
+        value: 1.01325
+        unit: bar
+        rel_tol: 1.0e-06
+      absolute:
+        value: 0.0
+        unit: mbar
+        abs_tol: 1.0e-09
+      absolute_torr:
+        value: 0.0
+        unit: torr
+        abs_tol: 1.0e-09
+- id: F-9501-B2
+  title: No vacuum
+  kind: boundary
+  source: At the ambient pressure the gauge shows zero.
+  inputs:
+    absolute_pressure: 1.01325 bar
+  expect:
+    results:
+      vacuum_level:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      vacuum_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-9501-R1
+  title: More than the atmosphere
+  kind: reject
+  source: 0.9 bar below 0.845 bar is not possible.
+  inputs:
+    vacuum: 0.9 bar
+    ambient_pressure: 0.845 bar
+  expect_error: out_of_scope
+- id: F-9501-R2
+  title: Two values
+  kind: reject
+  source: Give one way only.
+  inputs:
+    vacuum: 0.6 bar
+    vacuum_percent: 60 %
+  expect_error: invalid_value

@@ -1,0 +1,85 @@
+calculation: mechanical/F-8203
+cases:
+- id: F-8203-V1
+  title: 2 t at 0.4 m/s against 3 L
+  kind: hand_calculation
+  source: 'E = 160 J = V·Δp²/(2K): Δp = √(2 x 1.4e9 x 160/0.003) = 122.202019 bar. Step-by-step integration of the motion
+    gives 122.202 bar after 5.2372 mm and 20.5666 ms.'
+  inputs:
+    mass: 2000 kg
+    speed: 0.4 m/s
+    trapped_volume: 3 L
+    bulk_modulus: 1400 MPa
+    pressure_before: 60 bar
+    piston_area: 50 cm**2
+    allowable_pressure: 250 bar
+  expect:
+    no_warnings: true
+    results:
+      pressure_rise:
+        value: 122.202019
+        unit: bar
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 182.202019
+        unit: bar
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 160.0
+        unit: J
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 0.621920987
+        unit: m/s
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 5.23722937
+        unit: mm
+        rel_tol: 0.0001
+      stopping_time:
+        value: 0.0205666
+        unit: s
+        rel_tol: 0.0001
+- id: F-8203-B1
+  title: Short line, high peak
+  kind: boundary
+  source: With 0.5 L the rise is 299.3326 bar, above 250 bar; flagged.
+  inputs:
+    mass: 2000 kg
+    speed: 0.4 m/s
+    trapped_volume: 0.5 L
+    bulk_modulus: 1400 MPa
+    allowable_pressure: 250 bar
+  expect:
+    warnings:
+    - peak_above_limit
+    results:
+      pressure_rise:
+        value: 299.332591
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8203-B2
+  title: Four times the volume, half the peak
+  kind: boundary
+  source: The rise goes with 1/√V.
+  inputs:
+    mass: 2000 kg
+    speed: 0.4 m/s
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+  expect:
+    results:
+      pressure_rise:
+        value: 149.666295
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8203-R1
+  title: Load at rest
+  kind: reject
+  source: Without speed there is nothing to stop.
+  inputs:
+    mass: 2000 kg
+    speed: 0 m/s
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+  expect_error: out_of_scope

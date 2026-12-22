@@ -1,0 +1,107 @@
+calculation: mechanical/F-2104
+cases:
+- id: F-2104-P1
+  title: Esposito Example 5.7
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 5.7: 9 pistons of 15 mm on 125 mm, 10°, 1000 rpm, 94 %. Printed: 0.55 L/s
+    (0.5493 L/s in NPTEL question 6 with the same data).'
+  inputs:
+    piston_count: 9
+    piston_diameter: 15 mm
+    pitch_circle_diameter: 125 mm
+    swash_angle: 10 deg
+    speed: 1000 rpm
+    volumetric_efficiency: 0.94
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 32.958
+        unit: L/min
+        rel_tol: 0.001
+- id: F-2104-P2
+  title: Esposito Example 5.6
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 5.6: 16 gpm at 3000 rpm and 95 % with 9 pistons of 0.5 in on 5 in. The
+    displacement is 231 x 16/(0.95 x 3000) = 1.296842 in³. Printed: tan α = 0.147, which is 8.36°.'
+  inputs:
+    piston_count: 9
+    piston_diameter: 0.5 in
+    pitch_circle_diameter: 5 in
+    wanted_displacement:
+      value: 1.29684211
+      unit: in**3/rev
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 8.3625871
+        unit: deg
+        rel_tol: 0.003
+- id: F-2104-V1
+  title: Nine pistons at 18°
+  kind: hand_calculation
+  source: h = 70 x tan 18° = 22.744379 mm; V_g = 9 x π/4 x 1.7² x 2.274438 = 46.462686 cm³; at 1500 rpm and 95 % 66.209327
+    L/min.
+  inputs:
+    piston_count: 9
+    piston_diameter: 17 mm
+    pitch_circle_diameter: 70 mm
+    swash_angle: 18 deg
+    speed: 1500 rpm
+    volumetric_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 46.4626859
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      piston_stroke:
+        value: 22.7443787
+        unit: mm
+        rel_tol: 1.0e-06
+      flow:
+        value: 66.2093275
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2104-B1
+  title: Plate at right angles to the shaft
+  kind: boundary
+  source: At 0° the pistons do not move.
+  inputs:
+    piston_count: 9
+    piston_diameter: 17 mm
+    pitch_circle_diameter: 70 mm
+    swash_angle: 0 deg
+  expect:
+    results:
+      displacement:
+        value: 0.0
+        unit: cm**3/rev
+        abs_tol: 1.0e-09
+      piston_stroke:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-2104-R1
+  title: Pistons overlap
+  kind: reject
+  source: 'Nine pistons of 30 mm do not fit on 70 mm: 70 x sin 20° = 23.9 mm.'
+  inputs:
+    piston_count: 9
+    piston_diameter: 30 mm
+    pitch_circle_diameter: 70 mm
+    swash_angle: 18 deg
+  expect_error: out_of_scope
+- id: F-2104-R2
+  title: Angle and displacement together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    piston_count: 9
+    piston_diameter: 17 mm
+    pitch_circle_diameter: 70 mm
+    swash_angle: 18 deg
+    wanted_displacement: 40 cm**3/rev
+  expect_error: invalid_value

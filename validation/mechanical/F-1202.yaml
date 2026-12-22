@@ -1,0 +1,79 @@
+calculation: mechanical/F-1202
+cases:
+- id: F-1202-P1
+  title: Typical oil at 50 MPa
+  kind: published
+  source: 'Gholizadeh, Burton and Schoenau, survey of the bulk modulus (2011), table 1, typical oil at 50 MPa: isothermal
+    secant 1.88 GPa. Printed: isothermal tangent 2.15 GPa, isentropic tangent 2.41 GPa.'
+  inputs:
+    known_secant_modulus: 1.88 GPa
+    known_pressure: 50 MPa
+    pressure: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      tangent_modulus:
+        value: 2.15
+        unit: GPa
+        rel_tol: 0.015
+      isentropic_tangent_modulus:
+        value: 2.41
+        unit: GPa
+        rel_tol: 0.015
+- id: F-1202-V1
+  title: 1600 MPa at zero, 300 bar
+  kind: hand_calculation
+  source: B = 1600 + 5.3 x 30 = 1759 MPa; V/V_0 = 1 - 30/1759; the numerical derivative of the volume, -V/(dV/dp), gives
+    1900.8194 MPa; times 1.12 = 2128.9177 MPa.
+  inputs:
+    known_secant_modulus: 1600 MPa
+    pressure: 300 bar
+  expect:
+    no_warnings: true
+    results:
+      secant_modulus:
+        value: 1759.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 1900.81937
+        unit: MPa
+        rel_tol: 1.0e-06
+      isentropic_tangent_modulus:
+        value: 2128.9177
+        unit: MPa
+        rel_tol: 1.0e-06
+      volume_reduction:
+        value: 0.017055145
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1202-B1
+  title: At atmospheric pressure
+  kind: boundary
+  source: Without pressure the secant and the tangent modulus are the same.
+  inputs:
+    known_secant_modulus: 1600 MPa
+    pressure: 0 bar
+  expect:
+    results:
+      secant_modulus:
+        value: 1600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 1600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      volume_reduction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-1202-R1
+  title: Modulus and pressure do not fit
+  kind: reject
+  source: 1000 MPa at 2000 bar would leave 1000 - 5.3 x 200 < 0 at zero pressure.
+  inputs:
+    known_secant_modulus: 1000 MPa
+    known_pressure: 2000 bar
+    pressure: 100 bar
+  expect_error: out_of_scope

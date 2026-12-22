@@ -1,0 +1,138 @@
+calculation: mechanical/F-1103
+cases:
+- id: F-1103-P1
+  title: ISO VG 68 at 75 °C
+  kind: published
+  source: 'Sensemore viscosity temperature calculator: ISO VG 68 with 68 mm²/s at 40 °C and 8.6 mm²/s at 100 °C. Printed:
+    B = 3.652, A = 9.378 and 17.0 mm²/s at 75 °C.'
+  inputs:
+    viscosity_1: 68 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 8.6 mm**2/s
+    temperature_2: 100 degC
+    temperature: 75 degC
+  expect:
+    no_warnings: true
+    results:
+      viscosity:
+        value: 17.0
+        unit: mm**2/s
+        rel_tol: 0.003
+      slope:
+        value: 3.652
+        unit: '1'
+        rel_tol: 0.0003
+      constant:
+        value: 9.378
+        unit: '1'
+        rel_tol: 0.0003
+- id: F-1103-P2
+  title: ISO VG 68 at 20 °C
+  kind: published
+  source: 'Sensemore viscosity temperature calculator: ISO VG 68 with 68 mm²/s at 40 °C and 8.6 mm²/s at 100 °C. Printed:
+    217 mm²/s at 20 °C.'
+  inputs:
+    viscosity_1: 68 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 8.6 mm**2/s
+    temperature_2: 100 degC
+    temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      viscosity:
+        value: 217.0
+        unit: mm**2/s
+        rel_tol: 0.004
+- id: F-1103-V1
+  title: ISO VG 46 in the cold and at 16 mm²/s
+  kind: hand_calculation
+  source: 'B = 3.6844415, A = 9.4179926; at -10 °C lg lg(ν + 0.7) = 0.5008948, so ν = 1474.3266 mm²/s; 16 mm²/s are reached
+    at 67.61171 °C; times 890 kg/m³: 1312.1507 mPa·s.'
+  inputs:
+    viscosity_1: 46 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 6.8 mm**2/s
+    temperature_2: 100 degC
+    temperature: -10 degC
+    target_viscosity: 16 mm**2/s
+    density: 890 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      viscosity:
+        value: 1474.32661
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      temperature_at_target:
+        value: 67.6117131
+        unit: degC
+        rel_tol: 1.0e-06
+      dynamic_viscosity:
+        value: 1312.15068
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      slope:
+        value: 3.6844415
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1103-B1
+  title: At a known point
+  kind: boundary
+  source: 'The line runs through its own points: 46 mm²/s at 40 °C, and 40 °C for 46 mm²/s.'
+  inputs:
+    viscosity_1: 46 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 6.8 mm**2/s
+    temperature_2: 100 degC
+    temperature: 40 degC
+    target_viscosity: 46 mm**2/s
+  expect:
+    results:
+      viscosity:
+        value: 46.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      temperature_at_target:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-1103-B2
+  title: Very thin oil
+  kind: boundary
+  source: A thin oil at 140 °C has 1.6015 mm²/s, below 2 mm²/s; flagged.
+  inputs:
+    viscosity_1: 10 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 2.7 mm**2/s
+    temperature_2: 100 degC
+    temperature: 140 degC
+  expect:
+    warnings:
+    - very_low_viscosity
+    results:
+      viscosity:
+        value: 1.60147237
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1103-R1
+  title: Viscosities swapped
+  kind: reject
+  source: An oil gets thinner when it gets warmer.
+  inputs:
+    viscosity_1: 6.8 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 46 mm**2/s
+    temperature_2: 100 degC
+    temperature: 60 degC
+  expect_error: out_of_scope
+- id: F-1103-R2
+  title: Nothing asked
+  kind: reject
+  source: Neither a temperature nor a target viscosity.
+  inputs:
+    viscosity_1: 68 mm**2/s
+    temperature_1: 40 degC
+    viscosity_2: 8.6 mm**2/s
+    temperature_2: 100 degC
+  expect_error: missing_input

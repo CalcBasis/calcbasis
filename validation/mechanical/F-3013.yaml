@@ -1,0 +1,86 @@
+calculation: mechanical/F-3013
+cases:
+- id: F-3013-P1
+  title: Esposito Example 3.6
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 3.6: air at 100 psi on 20 in², oil piston 1 in², load piston 25 in². Printed:
+    2000 psi and 50,000 lb.'
+  inputs:
+    drive_pressure: 100 psi
+    drive_diameter:
+      value: 5.04626504
+      unit: in
+    plunger_diameter:
+      value: 1.12837917
+      unit: in
+    load_piston_diameter:
+      value: 5.64189584
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      output_pressure:
+        value: 2000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      load_force:
+        value: 50000.0
+        unit: lbf
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3013-V1
+  title: Oil booster 100/50 with friction
+  kind: hand_calculation
+  source: i = 4; 160 x 4 x 0.95 = 608 bar; 40/4 = 10 L/min; 200 mm of a 50 mm plunger push out 392.699082 cm³.
+  inputs:
+    drive_pressure: 160 bar
+    drive_diameter: 100 mm
+    plunger_diameter: 50 mm
+    efficiency: 0.95
+    drive_flow: 40 L/min
+    stroke: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      output_pressure:
+        value: 608.0
+        unit: bar
+        rel_tol: 1.0e-06
+      output_flow:
+        value: 10.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      output_volume:
+        value: 392.699082
+        unit: cm**3
+        rel_tol: 1.0e-06
+      drive_volume:
+        value: 1570.79633
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: F-3013-B1
+  title: Plunger almost as large as the piston
+  kind: boundary
+  source: With 100 mm and 99.99 mm the pressure hardly rises.
+  inputs:
+    drive_pressure: 100 bar
+    drive_diameter: 100 mm
+    plunger_diameter: 99.99 mm
+  expect:
+    results:
+      output_pressure:
+        value: 100.020003
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3013-R1
+  title: Diameters swapped
+  kind: reject
+  source: The plunger must be smaller than the piston.
+  inputs:
+    drive_pressure: 100 bar
+    drive_diameter: 50 mm
+    plunger_diameter: 100 mm
+  expect_error: out_of_scope
