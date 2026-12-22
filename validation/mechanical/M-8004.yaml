@@ -1,0 +1,305 @@
+calculation: mechanical/M-8004
+cases:
+- id: M-8004-X1
+  title: Arm of 100 mm, surface running away from the pivot
+  kind: cross_check
+  source: Roller centre around the held cam differentiated numerically; normal, contact point, angle and curvature
+    from it.
+  inputs:
+    motion_law: cycloidal
+    swing_angle:
+      value: 20
+      unit: deg
+    cam_angle:
+      value: 100
+      unit: deg
+    position:
+      value: 40
+      unit: deg
+    base_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 24
+      unit: mm
+    arm_length:
+      value: 100
+      unit: mm
+    centre_distance:
+      value: 120
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      start_angle:
+        value: 25.3110652
+        unit: deg
+        rel_tol: 1.0e-06
+      displacement:
+        value: 6.12902143
+        unit: deg
+        rel_tol: 1.0e-06
+      profile_x:
+        value: 51.9006366
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: 8.89874296
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: 60.09572
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: 17.6646204
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 28.367557
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_pressure_angle:
+        value: 31.2622383
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_angle_position:
+        value: 50.9589662
+        unit: deg
+        rel_tol: 0.001
+      profile_curvature:
+        value: 76.3008679
+        unit: mm
+        rel_tol: 1.0e-05
+      smallest_curvature:
+        value: 35.8884042
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-8004-X2
+  title: The same cam running towards the pivot
+  kind: cross_check
+  source: The same way with the other sense of rotation and a start at 45°.
+  inputs:
+    motion_law: modified_trapezoid
+    swing_angle:
+      value: 15
+      unit: deg
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 60
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 30
+      unit: mm
+    arm_length:
+      value: 110
+      unit: mm
+    centre_distance:
+      value: 130
+      unit: mm
+    rotation: toward
+    position_offset:
+      value: 45
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      start_angle:
+        value: 29.9732507
+        unit: deg
+        rel_tol: 1.0e-06
+      displacement:
+        value: 11.9282073
+        unit: deg
+        rel_tol: 1.0e-06
+      profile_x:
+        value: -71.1494894
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: 18.841785
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: -83.4167901
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: 27.4738956
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 8.23137817
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_pressure_angle:
+        value: 21.7710448
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_angle_position:
+        value: 39.864163
+        unit: deg
+        rel_tol: 0.001
+      profile_curvature:
+        value: 37.3454112
+        unit: mm
+        rel_tol: 1.0e-05
+      smallest_curvature:
+        value: 36.3652646
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-8004-B1
+  title: Start of the swing
+  kind: boundary
+  source: 'On the base circle with l = 80, a = 100 and r_p = 60 mm the angle at the roller is 90°: cos ψ_0 = 0.8,
+    and the cam point lies 50 mm from the centre.'
+  inputs:
+    motion_law: cycloidal
+    swing_angle:
+      value: 20
+      unit: deg
+    cam_angle:
+      value: 100
+      unit: deg
+    position:
+      value: 0
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    arm_length:
+      value: 80
+      unit: mm
+    centre_distance:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      start_angle:
+        value: 36.8698976
+        unit: deg
+        rel_tol: 1.0e-06
+      displacement:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      profile_radius:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      profile_curvature:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8004-W1
+  title: Fast swing of a short arm
+  kind: boundary
+  source: 40° of swing over 50° of the cam are too steep.
+  inputs:
+    motion_law: cycloidal
+    swing_angle:
+      value: 40
+      unit: deg
+    cam_angle:
+      value: 50
+      unit: deg
+    position:
+      value: 25
+      unit: deg
+    base_diameter:
+      value: 60
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    arm_length:
+      value: 80
+      unit: mm
+    centre_distance:
+      value: 90
+      unit: mm
+  expect:
+    warnings:
+    - steep_cam
+    results:
+      displacement:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8004-R1
+  title: Arm too short
+  kind: reject
+  source: An arm of 40 mm on a pivot 150 mm away cannot reach a circle of 60 mm radius.
+  inputs:
+    motion_law: cycloidal
+    swing_angle:
+      value: 20
+      unit: deg
+    cam_angle:
+      value: 100
+      unit: deg
+    position:
+      value: 0
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    arm_length:
+      value: 40
+      unit: mm
+    centre_distance:
+      value: 150
+      unit: mm
+  expect_error: invalid_value
+- id: M-8004-R2
+  title: Swing past the dead line
+  kind: reject
+  source: Starting at 36.9° the arm cannot swing by 150°.
+  inputs:
+    motion_law: cycloidal
+    swing_angle:
+      value: 150
+      unit: deg
+    cam_angle:
+      value: 200
+      unit: deg
+    position:
+      value: 0
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    arm_length:
+      value: 80
+      unit: mm
+    centre_distance:
+      value: 100
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,338 @@
+calculation: mechanical/M-3313
+cases:
+- id: M-3313-V1
+  title: Bearing with eight pads
+  kind: hand_calculation
+  source: The Reynolds equation of the pad solved on a two-dimensional grid, extrapolated from two grids.
+  inputs:
+    pad_length:
+      value: 40.0
+      unit: mm
+    pad_width:
+      value: 50.0
+      unit: mm
+    taper:
+      value: 30.0
+      unit: um
+    sliding_speed:
+      value: 12.0
+      unit: m/s
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    allowed_film_thickness:
+      value: 20
+      unit: um
+    pad_count: 8
+    load:
+      value: 31.4304484495
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      film_thickness_result:
+        value: 25.0
+        unit: um
+        rel_tol: 0.001
+      film_utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 0.001
+      taper_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 0.001
+      pad_load:
+        value: 3.92880606
+        unit: kN
+        rel_tol: 0.001
+      total_load:
+        value: 31.4304484
+        unit: kN
+        rel_tol: 0.001
+      mean_pressure:
+        value: 1.96440303
+        unit: MPa
+        rel_tol: 0.001
+      peak_pressure:
+        value: 4.44248729
+        unit: MPa
+        rel_tol: 0.001
+      pressure_centre:
+        value: 23.5482442
+        unit: mm
+        rel_tol: 0.001
+      friction_force:
+        value: 163.170231
+        unit: N
+        rel_tol: 0.001
+      friction_coefficient:
+        value: 0.00519147004
+        unit: '1'
+        rel_tol: 0.001
+      power_loss:
+        value: 1958.04278
+        unit: W
+        rel_tol: 0.001
+      side_flow:
+        value: 1.8185326
+        unit: L/min
+        rel_tol: 0.008
+- id: M-3313-V2
+  title: Load from the film thickness
+  kind: hand_calculation
+  source: The Reynolds equation of the pad solved on a two-dimensional grid, extrapolated from two grids.
+  inputs:
+    pad_length:
+      value: 60.0
+      unit: mm
+    pad_width:
+      value: 50.0
+      unit: mm
+    taper:
+      value: 30.0
+      unit: um
+    sliding_speed:
+      value: 12.0
+      unit: m/s
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    film_thickness:
+      value: 15.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      taper_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.001
+      pad_load:
+        value: 16.2596948
+        unit: kN
+        rel_tol: 0.001
+      total_load:
+        value: 16.2596948
+        unit: kN
+        rel_tol: 0.001
+      mean_pressure:
+        value: 5.41989827
+        unit: MPa
+        rel_tol: 0.001
+      peak_pressure:
+        value: 14.095233
+        unit: MPa
+        rel_tol: 0.001
+      pressure_centre:
+        value: 37.9989457
+        unit: mm
+        rel_tol: 0.001
+      friction_force:
+        value: 43.6149661
+        unit: N
+        rel_tol: 0.001
+      friction_coefficient:
+        value: 0.00268239758
+        unit: '1'
+        rel_tol: 0.001
+      power_loss:
+        value: 523.379593
+        unit: W
+        rel_tol: 0.001
+      side_flow:
+        value: 0.311446
+        unit: L/min
+        rel_tol: 0.008
+- id: M-3313-V3
+  title: Temperature rise of the oil
+  kind: hand_calculation
+  source: Friction power over the heat capacity of the mean of inlet and outlet flow; flows from the pressure slopes
+    at the edges of the grid solution.
+  inputs:
+    pad_length:
+      value: 40
+      unit: mm
+    pad_width:
+      value: 50
+      unit: mm
+    taper:
+      value: 30
+      unit: um
+    sliding_speed:
+      value: 12
+      unit: m/s
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 20
+      unit: um
+    density:
+      value: 870
+      unit: kg/m**3
+    specific_heat:
+      value: 1950
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      inlet_flow:
+        value: 0.689118344
+        unit: L/min
+        rel_tol: 0.004
+      temperature_rise:
+        value: 17.9237478
+        unit: delta_degC
+        rel_tol: 0.004
+- id: M-3313-B1
+  title: Taper of ten times the film
+  kind: boundary
+  source: The end of the range of the film solution.
+  inputs:
+    pad_length:
+      value: 40.0
+      unit: mm
+    pad_width:
+      value: 50.0
+      unit: mm
+    taper:
+      value: 30.0
+      unit: um
+    sliding_speed:
+      value: 12.0
+      unit: m/s
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    film_thickness:
+      value: 3.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      taper_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 0.002
+      pad_load:
+        value: 89.3674628
+        unit: kN
+        rel_tol: 0.002
+      pressure_centre:
+        value: 29.6605144
+        unit: mm
+        rel_tol: 0.002
+- id: M-3313-W1
+  title: Film too thin
+  kind: hand_calculation
+  source: 10 µm are left, 20 µm are asked for.
+  inputs:
+    pad_length:
+      value: 40.0
+      unit: mm
+    pad_width:
+      value: 50.0
+      unit: mm
+    taper:
+      value: 30.0
+      unit: um
+    sliding_speed:
+      value: 12.0
+      unit: m/s
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    allowed_film_thickness:
+      value: 20
+      unit: um
+    load:
+      value: 20.1699978342
+      unit: kN
+  expect:
+    warnings:
+    - film_too_thin
+    results:
+      film_thickness_result:
+        value: 10.0
+        unit: um
+        rel_tol: 0.001
+      film_utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.001
+- id: M-3313-R1
+  title: Load and film given
+  kind: reject
+  source: Only one of the two can be chosen.
+  inputs:
+    pad_length:
+      value: 40
+      unit: mm
+    pad_width:
+      value: 50
+      unit: mm
+    taper:
+      value: 30
+      unit: um
+    sliding_speed:
+      value: 12
+      unit: m/s
+    viscosity:
+      value: 30
+      unit: mPa*s
+    load:
+      value: 3
+      unit: kN
+    film_thickness:
+      value: 20
+      unit: um
+  expect_error: conflicting_inputs
+- id: M-3313-R2
+  title: Load too high
+  kind: reject
+  source: The film would be thinner than a tenth of the taper.
+  inputs:
+    pad_length:
+      value: 40
+      unit: mm
+    pad_width:
+      value: 50
+      unit: mm
+    taper:
+      value: 30
+      unit: um
+    sliding_speed:
+      value: 12
+      unit: m/s
+    viscosity:
+      value: 30
+      unit: mPa*s
+    load:
+      value: 3000
+      unit: kN
+  expect_error: out_of_scope
+- id: M-3313-R3
+  title: Taper far larger than the film
+  kind: reject
+  source: 100 µm over 5 µm.
+  inputs:
+    pad_length:
+      value: 40
+      unit: mm
+    pad_width:
+      value: 50
+      unit: mm
+    taper:
+      value: 100
+      unit: um
+    sliding_speed:
+      value: 12
+      unit: m/s
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 5
+      unit: um
+  expect_error: out_of_scope

@@ -1,0 +1,218 @@
+calculation: mechanical/M-5604
+cases:
+- id: M-5604-V1
+  title: Machine of 400 kg on four mounts
+  kind: hand_calculation
+  source: Answer of the mass to a harmonic force in complex numbers, with c = 2·ζ·√(k·m).
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    mount_stiffness:
+      value: 200
+      unit: N/mm
+    exciting_force:
+      value: 1000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 7.11762543
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 3.51240737
+        unit: '1'
+        rel_tol: 1.0e-06
+      transmissibility:
+        value: 0.0934447122
+        unit: '1'
+        rel_tol: 1.0e-06
+      isolation_reached:
+        value: 90.6555288
+        unit: percent
+        rel_tol: 1.0e-06
+      level_reduction:
+        value: 20.5889054
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 4.903325
+        unit: mm
+        rel_tol: 1.0e-06
+      load_per_mount:
+        value: 980.665
+        unit: N
+        rel_tol: 1.0e-06
+      stiffness_per_mount:
+        value: 200.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      transmitted_force:
+        value: 93.4447122
+        unit: N
+        rel_tol: 1.0e-06
+      machine_amplitude:
+        value: 0.110205513
+        unit: mm
+        rel_tol: 1.0e-06
+      resonance_transmissibility:
+        value: 10.0622137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5604-V2
+  title: Mounts for 90 % isolation
+  kind: hand_calculation
+  source: Total stiffness found by bisection until the complex answer passes 10 %.
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    isolation:
+      value: 90
+      unit: percent
+    damping_ratio: 0.1
+  expect:
+    no_warnings: true
+    results:
+      stiffness_per_mount:
+        value: 184.595224
+        unit: N/mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 5.31251557
+        unit: mm
+        rel_tol: 1.0e-06
+      transmissibility:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      isolation_reached:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5604-V3
+  title: Static deflection of 5 mm
+  kind: hand_calculation
+  source: f_0 = √(9.80665/0.005)/(2π).
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    static_deflection:
+      value: 5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 7.04847993
+        unit: Hz
+        rel_tol: 1.0e-06
+      deflection:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffness_per_mount:
+        value: 196.133
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-5604-B1
+  title: Frequency ratio √2
+  kind: boundary
+  source: At √2 the full force passes for any damping.
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    mount_stiffness:
+      value: 1233.70055014
+      unit: N/mm
+    damping_ratio: 0.2
+  expect:
+    warnings:
+    - no_isolation
+    results:
+      frequency_ratio:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      transmissibility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5604-W1
+  title: Mounts not soft enough
+  kind: hand_calculation
+  source: Frequency ratio between √2 and 2.
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    mount_stiffness:
+      value: 800
+      unit: N/mm
+  expect:
+    warnings:
+    - weak_isolation
+    results:
+      transmissibility:
+        value: 0.485411205
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5604-R1
+  title: Stiffness and deflection together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    mount_stiffness:
+      value: 200
+      unit: N/mm
+    static_deflection:
+      value: 5
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-5604-R2
+  title: Full isolation
+  kind: reject
+  source: 100 % would need mounts without stiffness.
+  inputs:
+    mass:
+      value: 400
+      unit: kg
+    mounts: 4
+    excitation_frequency:
+      value: 25
+      unit: Hz
+    isolation:
+      value: 100
+      unit: percent
+  expect_error: invalid_value

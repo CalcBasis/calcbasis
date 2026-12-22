@@ -1,0 +1,358 @@
+calculation: mechanical/M-8003
+cases:
+- id: M-8003-V1
+  title: Middle of a cycloidal rise
+  kind: hand_calculation
+  source: 'r_p = 50 mm, s = 10 mm, s'' = 2·20/(π/2) = 25.4648 mm: tan α = 25.4648/60.'
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 20
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 45
+      unit: deg
+    base_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 22.9970077
+        unit: deg
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: 42.4264069
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: 42.4264069
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_radius:
+        value: 50.944771
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8003-X1
+  title: Rise with offset follower
+  kind: cross_check
+  source: Path of the roller centre around the held cam differentiated numerically with seven points; normal, contact
+    point, angle and curvature from it.
+  inputs:
+    motion_law: modified_sine
+    lift:
+      value: 25
+      unit: mm
+    cam_angle:
+      value: 100
+      unit: deg
+    position:
+      value: 38
+      unit: deg
+    base_diameter:
+      value: 90
+      unit: mm
+    roller_diameter:
+      value: 24
+      unit: mm
+    offset:
+      value: 6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 7.38581555
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_x:
+        value: 39.4357611
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: 35.7678343
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_radius:
+        value: 53.2401843
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: 44.1729697
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: 46.7932075
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 14.7485328
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_pressure_angle:
+        value: 15.6901445
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_angle_position:
+        value: 46.2931578
+        unit: deg
+        rel_tol: 0.001
+      profile_curvature:
+        value: 74.1714826
+        unit: mm
+        rel_tol: 1.0e-05
+      smallest_curvature:
+        value: 39.7590771
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-8003-X2
+  title: Return, started at 160°
+  kind: cross_check
+  source: The same way for a return that starts at 160° of the cam.
+  inputs:
+    motion_law: polynomial_345
+    lift:
+      value: 25
+      unit: mm
+    cam_angle:
+      value: 120
+      unit: deg
+    position:
+      value: 75
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 24
+      unit: mm
+    direction: return
+    position_offset:
+      value: 160
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 6.88018799
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_x:
+        value: -45.0813314
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: -35.5890367
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_radius:
+        value: 57.4361034
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_x:
+        value: -56.4233468
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_y:
+        value: -39.5080528
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: -15.9383906
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_pressure_angle:
+        value: 16.9202526
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_angle_position:
+        value: 64.7485491
+        unit: deg
+        rel_tol: 0.001
+      profile_curvature:
+        value: 76.8262046
+        unit: mm
+        rel_tol: 1.0e-05
+      smallest_curvature:
+        value: 49.2523616
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-8003-X3
+  title: Flat face
+  kind: cross_check
+  source: 'The cam is the envelope of the face lines at the distance p(φ): contact at p'', radius of curvature p
+    + p'''', both by numerical differentiation.'
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 10
+      unit: mm
+    cam_angle:
+      value: 100
+      unit: deg
+    position:
+      value: 30
+      unit: deg
+    base_diameter:
+      value: 60
+      unit: mm
+    follower: flat
+  expect:
+    no_warnings: true
+    results:
+      profile_x:
+        value: 22.2384633
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: 23.5179185
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_offset:
+        value: 7.50011491
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_curvature:
+        value: 51.1032953
+        unit: mm
+        rel_tol: 1.0e-05
+      smallest_curvature:
+        value: 18.3984936
+        unit: mm
+        rel_tol: 1.0e-05
+      face_width:
+        value: 22.9183118
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-8003-B1
+  title: End of the stroke
+  kind: boundary
+  source: 'At the end the follower rests: the point lies on the circle of 50 + 20 mm, 90° + 30° behind the start.'
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 20
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 90
+      unit: deg
+    base_diameter:
+      value: 100
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    position_offset:
+      value: 30
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      profile_radius:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_angle:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      profile_x:
+        value: 60.6217783
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_y:
+        value: -35.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8003-W1
+  title: Small cam, steep and undercut
+  kind: boundary
+  source: A lift of 30 mm over 60° on a base circle of 30 mm with a roller of 50 mm.
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 30
+      unit: mm
+    cam_angle:
+      value: 60
+      unit: deg
+    position:
+      value: 30
+      unit: deg
+    base_diameter:
+      value: 30
+      unit: mm
+    roller_diameter:
+      value: 50
+      unit: mm
+  expect:
+    warnings:
+    - steep_cam
+    - undercut
+    results:
+      pressure_angle:
+        value: 46.1711941
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8003-R1
+  title: Roller follower without a roller
+  kind: reject
+  source: The roller diameter is missing.
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 20
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 45
+      unit: deg
+    base_diameter:
+      value: 80
+      unit: mm
+  expect_error: missing_input
+- id: M-8003-R2
+  title: Offset larger than the cam
+  kind: reject
+  source: The line of motion passes 60 mm beside the centre of a cam with r_p = 50 mm.
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 20
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 45
+      unit: deg
+    base_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 20
+      unit: mm
+    offset:
+      value: 60
+      unit: mm
+  expect_error: invalid_value

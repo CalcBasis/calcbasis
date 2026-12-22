@@ -1,0 +1,269 @@
+calculation: mechanical/M-3314
+cases:
+- id: M-3314-V1
+  title: Disc of 100 mm from 100 to 20 µm
+  kind: hand_calculation
+  source: Pressure 3·μ·V·(R² − ρ²)/h³ integrated to the load; time integrated over the film.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    end_film:
+      value: 20
+      unit: um
+    diameter:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      squeeze_time:
+        value: 1.76714587
+        unit: s
+        rel_tol: 1.0e-06
+      film_thickness:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      start_speed:
+        value: 0.679061091
+        unit: mm/s
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 0.00543248872
+        unit: mm/s
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.254647909
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 0.509295818
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 29452431.1
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: M-3314-V2
+  title: Film after a given time
+  kind: hand_calculation
+  source: The time of the first case gives its film back.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    time:
+      value: 1.76714586764
+      unit: s
+    diameter:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      film_thickness:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      squeeze_time:
+        value: 1.76714587
+        unit: s
+        rel_tol: 1.0e-06
+- id: M-3314-V3
+  title: Ring of 100/60 mm
+  kind: hand_calculation
+  source: Radial flow balance between two free edges solved on a grid.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    shape: ring
+    end_film:
+      value: 20
+      unit: um
+    diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 2019282.79
+        unit: mm**4
+        rel_tol: 1.0e-05
+      squeeze_time:
+        value: 0.121156967
+        unit: s
+        rel_tol: 1.0e-05
+      peak_pressure:
+        value: 0.598534649
+        unit: MPa
+        rel_tol: 0.0001
+- id: M-3314-V4
+  title: Rectangle of 40 × 100 mm
+  kind: hand_calculation
+  source: ∇²p = −12·μ·V/h³ solved on a grid of 200 and 400 steps and extrapolated.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    shape: rectangle
+    end_film:
+      value: 20
+      unit: um
+    length:
+      value: 100
+      unit: mm
+    width:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 4787809.41
+        unit: mm**4
+        rel_tol: 1.0e-05
+      squeeze_time:
+        value: 0.287268564
+        unit: s
+        rel_tol: 1.0e-05
+      mean_pressure:
+        value: 0.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 0.961790367
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: M-3314-B1
+  title: Very long strip
+  kind: boundary
+  source: 'A strip of 10 × 100 000 mm follows the infinitely wide plate: K = a³·b, p_max = 1.5·p_m.'
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    shape: rectangle
+    end_film:
+      value: 50
+      unit: um
+    length:
+      value: 100000
+      unit: mm
+    width:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 100000000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      peak_pressure:
+        value: 0.003
+        unit: MPa
+        rel_tol: 0.0001
+- id: M-3314-R1
+  title: End film above the start film
+  kind: reject
+  source: The load cannot lift the plate.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    end_film:
+      value: 120
+      unit: um
+    diameter:
+      value: 100
+      unit: mm
+  expect_error: out_of_scope
+- id: M-3314-R2
+  title: Ring without its hole
+  kind: reject
+  source: inner_diameter is missing.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    shape: ring
+    end_film:
+      value: 20
+      unit: um
+    diameter:
+      value: 100
+      unit: mm
+  expect_error: missing_input
+- id: M-3314-R3
+  title: Hole larger than the ring
+  kind: reject
+  source: 120 mm in 100 mm.
+  inputs:
+    load:
+      value: 2
+      unit: kN
+    viscosity:
+      value: 100
+      unit: mPa*s
+    start_film:
+      value: 100
+      unit: um
+    shape: ring
+    end_film:
+      value: 20
+      unit: um
+    diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 120
+      unit: mm
+  expect_error: out_of_scope

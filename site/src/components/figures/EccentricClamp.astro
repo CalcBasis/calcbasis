@@ -1,0 +1,22 @@
+---
+/** Eccentric clamp with a handle. Slots: F, a, D, e, phi, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const P = [150, 118], e = 26, R = 58, q = Math.PI * 34 / 180, M = [P[0] + e * Math.cos(q), P[1] + e * Math.sin(q)], base = M[1] + R, L = 214, t = Math.PI * 12 / 180, H = [P[0] + L * Math.cos(t), P[1] - L * Math.sin(t)];
+const dx = R * 0.94, dy = R * 0.342;
+---
+<svg class="fig" viewBox="0 -24 440 286" role="img" aria-label="Round disc on an off-centre pivot that a handle presses onto a workpiece.">
+  <Defs />
+  <rect x="60" y={base} width="230" height="30" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><rect x="60" y={base + 30} width="230" height="9" fill="url(#hatch)" />
+  <line x1={P[0]} y1={P[1]} x2={H[0]} y2={H[1]} stroke="#14232b" stroke-width="17" stroke-linecap="round" /><line x1={P[0]} y1={P[1]} x2={H[0]} y2={H[1]} stroke="#dfe6e8" stroke-width="14" stroke-linecap="round" />
+  <circle cx={M[0]} cy={M[1]} r={R} fill="#dfe6e8" stroke="#14232b" stroke-width="1.5" /><circle cx={P[0]} cy={P[1]} r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={M[0] - 6} y1={M[1]} x2={M[0] + 6} y2={M[1]} /><line x1={M[0]} y1={M[1] - 6} x2={M[0]} y2={M[1] + 6} /><line x1={P[0]} y1={P[1]} x2={P[0] + 106} y2={P[1]} stroke-dasharray="6 3" /><line x1={P[0]} y1={P[1]} x2={P[0] + 106 * Math.cos(q)} y2={P[1] + 106 * Math.sin(q)} stroke-dasharray="6 3" /><path d={`M${P[0] + 92} ${P[1]} A92 92 0 0 1 ${P[0] + 92 * Math.cos(q)} ${P[1] + 92 * Math.sin(q)}`} marker-end="url(#ah)" />
+    <line x1={M[0]} y1={M[1]} x2={M[0] + 24 * Math.sin(q)} y2={M[1] - 24 * Math.cos(q)} /><line x1={P[0]} y1={P[1]} x2={P[0] + 24 * Math.sin(q)} y2={P[1] - 24 * Math.cos(q)} /><line x1={M[0] + 20 * Math.sin(q)} y1={M[1] - 20 * Math.cos(q)} x2={P[0] + 20 * Math.sin(q)} y2={P[1] - 20 * Math.cos(q)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={M[0] + dx} y1={M[1] - dy} x2={M[0] - dx} y2={M[1] + dy} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={M[0] - dx} y1={M[1] + dy} x2={M[0] - dx - 34} y2={M[1] + dy + 12} />
+    <line x1={P[0]} y1={P[1]} x2={P[0] - 80 * Math.sin(t)} y2={P[1] - 80 * Math.cos(t)} /><line x1={P[0] - 74 * Math.sin(t)} y1={P[1] - 74 * Math.cos(t)} x2={H[0] - 74 * Math.sin(t)} y2={H[1] - 74 * Math.cos(t)} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={H[0] - 62 * Math.sin(t)} y1={H[1] - 62 * Math.cos(t)} x2={H[0] - 80 * Math.sin(t)} y2={H[1] - 80 * Math.cos(t)} /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={H[0] + 58 * Math.sin(-t)} y1={H[1] - 58 * Math.cos(t)} x2={H[0] - 10 * Math.sin(t)} y2={H[1] - 10 * Math.cos(t)} marker-end="url(#af)" /><line x1={M[0]} y1={base + 28} x2={M[0]} y2={base + 2} marker-start="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.a} x={(P[0] + H[0]) / 2 - 82 * Math.sin(t)} y={(P[1] + H[1]) / 2 - 82 * Math.cos(t)} anchor="middle" /><Sym s={l.D} x={M[0] - dx - 38} y={M[1] + dy + 16} anchor="end" /><Sym s={l.e} x={(M[0] + P[0]) / 2 + 28 * Math.sin(q)} y={(M[1] + P[1]) / 2 - 28 * Math.cos(q)} anchor="middle" /><Sym s={l.phi} x={P[0] + 98} y={P[1] + 34} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={H[0] - 4} y={H[1] - 46} /><Sym s={l.Q} x={M[0] + 10} y={base + 22} /></g>
+</svg>

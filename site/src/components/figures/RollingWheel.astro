@@ -1,0 +1,20 @@
+---
+/** Wheel on a rail with bearing and rolling arm. Slots: D, d, f, F, N, v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 196, cy = 122, R = 84, gy = 206, f = 20;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Wheel on a rail: the support force acts a little in front of the centre.">
+  <Defs />
+  <rect x="40" y={gy} width="330" height="14" fill="url(#hatch)" /><line x1="40" y1={gy} x2="370" y2={gy} stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><circle cx={cx} cy={cy} r={R} fill="#eef2f3" /><circle cx={cx} cy={cy} r="24" fill="#ffffff" /><circle cx={cx} cy={cy} r="17" fill="#dfe6e8" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={cy - 10} x2={cx} y2={gy + 46} stroke-dasharray="12 4 2 4" /><line x1={cx + f} y1={gy + 14} x2={cx + f} y2={gy + 46} />
+    <line x1={cx - 24} y1={gy + 38} x2={cx} y2={gy + 38} marker-end="url(#ah)" /><line x1={cx + f + 24} y1={gy + 38} x2={cx + f} y2={gy + 38} marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - R} x2="66" y2={cy - R} /><line x1="66" y1={gy} x2="66" y2={cy - R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - 17} x2="112" y2={cy - 17} /><line x1={cx} y1={cy + 17} x2="112" y2={cy + 17} /><line x1="118" y1={cy - 17} x2="118" y2={cy + 17} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx + 34} ${cy - 56} A66 66 0 0 1 ${cx + 62} ${cy - 22}`} stroke-width="1.6" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={cx + 20} y1={cy} x2={cx + 142} y2={cy} marker-end="url(#af)" /><line x1={cx + f} y1={gy} x2={cx + f} y2={gy - 48} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.D} x="58" y={cy + 5} anchor="end" /><Sym s={l.d} x="110" y={cy + 5} anchor="end" /><Sym s={l.f} x={cx + f + 30} y={gy + 43} /></g><g class="sym load halo"><Sym s={l.F} x={cx + 128} y={cy - 9} anchor="middle" /></g>
+</svg>

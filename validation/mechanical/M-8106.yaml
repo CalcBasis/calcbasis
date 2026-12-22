@@ -1,0 +1,238 @@
+calculation: mechanical/M-8106
+cases:
+- id: M-8106-X1
+  title: Crank rocker
+  kind: cross_check
+  source: Crank angles at both turning points of the rocker, searched on the Newton solution of the loop.
+  inputs:
+    mechanism: crank_rocker
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 250
+      unit: mm
+    output_length:
+      value: 300
+      unit: mm
+    frame_length:
+      value: 300
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      lead_angle:
+        value: 21.2078256
+        unit: deg
+        rel_tol: 0.0001
+      actual_time_ratio:
+        value: 1.26711424
+        unit: '1'
+        rel_tol: 1.0e-05
+      swing:
+        value: 42.4156451
+        unit: deg
+        rel_tol: 1.0e-06
+      working_time:
+        value: 0.558910627
+        unit: s
+        rel_tol: 1.0e-05
+- id: M-8106-V1
+  title: Slotted arm of a shaper
+  kind: hand_calculation
+  source: 'a/d = 0.5: θ = 60°, K = 240/120 = 2, H = 2·600·0.5 = 600 mm; at 30 rpm 1.3333 s and 0.6667 s.'
+  inputs:
+    mechanism: slotted_arm
+    crank_length:
+      value: 100
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+    output_length:
+      value: 600
+      unit: mm
+    speed:
+      value: 30
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      lead_angle:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-06
+      actual_time_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stroke:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      working_time:
+        value: 1.33333333
+        unit: s
+        rel_tol: 1.0e-06
+      return_time:
+        value: 0.666666667
+        unit: s
+        rel_tol: 1.0e-06
+      working_speed:
+        value: 0.45
+        unit: m/s
+        rel_tol: 1.0e-06
+      return_speed:
+        value: 0.9
+        unit: m/s
+        rel_tol: 1.0e-06
+      swing:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8106-V2
+  title: Crank for a wanted time ratio
+  kind: hand_calculation
+  source: 'K = 1.5: θ = 36°, a = 300·sin 18° = 92.7051 mm.'
+  inputs:
+    mechanism: slotted_arm
+    time_ratio: 1.5
+    frame_length:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      lead_angle:
+        value: 36.0
+        unit: deg
+        rel_tol: 1.0e-06
+      required_crank:
+        value: 92.7050983
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_time_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8106-X2
+  title: Offset slider crank
+  kind: cross_check
+  source: Crank angles where the numerical slope of the slider position is zero.
+  inputs:
+    mechanism: offset_slider
+    crank_length:
+      value: 50
+      unit: mm
+    coupler_length:
+      value: 120
+      unit: mm
+    offset:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      lead_angle:
+        value: 21.2409439
+        unit: deg
+        rel_tol: 0.0001
+      stroke:
+        value: 107.78149
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8106-B1
+  title: No offset
+  kind: boundary
+  source: Without offset both strokes take the same time.
+  inputs:
+    mechanism: offset_slider
+    crank_length:
+      value: 50
+      unit: mm
+    coupler_length:
+      value: 120
+      unit: mm
+    offset:
+      value: 0
+      unit: mm
+  expect:
+    warnings:
+    - no_quick_return
+    results:
+      lead_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      actual_time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stroke:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8106-R1
+  title: Crank longer than the pivot distance
+  kind: reject
+  source: The arm would turn round.
+  inputs:
+    mechanism: slotted_arm
+    crank_length:
+      value: 250
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+  expect_error: invalid_value
+- id: M-8106-R2
+  title: Not a crank rocker
+  kind: reject
+  source: This linkage is a double rocker.
+  inputs:
+    mechanism: crank_rocker
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 90
+      unit: mm
+    output_length:
+      value: 80
+      unit: mm
+    frame_length:
+      value: 150
+      unit: mm
+  expect_error: invalid_value
+- id: M-8106-R3
+  title: Missing length
+  kind: reject
+  source: A crank rocker needs four lengths.
+  inputs:
+    mechanism: crank_rocker
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 90
+      unit: mm
+  expect_error: missing_input
+- id: M-8106-R4
+  title: Offset with a slotted arm
+  kind: reject
+  source: The slotted arm has no offset.
+  inputs:
+    mechanism: slotted_arm
+    crank_length:
+      value: 100
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+    offset:
+      value: 10
+      unit: mm
+  expect_error: conflicting_inputs

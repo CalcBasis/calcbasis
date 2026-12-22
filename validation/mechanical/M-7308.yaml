@@ -1,0 +1,184 @@
+calculation: mechanical/M-7308
+cases:
+- id: M-7308-V1
+  title: Crane trolley on a level rail
+  kind: hand_calculation
+  source: w = 1.5·(2·0.5 + 0.015·80)/400 = 0.00825; 10 t need 809.049 N and at 0.5 m/s and 90 % 0.449471 kW.
+  inputs:
+    mass:
+      value: 10000
+      unit: kg
+    wheel_diameter:
+      value: 400
+      unit: mm
+    rolling_arm:
+      value: 0.5
+      unit: mm
+    bearing_diameter:
+      value: 80
+      unit: mm
+    bearing_friction: 0.015
+    flange_factor: 1.5
+    speed:
+      value: 0.5
+      unit: m/s
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      resistance_coefficient:
+        value: 0.00825
+        unit: '1'
+        rel_tol: 1.0e-06
+      travel_resistance:
+        value: 809.048625
+        unit: N
+        rel_tol: 1.0e-06
+      travel_power:
+        value: 0.449471458
+        unit: kW
+        rel_tol: 1.0e-06
+      wheel_torque:
+        value: 161.809725
+        unit: N*m
+        rel_tol: 1.0e-06
+      wheel_speed:
+        value: 23.8732415
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7308-X1
+  title: Four wheels, two of them driven
+  kind: cross_check
+  source: 'Every wheel and the frame in balance on their own: rolling moment, rail force and motor torque.'
+  inputs:
+    mass:
+      value: 8000.0
+      unit: kg
+    wheel_diameter:
+      value: 500
+      unit: mm
+    rolling_arm:
+      value: 0.8
+      unit: mm
+    bearing_diameter:
+      value: 100
+      unit: mm
+    bearing_friction: 0.01
+    flange_factor: 1.2
+    gradient: 0.02
+    wind_force:
+      value: 400
+      unit: N
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    mass_factor: 1.1
+    driven_share: 0.5
+    adhesion_coefficient: 0.14
+    speed:
+      value: 1
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      starting_force:
+        value: 4658.20037
+        unit: N
+        rel_tol: 1.0e-06
+      grade_resistance:
+        value: 1568.75028
+        unit: N
+        rel_tol: 1.0e-06
+      adhesion_limit:
+        value: 5490.62598
+        unit: N
+        rel_tol: 1.0e-06
+      adhesion_utilization:
+        value: 80.3820063
+        unit: percent
+        rel_tol: 1.0e-06
+      starting_power:
+        value: 4.65820037
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7308-B1
+  title: Wheels just about to spin
+  kind: boundary
+  source: The same trolley at 0.3724035 m/s² uses the whole grip.
+  inputs:
+    mass:
+      value: 8000.0
+      unit: kg
+    wheel_diameter:
+      value: 500
+      unit: mm
+    rolling_arm:
+      value: 0.8
+      unit: mm
+    bearing_diameter:
+      value: 100
+      unit: mm
+    bearing_friction: 0.01
+    flange_factor: 1.2
+    gradient: 0.02
+    wind_force:
+      value: 400
+      unit: N
+    acceleration:
+      value: 0.372403484022
+      unit: m/s**2
+    mass_factor: 1.1
+    driven_share: 0.5
+    adhesion_coefficient: 0.14
+  expect:
+    no_warnings: true
+    results:
+      adhesion_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 0.372403484
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-7308-W1
+  title: Wheels that spin
+  kind: boundary
+  source: 1000 kg with 2 m/s² need 2000 N, but 0.1·9806.65 N is all the grip there is.
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    wheel_diameter:
+      value: 400
+      unit: mm
+    rolling_arm:
+      value: 0.5
+      unit: mm
+    acceleration:
+      value: 2
+      unit: m/s**2
+    adhesion_coefficient: 0.1
+  expect:
+    warnings:
+    - wheels_spin
+    results:
+      adhesion_utilization:
+        value: 203.943243
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7308-R1
+  title: No wheel diameter
+  kind: reject
+  source: A wheel needs a diameter above zero.
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    wheel_diameter:
+      value: 0
+      unit: mm
+    rolling_arm:
+      value: 0.5
+      unit: mm
+  expect_error: out_of_scope

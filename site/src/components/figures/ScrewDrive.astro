@@ -1,0 +1,20 @@
+---
+/** Motor, gearbox, screw and slide. Slots: JM, J1, i, J2, u, m, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y = 150, turns = Array.from({ length: 13 }, (_, k) => 214 + k * 15);
+---
+<svg class="fig" viewBox="0 0 440 236" role="img" aria-label="A motor drives a slide through a gearbox and a screw.">
+  <Defs />
+  <rect x="190" y="196" width="226" height="10" fill="url(#hatch)" /><line x1="190" y1="196" x2="416" y2="196" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="78" y={y - 5} width="56" height="10" fill="#ffffff" /><rect x="22" y={y - 32} width="62" height="64" rx="4" fill="#dfe6e8" /><rect x="96" y={y - 16} width="12" height="32" fill="#eef2f3" />
+    <rect x="124" y={y - 40} width="52" height="80" rx="3" fill="#eef2f3" /><rect x="176" y={y - 7} width="234" height="14" fill="#ffffff" />
+    {turns.map((x) => <line x1={x - 4} y1={y + 7} x2={x + 4} y2={y - 7} stroke-width="1" />)}
+    <rect x="262" y={y - 20} width="62" height="40" fill="#dfe6e8" /><rect x="236" y={y - 74} width="114" height="54" fill="#eef2f3" /><rect x="398" y={y - 18} width="14" height="64" fill="#dfe6e8" /><rect x="190" y={y - 18} width="14" height="64" fill="#dfe6e8" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="354" y1={y + 9} x2="354" y2={y + 33} /><line x1="369" y1={y + 9} x2="369" y2={y + 33} /><line x1="338" y1={y + 27} x2="354" y2={y + 27} marker-end="url(#ah)" /><line x1="385" y1={y + 27} x2="369" y2={y + 27} marker-end="url(#ah)" /><line x1="102" y1={y - 18} x2="102" y2={y - 48} /><line x1="222" y1={y - 9} x2="222" y2={y - 48} /></g>
+  <line x1="410" y1={y - 47} x2="354" y2={y - 47} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.JM} x="52" y={y + 5} anchor="middle" /><Sym s={l.J1} x="102" y={y - 54} anchor="middle" /><Sym s={l.i} x="150" y={y + 5} anchor="middle" /><Sym s={l.J2} x="220" y={y - 54} anchor="middle" /><Sym s={l.m} x="293" y={y - 42} anchor="middle" /><Sym s={l.u} x="330" y={y + 36} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x="388" y={y - 56} anchor="middle" /></g>
+</svg>

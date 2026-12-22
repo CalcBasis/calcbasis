@@ -1,0 +1,21 @@
+---
+/** Toggle of two links. Slots: l1, l2, h, F, Q, a1, a2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y = 178, h = 56, A = [62, y], K = [186, y - h], B = [334, y];
+const g1 = Math.atan2(h, K[0] - A[0]), g2 = Math.atan2(h, B[0] - K[0]);
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Two links with a knee. A small force at the knee gives a large force at the slider.">
+  <Defs />
+  <line x1={A[0]} y1={y} x2="428" y2={y} stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <rect x="270" y={y + 20} width="138" height="9" fill="url(#hatch)" /><line x1="270" y1={y + 20} x2="408" y2={y + 20} stroke="#14232b" stroke-width="1.5" /><rect x={B[0] - 28} y={y - 19} width="56" height="39" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <LinkBar a={B} b={K} /><LinkBar a={A} b={K} ground />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={K[0]} y1={K[1] + 8} x2={K[0]} y2={y} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${A[0] + 62} ${y} A62 62 0 0 0 ${A[0] + 62 * Math.cos(g1)} ${y - 62 * Math.sin(g1)}`} marker-end="url(#ah)" /><path d={`M${B[0] - 84} ${y} A84 84 0 0 1 ${B[0] - 84 * Math.cos(g2)} ${y - 84 * Math.sin(g2)}`} marker-end="url(#ah)" />
+    {[[A, K, g1], [K, B, -g2]].map(([p, q, g]: any) => <Fragment><line x1={p[0] - 12 * Math.sin(g)} y1={p[1] - 12 * Math.cos(g)} x2={p[0] - 34 * Math.sin(g)} y2={p[1] - 34 * Math.cos(g)} /><line x1={q[0] - 12 * Math.sin(g)} y1={q[1] - 12 * Math.cos(g)} x2={q[0] - 34 * Math.sin(g)} y2={q[1] - 34 * Math.cos(g)} /><line x1={p[0] - 28 * Math.sin(g)} y1={p[1] - 28 * Math.cos(g)} x2={q[0] - 28 * Math.sin(g)} y2={q[1] - 28 * Math.cos(g)} marker-start="url(#ah)" marker-end="url(#ah)" /></Fragment>)}</g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={K[0]} y1={K[1] - 82} x2={K[0]} y2={K[1] - 9} marker-end="url(#af)" /><line x1={B[0] + 78} y1={y} x2={B[0] + 30} y2={y} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.l1} x={(A[0] + K[0]) / 2 - 36 * Math.sin(g1)} y={(A[1] + K[1]) / 2 - 36 * Math.cos(g1)} anchor="end" /><Sym s={l.l2} x={(K[0] + B[0]) / 2 + 36 * Math.sin(g2)} y={(K[1] + B[1]) / 2 - 36 * Math.cos(g2)} /><Sym s={l.h} x={K[0] + 7} y={y - 14} /><Sym s={l.a1} x={A[0] + 68} y={y - 8} /><Sym s={l.a2} x={B[0] - 90} y={y - 8} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={K[0] + 10} y={K[1] - 66} /><Sym s={l.Q} x={B[0] + 58} y={y - 12} anchor="middle" /></g>
+</svg>
