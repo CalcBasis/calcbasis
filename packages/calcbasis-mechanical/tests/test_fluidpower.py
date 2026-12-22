@@ -852,3 +852,69 @@ def test_vacuum_reservoir_volume_and_vacuum_are_inverse():
         "F-9510", gripper_volume="3 L", reservoir_vacuum="0.8 bar", reservoir_volume=f"{size['needed_reservoir']} L"
     )
     assert back["vacuum_after_opening"] == pytest.approx(0.7)
+
+
+def test_tie_rods_lift_off_exactly_at_the_lift_off_pressure():
+    cylinder = {
+        "bore_diameter": "100 mm",
+        "barrel_outer_diameter": "115 mm",
+        "barrel_length": "300 mm",
+        "rod_count": 4,
+        "stress_area": "157 mm**2",
+        "rod_length": "340 mm",
+        "preload": "45 kN",
+    }
+    limit = _run("F-3108", pressure="160 bar", **cylinder)["lift_off_pressure"]
+    at_limit = _run("F-3108", pressure=f"{limit} bar", **cylinder)
+    assert at_limit["residual_clamp"] == pytest.approx(0.0, abs=1e-6)
+    assert at_limit["rod_force"] == pytest.approx(at_limit["pressure_force"] / 4.0)
+
+
+def test_warm_oil_brakes_less_in_a_plunger_gap():
+    cushion = {
+        "mass": "300 kg",
+        "entry_speed": "0.3 m/s",
+        "cushion_area": "40 cm**2",
+        "cushion_length": "20 mm",
+        "plunger_diameter": "40 mm",
+        "radial_gap": "0.6 mm",
+        "density": "870 kg/m**3",
+    }
+    speeds = [_run("F-3305", dynamic_viscosity=f"{mu} mPa*s", **cushion)["end_speed"] for mu in (10, 20, 40)]
+    assert all(a > b for a, b in pairwise(speeds))
+
+
+def test_pump_controlled_cylinder_gives_back_the_power_of_lifting():
+    cylinder = {
+        "bore_diameter": "100 mm",
+        "rod_diameter": "70 mm",
+        "speed": "0.1 m/s",
+        "charge_pressure": "25 bar",
+        "stroke": "500 mm",
+        "load_force": "60 kN",
+    }
+    up, down = (_run("F-8111", direction=d, **cylinder) for d in ("extend", "retract"))
+    assert up["hydraulic_power"] == pytest.approx(-down["hydraulic_power"])
+    # the pump sees the load less the push of the charge pressure on the rod area
+    assert up["hydraulic_power"] == pytest.approx((60.0 - up["turning_load"]) * 0.1)
+
+
+def test_ring_main_does_not_depend_on_the_direction_of_the_positions():
+    rows = [(40, 800), (90, 1500), (150, 600)]
+    one = _run("F-9406", ring_length="200 m", consumers=[{"position": f"{x} m", "flow": f"{q} L/min"} for x, q in rows])
+    two = _run(
+        "F-9406", ring_length="200 m", consumers=[{"position": f"{200 - x} m", "flow": f"{q} L/min"} for x, q in rows]
+    )
+    assert one["first_arm_flow"] == pytest.approx(two["second_arm_flow"])
+    assert one["meeting_point"] == pytest.approx(200.0 - two["meeting_point"])
+
+
+def test_blow_off_time_shrinks_with_the_supply_pressure():
+    gripper = {
+        "gripper_volume": "0.05 L",
+        "vacuum": "0.7 bar",
+        "sonic_conductance": "0.4 L/(s*bar)",
+        "critical_pressure_ratio": 0.3,
+    }
+    times = [_run("F-9511", supply_pressure=f"{p} bar", **gripper)["release_time"] for p in (0, 0.5, 2, 4)]
+    assert all(a > b for a, b in pairwise(times))

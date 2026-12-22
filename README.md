@@ -248,7 +248,7 @@ strength, springs and couplings follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 163 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 175 open, more being added</summary>
 
 <br>
 
@@ -256,34 +256,36 @@ strength, springs and couplings follow.
 | --- | ---: |
 | [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 9 |
 | [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 27 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 25 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 31 |
 | [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 23 |
 | [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 3 |
 | [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 7 |
-| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 11 |
+| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 12 |
 | [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 5 |
 | [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 8 |
-| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 13 |
+| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 15 |
 | [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 8 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 17 |
-| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 7 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 18 |
+| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 9 |
 
 Hydraulic power, size, flow, flow ripple, piston motion, noise, torque, friction losses and efficiency of pumps and
 motors, power limiters, motors in series and in parallel, high-low double pumps, hydrostatic and traction drives with
 their torque and power range, braking, hand pumps, winches and rotating loads, load force, pump pressure, bore, wall and
 barrel expansion, force, speed, cushioning, end stop impact, tilting, drift, side load and rod buckling of cylinders,
-scissor lifts, cylinders that move together, plunger, double-rod, tandem and telescopic cylinders and cylinders in
-series, the regenerative circuit, pressure boosters, orifices, throttles, spool and poppet openings, flow forces,
-solenoids, relief, servo, three-way and counterbalance valves, leakage and friction in gaps, single-rod cylinders on
-servo valves, line bore and pressure drop, also with cold oil, pump inlet pressure, hose length, swelling and whip,
-filters and offline cleaning, density, viscosity, also under pressure, and compressibility of the oil, gas laws,
-accumulators for energy, emergencies, pulsation, shocks and thermal expansion, weight and spring accumulators,
-hydropneumatic springs, work cycles, circuit efficiency, reservoirs, their oil level and air release, pressure build-up
-and decompression, surges, natural frequency, also on an elastic frame, speed droop, position control and its error
-under load, the heat balance with cooler, offline cooling loop and heater, pneumatic cylinders, their speed and
-stiffness, grippers, valves and blow nozzles, compressors, their power, yearly cost and heat recovery, altitude, free
-air, leaks and leak tests, receivers and their filling time and temperature, dew point and condensate, and vacuum
-levels, grippers, reservoirs and suction rate. Seals and complete circuits follow.
+their volume and mass, heads held by tie rods, threads or split rings, trunnions, scissor lifts, cylinders that move
+together, run ahead of the pump or work in a closed circuit, plunger, double-rod, tandem and telescopic cylinders and
+cylinders in series, the regenerative circuit, pressure boosters, orifices, throttles, spool and poppet openings, flow
+forces, solenoids, relief, servo, three-way and counterbalance valves, leakage and friction in gaps, single-rod
+cylinders on servo valves, line bore and pressure drop, also with cold oil, pump inlet pressure, hose length, swelling
+and whip, filters and offline cleaning, density, viscosity, also under pressure, and compressibility of the oil, gas
+laws, accumulators for energy, emergencies, pulsation, shocks and thermal expansion, weight and spring accumulators, the
+time to empty an accumulator, hydropneumatic springs, work cycles, circuit efficiency, reservoirs, their oil level and
+air release, pressure build-up and decompression, surges, natural frequency, also on an elastic frame, speed droop,
+position control and its error under load, the heat balance with cooler, offline cooling loop and heater, pneumatic
+cylinders, their speed and stiffness, grippers, valves and blow nozzles, compressors, their power, yearly cost and heat
+recovery, altitude, free air, leaks and leak tests, receivers and their filling time and temperature, ring mains, dew
+point and condensate, and vacuum levels, grippers, reservoirs, lines, suction rate and release time. Seals and complete
+circuits follow.
 
 </details>
 
