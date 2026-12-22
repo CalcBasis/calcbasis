@@ -1,0 +1,20 @@
+---
+/** Ball between two grooves with the centres of the groove arcs. Slots: Dw, ri, re, A, alpha, Ga, Gr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 178, cy = 132, R = 58, r = 70, a = (28 * Math.PI) / 180, s = Math.sin(a), c = Math.cos(a), e = r - R;
+const oi = [cx + e * s, cy - e * c], oe = [cx - e * s, cy + e * c]; // centres of the inner and the outer groove
+const arc = (o: number[], dir: number, w = 0.95) => { const m = Math.PI / 2 * dir; return `M${o[0] + r * Math.cos(m - w)} ${o[1] + r * Math.sin(m - w)} A${r} ${r} 0 0 1 ${o[0] + r * Math.cos(m + w)} ${o[1] + r * Math.sin(m + w)}`; };
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="Section of a ball between inner and outer ring. The ball touches both grooves on a slanted line, the line of the contact angle.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><path d={`${arc(oe, -1)} H280 V40 H76 V${oe[1] + r * Math.sin(-Math.PI / 2 - 0.95)} Z`} fill="url(#hatch)" /><path d={`${arc(oi, 1)} H76 V226 H280 V${oi[1] + r * Math.sin(Math.PI / 2 - 0.95)} Z`} fill="url(#hatch)" /><circle cx={cx} cy={cy} r={R} fill="#eef2f3" /></g>
+  <line x1={cx - (R + 40) * s * -1} y1={cy - (R + 40) * c} x2={cx - (R + 40) * s} y2={cy + (R + 40) * c} stroke="#b93a0a" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={cx} y1="24" x2={cx} y2="244" stroke-dasharray="12 4 2 4" /><line x1={cx - R} y1={cy} x2={cx + R} y2={cy} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${cx} ${cy - 88} A88 88 0 0 1 ${cx + 88 * s} ${cy - 88 * c}`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g fill="#b93a0a"><circle cx={oi[0]} cy={oi[1]} r="3" /><circle cx={oe[0]} cy={oe[1]} r="3" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${oi[0]} ${oi[1]} L330 92 M${oe[0]} ${oe[1]} L330 172`} stroke-dasharray="2 4" /><line x1="326" y1="93" x2="326" y2="171" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.Dw} x={cx - 32} y={cy - 6} anchor="middle" /><Sym s={l.alpha} x={cx + 20} y={cy - 94} anchor="middle" /><Sym s={l.A} x="334" y="137" /><Sym s={l.re} x="98" y="60" anchor="middle" /><Sym s={l.ri} x="98" y="218" anchor="middle" /></g>
+  <g class="note"><text x="290" y="58">outer ring</text><text x="290" y="218">inner ring</text></g>
+</svg>

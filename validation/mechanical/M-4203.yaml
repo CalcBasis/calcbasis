@@ -1,0 +1,233 @@
+calculation: mechanical/M-4203
+cases:
+- id: M-4203-V1
+  title: Steel spur gears
+  kind: hand_calculation
+  source: Written with zone factor and elasticity factor instead of the radii.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 24
+    teeth_2: 60
+    torque:
+      value: 120
+      unit: N*m
+    face_width:
+      value: 40
+      unit: mm
+    load_factor: 1.5
+    allowable_pressure:
+      value: 600
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 553.647402
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.922745671
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 140.934466
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_width:
+        value: 34.0583829
+        unit: mm
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      gear_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 168.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4203-V2
+  title: Helical gears with profile shift, iron wheel
+  kind: hand_calculation
+  source: Working pressure angle from the centre distance of 145.5 mm.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 23
+    teeth_2: 71
+    torque:
+      value: 90
+      unit: N*m
+    face_width:
+      value: 35
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    centre_distance:
+      value: 145.5
+      unit: mm
+    modulus_2:
+      value: 110000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 437.805132
+        unit: MPa
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 71.2021277
+        unit: mm
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 21.7941799
+        unit: deg
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 2528.01434
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4203-V3
+  title: Pinion in a ring gear
+  kind: hand_calculation
+  source: The hollow flank of the ring gear lowers the pressure.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth_1: 20
+    teeth_2: 70
+    torque:
+      value: 30
+      unit: N*m
+    face_width:
+      value: 20
+      unit: mm
+    gear_type: internal
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 547.968817
+        unit: MPa
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4203-B1
+  title: Two equal gears at the limit
+  kind: boundary
+  source: The allowable pressure is set to the pressure; every reserve is 1.
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth_1: 30
+    teeth_2: 30
+    torque:
+      value: 200
+      unit: N*m
+    face_width:
+      value: 50
+      unit: mm
+    allowable_pressure:
+      value: 399.289563968
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4203-W1
+  title: Small pinion overloaded
+  kind: hand_calculation
+  source: 12 teeth and too much torque.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 12
+    teeth_2: 40
+    torque:
+      value: 80
+      unit: N*m
+    face_width:
+      value: 25
+      unit: mm
+    allowable_pressure:
+      value: 600
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - few_teeth
+    results:
+      contact_pressure:
+        value: 1199.71583
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4203-R1
+  title: Ring gear too small
+  kind: reject
+  source: The pinion does not fit into it.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 30
+    teeth_2: 25
+    torque:
+      value: 80
+      unit: N*m
+    face_width:
+      value: 25
+      unit: mm
+    gear_type: internal
+  expect_error: invalid_value
+- id: M-4203-R2
+  title: Centre distance too small
+  kind: reject
+  source: The base circles overlap.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    torque:
+      value: 80
+      unit: N*m
+    face_width:
+      value: 25
+      unit: mm
+    centre_distance:
+      value: 80
+      unit: mm
+  expect_error: invalid_value

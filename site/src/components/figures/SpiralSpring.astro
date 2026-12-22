@@ -1,0 +1,16 @@
+---
+/** Flat spiral spring with arbor in a drum. Slots: M, d, D, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 190, cy = 138, pts = Array.from({ length: 500 }, (_, i) => { const u = i / 499, a = u * 6 * 2 * Math.PI, r = 21 + 84 * u; return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(" L");
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="A strip wound as a flat spiral. The inner end is fixed to an arbor that is turned, the outer end to the drum.">
+  <Defs />
+  <circle cx={cx} cy={cy} r="122" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="110" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${pts} L${cx + 110} ${cy}`} fill="none" stroke="#1d6f8a" stroke-width="3.2" stroke-dasharray="none" /><circle cx={cx} cy={cy} r="19" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${cx - 9} ${cy + 9} A13 13 0 1 1 ${cx + 9} ${cy + 9}`} fill="none" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${cx} ${cy - 110} H374 M${cx} ${cy + 110} H374`} stroke-dasharray="2 4" /><line x1="368" y1={cy - 110} x2="368" y2={cy + 110} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${cx} ${cy - 19} H344 M${cx} ${cy + 19} H344`} stroke-dasharray="2 4" /><line x1="338" y1={cy - 19} x2="338" y2={cy + 19} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.D} x="376" y={cy - 40} /><Sym s={l.d} x="331" y={cy + 5} anchor="end" /></g><g class="sym load halo"><Sym s={l.M} x={cx} y={cy + 38} anchor="middle" /></g>
+</svg>
