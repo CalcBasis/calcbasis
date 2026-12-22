@@ -1,0 +1,187 @@
+calculation: mechanical/M-7104
+cases:
+- id: M-7104-V1
+  title: Load brought to speed by a motor that does not slow down
+  kind: hand_calculation
+  source: Δω = 1500 rpm = 157.0796 rad/s; t = 2·157.0796/(100 − 20) = 3.92699 s; W = 100·157.0796·3.92699/2 = 30842.5
+    J.
+  inputs:
+    clutch_torque:
+      value: 100
+      unit: N*m
+    driving_speed:
+      value: 1500
+      unit: rpm
+    driven_inertia:
+      value: 2
+      unit: kg*m**2
+    load_torque:
+      value: 20
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      slip_time:
+        value: 3.92699082
+        unit: s
+        rel_tol: 1.0e-06
+      friction_work:
+        value: 30.8425138
+        unit: kJ
+        rel_tol: 1.0e-06
+      common_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      peak_power:
+        value: 15.7079633
+        unit: kW
+        rel_tol: 1.0e-06
+      work_without_load:
+        value: 24.674011
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-7104-X1
+  title: Two masses, the driven one turning backwards at first
+  kind: cross_check
+  source: 'Both speed lines intersected as a linear system, the friction work as the energy missing in the balance
+    of both masses: t = 0.80366324 s, W = 18052.19503 J.'
+  inputs:
+    clutch_torque:
+      value: 260.0
+      unit: N*m
+    driving_speed:
+      value: 1450
+      unit: rpm
+    driven_speed:
+      value: -200
+      unit: rpm
+    driving_inertia:
+      value: 1.2
+      unit: kg*m**2
+    driven_inertia:
+      value: 3.0
+      unit: kg*m**2
+    driving_torque:
+      value: 90.0
+      unit: N*m
+    load_torque:
+      value: 40.0
+      unit: N*m
+    engagements_per_hour:
+      value: 30
+      unit: 1/h
+    friction_area:
+      value: 40000
+      unit: mm**2
+    heated_mass:
+      value: 6
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      slip_time:
+        value: 0.803663237
+        unit: s
+        rel_tol: 1.0e-06
+      common_speed:
+        value: 362.790698
+        unit: rpm
+        rel_tol: 1.0e-06
+      friction_work:
+        value: 18.052195
+        unit: kJ
+        rel_tol: 1.0e-06
+      slip_turns:
+        value: 11.0503695
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_heat:
+        value: 0.150434959
+        unit: kW
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 0.451304876
+        unit: J/mm**2
+        rel_tol: 1.0e-06
+      power_per_area:
+        value: 1.12311937
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 6.26812327
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: M-7104-B1
+  title: Only inertia, no outside torques
+  kind: boundary
+  source: With no outside torques the friction work is J_1·J_2/(J_1 + J_2)·Δω²/2, whatever the clutch torque; equal
+    masses meet at half the speed.
+  inputs:
+    clutch_torque:
+      value: 50
+      unit: N*m
+    driving_speed:
+      value: 1500
+      unit: rpm
+    driving_inertia:
+      value: 2
+      unit: kg*m**2
+    driven_inertia:
+      value: 2
+      unit: kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      friction_work:
+        value: 12.3370055
+        unit: kJ
+        rel_tol: 1.0e-06
+      work_without_load:
+        value: 12.3370055
+        unit: kJ
+        rel_tol: 1.0e-06
+      common_speed:
+        value: 750.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      slip_time:
+        value: 3.14159265
+        unit: s
+        rel_tol: 1.0e-06
+- id: M-7104-R1
+  title: Clutch weaker than the load
+  kind: reject
+  source: 40 N·m cannot move a load of 50 N·m.
+  inputs:
+    clutch_torque:
+      value: 40
+      unit: N*m
+    driving_speed:
+      value: 1500
+      unit: rpm
+    driven_inertia:
+      value: 2
+      unit: kg*m**2
+    load_torque:
+      value: 50
+      unit: N*m
+  expect_error: out_of_scope
+- id: M-7104-R2
+  title: Driven side faster
+  kind: reject
+  source: The driving side has to be the faster one.
+  inputs:
+    clutch_torque:
+      value: 40
+      unit: N*m
+    driving_speed:
+      value: 500
+      unit: rpm
+    driven_speed:
+      value: 900
+      unit: rpm
+    driven_inertia:
+      value: 2
+      unit: kg*m**2
+  expect_error: invalid_value

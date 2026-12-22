@@ -1,0 +1,27 @@
+---
+/** Centrifugal clutch seen along its axis. Slots: D (drum), rg (centre of mass), Fn, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 190, cy = 138, R = 104, N = 4, half = (33 * Math.PI) / 180;
+const pt = (r: number, a: number) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+const seg = (r1: number, r2: number, m: number, h: number) => `M${pt(r2, m - h)} A${r2} ${r2} 0 0 1 ${pt(r2, m + h)} L${pt(r1, m + h)} A${r1} ${r1} 0 0 0 ${pt(r1, m - h)} z`;
+const mids = Array.from({ length: N }, (_, i) => (i * 2 * Math.PI) / N - Math.PI / 2);
+const zig = (m: number) => { const g = m + Math.PI / 4, ux = -Math.sin(g), uy = Math.cos(g), nx = Math.cos(g), ny = Math.sin(g), r = 62; const w = 2 * r * Math.sin(Math.PI / 4 - half) - 2; return Array.from({ length: 9 }, (_, i) => { const s = (i / 8 - 0.5) * w, o = i === 0 || i === 8 ? 0 : i % 2 ? 5 : -5; return `${i ? 'L' : 'M'}${(cx + nx * (r + o) + ux * s).toFixed(1)} ${(cy + ny * (r + o) + uy * s).toFixed(1)}`; }).join(' '); };
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="Centrifugal clutch: shoes held by springs are thrown outwards against the drum.">
+  <Defs />
+  <path d={`M${cx - R - 13} ${cy} a${R + 13} ${R + 13} 0 1 0 ${2 * R + 26} 0 a${R + 13} ${R + 13} 0 1 0 ${-2 * R - 26} 0 M${cx - R} ${cy} a${R} ${R} 0 1 1 ${2 * R} 0 a${R} ${R} 0 1 1 ${-2 * R} 0`} fill="url(#hatch)" fill-rule="evenodd" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5">{mids.map((m) => <g><path d={seg(46, R - 8, m, half)} fill="#eef2f3" /><path d={seg(R - 8, R, m, half)} fill="#e7b9a4" /></g>)}<circle cx={cx} cy={cy} r="24" fill="#dfe6e8" />
+    {mids.map((m) => <line x1={cx + 24 * Math.cos(m)} y1={cy + 24 * Math.sin(m)} x2={cx + 52 * Math.cos(m)} y2={cy + 52 * Math.sin(m)} stroke-width="9" />)}</g>
+  <g fill="none" stroke="#14232b" stroke-width="1.4">{mids.map((m) => <path d={zig(m)} />)}</g>
+  <circle cx={cx} cy={cy - 70} r="4" fill="#14232b" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx - 9} y1={cy} x2={cx + 9} y2={cy} /><line x1={cx} y1={cy - 9} x2={cx} y2={cy + 9} />
+    <line x1={cx} y1={cy - 70} x2="42" y2={cy - 70} /><line x1={cx - 24} y1={cy} x2="42" y2={cy} stroke-dasharray="4 3" /><line x1="48" y1={cy} x2="48" y2={cy - 70} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - R} x2="352" y2={cy - R} /><line x1={cx} y1={cy + R} x2="352" y2={cy + R} /><line x1="346" y1={cy - R} x2="346" y2={cy + R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${pt(R + 24, -2.55)} A${R + 24} ${R + 24} 0 0 1 ${pt(R + 24, -2.05)}`} stroke-width="1.6" marker-end="url(#ah)" /></g>
+  <line x1={cx + 60} y1={cy} x2={cx + R + 34} y2={cy} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.rg} x="40" y={cy - 30} anchor="end" /><Sym s={l.D} x="353" y={cy + 50} /><Sym s={l.n} x={cx - 100} y={cy - 98} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Fn} x={cx + R + 20} y={cy - 9} /></g>
+</svg>

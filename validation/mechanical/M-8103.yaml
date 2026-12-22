@@ -1,0 +1,267 @@
+calculation: mechanical/M-8103
+cases:
+- id: M-8103-X1
+  title: Crank rocker speeding up
+  kind: cross_check
+  source: Loop equations solved by Newton iteration at seven times and differentiated numerically.
+  inputs:
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 250
+      unit: mm
+    output_length:
+      value: 300
+      unit: mm
+    frame_length:
+      value: 300
+      unit: mm
+    crank_angle:
+      value: 60
+      unit: deg
+    speed:
+      value: 120
+      unit: rpm
+    crank_acceleration:
+      value: 50
+      unit: rad/s**2
+    point_distance:
+      value: 150
+      unit: mm
+    point_angle:
+      value: 30
+      unit: deg
+    output_torque:
+      value: 80
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      coupler_speed:
+        value: -4.52758399
+        unit: rad/s
+        rel_tol: 1.0e-05
+      output_speed:
+        value: 0.684703729
+        unit: rad/s
+        rel_tol: 1.0e-05
+      coupler_acceleration:
+        value: 44.6428756
+        unit: rad/s**2
+        rel_tol: 0.0001
+      output_acceleration:
+        value: 85.3065617
+        unit: rad/s**2
+        rel_tol: 0.0001
+      point_velocity:
+        value: 0.677873883
+        unit: m/s
+        rel_tol: 1.0e-05
+      point_acceleration:
+        value: 23.4261537
+        unit: m/s**2
+        rel_tol: 0.0001
+      speed_ratio:
+        value: 0.0544869915
+        unit: '1'
+        rel_tol: 1.0e-05
+      crank_torque:
+        value: 4.35895932
+        unit: N*m
+        rel_tol: 1.0e-05
+- id: M-8103-X2
+  title: Crossed assembly at constant speed
+  kind: cross_check
+  source: The same numerical derivative for the crossed root.
+  inputs:
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 250
+      unit: mm
+    output_length:
+      value: 300
+      unit: mm
+    frame_length:
+      value: 300
+      unit: mm
+    crank_angle:
+      value: 200
+      unit: deg
+    speed:
+      value: 300
+      unit: rpm
+    assembly: crossed
+  expect:
+    results:
+      coupler_speed:
+        value: 5.1445279
+        unit: rad/s
+        rel_tol: 1.0e-05
+      output_speed:
+        value: 9.4439195
+        unit: rad/s
+        rel_tol: 1.0e-05
+      coupler_acceleration:
+        value: -252.584204
+        unit: rad/s**2
+        rel_tol: 0.0001
+      output_acceleration:
+        value: 118.037349
+        unit: rad/s**2
+        rel_tol: 0.0001
+- id: M-8103-V1
+  title: Parallel crank
+  kind: hand_calculation
+  source: 'The coupler only shifts: ω_2 = 0, ω_3 = ω_1 = 6.28319 rad/s, v_B = 0.628319 m/s; any point has a = r·ω².'
+  inputs:
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 200
+      unit: mm
+    output_length:
+      value: 100
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 50
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+    point_distance:
+      value: 77
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      coupler_speed:
+        value: 0.0
+        unit: rad/s
+        abs_tol: 1.0e-09
+      output_speed:
+        value: 6.28318531
+        unit: rad/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_acceleration:
+        value: 0.0
+        unit: rad/s**2
+        abs_tol: 1.0e-09
+      pin_velocity:
+        value: 0.628318531
+        unit: m/s
+        rel_tol: 1.0e-06
+      point_velocity:
+        value: 0.628318531
+        unit: m/s
+        rel_tol: 1.0e-06
+      point_acceleration:
+        value: 3.94784176
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-8103-B1
+  title: Standstill
+  kind: boundary
+  source: 'No speed: only the angular acceleration is passed on, with the speed ratio 1 of a parallel crank.'
+  inputs:
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 200
+      unit: mm
+    output_length:
+      value: 100
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 50
+      unit: deg
+    speed:
+      value: 0
+      unit: rpm
+    crank_acceleration:
+      value: 10
+      unit: rad/s**2
+  expect:
+    no_warnings: true
+    results:
+      output_speed:
+        value: 0.0
+        unit: rad/s
+        abs_tol: 1.0e-09
+      output_acceleration:
+        value: 10.0
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      coupler_acceleration:
+        value: 0.0
+        unit: rad/s**2
+        abs_tol: 1.0e-09
+- id: M-8103-B2
+  title: Close to the smallest transmission angle
+  kind: boundary
+  source: Near 0° the transmission angle is about 41°; with a longer crank it falls below 40°.
+  inputs:
+    crank_length:
+      value: 120
+      unit: mm
+    coupler_length:
+      value: 250
+      unit: mm
+    output_length:
+      value: 300
+      unit: mm
+    frame_length:
+      value: 300
+      unit: mm
+    crank_angle:
+      value: 0.5
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    warnings:
+    - small_transmission_angle
+    results:
+      pin_velocity:
+        value: 1.25545402
+        unit: m/s
+        rel_tol: 0.0001
+- id: M-8103-R1
+  title: Parallel crank stretched
+  kind: reject
+  source: At 0° all bars lie in one line and the speeds are not determined.
+  inputs:
+    crank_length:
+      value: 100
+      unit: mm
+    coupler_length:
+      value: 200
+      unit: mm
+    output_length:
+      value: 100
+      unit: mm
+    frame_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 0
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect_error: invalid_value

@@ -1,0 +1,19 @@
+---
+/** Speed of a move over time. Slots: v, t1, t2, t3, t, s1, s2, s3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 62, y0 = 178, a = 156, b = 288, e = 372, top = 58;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Speed over time: speeding up, constant speed, slowing down. The area is the distance.">
+  <Defs />
+  <path d={`M${x0} ${y0} L${a} ${top} H${b} L${e} ${y0} z`} fill="#eef2f3" /><path d={`M${x0} ${y0} L${a} ${top} V${y0} z`} fill="#e7b9a4" opacity="0.55" /><path d={`M${b} ${y0} V${top} L${e} ${y0} z`} fill="#e7b9a4" opacity="0.55" />
+  <g fill="none" stroke="#14232b" stroke-width="1.3"><line x1={x0} y1={y0} x2="418" y2={y0} marker-end="url(#ah)" /><line x1={x0} y1={y0} x2={x0} y2="22" marker-end="url(#ah)" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={x0} y1={top} x2={a} y2={top} stroke-dasharray="4 3" /><line x1={a} y1={top} x2={a} y2={y0 + 30} stroke-dasharray="4 3" /><line x1={b} y1={top} x2={b} y2={y0 + 30} stroke-dasharray="4 3" /><line x1={x0} y1={y0} x2={x0} y2={y0 + 60} /><line x1={e} y1={y0} x2={e} y2={y0 + 60} />
+    {[[x0, a, 24], [a, b, 24], [b, e, 24], [x0, e, 54]].map(([p, q, d]) => <line x1={p} y1={y0 + d} x2={q} y2={y0 + d} marker-start="url(#ah)" marker-end="url(#ah)" />)}</g>
+  <path d={`M${x0} ${y0} C ${x0 + 26} ${y0} ${a - 26} ${top} ${a} ${top} H${b} C ${b + 24} ${top} ${e - 24} ${y0} ${e} ${y0}`} fill="none" stroke="#1f5f7a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d={`M${x0} ${y0} L${a} ${top} H${b} L${e} ${y0}`} fill="none" stroke="#b93a0a" stroke-width="2.6" stroke-linejoin="round" />
+  <g class="sym halo"><Sym s={l.v} x={x0 - 9} y={top + 5} anchor="end" /><Sym s={l.t1} x={(x0 + a) / 2} y={y0 + 17} anchor="middle" /><Sym s={l.t2} x={(a + b) / 2} y={y0 + 17} anchor="middle" /><Sym s={l.t3} x={(b + e) / 2} y={y0 + 17} anchor="middle" /><Sym s={l.t} x={(x0 + e) / 2} y={y0 + 47} anchor="middle" />
+    <Sym s={l.s1} x={a - 24} y={y0 - 22} anchor="middle" /><Sym s={l.s2} x={(a + b) / 2} y={y0 - 54} anchor="middle" /><Sym s={l.s3} x={b + 24} y={y0 - 22} anchor="middle" /></g>
+</svg>

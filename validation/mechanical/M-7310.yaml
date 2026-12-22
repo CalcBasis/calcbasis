@@ -1,0 +1,178 @@
+calculation: mechanical/M-7310
+cases:
+- id: M-7310-X1
+  title: Rim on a web
+  kind: cross_check
+  source: 'Centrifugal force of half the ring integrated and held by two sections: 15.4240006 MPa.'
+  inputs:
+    outer_diameter:
+      value: 1000
+      unit: mm
+    inner_diameter:
+      value: 880
+      unit: mm
+    width:
+      value: 120
+      unit: mm
+    speed:
+      value: 900
+      unit: rpm
+    allowable_stress:
+      value: 60
+      unit: MPa
+    tensile_strength:
+      value: 450
+      unit: MPa
+    hub_share: 0.1
+  expect:
+    no_warnings: true
+    results:
+      hoop_stress:
+        value: 15.4240006
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 15.4240006
+        unit: MPa
+        rel_tol: 1.0e-06
+      rim_mass:
+        value: 166.909048
+        unit: kg
+        rel_tol: 1.0e-06
+      rim_inertia:
+        value: 37.0204268
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 180.861599
+        unit: kJ
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 1775.08689
+        unit: rpm
+        rel_tol: 1.0e-06
+      bursting_speed:
+        value: 4861.27567
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7310-X2
+  title: Cast iron rim with six arms
+  kind: cross_check
+  source: 'End moment of the clamped rim section from the influence line x·(L − x)²/L²: 43.0906648 MPa of bending
+    on top of 6.552786 MPa.'
+  inputs:
+    outer_diameter:
+      value: 2000
+      unit: mm
+    inner_diameter:
+      value: 1840
+      unit: mm
+    width:
+      value: 200
+      unit: mm
+    speed:
+      value: 300
+      unit: rpm
+    density:
+      value: 7200
+      unit: kg/m**3
+    arms: 6
+  expect:
+    no_warnings: true
+    results:
+      hoop_stress:
+        value: 6.55278567
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 43.0906648
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 49.6434505
+        unit: MPa
+        rel_tol: 1.0e-06
+      rim_speed:
+        value: 31.4159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-7310-B1
+  title: At the allowable speed
+  kind: boundary
+  source: At 1775.086894 rpm the rim of case X1 reaches 60 MPa.
+  inputs:
+    outer_diameter:
+      value: 1000
+      unit: mm
+    inner_diameter:
+      value: 880
+      unit: mm
+    width:
+      value: 120
+      unit: mm
+    speed:
+      value: 1775.08689419
+      unit: rpm
+    allowable_stress:
+      value: 60
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 1775.08689
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7310-W1
+  title: Thick rim close to bursting
+  kind: boundary
+  source: At 3000 rpm the mean stress is 126.54478 MPa; 60 % of 400 MPa are reached at 1.3772 times this speed.
+  inputs:
+    outer_diameter:
+      value: 1000
+      unit: mm
+    inner_diameter:
+      value: 600
+      unit: mm
+    width:
+      value: 120
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    tensile_strength:
+      value: 400
+      unit: MPa
+    joint_efficiency: 0.6
+  expect:
+    warnings:
+    - thick_rim
+    - near_bursting
+    results:
+      burst_ratio:
+        value: 1.37715717
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7310-R1
+  title: Two arms
+  kind: reject
+  source: A rim on two arms is not a flywheel that this model covers.
+  inputs:
+    outer_diameter:
+      value: 1000
+      unit: mm
+    inner_diameter:
+      value: 880
+      unit: mm
+    width:
+      value: 120
+      unit: mm
+    speed:
+      value: 900
+      unit: rpm
+    arms: 2
+  expect_error: invalid_value

@@ -1,0 +1,299 @@
+calculation: mechanical/M-7003
+cases:
+- id: M-7003-V1
+  title: Sleeve with one cross pin in each end
+  kind: hand_calculation
+  source: Torsion with the polar moment of the ring; shear on two sections at d/2; pin pressure in the shaft from
+    ∫p(x)·x·dx with p rising linearly.
+  inputs:
+    type: pins
+    torque:
+      value: 250
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    sleeve_diameter:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      sleeve_stress:
+        value: 7.34561276
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_stress:
+        value: 19.8943679
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_shear:
+        value: 79.5774715
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 93.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      sleeve_pressure:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7003-V2
+  title: Two pins in each end
+  kind: hand_calculation
+  source: Each pin carries half of the torque.
+  inputs:
+    type: pins
+    torque:
+      value: 250
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    sleeve_diameter:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 10
+      unit: mm
+    pins: 2
+  expect:
+    no_warnings: true
+    results:
+      pin_shear:
+        value: 39.7887358
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7003-V3
+  title: Split coupling with stiff halves
+  kind: hand_calculation
+  source: '120 kN press on two lines: friction 2·0.15·120 kN at the radius of 25 mm = 900 N·m.'
+  inputs:
+    type: clamp
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    sleeve_diameter:
+      value: 110
+      unit: mm
+    bolts: 4
+    bolt_preload:
+      value: 30
+      unit: kN
+    friction: 0.15
+  expect:
+    no_warnings: true
+    results:
+      clamp_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 900.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_preload:
+        value: 13.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-7003-V4
+  title: Split coupling with a cosine pressure
+  kind: hand_calculation
+  source: Pressure p_0·cos θ on each half scaled to the clamp force, friction integrated around the shaft.
+  inputs:
+    type: clamp
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    sleeve_diameter:
+      value: 110
+      unit: mm
+    bolts: 4
+    bolt_preload:
+      value: 30
+      unit: kN
+    friction: 0.15
+    contact: cosine
+    grip_length:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      friction_torque:
+        value: 1145.91559
+        unit: N*m
+        rel_tol: 1.0e-06
+      clamp_pressure:
+        value: 50.9295818
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7003-V5
+  title: Split coupling that wraps the shaft
+  kind: hand_calculation
+  source: Even pressure F/(d·l) = 40 MPa on the full circumference.
+  inputs:
+    type: clamp
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    sleeve_diameter:
+      value: 110
+      unit: mm
+    bolts: 4
+    bolt_preload:
+      value: 30
+      unit: kN
+    friction: 0.15
+    contact: uniform
+    grip_length:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clamp_pressure:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 1413.71669
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7003-B1
+  title: Just before slipping
+  kind: boundary
+  source: 900 N·m equal the friction torque.
+  inputs:
+    type: clamp
+    torque:
+      value: 900
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    sleeve_diameter:
+      value: 110
+      unit: mm
+    bolts: 4
+    bolt_preload:
+      value: 30
+      unit: kN
+    friction: 0.15
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_preload:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-7003-W1
+  title: Shaft slips
+  kind: hand_calculation
+  source: 1200 N·m against 900 N·m.
+  inputs:
+    type: clamp
+    torque:
+      value: 1200
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    sleeve_diameter:
+      value: 110
+      unit: mm
+    bolts: 4
+    bolt_preload:
+      value: 30
+      unit: kN
+    friction: 0.15
+  expect:
+    warnings:
+    - slips
+    results:
+      safety_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7003-W2
+  title: Thick pin
+  kind: hand_calculation
+  source: 14 mm in a 40 mm shaft.
+  inputs:
+    type: pins
+    torque:
+      value: 250
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    sleeve_diameter:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 14
+      unit: mm
+  expect:
+    warnings:
+    - thick_pin
+    results:
+      pin_shear:
+        value: 40.6007508
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7003-R1
+  title: Pin diameter missing
+  kind: reject
+  source: Type pins needs the pin.
+  inputs:
+    type: pins
+    torque:
+      value: 250
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    sleeve_diameter:
+      value: 60
+      unit: mm
+  expect_error: missing_input
+- id: M-7003-R2
+  title: Sleeve smaller than the shaft
+  kind: reject
+  source: The sleeve does not fit.
+  inputs:
+    type: pins
+    torque:
+      value: 250
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    sleeve_diameter:
+      value: 35
+      unit: mm
+    pin_diameter:
+      value: 10
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,206 @@
+calculation: mechanical/M-7307
+cases:
+- id: M-7307-V1
+  title: Hoist with a two-part rope
+  kind: hand_calculation
+  source: 2000 kg weigh 19613.3 N; at 0.2 m/s and 85 % the motor gives 4.61489 kW; the drum of 300 mm pulls 9806.65
+    N at 0.4 m/s.
+  inputs:
+    mass:
+      value: 2000
+      unit: kg
+    speed:
+      value: 0.2
+      unit: m/s
+    efficiency: 0.85
+    rope_falls: 2
+    drum_diameter:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 19613.3
+        unit: N
+        rel_tol: 1.0e-06
+      steady_power:
+        value: 4.61489412
+        unit: kW
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 9806.65
+        unit: N
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 1470.9975
+        unit: N*m
+        rel_tol: 1.0e-06
+      drum_speed:
+        value: 25.4647909
+        unit: rpm
+        rel_tol: 1.0e-06
+      holding_torque:
+        value: 1470.9975
+        unit: N*m
+        rel_tol: 1.0e-06
+      lowering_power:
+        value: -3.334261
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7307-X1
+  title: Conveying up a slope
+  kind: cross_check
+  source: 'Weight split into two directions as a vector: 4841.06921 N going up, -295.43695 N going down (negative:
+    the load has to be pushed down).'
+  inputs:
+    mass:
+      value: 750
+      unit: kg
+    speed:
+      value: 0.6
+      unit: m/s
+    slope_angle:
+      value: 18
+      unit: deg
+    friction_coefficient: 0.35
+    extra_resistance:
+      value: 120
+      unit: N
+    acceleration:
+      value: 0.5
+      unit: m/s**2
+    efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 4841.06921
+        unit: N
+        rel_tol: 1.0e-06
+      starting_force:
+        value: 5216.06921
+        unit: N
+        rel_tol: 1.0e-06
+      steady_power:
+        value: 3.22737947
+        unit: kW
+        rel_tol: 1.0e-06
+      peak_power:
+        value: 3.47737947
+        unit: kW
+        rel_tol: 1.0e-06
+      lowering_force:
+        value: -295.436945
+        unit: N
+        rel_tol: 1.0e-06
+      lowering_power:
+        value: 0.196957964
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7307-V2
+  title: Lift with counterweight
+  kind: hand_calculation
+  source: (1500 − 1100)·9.80665 + 300 = 4222.66 N; starting with 0.8 m/s² moves 2600 kg and adds 2080 N.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    counterweight:
+      value: 1100
+      unit: kg
+    speed:
+      value: 1
+      unit: m/s
+    extra_resistance:
+      value: 300
+      unit: N
+    acceleration:
+      value: 0.8
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 4222.66
+        unit: N
+        rel_tol: 1.0e-06
+      starting_force:
+        value: 6302.66
+        unit: N
+        rel_tol: 1.0e-06
+      lowering_force:
+        value: 3622.66
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-7307-B1
+  title: Level way
+  kind: boundary
+  source: 'On a level way only friction is left: 0.02·1000·9.80665 = 196.133 N in both directions.'
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    speed:
+      value: 1
+      unit: m/s
+    slope_angle:
+      value: 0
+      unit: deg
+    friction_coefficient: 0.02
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 196.133
+        unit: N
+        rel_tol: 1.0e-06
+      lowering_force:
+        value: -196.133
+        unit: N
+        rel_tol: 1.0e-06
+      steady_power:
+        value: 0.196133
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7307-W1
+  title: Load that runs back
+  kind: boundary
+  source: 'tan 30° = 0.577 is above μ = 0.3, so the load does not stay: 1000·g·(0.5 − 0.3·0.866025) pull it down.'
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    speed:
+      value: 1
+      unit: m/s
+    slope_angle:
+      value: 30
+      unit: deg
+    friction_coefficient: 0.3
+  expect:
+    warnings:
+    - runs_back
+    results:
+      lowering_force:
+        value: 2355.48259
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-7307-R1
+  title: Counterweight on a slope
+  kind: reject
+  source: A counterweight is only used for lifting.
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    speed:
+      value: 1
+      unit: m/s
+    slope_angle:
+      value: 30
+      unit: deg
+    counterweight:
+      value: 100
+      unit: kg
+  expect_error: conflicting_inputs

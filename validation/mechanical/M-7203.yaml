@@ -1,0 +1,206 @@
+calculation: mechanical/M-7203
+cases:
+- id: M-7203-X1
+  title: Simple band brake
+  kind: cross_check
+  source: 'Belt friction dF/dθ = μ·F integrated step by step: F_1/F_2 = 3.24818781. The lever gives F_2 = 300·600/100
+    = 1800 N.'
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    wrap_angle:
+      value: 270
+      unit: deg
+    friction_coefficient: 0.25
+    lever_length:
+      value: 600
+      unit: mm
+    slack_arm:
+      value: 100
+      unit: mm
+    lever_force:
+      value: 300
+      unit: N
+    band_width:
+      value: 60
+      unit: mm
+    band_thickness:
+      value: 3
+      unit: mm
+    allowable_pressure:
+      value: 0.6
+      unit: MPa
+  expect:
+    results:
+      tension_ratio:
+        value: 3.24818781
+        unit: '1'
+        rel_tol: 1.0e-06
+      slack_side_tension:
+        value: 1800.0
+        unit: N
+        rel_tol: 1.0e-06
+      tight_side_tension:
+        value: 5846.73806
+        unit: N
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 809.347613
+        unit: N*m
+        rel_tol: 1.0e-06
+      reverse_torque:
+        value: 249.16897
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.487228172
+        unit: MPa
+        rel_tol: 1.0e-06
+      band_stress:
+        value: 32.4818781
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_force:
+        value: 6117.54412
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-7203-X2
+  title: Differential brake, needed force
+  kind: cross_check
+  source: For 250 N·m F_2 = 556.00337 N; the lever with arms of 100 mm and 20 mm needs 32.467116 N.
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    wrap_angle:
+      value: 270
+      unit: deg
+    friction_coefficient: 0.25
+    lever_length:
+      value: 600
+      unit: mm
+    slack_arm:
+      value: 100
+      unit: mm
+    tight_arm:
+      value: 20
+      unit: mm
+    required_torque:
+      value: 250
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      force_on_lever:
+        value: 32.4671159
+        unit: N
+        rel_tol: 1.0e-06
+      slack_side_tension:
+        value: 556.00337
+        unit: N
+        rel_tol: 1.0e-06
+      reverse_torque:
+        value: 28.7353059
+        unit: N*m
+        rel_tol: 1.0e-06
+      grabbing_friction:
+        value: 0.341533332
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7203-X3
+  title: Same torque in both directions
+  kind: cross_check
+  source: With a_1 = −a_2 both ends pull against the lever force, so both directions brake alike.
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    wrap_angle:
+      value: 270
+      unit: deg
+    friction_coefficient: 0.25
+    lever_length:
+      value: 600
+      unit: mm
+    slack_arm:
+      value: 100
+      unit: mm
+    tight_arm:
+      value: -100
+      unit: mm
+    lever_force:
+      value: 300
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      brake_torque:
+        value: 190.515968
+        unit: N*m
+        rel_tol: 1.0e-06
+      reverse_torque:
+        value: 190.515968
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7203-B1
+  title: Half turn
+  kind: boundary
+  source: 'At 180° both ends pull the same way, so the shaft carries their sum: with μ = ln 2/π the ratio is 2.'
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    wrap_angle:
+      value: 180
+      unit: deg
+    friction_coefficient: 0.2206356001526516
+    lever_length:
+      value: 600
+      unit: mm
+    slack_arm:
+      value: 100
+      unit: mm
+    lever_force:
+      value: 100
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      tension_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_force:
+        value: 1800.0
+        unit: N
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 120.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7203-R1
+  title: Brake that grabs
+  kind: reject
+  source: '3.248·40 mm is more than 100 mm: the band pulls itself tight.'
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    wrap_angle:
+      value: 270
+      unit: deg
+    friction_coefficient: 0.25
+    lever_length:
+      value: 600
+      unit: mm
+    slack_arm:
+      value: 100
+      unit: mm
+    tight_arm:
+      value: 40
+      unit: mm
+    lever_force:
+      value: 300
+      unit: N
+  expect_error: out_of_scope

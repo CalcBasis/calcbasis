@@ -1,0 +1,190 @@
+calculation: mechanical/M-8011
+cases:
+- id: M-8011-X1
+  title: Eccentric with roller
+  kind: cross_check
+  source: Height of the roller centre from the fixed distance of both centres, differentiated numerically with seven
+    points.
+  inputs:
+    eccentricity:
+      value: 10
+      unit: mm
+    disc_diameter:
+      value: 80
+      unit: mm
+    position:
+      value: 70
+      unit: deg
+    speed:
+      value: 300
+      unit: rpm
+    roller_diameter:
+      value: 30
+      unit: mm
+    follower_force:
+      value: 250
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 5.77110578
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.276581218
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 4.76435775
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 0.319315013
+        unit: m/s
+        rel_tol: 1.0e-06
+      bottom_acceleration:
+        value: 8.07513088
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      top_acceleration:
+        value: -11.6640779
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 9.83742982
+        unit: deg
+        rel_tol: 1.0e-06
+      torque:
+        value: 2.2009634
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-8011-V1
+  title: Flat face
+  kind: hand_calculation
+  source: 'Pure sine: s = 10·(1 − cos 60°) = 5 mm, v = 10·10π·sin 60° = 272.070 mm/s.'
+  inputs:
+    eccentricity:
+      value: 10
+      unit: mm
+    disc_diameter:
+      value: 60
+      unit: mm
+    position:
+      value: 60
+      unit: deg
+    speed:
+      value: 300
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.272069905
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 4.9348022
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      lift:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 0.314159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-8011-B1
+  title: Top position
+  kind: boundary
+  source: At 180° the follower is at the full lift of 2·e and stands still.
+  inputs:
+    eccentricity:
+      value: 10
+      unit: mm
+    disc_diameter:
+      value: 80
+      unit: mm
+    position:
+      value: 180
+      unit: deg
+    speed:
+      value: 300
+      unit: rpm
+    roller_diameter:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      pressure_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      acceleration:
+        value: -11.6640779
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-8011-W1
+  title: Large eccentricity
+  kind: boundary
+  source: '25 mm on a disc of 40 mm with a roller of 20 mm: sin α = 25/30.'
+  inputs:
+    eccentricity:
+      value: 25
+      unit: mm
+    disc_diameter:
+      value: 40
+      unit: mm
+    position:
+      value: 90
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+    roller_diameter:
+      value: 20
+      unit: mm
+  expect:
+    warnings:
+    - steep_cam
+    - shaft_outside
+    results:
+      largest_pressure_angle:
+        value: 56.4426902
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8011-R1
+  title: Roller that does not go around
+  kind: reject
+  source: With e = 40 and L = 30 mm the roller cannot pass.
+  inputs:
+    eccentricity:
+      value: 40
+      unit: mm
+    disc_diameter:
+      value: 40
+      unit: mm
+    position:
+      value: 90
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+    roller_diameter:
+      value: 20
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,20 @@
+---
+/** Forces between cam and roller. Slots: N, F, Fq, al, rc, Dr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 236, cy = 92, r = 46, a = Math.PI * 24 / 180, R = 150; const kx = cx + r * Math.sin(a), ky = cy + r * Math.cos(a), ox = kx + R * Math.sin(a), oy = ky + R * Math.cos(a); const p = (q: number) => [ox + R * Math.sin(q), oy - R * Math.cos(q)]; const [ax, ay] = p(-1.15), [bx, by] = p(0.42), L = 104; const tx = cx - L * Math.sin(a), ty = cy - L * Math.cos(a);
+---
+<svg class="fig" viewBox="0 -24 440 286" role="img" aria-label="Roller on a cam. The force square to the surface splits into one along the follower and one across it.">
+  <Defs />
+  <path d={`M${ax} ${ay} A${R} ${R} 0 0 1 ${bx} ${by} V250 H${ax} z`} fill="#eef2f3" /><path d={`M${ax} ${ay} A${R} ${R} 0 0 1 ${bx} ${by}`} fill="none" stroke="#14232b" stroke-width="1.8" />
+  <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="4" fill="#14232b" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={cy + r + 14} x2={cx} y2="-18" stroke-dasharray="12 4 2 4" /><line x1={kx + 40 * Math.sin(a)} y1={ky + 40 * Math.cos(a)} x2={kx} y2={ky} marker-end="url(#ah)" /><line x1={kx + 40 * Math.sin(a)} y1={ky + 40 * Math.cos(a)} x2={ox - 20 * Math.sin(a)} y2={Math.min(oy, 250)} stroke="none" />
+    <line x1={cx + 33} y1={cy - 33} x2={cx - 33} y2={cy + 33} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={cx + 33} y1={cy - 33} x2={cx + 62} y2={cy - 62} />
+    <path d={`M${cx} ${cy - 66} A66 66 0 0 0 ${cx - 66 * Math.sin(a)} ${cy - 66 * Math.cos(a)}`} />
+    <line x1={tx} y1={ty} x2={cx} y2={ty} stroke-dasharray="4 3" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={cx} y1={cy} x2={tx} y2={ty} marker-end="url(#af)" /></g>
+  <g stroke="#1f5f7a" stroke-width="2"><line x1={cx} y1={cy} x2={cx} y2={ty + 2} marker-end="url(#ah)" /><line x1={cx} y1={cy} x2={tx} y2={cy} marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.F} x={cx + 8} y={ty + 14} /><Sym s={l.Fq} x={tx - 6} y={cy + 5} anchor="end" /><Sym s={l.al} x={cx - 13} y={cy - 74} anchor="middle" /><Sym s={l.Dr} x={cx + 66} y={cy - 62} /><Sym s={l.rc} x={kx + 26} y={ky + 34} /></g><g class="sym load halo"><Sym s={l.N} x={tx - 8} y={ty + 8} anchor="end" /></g>
+</svg>

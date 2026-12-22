@@ -1,0 +1,225 @@
+calculation: mechanical/M-8107
+cases:
+- id: M-8107-X1
+  title: Six slots with load
+  kind: cross_check
+  source: Wheel angle from the pin position, differentiated numerically; peaks by golden section.
+  inputs:
+    slots: 6
+    centre_distance:
+      value: 120
+      unit: mm
+    speed:
+      value: 90
+      unit: rpm
+    position:
+      value: -20
+      unit: deg
+    inertia:
+      value: 0.05
+      unit: kg*m**2
+    friction_torque:
+      value: 3
+      unit: N*m
+    pin_diameter:
+      value: 12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crank_radius:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wheel_radius:
+        value: 103.923048
+        unit: mm
+        rel_tol: 1.0e-06
+      slot_depth:
+        value: 49.9230485
+        unit: mm
+        rel_tol: 1.0e-06
+      indexing_crank_angle:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-06
+      indexing_time:
+        value: 0.222222222
+        unit: s
+        rel_tol: 1.0e-06
+      dwell_time:
+        value: 0.444444444
+        unit: s
+        rel_tol: 1.0e-06
+      motion_share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 119.883474
+        unit: rad/s**2
+        rel_tol: 1.0e-05
+      peak_angle:
+        value: 22.9032904
+        unit: deg
+        rel_tol: 0.001
+      start_acceleration:
+        value: 51.2839688
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 9.42477796
+        unit: rad/s
+        rel_tol: 1.0e-06
+      wheel_angle:
+        value: -17.8779871
+        unit: deg
+        rel_tol: 1.0e-06
+      wheel_speed:
+        value: 6.67725874
+        unit: rad/s
+        rel_tol: 1.0e-05
+      wheel_acceleration:
+        value: 118.315325
+        unit: rad/s**2
+        rel_tol: 0.0001
+      largest_wheel_torque:
+        value: 8.9941737
+        unit: N*m
+        rel_tol: 1.0e-05
+      pin_force:
+        value: 133.640768
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-8107-V1
+  title: Four slots
+  kind: hand_calculation
+  source: 'λ = 1/√2: r = R = 70.7107 mm, 90° of the crank, ω_max = ω·λ/(1 − λ) = 2.41421·ω, ε_0 = ω².'
+  inputs:
+    slots: 4
+    centre_distance:
+      value: 100
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      crank_radius:
+        value: 70.7106781
+        unit: mm
+        rel_tol: 1.0e-06
+      wheel_radius:
+        value: 70.7106781
+        unit: mm
+        rel_tol: 1.0e-06
+      indexing_crank_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      indexing_time:
+        value: 0.25
+        unit: s
+        rel_tol: 1.0e-06
+      dwell_time:
+        value: 0.75
+        unit: s
+        rel_tol: 1.0e-06
+      largest_speed:
+        value: 15.1689512
+        unit: rad/s
+        rel_tol: 1.0e-06
+      start_acceleration:
+        value: 39.4784176
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-8107-B1
+  title: Pin leaves the slot
+  kind: boundary
+  source: At half the indexing angle the wheel has turned half a step, 45°, and stands still.
+  inputs:
+    slots: 4
+    centre_distance:
+      value: 100
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    position:
+      value: 45
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      wheel_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      wheel_speed:
+        value: 0.0
+        unit: rad/s
+        abs_tol: 1.0e-09
+      wheel_acceleration:
+        value: -39.4784176
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-8107-W1
+  title: Three slots with five pins
+  kind: boundary
+  source: '3 slots: 60° per step; with 5 pins the wheel moves 5/6 of the time.'
+  inputs:
+    slots: 3
+    centre_distance:
+      value: 100
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    pins: 5
+  expect:
+    warnings:
+    - three_slots
+    results:
+      motion_share:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      dwell_time:
+        value: 0.0333333333
+        unit: s
+        rel_tol: 1.0e-06
+      indexing_crank_angle:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8107-R1
+  title: Too many pins
+  kind: reject
+  source: With 6 slots only 2 pins fit; 3 would leave no dwell.
+  inputs:
+    slots: 6
+    centre_distance:
+      value: 100
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    pins: 3
+  expect_error: invalid_value
+- id: M-8107-R2
+  title: Position during the dwell
+  kind: reject
+  source: At 100° the pin is not in a slot.
+  inputs:
+    slots: 4
+    centre_distance:
+      value: 100
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    position:
+      value: 100
+      unit: deg
+  expect_error: invalid_value

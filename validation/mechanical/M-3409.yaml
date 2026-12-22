@@ -1,0 +1,285 @@
+calculation: mechanical/M-3409
+cases:
+- id: M-3409-V1
+  title: Bronze bush in a steel hub
+  kind: hand_calculation
+  source: Stresses A ± B/r² of both rings from a linear system of four conditions; displacement at the bore from
+    its hoop strain.
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 70
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+    shaft_diameter:
+      value: 29.95
+      unit: mm
+    bush_yield:
+      value: 180
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      joint_pressure:
+        value: 22.6628556
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_shrink:
+        value: 32.8126639
+        unit: um
+        rel_tol: 1.0e-06
+      bore_after:
+        value: 29.9671873
+        unit: mm
+        rel_tol: 1.0e-06
+      shrink_ratio:
+        value: 0.820316598
+        unit: '1'
+        rel_tol: 1.0e-06
+      running_clearance:
+        value: 17.1873361
+        unit: um
+        rel_tol: 1.0e-06
+      bush_stress:
+        value: 120.313101
+        unit: MPa
+        rel_tol: 1.0e-06
+      housing_stress:
+        value: 41.6010289
+        unit: MPa
+        rel_tol: 1.0e-06
+      bush_utilization:
+        value: 0.668406117
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3409-V2
+  title: Bronze bush in an aluminium housing, warm
+  kind: hand_calculation
+  source: '60 K warmer: the interference falls by (23 − 18)·10⁻⁶·60·38 mm; the same linear system.'
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 70
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+    housing_modulus:
+      value: 70000
+      unit: MPa
+    housing_poisson_ratio: 0.33
+    temperature_change:
+      value: 60
+      unit: delta_degC
+    bush_expansion:
+      value: 1.8e-05
+      unit: 1/K
+    housing_expansion:
+      value: 2.3e-05
+      unit: 1/K
+    shaft_expansion:
+      value: 1.15e-05
+      unit: 1/K
+    shaft_diameter:
+      value: 29.95
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      joint_pressure:
+        value: 11.2302826
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_shrink:
+        value: 16.2598878
+        unit: um
+        rel_tol: 1.0e-06
+      bore_after:
+        value: 30.0161401
+        unit: mm
+        rel_tol: 1.0e-06
+      running_clearance:
+        value: 45.4746122
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3409-B1
+  title: Steel bush in a very large steel body
+  kind: boundary
+  source: With the same steel in both parts the shrink is δ·d/D.
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 1000000.0
+      unit: mm
+    bush_modulus:
+      value: 206000
+      unit: MPa
+    bush_poisson_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      shrink_ratio:
+        value: 0.789473684
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_shrink:
+        value: 31.5789474
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3409-W1
+  title: Bush yields and grips the shaft
+  kind: hand_calculation
+  source: Three times the interference.
+  inputs:
+    interference:
+      value: 120
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 70
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+    shaft_diameter:
+      value: 29.95
+      unit: mm
+    bush_yield:
+      value: 180
+      unit: MPa
+  expect:
+    warnings:
+    - bush_yields
+    - no_clearance
+    results:
+      bush_stress:
+        value: 360.939303
+        unit: MPa
+        rel_tol: 1.0e-06
+      running_clearance:
+        value: -48.4379918
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3409-W2
+  title: Bush gets loose
+  kind: hand_calculation
+  source: '150 K in magnesium-like housing: 40 µm − 12·10⁻⁶·150·38 mm is below zero.'
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 70
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+    temperature_change:
+      value: 150
+      unit: delta_degC
+    bush_expansion:
+      value: 1.8e-05
+      unit: 1/K
+    housing_expansion:
+      value: 3.0e-05
+      unit: 1/K
+  expect:
+    warnings:
+    - loose_bush
+    results:
+      joint_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bore_after:
+        value: 30.081
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3409-R1
+  title: Bush larger than the housing
+  kind: reject
+  source: 38 mm in 35 mm.
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 35
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+  expect_error: out_of_scope
+- id: M-3409-R2
+  title: Expansion missing
+  kind: reject
+  source: A temperature change needs both values.
+  inputs:
+    interference:
+      value: 40
+      unit: um
+    bore:
+      value: 30
+      unit: mm
+    bush_diameter:
+      value: 38
+      unit: mm
+    housing_diameter:
+      value: 70
+      unit: mm
+    bush_modulus:
+      value: 110000
+      unit: MPa
+    bush_poisson_ratio: 0.34
+    temperature_change:
+      value: 60
+      unit: delta_degC
+  expect_error: missing_input

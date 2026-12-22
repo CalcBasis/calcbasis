@@ -1,0 +1,301 @@
+calculation: mechanical/M-5113
+cases:
+- id: M-5113-V1
+  title: All coils still free
+  kind: hand_calculation
+  source: Deflection added up over 400 000 slices of wire.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 40.0
+      unit: mm
+    active_coils: 6.0
+    pitch:
+      value: 8.0
+      unit: mm
+    force:
+      value: 50.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      initial_rate:
+        value: 4.584375
+        unit: N/mm
+        rel_tol: 1.0e-06
+      transition_force:
+        value: 70.9862614
+        unit: N
+        rel_tol: 1.0e-06
+      transition_deflection:
+        value: 15.4843924
+        unit: mm
+        rel_tol: 1.0e-06
+      block_force:
+        value: 567.890091
+        unit: N
+        rel_tol: 1.0e-06
+      total_travel:
+        value: 33.0333705
+        unit: mm
+        rel_tol: 1.0e-06
+      free_height:
+        value: 51.0
+        unit: mm
+        rel_tol: 1.0e-06
+      block_height:
+        value: 17.9666295
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_reached:
+        value: 10.9066121
+        unit: mm
+        rel_tol: 1.0e-06
+      free_coils:
+        value: 6.0
+        unit: '1'
+        rel_tol: 0.0001
+      shear_stress:
+        value: 208.79906
+        unit: MPa
+        rel_tol: 0.0001
+- id: M-5113-V2
+  title: Wide coils already lie down
+  kind: hand_calculation
+  source: Each slice sinks by its own share until the gap is used up; slices added up.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 40.0
+      unit: mm
+    active_coils: 6.0
+    pitch:
+      value: 8.0
+      unit: mm
+    force:
+      value: 150.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      deflection_reached:
+        value: 25.2719784
+        unit: mm
+        rel_tol: 1.0e-06
+      free_coils:
+        value: 3.351375
+        unit: '1'
+        rel_tol: 0.0001
+      working_diameter:
+        value: 31.171225
+        unit: mm
+        rel_tol: 0.0001
+      shear_stress:
+        value: 502.304759
+        unit: MPa
+        rel_tol: 0.0001
+      rate_reached:
+        value: 14.0320358
+        unit: N/mm
+        rel_tol: 0.001
+- id: M-5113-V3
+  title: Force at a given deflection
+  kind: hand_calculation
+  source: The same spring from its deflection.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 40.0
+      unit: mm
+    active_coils: 6.0
+    pitch:
+      value: 8.0
+      unit: mm
+    deflection:
+      value: 25.2719783612
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force_reached:
+        value: 150.0
+        unit: N
+        rel_tol: 1.0e-05
+      free_coils:
+        value: 3.351375
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-5113-V4
+  title: Telescoping spring
+  kind: hand_calculation
+  source: 'Each coil fits into the next, 3 mm wire with 4 mm step: it presses flat to one wire thickness.'
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 52.0
+      unit: mm
+    active_coils: 4.0
+    pitch:
+      value: 10.0
+      unit: mm
+    force:
+      value: 30.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      block_height:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_travel:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_reached:
+        value: 8.12498978
+        unit: mm
+        rel_tol: 1.0e-06
+      transition_force:
+        value: 58.6870946
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5113-B1
+  title: Pressed down to the block
+  kind: boundary
+  source: With more than the block force the deflection is the full travel n·(p − h_c).
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    small_diameter:
+      value: 20
+      unit: mm
+    large_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 8
+      unit: mm
+    force:
+      value: 1000
+      unit: N
+  expect:
+    warnings:
+    - fully_compressed
+    results:
+      deflection_reached:
+        value: 33.0333705
+        unit: mm
+        rel_tol: 1.0e-06
+      working_diameter:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5113-W1
+  title: Tight small end
+  kind: hand_calculation
+  source: The small coil has only 3 times the wire diameter.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    small_diameter:
+      value: 9
+      unit: mm
+    large_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 8
+      unit: mm
+  expect:
+    warnings:
+    - spring_index
+    results:
+      free_height:
+        value: 51.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5113-R1
+  title: Cylindrical spring
+  kind: reject
+  source: Both ends have the same diameter.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    small_diameter:
+      value: 20
+      unit: mm
+    large_diameter:
+      value: 20
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 8
+      unit: mm
+  expect_error: invalid_value
+- id: M-5113-R2
+  title: Coils touch
+  kind: reject
+  source: A pitch of 2 mm is smaller than the height of a coil on the next.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    small_diameter:
+      value: 20
+      unit: mm
+    large_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 2
+      unit: mm
+  expect_error: invalid_value
+- id: M-5113-R3
+  title: Too much deflection
+  kind: reject
+  source: The spring reaches its block before 40 mm.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    small_diameter:
+      value: 20
+      unit: mm
+    large_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    pitch:
+      value: 8
+      unit: mm
+    deflection:
+      value: 40
+      unit: mm
+  expect_error: invalid_value
