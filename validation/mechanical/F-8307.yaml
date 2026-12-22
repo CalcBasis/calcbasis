@@ -1,0 +1,109 @@
+calculation: mechanical/F-8307
+cases:
+- id: F-8307-V1
+  title: 8 Hz, 0.5 m/s, ramp of 300 ms
+  kind: hand_calculation
+  source: 2 x 500/(50.265² x 1) = 395.78587 ms are the shortest ramp. Following the mass in 20000 steps over a ramp of 300
+    ms leaves a swinging of 1.254716 mm, of 1.319286 mm at the worst phase.
+  inputs:
+    natural_frequency: 8 Hz
+    speed: 0.5 m/s
+    allowed_swing: 2 mm
+    ramp_time: 300 ms
+    stroke: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      least_ramp_time:
+        value: 197.892937
+        unit: ms
+        rel_tol: 1.0e-06
+      swing_after_ramp:
+        value: 1.25471578
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_swing:
+        value: 1.31928625
+        unit: mm
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 1.66666667
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      lag_during_ramp:
+        value: 0.659643123
+        unit: mm
+        rel_tol: 1.0e-06
+      period:
+        value: 125.0
+        unit: ms
+        rel_tol: 1.0e-06
+      positioning_time:
+        value: 1100.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-8307-V2
+  title: Short ramp and damping
+  kind: hand_calculation
+  source: A ramp of 100 ms leaves up to 3.957859 mm; with a damping ratio of 0.05 it falls to 1 mm in 547.3749 ms.
+  inputs:
+    natural_frequency: 8 Hz
+    speed: 0.5 m/s
+    allowed_swing: 1 mm
+    ramp_time: 100 ms
+    damping_ratio: 0.05
+    stroke: 400 mm
+  expect:
+    warnings:
+    - ramp_is_short
+    results:
+      settling_time:
+        value: 547.374894
+        unit: ms
+        rel_tol: 1.0e-06
+      positioning_time:
+        value: 1447.37489
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-8307-B1
+  title: Ramp of exactly one period
+  kind: boundary
+  source: After one period of 125 ms the swinging is gone.
+  inputs:
+    natural_frequency: 8 Hz
+    speed: 0.5 m/s
+    allowed_swing: 4 mm
+    ramp_time: 125 ms
+  expect:
+    results:
+      swing_after_ramp:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-8307-B2
+  title: Stroke too short for the speed
+  kind: boundary
+  source: '50 mm are less than 0.5 m/s x 0.3 s: the time is 2·√(50 x 0.3/500) s.'
+  inputs:
+    natural_frequency: 8 Hz
+    speed: 0.5 m/s
+    allowed_swing: 2 mm
+    ramp_time: 300 ms
+    stroke: 50 mm
+  expect:
+    warnings:
+    - speed_is_not_reached
+    results:
+      positioning_time:
+        value: 346.410162
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-8307-R1
+  title: No frequency
+  kind: reject
+  source: A natural frequency of zero means no spring.
+  inputs:
+    natural_frequency: 0 Hz
+    speed: 0.5 m/s
+    allowed_swing: 1 mm
+  expect_error: out_of_scope

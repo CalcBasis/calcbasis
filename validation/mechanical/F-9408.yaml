@@ -1,0 +1,110 @@
+calculation: mechanical/F-9408
+cases:
+- id: F-9408-V1
+  title: 10 m of 4 mm tube
+  kind: hand_calculation
+  source: 125.6637 cm³ of tube and 5 cm³ behind it. The wave needs 10 m/343.2332 m/s = 29.13471 ms; filling, added up in
+    200,000 steps of pressure, 156.50707 ms, emptying 546.46323 ms.
+  inputs:
+    tube_length: 10 m
+    tube_bore: 4 mm
+    end_volume: 5 cm**3
+    supply_pressure: 6 bar
+    switch_on_pressure: 2.5 bar
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    switch_off_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      tube_volume:
+        value: 125.663706
+        unit: cm**3
+        rel_tol: 1.0e-06
+      speed_of_sound:
+        value: 343.233203
+        unit: m/s
+        rel_tol: 1.0e-06
+      wave_time:
+        value: 29.1347105
+        unit: ms
+        rel_tol: 1.0e-06
+      filling_time:
+        value: 156.507072
+        unit: ms
+        rel_tol: 1.0e-05
+      switch_on_delay:
+        value: 185.641782
+        unit: ms
+        rel_tol: 1.0e-05
+      emptying_time:
+        value: 546.463228
+        unit: ms
+        rel_tol: 1.0e-05
+      switch_off_delay:
+        value: 575.597938
+        unit: ms
+        rel_tol: 1.0e-05
+      air_per_signal:
+        value: 0.77373031
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9408-V2
+  title: Tube alone at -10 °C, high switching pressure
+  kind: hand_calculation
+  source: 'Up to 5.5 bar the flow falls below the critical one: 413.99646 ms with the slower cold air.'
+  inputs:
+    tube_length: 10 m
+    tube_bore: 4 mm
+    end_volume: 0 cm**3
+    supply_pressure: 6 bar
+    switch_on_pressure: 5.5 bar
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    air_temperature: -10 degC
+  expect:
+    no_warnings: true
+    results:
+      filling_time:
+        value: 413.996461
+        unit: ms
+        rel_tol: 1.0e-05
+      wave_time:
+        value: 30.7506265
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-9408-B1
+  title: Switches at once
+  kind: boundary
+  source: With a switching pressure of zero only the wave counts.
+  inputs:
+    tube_length: 10 m
+    tube_bore: 4 mm
+    end_volume: 5 cm**3
+    supply_pressure: 6 bar
+    switch_on_pressure: 0 bar
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect:
+    results:
+      filling_time:
+        value: 0.0
+        unit: ms
+        abs_tol: 1.0e-09
+      switch_on_delay:
+        value: 29.1347105
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-9408-R1
+  title: Switching pressure above the supply
+  kind: reject
+  source: The valve would never switch.
+  inputs:
+    tube_length: 10 m
+    tube_bore: 4 mm
+    end_volume: 5 cm**3
+    supply_pressure: 6 bar
+    switch_on_pressure: 6.5 bar
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect_error: out_of_scope

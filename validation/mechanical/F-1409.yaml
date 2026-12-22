@@ -1,0 +1,97 @@
+calculation: mechanical/F-1409
+cases:
+- id: F-1409-V1
+  title: Wide end towards the pressure
+  kind: hand_calculation
+  source: The pressure in 720 strips of the gap, each from 8 to 5 µm less its share of the 2.5 µm offset, adds up to 301.59289
+    N towards the middle.
+  inputs:
+    spool_diameter: 16 mm
+    land_length: 12 mm
+    pressure_difference: 200 bar
+    high_pressure_clearance: 8 um
+    low_pressure_clearance: 5 um
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 301.592895
+        unit: N
+        rel_tol: 1.0e-06
+      side_force_at_wall:
+        value: 1022.42903
+        unit: N
+        rel_tol: 1.0e-06
+      sticking_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      taper:
+        value: 3.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: F-1409-V2
+  title: Wide end towards the low pressure
+  kind: hand_calculation
+  source: 'The same strips with the taper turned round and an offset of 4 µm: -607.71744 N towards the bore. When the spool
+    touches it, 1022.4290 N press it to the wall and with a friction of 0.1 it takes 102.24290 N to move it.'
+  inputs:
+    spool_diameter: 16 mm
+    land_length: 12 mm
+    pressure_difference: 200 bar
+    high_pressure_clearance: 5 um
+    low_pressure_clearance: 8 um
+    eccentricity_ratio: 0.8
+  expect:
+    warnings:
+    - spool_is_pushed_to_the_wall
+    results:
+      side_force:
+        value: -607.717439
+        unit: N
+        rel_tol: 1.0e-06
+      side_force_at_wall:
+        value: -1022.42903
+        unit: N
+        rel_tol: 1.0e-06
+      sticking_force:
+        value: 102.242903
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-1409-B1
+  title: Spool without a taper
+  kind: boundary
+  source: 'In an even gap the pressure falls the same way on all sides: no side force.'
+  inputs:
+    spool_diameter: 16 mm
+    land_length: 12 mm
+    pressure_difference: 200 bar
+    high_pressure_clearance: 6 um
+    low_pressure_clearance: 6 um
+    eccentricity_ratio: 1
+  expect:
+    results:
+      side_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      side_force_at_wall:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      taper:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: F-1409-R1
+  title: Offset larger than the clearance
+  kind: reject
+  source: The spool cannot go into the wall.
+  inputs:
+    spool_diameter: 16 mm
+    land_length: 12 mm
+    pressure_difference: 200 bar
+    high_pressure_clearance: 8 um
+    low_pressure_clearance: 5 um
+    eccentricity_ratio: 1.2
+  expect_error: out_of_scope

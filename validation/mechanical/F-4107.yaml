@@ -1,0 +1,147 @@
+calculation: mechanical/F-4107
+cases:
+- id: F-4107-V1
+  title: Clamp at 100 bar, then drill
+  kind: hand_calculation
+  source: Lowest setting 100 + 10 = 110 bar, highest 160 - 5 - 10 = 145 bar. At 110 bar the pump sees 115 bar with the override;
+    25 bar x 30 L/min = 1.25 kW are lost.
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 90 bar
+    relief_setting: 160 bar
+    reserve: 10 bar
+    clamping_pressure: 100 bar
+    override: 5 bar
+    flow: 30 L/min
+  expect:
+    no_warnings: true
+    results:
+      least_setting:
+        value: 110.0
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 145.0
+        unit: bar
+        rel_tol: 1.0e-06
+      used_setting:
+        value: 110.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_before_valve:
+        value: 115.0
+        unit: bar
+        rel_tol: 1.0e-06
+      valve_loss_pressure:
+        value: 25.0
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 1.25
+        unit: kW
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.217391304
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4107-V2
+  title: Heavy second load opens the valve wide
+  kind: hand_calculation
+  source: 'The second cylinder needs 120 bar, more than the setting of 70 bar: only the drop of the open valve, 4 bar, is
+    lost.'
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 120 bar
+    relief_setting: 160 bar
+    reserve: 10 bar
+    valve_drop: 4 bar
+  expect:
+    no_warnings: true
+    results:
+      used_setting:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_before_valve:
+        value: 124.0
+        unit: bar
+        rel_tol: 1.0e-06
+      valve_loss_pressure:
+        value: 4.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4107-V3
+  title: Setting too low
+  kind: hand_calculation
+  source: 65 bar are only 5 bar above the first movement.
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 90 bar
+    relief_setting: 160 bar
+    reserve: 10 bar
+    set_pressure: 65 bar
+  expect:
+    warnings:
+    - second_cylinder_starts_early
+    results:
+      least_setting:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+      used_setting:
+        value: 65.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4107-B1
+  title: Window closed to one point
+  kind: boundary
+  source: With a relief setting of 80 bar the lowest and the highest setting are both 70 bar; the second load of 90 bar
+    is then too high.
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 90 bar
+    relief_setting: 80 bar
+    reserve: 10 bar
+  expect:
+    warnings:
+    - second_load_too_high
+    results:
+      least_setting:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4107-B2
+  title: No window
+  kind: boundary
+  source: 'Relief valve at 75 bar: 65 bar at most, 70 bar at least.'
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 40 bar
+    relief_setting: 75 bar
+    reserve: 10 bar
+  expect:
+    warnings:
+    - no_room_for_the_setting
+    results:
+      least_setting:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_setting:
+        value: 65.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4107-R1
+  title: No reserve
+  kind: reject
+  source: Settings without a distance let both valves open together.
+  inputs:
+    first_motion_pressure: 60 bar
+    second_motion_pressure: 90 bar
+    relief_setting: 160 bar
+    reserve: 0 bar
+  expect_error: out_of_scope

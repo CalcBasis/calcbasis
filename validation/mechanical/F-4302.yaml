@@ -1,0 +1,95 @@
+calculation: mechanical/F-4302
+cases:
+- id: F-4302-V1
+  title: Seat of 16 mm at 40 L/min
+  kind: hand_calculation
+  source: The valve opens at 20 N/201.0619 mm² = 0.9947184 bar. Searching for the drop at which spring, pressure and jet
+    are in balance gives 1.7303485 bar at a lift of 1.6527658 mm.
+  inputs:
+    seat_diameter: 16 mm
+    spring_preload: 20 N
+    spring_rate: 4 N/mm
+    max_lift: 3.5 mm
+    flow: 40 L/min
+    outlet_pressure: 100 bar
+  expect:
+    no_warnings: true
+    results:
+      cracking_pressure:
+        value: 0.994718394
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 1.73034854
+        unit: bar
+        rel_tol: 1.0e-06
+      lift:
+        value: 1.65276584
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_area:
+        value: 55.7102777
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inlet_pressure:
+        value: 101.730349
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.115356569
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4302-V2
+  title: Small flow
+  kind: hand_calculation
+  source: At 15 L/min the same search gives 1.2649925 bar and 0.7028783 mm.
+  inputs:
+    seat_diameter: 16 mm
+    spring_preload: 20 N
+    spring_rate: 4 N/mm
+    max_lift: 3.5 mm
+    flow: 15 L/min
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 1.26499248
+        unit: bar
+        rel_tol: 1.0e-06
+      lift:
+        value: 0.702878302
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4302-B1
+  title: Poppet at its stop
+  kind: boundary
+  source: 200 L/min through the fixed opening of 110.79439 mm² need 10.937264 bar.
+  inputs:
+    seat_diameter: 16 mm
+    spring_preload: 20 N
+    spring_rate: 4 N/mm
+    max_lift: 3.5 mm
+    flow: 200 L/min
+  expect:
+    warnings:
+    - valve_is_fully_open
+    results:
+      pressure_drop:
+        value: 10.9372636
+        unit: bar
+        rel_tol: 1.0e-06
+      lift:
+        value: 3.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4302-R1
+  title: Lift larger than the seat allows
+  kind: reject
+  source: At 8 mm the opening would be larger than the bore of the seat.
+  inputs:
+    seat_diameter: 16 mm
+    spring_preload: 20 N
+    spring_rate: 4 N/mm
+    max_lift: 8 mm
+    flow: 40 L/min
+  expect_error: out_of_scope

@@ -1,0 +1,89 @@
+calculation: mechanical/F-7008
+cases:
+- id: F-7008-V1
+  title: 6 L out, 2 L back
+  kind: hand_calculation
+  source: 'The air goes from 20 to 26 L and to 18 L: 0.0348193 and 0.7405141 bar. Halving the interval, 35.09534 L keep
+    0.2 bar and 16.50301 L keep 0.8 bar; the larger one counts. With 20 L the start would have to be 0.738495 bar.'
+  inputs:
+    air_volume: 20 L
+    start_pressure: 0.5 bar
+    oil_taken: 6 L
+    oil_returned: 2 L
+    least_pressure: 0.2 bar
+    greatest_pressure: 0.8 bar
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 0.0348192747
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 0.740514074
+        unit: bar
+        rel_tol: 1.0e-06
+      air_volume_needed:
+        value: 35.0953363
+        unit: L
+        rel_tol: 1.0e-06
+      start_pressure_needed:
+        value: 0.73849543
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-7008-V2
+  title: Slow change
+  kind: hand_calculation
+  source: 'At constant temperature pressure times volume stays the same: 0.1507885 bar.'
+  inputs:
+    air_volume: 20 L
+    start_pressure: 0.5 bar
+    oil_taken: 6 L
+    polytropic_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 0.150788462
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 0.5
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-7008-B1
+  title: Pressure falls below the atmosphere
+  kind: boundary
+  source: 15 L out of 20 L of air leave -0.321965 bar.
+  inputs:
+    air_volume: 20 L
+    start_pressure: 0.5 bar
+    oil_taken: 15 L
+  expect:
+    warnings:
+    - vacuum_in_the_tank
+    results:
+      lowest_pressure:
+        value: -0.321964553
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-7008-R1
+  title: More oil back than air space
+  kind: reject
+  source: 25 L do not fit into 20 L.
+  inputs:
+    air_volume: 20 L
+    start_pressure: 0.5 bar
+    oil_taken: 6 L
+    oil_returned: 25 L
+  expect_error: out_of_scope
+- id: F-7008-R2
+  title: Least pressure above the start pressure
+  kind: reject
+  source: The pressure only falls from the start pressure.
+  inputs:
+    air_volume: 20 L
+    start_pressure: 0.5 bar
+    oil_taken: 6 L
+    least_pressure: 0.6 bar
+  expect_error: out_of_scope

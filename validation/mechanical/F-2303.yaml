@@ -1,0 +1,149 @@
+calculation: mechanical/F-2303
+cases:
+- id: F-2303-V1
+  title: Loop with 10 kW of heat
+  kind: hand_calculation
+  source: '150 L/min of pump flow lose 7.5 L/min in the pump and 7.125 in the motor. 18.34189 L/min at 20 K carry 10 kW,
+    so 3.71689 L/min must be flushed. With 2 L/min for the control 20.34189 L/min: 11.30105 cm³; the rule of thumb asks
+    for 15.'
+  inputs:
+    pump_displacement: 75 cm**3/rev
+    motor_displacement: 75 cm**3/rev
+    pump_speed: 2000 rpm
+    pump_volumetric_efficiency: 0.95
+    motor_volumetric_efficiency: 0.95
+    temperature_difference: 20 delta_degC
+    loop_heat: 10 kW
+    control_flow: 2 L/min
+  expect:
+    no_warnings: true
+    results:
+      leakage_flow:
+        value: 14.625
+        unit: L/min
+        rel_tol: 1.0e-06
+      flushing_flow:
+        value: 3.71689288
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_charge_flow:
+        value: 20.3418929
+        unit: L/min
+        rel_tol: 1.0e-06
+      displacement_by_flow:
+        value: 11.3010516
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      displacement_by_rule:
+        value: 15.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      charge_flow:
+        value: 27.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      charge_power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_with_leakage:
+        value: 7.97355
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2303-V2
+  title: Chosen pump too small
+  kind: hand_calculation
+  source: 8 cm³ at 2000 rpm and 90 % give 14.4 L/min, less than the leakage of 14.625 L/min.
+  inputs:
+    pump_displacement: 75 cm**3/rev
+    motor_displacement: 75 cm**3/rev
+    pump_speed: 2000 rpm
+    pump_volumetric_efficiency: 0.95
+    motor_volumetric_efficiency: 0.95
+    temperature_difference: 20 delta_degC
+    loop_heat: 3 kW
+    charge_displacement: 8 cm**3/rev
+  expect:
+    warnings:
+    - charge_pump_too_small
+    results:
+      charge_flow:
+        value: 14.4
+        unit: L/min
+        rel_tol: 1.0e-06
+      flushing_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      spare_flow:
+        value: -0.225
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2303-V3
+  title: Enough flow, but below the rule of thumb
+  kind: hand_calculation
+  source: 12 cm³ give 21.6 L/min for a need of 14.625 L/min, but the rule asks for 15 cm³.
+  inputs:
+    pump_displacement: 75 cm**3/rev
+    motor_displacement: 75 cm**3/rev
+    pump_speed: 2000 rpm
+    pump_volumetric_efficiency: 0.95
+    motor_volumetric_efficiency: 0.95
+    temperature_difference: 20 delta_degC
+    loop_heat: 3 kW
+    charge_displacement: 12 cm**3/rev
+  expect:
+    warnings:
+    - below_rule_of_thumb
+    results:
+      charge_flow:
+        value: 21.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      spare_flow:
+        value: 6.975
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2303-B1
+  title: Units without leakage or heat
+  kind: boundary
+  source: With full efficiency and no losses only the rule of thumb is left.
+  inputs:
+    pump_displacement: 75 cm**3/rev
+    motor_displacement: 75 cm**3/rev
+    pump_speed: 2000 rpm
+    pump_volumetric_efficiency: 1
+    motor_volumetric_efficiency: 1
+    temperature_difference: 20 delta_degC
+    loop_heat: 0 kW
+  expect:
+    results:
+      leakage_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      needed_charge_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      displacement_by_flow:
+        value: 0.0
+        unit: cm**3/rev
+        abs_tol: 1.0e-09
+      charge_flow:
+        value: 27.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2303-R1
+  title: Efficiency above 1
+  kind: reject
+  source: No pump delivers more than its displacement.
+  inputs:
+    pump_displacement: 75 cm**3/rev
+    motor_displacement: 75 cm**3/rev
+    pump_speed: 2000 rpm
+    pump_volumetric_efficiency: 1.05
+    motor_volumetric_efficiency: 0.95
+    temperature_difference: 20 delta_degC
+    loop_heat: 3 kW
+  expect_error: out_of_scope
