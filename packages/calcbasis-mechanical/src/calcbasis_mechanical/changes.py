@@ -523,6 +523,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1118": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 241},
+        {"version": "2.0.0", "date": "2026-12-22", "kind": "correction", "summary": "Thickness tolerances follow table 1 of EN 10029:2010 (nine ranges, 3 mm to 400 mm). The input plate_width and the output thickness_difference are removed, because the 2010 edition has no table of the thickness difference within a plate.", "reason": "Version 1.0.0 reproduced the withdrawn 1991 edition from a supplier's table that named no edition. Reported in issue 460.", "effect_on_results": "Most plus tolerances are smaller and the class A and D minus tolerances differ: for example 20 mm class B +1.3 mm instead of +1.6 mm, class D ±0.8 mm instead of ±0.95 mm, 10 mm class C +1.4 mm instead of +1.7 mm. Plates from 250 mm to 400 mm are now accepted.", "erratum": "E-0016", "pr": 462},
     ],
     "mechanical/V-1208": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 247},
@@ -588,9 +589,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-2108": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 243},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value).", "reason": "Found while checking issue 457: such heads cannot be built but were calculated.", "effect_on_results": "No change for any possible geometry; impossible inputs are refused.", "pr": 462},
     ],
     "mechanical/V-2109": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 243},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A crown radius below half the inside diameter is refused (invalid_value): such a spherical cap cannot exist.", "reason": "It was accepted with only a chart-range warning. Reported in issue 457.", "effect_on_results": "No change for any possible geometry; impossible inputs are refused.", "pr": 462},
     ],
     "mechanical/V-2207": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 244},
@@ -621,6 +624,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-2502": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 268, "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "correction", "summary": "allowable_jacket_space for ring closures (types 2 to 5) is now the largest jacket space: the formula of table G.2 is solved with R_j = R_s + j, so the value no longer depends on the jacket_space entered. The formula's value at the space entered is reported as the new intermediate space_limit_at_design.", "reason": "The output was the right-hand side of the standard's limit evaluated at the space entered, labelled as the largest space. Reported in issue 456.", "effect_on_results": "allowable_jacket_space is lower when the space entered is below the largest space (about 8 % in the case of issue 456: 103.98 mm instead of 113.17 mm) and higher when it is above. The pass or fail verdict and the warning are unchanged.", "erratum": "E-0015", "pr": 462},
     ],
     "mechanical/V-2503": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 271, "summary": "First release."},
@@ -4270,6 +4274,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1309": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value).", "reason": "Found while checking issue 457: such heads cannot be built but were calculated.", "effect_on_results": "No change for any possible geometry; impossible inputs are refused.", "pr": 462},
     ],
     "mechanical/V-1310": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},

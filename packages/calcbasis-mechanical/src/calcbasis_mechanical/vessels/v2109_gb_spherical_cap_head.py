@@ -34,6 +34,13 @@ def _formula(v, ctx):
             "0.6·[σ]^t·φ of the head, the limits of the shell formulas. No result is returned.",
             hint="Check the units of pressure and stress.",
         )
+    if crown < 0.5 * di * (1.0 - 1.0e-9):
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: a spherical cap of inside radius {crown:g} mm cannot span an inside diameter of {di:g} mm; "
+            "the crown radius must be at least half the diameter. No result is returned.",
+            hint="Check crown_radius and inside_diameter, and their units.",
+        )
     ratio = crown / di
     if not 0.7 * (1.0 - 1.0e-9) <= ratio <= 1.0 + 1.0e-9:
         ctx.warn(
@@ -68,7 +75,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Spherical cap head and its reinforced edge (GB/T 150.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Thickness of a spherical cap head used as an end head or as an intermediate head between two "
             "chambers, by GB/T 150.3-2024 clause 7.5: the cap as a sphere, the reinforced edge δ_r = Q·δ with "
