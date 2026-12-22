@@ -1,0 +1,353 @@
+calculation: mechanical/G-7104
+cases:
+- id: G-7104-V1
+  title: I-section of two channels, L = 86.56 cm
+  kind: published
+  source: 'SP 6(5):1980, design example 4A, pages 96 and 97: S = 52.16 cm³, d = 20 cm, I_yc = 2.515 cm⁴, F_y = 2100
+    kgf/cm². The allowable stress is 1090 kgf/cm² at a brace spacing of 86.56 cm; 1.8π²EC_b/F_y = 17546.'
+  inputs:
+    section_type: i_or_channel
+    depth: 200 mm
+    section_modulus: 52160 mm^3
+    flange_inertia: 25150 mm^4
+    unbraced_length: 865.6 mm
+    yield_strength: 205.93965 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 5.57559
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 106.894
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 581.716
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 106.894
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 7769.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 3509.07
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17545.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V2
+  title: Lipped I-section braced at midspan
+  kind: published
+  source: 'SP 6(5):1980, design example 4B, pages 99 and 100: L²S/(dI_yc) = 3032 is below 0.36π²E/F_y = 3509, so
+    the full stress holds. The example rounds 0.6F_y to 1250 kgf/cm².'
+  inputs:
+    section_type: i_or_channel
+    depth: 150 mm
+    section_modulus: 42470 mm^3
+    flange_inertia: 373500 mm^4
+    unbraced_length: 2000 mm
+    yield_strength: 205.93965 MPa
+    moment: 4.903325 kN*m
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 5.24775
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 123.564
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.934366
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 2151.52
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 123.564
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 3032.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 3509.07
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17545.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V3
+  title: Same I-section at 100 cm in the parabolic range
+  kind: published
+  source: 'SP 6(5):1980, design example 4A, page 97: L²S/(dI_yc) is printed as 10369.8 for L = 100 cm.'
+  inputs:
+    section_type: i_or_channel
+    depth: 200 mm
+    section_modulus: 52160 mm^3
+    flange_inertia: 25150 mm^4
+    unbraced_length: 1000 mm
+    yield_strength: 205.93965 MPa
+    flange_allowable_stress: 106.892485 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 5.04497
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 96.7211
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 581.716
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 96.7211
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 10369.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 3509.07
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17545.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V4
+  title: Z-purlin, elastic range
+  kind: hand_calculation
+  source: 'λ = 300²·30/(20·4) = 33750 is above 0.9π²E/2400 = 7676: F_b = 0.3π²E/33750.'
+  inputs:
+    section_type: z
+    depth: 200 mm
+    section_modulus: 30000 mm^3
+    flange_inertia: 40000 mm^4
+    unbraced_length: 3000 mm
+    yield_strength: 235.3596 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 0.535301
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 17.8434
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 639.837
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 17.8434
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 33750.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 1535.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 7676.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V5
+  title: Z-purlin, parabolic range with a moment gradient
+  kind: hand_calculation
+  source: M_1/M_2 = −0.5 gives C_b = 1.3; 2.7π²EC_b in the denominator.
+  inputs:
+    section_type: z
+    depth: 200 mm
+    section_modulus: 30000 mm^3
+    flange_inertia: 40000 mm^4
+    unbraced_length: 1200 mm
+    yield_strength: 235.3596 MPa
+    end_moment_ratio: -0.5
+    effective_modulus: 27000 mm^3
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 3.09021
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 114.452
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 729.526
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 114.452
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 5400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 1995.78
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 9978.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V6
+  title: Reverse curvature, C_b capped
+  kind: boundary
+  source: M_1/M_2 = 1 would give 3.1; the cap is 2.3.
+  inputs:
+    section_type: i_or_channel
+    depth: 200 mm
+    section_modulus: 52160 mm^3
+    flange_inertia: 25150 mm^4
+    unbraced_length: 1000 mm
+    yield_strength: 205.93965 MPa
+    end_moment_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 6.24111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 119.653
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 882.216
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 119.653
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 10369.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 8070.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 40354.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V7
+  title: Moment above the allowable moment
+  kind: hand_calculation
+  source: Full stress 1260 kgf/cm² on 52.16 cm³ allows 65722 kgf·cm.
+  inputs:
+    section_type: i_or_channel
+    depth: 200 mm
+    section_modulus: 52160 mm^3
+    flange_inertia: 25150 mm^4
+    unbraced_length: 300 mm
+    yield_strength: 205.93965 MPa
+    moment: 8 kN*m
+  expect:
+    warnings:
+    - moment_exceeded
+    results:
+      allowable_moment:
+        value: 6.44509
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 123.564
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.24126
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_stress_length:
+        value: 581.716
+        unit: mm
+        rel_tol: 1.0e-05
+      lateral_buckling_stress:
+        value: 123.564
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_parameter:
+        value: 933.28
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_limit:
+        value: 3509.07
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17545.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7104-V8
+  title: Zero unbraced length
+  kind: reject
+  source: The brace spacing must be positive.
+  inputs:
+    section_type: z
+    depth: 200 mm
+    section_modulus: 30000 mm^3
+    flange_inertia: 40000 mm^4
+    unbraced_length: 0 mm
+    yield_strength: 235.3596 MPa
+  expect_error: out_of_scope

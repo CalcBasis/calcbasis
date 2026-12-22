@@ -1,0 +1,327 @@
+calculation: mechanical/G-8207
+cases:
+- id: G-8207-V1
+  title: Surge truss with wheel thrust between joints
+  kind: hand_calculation
+  source: N = 120/0.9 = 133.33 kN; σ_x = 1500e6/12e6 = 125 MPa; flange 133333/8000 = 16.667 MPa and 6·8e6/(20·400²)
+    = 15 MPa, total 156.667 MPa; edge 133333/4000 = 33.333 MPa; D = 60/sin 30° = 120 kN; I = 8000·4000/12000·900²
+    = 2.16e9 mm⁴.
+  inputs:
+    system: truss
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 120 kN*m
+    diagonal_angle: 30 deg
+    lateral_shear: 60 kN
+    chord_local_moment: 8 kN*m
+    design_strength: 295 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_stress:
+        value: 156.667
+        unit: MPa
+        rel_tol: 1.0e-05
+      edge_stress:
+        value: 33.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.531073
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_deflection:
+        value: 4.04531
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 2966.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 133.333
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 31.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      second_moment:
+        value: 2160000000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+- id: G-8207-V2
+  title: Surge plate with an edge channel
+  kind: cross_check
+  source: 'Separate script: the parts cut into 4,000 strips and summed.'
+  inputs:
+    system: plate
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 120 kN*m
+    plate_width: 700 mm
+    plate_thickness: 10 mm
+    plate_offset: 520 mm
+    edge_member_inertia: 2133333.3333333335 mm^4
+    edge_member_outer: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_stress:
+        value: 150.185
+        unit: MPa
+        rel_tol: 1.0e-05
+      edge_stress:
+        value: 24.2265
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_deflection:
+        value: 3.15604
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 3802.23
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 25.1846
+        unit: MPa
+        rel_tol: 1.0e-05
+      second_moment:
+        value: 2768610000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 381.053
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8207-V3
+  title: Load factor taken off the deflection
+  kind: cross_check
+  source: 'Separate script: the parts cut into 4,000 strips and summed. The deflection is that of V2 over 1.4.'
+  inputs:
+    system: plate
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 120 kN*m
+    lateral_load_factor: 1.4
+    design_strength: 145 MPa
+    plate_width: 700 mm
+    plate_thickness: 10 mm
+    plate_offset: 520 mm
+    edge_member_inertia: 2133333.3333333335 mm^4
+    edge_member_outer: 40 mm
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      flange_stress:
+        value: 150.185
+        unit: MPa
+        rel_tol: 1.0e-05
+      edge_stress:
+        value: 24.2265
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.03576
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_deflection:
+        value: 2.25432
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 5323.12
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 25.1846
+        unit: MPa
+        rel_tol: 1.0e-05
+      second_moment:
+        value: 2768610000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 381.053
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8207-V4
+  title: Long span with a large side thrust
+  kind: hand_calculation
+  source: N = 600/0.9 = 666.67 kN; edge 666667/4000 = 166.667 MPa; flange 125 + 83.333 = 208.333 MPa; δ = 5·600e6·24000²/(48·206000·2.16e9)
+    = 80.906 mm.
+  inputs:
+    system: truss
+    span: 24000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 600 kN*m
+    diagonal_angle: 45 deg
+    design_strength: 200 MPa
+  expect:
+    warnings:
+    - deflection_above_1_2200
+    - stress_exceeded
+    results:
+      flange_stress:
+        value: 208.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      edge_stress:
+        value: 166.667
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.04167
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_deflection:
+        value: 80.9061
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 296.64
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 666.667
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      vertical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      second_moment:
+        value: 2160000000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+- id: G-8207-V5
+  title: No side thrust
+  kind: boundary
+  source: Only the vertical stress of 125 MPa is left and there is no deflection.
+  inputs:
+    system: truss
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 0 kN*m
+    diagonal_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      flange_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      lateral_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      chord_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      diagonal_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      vertical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      second_moment:
+        value: 2160000000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+- id: G-8207-V6
+  title: Plate system without the plate
+  kind: reject
+  source: The plate dimensions are missing.
+  inputs:
+    system: plate
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 120 kN*m
+  expect_error: missing_input
+- id: G-8207-V7
+  title: Plate past the edge member
+  kind: reject
+  source: 520 + 1000/2 is beyond 900 + 40.
+  inputs:
+    system: plate
+    span: 12000 mm
+    flange_width: 400 mm
+    flange_thickness: 20 mm
+    edge_member_offset: 900 mm
+    edge_member_area: 4000 mm^2
+    vertical_moment: 1500 kN*m
+    girder_top_modulus: 12000000 mm^3
+    lateral_moment: 120 kN*m
+    plate_width: 1000 mm
+    plate_thickness: 10 mm
+    plate_offset: 520 mm
+    edge_member_inertia: 2133333.3333333335 mm^4
+    edge_member_outer: 40 mm
+  expect_error: invalid_input
