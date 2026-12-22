@@ -1371,6 +1371,18 @@ _PLANNED = (
         keywords=('cellular beam Vierendeel', 'castellated circular openings web post', '蜂窝梁 圆孔 空腹弯矩', '圆孔梁 腹板墩柱 水平剪力'),
         related=('mechanical/G-5406',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9412',
+        name='Bin or tank wall panel: rectangular plate under linearly varying lateral pressure',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Deflection, bending moments and surface stress of a flat rectangular steel plate panel between stiffeners under a pressure that varies linearly over its height, as on a bin, hopper or tank wall, with simply supported or clamped sides and a simply supported, clamped or free top and bottom edge, checked with the EN 1993-1-1 6.2.1(5) yield criterion.'
+        ),
+        methods=('Ritz solution of thin-plate bending (own derivation), checked with the EN 1993-1-1 (6.1) yield criterion',),
+        keywords=('bin wall plate panel', 'plate hydrostatic pressure', 'out-of-plane loaded plate', '料仓壁板 侧压力', '加劲板区格 面外荷载'),
+        related=('mechanical/G-9406',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

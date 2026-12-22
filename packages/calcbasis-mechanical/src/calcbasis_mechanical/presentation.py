@@ -2568,6 +2568,13 @@ PIPING = {
             "Use this for a first elastic check of a cellular beam: give the finished section, the opening diameter and spacing and the moment and shear at an opening, and it finds the worst cut around the opening for Vierendeel bending of the tees and the bending and shear in the web post between openings. Web-post buckling needs a separate check. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9412": {
+        "group": "steel-plates",
+        "slug": "g-9412-plate-panel-pressure",
+        "guidance": (
+            "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

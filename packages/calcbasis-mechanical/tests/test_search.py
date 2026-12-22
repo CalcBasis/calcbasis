@@ -194,5 +194,5 @@ def test_default_reply_is_short() -> None:
     assert len(json.dumps(found, ensure_ascii=False)) < 6000
     # a broad query lists only the largest groups, the best one first
     counts = list(found["matches_by_group"].values())
-    assert len(counts) == 25
+    assert len(counts) == 12
     assert counts == sorted(counts, reverse=True)
