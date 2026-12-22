@@ -1,0 +1,213 @@
+calculation: mechanical/M-1409
+cases:
+- id: M-1409-P1
+  title: Example of ASTM D2270 below 100
+  kind: published
+  source: 'ASTM D2270-10, example of procedure A: VI = 92.43, reported as 92.'
+  inputs:
+    viscosity_40:
+      value: 73.3
+      unit: mm**2/s
+    viscosity_100:
+      value: 8.86
+      unit: mm**2/s
+    reference_low:
+      value: 119.94
+      unit: mm**2/s
+    reference_high:
+      value: 69.48
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      viscosity_index:
+        value: 92.43
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-1409-P2
+  title: Example of ASTM D2270 above 100
+  kind: published
+  source: 'ASTM D2270-10, example of procedure B: N = 0.14719, VI = 156.'
+  inputs:
+    viscosity_40:
+      value: 22.83
+      unit: mm**2/s
+    viscosity_100:
+      value: 5.05
+      unit: mm**2/s
+    reference_low:
+      value: 40.23
+      unit: mm**2/s
+    reference_high:
+      value: 28.975
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      viscosity_index:
+        value: 156.42
+        unit: '1'
+        rel_tol: 0.0002
+      exponent:
+        value: 0.14719
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-1409-V1
+  title: Very thick oil
+  kind: hand_calculation
+  source: Equations of ASTM D2270 worked by hand.
+  inputs:
+    viscosity_40:
+      value: 2200.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 95.0
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      low_reference:
+        value: 8716.2325
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      high_reference:
+        value: 2548.56
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 23.1578947
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.0322958079
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_index:
+        value: 110.797017
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1409-V2
+  title: Thick synthetic oil
+  kind: hand_calculation
+  source: Equations of ASTM D2270 worked by hand.
+  inputs:
+    viscosity_40:
+      value: 1000.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 100.0
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      low_reference:
+        value: 9604.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      high_reference:
+        value: 2772.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.221396613
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_index:
+        value: 192.997543
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1409-B1
+  title: Oil equal to the reference of index 100
+  kind: boundary
+  source: U = H gives exactly 100.
+  inputs:
+    viscosity_40:
+      value: 69.48
+      unit: mm**2/s
+    viscosity_100:
+      value: 8.86
+      unit: mm**2/s
+    reference_low:
+      value: 119.94
+      unit: mm**2/s
+    reference_high:
+      value: 69.48
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      viscosity_index:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1409-W1
+  title: Worse than the worst reference
+  kind: hand_calculation
+  source: Equations of ASTM D2270 worked by hand.
+  inputs:
+    viscosity_40:
+      value: 130.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 8.86
+      unit: mm**2/s
+    reference_low:
+      value: 119.94
+      unit: mm**2/s
+    reference_high:
+      value: 69.48
+      unit: mm**2/s
+  expect:
+    warnings:
+    - negative_index
+    results:
+      viscosity_index:
+        value: -19.9365834
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1409-R1
+  title: Reference values missing
+  kind: reject
+  source: Below 70 mm²/s the table is needed.
+  inputs:
+    viscosity_40:
+      value: 73.3
+      unit: mm**2/s
+    viscosity_100:
+      value: 8.86
+      unit: mm**2/s
+  expect_error: missing_input
+- id: M-1409-R2
+  title: Temperatures exchanged
+  kind: reject
+  source: An oil is thinner when hot.
+  inputs:
+    viscosity_40:
+      value: 8.86
+      unit: mm**2/s
+    viscosity_100:
+      value: 73.3
+      unit: mm**2/s
+  expect_error: invalid_value
+- id: M-1409-R3
+  title: Reference values not needed
+  kind: reject
+  source: Above 70 mm²/s they follow from equations.
+  inputs:
+    viscosity_40:
+      value: 1000.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 100.0
+      unit: mm**2/s
+    reference_low:
+      value: 9000.0
+      unit: mm**2/s
+    reference_high:
+      value: 2700.0
+      unit: mm**2/s
+  expect_error: conflicting_inputs

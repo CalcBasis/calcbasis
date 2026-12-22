@@ -1,0 +1,292 @@
+calculation: mechanical/M-4303
+cases:
+- id: M-4303-P1
+  title: Helical pair of the textbook
+  kind: published
+  source: 'Shigley, example 14-5: 17 and 52 teeth, ψ = 30°, φ_n = 20°, I = 0.195.'
+  inputs:
+    pinion_teeth:
+      value: 17.0
+      unit: '1'
+    gear_teeth:
+      value: 52.0
+      unit: '1'
+    helix_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor:
+        value: 0.195
+        unit: '1'
+        rel_tol: 0.003
+- id: M-4303-P2
+  title: Spur pair of the textbook
+  kind: published
+  source: 'Shigley, example 14-4: 17 and 52 teeth, φ = 20°, I = 0.121.'
+  inputs:
+    pinion_teeth:
+      value: 17.0
+      unit: '1'
+    gear_teeth:
+      value: 52.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      geometry_factor:
+        value: 0.121
+        unit: '1'
+        rel_tol: 0.003
+- id: M-4303-V1
+  title: Spur pair with its contact stress
+  kind: hand_calculation
+  source: Line of action found from the crossing points of the tip circles with the line, load sharing and I by
+    hand.
+  inputs:
+    pinion_teeth:
+      value: 23.0
+      unit: '1'
+    gear_teeth:
+      value: 70.0
+      unit: '1'
+    tangential_force:
+      value: 2.4
+      unit: kN
+    pinion_diameter:
+      value: 69.0
+      unit: mm
+    face_width:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      gear_ratio:
+        value: 3.04347826
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      load_sharing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.120954658
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_stress:
+        value: 591.347162
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4303-V2
+  title: Helical pair, 15 degrees
+  kind: hand_calculation
+  source: Line of action found from the crossing points of the tip circles with the line, load sharing and I by
+    hand.
+  inputs:
+    pinion_teeth:
+      value: 31.0
+      unit: '1'
+    gear_teeth:
+      value: 97.0
+      unit: '1'
+    helix_angle:
+      value: 15.0
+      unit: deg
+    normal_pressure_angle:
+      value: 25.0
+      unit: deg
+    addendum_coefficient:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      gear_ratio:
+        value: 3.12903226
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 25.7692621
+        unit: deg
+        rel_tol: 1.0e-06
+      line_of_action:
+        value: 3.87332509
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_sharing:
+        value: 0.773780943
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.191716825
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4303-V3
+  title: Internal gear
+  kind: hand_calculation
+  source: Line of action found from the crossing points of the tip circles with the line, load sharing and I by
+    hand.
+  inputs:
+    pinion_teeth:
+      value: 20.0
+      unit: '1'
+    gear_teeth:
+      value: 80.0
+      unit: '1'
+    gear_type: internal
+  expect:
+    no_warnings: true
+    results:
+      gear_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      load_sharing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.214262537
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4303-V4
+  title: Helical internal gear with known sharing
+  kind: hand_calculation
+  source: Line of action found from the crossing points of the tip circles with the line, load sharing and I by
+    hand.
+  inputs:
+    pinion_teeth:
+      value: 20.0
+      unit: '1'
+    gear_teeth:
+      value: 80.0
+      unit: '1'
+    gear_type: internal
+    helix_angle:
+      value: 20.0
+      unit: deg
+    load_sharing_ratio:
+      value: 0.65
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      gear_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 21.1728322
+        unit: deg
+        rel_tol: 1.0e-06
+      load_sharing:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.345436811
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4303-X1
+  title: Against the Hertz pressure of two cylinders
+  kind: cross_check
+  source: Line contact at the pitch point with the radii r·sin φ, E = 207 GPa, ν = 0.292; this gives C_p = 189.8
+    instead of 191.
+  inputs:
+    pinion_teeth:
+      value: 25.0
+      unit: '1'
+    gear_teeth:
+      value: 50.0
+      unit: '1'
+    tangential_force:
+      value: 3.0
+      unit: kN
+    pinion_diameter:
+      value: 75.0
+      unit: mm
+    face_width:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      contact_stress:
+        value: 579.814711
+        unit: MPa
+        rel_tol: 0.008
+- id: M-4303-B1
+  title: Line of action ends at the base circle
+  kind: boundary
+  source: 'Few pinion teeth: the path of the gear tip is cut off at the base circle of the pinion.'
+  inputs:
+    pinion_teeth:
+      value: 8.0
+      unit: '1'
+    gear_teeth:
+      value: 200.0
+      unit: '1'
+    helix_angle:
+      value: 10.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      gear_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 20.2835595
+        unit: deg
+        rel_tol: 1.0e-06
+      line_of_action:
+        value: 3.33257246
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_sharing:
+        value: 0.932464879
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometry_factor:
+        value: 0.167653865
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4303-R1
+  title: Pinion larger than the gear
+  kind: reject
+  source: The names are exchanged.
+  inputs:
+    pinion_teeth:
+      value: 52.0
+      unit: '1'
+    gear_teeth:
+      value: 17.0
+      unit: '1'
+  expect_error: invalid_value
+- id: M-4303-R2
+  title: Helical internal gear without sharing
+  kind: reject
+  source: It is not calculated here.
+  inputs:
+    pinion_teeth:
+      value: 20.0
+      unit: '1'
+    gear_teeth:
+      value: 80.0
+      unit: '1'
+    gear_type: internal
+    helix_angle:
+      value: 20.0
+      unit: deg
+  expect_error: missing_input

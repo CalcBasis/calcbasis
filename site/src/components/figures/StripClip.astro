@@ -1,0 +1,16 @@
+---
+/** Bent strip spring held at one end. Slots: f, d, l, s, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A thin strip comes up out of a clamp, turns through a right angle and runs to the right. A red force pushes its free end down. A dashed line shows the bent shape.">
+  <Defs />
+  <path d="M50 146 H100 V226 H50 Z M112 146 H162 V226 H112 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M100 226 V114 Q100 74 140 74 H372 V86 H140 Q112 86 112 114 V226 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" />
+  <path d="M106 146 V114 Q107 80 142 81 Q270 90 370 140" stroke="#b93a0a" stroke-width="1.8" fill="none" stroke-dasharray="7 4" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="360.0" y1="30.0" x2="360.0" y2="72.0" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M106 72 V14 M360 28 V14" stroke-dasharray="2 4" /><line x1="106.0" y1="20.0" x2="360.0" y2="20.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="240.0" y1="50.0" x2="240.0" y2="74.0" marker-end="url(#ah)" /><line x1="240.0" y1="110.0" x2="240.0" y2="86.0" marker-end="url(#ah)" /><path d="M374 80 H416 M372 140 H416" stroke-dasharray="2 4" /><line x1="404.0" y1="80.0" x2="404.0" y2="140.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M142 116 L118 90" marker-end="url(#ah)" /><circle cx="142" cy="116" r="2" fill="#14232b" /></g>
+  <g class="sym halo"><Sym s={l.l} x="226" y="15" anchor="middle" /><Sym s={l.s} x="250" y="64" /><Sym s={l.r} x="150" y="130" /><Sym s={l.d} x="396" y="116" anchor="end" /></g><g class="sym load halo"><Sym s={l.f} x="370" y="48" /></g>
+</svg>

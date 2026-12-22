@@ -1,0 +1,440 @@
+calculation: mechanical/M-6401
+cases:
+- id: M-6401-P1
+  title: Example of the standard
+  kind: published
+  source: 'ISO 4308-1:2003, B.1: M4, S = 79 kN, F_min = 316 kN; d_min = 22.49 mm with C rounded to 0.080.'
+  inputs:
+    rope_tension:
+      value: 79.0
+      unit: kN
+    mechanism_class: M4
+  expect:
+    no_warnings: true
+    results:
+      least_breaking_force:
+        value: 316.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 22.49
+        unit: mm
+        rel_tol: 0.005
+- id: M-6401-P-M1
+  title: Selection factor of class M1
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M1, Z_p = 3.15, C = 0.071 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M1
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 3.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.071
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M2
+  title: Selection factor of class M2
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M2, Z_p = 3.35, C = 0.073 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M2
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 3.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.073
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M3
+  title: Selection factor of class M3
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M3, Z_p = 3.55, C = 0.075 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M3
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 3.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.075
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M5
+  title: Selection factor of class M5
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M5, Z_p = 4.5, C = 0.085 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M5
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.085
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M6
+  title: Selection factor of class M6
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M6, Z_p = 5.6, C = 0.094 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M6
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 5.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.094
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M7
+  title: Selection factor of class M7
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M7, Z_p = 7.1, C = 0.106 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M7
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 7.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.106
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-P-M8
+  title: Selection factor of class M8
+  kind: published
+  source: 'ISO 4308-1:2003, table 1: M8, Z_p = 9, C = 0.120 for 1770 MPa.'
+  inputs:
+    rope_tension:
+      value: 50.0
+      unit: kN
+    mechanism_class: M8
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.12
+        unit: mm/N**0.5
+        rel_tol: 0.008
+- id: M-6401-V1
+  title: Chosen rope with its certificate
+  kind: hand_calculation
+  source: Equations worked by hand with F = K'·d²·R_0.
+  inputs:
+    rope_tension:
+      value: 60.0
+      unit: kN
+    mechanism_class: M5
+    rope_grade:
+      value: 1960.0
+      unit: MPa
+    breaking_force_factor:
+      value: 0.37
+      unit: '1'
+    rope_diameter:
+      value: 22.0
+      unit: mm
+    breaking_force:
+      value: 360.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 19.2953644
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 24.1192055
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 270.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.0787729952
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+      calculated_breaking_force:
+        value: 350.9968
+        unit: kN
+        rel_tol: 1.0e-06
+      diameter_use:
+        value: 1.14017023
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_safety:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6401-V2
+  title: Standing rope
+  kind: hand_calculation
+  source: Equations worked by hand with F = K'·d²·R_0.
+  inputs:
+    rope_tension:
+      value: 100.0
+      unit: kN
+    mechanism_class: M6
+    rope_use: stationary
+    rope_diameter:
+      value: 28.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 26.7235792
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 33.404474
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.0845073775
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+      calculated_breaking_force:
+        value: 494.01408
+        unit: kN
+        rel_tol: 1.0e-06
+      diameter_use:
+        value: 1.04776384
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_safety:
+        value: 4.9401408
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6401-V3
+  title: Molten metal
+  kind: hand_calculation
+  source: Equations worked by hand with F = K'·d²·R_0.
+  inputs:
+    rope_tension:
+      value: 70.0
+      unit: kN
+    mechanism_class: M6
+    load_kind: dangerous
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 27.8860119
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 34.8575148
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.105399218
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+- id: M-6401-B1
+  title: Molten metal, highest class
+  kind: boundary
+  source: 1.25·9.0 is limited to 9.0.
+  inputs:
+    rope_tension:
+      value: 70.0
+      unit: kN
+    mechanism_class: M8
+    load_kind: dangerous
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 31.6197653
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 39.5247067
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 630.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.119511479
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+- id: M-6401-W1
+  title: Rope too thin
+  kind: hand_calculation
+  source: Equations worked by hand with F = K'·d²·R_0.
+  inputs:
+    rope_tension:
+      value: 79.0
+      unit: kN
+    mechanism_class: M4
+    rope_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - rope_too_thin
+    - rope_too_weak
+    results:
+      least_diameter:
+        value: 22.3940121
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 27.9925152
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 316.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.0796743196
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+      calculated_breaking_force:
+        value: 252.048
+        unit: kN
+        rel_tol: 1.0e-06
+      diameter_use:
+        value: 0.893095881
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_safety:
+        value: 3.19048101
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6401-W2
+  title: Rope too thick
+  kind: hand_calculation
+  source: Equations worked by hand with F = K'·d²·R_0.
+  inputs:
+    rope_tension:
+      value: 20.0
+      unit: kN
+    mechanism_class: M4
+    rope_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - rope_too_thick
+    results:
+      least_diameter:
+        value: 11.2676503
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 14.0845629
+        unit: mm
+        rel_tol: 1.0e-06
+      least_breaking_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      selection_factor:
+        value: 0.0796743196
+        unit: mm/N**0.5
+        rel_tol: 1.0e-06
+      calculated_breaking_force:
+        value: 252.048
+        unit: kN
+        rel_tol: 1.0e-06
+      diameter_use:
+        value: 1.77499296
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_safety:
+        value: 12.6024
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6401-R1
+  title: Molten metal in a light class
+  kind: reject
+  source: At least M5 is required.
+  inputs:
+    rope_tension:
+      value: 70.0
+      unit: kN
+    mechanism_class: M3
+    load_kind: dangerous
+  expect_error: out_of_scope

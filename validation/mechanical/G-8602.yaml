@@ -1,0 +1,226 @@
+calculation: mechanical/G-8602
+cases:
+- id: G-8602-V1
+  title: Coated member for 50 years
+  kind: hand_calculation
+  source: Δδ = 0.1·[(1 − 0.8)·15 + 35] = 3.8 mm; δ_t = 16 − 2·3.8 = 8.4 mm.
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 15 year
+    protection_efficiency: 80 percent
+    thickness: 16 mm
+    exposed_faces: two
+  expect:
+    no_warnings: true
+    results:
+      corrosion_allowance:
+        value: 3.8
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 8.4
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_loss:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-05
+      unprotected_loss:
+        value: 3.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8602-V2
+  title: Too thin before the end of the design life
+  kind: cross_check
+  source: Time from stepping the loss in steps of 1/1024 year until 10 mm are left; 10 + 2·3.8 = 17.6 mm to order.
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 15 year
+    protection_efficiency: 80 percent
+    thickness: 16 mm
+    exposed_faces: two
+    required_thickness: 10 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      corrosion_allowance:
+        value: 3.8
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 8.4
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-05
+      ordered_thickness:
+        value: 17.6
+        unit: mm
+        rel_tol: 1.0e-05
+      time_to_required:
+        value: 42.0
+        unit: year
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.19048
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_loss:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-05
+      unprotected_loss:
+        value: 3.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8602-V3
+  title: Limit reached while the coating still holds
+  kind: hand_calculation
+  source: 'One face, spare 0.1 mm; loss per year 0.05·0.1 = 0.005 mm: 20 years.'
+  inputs:
+    corrosion_rate: 0.05 mm/year
+    design_life: 50 year
+    coating_life: 25 year
+    protection_efficiency: 90 percent
+    thickness: 8 mm
+    exposed_faces: one
+    required_thickness: 7.9 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      corrosion_allowance:
+        value: 1.375
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 6.625
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.828125
+        unit: '1'
+        rel_tol: 1.0e-05
+      ordered_thickness:
+        value: 9.275
+        unit: mm
+        rel_tol: 1.0e-05
+      time_to_required:
+        value: 20.0
+        unit: year
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.19245
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_loss:
+        value: 0.125
+        unit: mm
+        rel_tol: 1.0e-05
+      unprotected_loss:
+        value: 1.25
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8602-V4
+  title: Coating as long as the design life
+  kind: boundary
+  source: 't_l = t = 50: Δδ = 0.1·0.2·50 = 1 mm.'
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 50 year
+    protection_efficiency: 80 percent
+    thickness: 16 mm
+    exposed_faces: two
+  expect:
+    warnings:
+    - coating_outlasts
+    results:
+      corrosion_allowance:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_loss:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-05
+      unprotected_loss:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-8602-V5
+  title: Bare steel
+  kind: boundary
+  source: 't_l = 0: Δδ = 0.1·50 = 5 mm.'
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 0 year
+    protection_efficiency: 80 percent
+    thickness: 16 mm
+    exposed_faces: two
+  expect:
+    no_warnings: true
+    results:
+      corrosion_allowance:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      protected_loss:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      unprotected_loss:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8602-V6
+  title: Plate corrodes through
+  kind: reject
+  source: 2·3.8 = 7.6 mm exceeds 6 mm.
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 15 year
+    protection_efficiency: 80 percent
+    thickness: 6 mm
+    exposed_faces: two
+  expect_error: out_of_scope
+- id: G-8602-V7
+  title: Required thickness above the thickness
+  kind: reject
+  source: Not possible.
+  inputs:
+    corrosion_rate: 0.1 mm/year
+    design_life: 50 year
+    coating_life: 15 year
+    protection_efficiency: 80 percent
+    thickness: 16 mm
+    exposed_faces: two
+    required_thickness: 18 mm
+  expect_error: invalid_value

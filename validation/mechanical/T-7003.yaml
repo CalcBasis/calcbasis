@@ -1,0 +1,250 @@
+calculation: mechanical/T-7003
+cases:
+- id: T-7003-V1
+  title: Five courses with 1 mm to lose
+  kind: hand_calculation
+  source: Each course solved for H in inches and feet; the lowest level counts.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 11.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+  expect:
+    warnings:
+    - level_reduced
+    results:
+      stress_level:
+        value: 11.3687001
+        unit: m
+        rel_tol: 1.0e-06
+      allowable_level:
+        value: 11.3687001
+        unit: m
+        rel_tol: 1.0e-06
+      governing_course:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lost_height:
+        value: 0.631299944
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 105.552965
+        unit: percent
+        rel_tol: 1.0e-06
+      test_level:
+        value: 11.6864326
+        unit: m
+        rel_tol: 1.0e-06
+      test_course:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7003-B1
+  title: Design level limits, not the stress
+  kind: boundary
+  source: 'Thick shell: the design level of 11 m stays.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 14.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 10.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    design_level:
+      value: 11.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress_level:
+        value: 15.7942601
+        unit: m
+        rel_tol: 1.0e-06
+      allowable_level:
+        value: 11.0
+        unit: m
+        rel_tol: 1.0e-06
+      lost_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-7003-X1
+  title: Reverse of mechanical/T-7001
+  kind: cross_check
+  source: T-7001 gives back 8 mm for this level.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    courses:
+    - height:
+        value: 9.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    specific_gravity: 0.9
+    joint_efficiency: 1.0
+  expect:
+    results:
+      stress_level:
+        value: 15.0566667
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-7003-R1
+  title: Allowance larger than the plate
+  kind: reject
+  source: CA = 7 mm on 6 mm of plate.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 11.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    corrosion_allowance:
+      value: 7.0
+      unit: mm
+  expect_error: invalid_value
+- id: T-7003-R2
+  title: Design level above the shell
+  kind: reject
+  source: 13 m on a shell of 12 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 11.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    design_level:
+      value: 13.0
+      unit: m
+  expect_error: invalid_value

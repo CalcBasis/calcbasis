@@ -1,0 +1,157 @@
+calculation: mechanical/T-7010
+cases:
+- id: T-7010-V1
+  title: 30 m tank
+  kind: hand_calculation
+  source: 12000/100 = 120 mm; 3/4 in for 40 to 150 ft; 15/19.05.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    plumbness_error:
+      value: 60.0
+      unit: mm
+    radius_error:
+      value: 15.0
+      unit: mm
+    peaking_error:
+      value: 8.0
+      unit: mm
+    banding_error:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plumbness_limit:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      radius_limit:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-06
+      peaking_limit:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-06
+      banding_limit:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.7401575
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7010-V2
+  title: Too much peaking, radius measured high up
+  kind: hand_calculation
+  source: 3·19.05 = 57.15 mm; 16/12.7.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    radius_height:
+      value: 6.0
+      unit: m
+    radius_error:
+      value: 40.0
+      unit: mm
+    peaking_error:
+      value: 16.0
+      unit: mm
+  expect:
+    warnings:
+    - peaking_exceeded
+    results:
+      radius_limit:
+        value: 57.15
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.984252
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7010-B1
+  title: 'Tall shell: 5 in'
+  kind: boundary
+  source: 15 m would give 150 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      plumbness_limit:
+        value: 127.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7010-B2
+  title: Exactly 150 ft
+  kind: boundary
+  source: 'The next line of the table counts: 1 in.'
+  inputs:
+    diameter:
+      value: 45.72
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      radius_limit:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7010-B3
+  title: Small and very large tank
+  kind: boundary
+  source: 250 ft gives 1 1/4 in.
+  inputs:
+    diameter:
+      value: 76.2
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      radius_limit:
+        value: 31.75
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7010-R1
+  title: Negative deviation
+  kind: reject
+  source: Deviations have no sign.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 12.0
+      unit: m
+    radius_error:
+      value: -5.0
+      unit: mm
+  expect_error: out_of_scope

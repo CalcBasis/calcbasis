@@ -1,0 +1,310 @@
+calculation: mechanical/M-7002
+cases:
+- id: M-7002-V1
+  title: 15 kW motor with a pump
+  kind: hand_calculation
+  source: Peak torque of the undamped two-inertia drive from a numerical solution of its equations of motion.
+  inputs:
+    power:
+      value: 15.0
+      unit: kW
+    speed:
+      value: 1460.0
+      unit: rpm
+    drive_shock:
+      value: 270.0
+      unit: N*m
+    drive_inertia:
+      value: 0.09
+      unit: kg*m**2
+    load_inertia:
+      value: 0.15
+      unit: kg*m**2
+    start_factor: 1.2
+    temperature_factor: 1.4
+    rated_torque:
+      value: 190.0
+      unit: N*m
+    maximum_torque:
+      value: 800.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      nominal_torque:
+        value: 98.1092115
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_rated_torque:
+        value: 137.352896
+        unit: N*m
+        rel_tol: 1.0e-06
+      drive_mass_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_mass_factor:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_shock_torque:
+        value: 337.5
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_maximum_torque:
+        value: 704.352896
+        unit: N*m
+        rel_tol: 1.0e-06
+      rated_use:
+        value: 72.2909979
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_use:
+        value: 88.044112
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 88.044112
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7002-V2
+  title: Shocks from both sides and vibration
+  kind: hand_calculation
+  source: Peak torque of the undamped two-inertia drive from a numerical solution of its equations of motion.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    speed:
+      value: 1000.0
+      unit: rpm
+    drive_shock:
+      value: 500.0
+      unit: N*m
+    load_shock:
+      value: 400.0
+      unit: N*m
+    drive_inertia:
+      value: 0.8
+      unit: kg*m**2
+    load_inertia:
+      value: 0.5
+      unit: kg*m**2
+    shock_factor: 1.8
+    temperature_factor: 1.2
+    vibratory_torque:
+      value: 40.0
+      unit: N*m
+    rated_torque:
+      value: 310.0
+      unit: N*m
+    maximum_torque:
+      value: 930.0
+      unit: N*m
+    allowable_vibratory_torque:
+      value: 81.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      nominal_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_rated_torque:
+        value: 240.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      drive_mass_factor:
+        value: 0.384615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_mass_factor:
+        value: 0.615384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_shock_torque:
+        value: 346.153846
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_shock_torque:
+        value: 443.076923
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_maximum_torque:
+        value: 771.692308
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_vibratory_torque:
+        value: 48.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      rated_use:
+        value: 77.4193548
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_use:
+        value: 82.9776675
+        unit: percent
+        rel_tol: 1.0e-06
+      vibratory_use:
+        value: 59.2592593
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 82.9776675
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7002-V3
+  title: Steady torque only
+  kind: hand_calculation
+  source: Peak torque of the undamped two-inertia drive from a numerical solution of its equations of motion.
+  inputs:
+    torque:
+      value: 80.0
+      unit: N*m
+    speed:
+      value: 700.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      nominal_torque:
+        value: 80.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_rated_torque:
+        value: 80.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7002-B1
+  title: Very heavy driven side
+  kind: boundary
+  source: Almost the whole shock goes through the coupling.
+  inputs:
+    torque:
+      value: 100.0
+      unit: N*m
+    speed:
+      value: 1000.0
+      unit: rpm
+    drive_shock:
+      value: 300.0
+      unit: N*m
+    drive_inertia:
+      value: 1.0e-06
+      unit: kg*m**2
+    load_inertia:
+      value: 1000.0
+      unit: kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      drive_mass_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_shock_torque:
+        value: 600.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_maximum_torque:
+        value: 700.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7002-W1
+  title: Coupling too small
+  kind: hand_calculation
+  source: Peak torque of the undamped two-inertia drive from a numerical solution of its equations of motion.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    speed:
+      value: 1000.0
+      unit: rpm
+    drive_shock:
+      value: 500.0
+      unit: N*m
+    drive_inertia:
+      value: 0.5
+      unit: kg*m**2
+    load_inertia:
+      value: 0.5
+      unit: kg*m**2
+    rated_torque:
+      value: 190.0
+      unit: N*m
+    maximum_torque:
+      value: 380.0
+      unit: N*m
+  expect:
+    warnings:
+    - coupling_too_small
+    results:
+      nominal_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_rated_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      drive_mass_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_mass_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_shock_torque:
+        value: 500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_maximum_torque:
+        value: 700.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      rated_use:
+        value: 105.263158
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_use:
+        value: 184.210526
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 184.210526
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7002-R1
+  title: Shock without inertias
+  kind: reject
+  source: The share of the shock needs both inertias.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    speed:
+      value: 1000.0
+      unit: rpm
+    drive_shock:
+      value: 500.0
+      unit: N*m
+  expect_error: missing_input
+- id: M-7002-R2
+  title: Limit without a load
+  kind: reject
+  source: There is no vibratory torque to compare.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    speed:
+      value: 1000.0
+      unit: rpm
+    allowable_vibratory_torque:
+      value: 50.0
+      unit: N*m
+  expect_error: missing_input

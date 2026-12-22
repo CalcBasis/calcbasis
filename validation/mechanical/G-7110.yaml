@@ -1,0 +1,390 @@
+calculation: mechanical/G-7110
+cases:
+- id: G-7110-V1
+  title: Stocky web in shear
+  kind: hand_calculation
+  source: 'h/t = 40: 1275·√2400/40 = 1561.5 kgf/cm², capped at 0.4·2400 = 960 kgf/cm².'
+  inputs:
+    web_height: 80 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 5 kN
+    bending_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.331939
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 94.1438
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 15.063
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 141.216
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.331939
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_utilization:
+        value: 0.204067
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 31.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V2
+  title: Middle range with bending
+  kind: hand_calculation
+  source: 'h/t = 80 below 4590/√2400 = 93.7: F_v = 1275·√2400/80; F_bw = 36560000/6400 = 5712.5, capped at 1440
+    kgf/cm².'
+  inputs:
+    web_height: 160 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 12 kN
+    bending_stress: 117.6798 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 76.5679
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 24.5017
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 141.216
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.489762
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilization:
+        value: 0.532911
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V3
+  title: Slender web, elastic shear buckling
+  kind: hand_calculation
+  source: 'h/t = 125: F_v = 5850000/15625 = 374.4 kgf/cm², two webs.'
+  inputs:
+    web_height: 187.5 mm
+    thickness: 1.5 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 8 kN
+    bending_stress: 88.25985 MPa
+    web_count: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 36.7161
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 20.6528
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 141.216
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.387357
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilization:
+        value: 0.545889
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 14.2222
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 125.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V4
+  title: Deep web with stiffeners, bending buckling governs
+  kind: hand_calculation
+  source: 'h/t = 190: F_bw = 36560000/36100 = 1012.7 kgf/cm², below 0.6F_y.'
+  inputs:
+    web_height: 380 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 5 kN
+    bending_stress: 88.25985 MPa
+    load_introduction: stiffened
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.980373
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 15.8917
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 12.0777
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 99.3161
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.413987
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.888676
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilization:
+        value: 0.980373
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 6.57895
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 190.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V5
+  title: Both stresses high
+  kind: hand_calculation
+  source: Shear and bending are each within their limits, the combination is not.
+  inputs:
+    web_height: 240 mm
+    thickness: 1.6 mm
+    yield_strength: 294.1995 MPa
+    shear_force: 8 kN
+    bending_stress: 147.09975 MPa
+  expect:
+    warnings:
+    - web_exceeded
+    results:
+      utilization:
+        value: 1.2328
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 25.4973
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 9.79096
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 159.347
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.81708
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.92314
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilization:
+        value: 1.2328
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 20.8333
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 83.8016
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V6
+  title: Handbook limits for shear
+  kind: published
+  source: 'SP 6(5):1980, clause 9.3.2 with its corrigendum of March 1984: 1275√F_y/(h/t) up to h/t = 4590/√F_y,
+    then 5850000/(h/t)². At h/t = 100 and F_y = 2100 kgf/cm² the limit is 100.2, so the first formula gives 584.3
+    kgf/cm².'
+  inputs:
+    web_height: 200 mm
+    thickness: 2 mm
+    yield_strength: 205.93965 MPa
+    shear_force: 4 kN
+    bending_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.174526
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 57.2981
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 22.9193
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 123.564
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.174526
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_utilization:
+        value: 0.174526
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 100.162
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7110-V7
+  title: Web deeper than the limit
+  kind: reject
+  source: h/t = 160 without stiffeners.
+  inputs:
+    web_height: 320 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 4 kN
+    bending_stress: 0 MPa
+  expect_error: out_of_scope
+- id: G-7110-V8
+  title: Web at the depth limit
+  kind: boundary
+  source: 'h/t = 150 is still allowed without stiffeners: 5850000/22500 = 260 kgf/cm².'
+  inputs:
+    web_height: 300 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 4 kN
+    bending_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 25.4973
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 15.2984
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 141.216
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05

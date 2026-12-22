@@ -1,0 +1,934 @@
+calculation: mechanical/G-4606
+cases:
+- id: G-4606-V1
+  title: Rolled beam-column with shear
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: rolled
+    depth: 450 mm
+    flange_width: 150 mm
+    flange_thickness: 17.4 mm
+    web_thickness: 9.4 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+    axial_force: 300 kN
+    major_moment: 120 kN*m
+    shear_force: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.677418
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.144691
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.677418
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.270249
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 2073.38
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 1990.42
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 1199.61
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 348.683
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 273.118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 35.6954
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 555.044
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 218.179
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 131.495
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 568.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.821334
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 178.019
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V2
+  title: Welded column with moments about both axes
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: welded
+    depth: 400 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 12 mm
+    yield_strength: 350 MPa
+    major_effective_length: 5000 mm
+    minor_effective_length: 5000 mm
+    lateral_effective_length: 5000 mm
+    axial_force: 1800 kN
+    major_moment: 150 kN*m
+    minor_moment: 60 kN*m
+    major_moment_factor: '0.6'
+    minor_moment_factor: '0.9'
+    lateral_moment_factor: '0.6'
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.12835
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.346639
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 1.12835
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 5192.73
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 4833.19
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 3126.58
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 849.164
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 591.099
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 229.223
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 793.594
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 296.151
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 191.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 1678.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.745912
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 221.485
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V3
+  title: Rolled beam with high shear
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: rolled
+    depth: 450 mm
+    flange_width: 150 mm
+    flange_thickness: 17.4 mm
+    web_thickness: 9.4 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 1000 mm
+    major_moment: 250 kN*m
+    shear_force: 480 kN
+  expect:
+    warnings:
+    - high_shear
+    results:
+      utilization:
+        value: 0.864797
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.737496
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.858776
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.864797
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_strength:
+        value: 2073.38
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 1990.42
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 1199.61
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 348.683
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 348.683
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 35.6954
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 555.044
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 218.179
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 131.495
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 4298.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.29871
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 227.273
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V4
+  title: Semi-compact welded section
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: welded
+    depth: 500 mm
+    flange_width: 320 mm
+    flange_thickness: 12 mm
+    web_thickness: 10 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 4000 mm
+    lateral_effective_length: 4000 mm
+    axial_force: 700 kN
+    major_moment: 130 kN*m
+    minor_moment: 15 kN*m
+    moment_factor: '1.3'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.797654
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.669952
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.797654
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 2827.27
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 2702.87
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 2186.77
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 497.458
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 432.37
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 93.1473
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 624.588
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 217.273
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 175.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 2672.05
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.452535
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 197.536
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V5
+  title: Welded tie with bolt holes and bending
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: welded
+    depth: 400 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 12 mm
+    yield_strength: 350 MPa
+    major_effective_length: 5000 mm
+    minor_effective_length: 5000 mm
+    lateral_effective_length: 8000 mm
+    axial_force: -1500 kN
+    major_moment: 300 kN*m
+    net_area: 13000 mm^2
+    ultimate_strength: 490 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.327054
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.327054
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.327054
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 4586.4
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 4833.19
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 3126.58
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 849.164
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 425.173
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 229.223
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 793.594
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 296.151
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 191.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 816.579
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 1.06953
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 159.312
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V6
+  title: Stocky rolled cantilever column with thick flanges
+  kind: cross_check
+  source: 'Separate script: section by rectangle sums, buckling factor as the root of the Perry equation, strengths
+    and interaction written out again from the clauses.'
+  inputs:
+    section_type: rolled
+    depth: 300 mm
+    flange_width: 250 mm
+    flange_thickness: 45 mm
+    web_thickness: 20 mm
+    yield_strength: 300 MPa
+    major_effective_length: 4000 mm
+    minor_effective_length: 4000 mm
+    lateral_effective_length: 4000 mm
+    axial_force: 1500 kN
+    major_moment: 100 kN*m
+    minor_moment: 80 kN*m
+    cantilever: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.66131
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.217254
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.66131
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 7281.82
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 6712.54
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 5078.03
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 842.523
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 791.541
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 383.981
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 944.755
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 251.406
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 190.188
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 4589.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.448693
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 256.224
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V7
+  title: Rolled column under axial force alone
+  kind: cross_check
+  source: The member utilization is 200 kN over the smaller compression strength, and the section utilization is
+    200 kN over A·f_y/1.10.
+  inputs:
+    section_type: rolled
+    depth: 300 mm
+    flange_width: 140 mm
+    flange_thickness: 12.4 mm
+    web_thickness: 7.5 mm
+    yield_strength: 250 MPa
+    major_effective_length: 4000 mm
+    minor_effective_length: 2000 mm
+    lateral_effective_length: 2000 mm
+    axial_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.203217
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilization:
+        value: 0.15896
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilization:
+        value: 0.203217
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 1258.18
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 1210.54
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 984.168
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 145.745
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 130.152
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 22.1322
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 295.236
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 218.667
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 177.776
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 457.494
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.591971
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 202.957
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V8
+  title: Slenderness 100, buckling classes b and c
+  kind: published
+  source: 'IS 800:2007 tables 9(b) and 9(c), f_y = 250 MPa, KL/r = 100: design stresses 118 and 107 MPa (rounded).'
+  inputs:
+    section_type: rolled
+    depth: 300 mm
+    flange_width: 250 mm
+    flange_thickness: 15 mm
+    web_thickness: 10 mm
+    yield_strength: 250 MPa
+    major_effective_length: 12865.823400183364 mm
+    minor_effective_length: 6190.204152609217 mm
+    lateral_effective_length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      section_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 2318.18
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 1205.95
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 1091.66
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 284.318
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 284.318
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 85.2764
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 393.648
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 118
+        unit: MPa
+        abs_tol: 0.51
+      minor_compressive_stress:
+        value: 107
+        unit: MPa
+        abs_tol: 0.51
+      critical_moment:
+        value: 11166.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.167353
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 227.273
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V9
+  title: Slenderness 120 and 140, lateral buckling stress
+  kind: published
+  source: 'IS 800:2007 table 9(a), KL/r = 120: 101 MPa; table 9(b), KL/r = 140: 71.8 MPa; table 13(a), f_cr,b =
+    200 MPa: 134.1 MPa, which the table builds from rounded slendernesses; f_y = 250 MPa.'
+  inputs:
+    section_type: rolled
+    depth: 450 mm
+    flange_width: 150 mm
+    flange_thickness: 17.4 mm
+    web_thickness: 9.4 mm
+    yield_strength: 250 MPa
+    major_effective_length: 21776.13218748516 mm
+    minor_effective_length: 4592.345971471977 mm
+    lateral_effective_length: 4436.598045201623 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      section_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 2073.38
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 918.439
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 654.894
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 348.683
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 203.536
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 35.6954
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 555.044
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 101
+        unit: MPa
+        abs_tol: 0.51
+      minor_compressive_stress:
+        value: 71.8
+        unit: MPa
+        abs_tol: 0.060000000000000005
+      critical_moment:
+        value: 306.841
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 1.11803
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 134.1
+        unit: MPa
+        abs_tol: 1.51
+- id: G-4606-V10
+  title: No action
+  kind: boundary
+  source: All utilizations are zero.
+  inputs:
+    section_type: rolled
+    depth: 450 mm
+    flange_width: 150 mm
+    flange_thickness: 17.4 mm
+    web_thickness: 9.4 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      section_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_strength:
+        value: 2073.38
+        unit: kN
+        rel_tol: 1.0e-05
+      major_compression_strength:
+        value: 1990.42
+        unit: kN
+        rel_tol: 1.0e-05
+      minor_compression_strength:
+        value: 1199.61
+        unit: kN
+        rel_tol: 1.0e-05
+      major_bending_strength:
+        value: 348.683
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_strength:
+        value: 273.118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      minor_bending_strength:
+        value: 35.6954
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 555.044
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_compressive_stress:
+        value: 218.179
+        unit: MPa
+        rel_tol: 1.0e-05
+      minor_compressive_stress:
+        value: 131.495
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 568.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_slenderness:
+        value: 0.821334
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_bending_stress:
+        value: 178.019
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4606-V11
+  title: Slender welded flange
+  kind: reject
+  source: b/t_f = 24.4 is above 13.6ε.
+  inputs:
+    section_type: welded
+    depth: 400 mm
+    flange_width: 500 mm
+    flange_thickness: 10 mm
+    web_thickness: 12 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+    major_moment: 100 kN*m
+  expect_error: out_of_scope
+- id: G-4606-V12
+  title: Deep web
+  kind: reject
+  source: d/t_w = 97 is above 67ε.
+  inputs:
+    section_type: welded
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+    major_moment: 100 kN*m
+  expect_error: out_of_scope
+- id: G-4606-V13
+  title: Net area without the ultimate strength
+  kind: reject
+  source: f_u is needed.
+  inputs:
+    section_type: rolled
+    depth: 450 mm
+    flange_width: 150 mm
+    flange_thickness: 17.4 mm
+    web_thickness: 9.4 mm
+    yield_strength: 250 MPa
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+    net_area: 8000 mm^2
+  expect_error: missing_input

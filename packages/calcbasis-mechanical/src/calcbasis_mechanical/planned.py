@@ -1552,6 +1552,390 @@ _PLANNED = (
         related=('mechanical/G-2302',),
     ),
     PlannedCalculation(
+        id="mechanical/F-2111",
+        name="Axial piston pump: moment on the swash plate and control force",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Mean moment of the pistons about the tilting axis of a swash plate, its swing with every piston and the force the control piston needs, from pressures, speed and the transitions of the valve plate."
+        ),
+        methods=("Piston forces on the tilted plate over one turn",),
+        keywords=("swash plate moment", "swivel torque", "pump control piston force", "yoke moment", "pressure carry-over angle", "displacement control of a pump", "斜盘力矩", "变量机构力", "变量活塞力", "斜盘倾覆", "配流盘过渡角", "柱塞泵变量",),
+        related=("mechanical/F-2104", "mechanical/F-2110", "mechanical/F-2112",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-2112",
+        name="Slipper of an axial piston pump: hydrostatic balance, oil film, leakage and friction",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How much of the piston force the oil under the slipper carries, the film on which an overbalanced slipper floats, its leakage and friction, and the film with the lowest loss."
+        ),
+        methods=("Hydrostatic bearing theory of a slipper with orifice and sealing land",),
+        keywords=("slipper balance", "hydrostatic slipper", "swash plate pump slipper", "balance ratio", "slipper film thickness", "滑靴静压平衡", "滑靴油膜厚度", "剩余压紧系数", "柱塞泵滑靴", "静压支承",),
+        related=("mechanical/F-2110", "mechanical/F-2104", "mechanical/F-2108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-3207",
+        name="Load capacity of a pin-mounted hydraulic cylinder: weight, eccentric pins and play until the rod yields",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pushing force at which the piston rod of an extended cylinder starts to yield, with the stiffness of tube, rod and gland, the weight of a level or inclined cylinder, eccentric pins and the play of the guides, and the deflection and stress at a given force."
+        ),
+        methods=("ISO/TS 13725 method for pin-mounted cylinders",),
+        keywords=("hydraulic cylinder load capacity", "ISO/TS 13725", "cylinder self weight buckling", "eccentric rod load", "gland play misalignment", "液压缸承载能力", "液压缸自重挠度", "水平安装液压缸", "偏心受压活塞杆", "导向间隙",),
+        related=("mechanical/F-3208", "mechanical/F-3202", "mechanical/F-3205", "mechanical/F-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-3208",
+        name="Buckling of a hydraulic cylinder as a stepped column: tube, rod and gland",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Critical load of an extended hydraulic cylinder with the real stiffness of the tube, the rod and the joint between piston and gland, for pinned, clamped or free ends. It shows how much is gained over the usual check that counts the whole length as rod."
+        ),
+        methods=("Stepped column of tube and rod, exact buckling condition",),
+        keywords=("stepped column buckling", "cylinder tube and rod buckling", "hydraulic cylinder critical load", "gland and piston overlap", "阶梯压杆", "液压缸临界力", "缸筒和活塞杆屈曲", "变截面压杆稳定",),
+        related=("mechanical/F-3207", "mechanical/F-3202", "mechanical/F-3204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-3210",
+        name="Buckling of a telescopic hydraulic cylinder with several stages",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Exact elastic buckling load of an extended telescopic cylinder, given as a list of sections with their diameters and lengths, and the bending stress and deflection that the play of the guides causes under a load."
+        ),
+        methods=("Column of several sections, exact buckling condition",),
+        keywords=("telescopic cylinder", "multi-stage cylinder", "stepped column buckling", "tipper cylinder", "guide clearance", "伸缩缸", "多级缸", "多级伸缩缸屈曲", "伸缩油缸稳定性", "变截面压杆", "导向间隙", "自卸车伸缩缸失稳", "多级伸缩缸全伸",),
+        related=("mechanical/F-3208", "mechanical/F-3207", "mechanical/F-3202",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-3309",
+        name="Ideal cylinder cushion: throttle area over the stroke for constant deceleration",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Throttle area at each place of the cushion stroke that brakes a hydraulic cylinder evenly, with the lowest possible cushion pressure, for a tapered spear or a row of holes, and how much worse a fixed throttle is."
+        ),
+        methods=("Constant deceleration with the orifice equation",),
+        keywords=("constant deceleration cushion", "ideal cushion profile", "metering pin", "tapered cushion spear", "row of holes cushion", "恒减速缓冲", "理想节流型线", "变节流缓冲", "多孔缓冲", "缓冲柱塞锥度",),
+        related=("mechanical/F-3301", "mechanical/F-3304", "mechanical/F-3305", "mechanical/F-3306",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-3407",
+        name="Best pivot points of a lifting cylinder for the smallest force",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Searches the base pin and the pin on the arm of a cylinder that lifts a hinged arm, inside the space you allow, for the smallest peak force over the whole lift, with a cylinder that really fits between its pins."
+        ),
+        methods=("Lever arm of a cylinder between two pins, smallest peak force",),
+        keywords=("cylinder mounting position", "pivot point optimization", "boom cylinder", "lifting arm", "smallest cylinder force", "tipping cylinder", "铰点位置优化", "铰点优化", "变幅油缸", "最省力的铰点", "举升机构", "三铰点",),
+        related=("mechanical/F-3401", "mechanical/F-3403", "mechanical/F-3208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-4113",
+        name="Direct-acting relief valve: chatter and damping",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks whether a direct-acting relief valve runs steadily or chatters at a given flow, with its natural frequency, damping ratio and the damping it needs."
+        ),
+        methods=("Linearised poppet and oil volume with the Routh criterion",),
+        keywords=("relief valve chatter", "relief valve stability", "valve squeal", "poppet valve vibration", "damping of a relief valve", "溢流阀啸叫", "溢流阀稳定性", "溢流阀振动", "溢流阀动态", "阀芯振荡", "阻尼设计",),
+        related=("mechanical/F-4101", "mechanical/F-4102", "mechanical/F-4303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-4308",
+        name="Load-sensing system: how several sections share the pump flow",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pump pressure, flow of every section and power loss of a load-sensing circuit with several movements at the same time, also when the pump is too small, for compensators in front of or behind the spools."
+        ),
+        methods=("Orifice equation and flow balance of parallel sections",),
+        keywords=("load sensing", "flow sharing", "pre-compensated valve", "post-compensated valve", "LUDV", "individual pressure compensator", "负载敏感", "流量分配", "抗流量饱和", "阀前补偿", "阀后补偿", "多路阀",),
+        related=("mechanical/F-4206", "mechanical/F-8005", "mechanical/F-8003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-4413",
+        name="Double nozzle-flapper pilot stage: control pressure, gains at null, leakage and flapper force",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Control pressures of a servo valve pilot stage with two nozzles and two fixed orifices over the position of the flapper, its flow and pressure gain at null, the oil it always uses and the force of the jets."
+        ),
+        methods=("Orifice bridge of two fixed and two variable orifices",),
+        keywords=("nozzle flapper", "flapper valve", "servo valve pilot stage", "null leakage", "pressure gain at null", "喷嘴挡板", "喷嘴挡板阀", "伺服阀先导级", "零位压力增益", "零位泄漏",),
+        related=("mechanical/F-4402", "mechanical/F-4404", "mechanical/F-4407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-4505",
+        name="Crossing bores in a manifold: stress at the corner and pressure fatigue",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stress at the edge where a cross bore meets a pressurised bore, from the stress concentration in a thick wall, with a check against yielding and, for a pulsating pressure, against the Goodman line."
+        ),
+        methods=("Lamé stresses with a small cross hole, Goodman line",),
+        keywords=("cross bore", "intersecting bores", "manifold fatigue", "stress concentration at a cross hole", "crossed drillings", "交叉孔", "相贯孔", "集成块疲劳", "交叉孔应力集中", "阀块强度", "脉冲疲劳",),
+        related=("mechanical/F-4503", "mechanical/F-3102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-6120",
+        name="Accumulator heat loss and storage efficiency with a thermal time constant",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure, gas temperature and lost energy of an accumulator that is charged, holds, gives its oil back and rests, for one cycle or a settled repeated one, with the heat flow to the wall described by a time constant."
+        ),
+        methods=("Ideal gas with a thermal time constant",),
+        keywords=("accumulator efficiency", "accumulator heat loss", "thermal time constant", "energy recovery accumulator", "hydraulic hybrid storage", "gas temperature accumulator", "蓄能器热损失", "蓄能器效率", "热时间常数", "能量回收蓄能器", "蓄能器保压压力下降",),
+        related=("mechanical/F-6103", "mechanical/F-6003", "mechanical/F-6002", "mechanical/F-6001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-8310",
+        name="Servo valve and cylinder area for a sinusoidal motion: load locus and supply pressure",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rated flow a servo valve needs so that its curve encloses the whole load locus of a mass, spring and damper moved back and forth, the cylinder area that needs the smallest valve, and the point of the cycle that decides."
+        ),
+        methods=("Load locus of a sinusoidal motion against the valve parabola",),
+        keywords=("load locus", "servo valve selection", "sinusoidal motion", "power matching", "valve and load matching", "shaker test cylinder", "负载轨迹", "负载匹配", "伺服阀选型", "正弦运动", "功率匹配", "动力机构匹配",),
+        related=("mechanical/F-4403", "mechanical/F-4402", "mechanical/F-4407", "mechanical/F-8301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-8311",
+        name="Pump-controlled cylinder or motor: dynamics and gain of the position loop",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Natural frequency, damping ratio, speed loss under load and highest stable position gain of a cylinder or motor in a closed circuit with a variable pump."
+        ),
+        methods=("One-sided oil spring with leakage, Routh criterion",),
+        keywords=("pump-controlled drive", "displacement control", "hydrostatic transmission dynamics", "closed circuit variable pump", "position loop gain", "electro-hydrostatic actuator", "泵控马达", "泵控缸", "泵控系统", "容积控制", "闭式回路动态", "电静液作动器",),
+        related=("mechanical/F-8303", "mechanical/F-8302", "mechanical/F-8308", "mechanical/F-8314",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-8312",
+        name="Force control of a hydraulic cylinder: gain limit, error and bandwidth",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest stable gain, steady error and bandwidth of a force loop with a servo valve, for a cylinder that pushes a mass against a spring, with a proportional or an integral controller."
+        ),
+        methods=("Linear force loop with valve, oil volume and load",),
+        keywords=("force control", "force loop", "pressure control loop", "test rig force servo", "load simulator", "force servo gain", "力控制", "力伺服", "加载系统", "力闭环", "压力闭环", "材料试验机",),
+        related=("mechanical/F-8306", "mechanical/F-8308", "mechanical/F-4402",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-8313",
+        name="Servo cylinder: position step followed in time",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Follows a valve-controlled cylinder in its position loop through a step: settling time, overshoot, speed, and the pressure peaks and lows in both chambers."
+        ),
+        methods=("Runge-Kutta integration of valve, chambers and piston",),
+        keywords=("valve-controlled cylinder simulation", "servo cylinder step response", "overshoot", "nonlinear hydraulic simulation", "阀控缸仿真", "阶跃响应", "定位时间", "超调", "液压伺服缸", "液压轴仿真",),
+        related=("mechanical/F-8306", "mechanical/F-4405", "mechanical/F-8301", "mechanical/F-8307",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-8314",
+        name="Pressure waves in a long hydraulic line: frequency response and resonance",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Response of a line to a pressure or flow that swings at a given frequency, from the wave equation with laminar friction that depends on the frequency, for a closed end, an orifice-like resistance or a volume."
+        ),
+        methods=("Wave equations with frequency-dependent friction",),
+        keywords=("transmission line dynamics", "distributed parameter line", "line resonance", "pressure pulsation in a hydraulic line", "sensing line response", "pipe impedance", "管路动态特性", "分布参数管路", "长管路", "管路谐振", "压力脉动传递", "测压管路频响", "长油管压力脉动", "油管末端放大",),
+        related=("mechanical/F-8311", "mechanical/F-1413", "mechanical/F-8201", "mechanical/F-6108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/F-9118",
+        name="Pneumatic cylinder stroke time by simulation of filling and emptying",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Follows the stroke of an air cylinder in time: one chamber fills through its valve, the other empties, and the piston moves with its load and friction. Gives stroke time, start delay, speeds, end pressures and impact energy."
+        ),
+        methods=("Mass and energy balance of both chambers, ISO 6358 flow",),
+        keywords=("pneumatic cylinder stroke time", "cylinder simulation", "filling and emptying", "impact speed air cylinder", "piston speed simulation", "气缸行程时间", "气缸仿真", "充排气模型", "气缸动作时间", "气缸末端速度", "气缸动态",),
+        related=("mechanical/F-9213", "mechanical/F-9215", "mechanical/F-9206", "mechanical/F-9205", "mechanical/F-9104",),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9411',
+        name='Cylindrical shell buckling under combined loads (NASA SP-8007)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic buckling of an unstiffened circular steel cylinder, such as a chimney, mast or silo wall, under axial compression, bending, external or internal pressure and torsion, with the lower-bound correlation factors and the linear interaction of NASA SP-8007.'
+        ),
+        methods=('NASA SP-8007 (1968) sections 4.2.1 to 4.2.5, equations 1 to 35',),
+        keywords=('cylindrical shell buckling', 'shell buckling interaction axial bending pressure torsion', 'NASA SP-8007 knockdown factor', 'steel chimney shell local buckling', '圆柱壳屈曲', '圆柱钢壳稳定', '轴压环压剪切组合屈曲', '薄壁圆筒局部稳定'),
+        related=('mechanical/V-3305', 'mechanical/G-9401', 'mechanical/G-9406'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8601',
+        name='Corrosion class and coating thickness of building steel (JGJ/T 251)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Atmospheric corrosion class of steel in buildings from the type of air and its humidity by the Chinese specification JGJ/T 251-2011, with the corrosion rate, the protection efficiency of a coating and the least thickness of paint or sprayed metal for the planned coating life.'
+        ),
+        methods=('JGJ/T 251-2011 tables 3.1.2, 3.1.5, 3.3.5 and 3.4.3',),
+        keywords=('atmospheric corrosion class steel', 'coating thickness for steel structure', 'zinc aluminium thermal spray thickness', 'JGJ/T 251 corrosion protection', '钢结构防腐 涂层厚度', '大气腐蚀性等级', '金属热喷涂 最小厚度', '建筑钢结构防腐蚀技术规程 JGJ/T 251'),
+        related=('mechanical/G-8602',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1104',
+        name='Design strength of structural steel by grade and thickness (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese structural steel Q235, Q345, Q390, Q420, Q460 and Q345GJ by plate thickness, with the yield and tensile strength and the grade factor, from GB 50017-2017 tables 4.4.1 and 4.4.2.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.1 and 4.4.2',),
+        keywords=('Q235 design strength', 'Q345 design strength thickness', 'Q355 Q390 Q420 Q460 strength', 'Chinese steel strength table', 'GB 50017 table 4.4.1', '钢材强度设计值', 'Q345 强度设计值 厚度', 'Q355 抗拉抗压抗弯强度设计值', 'Q345GJ 强度', '钢号修正系数'),
+        related=('mechanical/G-1105', 'mechanical/G-1109', 'mechanical/G-1102'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1105',
+        name='Design strength of seamless structural tubes and steel castings (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese seamless structural tubes Q235 to Q460 by wall thickness, and of steel castings such as ZG270-500 and ZG340-550H, from GB 50017-2017 tables 4.4.3 and 4.4.4.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.3 and 4.4.4',),
+        keywords=('seamless structural tube design strength', 'steel casting design strength', 'ZG270-500 strength', 'ZG340-550H', 'GB 50017 table 4.4.3', '结构用无缝钢管 强度设计值', '铸钢件 强度设计值', '铸钢节点 强度'),
+        related=('mechanical/G-1104', 'mechanical/G-1109'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9605',
+        name='Least inside bend radius of cold-formed steel (Hong Kong steel code)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Least inside radius for cold bending structural steel S275JRC, S355J0C and the MC and NC grades by thickness, from the sheet pile rules of the Hong Kong steel code 2011, with the strain in the outer fibre of the bend.'
+        ),
+        methods=('Hong Kong steel code 2011 tables 11.6 and 11.7',),
+        keywords=('minimum bend radius steel plate', 'cold bending inside radius S355', 'press brake bend radius structural steel', 'S355MC minimum bend radius', 'cold-formed sheet pile radius', '折弯最小内半径', '钢板冷弯 最小弯曲半径', 'S355 折弯半径'),
+        related=('mechanical/G-7203',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9602',
+        name='Shop tolerances of portal frame columns and beams (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of length, twist, sweep, end plate and bolt hole distance for the columns and rafters of light portal frame buildings, from the Chinese product standard JG/T 144-2016, with a check of a measured length.'
+        ),
+        methods=('JG/T 144-2016 tables 7, 11 and 12',),
+        keywords=('steel fabrication tolerance column length', 'beam sweep tolerance', 'bolt hole spacing tolerance', 'end plate tilt tolerance', 'portal frame shop tolerance', '钢柱 外形尺寸 允许偏差', '焊接实腹梁 允许偏差', '螺栓孔距 允许偏差', '侧弯矢高 允许偏差'),
+        related=('mechanical/G-9603',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9603',
+        name='Flange tilt, web offset and web flatness limits of welded H-sections (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed flange tilt, web offset, web flatness and size deviation of a welded H-section for light portal frames, at connections and elsewhere, from the Chinese product standard JG/T 144-2016, with a check of measured values.'
+        ),
+        methods=('JG/T 144-2016 tables 11 and 12',),
+        keywords=('welded H-section tolerance', 'flange tilt tolerance', 'web eccentricity tolerance built-up section', 'web flatness tolerance', 'flange out of square', '焊接 H 型钢 翼缘倾斜 允许偏差', '腹板偏心 允许偏差', '腹板平面度', '翼缘板垂直度'),
+        related=('mechanical/G-9602',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8304',
+        name='Fatigue moment range and cycles of a road bridge girder (EN 1991-2 Fatigue Load Model 3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Moment and stress range of a simply supported road bridge girder as the four-axle vehicle of Fatigue Load Model 3 crosses, by EN 1991-2, with the number of vehicles over the design life, the cycles of each passage and the equivalent range at 2 million cycles.'
+        ),
+        methods=('EN 1991-2:2003 4.6.1, 4.6.4 and table 4.5; rainflow counting',),
+        keywords=('fatigue load model 3', 'FLM3 EN 1991-2', 'bridge fatigue vehicle moment range', 'number of heavy vehicles per year fatigue', 'fatigue cycles estimate bridge girder', '疲劳荷载模型 3', '公路桥 疲劳车辆 应力幅', '循环次数估算 重车', '桥梁疲劳 EN 1991-2'),
+        related=('mechanical/G-8302', 'mechanical/G-8212', 'mechanical/G-8305'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7204',
+        name='Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.'
+        ),
+        methods=('GB 50018-2002 appendix B, tables B.1.1-1, -4, -5 and -6',),
+        keywords=('GB 50018 section properties', 'Chinese cold-formed C section table', 'lipped channel C160x60x20x2.5', 'Z purlin section properties China', 'cold-formed square tube properties GB', '冷弯薄壁型钢 截面特性表', 'C 型钢 截面特性', 'Z 型钢 檩条 截面特性', '斜卷边 Z 形钢', '方管 惯性矩 截面模量'),
+        related=('mechanical/G-7201', 'mechanical/G-7108', 'mechanical/G-7203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9206',
+        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.'
+        ),
+        methods=('AISC 360-16 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
+        keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
+        related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9604',
+        name='Rolling tolerances of hot-rolled beams, channels and angles (IS 1852)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of depth, flange or leg width, flange squareness, web position, camber, sweep and mass of hot-rolled beams, channels and angles, from the Indian Standard IS 1852:1985, with a check of measured values.'
+        ),
+        methods=('IS 1852:1985 4.1 to 4.3',),
+        keywords=('hot rolled section tolerances', 'rolling tolerance beam depth flange width', 'IS 1852 tolerance', 'camber and sweep tolerance rolled beam', 'flange out of square tolerance', 'mass tolerance rolled steel sections', '热轧型钢 尺寸偏差', '工字钢 截面高度 允许偏差', '翼缘斜度 弯曲度 偏差', '角钢 边宽 允许偏差'),
+        related=('mechanical/G-9602', 'mechanical/G-9603', 'mechanical/G-4606'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1106',
+        name='High strength steel S500 to S700 (EN 1993-1-12)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal strength of steel grades S500 to S700 by thickness, tension resistance with the net section rule of EN 1993-1-12, and fillet weld strength with matched or undermatched filler metal.'
+        ),
+        methods=('EN 1993-1-12:2007 tables 1 and 2, 6.2.3, 4.5.3.2',),
+        keywords=('S690 yield strength', 'S700MC strength', 'high strength steel Eurocode', 'EN 1993-1-12', 'S690QL tension member net section', 'undermatched weld filler S690', '高强钢 S690 屈服强度', 'S700MC 强度', '高强钢 抗拉 低匹配焊缝'),
+        related=('mechanical/G-1102', 'mechanical/G-1110', 'mechanical/G-2002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8415',
+        name='Composite beam in fire (EN 1994-1-2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Sagging moment and shear resistance of a simply supported composite beam after 30 to 240 minutes of standard fire, with the temperatures of flanges and web, the hot layers of the slab and the shear studs, by EN 1994-1-2. For bare, sprayed or boxed steel beams under a solid slab or a slab on profiled sheeting.'
+        ),
+        methods=('EN 1994-1-2:2005 4.3.4.2, Annex D.4 and E.1',),
+        keywords=('composite beam fire resistance', 'EN 1994-1-2 moment resistance', 'Eurocode 4 fire design beam', 'shear stud resistance in fire', 'unprotected composite beam R30', 'concrete slab temperature in fire', '组合梁 抗火', '组合梁 耐火极限 欧标', '栓钉 高温 承载力'),
+        related=('mechanical/G-8403', 'mechanical/G-8404', 'mechanical/G-8405', 'mechanical/G-8408'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9007',
+        name='Open web steel joist selection, KCS series (SJI 1994)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lightest KCS open web steel joist for uniform, partial and point loads on a simple span, with moment, shear, deflection and rows of bridging by the SJI table of 1994.'
+        ),
+        methods=('SJI standard specifications and load tables 1994, KCS joists',),
+        keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist', '空腹钢格栅梁', '钢搁栅 选型'),
+        related=('mechanical/G-9206', 'mechanical/G-8001', 'mechanical/G-9003'),
+    ),
+    PlannedCalculation(
         id="mechanical/S-2003",
         name="Complete size of a vertical gas-liquid separator",
         tier="cloud",

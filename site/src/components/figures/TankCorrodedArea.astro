@@ -1,0 +1,20 @@
+---
+/** Corroded area. Slots: L, t1 (average), t2 (least), ti (reading). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Left: a corroded patch on a tank shell with vertical lines for the readings. Right: a section through the shell along the worst line, thin in the middle.">
+  <Defs />
+  <rect x="30" y="24" width="170" height="226" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <path d="M66 96 C86 62 140 66 160 100 C178 134 168 190 132 204 C92 214 56 170 66 96 Z" fill="#f3d9d0" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1" stroke-dasharray="5 4"><path d="M86 48 V226 M144 48 V226" /></g>
+  <path d="M115 40 V234" stroke="#b93a0a" stroke-width="2" />
+  <path d="M290 24 H318 V250 H290 V224 C290 200 296 188 300 176 C306 160 308 150 307 138 C306 120 298 110 294 96 C291 84 290 76 290 60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#b93a0a">{[[290, 60], [295, 99], [307, 138], [299, 177], [291, 216]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M286 60 H240 M286 216 H240" /><line x1="248" y1="62" x2="248" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="282" y1="138" x2="305" y2="138" marker-end="url(#ah)" /><line x1="342" y1="138" x2="320" y2="138" marker-end="url(#ah)" /><path d="M352 190 L304 178" marker-end="url(#ah)" /><path d="M352 76 L322 90" marker-end="url(#ah)" /></g>
+  <g class="note"><text x="42" y="268">view of the shell</text><text x="270" y="268">section</text><text x="376" y="80">average</text></g>
+  <g class="sym"><Sym s={l.L} x={226} y={142} /><Sym s={l.t2} x={346} y={143} /><Sym s={l.ti} x={356} y={196} /><Sym s={l.t1} x={356} y={76} /></g>
+</svg>

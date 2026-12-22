@@ -1,0 +1,15 @@
+---
+/** Zones of a GO and a NO GO gauge beside the tolerance of a hole. Slots: G, K, H, z, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A tall band shows the tolerance of a hole between its two limits. Beside it a red zone near the bottom is the new GO gauge, a dashed line below it the wear limit, and a red zone at the top the NO GO gauge.">
+  <Defs />
+  <rect x="50.0" y="36.0" width="80.0" height="190.0" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M50 226 H424 M50 36 H424" stroke-dasharray="6 4" /><line x1="150.0" y1="184.2" x2="316.0" y2="184.2" stroke-dasharray="12 4 2 4" /><path d="M170 243.1 H290" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" /><line x1="308.0" y1="226.0" x2="308.0" y2="184.2" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M400 24 H420 M400 48 H420" /><line x1="412.0" y1="4.0" x2="412.0" y2="24.0" marker-end="url(#ah)" /><line x1="412.0" y1="68.0" x2="412.0" y2="48.0" marker-end="url(#ah)" /></g>
+  <rect x="180.0" y="172.2" width="100.0" height="24.0" fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6" /><rect x="310.0" y="24.0" width="90.0" height="24.0" fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6" />
+  <g class="note"><text x="230" y="164.2" text-anchor="middle">GO</text><text x="355" y="72" text-anchor="middle">NO GO</text></g>
+  <g class="sym halo"><Sym s={l.G} x="42" y="41" anchor="end" /><Sym s={l.K} x="42" y="231" anchor="end" /><Sym s={l.z} x="316" y="210.1" /><Sym s={l.H} x="420" y="80" anchor="middle" /></g><g class="sym load halo"><Sym s={l.w} x="298" y="250.1" /></g>
+</svg>

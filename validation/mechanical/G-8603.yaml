@@ -1,0 +1,180 @@
+calculation: mechanical/G-8603
+cases:
+- id: G-8603-V1
+  title: Beam flange of 12 mm with 2 µm loss per year
+  kind: hand_calculation
+  source: 'IS 4759:1996 table 1 and 9.2.1: 610 g/m², 610/7.047 = 86.56 µm, life 43.3 years; 50 m² carry 30.5 kg
+    of zinc.'
+  inputs:
+    product: fabricated
+    size: 12 mm
+    corrosion_rate: 2
+    surface_area: 50 m^2
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 86.5617
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 610.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+      service_life:
+        value: 43.2808
+        unit: '1'
+        rel_tol: 1.0e-05
+      zinc_weight:
+        value: 30.5
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-8603-V2
+  title: Purlin of 2.5 mm, 50 years wanted
+  kind: hand_calculation
+  source: 'IS 4759:1996 table 1 and 9.2.1: 460 g/m²; 1.5·50 = 75 µm = 528.5 g/m² are needed.'
+  inputs:
+    product: fabricated
+    size: 2.5 mm
+    corrosion_rate: 1.5
+    target_life: 50
+  expect:
+    warnings:
+    - life_not_reached
+    results:
+      least_thickness:
+        value: 65.276
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 460.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+      service_life:
+        value: 43.5173
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_for_life:
+        value: 75.0
+        unit: um
+        rel_tol: 1.0e-05
+      mass_for_life:
+        value: 528.525
+        unit: g/m**2
+        rel_tol: 1.0e-05
+- id: G-8603-V3
+  title: Measured coating on a bolt
+  kind: hand_calculation
+  source: 'IS 4759:1996 table 1 and 9.2.1: 300 g/m² from 10 mm on; 40 µm weigh 281.9 g/m².'
+  inputs:
+    product: threaded
+    size: 20 mm
+    measured_thickness: 40 um
+  expect:
+    warnings:
+    - coating_too_thin
+    results:
+      least_thickness:
+        value: 42.5713
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 300.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.06428
+        unit: '1'
+        rel_tol: 1.0e-05
+      measured_mass:
+        value: 281.88
+        unit: g/m**2
+        rel_tol: 1.0e-05
+- id: G-8603-V4
+  title: Limits of the size rows
+  kind: boundary
+  source: 'IS 4759:1996 table 1 and 9.2.1: 5 mm belongs to the first row.'
+  inputs:
+    product: fabricated
+    size: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 86.5617
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 610.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+- id: G-8603-V5
+  title: Small bolt
+  kind: hand_calculation
+  source: 'IS 4759:1996 table 1 and 9.2.1: 270 g/m² under 10 mm.'
+  inputs:
+    product: threaded
+    size: 8 mm
+    lot_size: 150
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 38.3142
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 270.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+      sample_size:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      acceptance_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8603-V6
+  title: Casting in a big lot
+  kind: hand_calculation
+  source: 'IS 4759:1996 table 1 and 9.2.1: 610 g/m²; table 2 asks for 50 parts with 5 failures from 10001 on.'
+  inputs:
+    product: casting
+    lot_size: 10001
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 86.5617
+        unit: um
+        rel_tol: 1.0e-05
+      least_mass:
+        value: 610.0
+        unit: g/m**2
+        rel_tol: 1.0e-05
+      sample_size:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      acceptance_number:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8603-V7
+  title: Sheet of 1 mm
+  kind: reject
+  source: The table starts at 1.2 mm.
+  inputs:
+    product: fabricated
+    size: 1 mm
+  expect_error: out_of_scope
+- id: G-8603-V8
+  title: Life wanted but no corrosion rate
+  kind: reject
+  source: The rate must be given.
+  inputs:
+    product: fabricated
+    size: 8 mm
+    target_life: 30
+  expect_error: missing_input

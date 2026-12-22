@@ -1,0 +1,466 @@
+calculation: mechanical/M-3306
+cases:
+- id: M-3306-V1
+  title: Ring-oiled bearing cooled by air
+  kind: cross_check
+  source: Film temperature by bisection; at each step friction and flow come from mechanical/M-3301.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.3
+      unit: m**2
+    air_temperature:
+      value: 20.0
+      unit: degC
+    allowed_temperature:
+      value: 70.0
+      unit: degC
+    allowed_film_thickness:
+      value: 9.0
+      unit: um
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      film_temperature:
+        value: 51.5910432
+        unit: degC
+        rel_tol: 1.0e-05
+      viscosity_result:
+        value: 24.4874907
+        unit: mPa*s
+        rel_tol: 1.0e-05
+      eccentricity_ratio:
+        value: 0.600127438
+        unit: '1'
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 23.9923537
+        unit: um
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 142.159695
+        unit: W
+        rel_tol: 1.0e-05
+      friction_coefficient:
+        value: 0.00678762543
+        unit: '1'
+        rel_tol: 1.0e-05
+      oil_flow:
+        value: 0.470576561
+        unit: L/min
+        rel_tol: 1.0e-05
+      temperature_reserve:
+        value: 18.4089568
+        unit: delta_degC
+        rel_tol: 1.0e-05
+- id: M-3306-V2
+  title: The same bearing with oil supply
+  kind: cross_check
+  source: Film temperature by bisection; at each step friction and flow come from mechanical/M-3301.
+  inputs:
+    cooling: oil
+    supply_temperature:
+      value: 40.0
+      unit: degC
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      film_temperature:
+        value: 46.5746408
+        unit: degC
+        rel_tol: 1.0e-05
+      viscosity_result:
+        value: 29.9973323
+        unit: mPa*s
+        rel_tol: 1.0e-05
+      eccentricity_ratio:
+        value: 0.553582719
+        unit: '1'
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 26.7850369
+        unit: um
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 165.743486
+        unit: W
+        rel_tol: 1.0e-05
+      friction_coefficient:
+        value: 0.0079136685
+        unit: '1'
+        rel_tol: 1.0e-05
+      oil_flow:
+        value: 0.434646755
+        unit: L/min
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 53.1492817
+        unit: degC
+        rel_tol: 1.0e-05
+- id: M-3306-V3
+  title: Fast bearing with extra oil flow
+  kind: cross_check
+  source: Film temperature by bisection; at each step friction and flow come from mechanical/M-3301.
+  inputs:
+    cooling: oil
+    supply_temperature:
+      value: 45.0
+      unit: degC
+    extra_flow:
+      value: 8.0
+      unit: L/min
+    density:
+      value: 860.0
+      unit: kg/m**3
+    specific_heat:
+      value: 1950.0
+      unit: J/(kg*K)
+    load:
+      value: 60.0
+      unit: kN
+    diameter:
+      value: 150.0
+      unit: mm
+    width:
+      value: 120.0
+      unit: mm
+    radial_clearance:
+      value: 110.0
+      unit: um
+    speed:
+      value: 1500.0
+      unit: rpm
+    viscosity_40:
+      value: 68.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 8.8
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      film_temperature:
+        value: 50.0422746
+        unit: degC
+        rel_tol: 1.0e-05
+      viscosity_result:
+        value: 36.918226
+        unit: mPa*s
+        rel_tol: 1.0e-05
+      eccentricity_ratio:
+        value: 0.647458557
+        unit: '1'
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 38.7795587
+        unit: um
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 3699.8452
+        unit: W
+        rel_tol: 1.0e-05
+      friction_coefficient:
+        value: 0.00523421024
+        unit: '1'
+        rel_tol: 1.0e-05
+      oil_flow:
+        value: 13.1263885
+        unit: L/min
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 55.0845492
+        unit: degC
+        rel_tol: 1.0e-05
+- id: M-3306-V4
+  title: Fan on the housing
+  kind: cross_check
+  source: Film temperature by bisection; at each step friction and flow come from mechanical/M-3301.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.5
+      unit: m**2
+    heat_transfer:
+      value: 40.0
+      unit: W/(m**2*K)
+    air_temperature:
+      value: 30.0
+      unit: degC
+    load:
+      value: 10.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 600.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      film_temperature:
+        value: 35.892255
+        unit: degC
+        rel_tol: 1.0e-05
+      viscosity_result:
+        value: 48.6014236
+        unit: mPa*s
+        rel_tol: 1.0e-05
+      eccentricity_ratio:
+        value: 0.705899604
+        unit: '1'
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 17.6460238
+        unit: um
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 117.845099
+        unit: W
+        rel_tol: 1.0e-05
+      friction_coefficient:
+        value: 0.00468890752
+        unit: '1'
+        rel_tol: 1.0e-05
+      oil_flow:
+        value: 0.331746882
+        unit: L/min
+        rel_tol: 1.0e-05
+- id: M-3306-B1
+  title: Very strong cooling
+  kind: boundary
+  source: With endless cooling the film keeps the temperature of the oil supply.
+  inputs:
+    cooling: oil
+    supply_temperature:
+      value: 50.0
+      unit: degC
+    extra_flow:
+      value: 1000000.0
+      unit: L/min
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      film_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 0.0001
+      outlet_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 0.0001
+- id: M-3306-W1
+  title: Hot bearing with a thin film
+  kind: cross_check
+  source: Film temperature by bisection; at each step friction and flow come from mechanical/M-3301.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.15
+      unit: m**2
+    air_temperature:
+      value: 30.0
+      unit: degC
+    allowed_temperature:
+      value: 70.0
+      unit: degC
+    allowed_film_thickness:
+      value: 12.0
+      unit: um
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect:
+    warnings:
+    - too_hot
+    results:
+      film_temperature:
+        value: 70.1096391
+        unit: degC
+        rel_tol: 1.0e-05
+      viscosity_result:
+        value: 12.8735242
+        unit: mPa*s
+        rel_tol: 1.0e-05
+      eccentricity_ratio:
+        value: 0.728181756
+        unit: '1'
+        rel_tol: 1.0e-05
+      film_thickness:
+        value: 16.3090947
+        unit: um
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 90.2466879
+        unit: W
+        rel_tol: 1.0e-05
+      friction_coefficient:
+        value: 0.00430896194
+        unit: '1'
+        rel_tol: 1.0e-05
+      oil_flow:
+        value: 0.570790364
+        unit: L/min
+        rel_tol: 1.0e-05
+      film_utilization:
+        value: 0.735785784
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-3306-R1
+  title: Air cooling without the area
+  kind: reject
+  source: The housing surface is missing.
+  inputs:
+    cooling: air
+    air_temperature:
+      value: 20.0
+      unit: degC
+    load:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect_error: missing_input
+- id: M-3306-R2
+  title: Bearing that overheats
+  kind: reject
+  source: No balance before the film breaks down.
+  inputs:
+    cooling: air
+    cooling_area:
+      value: 0.01
+      unit: m**2
+    air_temperature:
+      value: 40.0
+      unit: degC
+    load:
+      value: 40.0
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 3000.0
+      unit: rpm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+  expect_error: out_of_scope

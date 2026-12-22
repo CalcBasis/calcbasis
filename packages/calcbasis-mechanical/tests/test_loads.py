@@ -961,3 +961,80 @@ def test_flood_and_ice_limits_of_asce_7_02_agree_in_both_unit_systems():
     assert 0.133 * 0.376 == pytest.approx(0.05, rel=0.001)
     assert 280.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(4.09, abs=0.005)
     assert 400.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(5.84, abs=0.005)
+
+
+def test_petrochemical_frame_factors_reproduce_the_commentary_examples():
+    """GB 51006-2014, commentary to Appendix B: two frames with their floor and equipment factors."""
+    rows = [(4.133, 0.30, 23.686, 6.045, 0.949, 0.1447), (3.13, 0.314, 15.5, 6.42, 0.917, 0.2556)]
+    for coefficient, solidity, area, beam, floor, equipment in rows:
+        r = _run(
+            "L-4401",
+            basic_wind_pressure="0.5 kN/m^2",
+            height_factor=1.0,
+            frame_coefficient=coefficient,
+            solidity=solidity,
+            level_area=f"{area} m^2",
+            floor_beam_area=f"{beam} m^2",
+            equipment_shielded="yes",
+        )
+        assert round(r["floor_factor"], 3) == floor
+        assert round(r["equipment_factor"], 4) == equipment
+
+
+def test_restraint_factor_of_pipe_racks_is_continuous_and_grows_with_the_hot_pipe():
+    from calcbasis_mechanical.loads.l5406_gb_pipe_rack_thermal_thrust import restraint_factor
+
+    for count in (3, 4, 20):
+        values = [restraint_factor(count, i / 1000.0) for i in range(1, 1001)]
+        steps = [b - a for a, b in zip(values, values[1:], strict=False)]
+        assert min(steps) >= 0.0 and max(steps) < 0.02
+        assert values[0] >= 0.2 and values[-1] == 1.0
+
+
+def test_indian_risk_coefficient_reproduces_table_1():
+    """IS 875 (Part 3):1987, Table 1: k1 for 5, 25 and 100 years, printed to two decimals."""
+    from calcbasis_mechanical.loads.l4303_is_875_wind_load import risk_coefficient
+
+    table = {
+        "33": (0.82, 0.94, 1.05),
+        "39": (0.76, 0.92, 1.06),
+        "44": (0.73, 0.91, 1.07),
+        "47": (0.71, 0.90, 1.07),
+        "50": (0.70, 0.90, 1.08),
+        "55": (0.67, 0.89, 1.08),
+    }
+    for zone, row in table.items():
+        for life, k1 in zip((5.0, 25.0, 100.0), row, strict=True):
+            assert abs(risk_coefficient(zone, life, 0.63) - k1) < 0.0101
+
+
+def test_indian_floor_forces_add_up_to_the_base_shear():
+    floors = [{"weight": f"{900 - 50 * i} kN", "height": f"{3.2 * (i + 1)} m"} for i in range(6)]
+    common = dict(zone="V", soil="soft", response_reduction=3.0, frame="rc_moment_frame", floors=floors)
+    first = _run("L-8305", floor=1, **common)
+    assert abs(first["floor_shear"] - first["base_shear"]) < 1e-9 * first["base_shear"]
+
+
+def test_electrical_equipment_curve_starts_at_0_40_and_is_continuous():
+    from calcbasis_mechanical.loads.l8206_gb_electrical_equipment_seismic import coefficient
+
+    assert abs(coefficient(1e-9, 0.4, 1.0, 0.05) - 0.40) < 1e-6
+    for corner in (0.1, 0.4, 2.0):
+        assert abs(coefficient(corner - 1e-9, 0.4, 1.0, 0.02) - coefficient(corner + 1e-9, 0.4, 1.0, 0.02)) < 1e-6
+
+
+def test_spectrum_comparison_agrees_with_the_single_code_calculations():
+    r = _run(
+        "L-8307",
+        period="0.8 s",
+        asce_sds=0.6,
+        asce_sd1=0.4,
+        en_ground_acceleration="1.5 m/s^2",
+        en_ground_type="D",
+        gb_design_acceleration="0.15g",
+        gb_characteristic_period="0.55 s",
+    )
+    asce = _run("L-6005", period="0.8 s", s_ds=0.6, s_d1=0.4)
+    gb = _run("L-8005", period="0.8 s", characteristic_period="0.55 s", alpha_max=0.34)
+    assert abs(r["asce_acceleration"] - asce["spectral_acceleration"]) < 1e-12
+    assert abs(r["gb_acceleration"] - gb["seismic_coefficient"]) < 1e-12

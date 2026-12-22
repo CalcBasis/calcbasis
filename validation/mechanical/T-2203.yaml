@@ -1,0 +1,219 @@
+calculation: mechanical/T-2203
+cases:
+- id: T-2203-P1
+  title: Thin plate
+  kind: published
+  source: API Standard 650, 11th edition with Addendum 3 (2011), Figure 5-6. 150 mm, 75 mm or 2.5·t.
+  inputs:
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    weld_size:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      vertical_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_limit:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_limit:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      between_limit:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2203-P2
+  title: Thick plate as welded
+  kind: published
+  source: API Standard 650, 11th edition with Addendum 3 (2011), Figure 5-6. 250 mm and 150 mm.
+  inputs:
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    weld_size:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      vertical_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      between_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2203-V1
+  title: Large welds
+  kind: hand_calculation
+  source: 8·36 = 288 mm everywhere; 288/200 = 144 %.
+  inputs:
+    shell_thickness:
+      value: 38.0
+      unit: mm
+    weld_size:
+      value: 36.0
+      unit: mm
+    vertical_joint_distance:
+      value: 300.0
+      unit: mm
+    horizontal_joint_distance:
+      value: 320.0
+      unit: mm
+    bottom_distance:
+      value: 200.0
+      unit: mm
+    opening_distance:
+      value: 290.0
+      unit: mm
+  expect:
+    warnings:
+    - bottom_too_close
+    results:
+      vertical_limit:
+        value: 288.0
+        unit: mm
+        rel_tol: 1.0e-06
+      between_limit:
+        value: 288.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 144.0
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2203-V2
+  title: Heat-treated thick plate, openings close together
+  kind: hand_calculation
+  source: 2.5·38 = 95 mm between welds, but 288 mm for separate plates.
+  inputs:
+    shell_thickness:
+      value: 38.0
+      unit: mm
+    weld_size:
+      value: 36.0
+      unit: mm
+    stress_relieved: 'yes'
+    opening_distance:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - shared_plate
+    results:
+      vertical_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_limit:
+        value: 95.0
+        unit: mm
+        rel_tol: 1.0e-06
+      between_limit:
+        value: 95.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shared_plate_limit:
+        value: 288.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2203-V3
+  title: Small nozzle without reinforcement near the bottom
+  kind: hand_calculation
+  source: 75 mm for any plate.
+  inputs:
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    weld_size:
+      value: 10.0
+      unit: mm
+    reinforced: 'no'
+    bottom_distance:
+      value: 75.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bottom_limit:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-2203-B1
+  title: Exactly 12.5 mm
+  kind: boundary
+  source: Still a thin plate.
+  inputs:
+    shell_thickness:
+      value: 12.5
+      unit: mm
+    weld_size:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      vertical_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2203-B2
+  title: 12.7 mm
+  kind: boundary
+  source: 'Already thick: 1/2 in plate counts above 12.5 mm.'
+  inputs:
+    shell_thickness:
+      value: 12.7
+      unit: mm
+    weld_size:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      vertical_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2203-R1
+  title: No weld size
+  kind: reject
+  source: The weld size is needed for thick plates.
+  inputs:
+    shell_thickness:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input

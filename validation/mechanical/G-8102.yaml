@@ -1,0 +1,241 @@
+calculation: mechanical/G-8102
+cases:
+- id: G-8102-V1
+  title: Office floor, interior beam of 9 m
+  kind: hand_calculation
+  source: 'JGJ 3-2010 A.0.2, A.0.3: w = 4.55·18·9 = 737.1 kN, F_p = 0.3·e^(−1.75) = 0.05213 kN, a_p = 0.05213·9.8/(0.03·737.1)
+    = 0.0231 m/s², limit 0.05 m/s².'
+  inputs:
+    place: residence_office_church
+    frequency: 5 Hz
+    damping: 3 %
+    floor_weight: 4.55 kN/m^2
+    span: 9 m
+    beam_position: interior
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.0231038
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.05
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.462077
+        unit: '1'
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 737.1
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.0521322
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 3.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V2
+  title: Mall at 3 Hz with a known weight
+  kind: hand_calculation
+  source: 'JGJ 3-2010 A.0.2, A.0.3: a_p = 0.3·e^(−1.05)·9.8/(0.02·600) = 0.0857 m/s²; the limit at 3 Hz lies halfway,
+    0.185 m/s².'
+  inputs:
+    place: mall
+    frequency: 3 Hz
+    effective_weight: 600 kN
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.0857347
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.185
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.463431
+        unit: '1'
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.104981
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V3
+  title: Light edge beam that is too lively
+  kind: hand_calculation
+  source: 'JGJ 3-2010 A.0.2, A.0.3: C = 1, w = 3·36 = 108 kN, a_p = 0.3·e^(−1.575)·9.8/(0.02·108) = 0.2818 m/s²
+    against 0.05 m/s².'
+  inputs:
+    place: residence_office_church
+    frequency: 4.5 Hz
+    floor_weight: 3 kN/m^2
+    span: 6 m
+  expect:
+    warnings:
+    - comfort_exceeded
+    results:
+      acceleration:
+        value: 0.28176
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.05
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 5.63521
+        unit: '1'
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.0621023
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V4
+  title: Indoor footbridge below 3 Hz, narrow deck
+  kind: hand_calculation
+  source: 'JGJ 3-2010 A.0.2, A.0.3: B = 2·20 = 40 m is held to 4 m, w = 5·4·20 = 400 kN, p_0 = 0.42 kN, limit at
+    2.5 Hz is 0.2025 m/s².'
+  inputs:
+    place: indoor_footbridge
+    frequency: 2.5 Hz
+    floor_weight: 5 kN/m^2
+    span: 20 m
+    beam_position: interior
+    floor_width: 4 m
+  expect:
+    warnings:
+    - comfort_exceeded
+    - low_frequency
+    - width_limited
+    results:
+      acceleration:
+        value: 0.428951
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.2025
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 2.11828
+        unit: '1'
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.175082
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V5
+  title: Limit exactly at 4 Hz
+  kind: boundary
+  source: 'Table 3.7.7: from 4 Hz on the limit is 0.05 m/s².'
+  inputs:
+    place: residence_office_church
+    frequency: 4 Hz
+    effective_weight: 500 kN
+    damping: 5 %
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.0289998
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.05
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.579996
+        unit: '1'
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.0739791
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V6
+  title: Outdoor footbridge
+  kind: hand_calculation
+  source: 'JGJ 3-2010 A.0.2, A.0.3: 0.42·e^(−1.4)·9.8/(0.01·800); the table has no limit.'
+  inputs:
+    place: outdoor_footbridge
+    frequency: 4 Hz
+    effective_weight: 800 kN
+  expect:
+    warnings:
+    - no_limit
+    results:
+      acceleration:
+        value: 0.126874
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      moving_weight:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      walking_force:
+        value: 0.103571
+        unit: kN
+        rel_tol: 1.0e-05
+      damping_used:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: G-8102-V7
+  title: No weight given
+  kind: reject
+  source: Neither the moving weight nor the floor load with the span is given.
+  inputs:
+    place: mall
+    frequency: 4 Hz
+  expect_error: missing_input

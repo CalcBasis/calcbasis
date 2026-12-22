@@ -1,0 +1,324 @@
+calculation: mechanical/M-3111
+cases:
+- id: M-3111-V1
+  title: AISI 52100 ball bearing at 150 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: AISI_52100
+    temperature:
+      value: 150.0
+      unit: degC
+    room_hardness: 62.0
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30.0
+      unit: kN
+    basic_life:
+      value: 20000.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 2.16433149
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 59.8356685
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.983701138
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.994537259
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_load_rating:
+        value: 29.8361178
+        unit: kN
+        rel_tol: 1.0e-06
+      hot_life:
+        value: 19674.0228
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3111-V2
+  title: M-50 roller bearing at 300 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: AISI_M50
+    temperature:
+      value: 300.0
+      unit: degC
+    room_hardness: 63.0
+    bearing_type: roller
+    dynamic_load_rating:
+      value: 80.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 3.51167532
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 59.4883247
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.950119482
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.984766955
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_load_rating:
+        value: 78.7813564
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3111-V3
+  title: Carburised AISI 8620 at 120 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: AISI_8620
+    temperature:
+      value: 120.0
+      unit: degC
+    room_hardness: 61.0
+    bearing_type: roller
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 1.77176937
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 59.2282306
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.925726044
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.977112895
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-V4
+  title: AISI 52100 in degrees Fahrenheit
+  kind: hand_calculation
+  source: 'The second fit of table 4, for degrees Fahrenheit: α = 0.00034, β = 1.6 at 350 °F.'
+  inputs:
+    steel: AISI_52100
+    temperature:
+      value: 350.0
+      unit: degF
+    bearing_type: ball
+  expect:
+    warnings:
+    - too_soft
+    results:
+      hardness_loss:
+        value: 2.77299883
+        unit: '1'
+        rel_tol: 0.06
+      hot_hardness:
+        value: 57.2270012
+        unit: '1'
+        rel_tol: 0.003
+- id: M-3111-B1
+  title: Room temperature
+  kind: boundary
+  source: At 22 °C and 60 HRC nothing changes.
+  inputs:
+    steel: AISI_52100
+    temperature:
+      value: 22.0
+      unit: degC
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      life_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_load_rating:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3111-W1
+  title: Too soft
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: CBS_1000M
+    temperature:
+      value: 450.0
+      unit: degC
+    bearing_type: ball
+  expect:
+    warnings:
+    - too_soft
+    results:
+      hardness_loss:
+        value: 8.96098637
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 51.0390136
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.408158934
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.741782248
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-V5
+  title: CBS 600 at 200 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: CBS_600
+    temperature:
+      value: 200.0
+      unit: degC
+    room_hardness: 62.0
+    bearing_type: ball
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 1.8882925
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 60.1117075
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 1.01123338
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 1.00373052
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-V6
+  title: CBS 1000 at 250 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: CBS_1000
+    temperature:
+      value: 250.0
+      unit: degC
+    room_hardness: 62.0
+    bearing_type: ball
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 3.20173379
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 58.7982662
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.886766677
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.960733914
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-V7
+  title: Vasco X2 at 250 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: Vasco_X2
+    temperature:
+      value: 250.0
+      unit: degC
+    room_hardness: 62.0
+    bearing_type: ball
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 2.15568202
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 59.844318
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.984552356
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.994824041
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-V8
+  title: Super Nitralloy at 200 °C
+  kind: hand_calculation
+  source: Hand calculation with logarithms from equations 6 and 7 of the source.
+  inputs:
+    steel: Super_Nitralloy
+    temperature:
+      value: 200.0
+      unit: degC
+    room_hardness: 62.0
+    bearing_type: ball
+  expect:
+    no_warnings: true
+    results:
+      hardness_loss:
+        value: 1.94943769
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_hardness:
+        value: 60.0505623
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 1.00506904
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 1.00168683
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3111-R1
+  title: AISI 52100 at 300 °C
+  kind: reject
+  source: The data of this steel end at 260 °C.
+  inputs:
+    steel: AISI_52100
+    temperature:
+      value: 300.0
+      unit: degC
+    bearing_type: ball
+  expect_error: out_of_scope

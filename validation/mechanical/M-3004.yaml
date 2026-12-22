@@ -1,0 +1,361 @@
+calculation: mechanical/M-3004
+cases:
+- id: M-3004-P1
+  title: Deep groove ball bearing 6205
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 4, column ISO.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 7.9
+      unit: mm
+    pitch_diameter:
+      value: 39.0
+      unit: mm
+    elements: 9
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 7.8
+        unit: kN
+        rel_tol: 0.002
+- id: M-3004-P2
+  title: Angular contact ball bearing 7308
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 4, column ISO.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 15.9
+      unit: mm
+    pitch_diameter:
+      value: 65.0
+      unit: mm
+    elements: 12
+    contact_angle:
+      value: 40.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 33.18
+        unit: kN
+        rel_tol: 0.003
+- id: M-3004-P3
+  title: Cylindrical roller bearing NU 408
+  kind: published
+  source: Morales-Espejel and Gabelli 2020, table 4, column ISO.
+  inputs:
+    bearing_type: radial_roller
+    element_diameter:
+      value: 17.0
+      unit: mm
+    pitch_diameter:
+      value: 75.0
+      unit: mm
+    elements: 10
+    roller_length:
+      value: 15.68
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 90.5
+        unit: kN
+        rel_tol: 0.003
+- id: M-3004-P4
+  title: Factor f_0, radial ball, γ = 0.1
+  kind: published
+  source: ISO 76:1987 (IS 3823), table 1.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 100.0
+      unit: mm
+    elements: 5
+    contact_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_factor:
+        value: 16.4
+        unit: '1'
+        rel_tol: 0.017
+- id: M-3004-P5
+  title: Factor f_0, radial ball, γ = 0.3
+  kind: published
+  source: ISO 76:1987 (IS 3823), table 1.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 33.3333333333
+      unit: mm
+    elements: 5
+    contact_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_factor:
+        value: 11.8
+        unit: '1'
+        rel_tol: 0.017
+- id: M-3004-P6
+  title: Factor f_0, self aligning ball, γ = 0.2
+  kind: published
+  source: ISO 76:1987 (IS 3823), table 1.
+  inputs:
+    bearing_type: self_aligning_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 50.0
+      unit: mm
+    elements: 5
+    contact_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_factor:
+        value: 2.8
+        unit: '1'
+        rel_tol: 0.017
+- id: M-3004-P7
+  title: Factor f_0, thrust ball, γ = 0.1
+  kind: published
+  source: ISO 76:1987 (IS 3823), table 1.
+  inputs:
+    bearing_type: thrust_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 50.0
+      unit: mm
+    elements: 5
+    contact_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_factor:
+        value: 53.5
+        unit: '1'
+        rel_tol: 0.017
+- id: M-3004-V1
+  title: Two rows of balls, 25°
+  kind: hand_calculation
+  source: Hertz ellipse in Johnson's form with numerical elliptic integrals.
+  inputs:
+    bearing_type: radial_ball
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 70.0
+      unit: mm
+    elements: 15
+    rows: 2
+    contact_angle:
+      value: 25.0
+      unit: deg
+    static_load:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 58.8526079
+        unit: kN
+        rel_tol: 1.0e-06
+      static_factor:
+        value: 15.0316361
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamma:
+        value: 0.155367049
+        unit: '1'
+        rel_tol: 1.0e-06
+      element_load:
+        value: 10.822778
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 2.9426304
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_at_load:
+        value: 2930.92059
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3004-V2
+  title: Self-aligning ball bearing
+  kind: hand_calculation
+  source: Hertz ellipse in Johnson's form with numerical elliptic integrals.
+  inputs:
+    bearing_type: self_aligning_ball
+    element_diameter:
+      value: 10.0
+      unit: mm
+    pitch_diameter:
+      value: 60.0
+      unit: mm
+    elements: 14
+    rows: 2
+    contact_angle:
+      value: 10.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 7.26540546
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 4600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3004-V3
+  title: Thrust roller bearing with 60°
+  kind: hand_calculation
+  source: Written out by hand.
+  inputs:
+    bearing_type: thrust_roller
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 90.0
+      unit: mm
+    elements: 20
+    contact_angle:
+      value: 60.0
+      unit: deg
+    roller_length:
+      value: 15.0
+      unit: mm
+    static_load:
+      value: 400.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 640.165978
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 1.60041495
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_at_load:
+        value: 3161.86769
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3004-B1
+  title: Flat thrust ball bearing, 90°
+  kind: boundary
+  source: 'γ = 0: both washers alike, f_0 = 61.6 in ISO 76.'
+  inputs:
+    bearing_type: thrust_ball
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 70.0
+      unit: mm
+    elements: 14
+    contact_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      static_rating:
+        value: 124.125372
+        unit: kN
+        rel_tol: 1.0e-06
+      static_factor:
+        value: 61.6
+        unit: '1'
+        rel_tol: 0.001
+      gamma:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-3004-W1
+  title: Load above the rating
+  kind: hand_calculation
+  source: Written out by hand.
+  inputs:
+    bearing_type: radial_roller
+    static_load:
+      value: 100.0
+      unit: kN
+    element_diameter:
+      value: 17.0
+      unit: mm
+    pitch_diameter:
+      value: 75.0
+      unit: mm
+    elements: 10
+    roller_length:
+      value: 15.68
+      unit: mm
+  expect:
+    warnings:
+    - above_rating
+    results:
+      static_safety:
+        value: 0.907014827
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3004-R1
+  title: Roller bearing without the roller length
+  kind: reject
+  source: The length sets the rating.
+  inputs:
+    bearing_type: radial_roller
+    element_diameter:
+      value: 17.0
+      unit: mm
+    pitch_diameter:
+      value: 75.0
+      unit: mm
+    elements: 10
+  expect_error: missing_input
+- id: M-3004-R2
+  title: Thrust bearing with 15°
+  kind: reject
+  source: The angle belongs to a radial bearing.
+  inputs:
+    bearing_type: thrust_ball
+    element_diameter:
+      value: 12.0
+      unit: mm
+    pitch_diameter:
+      value: 70.0
+      unit: mm
+    elements: 14
+    contact_angle:
+      value: 15.0
+      unit: deg
+  expect_error: conflicting_inputs

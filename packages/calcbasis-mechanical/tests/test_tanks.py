@@ -229,3 +229,83 @@ def test_pressure_and_added_head_give_the_same_shell():
     gas = out("T-2006", liquid_level=q(12.0, "m"), internal_pressure=q(10.0, "kPa"), **given)
     head = 12.0 + gas["added_head"]
     assert gas["design_thickness"] == pytest.approx(4.9 * 20.0 * (head - 0.3) * 0.8 / 160.0)
+
+
+@pytest.mark.parametrize("position", ["lower_two", "upper"])
+def test_the_level_of_an_old_shell_is_the_inverse_of_its_thickness(position):
+    tank = {"diameter": q(30.0, "m"), "specific_gravity": 0.85, "joint_efficiency": 0.85}
+    lower = 0.0 if position == "lower_two" else 5.0
+    plate = out(
+        "T-7001",
+        liquid_height=q(9.0, "m"),
+        course_position=position,
+        corrosion_allowance=q(1.0, "mm"),
+        **tank,
+    )["required_thickness"]
+    thick = [{"height": q(2.5, "m"), "thickness": q(40.0, "mm")}] * (2 if lower else 0)
+    shell = [*thick, {"height": q(12.0, "m"), "thickness": q(plate, "mm")}]
+    back = out("T-7003", courses=shell, corrosion_allowance=q(1.0, "mm"), **tank)
+    assert back["stress_level"] == pytest.approx(9.0 + lower)
+
+
+def test_the_bottom_ends_at_the_smallest_thickness_after_the_longest_interval():
+    bottom = {
+        "soil_side_thickness": q(5.0, "mm"),
+        "product_side_thickness": q(5.5, "mm"),
+        "soil_side_rate": q(0.2, "mm/year"),
+        "product_side_rate": q(0.05, "mm/year"),
+    }
+    longest = out("T-7005", interval=q(5.0, "year"), **bottom)["longest_interval"]
+    end = out("T-7005", interval=q(longest, "year"), **bottom)
+    assert end["remaining_thickness"] == pytest.approx(end["required_thickness"])
+
+
+@pytest.mark.parametrize("thickness", [13.0, 17.0, 21.0, 25.0])
+def test_old_steel_is_cleared_exactly_at_the_temperature_of_the_curve(thickness):
+    tank = {
+        "diameter": q(40.0, "m"),
+        "liquid_height": q(14.0, "m"),
+        "specific_gravity": 0.9,
+        "shell_thickness": q(thickness, "mm"),
+        "stressed_thickness": q(thickness, "mm"),
+    }
+    limit = out("T-7007", metal_temperature=q(-10.0, "degC"), **tank)["exemption_temperature"]
+    assert out("T-7007", metal_temperature=q(limit + 0.01, "degC"), **tank)["acceptable"] == 1.0
+    assert out("T-7007", metal_temperature=q(limit - 0.01, "degC"), **tank)["acceptable"] == 0.0
+
+
+FLOATING = {
+    "roof_diameter": q(39.6, "m"),
+    "tank_diameter": q(40.0, "m"),
+    "compartments": 16,
+    "rim_height": q(900.0, "mm"),
+    "roof_mass": q(150000.0, "kg"),
+    "specific_gravity": 0.85,
+}
+
+
+def test_many_small_compartments_make_the_flooded_roof_sink_like_the_sound_one():
+    roof = {**FLOATING, "compartments": 200, "ring_width": q(0.05, "m")}
+    result = out("T-4202", **roof)
+    assert result["flooded_draft"] == pytest.approx(result["normal_draft"], rel=1e-3)
+    assert result["tilt"] < 0.01
+
+
+def test_a_ring_of_pontoons_sinks_deeper_and_tilts_more_than_a_double_deck():
+    pontoon = out("T-4201", pontoon_width=q(4.0, "m"), deck_mass=q(1.0, "kg"), **FLOATING)
+    double = out("T-4202", ring_width=q(4.0, "m"), **FLOATING)
+    assert pontoon["flooded_draft"] > double["flooded_draft"]
+    assert pontoon["tilt"] > double["tilt"]
+
+
+def test_the_needed_reinforcing_plate_just_replaces_the_hole():
+    nozzle = {
+        "hole_diameter": q(520.0, "mm"),
+        "shell_thickness": q(12.0, "mm"),
+        "required_shell_thickness": q(10.5, "mm"),
+        "plate_width": q(1000.0, "mm"),
+        "neck_thickness": q(9.5, "mm"),
+        "neck_outside": q(150.0, "mm"),
+    }
+    needed = out("T-2201", plate_thickness=q(5.0, "mm"), **nozzle)["required_plate_thickness"]
+    assert out("T-2201", plate_thickness=q(needed, "mm"), **nozzle)["utilization"] == pytest.approx(100.0)
