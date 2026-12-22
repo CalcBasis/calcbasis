@@ -1,0 +1,219 @@
+calculation: mechanical/M-1319
+cases:
+- id: M-1319-V1
+  title: 20 kg fall 50 mm
+  kind: hand_calculation
+  source: Runge-Kutta integration of mass and spring from the hit to the turning point.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 50
+      unit: mm
+    stiffness:
+      value: 2
+      unit: kN/mm
+    static_stress:
+      value: 5
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 3.23115875
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 6.4623175
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_factor:
+        value: 32.9486496
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_stress:
+        value: 164.743248
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.464065488
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 0.990285312
+        unit: m/s
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 9.80665
+        unit: J
+        rel_tol: 1.0e-06
+      static_deflection_result:
+        value: 0.0980665
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1319-V2
+  title: The same onto a beam of 30 kg
+  kind: hand_calculation
+  source: Mass share of the beam from ∫ of its squared deflection curve, speed after the hit from the momentum,
+    then time integration.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 50
+      unit: mm
+    stiffness:
+      value: 2
+      unit: kN/mm
+    struck_part: beam_middle
+    part_mass:
+      value: 30
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.48194687
+        unit: mm
+        rel_tol: 1.0e-06
+      energy_share:
+        value: 57.8512397
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1319-V3
+  title: Truck runs onto a bar
+  kind: hand_calculation
+  source: Horizontal hit at 1.5 m/s with a third of the 40 kg bar; time integration without weight.
+  inputs:
+    impact: horizontal
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 1.5
+      unit: m/s
+    stiffness:
+      value: 0.5
+      unit: kN/mm
+    struck_part: bar_end
+    part_mass:
+      value: 40
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 19.9263349
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 9.96316746
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-1319-B1
+  title: Load put on suddenly
+  kind: boundary
+  source: Without height of fall the force is twice the weight.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 0
+      unit: mm
+    static_deflection:
+      value: 0.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1319-W1
+  title: Part yields
+  kind: hand_calculation
+  source: V1 with 30 MPa static stress.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 50
+      unit: mm
+    stiffness:
+      value: 2
+      unit: kN/mm
+    static_stress:
+      value: 30
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - part_yields
+    results:
+      impact_stress:
+        value: 988.459489
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1319-R1
+  title: Speed missing
+  kind: reject
+  source: A horizontal hit needs a speed.
+  inputs:
+    impact: horizontal
+    mass:
+      value: 100
+      unit: kg
+    stiffness:
+      value: 0.5
+      unit: kN/mm
+  expect_error: missing_input
+- id: M-1319-R2
+  title: Stiffness and deflection given
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 50
+      unit: mm
+    stiffness:
+      value: 2
+      unit: kN/mm
+    static_deflection:
+      value: 0.1
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-1319-R3
+  title: Static stress missing
+  kind: reject
+  source: The yield strength alone gives no check.
+  inputs:
+    mass:
+      value: 20
+      unit: kg
+    drop_height:
+      value: 50
+      unit: mm
+    stiffness:
+      value: 2
+      unit: kN/mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: missing_input

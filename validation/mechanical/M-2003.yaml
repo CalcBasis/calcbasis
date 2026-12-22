@@ -1,0 +1,398 @@
+calculation: mechanical/M-2003
+cases:
+- id: M-2003-V1
+  title: Two helical gears between the bearings
+  kind: hand_calculation
+  source: Reactions from a 2 × 2 system for each plane; moments scanned at 20 000 places.
+  inputs:
+    first_bearing:
+      value: 0
+      unit: mm
+    second_bearing:
+      value: 400
+      unit: mm
+    loads:
+    - position:
+        value: 120
+        unit: mm
+      force_y:
+        value: -3.2
+        unit: kN
+      force_z:
+        value: 1.2
+        unit: kN
+      couple_y:
+        value: 45
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: 480
+        unit: N*m
+    - position:
+        value: 300
+        unit: mm
+      force_y:
+        value: 2.1
+        unit: kN
+      force_z:
+        value: 5.4
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: -60
+        unit: N*m
+      torque:
+        value: -480
+        unit: N*m
+    allowable_stress:
+      value: 60
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reaction_first_y:
+        value: 1.8275
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first_z:
+        value: -2.34
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_y:
+        value: -0.7275
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_z:
+        value: -4.26
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first:
+        value: 2.96906656
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second:
+        value: 4.32167285
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 491.414858
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_position:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_torque:
+        value: 480.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_equivalent_moment:
+        value: 643.652517
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_position:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 47.8079486
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2003-V2
+  title: Overhanging pulley
+  kind: hand_calculation
+  source: Reactions from a 2 × 2 system for each plane; moments scanned at 20 000 places.
+  inputs:
+    first_bearing:
+      value: 0
+      unit: mm
+    second_bearing:
+      value: 300
+      unit: mm
+    loads:
+    - position:
+        value: -90
+        unit: mm
+      force_y:
+        value: -2.5
+        unit: kN
+      force_z:
+        value: 0
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: 200
+        unit: N*m
+    - position:
+        value: 140
+        unit: mm
+      force_y:
+        value: 1.8
+        unit: kN
+      force_z:
+        value: -4.0
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: -200
+        unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      reaction_first_y:
+        value: 2.29
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first_z:
+        value: 2.13333333
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_y:
+        value: -1.59
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_z:
+        value: 1.86666667
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first:
+        value: 3.1297302
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second:
+        value: 2.45204903
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 392.327845
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_position:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_torque:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_equivalent_moment:
+        value: 428.860278
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_position:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2003-B1
+  title: Single force in the middle
+  kind: boundary
+  source: F/2 on each bearing and F·L/4.
+  inputs:
+    first_bearing:
+      value: 0
+      unit: mm
+    second_bearing:
+      value: 500
+      unit: mm
+    loads:
+    - position:
+        value: 250
+        unit: mm
+      force_y:
+        value: -4
+        unit: kN
+      force_z:
+        value: 0
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: 0
+        unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      reaction_first_y:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first_z:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      reaction_second_y:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_z:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      reaction_first:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_position:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      largest_equivalent_moment:
+        value: 500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_position:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2003-W1
+  title: Torque leaves at the shaft end
+  kind: hand_calculation
+  source: Reactions from a 2 × 2 system for each plane; moments scanned at 20 000 places.
+  inputs:
+    first_bearing:
+      value: 0
+      unit: mm
+    second_bearing:
+      value: 400
+      unit: mm
+    loads:
+    - position:
+        value: 200
+        unit: mm
+      force_y:
+        value: -1
+        unit: kN
+      force_z:
+        value: -2
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: 100
+        unit: N*m
+  expect:
+    warnings:
+    - torque_not_balanced
+    results:
+      reaction_first_y:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first_z:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_y:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second_z:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_first:
+        value: 1.11803399
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_second:
+        value: 1.11803399
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 223.606798
+        unit: N*m
+        rel_tol: 1.0e-06
+      moment_position:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_torque:
+        value: 100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_equivalent_moment:
+        value: 239.791576
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_position:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2003-R1
+  title: Bearings swapped
+  kind: reject
+  source: The first bearing is to the right of the second.
+  inputs:
+    first_bearing:
+      value: 400
+      unit: mm
+    second_bearing:
+      value: 0
+      unit: mm
+    loads:
+    - position:
+        value: 200
+        unit: mm
+      force_y:
+        value: -1
+        unit: kN
+      force_z:
+        value: 0
+        unit: kN
+      couple_y:
+        value: 0
+        unit: N*m
+      couple_z:
+        value: 0
+        unit: N*m
+      torque:
+        value: 0
+        unit: N*m
+  expect_error: out_of_scope
+- id: M-2003-R2
+  title: No loads
+  kind: reject
+  source: The table is empty.
+  inputs:
+    first_bearing:
+      value: 0
+      unit: mm
+    second_bearing:
+      value: 400
+      unit: mm
+    loads: []
+  expect_error: invalid_value

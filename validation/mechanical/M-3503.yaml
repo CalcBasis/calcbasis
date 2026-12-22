@@ -1,0 +1,488 @@
+calculation: mechanical/M-3503
+cases:
+- id: M-3503-V1
+  title: Milling table on four carriages
+  kind: hand_calculation
+  source: 'Table on springs: five unknown movements from the balance of forces and moments.'
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    loads:
+    - x:
+        value: 150
+        unit: mm
+      y:
+        value: 100
+        unit: mm
+      z:
+        value: 60
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -2
+        unit: kN
+    - x:
+        value: 220
+        unit: mm
+      y:
+        value: 150
+        unit: mm
+      z:
+        value: 180
+        unit: mm
+      force_x:
+        value: -0.8
+        unit: kN
+      force_y:
+        value: 0.6
+        unit: kN
+      force_z:
+        value: -1.2
+        unit: kN
+    drive_offset:
+      value: 100
+      unit: mm
+    drive_height:
+      value: -20
+      unit: mm
+    static_load_rating:
+      value: 30
+      unit: kN
+    dynamic_load_rating:
+      value: 18
+      unit: kN
+    rating_distance:
+      value: 100
+      unit: km
+  expect:
+    results:
+      largest_load:
+        value: 1.38
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_carriage:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_load:
+        value: -1.09333333
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: 0.286666667
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_vertical_load:
+        value: -1.34666667
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_side_load:
+        value: 0.286666667
+        unit: kN
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 0.8
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 21.7391304
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 221911.728
+        unit: km
+        rel_tol: 1.0e-06
+- id: M-3503-V2
+  title: Three carriages, rollers
+  kind: hand_calculation
+  source: The same method for an uneven layout; life exponent 10/3.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 400
+        unit: mm
+      cross_position:
+        value: 20
+        unit: mm
+    - rail_position:
+        value: 150
+        unit: mm
+      cross_position:
+        value: 250
+        unit: mm
+    loads:
+    - x:
+        value: 200
+        unit: mm
+      y:
+        value: 90
+        unit: mm
+      z:
+        value: 0
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -3
+        unit: kN
+    - x:
+        value: 50
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      z:
+        value: 100
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: -0.6
+        unit: kN
+      force_z:
+        value: 0
+        unit: kN
+    dynamic_load_rating:
+      value: 25
+      unit: kN
+    rating_distance:
+      value: 50
+      unit: km
+    bearing_type: roller
+  expect:
+    results:
+      largest_load:
+        value: 1.41567431
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_carriage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_load:
+        value: -1.03608247
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: -0.379591837
+        unit: kN
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 717065.556
+        unit: km
+        rel_tol: 1.0e-06
+- id: M-3503-V3
+  title: Two carriages on one rail
+  kind: hand_calculation
+  source: Load and drive in the plane of the rail.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 200
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    loads:
+    - x:
+        value: 50
+        unit: mm
+      y:
+        value: 0
+        unit: mm
+      z:
+        value: 80
+        unit: mm
+      force_x:
+        value: 0.3
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -1
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 0.63
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_carriage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drive_force:
+        value: -0.3
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3503-B1
+  title: Weight in the middle
+  kind: boundary
+  source: A quarter of the weight on each carriage.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    loads:
+    - x:
+        value: 150
+        unit: mm
+      y:
+        value: 100
+        unit: mm
+      z:
+        value: 60
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -2
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_load:
+        value: -0.5
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      drive_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: M-3503-W1
+  title: Overhanging load
+  kind: hand_calculation
+  source: The weight lies outside the carriages; the rear ones are pulled up.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    loads:
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: 100
+        unit: mm
+      z:
+        value: 0
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -4
+        unit: kN
+    static_load_rating:
+      value: 3
+      unit: kN
+  expect:
+    warnings:
+    - carriage_lifts
+    - static_rating_exceeded
+    results:
+      largest_load:
+        value: 3.33333333
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_lift_off:
+        value: 1.33333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3503-R1
+  title: Single rail with tilting load
+  kind: reject
+  source: The load beside the rail tilts the table.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 200
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    loads:
+    - x:
+        value: 100
+        unit: mm
+      y:
+        value: 50
+        unit: mm
+      z:
+        value: 0
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -1
+        unit: kN
+  expect_error: out_of_scope
+- id: M-3503-R2
+  title: Distance of the rating missing
+  kind: reject
+  source: The life needs the distance that belongs to C.
+  inputs:
+    carriages:
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 0
+        unit: mm
+    - rail_position:
+        value: 0
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    - rail_position:
+        value: 300
+        unit: mm
+      cross_position:
+        value: 200
+        unit: mm
+    loads:
+    - x:
+        value: 150
+        unit: mm
+      y:
+        value: 100
+        unit: mm
+      z:
+        value: 60
+        unit: mm
+      force_x:
+        value: 0
+        unit: kN
+      force_y:
+        value: 0
+        unit: kN
+      force_z:
+        value: -2
+        unit: kN
+    dynamic_load_rating:
+      value: 18
+      unit: kN
+  expect_error: missing_input

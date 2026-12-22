@@ -1,0 +1,17 @@
+---
+/** Single lap joint above, scarf joint below. Slots: F, l, t, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Two glued joints from the side: overlapping sheets with a glue line between them and a butt joint with a sloping glue line.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5" fill="#eef2f3"><rect x="66" y="56" width="214" height="22" /><rect x="160" y="86" width="214" height="22" /><path d="M66 184 H270 L190 214 H66 Z" /><path d="M280 184 H374 V214 H200 Z" /></g>
+  <rect x="160" y="78" width="120" height="8" fill="#b93a0a" /><path d="M270 184 H280 L200 214 H190 Z" fill="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1="62" y1="67" x2="22" y2="67" marker-end="url(#af)" /><line x1="378" y1="97" x2="418" y2="97" marker-end="url(#af)" /><line x1="62" y1="199" x2="22" y2="199" marker-end="url(#af)" /><line x1="378" y1="199" x2="418" y2="199" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M160 86 V24 M280 78 V24" stroke-dasharray="2 4" /><line x1="160" y1="32" x2="280" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="96" y1="36" x2="96" y2="56" marker-end="url(#ah)" /><line x1="96" y1="98" x2="96" y2="78" marker-end="url(#ah)" /><path d="M195 214 H120" /><path d="M150 214 A45 45 0 0 1 153 230" stroke="none" /><path d="M255 214 A60 60 0 0 0 251 193" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.l} x="220" y="25" anchor="middle" /><Sym s={l.t} x="104" y="48" /><Sym s={l.th} x="263" y="208" /></g>
+  <g class="sym load halo"><Sym s={l.F} x="34" y="56" anchor="middle" /><Sym s={l.F} x="404" y="86" anchor="middle" /></g>
+  <g class="note"><text x="220" y="134" text-anchor="middle">lap joint</text><text x="220" y="240" text-anchor="middle">scarf joint</text></g>
+</svg>
