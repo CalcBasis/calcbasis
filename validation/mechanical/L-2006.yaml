@@ -115,3 +115,44 @@ cases:
       exposure: C
       height: {value: 2800, unit: ft}
     expect_error: out_of_scope
+  - id: L-2006-V7
+    title: ASCE 7-02, exposure B at 100 ft
+    kind: published
+    source: 'ASCE 7-02 Table 6-3: 0.99 at 100 ft (two decimals)'
+    inputs:
+      edition: asce_7_02
+      exposure: B
+      height:
+        value: 100.0
+        unit: ft
+    expect:
+      warnings:
+      - edition_2002
+      results:
+        exposure_coefficient:
+          value: 0.99
+          unit: '1'
+          rel_tol: 0.005
+  - id: L-2006-V8
+    title: ASCE 7-02, cladding at 15 ft in exposure B
+    kind: published
+    source: 'ASCE 7-02 Table 6-3, case 1: 0.70 up to 30 ft'
+    inputs:
+      edition: asce_7_02
+      exposure: B
+      height:
+        value: 15.0
+        unit: ft
+      use: cladding_or_low_rise
+    expect:
+      warnings:
+      - case_1_minimum
+      results:
+        exposure_coefficient:
+          value: 0.7
+          unit: '1'
+          rel_tol: 0.005
+        height_used:
+          value: 9.144
+          unit: m
+          rel_tol: 0.005

@@ -1,0 +1,100 @@
+calculation: mechanical/L-1002
+cases:
+- id: L-1002-V1
+  title: Office building
+  kind: hand_calculation
+  source: >-
+    CC2: K_FI = 1.0; beta = 3.8 for 50 years and 4.7 for 1 year; standard normal tables give 7.23e-5 and 1.30e-6.
+  inputs:
+    consequences_class: CC2
+    partial_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      action_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_partial_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_index_50_years:
+        value: 3.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_index_1_year:
+        value: 4.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      failure_probability_50_years:
+        value: 7.23480439e-05
+        unit: '1'
+        rel_tol: 1.0e-06
+      failure_probability_1_year:
+        value: 1.30080745e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1002-V2
+  title: Concert hall
+  kind: hand_calculation
+  source: 'CC3: 1.1 x 1.5 = 1.65; beta = 4.3.'
+  inputs:
+    consequences_class: CC3
+    partial_factor: 1.5
+  expect:
+    results:
+      action_multiplier:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_partial_factor:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliability_index_50_years:
+        value: 4.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1002-V3
+  title: Farm building
+  kind: hand_calculation
+  source: 'CC1: 0.9 x 1.35 = 1.215; beta = 3.3 gives 4.83e-4.'
+  inputs:
+    consequences_class: CC1
+    partial_factor: 1.35
+  expect:
+    results:
+      action_multiplier:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_partial_factor:
+        value: 1.215
+        unit: '1'
+        rel_tol: 1.0e-06
+      failure_probability_50_years:
+        value: 0.000483424142
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1002-B1
+  title: Partial factor of 1
+  kind: boundary
+  source: 'CC3 without any partial factor: 1.1.'
+  inputs:
+    consequences_class: CC3
+    partial_factor: 1
+  expect:
+    results:
+      adjusted_partial_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1002-R1
+  title: Partial factor below 1
+  kind: reject
+  source: K_FI is only for unfavourable actions, with a factor of at least 1.
+  inputs:
+    consequences_class: CC2
+    partial_factor: 0.9
+  expect_error: out_of_scope

@@ -1,0 +1,136 @@
+calculation: mechanical/L-1108
+cases:
+- id: L-1108-V1
+  title: Roof and three floors
+  kind: hand_calculation
+  source: >-
+    G = 1100, Q = 330; reduced 330 - 0.15 x 300 = 285; N_k = 1385; N_d = 1.35 x 1100 + 1.5 x 285 = 1912.5 kN.
+  inputs:
+    storeys: &id001
+    - permanent:
+        value: 200
+        unit: kN
+      imposed:
+        value: 30
+        unit: kN
+      reducible_share: 0
+    - permanent:
+        value: 300
+        unit: kN
+      imposed:
+        value: 100
+        unit: kN
+      reducible_share: 1
+    - permanent:
+        value: 300
+        unit: kN
+      imposed:
+        value: 100
+        unit: kN
+      reducible_share: 1
+    - permanent:
+        value: 300
+        unit: kN
+      imposed:
+        value: 100
+        unit: kN
+      reducible_share: 1
+    reduction_factor: 0.85
+    permanent_factor: 1.35
+    imposed_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 1912.5
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 1385.0
+        unit: kN
+        rel_tol: 1.0e-06
+      permanent_load:
+        value: 1100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      imposed_load:
+        value: 330.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_imposed_load:
+        value: 285.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storeys_counted:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1108-V2
+  title: Section below the second row
+  kind: hand_calculation
+  source: 'G = 500, Q = 130, no reduction: 630 kN.'
+  inputs:
+    storeys: *id001
+    storeys_above: 2
+  expect:
+    results:
+      characteristic_load:
+        value: 630.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_load:
+        value: 630.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storeys_counted:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1108-V3
+  title: Half of the imposed load reducible
+  kind: hand_calculation
+  source: 'Q = 200, half may be reduced by 0.3: 200 - 0.3 x 100 = 170; + 400 = 570 kN.'
+  inputs:
+    storeys:
+    - permanent:
+        value: 400
+        unit: kN
+      imposed:
+        value: 200
+        unit: kN
+      reducible_share: 0.5
+    reduction_factor: 0.7
+  expect:
+    results:
+      reduced_imposed_load:
+        value: 170.0
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_load:
+        value: 570.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1108-B1
+  title: Roof only
+  kind: boundary
+  source: 'The roof load is not reducible: 200 + 30 = 230 kN with a warning.'
+  inputs:
+    storeys: *id001
+    storeys_above: 1
+    reduction_factor: 0.85
+  expect:
+    warnings:
+    - nothing_reduced
+    results:
+      characteristic_load:
+        value: 230.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1108-R1
+  title: More storeys than rows
+  kind: reject
+  source: Five storeys above, four rows.
+  inputs:
+    storeys: *id001
+    storeys_above: 5
+  expect_error: invalid_value

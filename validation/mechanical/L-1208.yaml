@@ -1,0 +1,133 @@
+calculation: mechanical/L-1208
+cases:
+- id: L-1208-V1
+  title: Flat roof, 400 ft²
+  kind: hand_calculation
+  source: 'R_1 = 1.2 - 0.4 = 0.8, R_2 = 1: 16 lb/ft²'
+  inputs:
+    tributary_area:
+      value: 400.0
+      unit: ft^2
+    slope:
+      value: 0.0
+      unit: deg
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      roof_live_load:
+        value: 0.766084144
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_load:
+        value: 28.4686183
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1208-V2
+  title: 6 on 12 roof, small area
+  kind: hand_calculation
+  source: 'F = 6: R_2 = 0.9, 18 lb/ft²'
+  inputs:
+    tributary_area:
+      value: 150.0
+      unit: ft^2
+    slope:
+      value: 26.56505117707799
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      roof_live_load:
+        value: 0.861844662
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      rise_number:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1208-V3
+  title: Arch, rise over span 1/4, large area
+  kind: hand_calculation
+  source: 'F = 8: R_2 = 0.8, R_1 = 0.6: 9.6, held at 12 lb/ft²'
+  inputs:
+    tributary_area:
+      value: 800.0
+      unit: ft^2
+    shape: arch_or_dome
+    rise:
+      value: 5.0
+      unit: m
+    span:
+      value: 20.0
+      unit: m
+  expect:
+    warnings:
+    - least_value
+    results:
+      roof_live_load:
+        value: 0.574563108
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1208-V4
+  title: Roof garden
+  kind: hand_calculation
+  source: 100 lb/ft² without reduction
+  inputs:
+    tributary_area:
+      value: 50.0
+      unit: m^2
+    use: roof_garden_or_assembly
+  expect:
+    warnings: *id001
+    results:
+      roof_live_load:
+        value: 4.7880259
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1208-V5
+  title: Area of 200 ft²
+  kind: boundary
+  source: 1.2 - 0.2 = 1.0, the end of the full load
+  inputs:
+    tributary_area:
+      value: 200.0
+      unit: ft^2
+    slope:
+      value: 0.0
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      roof_live_load:
+        value: 0.95760518
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1208-V6
+  title: Pitched roof without a slope
+  kind: reject
+  source: R_2 needs the slope
+  inputs:
+    tributary_area:
+      value: 200.0
+      unit: ft^2
+  expect_error: missing_input

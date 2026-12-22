@@ -1,0 +1,300 @@
+calculation: mechanical/L-1304
+cases:
+- id: L-1304-V1
+  title: Slender grain silo
+  kind: hand_calculation
+  source: >-
+    z_o = 1.25/(0.5 x 0.4) = 6.25 m; p_ho = 28.125; Y = 1 - e^-3.2 = 0.9592378; p_hf = 26.97856; p_he = 1.15 x =
+    31.02535; p_we = 1.10 x 10.79143 = 11.87057; n = 0.4 x 28.125 x (20 - 5.995236) = 157.5536, x 1.1 = 173.309
+    kN/m.
+  inputs:
+    diameter:
+      value: 5
+      unit: m
+    solid_height:
+      value: 20
+      unit: m
+    unit_weight:
+      value: 9
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      horizontal_pressure_filling:
+        value: 26.978563
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_friction_filling:
+        value: 10.7914252
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      vertical_pressure_filling:
+        value: 53.957126
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_filling:
+        value: 157.553592
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_pressure_discharge:
+        value: 31.0253475
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_friction_discharge:
+        value: 11.8705677
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_discharge:
+        value: 173.308952
+        unit: kN/m
+        rel_tol: 1.0e-06
+      characteristic_depth:
+        value: 6.25
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1304-V2
+  title: Small silo of class 1 at half height
+  kind: hand_calculation
+  source: >-
+    C_h = 1.15 + 1.5 x (1 + 0.4 x 0.2) x 0.5 = 1.96; C_w = 1.4 x (1 + 0.4 x 0.2) = 1.512; p_hf = 28.125 x (1 - e^-1.6)
+    = 22.44666; p_he = 43.99545 kN/m2.
+  inputs:
+    diameter:
+      value: 5
+      unit: m
+    solid_height:
+      value: 20
+      unit: m
+    unit_weight:
+      value: 9
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.5
+    depth:
+      value: 10
+      unit: m
+    assessment_class: '1'
+    patch_load_factor: 0.5
+    eccentricity:
+      value: 1
+      unit: m
+  expect:
+    results:
+      horizontal_load_factor:
+        value: 1.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_load_factor:
+        value: 1.512
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_pressure_discharge:
+        value: 43.9954544
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_filling:
+        value: 56.3833489
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1304-V3
+  title: Intermediate silo
+  kind: hand_calculation
+  source: >-
+    h_c/d_c = 1.5, C_S = 0.5: C_h = 1.075, C_w = 1.05; h_o = 0.9622504 m, z_o = 11.36364 m, n = -1.443783, Y = 0.7086841:
+    p_hf = 35.43421; z_V = 8.357476 m; n_z = 132.8505 kN/m.
+  inputs:
+    diameter:
+      value: 10
+      unit: m
+    solid_height:
+      value: 15
+      unit: m
+    unit_weight:
+      value: 8
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.55
+    repose_angle:
+      value: 30
+      unit: deg
+  expect:
+    warnings:
+    - not_slender
+    results:
+      horizontal_pressure_filling:
+        value: 35.4342068
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      vertical_pressure_filling:
+        value: 66.8598106
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_filling:
+        value: 132.850473
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_load_factor:
+        value: 1.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_load_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_pressure_discharge:
+        value: 38.0917723
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_discharge:
+        value: 139.492997
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1304-V4
+  title: Squat silo
+  kind: hand_calculation
+  source: 'h_c/d_c = 0.8: discharge equals filling; Y = 0.5257948: 26.28974 kN/m2; n_z = 44.68751 kN/m.'
+  inputs:
+    diameter:
+      value: 10
+      unit: m
+    solid_height:
+      value: 8
+      unit: m
+    unit_weight:
+      value: 8
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.55
+    repose_angle:
+      value: 30
+      unit: deg
+  expect:
+    warnings:
+    - not_slender
+    results:
+      horizontal_pressure_discharge:
+        value: 26.2897405
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      horizontal_pressure_filling:
+        value: 26.2897405
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_discharge:
+        value: 44.687511
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1304-V5
+  title: Square silo filled only
+  kind: hand_calculation
+  source: >-
+    h_o = 1.5 tan 30 = 0.8660254 m, z_o = 7.5 m, n = -1.395214: 20.17755 kN/m2; unloading from the top, C = 1.
+  inputs:
+    diameter:
+      value: 6
+      unit: m
+    solid_height:
+      value: 9
+      unit: m
+    unit_weight:
+      value: 8
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.5
+    repose_angle:
+      value: 30
+      unit: deg
+    plan_shape: square
+    unloading: from_top
+  expect:
+    results:
+      horizontal_pressure_discharge:
+        value: 20.1775499
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      vertical_pressure_filling:
+        value: 43.3384223
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wall_force_filling:
+        value: 42.9923665
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1304-B1
+  title: Limit of the slender silo
+  kind: boundary
+  source: 'h_c/d_c = 2: slender, C_h = 1.15 and C_w = 1.10; p_hf = 28.125 x (1 - e^-1.6).'
+  inputs:
+    diameter:
+      value: 5
+      unit: m
+    solid_height:
+      value: 10
+      unit: m
+    unit_weight:
+      value: 9
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      horizontal_load_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_load_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_pressure_filling:
+        value: 22.4466604
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1304-R1
+  title: Retaining silo
+  kind: reject
+  source: h_c/d_c = 0.4 falls under 5.4.
+  inputs:
+    diameter:
+      value: 10
+      unit: m
+    solid_height:
+      value: 4
+      unit: m
+    unit_weight:
+      value: 8
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.55
+    repose_angle:
+      value: 30
+      unit: deg
+  expect_error: out_of_scope
+- id: L-1304-R2
+  title: Angle of repose missing
+  kind: reject
+  source: A squat silo needs the angle of repose.
+  inputs:
+    diameter:
+      value: 10
+      unit: m
+    solid_height:
+      value: 8
+      unit: m
+    unit_weight:
+      value: 8
+      unit: kN/m^3
+    wall_friction: 0.4
+    lateral_pressure_ratio: 0.55
+  expect_error: missing_input

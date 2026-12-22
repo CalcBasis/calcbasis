@@ -1,0 +1,158 @@
+calculation: mechanical/L-1102
+cases:
+- id: L-1102-V1
+  title: Concrete floor with screed and tiles
+  kind: hand_calculation
+  source: '0.12 x 25 = 3.0; 0.05 x 20 = 1.0; 0.01 x 24 = 0.24; ceiling 0.2: 4.44 kN/m2; x 30 m2 = 133.2 kN.'
+  inputs:
+    layers:
+    - thickness:
+        value: 120
+        unit: mm
+      unit_weight:
+        value: 25
+        unit: kN/m^3
+    - thickness:
+        value: 50
+        unit: mm
+      unit_weight:
+        value: 20
+        unit: kN/m^3
+    - thickness:
+        value: 10
+        unit: mm
+      unit_weight:
+        value: 24
+        unit: kN/m^3
+    other_load:
+      value: 0.2
+      unit: kN/m^2
+    plan_area:
+      value: 30
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      plan_load:
+        value: 4.44
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      surface_load:
+        value: 4.44
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      layers_load:
+        value: 4.24
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_weight:
+        value: 133.2
+        unit: kN
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      heaviest_layer:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1102-V2
+  title: Pitched roof of 30 degrees
+  kind: hand_calculation
+  source: 0.02 x 6 + 0.6 = 0.72 on the slope; /cos 30 = 0.8313844 kN/m2 on plan.
+  inputs:
+    layers:
+    - thickness:
+        value: 20
+        unit: mm
+      unit_weight:
+        value: 6
+        unit: kN/m^3
+    other_load:
+      value: 0.6
+      unit: kN/m^2
+    slope:
+      value: 30
+      unit: deg
+  expect:
+    results:
+      surface_load:
+        value: 0.72
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      plan_load:
+        value: 0.831384388
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1102-V3
+  title: Plastered brick wall
+  kind: hand_calculation
+  source: 0.24 x 18 + 2 x 0.02 x 20 = 5.12 kN/m2; x 2.8 m = 14.336 kN/m.
+  inputs:
+    layers:
+    - thickness:
+        value: 20
+        unit: mm
+      unit_weight:
+        value: 20
+        unit: kN/m^3
+    - thickness:
+        value: 240
+        unit: mm
+      unit_weight:
+        value: 18
+        unit: kN/m^3
+    - thickness:
+        value: 20
+        unit: mm
+      unit_weight:
+        value: 20
+        unit: kN/m^3
+    wall_height:
+      value: 2.8
+      unit: m
+  expect:
+    results:
+      line_load:
+        value: 14.336
+        unit: kN/m
+        rel_tol: 1.0e-06
+      surface_load:
+        value: 5.12
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1102-B1
+  title: Slope of 60 degrees
+  kind: boundary
+  source: 'One layer of 1.0 kN/m2: 1/cos 60 = 2.0.'
+  inputs:
+    layers:
+    - thickness:
+        value: 50
+        unit: mm
+      unit_weight:
+        value: 20
+        unit: kN/m^3
+    slope:
+      value: 60
+      unit: deg
+  expect:
+    results:
+      plan_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1102-R1
+  title: Negative thickness
+  kind: reject
+  source: A layer needs a positive thickness.
+  inputs:
+    layers:
+    - thickness:
+        value: -50
+        unit: mm
+      unit_weight:
+        value: 20
+        unit: kN/m^3
+  expect_error: out_of_scope

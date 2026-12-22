@@ -1,0 +1,210 @@
+calculation: mechanical/L-4002
+cases:
+- id: L-4002-V1
+  title: City district
+  kind: hand_calculation
+  source: '0.5 x 0 + 0.3 x 15 + 0.2 x 40 = 12.5 m: C.'
+  inputs:
+    surroundings: city
+    areas:
+    - area:
+        value: 3141592.653589793
+        unit: m^2
+      building_height:
+        value: 0
+        unit: m
+    - area:
+        value: 1884955.5921538759
+        unit: m^2
+      building_height:
+        value: 15
+        unit: m
+    - area:
+        value: 1256637.0614359172
+        unit: m^2
+      building_height:
+        value: 40
+        unit: m
+  expect:
+    warnings:
+    - category
+    results:
+      category_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_height:
+        value: 12.5
+        unit: m
+        rel_tol: 1.0e-06
+      area_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_exponent:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutoff_height:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      gradient_height:
+        value: 450.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-4002-V2
+  title: Tall city centre
+  kind: hand_calculation
+  source: '0.4 x 0 + 0.6 x 50 = 30 m: D.'
+  inputs:
+    surroundings: city
+    areas:
+    - area:
+        value: 2513274.1228718343
+        unit: m^2
+      building_height:
+        value: 0
+        unit: m
+    - area:
+        value: 3769911.1843077517
+        unit: m^2
+      building_height:
+        value: 50
+        unit: m
+  expect:
+    results:
+      category_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_height:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      profile_exponent:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4002-V3
+  title: Coast
+  kind: hand_calculation
+  source: 'Category A: exponent 0.12, 5 m, 300 m.'
+  inputs:
+    surroundings: sea_coast_lake_desert
+  expect:
+    results:
+      category_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      profile_exponent:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      cutoff_height:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      gradient_height:
+        value: 300.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-4002-V4
+  title: Low suburb, areas incomplete
+  kind: hand_calculation
+  source: '(1 x 3 + 1 x 9)/2 = 6 m: B; 2 km2 of 6.283185 km2 = 0.3183099.'
+  inputs:
+    surroundings: city
+    areas:
+    - area:
+        value: 1000000.0
+        unit: m^2
+      building_height:
+        value: 3
+        unit: m
+    - area:
+        value: 1000000.0
+        unit: m^2
+      building_height:
+        value: 9
+        unit: m
+  expect:
+    warnings:
+    - area_differs
+    results:
+      category_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      area_share:
+        value: 0.318309886
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4002-B1
+  title: Mean height of 18 m
+  kind: boundary
+  source: h = 18 m belongs to D.
+  inputs:
+    surroundings: city
+    areas:
+    - area:
+        value: 6283185.307179586
+        unit: m^2
+      building_height:
+        value: 18
+        unit: m
+  expect:
+    results:
+      category_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_height:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-4002-B2
+  title: Mean height of 9 m
+  kind: boundary
+  source: h = 9 m belongs to B.
+  inputs:
+    surroundings: city
+    areas:
+    - area:
+        value: 6283185.307179586
+        unit: m^2
+      building_height:
+        value: 9
+        unit: m
+  expect:
+    results:
+      category_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4002-R1
+  title: City without areas
+  kind: reject
+  source: The mean height needs the areas.
+  inputs:
+    surroundings: city
+  expect_error: missing_input
+- id: L-4002-R2
+  title: Areas in open country
+  kind: reject
+  source: Areas are for a city only.
+  inputs:
+    surroundings: open_country
+    areas:
+    - area:
+        value: 6283185.307179586
+        unit: m^2
+      building_height:
+        value: 9
+        unit: m
+  expect_error: conflicting_inputs

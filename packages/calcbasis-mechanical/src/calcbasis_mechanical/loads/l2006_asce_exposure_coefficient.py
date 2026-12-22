@@ -4,13 +4,16 @@ from __future__ import annotations
 
 from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
+from ._asce7_02 import FT, asce7_02, warn_edition
+
 CALC_ID = "mechanical/L-2006"
-FT = 0.3048
+CASE_1_HEIGHT_FT = 30.0
 
 # edition -> (coefficient, {exposure: (alpha, gradient height z_g in ft)})
 PROFILES = {
     "asce_7_22": (2.41, {"B": (7.5, 3280.0), "C": (9.8, 2460.0), "D": (11.5, 1935.0)}),
     "asce_7_16": (2.01, {"B": (7.0, 1200.0), "C": (9.5, 900.0), "D": (11.5, 700.0)}),
+    "asce_7_02": (2.01, {"B": (7.0, 1200.0), "C": (9.5, 900.0), "D": (11.5, 700.0)}),
 }
 MIN_HEIGHT_FT = 15.0
 
@@ -48,15 +51,21 @@ def exposure_coefficient(edition: str, exposure: str, height_m: float) -> tuple[
 
 
 def _formula(v, ctx):
-    kz, used, alpha, zg = exposure_coefficient(v["edition"], v["exposure"], v["height"])
-    z = v["height"] / FT
+    edition, height = v["edition"], v["height"]
+    if edition == "asce_7_02":
+        warn_edition(ctx)
+        if v["exposure"] == "B" and v["use"] == "cladding_or_low_rise" and height < CASE_1_HEIGHT_FT * FT:
+            height = CASE_1_HEIGHT_FT * FT
+            ctx.warn("case_1_minimum", "Case 1 of Table 6-3: in Exposure B the height is not taken below 30 ft.")
+    kz, used, alpha, zg = exposure_coefficient(edition, v["exposure"], height)
+    z = height / FT
     if z < MIN_HEIGHT_FT * (1.0 - 1e-9):
         ctx.warn(
             "below_minimum_height",
             f"The height ({z:.1f} ft) is below 15 ft (4.6 m); K_z is constant below that height and was taken "
             "at 15 ft.",
         )
-    if v["exposure"] == "B" and z < 30.0 * (1.0 - 1e-9):
+    if edition != "asce_7_02" and v["exposure"] == "B" and z < 30.0 * (1.0 - 1e-9):
         ctx.warn(
             "envelope_procedure_minimum",
             "For Exposure B below 30 ft the table footnote asks for K_z not below 0.70 in the envelope "
@@ -74,12 +83,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Velocity pressure exposure coefficient K_z (ASCE 7)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Velocity pressure exposure coefficient K_z (K_h at the mean roof height) of ASCE 7 for "
             "Exposure B, C or D at a height above ground, from the power-law expression behind "
             "Table 26.10-1. The edition has to be chosen because ASCE 7-22 changed the profile constants: "
-            "the two editions agree near the ground and differ at height in Exposures B and C. The result "
+            "the editions agree near the ground and differ at height in Exposures B and C. ASCE 7-02 is there as well, "
+            "with its two cases for Exposure B. The result "
             "goes into the velocity pressure q_z of mechanical/L-2007."
         ),
         keywords=(
@@ -100,7 +110,7 @@ register(
         inputs=(
             Param(
                 "edition",
-                "Edition of ASCE 7. No default: the profile constants differ between the two.",
+                "Edition of ASCE 7. No default: the profile constants of 7-22 differ from the others.",
                 kind="choice",
                 choices=tuple(PROFILES),
             ),
@@ -117,6 +127,14 @@ register(
                 symbol="z",
                 hard_min=0.0,
             ),
+            Param(
+                "use",
+                "ASCE 7-02 only: cladding_or_low_rise (case 1) or main_frame (case 2) of Table 6-3.",
+                kind="choice",
+                choices=("main_frame", "cladding_or_low_rise"),
+                default="main_frame",
+                default_reason="main wind force-resisting system, case 2",
+            ),
         ),
         outputs=(
             Output("exposure_coefficient", "Velocity pressure exposure coefficient.", "1", "K_z"),
@@ -126,7 +144,7 @@ register(
         ),
         formulas=(
             "K_z = c·(z/z_g)^(2/α), z not below 15 ft and not above z_g",
-            "c = 2.41 (ASCE 7-22), c = 2.01 (ASCE 7-16)",
+            "c = 2.41 (ASCE 7-22), c = 2.01 (ASCE 7-16 and 7-02)",
         ),
         assumptions=(
             "The exposure category has been settled from the upwind surface roughness; one category "
@@ -138,7 +156,13 @@ register(
             "Does not apply the K_z minimum of the Chapter 28 envelope procedure in Exposure B.",
             "No interpolation between exposure categories and no transition zones after a change of roughness.",
         ),
-        sources=(ASCE_7,),
+        sources=(
+            ASCE_7,
+            asce7_02(
+                "6.5.6.6, Tables 6-2 and 6-3 with notes 1 and 2",
+                "Expression for K_z, its constants and the two cases for Exposure B.",
+            ),
+        ),
         related=("mechanical/L-2007",),
         formula=_formula,
     )
