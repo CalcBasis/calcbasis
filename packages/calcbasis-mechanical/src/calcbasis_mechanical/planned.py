@@ -1455,6 +1455,30 @@ _PLANNED = (
         keywords=('Eurocode 3 beam-column design', 'EN 1993-1-1 6.3.3 check', '6.61 6.62 annex B', 'IPE HEA HEB column with moment', 'combined bending and axial compression Eurocode', '欧标 压弯构件 成套校核', '欧标 梁柱 稳定 附录 B', 'H型钢柱 欧标 压弯'),
         related=('mechanical/G-4105', 'mechanical/G-4106', 'mechanical/G-4101', 'mechanical/G-4209'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5402',
+        name='Welded plate girder: bending, shear, stiffeners and flange welds (AISC 360 F, G, J)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric welded plate girder by AISC 360-16, LRFD or ASD: web proportion limits (F13.2), bending with slender web and flange effects (F2 to F5), shear with or without tension field action (G2), intermediate stiffeners (G2.3), web-to-flange fillet welds (J2.4) and bearing stiffeners at the support (J10.8).'
+        ),
+        methods=('ANSI/AISC 360-16 sections F2 to F5, F13.2, G2, J2.4, J4 and J10.8',),
+        keywords=('plate girder design AISC', 'welded plate girder check', 'slender web girder', 'tension field action girder', 'transverse stiffener plate girder', 'web to flange weld', '美标 板梁 成套设计', '焊接工字形板梁', '腹板加劲肋 翼缘焊缝'),
+        related=('mechanical/G-3004', 'mechanical/G-3402', 'mechanical/G-5304', 'mechanical/G-5301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7517',
+        name='Composite beam with headed studs: bending, shear, studs, construction stage, deflection (AISC 360 I)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a simply supported composite beam with a solid slab or formed steel deck by AISC 360-16, LRFD or ASD: effective slab width, headed stud strength, full or partial composite action, plastic moment, shear of the steel section, the bare steel beam during construction, and deflection with the lower bound moment of inertia.'
+        ),
+        methods=('ANSI/AISC 360-16 sections I3.1, I3.2, I4.2 and I8.2 with commentary I3.2',),
+        keywords=('composite beam design AISC', 'partial composite action', 'headed stud composite floor beam', 'steel deck composite beam', 'lower bound moment of inertia deflection', 'effective slab width', '美标 组合梁 成套设计', '钢-混凝土组合梁 栓钉', '部分抗剪连接 组合梁'),
+        related=('mechanical/G-7505', 'mechanical/G-7508', 'mechanical/G-7510', 'mechanical/G-3401'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

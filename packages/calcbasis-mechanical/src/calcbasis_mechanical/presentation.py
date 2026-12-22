@@ -2616,6 +2616,20 @@ PIPING = {
             "Use this for a complete check of a rolled or welded I-shaped steel column that carries compression and bending, to EN 1993-1-1. Give the section dimensions, steel, buckling lengths and design loads; it finds the section class, the buckling resistances and the cross-section and member interaction ratios with annex B. It is part of the hosted service."
         ),
     },
+    "mechanical/G-5402": {
+        "group": "steel-plates",
+        "slug": "g-5402-aisc-plate-girder-check",
+        "guidance": (
+            "Use this for a complete check of a welded steel plate girder to AISC 360-16. Give the web and flange plates, steel, unbraced length, moment and shear; it checks bending with a slender web, shear with or without tension field action, and, when their sizes are given, the intermediate stiffeners, the web-to-flange welds and the bearing stiffeners. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7517": {
+        "group": "steel-composite",
+        "slug": "g-7517-aisc-composite-beam-check",
+        "guidance": (
+            "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

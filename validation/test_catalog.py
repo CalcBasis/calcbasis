@@ -814,6 +814,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4005": "g-4005-aisc-beam-column-check",
         "mechanical/G-4209": "g-4209-gb-beam-column-check",
         "mechanical/G-4110": "g-4110-en-beam-column-check",
+        "mechanical/G-5402": "g-5402-aisc-plate-girder-check",
+        "mechanical/G-7517": "g-7517-aisc-composite-beam-check",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
