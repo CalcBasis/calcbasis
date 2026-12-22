@@ -29,11 +29,17 @@ MACHINE_GROUPS = {
         "description": "Joint pressure, torque capacity and stress of press and shrink fits, the force to press "
         "them together and the temperature to shrink them on.",
     },
+    "contact-lubrication": {
+        "name": "Contact stress and lubrication",
+        "name_zh": "接触应力与润滑",
+        "description": "Hertz pressure of point, line and elliptical contacts, the stress below the surface, and "
+        "the oil film between gear teeth, rollers and balls compared with their roughness.",
+    },
     "machine-fatigue": {
-        "name": "Fatigue of machine parts",
-        "name_zh": "机械零件疲劳强度",
-        "description": "Fatigue limit of a real part from the value of a test bar, and the damage of a load "
-        "spectrum by Miner's rule.",
+        "name": "Strength and fatigue of machine parts",
+        "name_zh": "机械零件强度与疲劳",
+        "description": "Strength theories, fatigue limit of a real part, mean stress, safety factor in the Haigh "
+        "diagram, life on the S-N curve and the damage of a load spectrum by Miner's rule.",
     },
     "shaft-vibration": {
         "name": "Critical speeds and shaft vibration",
@@ -87,6 +93,43 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "σ_e1": r"\sigma_{e1}",
+    "σ_e2": r"\sigma_{e2}",
+    "σ_e3": r"\sigma_{e3}",
+    "σ_e4": r"\sigma_{e4}",
+    "σ_eM": r"\sigma_{eM}",
+    "τ_xy": r"\tau_{xy}",
+    "τ_yz": r"\tau_{yz}",
+    "τ_zx": r"\tau_{zx}",
+    "σ_ar": r"\sigma_{ar}",
+    "σ_ar,G": r"\sigma_{ar,G}",
+    "σ_ar,Ge": r"\sigma_{ar,Ge}",
+    "σ_ar,S": r"\sigma_{ar,S}",
+    "σ_ar,M": r"\sigma_{ar,M}",
+    "σ_ar,SWT": r"\sigma_{ar,SWT}",
+    "σ_ar,W": r"\sigma_{ar,W}",
+    "σ_f'": r"\sigma_f'",
+    "σ_min": r"\sigma_{min}",
+    "σ_aD": r"\sigma_{aD}",
+    "σ_mD": r"\sigma_{mD}",
+    "N_req": r"N_{req}",
+    "p_lim": r"p_{lim}",
+    "F_lim": r"F_{lim}",
+    "E'": r"E'",
+    "r_1x": r"r_{1x}",
+    "r_1y": r"r_{1y}",
+    "r_2x": r"r_{2x}",
+    "r_2y": r"r_{2y}",
+    "z_τ": r"z_{\tau}",
+    "σ_vz": r"\sigma_{vz}",
+    "η_0": r"\eta_0",
+    "h_min": r"h_{min}",
+    "h_req": r"h_{req}",
+    "λ_req": r"\lambda_{req}",
+    "f_η": r"f_{\eta}",
+    "σ_lim": r"\sigma_{lim}",
+    "Rq_1": r"Rq_1",
+    "Rq_2": r"Rq_2",
     "y_max": r"y_{max}",
     "y_lim": r"y_{lim}",
     "θ_lim": r"\theta_{lim}",
@@ -192,6 +235,26 @@ MACHINE = {
             r"S_{max,t} = S_{max} + \Delta S, \quad S_{min,t} = S_{min} + \Delta S",
         ],
     },
+    "mechanical/M-1113": {
+        "group": "machine-fatigue",
+        "slug": "m-1113-strength-theories",
+        "featured_case": "M-1113-V1",
+        "guidance": (
+            "Use this to compare a stress state that has several components with the strength from a tension "
+            "test. For ductile steel take von Mises, or Tresca to stay on the safe side. For cast iron, "
+            "hardened steel or ceramics give the tensile and the compressive strength and take the Mohr "
+            "result. All results come from the same three principal stresses, so you can see at a glance how "
+            "far the theories differ."
+        ),
+        "formulas_latex": [
+            r"\sigma_1 \ge \sigma_2 \ge \sigma_3 \quad \text{(eigenvalues)}",
+            r"\sigma_{e1} = \sigma_1, \quad \sigma_{e2} = \sigma_1 - \nu (\sigma_2 + \sigma_3)",
+            r"\sigma_{e3} = \sigma_1 - \sigma_3",
+            r"\sigma_{e4} = \sqrt{\tfrac{1}{2} \left[ (\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2 \right]}",
+            r"\sigma_{eM} = \max(\sigma_1, 0) - \frac{R_m}{R_c} \min(\sigma_3, 0)",
+            r"S_4 = \frac{R_e}{\sigma_{e4}}, \quad S_3 = \frac{R_e}{\sigma_{e3}}, \quad S_M = \frac{R_m}{\sigma_{eM}}, \quad S_1 = \frac{R_m}{\sigma_1}",
+        ],
+    },
     "mechanical/M-1301": {
         "group": "machine-fatigue",
         "slug": "m-1301-shaft-fatigue-limit",
@@ -213,6 +276,67 @@ MACHINE = {
             r"k_e = \frac{1}{1 + q\,(K_t - 1)}",
         ],
     },
+    "mechanical/M-1302": {
+        "group": "machine-fatigue",
+        "slug": "m-1302-mean-stress-correction",
+        "featured_case": "M-1302-V1",
+        "guidance": (
+            "Use this when a stress does not swing evenly around zero, but the S-N curve or fatigue limit at "
+            "hand is for fully reversed stress. Enter amplitude and mean, and the strengths you know; each "
+            "rule that has its data returns an equivalent amplitude. Goodman is the usual choice for design, "
+            "Smith-Watson-Topper and Walker need no strength at all. Go on with mechanical/M-1304 for the "
+            "life or mechanical/M-1306 for a load spectrum."
+        ),
+        "formulas_latex": [
+            r"\sigma_{max} = \sigma_m + \sigma_a, \quad \sigma_{min} = \sigma_m - \sigma_a, \quad R = \frac{\sigma_{min}}{\sigma_{max}}",
+            r"\sigma_{ar,G} = \frac{\sigma_a}{1 - \sigma_m / R_m}",
+            r"\sigma_{ar,Ge} = \frac{\sigma_a}{1 - (\sigma_m / R_m)^2}",
+            r"\sigma_{ar,S} = \frac{\sigma_a}{1 - \sigma_m / R_e}",
+            r"\sigma_{ar,M} = \frac{\sigma_a}{1 - \sigma_m / \sigma_f'}",
+            r"\sigma_{ar,SWT} = \sqrt{\sigma_a\, \sigma_{max}}",
+            r"\sigma_{ar,W} = \sigma_a^{\gamma}\, \sigma_{max}^{1 - \gamma}",
+        ],
+    },
+    "mechanical/M-1303": {
+        "group": "machine-fatigue",
+        "slug": "m-1303-haigh-diagram-safety",
+        "featured_case": "M-1303-V1",
+        "guidance": (
+            "Use this to check a part for unlimited life under a stress with a steady and an alternating "
+            "share. Take the fatigue limit of the real part from mechanical/M-1301, with notch, size and "
+            "surface included. Choose proportional growth when the whole load can rise, and constant mean "
+            "when the steady part is fixed, as in a preloaded bolt or spring. The smaller of the fatigue and "
+            "the yield safety factor counts."
+        ),
+        "formulas_latex": [
+            r"\sigma_A = \sigma_w \left( 1 - \frac{\sigma_m}{R_m} \right) \ \text{(Goodman)}, \quad \sigma_A = \sigma_w \left( 1 - \frac{\sigma_m}{R_e} \right) \ \text{(Soderberg)}",
+            r"\sigma_A = \sigma_w \left[ 1 - \left( \frac{\sigma_m}{R_m} \right)^2 \right] \quad \text{(Gerber)}",
+            r"S_D = \frac{\sigma_A}{\sigma_a} \quad \text{(constant mean)}",
+            r"\frac{1}{S_D} = \frac{\sigma_a}{\sigma_w} + \frac{\sigma_m}{R}, \quad R = R_m \text{ or } R_e",
+            r"\frac{S_D\, \sigma_a}{\sigma_w} + \left( \frac{S_D\, \sigma_m}{R_m} \right)^2 = 1 \quad \text{(Gerber)}",
+            r"S_F = \frac{R_e}{\sigma_a + |\sigma_m|}",
+            r"\sigma_{aD} = S_D\, \sigma_a, \quad S = \min(S_D, S_F)",
+        ],
+    },
+    "mechanical/M-1304": {
+        "group": "machine-fatigue",
+        "slug": "m-1304-basquin-fatigue-life",
+        "featured_case": "M-1304-V1",
+        "guidance": (
+            "Use this to turn a stress amplitude into a number of cycles, or a required life into an "
+            "allowable stress. Give two points of the S-N line of the part: often the strength at 1000 or 10 "
+            "000 cycles and the fatigue limit at 10^6. Leave the line horizontal behind the second point for "
+            "steel in dry air; let it go on falling for aluminium, corrosion or changing loads. A mean stress "
+            "is brought in with the Goodman line."
+        ),
+        "formulas_latex": [
+            r"k = \frac{\ln(N_2 / N_1)}{\ln(\sigma_1 / \sigma_2)}, \quad b = \frac{1}{k}",
+            r"\sigma_{ar} = \frac{\sigma_a}{1 - \sigma_m / R_m}",
+            r"N = N_2 \left( \frac{\sigma_2}{\sigma_{ar}} \right)^k",
+            r"\sigma_A = \sigma_2 \left( \frac{N_2}{N_{req}} \right)^{1/k} \left( 1 - \frac{\sigma_m}{R_m} \right)",
+            r"S = \frac{\sigma_A}{\sigma_a}",
+        ],
+    },
     "mechanical/M-1306": {
         "group": "machine-fatigue",
         "slug": "m-1306-miner-damage-sum",
@@ -231,6 +355,145 @@ MACHINE = {
             r"D = \sum \frac{n_i}{N_i}",
             r"FS = D^{-b}",
             r"\sigma_{eq} = \left( \frac{\sum n_i\, \sigma_{a,i}^{1/b}}{\sum n_i} \right)^{b}",
+        ],
+    },
+    "mechanical/M-1401": {
+        "group": "contact-lubrication",
+        "slug": "m-1401-hertz-point-contact",
+        "featured_case": "M-1401-V1",
+        "guidance": (
+            "Use this for balls, spherical supports and ball-ended pins and feet. Leave out radius_2 for a "
+            "flat surface and give it as a negative number for a hollow seat. The pressure may be far above "
+            "the yield strength, because the material around the contact holds it together, so compare it "
+            "only with allowable contact pressures. Where the largest stress below the surface lies is shown "
+            "by mechanical/M-1404."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}",
+            r"E' = \frac{2}{\frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}}",
+            r"a = \left( \frac{3 F R}{2 E'} \right)^{1/3}",
+            r"p_0 = \frac{3 F}{2 \pi a^2}, \quad p_m = \frac{F}{\pi a^2}",
+            r"\delta = \frac{a^2}{R}, \quad k = \frac{3 F}{2 \delta}",
+            r"\sigma_t = \frac{1 - 2 \nu}{3}\, p_0",
+            r"F_{lim} = F \left( \frac{p_{lim}}{p_0} \right)^3",
+        ],
+    },
+    "mechanical/M-1402": {
+        "group": "contact-lubrication",
+        "slug": "m-1402-hertz-line-contact",
+        "featured_case": "M-1402-V1",
+        "guidance": (
+            "Use this for rollers, pins, cams and gear teeth, which touch along a line. For gear teeth take "
+            "the radii of curvature of the two flanks at the point of contact. Leave out radius_2 for a flat "
+            "surface and give it as a negative number for a groove or an outer ring. The pressure grows only "
+            "with the square root of the load, so twice the load gives 41 % more pressure."
+        ),
+        "formulas_latex": [
+            r"w = \frac{F}{l}, \quad \frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}",
+            r"E' = \frac{2}{\frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}}",
+            r"b = \sqrt{\frac{8 w R}{\pi E'}}",
+            r"p_0 = \frac{2 w}{\pi b}, \quad p_m = \frac{w}{2 b}",
+            r"\delta = \frac{2 w}{\pi E'} \left( \frac{2}{3} + \ln \frac{4 R_1}{b} + \ln \frac{4 R_2}{b} \right)",
+            r"F_{lim} = F \left( \frac{p_{lim}}{p_0} \right)^2",
+        ],
+    },
+    "mechanical/M-1403": {
+        "group": "contact-lubrication",
+        "slug": "m-1403-hertz-elliptical-contact",
+        "featured_case": "M-1403-V1",
+        "guidance": (
+            "Use this when the bodies are curved differently in two directions: a wheel on a rail, a ball in "
+            "a raceway groove, crossed cylinders or a crowned roller. Give each body its two principal radii, "
+            "leave out the flat ones and make hollow ones negative. For crossed axes enter the angle between "
+            "the planes of the first radii. Two bodies that touch along a line belong to mechanical/M-1402."
+        ),
+        "formulas_latex": [
+            r"\Sigma = \frac{1}{r_{1x}} + \frac{1}{r_{1y}} + \frac{1}{r_{2x}} + \frac{1}{r_{2y}}, \quad D_i = \frac{1}{r_{ix}} - \frac{1}{r_{iy}}",
+            r"\frac{1}{R_b}, \frac{1}{R_a} = \tfrac{1}{2} \left( \Sigma \pm \sqrt{D_1^2 + D_2^2 + 2 D_1 D_2 \cos 2 \omega} \right)",
+            r"\frac{R_a}{R_b} = \frac{\kappa^2 E(m) - K(m)}{K(m) - E(m)}, \quad m = 1 - \frac{1}{\kappa^2}",
+            r"E' = \frac{2}{\frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}}",
+            r"a = \left[ \frac{6 \kappa^2 E(m) F R}{\pi E'} \right]^{1/3}, \quad b = \frac{a}{\kappa}, \quad \frac{1}{R} = \frac{1}{R_a} + \frac{1}{R_b}",
+            r"p_0 = \frac{3 F}{2 \pi a b}, \quad p_m = \frac{F}{\pi a b}",
+            r"\delta = K(m) \left[ \frac{9}{2 E(m) R} \left( \frac{F}{\pi \kappa E'} \right)^2 \right]^{1/3}, \quad k = \frac{3 F}{2 \delta}",
+            r"F_{lim} = F \left( \frac{p_{lim}}{p_0} \right)^3",
+        ],
+    },
+    "mechanical/M-1404": {
+        "group": "contact-lubrication",
+        "slug": "m-1404-subsurface-contact-stress",
+        "featured_case": "M-1404-X3",
+        "guidance": (
+            "Use this to see how deep a surface has to be hardened. Take the largest pressure and the half "
+            "width from mechanical/M-1402 or, for a round contact, from mechanical/M-1401. The largest shear "
+            "stress lies below the surface, at about three quarters of the half width under a line and half "
+            "the radius under a circle. Give the yield strength of the soft core to get the depth at which it "
+            "is strong enough again."
+        ),
+        "formulas_latex": [
+            r"\zeta = \frac{z}{b}",
+            r"\sigma_z = \frac{-p_0}{\sqrt{1 + \zeta^2}}, \quad \sigma_x = -p_0 \frac{(\sqrt{1 + \zeta^2} - \zeta)^2}{\sqrt{1 + \zeta^2}}, \quad \sigma_y = \nu (\sigma_x + \sigma_z) \quad \text{(line)}",
+            r"\sigma_z = \frac{-p_0}{1 + \zeta^2} \quad \text{(circle)}",
+            r"\sigma_x = \sigma_y = -p_0 \left[ (1 + \nu) \left( 1 - \zeta \arctan \frac{1}{\zeta} \right) - \frac{1}{2 (1 + \zeta^2)} \right] \quad \text{(circle)}",
+            r"\tau = \frac{\sigma_{max} - \sigma_{min}}{2}",
+            r"\sigma_v = \sqrt{\tfrac{1}{2} \left[ (\sigma_x - \sigma_y)^2 + (\sigma_y - \sigma_z)^2 + (\sigma_z - \sigma_x)^2 \right]}",
+            r"\tau_0 = 0.25\, p_0 \ \text{at} \ z_0 = 0.5\, b \quad \text{(line)}",
+            r"\sigma_v(z_h) = \frac{R_c}{S}",
+        ],
+    },
+    "mechanical/M-1413": {
+        "group": "contact-lubrication",
+        "slug": "m-1413-line-contact-film",
+        "featured_case": "M-1413-V1",
+        "guidance": (
+            "Use this to see whether gear teeth, cams or cylindrical rollers run on an oil film. Take the "
+            "radii of curvature at the point of contact and the mean of the two surface speeds, measured from "
+            "that point. The film depends strongly on speed and viscosity and hardly on load. Use the "
+            "viscosity at the temperature of the parts, not of the sump. Compare the film with the roughness "
+            "in mechanical/M-1415."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{R_x} = \frac{1}{R_1} + \frac{1}{R_2}",
+            r"E' = \frac{2}{\frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}}",
+            r"U = \frac{\eta_0 u}{E' R_x}, \quad G = \alpha E', \quad W = \frac{F}{l E' R_x}",
+            r"h_{min} = 2.65\, R_x\, U^{0.70}\, G^{0.54}\, W^{-0.13}",
+            r"h_c = 3.06\, R_x\, U^{0.69}\, G^{0.56}\, W^{-0.10}",
+        ],
+    },
+    "mechanical/M-1414": {
+        "group": "contact-lubrication",
+        "slug": "m-1414-point-contact-film",
+        "featured_case": "M-1414-V1",
+        "guidance": (
+            "Use this for ball bearings, crowned rollers and traction drives. The x radii lie in the "
+            "direction of motion, the y radii across it; leave out flat ones and make hollow ones, such as "
+            "the groove of a raceway, negative. A warning tells you when the load is too light for the "
+            "formula. Compare the smallest film with the roughness of both surfaces in mechanical/M-1415."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{R_x} = \frac{1}{r_{1x}} + \frac{1}{r_{2x}}, \quad \frac{1}{R_y} = \frac{1}{r_{1y}} + \frac{1}{r_{2y}}, \quad \kappa = \left( \frac{R_y}{R_x} \right)^{2/\pi}",
+            r"E' = \frac{2}{\frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}}",
+            r"U = \frac{\eta_0 u}{E' R_x}, \quad G = \alpha E', \quad W = \frac{F}{E' R_x^2}",
+            r"h_{min} = 3.63\, R_x\, U^{0.68}\, G^{0.49}\, W^{-0.073} \left( 1 - e^{-0.68 \kappa} \right)",
+            r"h_c = 2.69\, R_x\, U^{0.67}\, G^{0.53}\, W^{-0.067} \left( 1 - 0.61\, e^{-0.73 \kappa} \right)",
+        ],
+    },
+    "mechanical/M-1415": {
+        "group": "contact-lubrication",
+        "slug": "m-1415-film-parameter-lambda",
+        "featured_case": "M-1415-V1",
+        "guidance": (
+            "Use this after mechanical/M-1413 or mechanical/M-1414 to judge an oil film. A ratio above 3 "
+            "means that the surfaces are practically apart; below 1 they touch, and wear depends on the "
+            "additives in the oil. If the ratio is too small, the result shows how much more viscous the oil "
+            "or how much smoother the surfaces would have to be. Use Rq values; Ra values are smaller and "
+            "make the result look better than it is."
+        ),
+        "formulas_latex": [
+            r"\sigma = \sqrt{Rq_1^2 + Rq_2^2}",
+            r"\lambda = \frac{h_{min}}{\sigma}",
+            r"h_{req} = \lambda_{req}\, \sigma",
+            r"f_{\eta} = \left( \frac{\lambda_{req}}{\lambda} \right)^{1/n}, \quad n = 0.68 \text{ (point) or } 0.70 \text{ (line)}",
+            r"\sigma_{lim} = \frac{h_{min}}{\lambda_{req}}",
         ],
     },
     "mechanical/M-2001": {

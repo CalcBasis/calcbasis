@@ -1,0 +1,35 @@
+---
+/** Two rolling bodies with an oil film between them. Slots: F (load), u (mean speed), R1, R2 (radii), h (smallest film thickness), hc (film thickness in the middle), rq1, rq2 (roughness; draws the surfaces rough). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const rough = (y: number, up: number) => Array.from({ length: 41 }, (_, i) => `${240 + i * 4.5} ${(y + up * [0, 5, 1, 7, 2, 4, 0, 6][i % 8]).toFixed(1)}`).join(' L');
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Two rolling bodies pressed together with a thin oil film between them. The enlarged view shows the film, which is flat in the middle and thinnest near the outlet.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5"><circle cx="110" cy="86" r="46" /><circle cx="110" cy="194" r="58" /></g>
+  <path d="M70 128 C92 133 100 134 110 134 L142 134" fill="none" stroke="#1f6f8b" stroke-width="4" stroke-opacity="0.6" />
+  <line x1="110" y1="8" x2="110" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><path d="M60 100 A52 52 0 0 1 72 50" marker-start="url(#af)" /><path d="M44 178 A68 68 0 0 1 66 142" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="86" x2="142" y2="54" marker-end="url(#ah)" /><line x1="110" y1="194" x2="151" y2="235" marker-end="url(#ah)" /><circle cx="110" cy="134" r="11" stroke-dasharray="3 3" /><path d="M122 132 L230 118" stroke-dasharray="3 3" /></g>
+  <circle cx="110" cy="86" r="2.5" fill="#14232b" /><circle cx="110" cy="194" r="2.5" fill="#14232b" />
+  {l.rq1 ? (
+    <g>
+      <rect x="240" y="96" width="180" height="70" fill="#1f6f8b" fill-opacity="0.18" />
+      <path d={`M${rough(96, 1)} L420 56 L240 56 z`} fill="#eef2f3" stroke="none" /><path d={`M${rough(166, -1)} L420 206 L240 206 z`} fill="#eef2f3" stroke="none" />
+      <path d={`M${rough(96, 1)}`} fill="none" stroke="#14232b" stroke-width="1.5" /><path d={`M${rough(166, -1)}`} fill="none" stroke="#14232b" stroke-width="1.5" />
+      <line x1="330" y1="100" x2="330" y2="162" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />
+    </g>
+  ) : (
+    <g>
+      <path d="M232 70 C252 94 262 104 280 106 L372 106 C384 106 388 116 396 116 C404 116 412 96 424 78 L424 184 C412 166 404 146 396 146 C388 146 384 156 372 156 L280 156 C262 158 252 168 232 192 z" fill="#1f6f8b" fill-opacity="0.18" />
+      <g fill="none" stroke="#14232b" stroke-width="2"><path d="M232 70 C252 94 262 104 280 106 L372 106 C384 106 388 116 396 116 C404 116 412 96 424 78" /><path d="M232 192 C252 168 262 158 280 156 L372 156 C384 156 388 146 396 146 C404 146 412 166 424 184" /></g>
+      <g stroke="#3a4a52" stroke-width="1"><line x1="306" y1="106" x2="306" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="90" x2="396" y2="116" marker-end="url(#ah)" /><line x1="396" y1="172" x2="396" y2="146" marker-end="url(#ah)" /></g>
+    </g>
+  )}
+  <line x1="246" y1="131" x2="284" y2="131" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <g class="sym load"><Sym s={l.F} x={118} y={20} /><Sym s={l.u} x={262} y={122} anchor="middle" /></g>
+  <g class="sym"><Sym s={l.R1} x={114} y={64} /><Sym s={l.R2} x={138} y={210} />
+    {l.rq1 ? <><Sym s={l.h} x={338} y={136} /><Sym s={l.rq1} x={330} y={82} anchor="middle" /><Sym s={l.rq2} x={330} y={194} anchor="middle" /></> : <><Sym s={l.hc} x={314} y={136} /><Sym s={l.h} x={396} y={82} anchor="middle" /></>}</g>
+</svg>

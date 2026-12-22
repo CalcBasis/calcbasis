@@ -1,0 +1,157 @@
+calculation: mechanical/M-1402
+cases:
+- id: M-1402-V1
+  title: Roller of 16 mm on an inner ring of 64 mm
+  kind: hand_calculation
+  source: w = 300 N/mm, R = 8 x 32/40 = 6.4 mm, E* = 113186.813 MPa. b = √[4·w·R/(π·E*)] = 0.146963 mm, p_0 = √[w·E*/(π·R)]
+    = 1299.5519 MPa. The approach for equal materials is 2w(1 − ν²)/(πE)·[2/3 + ln(4R_1/b) + ln(4R_2/b)] = 10.81557
+    µm.
+  inputs:
+    load:
+      value: 4800.0
+      unit: N
+    contact_length:
+      value: 16.0
+      unit: mm
+    radius_1:
+      value: 8
+      unit: mm
+    radius_2:
+      value: 32
+      unit: mm
+    allowable_pressure:
+      value: 1500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 1299.55188
+        unit: MPa
+        rel_tol: 1.0e-06
+      half_width:
+        value: 0.146962915
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1020.66566
+        unit: MPa
+        rel_tol: 1.0e-06
+      approach:
+        value: 10.8155708
+        unit: um
+        rel_tol: 1.0e-06
+      load_capacity:
+        value: 6394.9406
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-1402-V2
+  title: The same roller in the outer ring
+  kind: hand_calculation
+  source: 1/R = 1/8 − 1/48, R = 9.6 mm. b = 0.179992 mm, p_0 = 1061.0797 MPa, above the 1000 MPa allowed. No approach
+    is returned for a groove.
+  inputs:
+    load:
+      value: 4800.0
+      unit: N
+    contact_length:
+      value: 16.0
+      unit: mm
+    radius_1:
+      value: 8
+      unit: mm
+    radius_2:
+      value: -48
+      unit: mm
+    allowable_pressure:
+      value: 1000
+      unit: MPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      max_pressure:
+        value: 1061.07966
+        unit: MPa
+        rel_tol: 1.0e-06
+      half_width:
+        value: 0.179992076
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 9.6
+        unit: mm
+        rel_tol: 1.0e-06
+      load_capacity:
+        value: 4263.29374
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-1402-V3
+  title: Steel wheel on a flat bronze rail, with the dimensionless load of the NASA report
+  kind: hand_calculation
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 7.2: b = R·√(8W/π),
+    σ_max = E''·√(W/2π) with W = w/(E''·R) = 60/(157601.89 x 50): b = 0.220166 mm, p_0 = 173.4928 MPa.'
+  inputs:
+    load:
+      value: 1200
+      unit: N
+    contact_length:
+      value: 20
+      unit: mm
+    radius_1:
+      value: 50
+      unit: mm
+    modulus_2:
+      value: 110000
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 173.492778
+        unit: MPa
+        rel_tol: 1.0e-06
+      half_width:
+        value: 0.220165858
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1402-B1
+  title: Contact exactly four half widths long
+  kind: boundary
+  source: 'w = 300 N/mm on R = 10 mm: b = 0.183704 mm. A line of 4·b is just long enough to count as a line contact.'
+  inputs:
+    load:
+      value: 220.444372665
+      unit: N
+    contact_length:
+      value: 0.734814575549
+      unit: mm
+    radius_1:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      half_width:
+        value: 0.183703644
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1402-R1
+  title: Radius of zero
+  kind: reject
+  source: A radius of zero is neither a flat nor a round body.
+  inputs:
+    load:
+      value: 100
+      unit: N
+    contact_length:
+      value: 10
+      unit: mm
+    radius_1:
+      value: 10
+      unit: mm
+    radius_2:
+      value: 0
+      unit: mm
+  expect_error: invalid_value
