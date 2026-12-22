@@ -1,0 +1,126 @@
+calculation: mechanical/F-7007
+cases:
+- id: F-7007-V1
+  title: Side wall 1000 x 600 x 6 mm, full to the top
+  kind: hand_calculation
+  source: 'Series of 800 sine terms over the height, each solved exactly along the length: greatest stress 14.40376 MPa,
+    greatest bulge 0.708262 mm. The bottom sees 51.19071 mbar.'
+  inputs:
+    panel_length: 1000 mm
+    panel_height: 600 mm
+    wall_thickness: 6 mm
+    allowable_stress: 100 MPa
+    allowable_deflection: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 14.4037626
+        unit: MPa
+        rel_tol: 3.0e-05
+      deflection:
+        value: 0.708261648
+        unit: mm
+        rel_tol: 3.0e-05
+      bottom_pressure:
+        value: 51.190713
+        unit: mbar
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 1.53572139
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.144037626
+        unit: '1'
+        rel_tol: 3.0e-05
+      thickness_for_stress:
+        value: 2.27713736
+        unit: mm
+        rel_tol: 3.0e-05
+      thickness_for_deflection:
+        value: 5.34830081
+        unit: mm
+        rel_tol: 3.0e-05
+- id: F-7007-V2
+  title: Half the length with a stiffener, 100 mbar leak test
+  kind: hand_calculation
+  source: 'The same series with 200 mm of oil above the panel and 100 mbar of air: 37.30362 MPa and 1.237195 mm.'
+  inputs:
+    panel_length: 500 mm
+    panel_height: 600 mm
+    wall_thickness: 6 mm
+    level_above_panel: 200 mm
+    air_pressure: 100 mbar
+    allowable_stress: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 37.3036201
+        unit: MPa
+        rel_tol: 3.0e-05
+      deflection:
+        value: 1.23719523
+        unit: mm
+        rel_tol: 3.0e-05
+      bottom_pressure:
+        value: 168.254284
+        unit: mbar
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 4.27976783
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-7007-B1
+  title: Square plate under even pressure
+  kind: boundary
+  source: 'Without the weight of the oil this is the square plate of the textbooks: stress 0.2873·p·a²/t² = 41.3738 MPa
+    and bulge 0.00406235·p·a⁴/D.'
+  inputs:
+    panel_length: 600 mm
+    panel_height: 600 mm
+    wall_thickness: 5 mm
+    air_pressure: 100 mbar
+    density: 0.000001 kg/m**3
+  expect:
+    results:
+      bending_stress:
+        value: 41.3737632
+        unit: MPa
+        rel_tol: 2.0e-05
+      deflection:
+        value: 2.23268649
+        unit: mm
+        rel_tol: 2.0e-05
+- id: F-7007-B2
+  title: Thin large wall
+  kind: boundary
+  source: A wall of 3 mm bulges by 85.0774 mm, more than half its thickness; flagged.
+  inputs:
+    panel_length: 2000 mm
+    panel_height: 1000 mm
+    wall_thickness: 3 mm
+    allowable_stress: 100 MPa
+  expect:
+    warnings:
+    - deflection_is_large
+    - wall_is_overstressed
+    results:
+      deflection:
+        value: 85.0773729
+        unit: mm
+        rel_tol: 3.0e-05
+      bending_stress:
+        value: 300.668436
+        unit: MPa
+        rel_tol: 3.0e-05
+- id: F-7007-R1
+  title: No thickness
+  kind: reject
+  source: A wall needs a thickness.
+  inputs:
+    panel_length: 1000 mm
+    panel_height: 600 mm
+    wall_thickness: 0 mm
+  expect_error: out_of_scope

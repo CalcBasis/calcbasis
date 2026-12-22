@@ -1,0 +1,131 @@
+calculation: mechanical/F-3114
+cases:
+- id: F-3114-V1
+  title: Bore 80, rod 45, nut M33x2 at 210 bar
+  kind: hand_calculation
+  source: 'Pulling, 72.158456 kN act on the nut: 98.46485 MPa in the core of 30.54626 mm and 35.47113 MPa of shear. Pushing,
+    87.596243 kN press on the shoulder of 735.1327 mm²: 119.15705 MPa.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    spigot_diameter: 33 mm
+    thread_diameter: 33 mm
+    thread_pitch: 2 mm
+    engaged_length: 28 mm
+    retract_pressure: 210 bar
+    extend_pressure: 210 bar
+    rod_yield: 500 MPa
+    piston_yield: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      pull_force:
+        value: 72.1584563
+        unit: kN
+        rel_tol: 1.0e-06
+      push_force:
+        value: 87.5962426
+        unit: kN
+        rel_tol: 1.0e-06
+      thread_stress:
+        value: 98.4648504
+        unit: MPa
+        rel_tol: 2.0e-05
+      thread_shear:
+        value: 35.4711287
+        unit: MPa
+        rel_tol: 2.0e-05
+      shoulder_pressure:
+        value: 119.157051
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_preload:
+        value: 72.1584563
+        unit: kN
+        rel_tol: 1.0e-06
+      thread_safety:
+        value: 5.07795419
+        unit: '1'
+        rel_tol: 2.0e-05
+      thread_shear_safety:
+        value: 8.13831263
+        unit: '1'
+        rel_tol: 2.0e-05
+      shoulder_safety:
+        value: 2.97926137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3114-V2
+  title: Shoulder that is too narrow
+  kind: hand_calculation
+  source: With a rod of 36 mm the shoulder has 162.5774 mm² and carries 538.7971 MPa.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 36 mm
+    spigot_diameter: 33 mm
+    thread_diameter: 33 mm
+    thread_pitch: 2 mm
+    engaged_length: 28 mm
+    retract_pressure: 210 bar
+    extend_pressure: 210 bar
+    rod_yield: 500 MPa
+  expect:
+    warnings:
+    - joint_yields
+    results:
+      shoulder_pressure:
+        value: 538.797101
+        unit: MPa
+        rel_tol: 1.0e-06
+      shoulder_safety:
+        value: 0.927993114
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3114-B1
+  title: Shoulder exactly at the yield strength
+  kind: boundary
+  source: With a yield strength equal to the pressure on the shoulder its safety is 1, without a warning.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    spigot_diameter: 33 mm
+    thread_diameter: 33 mm
+    thread_pitch: 2 mm
+    engaged_length: 28 mm
+    retract_pressure: 210 bar
+    extend_pressure: 210 bar
+    rod_yield: 119.157051282051 MPa
+  expect:
+    results:
+      shoulder_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3114-R1
+  title: Thread larger than the spigot
+  kind: reject
+  source: The nut thread cannot be larger than the seat of the piston.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    spigot_diameter: 33 mm
+    thread_diameter: 36 mm
+    thread_pitch: 2 mm
+    engaged_length: 28 mm
+    retract_pressure: 210 bar
+    extend_pressure: 210 bar
+  expect_error: out_of_scope
+- id: F-3114-R2
+  title: Rod larger than the bore
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 90 mm
+    spigot_diameter: 33 mm
+    thread_diameter: 33 mm
+    thread_pitch: 2 mm
+    engaged_length: 28 mm
+    retract_pressure: 210 bar
+    extend_pressure: 210 bar
+  expect_error: out_of_scope

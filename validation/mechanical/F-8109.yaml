@@ -1,0 +1,159 @@
+calculation: mechanical/F-8109
+cases:
+- id: F-8109-V1
+  title: Two consumers on a 100 L/min pump
+  kind: hand_calculation
+  source: Useful power 11.5000 kW. Fixed pump 210 x 100, constant pressure 210 x 70, load sensing 170 x 70 bar·L/min, all
+    over 600 and 0.9.
+  inputs:
+    consumers:
+    - load_pressure: 150 bar
+      flow: 30 L/min
+    - load_pressure: 60 bar
+      flow: 40 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+    pump_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      useful_power:
+        value: 11.5
+        unit: kW
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 70.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      load_sensing_pressure:
+        value: 170.0
+        unit: bar
+        rel_tol: 1.0e-06
+      constant_flow_input_power:
+        value: 38.8888889
+        unit: kW
+        rel_tol: 1.0e-06
+      constant_pressure_input_power:
+        value: 27.2222222
+        unit: kW
+        rel_tol: 1.0e-06
+      load_sensing_input_power:
+        value: 22.037037
+        unit: kW
+        rel_tol: 1.0e-06
+      constant_flow_efficiency:
+        value: 0.295714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_pressure_efficiency:
+        value: 0.42244898
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_sensing_efficiency:
+        value: 0.521848739
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 16.8518519
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-8109-V2
+  title: One consumer alone
+  kind: hand_calculation
+  source: '150 bar and 30 L/min: load sensing reaches 150/170, the fixed pump 4500/21000.'
+  inputs:
+    consumers:
+    - load_pressure: 150 bar
+      flow: 30 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+  expect:
+    no_warnings: true
+    results:
+      load_sensing_efficiency:
+        value: 0.882352941
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_flow_efficiency:
+        value: 0.214285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8109-B1
+  title: Full load
+  kind: boundary
+  source: 'One consumer that takes all flow at the full pressure less the margin: load sensing works at the system pressure
+    and all three need the same power.'
+  inputs:
+    consumers:
+    - load_pressure: 190 bar
+      flow: 100 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+  expect:
+    results:
+      load_sensing_efficiency:
+        value: 0.904761905
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_flow_efficiency:
+        value: 0.904761905
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_pressure_efficiency:
+        value: 0.904761905
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-8109-B2
+  title: Margin cut off
+  kind: boundary
+  source: 200 bar of load and 20 bar of margin are more than 210 bar.
+  inputs:
+    consumers:
+    - load_pressure: 200 bar
+      flow: 50 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+  expect:
+    warnings:
+    - margin_is_cut
+    results:
+      load_sensing_pressure:
+        value: 210.0
+        unit: bar
+        rel_tol: 1.0e-06
+      load_sensing_efficiency:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8109-R1
+  title: Pump too small
+  kind: reject
+  source: 150 L/min are wanted from 100 L/min.
+  inputs:
+    consumers:
+    - load_pressure: 150 bar
+      flow: 150 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+  expect_error: out_of_scope
+- id: F-8109-R2
+  title: Load above the system pressure
+  kind: reject
+  source: 250 bar cannot come out of 210 bar.
+  inputs:
+    consumers:
+    - load_pressure: 250 bar
+      flow: 50 L/min
+    pump_flow: 100 L/min
+    system_pressure: 210 bar
+    margin: 20 bar
+  expect_error: out_of_scope

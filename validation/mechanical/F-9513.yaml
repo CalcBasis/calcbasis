@@ -1,0 +1,107 @@
+calculation: mechanical/F-9513
+cases:
+- id: F-9513-V1
+  title: 60 mm gripper with 160 L/min
+  kind: hand_calculation
+  source: 'The momentum of the air followed in 2000 rings from the edge inwards: 0.26549 N and 11.9169 mbar at 0.3 mm, at
+    most 0.45680 N at 0.3993 mm. A part of 20 g hovers at 0.28922 mm.'
+  inputs:
+    outer_diameter: 60 mm
+    inner_diameter: 30 mm
+    flow: 160 L/min
+    gap: 0.3 mm
+    mass: 20 g
+  expect:
+    no_warnings: true
+    results:
+      suction_force:
+        value: 0.265488084
+        unit: N
+        rel_tol: 0.0001
+      pressure_below_atmosphere:
+        value: 11.9168846
+        unit: mbar
+        rel_tol: 0.0001
+      inlet_velocity:
+        value: 95.4364736
+        unit: m/s
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 3757.497
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 0.456799483
+        unit: N
+        rel_tol: 0.0001
+      best_gap:
+        value: 0.399279117
+        unit: mm
+        rel_tol: 0.002
+      hover_gap:
+        value: 0.289215537
+        unit: mm
+        rel_tol: 0.0001
+      safety:
+        value: 1.35361252
+        unit: '1'
+        rel_tol: 0.0001
+- id: F-9513-V2
+  title: Gap too narrow for the flow
+  kind: hand_calculation
+  source: 'With 60 L/min through 12 mm at 40 °C the friction wins at 0.3 mm: -0.41775 N, the part is pushed away.'
+  inputs:
+    outer_diameter: 60 mm
+    inner_diameter: 12 mm
+    flow: 60 L/min
+    gap: 0.3 mm
+    nozzle: straight
+    air_temperature: 40 degC
+  expect:
+    warnings:
+    - no_suction
+    results:
+      suction_force:
+        value: -0.417749146
+        unit: N
+        rel_tol: 0.0001
+      inlet_velocity:
+        value: 96.9174486
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: F-9513-B1
+  title: Slow air, formula for constant density
+  kind: boundary
+  source: 'At 11 m/s the density hardly changes and the flow is laminar: the closed formula for constant density gives 0.0070122
+    N.'
+  inputs:
+    outer_diameter: 60 mm
+    inner_diameter: 12 mm
+    flow: 30 L/min
+    gap: 1.2 mm
+  expect:
+    results:
+      suction_force:
+        value: 0.00701223011
+        unit: N
+        rel_tol: 0.002
+- id: F-9513-R1
+  title: Faster than sound
+  kind: reject
+  source: 600 L/min do not pass a gap of 0.5 mm around 12 mm.
+  inputs:
+    outer_diameter: 60 mm
+    inner_diameter: 12 mm
+    flow: 600 L/min
+    gap: 0.5 mm
+  expect_error: out_of_scope
+- id: F-9513-R2
+  title: Diameters swapped
+  kind: reject
+  source: The air must flow outwards.
+  inputs:
+    outer_diameter: 20 mm
+    inner_diameter: 30 mm
+    flow: 160 L/min
+    gap: 0.3 mm
+  expect_error: out_of_scope

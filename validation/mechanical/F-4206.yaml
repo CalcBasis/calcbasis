@@ -1,0 +1,122 @@
+calculation: mechanical/F-4206
+cases:
+- id: F-4206-V1
+  title: 100 bar across the valve
+  kind: hand_calculation
+  source: 'Searching for the drop at the orifice until the spool is in balance, with the flow force from the momentum of
+    the jet: 6.8567232 bar at an opening of 0.1808803 mm, so 28.585525 L/min. The spring alone would hold 6.496120 bar.'
+  inputs:
+    metering_area: 20 mm**2
+    spool_diameter: 14 mm
+    spring_force: 100 N
+    spring_rate: 15 N/mm
+    slot_width: 30 mm
+    spool_travel: 2 mm
+    inlet_pressure: 150 bar
+    outlet_pressure: 50 bar
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 28.5855253
+        unit: L/min
+        rel_tol: 1.0e-06
+      orifice_drop:
+        value: 6.85672322
+        unit: bar
+        rel_tol: 1.0e-06
+      compensator_drop:
+        value: 93.1432768
+        unit: bar
+        rel_tol: 1.0e-06
+      compensator_opening:
+        value: 0.18088031
+        unit: mm
+        rel_tol: 1.0e-06
+      nominal_drop:
+        value: 6.49612013
+        unit: bar
+        rel_tol: 1.0e-06
+      nominal_flow:
+        value: 27.8237006
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_change:
+        value: 0.0273804232
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_pressure_difference:
+        value: 7.08594259
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 4.76425422
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4206-V2
+  title: 20 bar across the valve
+  kind: hand_calculation
+  source: 'The same balance: 7.4071291 bar, 0.5112947 mm and 29.710696 L/min.'
+  inputs:
+    metering_area: 20 mm**2
+    spool_diameter: 14 mm
+    spring_force: 100 N
+    spring_rate: 15 N/mm
+    slot_width: 30 mm
+    spool_travel: 2 mm
+    inlet_pressure: 150 bar
+    outlet_pressure: 130 bar
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 29.710696
+        unit: L/min
+        rel_tol: 1.0e-06
+      orifice_drop:
+        value: 7.40712913
+        unit: bar
+        rel_tol: 1.0e-06
+      compensator_opening:
+        value: 0.511294739
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4206-B1
+  title: Too little pressure difference
+  kind: boundary
+  source: 'At 4 bar the compensator stays open: two openings of 20 and 60 mm² in line let 20.712815 L/min through.'
+  inputs:
+    metering_area: 20 mm**2
+    spool_diameter: 14 mm
+    spring_force: 100 N
+    spring_rate: 15 N/mm
+    slot_width: 30 mm
+    spool_travel: 2 mm
+    inlet_pressure: 54 bar
+    outlet_pressure: 50 bar
+  expect:
+    warnings:
+    - compensator_is_open
+    results:
+      flow:
+        value: 20.7128146
+        unit: L/min
+        rel_tol: 1.0e-06
+      compensator_opening:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4206-R1
+  title: Load pressure above the inlet
+  kind: reject
+  source: Oil would flow back.
+  inputs:
+    metering_area: 20 mm**2
+    spool_diameter: 14 mm
+    spring_force: 100 N
+    spring_rate: 15 N/mm
+    slot_width: 30 mm
+    spool_travel: 2 mm
+    inlet_pressure: 50 bar
+    outlet_pressure: 60 bar
+  expect_error: out_of_scope

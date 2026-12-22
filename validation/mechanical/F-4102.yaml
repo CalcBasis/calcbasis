@@ -1,0 +1,141 @@
+calculation: mechanical/F-4102
+cases:
+- id: F-4102-V1
+  title: 100 L/min through a valve set to 212 bar
+  kind: hand_calculation
+  source: 'Both balances solved in SI from the inlet pressure: pilot opens at 212.20659 bar, main poppet at 215.64649 bar
+    with 0.432661 L/min of pilot flow, and 100 L/min pass at 228.66847 bar.'
+  inputs:
+    pilot_seat_diameter: 3 mm
+    pilot_spring_preload: 150 N
+    pilot_spring_rate: 40 N/mm
+    orifice_diameter: 0.8 mm
+    main_seat_diameter: 16 mm
+    main_spring_preload: 50 N
+    main_spring_rate: 8 N/mm
+    flow: 100 L/min
+  expect:
+    no_warnings: true
+    results:
+      pilot_opening_pressure:
+        value: 212.206591
+        unit: bar
+        rel_tol: 1.0e-06
+      main_opening_pressure:
+        value: 215.646495
+        unit: bar
+        rel_tol: 1.0e-06
+      pilot_flow_at_opening:
+        value: 0.432661057
+        unit: L/min
+        rel_tol: 1.0e-05
+      inlet_pressure:
+        value: 228.668472
+        unit: bar
+        rel_tol: 1.0e-06
+      pilot_flow:
+        value: 1.03359231
+        unit: L/min
+        rel_tol: 1.0e-05
+      main_lift:
+        value: 0.337343178
+        unit: mm
+        rel_tol: 1.0e-05
+      pressure_rise:
+        value: 16.4618809
+        unit: bar
+        rel_tol: 1.0e-05
+- id: F-4102-V2
+  title: Only pilot flow
+  kind: hand_calculation
+  source: 0.3 L/min go through the pilot stage alone at 214.063516 bar.
+  inputs:
+    pilot_seat_diameter: 3 mm
+    pilot_spring_preload: 150 N
+    pilot_spring_rate: 40 N/mm
+    orifice_diameter: 0.8 mm
+    main_seat_diameter: 16 mm
+    main_spring_preload: 50 N
+    main_spring_rate: 8 N/mm
+    flow: 0.3 L/min
+  expect:
+    warnings:
+    - main_stage_closed
+    results:
+      inlet_pressure:
+        value: 214.063516
+        unit: bar
+        rel_tol: 1.0e-06
+      pilot_flow:
+        value: 0.3
+        unit: L/min
+        rel_tol: 1.0e-06
+      main_lift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-4102-B1
+  title: Flow at which the main poppet lifts
+  kind: boundary
+  source: At the pilot flow of 0.432661 L/min the poppet starts to lift.
+  inputs:
+    pilot_seat_diameter: 3 mm
+    pilot_spring_preload: 150 N
+    pilot_spring_rate: 40 N/mm
+    orifice_diameter: 0.8 mm
+    main_seat_diameter: 16 mm
+    main_spring_preload: 50 N
+    main_spring_rate: 8 N/mm
+    flow: 0.432661013268 L/min
+  expect:
+    warnings:
+    - main_stage_closed
+    results:
+      inlet_pressure:
+        value: 215.646495
+        unit: bar
+        rel_tol: 1.0e-05
+      main_lift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-4102-V3
+  title: Other cones, springs and orifice
+  kind: hand_calculation
+  source: The same solution with a larger orifice and cones of 30 and 60 degrees gives 144.42639 bar at 20 L/min.
+  inputs:
+    flow: 20 L/min
+    pilot_seat_diameter: 3 mm
+    pilot_spring_preload: 100 N
+    pilot_spring_rate: 30 N/mm
+    orifice_diameter: 1 mm
+    main_seat_diameter: 20 mm
+    main_spring_preload: 40 N
+    main_spring_rate: 5 N/mm
+    pilot_cone_half_angle: 30 deg
+    main_cone_half_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: 144.426391
+        unit: bar
+        rel_tol: 1.0e-06
+      main_lift:
+        value: 0.0542931548
+        unit: mm
+        rel_tol: 1.0e-05
+- id: F-4102-R1
+  title: Flow far beyond the main seat
+  kind: reject
+  source: The poppet would have to lift by more than a quarter of the seat.
+  inputs:
+    pilot_seat_diameter: 3 mm
+    pilot_spring_preload: 150 N
+    pilot_spring_rate: 40 N/mm
+    orifice_diameter: 0.8 mm
+    main_seat_diameter: 6 mm
+    main_spring_preload: 50 N
+    main_spring_rate: 8 N/mm
+    flow: 600 L/min
+  expect_error: out_of_scope
