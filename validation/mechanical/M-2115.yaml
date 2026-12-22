@@ -1,0 +1,286 @@
+calculation: mechanical/M-2115
+cases:
+- id: M-2115-V1
+  title: Pump and motor, rim and face
+  kind: hand_calculation
+  source: Position chosen first, the readings follow from a dial turned around the axis.
+  inputs:
+    method: rim_and_face
+    rim_reading:
+      value: 0.3
+      unit: mm
+    front_distance:
+      value: 200
+      unit: mm
+    rear_distance:
+      value: 600
+      unit: mm
+    fixed_growth:
+      value: 0.05
+      unit: mm
+    front_growth:
+      value: 0.12
+      unit: mm
+    rear_growth:
+      value: 0.12
+      unit: mm
+    face_reading:
+      value: -0.048
+      unit: mm
+    face_diameter:
+      value: 120
+      unit: mm
+  expect:
+    warnings:
+    - take_shims_out
+    results:
+      offset:
+        value: -0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.4
+        unit: mm/m
+        rel_tol: 1.0e-06
+      front_position:
+        value: -0.07
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_position:
+        value: 0.09
+        unit: mm
+        rel_tol: 1.0e-06
+      front_shim:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      rear_shim:
+        value: -0.16
+        unit: mm
+        rel_tol: 1.0e-06
+      hot_slope:
+        value: 0.4
+        unit: mm/m
+        rel_tol: 1.0e-06
+      hot_offset:
+        value: -0.08
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2115-V2
+  title: Reverse dials with a sagging bracket
+  kind: hand_calculation
+  source: Position chosen first, the readings follow from a dial turned around the axis.
+  inputs:
+    method: reverse_dials
+    rim_reading:
+      value: 0.34
+      unit: mm
+    front_distance:
+      value: 150
+      unit: mm
+    rear_distance:
+      value: 700
+      unit: mm
+    reverse_reading:
+      value: -0.31
+      unit: mm
+    dial_distance:
+      value: 250
+      unit: mm
+    rim_sag:
+      value: -0.06
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      offset:
+        value: -0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      slope:
+        value: -0.3
+        unit: mm/m
+        rel_tol: 1.0e-06
+      front_position:
+        value: -0.245
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_position:
+        value: -0.41
+        unit: mm
+        rel_tol: 1.0e-06
+      front_shim:
+        value: 0.245
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_shim:
+        value: 0.41
+        unit: mm
+        rel_tol: 1.0e-06
+      hot_slope:
+        value: -0.3
+        unit: mm/m
+        rel_tol: 1.0e-06
+      hot_offset:
+        value: -0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2115-V3
+  title: Hot pump beside a cold motor
+  kind: hand_calculation
+  source: Position chosen first, the readings follow from a dial turned around the axis.
+  inputs:
+    method: rim_and_face
+    rim_reading:
+      value: 0.6
+      unit: mm
+    front_distance:
+      value: 250
+      unit: mm
+    rear_distance:
+      value: 650
+      unit: mm
+    fixed_growth:
+      value: 0.3
+      unit: mm
+    front_growth:
+      value: 0.05
+      unit: mm
+    rear_growth:
+      value: 0.05
+      unit: mm
+    face_reading:
+      value: 0.02
+      unit: mm
+    face_diameter:
+      value: 100
+      unit: mm
+    allowed_offset:
+      value: 0.05
+      unit: mm
+    allowed_slope:
+      value: 0.5
+      unit: mm/m
+  expect:
+    warnings:
+    - not_aligned
+    results:
+      offset:
+        value: -0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      slope:
+        value: -0.2
+        unit: mm/m
+        rel_tol: 1.0e-06
+      front_position:
+        value: -0.35
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_position:
+        value: -0.43
+        unit: mm
+        rel_tol: 1.0e-06
+      front_shim:
+        value: 0.6
+        unit: mm
+        rel_tol: 1.0e-06
+      rear_shim:
+        value: 0.68
+        unit: mm
+        rel_tol: 1.0e-06
+      hot_slope:
+        value: -0.2
+        unit: mm/m
+        rel_tol: 1.0e-06
+      hot_offset:
+        value: -0.55
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2115-B1
+  title: In line when warm
+  kind: boundary
+  source: 'Set lower by just the growth: no shims.'
+  inputs:
+    method: rim_and_face
+    rim_reading:
+      value: 0.2
+      unit: mm
+    front_distance:
+      value: 100
+      unit: mm
+    rear_distance:
+      value: 400
+      unit: mm
+    front_growth:
+      value: 0.1
+      unit: mm
+    rear_growth:
+      value: 0.1
+      unit: mm
+    face_reading:
+      value: 0
+      unit: mm
+    face_diameter:
+      value: 100
+      unit: mm
+    allowed_offset:
+      value: 0.05
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      offset:
+        value: -0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      front_shim:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      rear_shim:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      hot_offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-2115-R1
+  title: Feet swapped
+  kind: reject
+  source: The rear feet are farther from the coupling.
+  inputs:
+    method: rim_and_face
+    rim_reading:
+      value: 0.2
+      unit: mm
+    front_distance:
+      value: 400
+      unit: mm
+    rear_distance:
+      value: 100
+      unit: mm
+    face_reading:
+      value: 0
+      unit: mm
+    face_diameter:
+      value: 100
+      unit: mm
+  expect_error: invalid_value
+- id: M-2115-R2
+  title: Face reading missing
+  kind: reject
+  source: One rim gives the offset only.
+  inputs:
+    method: rim_and_face
+    rim_reading:
+      value: 0.2
+      unit: mm
+    front_distance:
+      value: 100
+      unit: mm
+    rear_distance:
+      value: 400
+      unit: mm
+  expect_error: missing_input

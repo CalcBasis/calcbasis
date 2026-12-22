@@ -1,0 +1,268 @@
+calculation: mechanical/M-5308
+cases:
+- id: M-5308-V1
+  title: Strip on a drum, pulled straight
+  kind: hand_calculation
+  source: Bending energy added up over 20 000 fibres on the coil and after the coil.
+  inputs:
+    strip_width:
+      value: 20.0
+      unit: mm
+    strip_thickness:
+      value: 0.2
+      unit: mm
+    natural_diameter:
+      value: 30.0
+      unit: mm
+    storage_diameter:
+      value: 35.0
+      unit: mm
+    travel:
+      value: 1000.0
+      unit: mm
+    yield_strength:
+      value: 1600.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 6.57048166
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 1509.15751
+        unit: MPa
+        rel_tol: 1.0e-06
+      natural_stress:
+        value: 1509.15751
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strain:
+        value: 0.666666667
+        unit: percent
+        rel_tol: 1.0e-06
+      stored_curvature_stress:
+        value: 215.59393
+        unit: MPa
+        rel_tol: 1.0e-06
+      strip_length:
+        value: 1.16493361
+        unit: m
+        rel_tol: 1.0e-06
+      coil_diameter:
+        value: 39.0083056
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 6.57048166
+        unit: J
+        rel_tol: 1.0e-06
+      strip_mass:
+        value: 0.0365789155
+        unit: kg
+        rel_tol: 1.0e-06
+      stress_share:
+        value: 94.3223443
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5308-V2
+  title: Spring motor with output drum
+  kind: hand_calculation
+  source: Bending energy added up over 20 000 fibres on the coil and after the coil.
+  inputs:
+    strip_width:
+      value: 25.0
+      unit: mm
+    strip_thickness:
+      value: 0.25
+      unit: mm
+    natural_diameter:
+      value: 45.0
+      unit: mm
+    storage_diameter:
+      value: 50.0
+      unit: mm
+    output_diameter:
+      value: 80.0
+      unit: mm
+    travel:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 17.6956741
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 1965.04884
+        unit: MPa
+        rel_tol: 1.0e-06
+      natural_stress:
+        value: 1257.63126
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strain:
+        value: 0.868055556
+        unit: percent
+        rel_tol: 1.0e-06
+      stored_curvature_stress:
+        value: 125.763126
+        unit: MPa
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 0.707826966
+        unit: N*m
+        rel_tol: 1.0e-06
+      strip_length:
+        value: 3.23561945
+        unit: m
+        rel_tol: 1.0e-06
+      coil_diameter:
+        value: 59.4132111
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 53.0870224
+        unit: J
+        rel_tol: 1.0e-06
+      strip_mass:
+        value: 0.158747579
+        unit: kg
+        rel_tol: 1.0e-06
+      output_turns:
+        value: 11.9366207
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5308-V3
+  title: Narrow stainless strip without a drum
+  kind: hand_calculation
+  source: Bending energy added up over 20 000 fibres on the coil and after the coil.
+  inputs:
+    strip_width:
+      value: 6.0
+      unit: mm
+    strip_thickness:
+      value: 0.1
+      unit: mm
+    natural_diameter:
+      value: 16.0
+      unit: mm
+    poisson_ratio: 0.0
+    elastic_modulus:
+      value: 190000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 0.742187498
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 1187.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      natural_stress:
+        value: 1187.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strain:
+        value: 0.625
+        unit: percent
+        rel_tol: 1.0e-06
+      stored_curvature_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: M-5308-B1
+  title: Coil in its natural shape
+  kind: boundary
+  source: No stress in the coil, F = E'·b·t³/(6·D_n²).
+  inputs:
+    strip_width:
+      value: 20.0
+      unit: mm
+    strip_thickness:
+      value: 0.2
+      unit: mm
+    natural_diameter:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 6.70736671
+        unit: N
+        rel_tol: 1.0e-06
+      stored_curvature_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: M-5308-W1
+  title: Coil too tight
+  kind: hand_calculation
+  source: Bending energy added up over 20 000 fibres on the coil and after the coil.
+  inputs:
+    strip_width:
+      value: 20.0
+      unit: mm
+    strip_thickness:
+      value: 0.5
+      unit: mm
+    natural_diameter:
+      value: 8.0
+      unit: mm
+    yield_strength:
+      value: 1600.0
+      unit: MPa
+  expect:
+    warnings:
+    - coil_tight
+    - strip_yields
+    results:
+      force:
+        value: 1473.78663
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 14148.3516
+        unit: MPa
+        rel_tol: 1.0e-06
+      natural_stress:
+        value: 14148.3516
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_strain:
+        value: 6.25
+        unit: percent
+        rel_tol: 1.0e-06
+      stored_curvature_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_share:
+        value: 884.271978
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5308-R1
+  title: Drum thinner than the coil
+  kind: reject
+  source: The strip would not touch the drum.
+  inputs:
+    strip_width:
+      value: 20.0
+      unit: mm
+    strip_thickness:
+      value: 0.2
+      unit: mm
+    natural_diameter:
+      value: 30.0
+      unit: mm
+    storage_diameter:
+      value: 25.0
+      unit: mm
+  expect_error: invalid_value

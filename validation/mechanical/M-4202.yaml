@@ -187,6 +187,34 @@ cases:
         value: 165.31233
         unit: MPa
         rel_tol: 1.0e-06
+- id: M-4202-W2
+  title: Light undercut with 15 teeth
+  kind: hand_calculation
+  source: The straight flank of the tool ends below the point where the undercut begins, so a little of the involute
+    is lost. The foot is drawn point by point from the path of the tool.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 15
+    face_width:
+      value: 25
+      unit: mm
+    torque:
+      value: 60
+      unit: N*m
+  expect:
+    warnings:
+    - undercut
+    results:
+      form_factor:
+        value: 3.302814
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 117.4334
+        unit: MPa
+        rel_tol: 1.0e-05
 - id: M-4202-V4
   title: 25° teeth with a small rounding
   kind: hand_calculation

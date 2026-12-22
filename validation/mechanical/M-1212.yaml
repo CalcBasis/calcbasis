@@ -1,0 +1,271 @@
+calculation: mechanical/M-1212
+cases:
+- id: M-1212-V1
+  title: Hole in a steel plate, loaded from zero
+  kind: hand_calculation
+  source: Plastic strain searched so that stress times strain fits; K_σ·K_ε = K_t² checked.
+  inputs:
+    stress_concentration: 3
+    nominal_stress:
+      value: 200
+      unit: MPa
+    strength_coefficient:
+      value: 1200
+      unit: MPa
+    hardening_exponent: 0.15
+    nominal_range:
+      value: 200
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_stress:
+        value: 457.073436
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_strain:
+        value: 0.382339615
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.160459306
+        unit: percent
+        rel_tol: 1.0e-05
+      elastic_peak:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 2.28536718
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 3.93809803
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_range:
+        value: 583.631696
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_amplitude:
+        value: 0.149715379
+        unit: percent
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: -126.558259
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_stress:
+        value: 165.257589
+        unit: MPa
+        rel_tol: 1.0e-05
+      damage_parameter:
+        value: 375.456657
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1212-V2
+  title: Fully reversed load
+  kind: hand_calculation
+  source: Plastic strain searched so that stress times strain fits; K_σ·K_ε = K_t² checked.
+  inputs:
+    stress_concentration: 2.5
+    nominal_stress:
+      value: 180
+      unit: MPa
+    strength_coefficient:
+      value: 1000
+      unit: MPa
+    hardening_exponent: 0.18
+    nominal_range:
+      value: 360
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_stress:
+        value: 314.057364
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_strain:
+        value: 0.313003235
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.160548204
+        unit: percent
+        rel_tol: 1.0e-05
+      elastic_peak:
+        value: 450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.74476313
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 3.58214813
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_range:
+        value: 628.114728
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_amplitude:
+        value: 0.313003235
+        unit: percent
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: -314.057364
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      damage_parameter:
+        value: 450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1212-V3
+  title: Aluminium, single overload
+  kind: hand_calculation
+  source: Plastic strain searched so that stress times strain fits; K_σ·K_ε = K_t² checked.
+  inputs:
+    stress_concentration: 2.2
+    nominal_stress:
+      value: 250
+      unit: MPa
+    strength_coefficient:
+      value: 650
+      unit: MPa
+    hardening_exponent: 0.07
+    elastic_modulus:
+      value: 71000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_stress:
+        value: 438.020146
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_strain:
+        value: 0.972686627
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.355756845
+        unit: percent
+        rel_tol: 1.0e-05
+      elastic_peak:
+        value: 550.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 1.75208058
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 2.76243002
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1212-B1
+  title: No notch
+  kind: boundary
+  source: 'K_t = 1: the notch stress is the nominal stress as long as it is elastic.'
+  inputs:
+    stress_concentration: 1
+    nominal_stress:
+      value: 100
+      unit: MPa
+    strength_coefficient:
+      value: 1500
+      unit: MPa
+    hardening_exponent: 0.1
+  expect:
+    no_warnings: true
+    results:
+      local_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 0.0001
+      local_strain:
+        value: 0.0485436893
+        unit: percent
+        rel_tol: 0.0001
+      stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-1212-W1
+  title: Section yields too
+  kind: hand_calculation
+  source: Plastic strain searched so that stress times strain fits; K_σ·K_ε = K_t² checked.
+  inputs:
+    stress_concentration: 2
+    nominal_stress:
+      value: 400
+      unit: MPa
+    strength_coefficient:
+      value: 900
+      unit: MPa
+    hardening_exponent: 0.2
+  expect:
+    warnings:
+    - section_yields
+    results:
+      local_stress:
+        value: 338.560316
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_strain:
+        value: 0.917649224
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.753299556
+        unit: percent
+        rel_tol: 1.0e-05
+      elastic_peak:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.846400791
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 4.72589351
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1212-R1
+  title: Range too large
+  kind: reject
+  source: From +200 MPa a range of 500 MPa goes to −300 MPa.
+  inputs:
+    stress_concentration: 3
+    nominal_stress:
+      value: 200
+      unit: MPa
+    strength_coefficient:
+      value: 1200
+      unit: MPa
+    hardening_exponent: 0.15
+    nominal_range:
+      value: 500
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1212-R2
+  title: Factor below one
+  kind: reject
+  source: A notch does not lower the stress.
+  inputs:
+    stress_concentration: 0.8
+    nominal_stress:
+      value: 200
+      unit: MPa
+    strength_coefficient:
+      value: 1200
+      unit: MPa
+    hardening_exponent: 0.15
+  expect_error: out_of_scope

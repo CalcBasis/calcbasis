@@ -1,0 +1,294 @@
+calculation: mechanical/M-2412
+cases:
+- id: M-2412-V1
+  title: Hub on a taper 1:30
+  kind: hand_calculation
+  source: Lamé equations solved as a linear system; forces summed over the cone.
+  inputs:
+    mean_diameter:
+      value: 200.0
+      unit: mm
+    hub_diameter:
+      value: 340.0
+      unit: mm
+    contact_length:
+      value: 220.0
+      unit: mm
+    taper: 0.03333333333333333
+    interference:
+      value: 240.0
+      unit: um
+    film_thickness:
+      value: 10.0
+      unit: um
+    oil_friction: 0.02
+    nut_area:
+      value: 20000.0
+      unit: mm**2
+    hub_yield:
+      value: 600.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      oil_pressure:
+        value: 87.5678201
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 80.8318339
+        unit: MPa
+        rel_tol: 1.0e-06
+      drive_up:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      push_force:
+        value: 409.690989
+        unit: kN
+        rel_tol: 1.0e-06
+      push_force_floating:
+        value: 201.741775
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 180.23218
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 236.504336
+        unit: MPa
+        rel_tol: 1.0e-06
+      nut_pressure:
+        value: 20.4845494
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_safety:
+        value: 2.53695137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2412-V2
+  title: Taper 1:12 slides off by itself
+  kind: hand_calculation
+  source: Lamé equations solved as a linear system; forces summed over the cone.
+  inputs:
+    mean_diameter:
+      value: 100.0
+      unit: mm
+    hub_diameter:
+      value: 160.0
+      unit: mm
+    contact_length:
+      value: 90.0
+      unit: mm
+    taper: 0.08333333333333333
+    interference:
+      value: 80.0
+      unit: um
+    oil_friction: 0.02
+  expect:
+    warnings:
+    - hub_jumps
+    results:
+      oil_pressure:
+        value: 50.2125
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 50.2125
+        unit: MPa
+        rel_tol: 1.0e-06
+      drive_up:
+        value: 0.96
+        unit: mm
+        rel_tol: 1.0e-06
+      push_force:
+        value: 87.5497077
+        unit: kN
+        rel_tol: 1.0e-06
+      push_force_floating:
+        value: 59.1552079
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 114.5875
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 146.305554
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2412-V3
+  title: Hollow shaft
+  kind: hand_calculation
+  source: Lamé equations solved as a linear system; forces summed over the cone.
+  inputs:
+    mean_diameter:
+      value: 300.0
+      unit: mm
+    hub_diameter:
+      value: 500.0
+      unit: mm
+    shaft_bore:
+      value: 120.0
+      unit: mm
+    contact_length:
+      value: 320.0
+      unit: mm
+    taper: 0.02
+    interference:
+      value: 350.0
+      unit: um
+    film_thickness:
+      value: 15.0
+      unit: um
+    oil_friction: 0.015
+    nut_area:
+      value: 60000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      oil_pressure:
+        value: 74.4258065
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 68.5500849
+        unit: MPa
+        rel_tol: 1.0e-06
+      drive_up:
+        value: 17.5
+        unit: mm
+        rel_tol: 1.0e-06
+      push_force:
+        value: 516.855463
+        unit: kN
+        rel_tol: 1.0e-06
+      push_force_floating:
+        value: 224.462944
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 158.154839
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 205.725436
+        unit: MPa
+        rel_tol: 1.0e-06
+      nut_pressure:
+        value: 8.61425772
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2412-B1
+  title: Taper equal to twice the friction
+  kind: boundary
+  source: At C/2 = μ the hub is just held by friction; the push force is twice the drift.
+  inputs:
+    mean_diameter:
+      value: 100.0
+      unit: mm
+    hub_diameter:
+      value: 200.0
+      unit: mm
+    contact_length:
+      value: 100.0
+      unit: mm
+    taper: 0.04
+    interference:
+      value: 100.0
+      unit: um
+    oil_friction: 0.02
+  expect:
+    no_warnings: true
+    results:
+      push_force:
+        value: 97.075213
+        unit: kN
+        rel_tol: 1.0e-06
+      drive_up:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2412-W1
+  title: Hub yields
+  kind: hand_calculation
+  source: Lamé equations solved as a linear system; forces summed over the cone.
+  inputs:
+    mean_diameter:
+      value: 100.0
+      unit: mm
+    hub_diameter:
+      value: 140.0
+      unit: mm
+    contact_length:
+      value: 90.0
+      unit: mm
+    taper: 0.03333333333333333
+    interference:
+      value: 250.0
+      unit: um
+    film_thickness:
+      value: 10.0
+      unit: um
+    oil_friction: 0.02
+    hub_yield:
+      value: 350.0
+      unit: MPa
+  expect:
+    warnings:
+    - hub_yields
+    results:
+      oil_pressure:
+        value: 136.212245
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 126.122449
+        unit: MPa
+        rel_tol: 1.0e-06
+      drive_up:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      push_force:
+        value: 130.754369
+        unit: kN
+        rel_tol: 1.0e-06
+      push_force_floating:
+        value: 64.1885082
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 419.987755
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 502.146358
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_safety:
+        value: 0.697007943
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2412-R1
+  title: Hub smaller than the shaft
+  kind: reject
+  source: There is no hub.
+  inputs:
+    mean_diameter:
+      value: 100.0
+      unit: mm
+    hub_diameter:
+      value: 90.0
+      unit: mm
+    contact_length:
+      value: 90.0
+      unit: mm
+    taper: 0.03333333333333333
+    interference:
+      value: 100.0
+      unit: um
+    oil_friction: 0.02
+  expect_error: invalid_value

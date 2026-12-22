@@ -1,0 +1,426 @@
+calculation: mechanical/M-8307
+cases:
+- id: M-8307-V1
+  title: Steel pin in a boss
+  kind: hand_calculation
+  source: Both cylinders solved as linear equations, once with each modulus.
+  inputs:
+    joint_diameter:
+      value: 8
+      unit: mm
+    hub_diameter:
+      value: 16
+      unit: mm
+    joint_length:
+      value: 20
+      unit: mm
+    friction: 0.25
+    hub_modulus:
+      value: 2600
+      unit: MPa
+    interference:
+      value: 0.1
+      unit: mm
+    creep_modulus:
+      value: 900
+      unit: MPa
+    strain_limit:
+      value: 1.5
+      unit: percent
+    axial_force:
+      value: 0.3
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      interference_used:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_new:
+        value: 15.8112257
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_later:
+        value: 5.48854136
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_strain:
+        value: 1.24462725
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 26.3520428
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress_later:
+        value: 9.14756894
+        unit: MPa
+        rel_tol: 1.0e-06
+      push_out_new:
+        value: 1.98689722
+        unit: kN
+        rel_tol: 1.0e-06
+      push_out_later:
+        value: 0.689710449
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_later:
+        value: 2.7588418
+        unit: N*m
+        rel_tol: 1.0e-06
+      force_left:
+        value: 34.7129405
+        unit: percent
+        rel_tol: 1.0e-06
+      safety:
+        value: 2.29903483
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8307-V2
+  title: Interference for one percent, warm in use
+  kind: hand_calculation
+  source: Both cylinders solved as linear equations, once with each modulus.
+  inputs:
+    joint_diameter:
+      value: 20
+      unit: mm
+    hub_diameter:
+      value: 34
+      unit: mm
+    joint_length:
+      value: 15
+      unit: mm
+    friction: 0.2
+    hub_modulus:
+      value: 3000
+      unit: MPa
+    allowable_strain:
+      value: 1
+      unit: percent
+    creep_modulus:
+      value: 1200
+      unit: MPa
+    temperature_change:
+      value: 30
+      unit: delta_degC
+    torque:
+      value: 2
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      interference_used:
+        value: 0.200836205
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_new:
+        value: 12.3041535
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_later:
+        value: 3.63683808
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_strain:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 25.3244217
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress_later:
+        value: 7.48534398
+        unit: MPa
+        rel_tol: 1.0e-06
+      push_out_new:
+        value: 2.31927829
+        unit: kN
+        rel_tol: 1.0e-06
+      push_out_later:
+        value: 0.685527827
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_later:
+        value: 6.85527827
+        unit: N*m
+        rel_tol: 1.0e-06
+      force_left:
+        value: 29.5578082
+        unit: percent
+        rel_tol: 1.0e-06
+      safety:
+        value: 3.42763914
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8307-V3
+  title: Brass bush with a bore
+  kind: hand_calculation
+  source: Both cylinders solved as linear equations, once with each modulus.
+  inputs:
+    joint_diameter:
+      value: 12
+      unit: mm
+    hub_diameter:
+      value: 24
+      unit: mm
+    joint_length:
+      value: 10
+      unit: mm
+    friction: 0.2
+    hub_modulus:
+      value: 2400
+      unit: MPa
+    interference:
+      value: 0.08
+      unit: mm
+    shaft_bore:
+      value: 8
+      unit: mm
+    shaft_modulus:
+      value: 100000
+      unit: MPa
+    shaft_expansion:
+      value: 1.9e-05
+      unit: 1/K
+    temperature_change:
+      value: -20
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      interference_used:
+        value: 0.08
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_new:
+        value: 7.61228115
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_later:
+        value: 9.46206547
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_strain:
+        value: 0.64915842
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 12.6871352
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress_later:
+        value: 15.7701091
+        unit: MPa
+        rel_tol: 1.0e-06
+      push_out_new:
+        value: 0.573952477
+        unit: kN
+        rel_tol: 1.0e-06
+      push_out_later:
+        value: 0.713422929
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_later:
+        value: 4.28053757
+        unit: N*m
+        rel_tol: 1.0e-06
+      force_left:
+        value: 124.3
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8307-B1
+  title: No creep, no heat
+  kind: boundary
+  source: The force stays as it was.
+  inputs:
+    joint_diameter:
+      value: 8
+      unit: mm
+    hub_diameter:
+      value: 16
+      unit: mm
+    joint_length:
+      value: 20
+      unit: mm
+    friction: 0.25
+    hub_modulus:
+      value: 2600
+      unit: MPa
+    interference:
+      value: 0.05
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force_left:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8307-W1
+  title: Too tight, then too weak
+  kind: hand_calculation
+  source: Both cylinders solved as linear equations, once with each modulus.
+  inputs:
+    joint_diameter:
+      value: 8
+      unit: mm
+    hub_diameter:
+      value: 16
+      unit: mm
+    joint_length:
+      value: 20
+      unit: mm
+    friction: 0.25
+    hub_modulus:
+      value: 2600
+      unit: MPa
+    interference:
+      value: 0.3
+      unit: mm
+    creep_modulus:
+      value: 300
+      unit: MPa
+    strain_limit:
+      value: 2
+      unit: percent
+    axial_force:
+      value: 2
+      unit: kN
+  expect:
+    warnings:
+    - strain_too_high
+    - slips
+    results:
+      interference_used:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_new:
+        value: 47.4336771
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_later:
+        value: 5.49400618
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_strain:
+        value: 3.73388176
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 79.0561285
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress_later:
+        value: 9.15667697
+        unit: MPa
+        rel_tol: 1.0e-06
+      push_out_new:
+        value: 5.96069166
+        unit: kN
+        rel_tol: 1.0e-06
+      push_out_later:
+        value: 0.690397178
+        unit: kN
+        rel_tol: 1.0e-06
+      torque_later:
+        value: 2.76158871
+        unit: N*m
+        rel_tol: 1.0e-06
+      force_left:
+        value: 11.5825011
+        unit: percent
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.345198589
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8307-W2
+  title: Hub grows loose
+  kind: hand_calculation
+  source: Both cylinders solved as linear equations, once with each modulus.
+  inputs:
+    joint_diameter:
+      value: 20
+      unit: mm
+    hub_diameter:
+      value: 34
+      unit: mm
+    joint_length:
+      value: 15
+      unit: mm
+    friction: 0.2
+    hub_modulus:
+      value: 3000
+      unit: MPa
+    interference:
+      value: 0.05
+      unit: mm
+    temperature_change:
+      value: 60
+      unit: delta_degC
+  expect:
+    warnings:
+    - loose
+    results:
+      pressure_later:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      push_out_later:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      force_left:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-8307-R1
+  title: Creep modulus above the first
+  kind: reject
+  source: Plastics get softer with time.
+  inputs:
+    joint_diameter:
+      value: 8
+      unit: mm
+    hub_diameter:
+      value: 16
+      unit: mm
+    joint_length:
+      value: 20
+      unit: mm
+    friction: 0.25
+    hub_modulus:
+      value: 2600
+      unit: MPa
+    interference:
+      value: 0.1
+      unit: mm
+    creep_modulus:
+      value: 3000
+      unit: MPa
+  expect_error: invalid_value
+- id: M-8307-R2
+  title: Boss smaller than the pin
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    joint_diameter:
+      value: 16
+      unit: mm
+    hub_diameter:
+      value: 8
+      unit: mm
+    joint_length:
+      value: 20
+      unit: mm
+    friction: 0.25
+    hub_modulus:
+      value: 2600
+      unit: MPa
+    interference:
+      value: 0.1
+      unit: mm
+  expect_error: invalid_value

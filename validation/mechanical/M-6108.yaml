@@ -1,0 +1,347 @@
+calculation: mechanical/M-6108
+cases:
+- id: M-6108-V1
+  title: Drive with a range of five
+  kind: hand_calculation
+  source: Belt line from the tangent points; diameters searched for the length.
+  inputs:
+    belt_length:
+      value: 1250
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 2.5
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 26
+      unit: deg
+    ratio: 1.2
+    driver_speed:
+      value: 1450
+      unit: rpm
+    belt_width:
+      value: 38
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      driver_smallest:
+        value: 87.0800157
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_largest:
+        value: 217.700039
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_largest:
+        value: 205.023759
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_smallest:
+        value: 102.51188
+        unit: mm
+        rel_tol: 1.0e-06
+      equal_diameter:
+        value: 155.971844
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_shift:
+        value: 27.2294587
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_shift:
+        value: 26.5932821
+        unit: mm
+        rel_tol: 1.0e-06
+      shift_difference:
+        value: 0.636176603
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_range:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wrap_slow:
+        value: 160.207055
+        unit: deg
+        rel_tol: 1.0e-06
+      wrap_fast:
+        value: 164.49617
+        unit: deg
+        rel_tol: 1.0e-06
+      slowest_output:
+        value: 580.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      fastest_output:
+        value: 2900.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      highest_belt_speed:
+        value: 15.5657774
+        unit: m/s
+        rel_tol: 1.0e-06
+      driver_diameter:
+        value: 141.639796
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_diameter:
+        value: 169.967755
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_position:
+        value: 12.5961177
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_position:
+        value: 11.0198662
+        unit: mm
+        rel_tol: 1.0e-06
+      width_reserve:
+        value: 10.7705413
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6108-V2
+  title: Range that is the same to both sides
+  kind: hand_calculation
+  source: Driver and driven pulley swap their diameters, so both discs travel alike.
+  inputs:
+    belt_length:
+      value: 1000
+      unit: mm
+    centre_distance:
+      value: 300
+      unit: mm
+    largest_ratio: 2
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 28
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      driver_smallest:
+        value: 83.6434173
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_largest:
+        value: 167.286835
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_largest:
+        value: 167.286835
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_smallest:
+        value: 83.6434173
+        unit: mm
+        rel_tol: 1.0e-06
+      equal_diameter:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_shift:
+        value: 20.8546462
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_shift:
+        value: 20.8546462
+        unit: mm
+        rel_tol: 1.0e-06
+      shift_difference:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      speed_range:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wrap_slow:
+        value: 163.973084
+        unit: deg
+        rel_tol: 1.0e-06
+      wrap_fast:
+        value: 163.973084
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6108-B1
+  title: Equal speeds as the end of the range
+  kind: boundary
+  source: At a ratio of one both diameters are (L − 2·C)/π.
+  inputs:
+    belt_length:
+      value: 1000
+      unit: mm
+    centre_distance:
+      value: 300
+      unit: mm
+    largest_ratio: 2
+    smallest_ratio: 1
+    groove_angle:
+      value: 28
+      unit: deg
+    ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      driver_smallest:
+        value: 83.6434173
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_largest:
+        value: 167.286835
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_largest:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_smallest:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      equal_diameter:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_shift:
+        value: 10.8907811
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_shift:
+        value: 9.96386511
+        unit: mm
+        rel_tol: 1.0e-06
+      shift_difference:
+        value: 0.926915982
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wrap_slow:
+        value: 163.973084
+        unit: deg
+        rel_tol: 1.0e-06
+      wrap_fast:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      driver_diameter:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_diameter:
+        value: 127.323954
+        unit: mm
+        rel_tol: 1.0e-06
+      driver_position:
+        value: 10.8907811
+        unit: mm
+        rel_tol: 1.0e-06
+      driven_position:
+        value: 9.96386511
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6108-W1
+  title: Belt too narrow and bent too sharply
+  kind: hand_calculation
+  source: The discs would touch.
+  inputs:
+    belt_length:
+      value: 1250
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 2.5
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 26
+      unit: deg
+    belt_width:
+      value: 20
+      unit: mm
+    smallest_diameter:
+      value: 100
+      unit: mm
+  expect:
+    warnings:
+    - belt_too_narrow
+    - bent_too_sharply
+    results:
+      width_reserve:
+        value: -7.22945868
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6108-R1
+  title: Belt too short
+  kind: reject
+  source: It does not reach around both shafts.
+  inputs:
+    belt_length:
+      value: 700
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 2.5
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 26
+      unit: deg
+  expect_error: invalid_value
+- id: M-6108-R2
+  title: Ratios swapped
+  kind: reject
+  source: The smallest ratio is above the largest.
+  inputs:
+    belt_length:
+      value: 1250
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 0.5
+    smallest_ratio: 2.5
+    groove_angle:
+      value: 26
+      unit: deg
+  expect_error: invalid_value
+- id: M-6108-R3
+  title: Wanted ratio outside the range
+  kind: reject
+  source: 3 is above 2.5.
+  inputs:
+    belt_length:
+      value: 1250
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 2.5
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 26
+      unit: deg
+    ratio: 3
+  expect_error: invalid_value
+- id: M-6108-R4
+  title: Belt too long for the shafts
+  kind: reject
+  source: The pulleys would run into each other.
+  inputs:
+    belt_length:
+      value: 2500
+      unit: mm
+    centre_distance:
+      value: 380
+      unit: mm
+    largest_ratio: 2.5
+    smallest_ratio: 0.5
+    groove_angle:
+      value: 26
+      unit: deg
+  expect_error: no_solution

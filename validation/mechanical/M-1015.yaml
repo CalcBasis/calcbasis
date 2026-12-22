@@ -1,0 +1,356 @@
+calculation: mechanical/M-1015
+cases:
+- id: M-1015-V1
+  title: Clearance hole with M on the position
+  kind: hand_calculation
+  source: All sizes between the limits tried one after the other.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.5
+      unit: mm
+    upper_size:
+      value: 10.7
+      unit: mm
+    tolerance:
+      value: 0.3
+      unit: mm
+    actual_size:
+      value: 10.62
+      unit: mm
+    measured_deviation:
+      value: 0.36
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_material_size:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_material_size:
+        value: 10.7
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      filled_size:
+        value: 10.2
+        unit: mm
+        rel_tol: 1.0e-06
+      opposite_size:
+        value: 11.2
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 0.42
+        unit: mm
+        rel_tol: 1.0e-06
+      bonus:
+        value: 0.12
+        unit: mm
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.06
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-V2
+  title: Pin with M
+  kind: hand_calculation
+  source: All sizes between the limits tried one after the other.
+  inputs:
+    feature: shaft
+    lower_size:
+      value: 9.95
+      unit: mm
+    upper_size:
+      value: 10
+      unit: mm
+    tolerance:
+      value: 0.1
+      unit: mm
+    actual_size:
+      value: 9.97
+      unit: mm
+    measured_deviation:
+      value: 0.05
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_material_size:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_material_size:
+        value: 9.95
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      filled_size:
+        value: 10.1
+        unit: mm
+        rel_tol: 1.0e-06
+      opposite_size:
+        value: 9.8
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 0.13
+        unit: mm
+        rel_tol: 1.0e-06
+      bonus:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.08
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-V3
+  title: Boss with least material
+  kind: hand_calculation
+  source: All sizes between the limits tried one after the other.
+  inputs:
+    feature: shaft
+    lower_size:
+      value: 29.6
+      unit: mm
+    upper_size:
+      value: 30
+      unit: mm
+    tolerance:
+      value: 0.2
+      unit: mm
+    requirement: least_material
+    actual_size:
+      value: 29.9
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_material_size:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_material_size:
+        value: 29.6
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.6
+        unit: mm
+        rel_tol: 1.0e-06
+      filled_size:
+        value: 30.6
+        unit: mm
+        rel_tol: 1.0e-06
+      opposite_size:
+        value: 29.4
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bonus:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-V4
+  title: Hole near an edge with least material
+  kind: hand_calculation
+  source: All sizes between the limits tried one after the other.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 20
+      unit: mm
+    upper_size:
+      value: 20.4
+      unit: mm
+    tolerance:
+      value: 0.25
+      unit: mm
+    requirement: least_material
+  expect:
+    no_warnings: true
+    results:
+      maximum_material_size:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_material_size:
+        value: 20.4
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.65
+        unit: mm
+        rel_tol: 1.0e-06
+      filled_size:
+        value: 19.35
+        unit: mm
+        rel_tol: 1.0e-06
+      opposite_size:
+        value: 20.65
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-B1
+  title: Zero tolerance at maximum material
+  kind: boundary
+  source: 'Position 0 with M: the whole size tolerance may turn into position.'
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.2
+      unit: mm
+    upper_size:
+      value: 10.7
+      unit: mm
+    tolerance:
+      value: 0
+      unit: mm
+    actual_size:
+      value: 10.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_material_size:
+        value: 10.2
+        unit: mm
+        rel_tol: 1.0e-06
+      least_material_size:
+        value: 10.7
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      filled_size:
+        value: 10.2
+        unit: mm
+        rel_tol: 1.0e-06
+      opposite_size:
+        value: 11.2
+        unit: mm
+        rel_tol: 1.0e-06
+      bonus:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      allowed_deviation:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-1015-W1
+  title: Hole too large and too far off
+  kind: hand_calculation
+  source: The size is out, so the bonus stops at the limit; the deviation is too large as well.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.5
+      unit: mm
+    upper_size:
+      value: 10.7
+      unit: mm
+    tolerance:
+      value: 0.3
+      unit: mm
+    actual_size:
+      value: 10.75
+      unit: mm
+    measured_deviation:
+      value: 0.6
+      unit: mm
+  expect:
+    warnings:
+    - size_out_of_limits
+    - deviation_too_large
+    results:
+      bonus:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      margin:
+        value: -0.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-W2
+  title: No symbol, so no bonus
+  kind: hand_calculation
+  source: The tolerance stays as drawn.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.5
+      unit: mm
+    upper_size:
+      value: 10.7
+      unit: mm
+    tolerance:
+      value: 0.3
+      unit: mm
+    requirement: none
+    measured_deviation:
+      value: 0.36
+      unit: mm
+  expect:
+    warnings:
+    - deviation_too_large
+    results:
+      margin:
+        value: -0.06
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_tolerance:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1015-R1
+  title: Limits swapped
+  kind: reject
+  source: The upper limit is below the lower one.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.7
+      unit: mm
+    upper_size:
+      value: 10.5
+      unit: mm
+    tolerance:
+      value: 0.3
+      unit: mm
+  expect_error: invalid_value
+- id: M-1015-R2
+  title: Deviation without a size
+  kind: reject
+  source: The allowed deviation depends on the size.
+  inputs:
+    feature: hole
+    lower_size:
+      value: 10.5
+      unit: mm
+    upper_size:
+      value: 10.7
+      unit: mm
+    tolerance:
+      value: 0.3
+      unit: mm
+    measured_deviation:
+      value: 0.36
+      unit: mm
+  expect_error: missing_input

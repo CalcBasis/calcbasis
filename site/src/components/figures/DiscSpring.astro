@@ -1,0 +1,16 @@
+---
+/** Section of a disc spring. Slots: De, Di, t, h0, F, s1, s2, s3, s4. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Section through a cone-shaped ring. The force presses on its inner edge above and is carried by its outer edge below. Four corners are marked.">
+  <Defs />
+  <path d="M150 86 H290 M70 130 H370 M150 120 H290" stroke="#3a4a52" stroke-width="1" fill="none" opacity="0.5" />
+  <path d="M150 86 L70 130 V164 L150 120 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><path d="M290 86 L370 130 V164 L290 120 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="150" y1="42" x2="150" y2="84" marker-end="url(#af)" /><line x1="290" y1="42" x2="290" y2="84" marker-end="url(#af)" /><line x1="70" y1="206" x2="70" y2="166" marker-end="url(#af)" /><line x1="370" y1="206" x2="370" y2="166" marker-end="url(#af)" /></g>
+  <g fill="#b93a0a"><circle cx="290" cy="86" r="4" /><circle cx="290" cy="120" r="4" /><circle cx="370" cy="164" r="4" /><circle cx="370" cy="130" r="4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="220" y1="30" x2="220" y2="256" stroke-dasharray="12 4 2 4" /><path d="M70 206 V250 M370 206 V250 M150 120 V226 M290 120 V226" stroke-dasharray="2 4" /><line x1="70" y1="243" x2="370" y2="243" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="219" x2="290" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 120 H34 M70 164 H34 M70 130 H46" stroke-dasharray="2 4" /><line x1="40" y1="120" x2="40" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M70 130 H54 M70 164 H54" /></g>
+  <g class="sym halo"><Sym s={l.De} x="280" y="238" anchor="middle" /><Sym s={l.Di} x="250" y="214" anchor="middle" /><Sym s={l.h0} x="34" y="147" anchor="end" /></g><g class="sym load halo"><Sym s={l.F} x="142" y="58" anchor="end" /><Sym s={l.s1} x="280" y="91" anchor="end" /><Sym s={l.s2} x="280" y="125" anchor="end" /><Sym s={l.s4} x="380" y="132" /><Sym s={l.s3} x="380" y="170" /></g>
+</svg>

@@ -1,0 +1,360 @@
+calculation: mechanical/M-3212
+cases:
+- id: M-3212-V1
+  title: Inner ring on a solid shaft
+  kind: hand_calculation
+  source: Stresses A ± B/r² in shaft and ring, constants from the conditions at all surfaces.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 50
+      unit: mm
+    race_diameter:
+      value: 60
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    clearance:
+      value: 40
+      unit: um
+    allowable_stress:
+      value: 150
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      fit_pressure:
+        value: 18.8833333
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 104.716667
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_stress:
+        value: 85.8333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_change:
+        value: 25.0
+        unit: um
+        rel_tol: 1.0e-06
+      interference_used:
+        value: 30.0
+        unit: um
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      clearance_left:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.8111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3212-V2
+  title: Hollow bronze shaft
+  kind: hand_calculation
+  source: Shaft with a bore and another material.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 100
+      unit: mm
+    race_diameter:
+      value: 118
+      unit: mm
+    mating_diameter:
+      value: 60
+      unit: mm
+    interference:
+      value: 50
+      unit: um
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    mating_modulus:
+      value: 110000
+      unit: MPa
+    mating_poisson: 0.34
+  expect:
+    no_warnings: true
+    results:
+      fit_pressure:
+        value: 10.5753198
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 64.4760326
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_stress:
+        value: 53.9007128
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_change:
+        value: 30.8751656
+        unit: um
+        rel_tol: 1.0e-06
+      interference_used:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 61.7503311
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3212-V3
+  title: Outer ring in an aluminium housing
+  kind: hand_calculation
+  source: The ring is pressed together, its race shrinks.
+  inputs:
+    ring: outer
+    seat_diameter:
+      value: 110
+      unit: mm
+    race_diameter:
+      value: 97
+      unit: mm
+    mating_diameter:
+      value: 160
+      unit: mm
+    interference:
+      value: 25
+      unit: um
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    mating_modulus:
+      value: 70000
+      unit: MPa
+    mating_poisson: 0.33
+  expect:
+    no_warnings: true
+    results:
+      fit_pressure:
+        value: 2.77321384
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 24.9393441
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_stress:
+        value: -24.9393441
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_change:
+        value: 11.7432834
+        unit: um
+        rel_tol: 1.0e-06
+      interference_used:
+        value: 25.0
+        unit: um
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 46.9731335
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3212-V4
+  title: Interference for a given stress
+  kind: hand_calculation
+  source: Interference scaled until the ring has 100 MPa.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 50
+      unit: mm
+    race_diameter:
+      value: 60
+      unit: mm
+    ring_stress:
+      value: 100
+      unit: MPa
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      fit_pressure:
+        value: 18.0327869
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_stress:
+        value: 81.9672131
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_change:
+        value: 23.8739456
+        unit: um
+        rel_tol: 1.0e-06
+      interference_used:
+        value: 28.6487347
+        unit: um
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3212-B1
+  title: Clearance just used up
+  kind: boundary
+  source: The race grows by the whole clearance.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 50
+      unit: mm
+    race_diameter:
+      value: 60
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    clearance:
+      value: 25.0
+      unit: um
+  expect:
+    results:
+      clearance_left:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: M-3212-W1
+  title: Fit too heavy
+  kind: hand_calculation
+  source: The clearance is gone and the ring is overstressed.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 50
+      unit: mm
+    race_diameter:
+      value: 60
+      unit: mm
+    interference:
+      value: 80
+      unit: um
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    clearance:
+      value: 30
+      unit: um
+    allowable_stress:
+      value: 150
+      unit: MPa
+  expect:
+    warnings:
+    - no_clearance
+    - stress_too_high
+    results:
+      fit_pressure:
+        value: 50.3555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 279.244444
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_stress:
+        value: 228.888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_change:
+        value: 66.6666667
+        unit: um
+        rel_tol: 1.0e-06
+      interference_used:
+        value: 80.0
+        unit: um
+        rel_tol: 1.0e-06
+      clearance_share:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3212-R1
+  title: Race inside the bore
+  kind: reject
+  source: The diameters are swapped.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 60
+      unit: mm
+    race_diameter:
+      value: 50
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+  expect_error: invalid_value
+- id: M-3212-R2
+  title: Outer ring without a housing
+  kind: reject
+  source: The size of the housing is needed.
+  inputs:
+    ring: outer
+    seat_diameter:
+      value: 110
+      unit: mm
+    race_diameter:
+      value: 97
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+  expect_error: missing_input
+- id: M-3212-R3
+  title: Housing smaller than the bearing
+  kind: reject
+  source: The housing lies around the ring.
+  inputs:
+    ring: outer
+    seat_diameter:
+      value: 110
+      unit: mm
+    race_diameter:
+      value: 97
+      unit: mm
+    mating_diameter:
+      value: 100
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+  expect_error: invalid_value
+- id: M-3212-R4
+  title: Interference and stress given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    ring: inner
+    seat_diameter:
+      value: 50
+      unit: mm
+    race_diameter:
+      value: 60
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+    ring_stress:
+      value: 100
+      unit: MPa
+  expect_error: conflicting_inputs

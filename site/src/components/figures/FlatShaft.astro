@@ -1,0 +1,18 @@
+---
+/** Square shaft end in a hub with the pressure on the flats. Slots: s, T, p, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = 134, a = 52, m = 26;
+const face = `M${c} ${c - a} L${c - a} ${c - a} L${c - a} ${c - a - m} Z`;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Section of a square shaft in a hub. Each flat presses with its leading half, most at the edge. Beside it the side view with the length of contact.">
+  <Defs />
+  <circle cx={c} cy={c} r="100" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><rect x={c - a} y={c - a} width={2 * a} height={2 * a} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6">{[0, 90, 180, 270].map((t) => <path d={face} transform={`rotate(${t} ${c} ${c})`} />)}</g>
+  <path d="M112 146 A25 25 0 1 1 150 153" fill="none" stroke="#b93a0a" stroke-width="2.4" marker-end="url(#af)" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="312" y="34" width="72" height="200" fill="url(#hatch)" /><rect x="268" y={c - a} width="158" height={2 * a} fill="#eef2f3" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="256" y1={c} x2="436" y2={c} stroke-dasharray="12 4 2 4" /><path d="M312 34 V8 M384 34 V8" stroke-dasharray="2 4" /><line x1="312" y1="15" x2="384" y2="15" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="284" y1={c - a} x2="284" y2={c + a} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.L} x="348" y="29" anchor="middle" /><Sym s={l.s} x="290" y="126" /></g><g class="sym load halo"><Sym s={l.T} x="134" y="140" anchor="middle" /><Sym s={l.p} x="66" y="72" /></g>
+</svg>

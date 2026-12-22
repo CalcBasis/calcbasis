@@ -1,0 +1,269 @@
+calculation: mechanical/M-7014
+cases:
+- id: M-7014-V1
+  title: Conveyor drive
+  kind: hand_calculation
+  source: Torque from the model law, heat as the difference of both powers.
+  inputs:
+    pump_speed:
+      value: 1470
+      unit: rpm
+    slip:
+      value: 3
+      unit: percent
+    performance_number: 0.0019
+    density:
+      value: 870
+      unit: kg/m**3
+    profile_diameter:
+      value: 487
+      unit: mm
+    load_torque:
+      value: 800
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      coupling_torque:
+        value: 1073.02432
+        unit: N*m
+        rel_tol: 1.0e-06
+      profile_diameter_result:
+        value: 487.0
+        unit: mm
+        rel_tol: 1.0e-06
+      input_power:
+        value: 165.179261
+        unit: kW
+        rel_tol: 1.0e-06
+      output_power:
+        value: 160.223883
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 4.95537782
+        unit: kW
+        rel_tol: 1.0e-06
+      turbine_speed:
+        value: 1425.9
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 97.0
+        unit: percent
+        rel_tol: 1.0e-06
+      torque_reserve:
+        value: 1.3412804
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7014-V2
+  title: Size for a torque
+  kind: hand_calculation
+  source: Diameter searched for 500 N·m.
+  inputs:
+    pump_speed:
+      value: 1470
+      unit: rpm
+    slip:
+      value: 2.5
+      unit: percent
+    performance_number: 0.0018
+    density:
+      value: 860
+      unit: kg/m**3
+    torque:
+      value: 500
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      coupling_torque:
+        value: 500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      profile_diameter_result:
+        value: 423.546823
+        unit: mm
+        rel_tol: 1.0e-06
+      input_power:
+        value: 76.96902
+        unit: kW
+        rel_tol: 1.0e-06
+      output_power:
+        value: 75.0447945
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 1.9242255
+        unit: kW
+        rel_tol: 1.0e-06
+      turbine_speed:
+        value: 1433.25
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 97.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7014-W1
+  title: Blocked machine
+  kind: hand_calculation
+  source: The whole power heats the oil.
+  inputs:
+    pump_speed:
+      value: 1470
+      unit: rpm
+    slip:
+      value: 100
+      unit: percent
+    performance_number: 0.008
+    density:
+      value: 870
+      unit: kg/m**3
+    profile_diameter:
+      value: 366
+      unit: mm
+    load_torque:
+      value: 2000
+      unit: N*m
+    heat_capacity_total:
+      value: 40
+      unit: kJ/K
+    temperature_room:
+      value: 80
+      unit: delta_degC
+  expect:
+    warnings:
+    - slips_more
+    - much_heat
+    results:
+      coupling_torque:
+        value: 1083.19481
+        unit: N*m
+        rel_tol: 1.0e-06
+      profile_diameter_result:
+        value: 366.0
+        unit: mm
+        rel_tol: 1.0e-06
+      input_power:
+        value: 166.744887
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 166.744887
+        unit: kW
+        rel_tol: 1.0e-06
+      torque_reserve:
+        value: 0.541597407
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_rate:
+        value: 250.11733
+        unit: K/min
+        rel_tol: 1.0e-06
+      time_to_limit:
+        value: 19.1909933
+        unit: s
+        rel_tol: 1.0e-06
+      output_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      turbine_speed:
+        value: 0.0
+        unit: rpm
+        abs_tol: 1.0e-09
+      efficiency:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-7014-B1
+  title: Slip of ten percent
+  kind: boundary
+  source: The highest slip without a warning.
+  inputs:
+    pump_speed:
+      value: 1000
+      unit: rpm
+    slip:
+      value: 10
+      unit: percent
+    performance_number: 0.005
+    density:
+      value: 870
+      unit: kg/m**3
+    profile_diameter:
+      value: 400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      coupling_torque:
+        value: 488.47962
+        unit: N*m
+        rel_tol: 1.0e-06
+      profile_diameter_result:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      input_power:
+        value: 51.1534662
+        unit: kW
+        rel_tol: 1.0e-06
+      output_power:
+        value: 46.0381196
+        unit: kW
+        rel_tol: 1.0e-06
+      heat:
+        value: 5.11534662
+        unit: kW
+        rel_tol: 1.0e-06
+      turbine_speed:
+        value: 900.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7014-R1
+  title: Size and torque given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    pump_speed:
+      value: 1470
+      unit: rpm
+    slip:
+      value: 3
+      unit: percent
+    performance_number: 0.0019
+    density:
+      value: 870
+      unit: kg/m**3
+    profile_diameter:
+      value: 487
+      unit: mm
+    torque:
+      value: 500
+      unit: N*m
+  expect_error: conflicting_inputs
+- id: M-7014-R2
+  title: Slip above 100 percent
+  kind: reject
+  source: The turbine would turn backwards.
+  inputs:
+    pump_speed:
+      value: 1470
+      unit: rpm
+    slip:
+      value: 120
+      unit: percent
+    performance_number: 0.0019
+    density:
+      value: 870
+      unit: kg/m**3
+    profile_diameter:
+      value: 487
+      unit: mm
+  expect_error: out_of_scope

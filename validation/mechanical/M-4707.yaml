@@ -1,0 +1,294 @@
+calculation: mechanical/M-4707
+cases:
+- id: M-4707-V1
+  title: Sun direct, ring over gears, carrier drives
+  kind: hand_calculation
+  source: Speeds and torques from linear equations of the planet.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: 2.5
+    input_speed:
+      value: 1500
+      unit: rpm
+    input_power:
+      value: 30
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.81818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_share:
+        value: 45.4545455
+        unit: percent
+        rel_tol: 1.0e-06
+      branch_share:
+        value: 54.5454545
+        unit: percent
+        rel_tol: 1.0e-06
+      gearing_power:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_ratio:
+        value: -3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sun_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      ring_speed:
+        value: 600.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 825.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 190.985932
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 347.247149
+        unit: N*m
+        rel_tol: 1.0e-06
+      branch_torque:
+        value: 260.435361
+        unit: N*m
+        rel_tol: 1.0e-06
+      direct_power:
+        value: 13.6363636
+        unit: kW
+        rel_tol: 1.0e-06
+      branch_power:
+        value: 16.3636364
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4707-V2
+  title: Carrier direct, sun over gears
+  kind: hand_calculation
+  source: The ring gear is the output.
+  inputs:
+    sun_teeth: 30
+    ring_teeth: 78
+    direct_member: carrier
+    output_member: ring
+    branch_ratio: 3
+    input_speed:
+      value: 960
+      unit: rpm
+    input_power:
+      value: 11
+      unit: kW
+  expect:
+    warnings:
+    - circulating_power
+    results:
+      ratio:
+        value: 0.795918367
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_share:
+        value: 110.204082
+        unit: percent
+        rel_tol: 1.0e-06
+      branch_share:
+        value: -10.2040816
+        unit: percent
+        rel_tol: 1.0e-06
+      gearing_power:
+        value: 110.204082
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_ratio:
+        value: 0.277777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      sun_speed:
+        value: 320.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      ring_speed:
+        value: 1206.15385
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 960.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 109.419023
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 87.0886104
+        unit: N*m
+        rel_tol: 1.0e-06
+      branch_torque:
+        value: -33.4956194
+        unit: N*m
+        rel_tol: 1.0e-06
+      direct_power:
+        value: 12.122449
+        unit: kW
+        rel_tol: 1.0e-06
+      branch_power:
+        value: -1.12244898
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4707-V3
+  title: Second path turns backwards
+  kind: hand_calculation
+  source: The ring turns against the sun, power runs round.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: -4
+    input_speed:
+      value: 1500
+      unit: rpm
+    input_power:
+      value: 30
+      unit: kW
+  expect:
+    warnings:
+    - circulating_power
+    results:
+      ratio:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_share:
+        value: 400.0
+        unit: percent
+        rel_tol: 1.0e-06
+      branch_share:
+        value: -300.0
+        unit: percent
+        rel_tol: 1.0e-06
+      gearing_power:
+        value: 400.0
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_ratio:
+        value: -3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sun_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      ring_speed:
+        value: -375.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      carrier_speed:
+        value: 93.75
+        unit: rpm
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 190.985932
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 3055.77491
+        unit: N*m
+        rel_tol: 1.0e-06
+      branch_torque:
+        value: 2291.83118
+        unit: N*m
+        rel_tol: 1.0e-06
+      direct_power:
+        value: 120.0
+        unit: kW
+        rel_tol: 1.0e-06
+      branch_power:
+        value: -90.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4707-B1
+  title: Second path one to one
+  kind: boundary
+  source: The whole set turns as one block.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      branch_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      gearing_power:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_ratio:
+        value: -3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4707-R1
+  title: Input and output on one member
+  kind: reject
+  source: The members have to differ.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: sun
+    branch_ratio: 2
+  expect_error: conflicting_inputs
+- id: M-4707-R2
+  title: Output stands still
+  kind: reject
+  source: The ring turns backwards at a third of the speed.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: -3
+  expect_error: no_solution
+- id: M-4707-R3
+  title: Ring smaller than the sun
+  kind: reject
+  source: The ring lies around the sun.
+  inputs:
+    sun_teeth: 72
+    ring_teeth: 24
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: 2
+  expect_error: invalid_value
+- id: M-4707-R4
+  title: Branch ratio of zero
+  kind: reject
+  source: The speed of the third member would be endless.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    direct_member: sun
+    output_member: carrier
+    branch_ratio: 0
+  expect_error: invalid_value

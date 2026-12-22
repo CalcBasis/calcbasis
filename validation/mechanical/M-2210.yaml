@@ -1,0 +1,322 @@
+calculation: mechanical/M-2210
+cases:
+- id: M-2210-V1
+  title: Gear on one feather key
+  kind: hand_calculation
+  source: Equilibrium of the hub; bore pressure from force and moment.
+  inputs:
+    torque:
+      value: 120.0
+      unit: N*m
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    hub_length:
+      value: 60.0
+      unit: mm
+    contact_height:
+      value: 3.3
+      unit: mm
+    key_friction: 0.1
+    shaft_friction: 0.12
+    fork_radius:
+      value: 70.0
+      unit: mm
+    allowable_pressure:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shift_force:
+        value: 1320.0
+        unit: N
+        rel_tol: 1.0e-06
+      key_pressure:
+        value: 30.3030303
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bore_pressure:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 6.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      jam_radius:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.7575758
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 158.4
+        unit: N*m
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 45.4545455
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2210-V2
+  title: Two keys
+  kind: hand_calculation
+  source: Equilibrium of the hub; bore pressure from force and moment.
+  inputs:
+    torque:
+      value: 300.0
+      unit: N*m
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    hub_length:
+      value: 80.0
+      unit: mm
+    contact_height:
+      value: 3.8
+      unit: mm
+    keys: 2
+    key_friction: 0.15
+    shaft_friction: 0.15
+    allowable_pressure:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shift_force:
+        value: 1800.0
+        unit: N
+        rel_tol: 1.0e-06
+      key_pressure:
+        value: 26.3157895
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bore_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 87.7192982
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 342.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 70.1754386
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2210-V3
+  title: Four keys, all fit
+  kind: hand_calculation
+  source: Equilibrium of the hub; bore pressure from force and moment.
+  inputs:
+    torque:
+      value: 500.0
+      unit: N*m
+    shaft_diameter:
+      value: 60.0
+      unit: mm
+    hub_length:
+      value: 70.0
+      unit: mm
+    contact_height:
+      value: 4.0
+      unit: mm
+    keys: 4
+    carrying_share:
+      value: 100.0
+      unit: percent
+    key_friction: 0.08
+    shaft_friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      shift_force:
+        value: 1333.33333
+        unit: N
+        rel_tol: 1.0e-06
+      key_pressure:
+        value: 14.8809524
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_force:
+        value: 16.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bore_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: M-2210-B1
+  title: At the allowable pressure
+  kind: boundary
+  source: Pressure 2·T/(d·t·l) equals the allowable one.
+  inputs:
+    torque:
+      value: 100.0
+      unit: N*m
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    hub_length:
+      value: 50.0
+      unit: mm
+    contact_height:
+      value: 4.0
+      unit: mm
+    key_friction: 0.1
+    shaft_friction: 0.1
+    allowable_pressure:
+      value: 25.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      key_pressure:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2210-W1
+  title: Short hub, fork far out, overloaded
+  kind: hand_calculation
+  source: Equilibrium of the hub; bore pressure from force and moment.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    hub_length:
+      value: 25.0
+      unit: mm
+    contact_height:
+      value: 3.3
+      unit: mm
+    key_friction: 0.12
+    shaft_friction: 0.2
+    fork_radius:
+      value: 80.0
+      unit: mm
+    allowable_pressure:
+      value: 40.0
+      unit: MPa
+  expect:
+    warnings:
+    - jams
+    - pressure_high
+    - short_hub
+    results:
+      shift_force:
+        value: 3200.0
+        unit: N
+        rel_tol: 1.0e-06
+      key_pressure:
+        value: 121.212121
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shift_ratio:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bore_pressure:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 71.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      jam_radius:
+        value: 62.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 303.030303
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 66.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 75.7575758
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2210-R1
+  title: Key deeper than the shaft
+  kind: reject
+  source: The key does not fit.
+  inputs:
+    torque:
+      value: 200.0
+      unit: N*m
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    hub_length:
+      value: 50.0
+      unit: mm
+    contact_height:
+      value: 25.0
+      unit: mm
+    key_friction: 0.1
+    shaft_friction: 0.1
+  expect_error: invalid_value
