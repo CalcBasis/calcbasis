@@ -237,20 +237,23 @@ springs and couplings follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 13 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 26 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 1 |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 5 |
 | [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 5 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 5 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 7 |
+| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 5 |
+| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 2 |
 | [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 2 |
 
-Hydraulic power, flow, torque and efficiency of pumps and motors, force, speed and return flow of cylinders, the
-regenerative circuit, and the force and air consumption of pneumatic cylinders. Valves, accumulators, hoses and
-complete circuits follow.
+Hydraulic power, flow, torque and efficiency of pumps and motors, force, speed, acceleration and rod buckling of
+cylinders, the regenerative circuit, orifices, valves and leakage gaps, compressibility and heating of the oil,
+accumulators, and the force and air consumption of pneumatic cylinders. Hoses, reservoirs, vacuum and complete
+circuits follow.
 
 </details>
 

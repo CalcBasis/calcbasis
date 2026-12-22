@@ -1,6 +1,6 @@
-import calcbasis_mechanical  # noqa: F401
 import math
 
+import calcbasis_mechanical  # noqa: F401
 import pytest
 from calcbasis import api
 
