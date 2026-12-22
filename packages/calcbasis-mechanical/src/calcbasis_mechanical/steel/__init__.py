@@ -100,6 +100,7 @@ from . import (  # noqa: F401
     g3011_aisc_unsymmetric_flexure,
     g3012_aisc_flange_holes,
     g3013_aisc_cb_factor,
+    g3014_aisc_moment_length_curve,
     g3101_en_bending_resistance,
     g3102_en_flange_fastener_holes,
     g3103_en_bending_shear,

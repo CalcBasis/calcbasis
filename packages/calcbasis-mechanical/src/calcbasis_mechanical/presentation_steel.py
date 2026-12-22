@@ -8564,4 +8564,19 @@ STEEL = {
             r"m_n = n m_1",
         ],
     },
+    "mechanical/G-3014": {
+        "group": "steel-beams",
+        "slug": "g-3014-moment-length-curve",
+        "featured_case": "G-3014-V1",
+        "guidance": (
+            "Use this to see how the moment strength of a compact I shape falls with the distance between lateral braces, and to find the greatest brace spacing for a given moment. For the strength at one length use mechanical/G-3001, and for C_b mechanical/G-3013."
+        ),
+        "formulas_latex": [
+            r"M_n = F_y Z_x \text{ for } L_b \le L_p",
+            r"M_n = C_b \left(M_p - (M_p - 0.7 F_y S_x) \frac{L_b - L_p}{L_r - L_p}\right) \le M_p \text{ for } L_p < L_b \le L_r",
+            r"M_n = S_x C_b \pi^2 E \left(\frac{r_{ts}}{L_b}\right)^2 \sqrt{1 + \frac{0.078 J}{S_x h_o} \left(\frac{L_b}{r_{ts}}\right)^2} \le M_p \text{ above } L_r",
+            r"M_n(L_{b,max}) = \frac{M_r}{0.90} \text{ (LRFD)}, \quad 1.67 M_r \text{ (ASD)}",
+            r"BF = \frac{0.90 (M_p - 0.7 F_y S_x)}{L_r - L_p} \text{ (LRFD, } 1/1.67 \text{ for ASD)}",
+        ],
+    },
 }

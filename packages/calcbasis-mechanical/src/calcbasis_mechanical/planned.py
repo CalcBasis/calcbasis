@@ -1863,6 +1863,30 @@ _PLANNED = (
         keywords=('equivalent steel section', 'W shape to HEB equivalent', 'convert UB to IPE', 'substitute steel profile', 'metric equivalent of W beam', '型钢 替换', '等效 型钢 代换', '买不到 用哪个 型钢 代替', '美标 欧标 H 型钢 对照'),
         related=('mechanical/G-1318', 'mechanical/G-1301', 'mechanical/G-1307', 'mechanical/G-1308', 'mechanical/G-1312'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-2107',
+        name='Lightest W-shape column for an axial force and effective length (AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-16 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
+        ),
+        methods=('AISC 360-16 E3, E4, E7',),
+        keywords=('lightest W shape column selection', 'select steel column by axial load', 'available strength in axial compression W shape', 'column load table AISC', 'KL effective length column', '美标 选柱 最轻 W 型钢', '按轴力选钢柱', '受压承载力表 W 型钢', '计算长度 选型'),
+        related=('mechanical/G-2101', 'mechanical/G-2105', 'mechanical/G-3015', 'mechanical/G-4005', 'mechanical/G-1301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-3015',
+        name='Lightest W-shape beam for a moment and unbraced length (AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-16, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
+        ),
+        methods=('AISC 360-16 F2 to F5, G2.1',),
+        keywords=('lightest W shape beam selection', 'select W beam by required moment', 'beam design AISC unbraced length', 'Zx table beam selection', 'available flexural strength W shape', '美标 选梁 最轻 W 型钢', '按弯矩选钢梁', '按 Zx 选梁', '无支撑长度 受弯承载力'),
+        related=('mechanical/G-3001', 'mechanical/G-3013', 'mechanical/G-1318', 'mechanical/G-2107'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

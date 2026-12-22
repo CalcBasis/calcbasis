@@ -2856,6 +2856,20 @@ PIPING = {
             "Use this when a shape is not available and you look for the nearest one of another series, such as a European section for an American W shape. The ratios show where the replacement is weaker. Check the member and the connections again with the new shape. It is part of the hosted service."
         ),
     },
+    "mechanical/G-2107": {
+        "group": "steel-columns",
+        "slug": "g-2107-lightest-w-column",
+        "guidance": (
+            "Use this to pick the lightest W or HP column for an axial force and its effective lengths, or to get the strength of one named shape. Give the weak-axis length when that axis is braced. The note names the shape and the next three. For a column with bending use mechanical/G-4005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-3015": {
+        "group": "steel-beams",
+        "slug": "g-3015-lightest-w-beam",
+        "guidance": (
+            "Use this to pick the lightest W beam for a moment when you know the distance between lateral braces, or to check one named shape. You can add the shear, the least inertia for deflection and the greatest depth. The note names the shape and the next three. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

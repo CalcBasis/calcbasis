@@ -21252,7 +21252,7 @@
       "group": "steel-sections",
       "slug": "g-1301-us-wide-flange-shapes",
       "guidance": "Use this to get the dimensions and section properties of an American W or HP shape in metric units: area, mass, second moments, elastic and plastic moduli, torsion and warping constants. The values feed the member checks of AISC 360, such as bending and compression. It is part of the hosted service.",
-      "updated": "2026-12-22T21:35:36+00:00",
+      "updated": "2026-12-22T21:40:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21676,7 +21676,7 @@
       "group": "steel-sections",
       "slug": "g-1307-ipe-ipn-beams",
       "guidance": "Use this to get the dimensions and section properties of a European IPE or IPN beam: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service.",
-      "updated": "2026-12-22T21:35:36+00:00",
+      "updated": "2026-12-22T21:40:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22171,7 +22171,7 @@
       "group": "steel-sections",
       "slug": "g-1308-hea-heb-hem-hd",
       "guidance": "Use this to get the dimensions and section properties of a European HEA, HEB, HEM or HD section: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service.",
-      "updated": "2026-12-22T21:35:36+00:00",
+      "updated": "2026-12-22T21:40:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24702,7 +24702,7 @@
       "group": "steel-sections",
       "slug": "g-1318-lightest-steel-section",
       "guidance": "Use this to pick the lightest rolled I or H shape for a beam or column: give the required section modulus, inertia, area or radius of gyration, and a limit on depth or width if there is one. The note names the shape and the next three. Check the chosen member with the design code afterwards. It is part of the hosted service.",
-      "updated": "2026-12-22T21:30:52+00:00",
+      "updated": "2026-12-22T21:40:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25663,7 +25663,7 @@
       "group": "steel-sections",
       "slug": "g-1319-equivalent-steel-section",
       "guidance": "Use this when a shape is not available and you look for the nearest one of another series, such as a European section for an American W shape. The ratios show where the replacement is weaker. Check the member and the connections again with the new shape. It is part of the hosted service.",
-      "updated": "2026-12-22T21:35:36+00:00",
+      "updated": "2026-12-22T21:40:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25759,6 +25759,730 @@
               "distance": {
                 "value": 0.0939792,
                 "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-2107",
+      "name": "Lightest W-shape column for an axial force and effective length (AISC 360)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the lightest W or HP shape whose available compressive strength by AISC 360-16 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_axial",
+          "description": "Required axial strength P_u or P_a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "effective_length_x",
+          "description": "Effective length K·L for buckling about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cx}"
+        },
+        {
+          "name": "effective_length_y",
+          "description": "Effective length about the weak axis. Left out: L_cx.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cy",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cy}"
+        },
+        {
+          "name": "effective_length_z",
+          "description": "Effective length for torsional buckling. Left out: L_cy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cz",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cz}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 345 MPa (50 ksi) for ASTM A992.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD for factored loads, ASD for service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "greatest_depth",
+          "description": "Greatest overall depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "least_depth",
+          "description": "Least overall depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "least_width",
+          "description": "Least flange width, for example for a connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\min}"
+        },
+        {
+          "name": "shape_range",
+          "description": "Shapes to search.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "W",
+            "HP",
+            "W_and_HP"
+          ],
+          "default": {
+            "value": "W",
+            "reason": "W shapes are the usual choice for beams and columns."
+          }
+        },
+        {
+          "name": "profile",
+          "description": "One shape to check, for example W12X26. Leave it out to search for the lightest shape.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "W44X408",
+            "W44X368",
+            "W44X335",
+            "W44X290",
+            "W44X262",
+            "W44X230",
+            "W40X655",
+            "W40X593",
+            "W40X503",
+            "W40X431",
+            "W40X397",
+            "W40X372",
+            "W40X362",
+            "W40X324",
+            "W40X297",
+            "W40X277",
+            "W40X249",
+            "W40X215",
+            "W40X199",
+            "W40X392",
+            "W40X331",
+            "W40X327",
+            "W40X294",
+            "W40X278",
+            "W40X264",
+            "W40X235",
+            "W40X211",
+            "W40X183",
+            "W40X167",
+            "W40X149",
+            "W36X925",
+            "W36X853",
+            "W36X802",
+            "W36X723",
+            "W36X652",
+            "W36X529",
+            "W36X487",
+            "W36X441",
+            "W36X395",
+            "W36X361",
+            "W36X330",
+            "W36X302",
+            "W36X282",
+            "W36X262",
+            "W36X247",
+            "W36X231",
+            "W36X387",
+            "W36X350",
+            "W36X318",
+            "W36X286",
+            "W36X256",
+            "W36X232",
+            "W36X210",
+            "W36X194",
+            "W36X182",
+            "W36X170",
+            "W36X160",
+            "W36X150",
+            "W36X135",
+            "W33X387",
+            "W33X354",
+            "W33X318",
+            "W33X291",
+            "W33X263",
+            "W33X241",
+            "W33X221",
+            "W33X201",
+            "W33X169",
+            "W33X152",
+            "W33X141",
+            "W33X130",
+            "W33X118",
+            "W30X391",
+            "W30X357",
+            "W30X326",
+            "W30X292",
+            "W30X261",
+            "W30X235",
+            "W30X211",
+            "W30X191",
+            "W30X173",
+            "W30X148",
+            "W30X132",
+            "W30X124",
+            "W30X116",
+            "W30X108",
+            "W30X99",
+            "W30X90",
+            "W27X539",
+            "W27X368",
+            "W27X336",
+            "W27X307",
+            "W27X281",
+            "W27X258",
+            "W27X235",
+            "W27X217",
+            "W27X194",
+            "W27X178",
+            "W27X161",
+            "W27X146",
+            "W27X129",
+            "W27X114",
+            "W27X102",
+            "W27X94",
+            "W27X84",
+            "W24X370",
+            "W24X335",
+            "W24X306",
+            "W24X279",
+            "W24X250",
+            "W24X229",
+            "W24X207",
+            "W24X192",
+            "W24X176",
+            "W24X162",
+            "W24X146",
+            "W24X131",
+            "W24X117",
+            "W24X104",
+            "W24X103",
+            "W24X94",
+            "W24X84",
+            "W24X76",
+            "W24X68",
+            "W24X62",
+            "W24X55",
+            "W21X275",
+            "W21X248",
+            "W21X223",
+            "W21X201",
+            "W21X182",
+            "W21X166",
+            "W21X147",
+            "W21X132",
+            "W21X122",
+            "W21X111",
+            "W21X101",
+            "W21X93",
+            "W21X83",
+            "W21X73",
+            "W21X68",
+            "W21X62",
+            "W21X55",
+            "W21X48",
+            "W21X57",
+            "W21X50",
+            "W21X44",
+            "W18X311",
+            "W18X283",
+            "W18X258",
+            "W18X234",
+            "W18X211",
+            "W18X192",
+            "W18X175",
+            "W18X158",
+            "W18X143",
+            "W18X130",
+            "W18X119",
+            "W18X106",
+            "W18X97",
+            "W18X86",
+            "W18X76",
+            "W18X71",
+            "W18X65",
+            "W18X60",
+            "W18X55",
+            "W18X50",
+            "W18X46",
+            "W18X40",
+            "W18X35",
+            "W16X100",
+            "W16X89",
+            "W16X77",
+            "W16X67",
+            "W16X57",
+            "W16X50",
+            "W16X45",
+            "W16X40",
+            "W16X36",
+            "W16X31",
+            "W16X26",
+            "W14X873",
+            "W14X808",
+            "W14X730",
+            "W14X665",
+            "W14X605",
+            "W14X550",
+            "W14X500",
+            "W14X455",
+            "W14X426",
+            "W14X398",
+            "W14X370",
+            "W14X342",
+            "W14X311",
+            "W14X283",
+            "W14X257",
+            "W14X233",
+            "W14X211",
+            "W14X193",
+            "W14X176",
+            "W14X159",
+            "W14X145",
+            "W14X132",
+            "W14X120",
+            "W14X109",
+            "W14X99",
+            "W14X90",
+            "W14X82",
+            "W14X74",
+            "W14X68",
+            "W14X61",
+            "W14X53",
+            "W14X48",
+            "W14X43",
+            "W14X34",
+            "W14X30",
+            "W14X26",
+            "W14X22",
+            "W12X336",
+            "W12X305",
+            "W12X279",
+            "W12X252",
+            "W12X230",
+            "W12X210",
+            "W12X190",
+            "W12X170",
+            "W12X152",
+            "W12X136",
+            "W12X120",
+            "W12X106",
+            "W12X96",
+            "W12X87",
+            "W12X79",
+            "W12X72",
+            "W12X65",
+            "W12X58",
+            "W12X53",
+            "W12X50",
+            "W12X45",
+            "W12X40",
+            "W12X35",
+            "W12X30",
+            "W12X26",
+            "W12X22",
+            "W12X19",
+            "W12X16",
+            "W12X14",
+            "W10X112",
+            "W10X100",
+            "W10X88",
+            "W10X77",
+            "W10X68",
+            "W10X60",
+            "W10X54",
+            "W10X49",
+            "W10X45",
+            "W10X39",
+            "W10X33",
+            "W10X30",
+            "W10X26",
+            "W10X22",
+            "W10X19",
+            "W10X17",
+            "W10X15",
+            "W10X12",
+            "W8X67",
+            "W8X58",
+            "W8X48",
+            "W8X40",
+            "W8X35",
+            "W8X31",
+            "W8X28",
+            "W8X24",
+            "W8X21",
+            "W8X18",
+            "W8X15",
+            "W8X13",
+            "W8X10",
+            "W6X25",
+            "W6X20",
+            "W6X15",
+            "W6X16",
+            "W6X12",
+            "W6X9",
+            "W5X19",
+            "W5X16",
+            "W4X13",
+            "HP8X36",
+            "HP12X53",
+            "HP12X63",
+            "HP12X74",
+            "HP12X84",
+            "HP14X73",
+            "HP14X89",
+            "HP14X102",
+            "HP14X117"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre of the shape.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b_f",
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Available compressive strength.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "utilization",
+          "description": "Required over available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "slenderness",
+          "description": "Greater slenderness of the two axes.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "buckling_mode",
+          "description": "Governing mode: 1 strong axis, 2 weak axis, 3 torsion.",
+          "unit": "1"
+        },
+        {
+          "name": "area",
+          "description": "Gross area.",
+          "unit": "cm^2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "effective_area",
+          "description": "Area after plate buckling.",
+          "unit": "cm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "gyration_radius_x",
+          "description": "Radius of gyration, strong axis.",
+          "unit": "cm",
+          "symbol": "r_x",
+          "symbol_latex": "r_{x}"
+        },
+        {
+          "name": "gyration_radius_y",
+          "description": "Radius of gyration, weak axis.",
+          "unit": "cm",
+          "symbol": "r_y",
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "shapes_that_fit",
+          "description": "Number of shapes that meet all limits, in a search.",
+          "unit": "1"
+        },
+        {
+          "name": "next_mass_per_length",
+          "description": "Mass per metre of the second lightest shape.",
+          "unit": "kg/m",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equal_strength_length",
+          "description": "Weak-axis length with the same slenderness as the strong axis, L_cx·r_y/r_x.",
+          "unit": "mm",
+          "symbol": "L_cy,eq",
+          "symbol_latex": "L_{\\mathrm{cy},\\mathrm{eq}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = min m_i for P_c,i ≥ P_r, L_c/r ≤ 200, d_min ≤ d_i ≤ d_max, b_i ≥ b_min",
+          "latex": "m = \\min m_i \\text{ for } P_{c,i} \\ge P_r,\\ L_c/r \\le 200,\\ d_{min} \\le d_i \\le d_{max},\\ b_i \\ge b_{min}"
+        },
+        {
+          "text": "P_c = 0.90·F_cr·A_e (LRFD), F_cr·A_e/1.67 (ASD)",
+          "latex": "P_c = 0.90 F_{cr} A_e \\text{ (LRFD)}, \\quad F_{cr} A_e / 1.67 \\text{ (ASD)}"
+        },
+        {
+          "text": "F_cr = 0.658^(F_y/F_e)·F_y for F_y/F_e ≤ 2.25, 0.877·F_e above",
+          "latex": "F_{cr} = 0.658^{F_y/F_e} F_y \\text{ for } F_y/F_e \\le 2.25, \\quad 0.877 F_e \\text{ above}"
+        },
+        {
+          "text": "F_e = min(π²·E/(L_cx/r_x)², π²·E/(L_cy/r_y)², (π²·E·C_w/L_cz² + G·J)/(I_x + I_y))",
+          "latex": "F_e = \\min\\left(\\frac{\\pi^2 E}{(L_{cx}/r_x)^2}, \\frac{\\pi^2 E}{(L_{cy}/r_y)^2}, \\frac{\\pi^2 E C_w / L_{cz}^2 + G J}{I_x + I_y}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Concentric load, no bending moment.",
+        "Doubly symmetric rolled shape."
+      ],
+      "limitations": [
+        "The name of the shape is in the note selected_shape.",
+        "Section properties come from nominal dimensions. The torsion constant leaves out the fillets, which gives slightly less strength than the AISC Manual tables.",
+        "A shape in this list is not always in stock. Ask the supplier.",
+        "In a search, shapes with L_c/r above 200 are left out. A named shape is still calculated, with a note.",
+        "For a column with bending use mechanical/G-4005."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Table B4.1a; E2 user note; E3 (E3-1 to E3-4); E4 (E4-2); E7 (E7-1 to E7-5)",
+          "note": "Read from the AISC free PDF. Strengths come from the same functions as mechanical/G-2101, G-2102 and G-5010. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced."
+        },
+        {
+          "title": "Nominal dimensions of W and HP shapes, the table of mechanical/G-1301",
+          "license_status": "own_derivation",
+          "note": "Section properties are calculated from the nominal dimensions, as in mechanical/G-1301."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2105",
+        "mechanical/G-3015",
+        "mechanical/G-4005",
+        "mechanical/G-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "lightest W shape column selection",
+        "select steel column by axial load",
+        "available strength in axial compression W shape",
+        "column load table AISC",
+        "KL effective length column",
+        "美标 选柱 最轻 W 型钢",
+        "按轴力选钢柱",
+        "受压承载力表 W 型钢",
+        "计算长度 选型"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2107-lightest-w-column",
+      "guidance": "Use this to pick the lightest W or HP column for an axial force and its effective lengths, or to get the strength of one named shape. Give the weak-axis length when that axis is braced. The note names the shape and the next three. For a column with bending use mechanical/G-4005. It is part of the hosted service.",
+      "updated": "2026-12-22T22:07:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f45447c33c00387a",
+      "featured_case": "G-2107-V1",
+      "featured_cases": [
+        {
+          "id": "G-2107-V1",
+          "title": "W14X132 at 30 ft",
+          "kind": "hand_calculation",
+          "source": "L_c/r_y = 9144/95.28 = 96.0; F_e = 214.3 MPa; F_cr = 0.658^(344.7/214.3)·344.7; P_c = 0.9·F_cr·25182 mm².",
+          "inputs": {
+            "required_axial": "3900 kN",
+            "effective_length_x": "30 ft",
+            "yield_strength": "50 ksi",
+            "design_basis": "LRFD",
+            "profile": "W14X132"
+          },
+          "expect": {
+            "warnings": [
+              "selected_shape"
+            ],
+            "results": {
+              "mass_per_length": {
+                "value": 197.682,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "depth": {
+                "value": 372.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 374.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "axial_strength": {
+                "value": 3984.42,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.978813,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 95.9696,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "buckling_mode": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 251.824,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "effective_area": {
+                "value": 251.824,
+                "unit": "cm^2",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_x": {
+                "value": 15.9405,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "gyration_radius_y": {
+                "value": 9.52801,
+                "unit": "cm",
+                "rel_tol": 1e-05
+              },
+              "equal_strength_length": {
+                "value": 5465.58,
+                "unit": "mm",
                 "rel_tol": 1e-05
               }
             }
@@ -26501,6 +27225,731 @@
               "inertia_x": {
                 "value": 183200000.0,
                 "unit": "mm**4",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-3015",
+      "name": "Lightest W-shape beam for a moment and unbraced length (AISC 360)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the lightest W or HP shape whose available flexural strength by AISC 360-16, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_moment",
+          "description": "Required flexural strength M_u or M_a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between lateral braces of the compression flange. 0 for a continuously braced beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 345 MPa (50 ksi) for ASTM A992.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD for factored loads, ASD for service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "cb",
+          "description": "Lateral-torsional buckling factor for the shape of the moment diagram (mechanical/G-3013).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "required_shear",
+          "description": "Required shear strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "required_inertia",
+          "description": "Least second moment of area for the deflection limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_req",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{\\mathrm{req}}"
+        },
+        {
+          "name": "greatest_depth",
+          "description": "Greatest overall depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "shape_range",
+          "description": "Shapes to search.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "W",
+            "HP",
+            "W_and_HP"
+          ],
+          "default": {
+            "value": "W",
+            "reason": "W shapes are the usual choice for beams and columns."
+          }
+        },
+        {
+          "name": "profile",
+          "description": "One shape to check, for example W12X26. Leave it out to search for the lightest shape.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "W44X408",
+            "W44X368",
+            "W44X335",
+            "W44X290",
+            "W44X262",
+            "W44X230",
+            "W40X655",
+            "W40X593",
+            "W40X503",
+            "W40X431",
+            "W40X397",
+            "W40X372",
+            "W40X362",
+            "W40X324",
+            "W40X297",
+            "W40X277",
+            "W40X249",
+            "W40X215",
+            "W40X199",
+            "W40X392",
+            "W40X331",
+            "W40X327",
+            "W40X294",
+            "W40X278",
+            "W40X264",
+            "W40X235",
+            "W40X211",
+            "W40X183",
+            "W40X167",
+            "W40X149",
+            "W36X925",
+            "W36X853",
+            "W36X802",
+            "W36X723",
+            "W36X652",
+            "W36X529",
+            "W36X487",
+            "W36X441",
+            "W36X395",
+            "W36X361",
+            "W36X330",
+            "W36X302",
+            "W36X282",
+            "W36X262",
+            "W36X247",
+            "W36X231",
+            "W36X387",
+            "W36X350",
+            "W36X318",
+            "W36X286",
+            "W36X256",
+            "W36X232",
+            "W36X210",
+            "W36X194",
+            "W36X182",
+            "W36X170",
+            "W36X160",
+            "W36X150",
+            "W36X135",
+            "W33X387",
+            "W33X354",
+            "W33X318",
+            "W33X291",
+            "W33X263",
+            "W33X241",
+            "W33X221",
+            "W33X201",
+            "W33X169",
+            "W33X152",
+            "W33X141",
+            "W33X130",
+            "W33X118",
+            "W30X391",
+            "W30X357",
+            "W30X326",
+            "W30X292",
+            "W30X261",
+            "W30X235",
+            "W30X211",
+            "W30X191",
+            "W30X173",
+            "W30X148",
+            "W30X132",
+            "W30X124",
+            "W30X116",
+            "W30X108",
+            "W30X99",
+            "W30X90",
+            "W27X539",
+            "W27X368",
+            "W27X336",
+            "W27X307",
+            "W27X281",
+            "W27X258",
+            "W27X235",
+            "W27X217",
+            "W27X194",
+            "W27X178",
+            "W27X161",
+            "W27X146",
+            "W27X129",
+            "W27X114",
+            "W27X102",
+            "W27X94",
+            "W27X84",
+            "W24X370",
+            "W24X335",
+            "W24X306",
+            "W24X279",
+            "W24X250",
+            "W24X229",
+            "W24X207",
+            "W24X192",
+            "W24X176",
+            "W24X162",
+            "W24X146",
+            "W24X131",
+            "W24X117",
+            "W24X104",
+            "W24X103",
+            "W24X94",
+            "W24X84",
+            "W24X76",
+            "W24X68",
+            "W24X62",
+            "W24X55",
+            "W21X275",
+            "W21X248",
+            "W21X223",
+            "W21X201",
+            "W21X182",
+            "W21X166",
+            "W21X147",
+            "W21X132",
+            "W21X122",
+            "W21X111",
+            "W21X101",
+            "W21X93",
+            "W21X83",
+            "W21X73",
+            "W21X68",
+            "W21X62",
+            "W21X55",
+            "W21X48",
+            "W21X57",
+            "W21X50",
+            "W21X44",
+            "W18X311",
+            "W18X283",
+            "W18X258",
+            "W18X234",
+            "W18X211",
+            "W18X192",
+            "W18X175",
+            "W18X158",
+            "W18X143",
+            "W18X130",
+            "W18X119",
+            "W18X106",
+            "W18X97",
+            "W18X86",
+            "W18X76",
+            "W18X71",
+            "W18X65",
+            "W18X60",
+            "W18X55",
+            "W18X50",
+            "W18X46",
+            "W18X40",
+            "W18X35",
+            "W16X100",
+            "W16X89",
+            "W16X77",
+            "W16X67",
+            "W16X57",
+            "W16X50",
+            "W16X45",
+            "W16X40",
+            "W16X36",
+            "W16X31",
+            "W16X26",
+            "W14X873",
+            "W14X808",
+            "W14X730",
+            "W14X665",
+            "W14X605",
+            "W14X550",
+            "W14X500",
+            "W14X455",
+            "W14X426",
+            "W14X398",
+            "W14X370",
+            "W14X342",
+            "W14X311",
+            "W14X283",
+            "W14X257",
+            "W14X233",
+            "W14X211",
+            "W14X193",
+            "W14X176",
+            "W14X159",
+            "W14X145",
+            "W14X132",
+            "W14X120",
+            "W14X109",
+            "W14X99",
+            "W14X90",
+            "W14X82",
+            "W14X74",
+            "W14X68",
+            "W14X61",
+            "W14X53",
+            "W14X48",
+            "W14X43",
+            "W14X34",
+            "W14X30",
+            "W14X26",
+            "W14X22",
+            "W12X336",
+            "W12X305",
+            "W12X279",
+            "W12X252",
+            "W12X230",
+            "W12X210",
+            "W12X190",
+            "W12X170",
+            "W12X152",
+            "W12X136",
+            "W12X120",
+            "W12X106",
+            "W12X96",
+            "W12X87",
+            "W12X79",
+            "W12X72",
+            "W12X65",
+            "W12X58",
+            "W12X53",
+            "W12X50",
+            "W12X45",
+            "W12X40",
+            "W12X35",
+            "W12X30",
+            "W12X26",
+            "W12X22",
+            "W12X19",
+            "W12X16",
+            "W12X14",
+            "W10X112",
+            "W10X100",
+            "W10X88",
+            "W10X77",
+            "W10X68",
+            "W10X60",
+            "W10X54",
+            "W10X49",
+            "W10X45",
+            "W10X39",
+            "W10X33",
+            "W10X30",
+            "W10X26",
+            "W10X22",
+            "W10X19",
+            "W10X17",
+            "W10X15",
+            "W10X12",
+            "W8X67",
+            "W8X58",
+            "W8X48",
+            "W8X40",
+            "W8X35",
+            "W8X31",
+            "W8X28",
+            "W8X24",
+            "W8X21",
+            "W8X18",
+            "W8X15",
+            "W8X13",
+            "W8X10",
+            "W6X25",
+            "W6X20",
+            "W6X15",
+            "W6X16",
+            "W6X12",
+            "W6X9",
+            "W5X19",
+            "W5X16",
+            "W4X13",
+            "HP8X36",
+            "HP12X53",
+            "HP12X63",
+            "HP12X74",
+            "HP12X84",
+            "HP14X73",
+            "HP14X89",
+            "HP14X102",
+            "HP14X117"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre of the shape.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "width",
+          "description": "Flange width.",
+          "unit": "mm",
+          "symbol": "b_f",
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Available flexural strength at L_b.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Available shear strength.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "utilization",
+          "description": "Greatest ratio of a demand to what the shape provides.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus, strong axis.",
+          "unit": "cm^3",
+          "symbol": "Z_x",
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area, strong axis.",
+          "unit": "cm^4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "limiting_length_lp",
+          "description": "Unbraced length up to which the plastic moment is reached.",
+          "unit": "mm",
+          "symbol": "L_p",
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "limiting_length_lr",
+          "description": "Unbraced length above which buckling is elastic.",
+          "unit": "mm",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "required_plastic_modulus",
+          "description": "Plastic modulus that a braced compact beam would need.",
+          "unit": "cm^3",
+          "symbol": "Z_req",
+          "symbol_latex": "Z_{\\mathrm{req}}"
+        },
+        {
+          "name": "shapes_that_fit",
+          "description": "Number of shapes that meet all limits, in a search.",
+          "unit": "1"
+        },
+        {
+          "name": "next_mass_per_length",
+          "description": "Mass per metre of the second lightest shape.",
+          "unit": "kg/m",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Nominal strength over plastic moment.",
+          "unit": "1",
+          "symbol": "M_n/M_p",
+          "symbol_latex": "M_{\\mathrm{n/M_p}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = min m_i for M_c,i ≥ M_r, V_c,i ≥ V_r, I_x,i ≥ I_req, d_i ≤ d_max",
+          "latex": "m = \\min m_i \\text{ for } M_{c,i} \\ge M_r,\\ V_{c,i} \\ge V_r,\\ I_{x,i} \\ge I_{req},\\ d_i \\le d_{max}"
+        },
+        {
+          "text": "M_c = 0.90·M_n (LRFD), M_n/1.67 (ASD)",
+          "latex": "M_c = 0.90 M_n \\text{ (LRFD)}, \\quad M_n / 1.67 \\text{ (ASD)}"
+        },
+        {
+          "text": "M_n by F2 to F5 with L_b and C_b",
+          "latex": "M_n \\text{ by F2 to F5 with } L_b \\text{ and } C_b"
+        },
+        {
+          "text": "Z_req = M_r/(0.90·F_y) (LRFD), 1.67·M_r/F_y (ASD)",
+          "latex": "Z_{req} = \\frac{M_r}{0.90 F_y} \\text{ (LRFD)}, \\quad \\frac{1.67 M_r}{F_y} \\text{ (ASD)}"
+        }
+      ],
+      "assumptions": [
+        "Bending about the strong axis, no axial force and no torsion.",
+        "The required strengths include the weight of the beam."
+      ],
+      "limitations": [
+        "The name of the shape is in the note selected_shape.",
+        "Section properties come from nominal dimensions. The torsion constant leaves out the fillets, which gives slightly less strength than the AISC Manual tables.",
+        "A shape in this list is not always in stock. Ask the supplier.",
+        "Not checked: deflection beyond the required inertia, concentrated forces on the web, holes in the flange, vibration."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Table B4.1b; F2 (F2-1 to F2-6), F3, F4, F5; G2.1 (G2-1 to G2-4)",
+          "note": "Read from the AISC free PDF. Strengths come from the same functions as mechanical/G-3001 to G-3004 and mechanical/G-3401. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced."
+        },
+        {
+          "title": "Nominal dimensions of W and HP shapes, the table of mechanical/G-1301",
+          "license_status": "own_derivation",
+          "note": "Section properties are calculated from the nominal dimensions, as in mechanical/G-1301."
+        }
+      ],
+      "related": [
+        "mechanical/G-3001",
+        "mechanical/G-3013",
+        "mechanical/G-1318",
+        "mechanical/G-2107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "lightest W shape beam selection",
+        "select W beam by required moment",
+        "beam design AISC unbraced length",
+        "Zx table beam selection",
+        "available flexural strength W shape",
+        "美标 选梁 最轻 W 型钢",
+        "按弯矩选钢梁",
+        "按 Zx 选梁",
+        "无支撑长度 受弯承载力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3015-lightest-w-beam",
+      "guidance": "Use this to pick the lightest W beam for a moment when you know the distance between lateral braces, or to check one named shape. You can add the shear, the least inertia for deflection and the greatest depth. The note names the shape and the next three. It is part of the hosted service.",
+      "updated": "2026-12-22T22:07:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b7642e0704110a32",
+      "featured_case": "G-3015-V1",
+      "featured_cases": [
+        {
+          "id": "G-3015-V1",
+          "title": "Braced beam, 360 kN·m, W shapes in 345 MPa steel",
+          "kind": "hand_calculation",
+          "source": "M_c = 0.9·345·Z_x; Z_req = 360e6/(0.9·345) = 1159.4 cm³. W16X40 is the lightest.",
+          "inputs": {
+            "required_moment": "360 kN*m",
+            "unbraced_length": "0 mm",
+            "yield_strength": "345 MPa",
+            "design_basis": "LRFD"
+          },
+          "expect": {
+            "warnings": [
+              "selected_shape"
+            ],
+            "results": {
+              "mass_per_length": {
+                "value": 59.4985,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "depth": {
+                "value": 407.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "width": {
+                "value": 178.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "moment_strength": {
+                "value": 370.844,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "shear_strength": {
+                "value": 648.717,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.970758,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus": {
+                "value": 1194.35,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "inertia": {
+                "value": 21573.6,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "limiting_length_lp": {
+                "value": 1689.38,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "limiting_length_lr": {
+                "value": 4808.38,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "required_plastic_modulus": {
+                "value": 1159.42,
+                "unit": "cm^3",
+                "rel_tol": 1e-05
+              },
+              "shapes_that_fit": {
+                "value": 235.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "next_mass_per_length": {
+                "value": 59.5253,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "strength_ratio": {
+                "value": 1.0,
+                "unit": "1",
                 "rel_tol": 1e-05
               }
             }
