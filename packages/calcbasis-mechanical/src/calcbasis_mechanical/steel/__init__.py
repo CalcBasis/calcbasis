@@ -318,6 +318,7 @@ from . import (  # noqa: F401
     g7519_aisc_composite_shear,
     g7601_aisc_filled_composite_column,
     g7602_aisc_encased_composite_column,
+    g7605_gb_filled_tube_column,
     g7606_aisc_composite_load_transfer,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
