@@ -55,7 +55,7 @@ register(
             Output("diameter_ratio", "Large over small diameter.", "1", "D/d"),
         ),
         formulas=(
-            "K_t, K_b, K_τ = f(r/d, D/d), own finite element results between 0.01 ≤ r/d ≤ 0.5 and 1.01 ≤ D/d ≤ 3",
+            "K_t, K_b, K_τ = f(r/d, D/d), own finite element results, 0.01 ≤ r/d ≤ 0.5, D/d ≤ 3",
             "σ_t = 4·F/(π·d²), σ_b = 32·M/(π·d³), τ = 16·T/(π·d³)",
             "σ_tk = K_t·σ_t, σ_bk = K_b·σ_b, τ_k = K_τ·τ",
             "σ_v = √((|σ_tk| + σ_bk)² + 3·τ_k²), S_F = R_e/σ_v",

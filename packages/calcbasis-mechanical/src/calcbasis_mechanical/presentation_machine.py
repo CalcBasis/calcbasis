@@ -4496,7 +4496,8 @@ MACHINE = {
             r"T_{SA} = T_{AS} M_A S_A, \quad T_{SL} = T_{LS} M_L S_A",
             r"T_{Kmax,req} = \max(T_{SA}, T_{SL}) S_z S_t + T_N S_t",
             r"T_{KW,req} = T_W S_t",
-            r"u_N = \frac{T_{KN,req}}{T_{KN}}, \quad u_{max} = \frac{T_{Kmax,req}}{T_{Kmax}}, \quad u_W = \frac{T_{KW,req}}{T_{KW}}, \quad u = \max(u_N, u_{max}, u_W)",
+            r"u_N = \frac{T_{KN,req}}{T_{KN}}, \quad u_{max} = \frac{T_{Kmax,req}}{T_{Kmax}}, \quad u_W = \frac{T_{KW,req}}{T_{KW}}",
+            r"u = \max(u_N, u_{max}, u_W)",
         ],
     },
     "mechanical/M-7003": {

@@ -170,7 +170,8 @@ register(
             "T_SA = T_AS·M_A·S_A, T_SL = T_LS·M_L·S_A",
             "T_Kmax,req = max(T_SA, T_SL)·S_z·S_t + T_N·S_t",
             "T_KW,req = T_W·S_t",
-            "u_N = T_KN,req/T_KN, u_max = T_Kmax,req/T_Kmax, u_W = T_KW,req/T_KW, u = max(u_N, u_max, u_W)",
+            "u_N = T_KN,req/T_KN, u_max = T_Kmax,req/T_Kmax, u_W = T_KW,req/T_KW",
+            "u = max(u_N, u_max, u_W)",
         ),
         assumptions=(
             "Two inertias with the coupling as the only soft part between them.",

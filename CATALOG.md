@@ -66296,7 +66296,7 @@ When to use: Use this wherever a shaft changes its diameter. The stress bunches 
 
 **Formulas**
 
-- `K_t, K_b, K_τ = f(r/d, D/d), own finite element results between 0.01 ≤ r/d ≤ 0.5 and 1.01 ≤ D/d ≤ 3`
+- `K_t, K_b, K_τ = f(r/d, D/d), own finite element results, 0.01 ≤ r/d ≤ 0.5, D/d ≤ 3`
 - `σ_t = 4·F/(π·d²), σ_b = 32·M/(π·d³), τ = 16·T/(π·d³)`
 - `σ_tk = K_t·σ_t, σ_bk = K_b·σ_b, τ_k = K_τ·τ`
 - `σ_v = √((|σ_tk| + σ_bk)² + 3·τ_k²), S_F = R_e/σ_v`
@@ -66368,7 +66368,7 @@ When to use: Use this for grooves with a round bottom, such as run-outs for grin
 
 **Formulas**
 
-- `K_t, K_b, K_τ = f(r/d, D/d), own finite element results between 0.01 ≤ r/d ≤ 0.5 and 1.01 ≤ D/d ≤ 3`
+- `K_t, K_b, K_τ = f(r/d, D/d), own finite element results, 0.01 ≤ r/d ≤ 0.5, D/d ≤ 3`
 - `σ_t = 4·F/(π·d²), σ_b = 32·M/(π·d³), τ = 16·T/(π·d³)`
 - `σ_tk = K_t·σ_t, σ_bk = K_b·σ_b, τ_k = K_τ·τ`
 - `σ_v = √((|σ_tk| + σ_bk)² + 3·τ_k²), S_F = R_e/σ_v`
@@ -83100,7 +83100,8 @@ When to use: Use this to pick a coupling with a rubber or plastic insert from a 
 - `T_SA = T_AS·M_A·S_A, T_SL = T_LS·M_L·S_A`
 - `T_Kmax,req = max(T_SA, T_SL)·S_z·S_t + T_N·S_t`
 - `T_KW,req = T_W·S_t`
-- `u_N = T_KN,req/T_KN, u_max = T_Kmax,req/T_Kmax, u_W = T_KW,req/T_KW, u = max(u_N, u_max, u_W)`
+- `u_N = T_KN,req/T_KN, u_max = T_Kmax,req/T_Kmax, u_W = T_KW,req/T_KW`
+- `u = max(u_N, u_max, u_W)`
 
 **Assumptions**
 
