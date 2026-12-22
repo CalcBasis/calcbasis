@@ -13,8 +13,9 @@ UG28B = Source(
     note="The unsupported length runs between lines of support: a stiffening ring, a jacket closure, a "
     "cone-to-cylinder junction that qualifies as a line of support, or a head. A formed head does not support "
     "the shell at its tangent line but one third of its depth further on, so each head adds a third of its "
-    "depth to the length. The rule is restated from memory; the code texts were not read. Whether a cone "
-    "junction or a ring qualifies as a line of support is a separate code check.",
+    "depth to the length. The code texts were not read; on 2026-12-22 the list of lines of support and the "
+    "third of the head depth were found in a fabricator's newsletter that restates UG-28 (Boardman, first "
+    "quarter 2025). Whether a cone junction or a ring qualifies as a line of support is a separate code check.",
 )
 
 ENDS = ("head", "line_of_support")

@@ -15,14 +15,16 @@ JAKOB = Source(
     title="Jakob, M., Heat transfer and flow resistance in cross flow of gases over tube banks, Trans. ASME 60 "
     "(1938), 384; as given in Holman, Heat Transfer, section 6-4",
     license_status="method_cited",
-    note="Δp = 2·f′·G_max²·N/ρ·(μ_w/μ)^0.14, the same as 4·f′·N velocity heads on the maximum velocity, with "
-    "f′ = [0.25 + 0.118/((S_T − d)/d)^1.08]·Re^−0.16 for staggered rows and f′ = [0.044 + 0.08·(S_L/d)/"
-    "((S_T − d)/d)^(0.43 + 1.13·d/S_L)]·Re^−0.15 for aligned rows. Both expressions are restated from memory; "
-    "no public copy was found on 2026-12-17, and neither the paper nor the book was read. They were compared "
-    "with the digitised Zukauskas charts in the ht library: for the example in its documentation (staggered, "
-    "Re 13 943, 7 rows) the charts give 235 Pa and this correlation 224 Pa; at Re near 10 000 the two agree within about 12 % for "
-    "pitch ratios of 1.5 to 2.5 and Jakob is 40 to 50 % higher at a pitch ratio of 1.25; away from Re 10 000 "
-    "the difference grows, which is why the Reynolds number is limited here.",
+    note="Δp = 2·f′·G_max²·N/ρ·(μ_w/μ)^0.14, the same as 4·f′·N velocity heads on the maximum velocity, with f′ = "
+    "[0.25 + 0.118/((S_T − d)/d)^1.08]·Re^−0.16 for staggered rows and f′ = [0.044 + 0.08·(S_L/d)/((S_T − "
+    "d)/d)^(0.43 + 1.13·d/S_L)]·Re^−0.15 for aligned rows. Neither the paper nor the book was read. On "
+    "2026-12-22 the pressure drop formula and all the constants and Reynolds exponents were found in an "
+    "open-access paper that quotes them (J. Applied Fluid Mechanics 19 (2026), 3335-3353); the arrangement of "
+    "the fractions was not legible in the text of that copy and is from memory. They were compared with the "
+    "digitised Zukauskas charts in the ht library: for the example in its documentation (staggered, Re 13 943, "
+    "7 rows) the charts give 235 Pa and this correlation 224 Pa; at Re near 10 000 the two agree within about "
+    "12 % for pitch ratios of 1.5 to 2.5 and Jakob is 40 to 50 % higher at a pitch ratio of 1.25; away from "
+    "Re 10 000 the difference grows, which is why the Reynolds number is limited here.",
 )
 
 

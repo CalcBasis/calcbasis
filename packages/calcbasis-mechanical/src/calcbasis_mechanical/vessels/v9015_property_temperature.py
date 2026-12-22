@@ -10,12 +10,15 @@ REFERENCE_TEMPERATURES = Source(
     title="Sieder, E. N. and Tate, G. E., Heat transfer and pressure drop of liquids in tubes, Ind. Eng. Chem. "
     "28 (1936), 1429-1435; Kern, D. Q., Process Heat Transfer, 1950, chapter 5 (caloric temperature)",
     license_status="method_cited",
-    note="Properties are taken at the mean bulk temperature of the stream, and the change of viscosity "
-    "towards the wall is allowed for by (μ/μ_w)^0.14 on the film coefficient (Sieder and Tate). For friction "
-    "the same ratio is used with the exponent −0.14 in turbulent flow and −0.25 in laminar flow (Kern). "
-    "Kern's caloric temperature is T_c = T_out + F_c·(T_in − T_out), with the caloric fraction F_c read from "
-    "his chart; the chart is not reproduced and F_c is an input. The film temperature is the mean of bulk and "
-    "wall temperatures. Restated from memory; neither source was read.",
+    note="Properties are taken at the mean bulk temperature of the stream, and the change of viscosity towards the "
+    "wall is allowed for by (μ/μ_w)^0.14 on the film coefficient (Sieder and Tate). For friction the same "
+    "ratio is used with the exponent −0.14 in turbulent flow and −0.25 in laminar flow (Kern). Kern's caloric "
+    "temperature is counted from the cold end of the stream, T_c = T_low + F_c·(T_high − T_low), whether the "
+    "stream is cooled or heated, with the caloric fraction F_c read from his chart; the chart is not "
+    "reproduced and F_c is an input. This form was checked on 2026-12-22 against published solutions of the "
+    "examples in his book (FOSSEE textbook companion, examples 5.6, 11.1 and 11.2). The film temperature is "
+    "the mean of bulk and wall temperatures. The viscosity exponents are restated from memory; neither source "
+    "was read.",
 )
 
 
@@ -25,7 +28,8 @@ def _formula(v, ctx):
     out = {"mean_bulk_temperature": mean}
     fc = v["caloric_fraction"]
     if fc is not None:
-        out["caloric_temperature"] = t_out + fc * (t_in - t_out)
+        low, high = min(t_in, t_out), max(t_in, t_out)
+        out["caloric_temperature"] = low + fc * (high - low)
     wall = v["wall_temperature"]
     if wall is not None:
         out["film_temperature"] = (mean + wall) / 2.0
@@ -62,7 +66,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Property reference temperatures and viscosity correction",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Temperatures at which fluid properties are evaluated for an exchanger stream (mean bulk, film and "
             "Kern's caloric temperature) and the wall viscosity correction factors for the film coefficient "
@@ -92,7 +96,8 @@ register(
             ),
             Param(
                 "caloric_fraction",
-                "Kern's caloric fraction F_c from his chart (optional; 0.5 gives the mean temperature).",
+                "Kern's caloric fraction F_c from his chart, counted from the colder end of the stream (optional; "
+                "0.5 gives the mean temperature).",
                 unit="1",
                 symbol="F_c",
                 required=False,
@@ -105,14 +110,19 @@ register(
         outputs=(
             Output("mean_bulk_temperature", "Mean of inlet and outlet.", "degC", "T_m"),
             Output("film_temperature", "Mean of bulk and wall (with the wall temperature).", "degC", "T_f"),
-            Output("caloric_temperature", "Kern's caloric temperature (with F_c).", "degC", "T_c"),
+            Output(
+                "caloric_temperature",
+                "Kern's caloric temperature (with F_c), from the colder end of the stream.",
+                "degC",
+                "T_c",
+            ),
             Output("heat_transfer_correction", "Factor on the film coefficient.", "1", "φ_h"),
             Output("friction_correction_turbulent", "Factor on the friction factor, turbulent.", "1", "φ_f,t"),
             Output("friction_correction_laminar", "Factor on the friction factor, laminar.", "1", "φ_f,l"),
             Output("viscosity_ratio", "Bulk over wall viscosity.", "1", "μ/μ_w", intermediate=True),
         ),
         formulas=(
-            "T_m = (T_in + T_out)/2, T_f = (T_m + T_w)/2, T_c = T_out + F_c·(T_in − T_out)",
+            "T_m = (T_in + T_out)/2, T_f = (T_m + T_w)/2, T_c = T_low + F_c·(T_high − T_low)",
             "φ_h = (μ/μ_w)^0.14",
             "φ_f = (μ/μ_w)^−0.14 (turbulent), (μ/μ_w)^−0.25 (laminar)",
         ),

@@ -2643,6 +2643,10 @@ def test_vessels_batch_22_independent_checks():
     assert r["heat_transfer_correction"] * r["friction_correction_turbulent"] == pytest.approx(1.0)
     assert math.log(r["friction_correction_laminar"]) / math.log(r["viscosity_ratio"]) == pytest.approx(-0.25)
 
+    # The caloric fraction counts from the colder end, so reversing the stream changes nothing.
+    r = _run("V-9015", inlet_temperature="100 degC", outlet_temperature="200 degC", caloric_fraction=0.3)
+    assert r["caloric_temperature"] == pytest.approx(130.0)
+
     # V-9018: march the lumped energy balance m c dT/dt = h A (T_inf - T) with small explicit steps.
     inputs = dict(
         characteristic_length="15 mm",

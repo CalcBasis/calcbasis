@@ -21,7 +21,8 @@ KERN = Source(
     "pitch, Nu = 0.36·Re^0.55·Pr^(1/3)·(μ/μ_w)^0.14 for segmental baffles cut 25 %, Re from 2000 to 10⁶. The "
     "equations (area, equivalent diameters, Nusselt relation without the viscosity term) were read on "
     "2026-12-17 in a public design note of the University of Oklahoma (S&T HEX design, Kern model); the "
-    "viscosity term, the Reynolds range and the baffle cut are restated from memory. Kern's book was not read.",
+    "Reynolds range was found on 2026-12-22 in the shell-and-tube chapter of an IIT Delhi course; the "
+    "viscosity term and the baffle cut are restated from memory. Kern's book was not read.",
     url="https://www.ou.edu/class/che-design/Design&Safety-2018/S&T-HEX-Design-Kern-Model.pdf",
 )
 

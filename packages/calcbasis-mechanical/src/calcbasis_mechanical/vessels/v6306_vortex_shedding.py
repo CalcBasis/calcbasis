@@ -12,9 +12,10 @@ STROUHAL = Source(
     license_status="method_cited",
     note="Vortices leave a cylinder of diameter D in a wind of speed V at the frequency St·V/D with a Strouhal "
     "number of about 0.2 over the Reynolds range of interest. Resonance across the wind occurs when this "
-    "equals a natural frequency: V_c = f·D/St. The usual screening rule, that resonance needs attention when "
-    "V_c is below the design wind speed at the top, is restated from memory; ASME STS-1 and its criteria for "
-    "mass and damping were not read.",
+    "equals a natural frequency: V_c = f·D/St. The screening rule follows EN 1991-1-4, E.1.2, read on "
+    "2026-12-22: vortex shedding need not be investigated when V_c exceeds 1.25 times the characteristic mean "
+    "wind speed at the section where it occurs; ASME STS-1 and its criteria for mass and damping were not "
+    "read.",
 )
 
 NU_AIR = 1.5e-5  # m²/s, air near 20 °C

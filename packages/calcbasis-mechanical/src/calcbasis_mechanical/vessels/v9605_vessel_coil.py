@@ -21,10 +21,12 @@ COIL = Source(
     "ρ·N·D_a²/μ from 300 to 4·10⁵; the constant and the exponents were read on 2026-12-17 in public lecture "
     "notes that restate Sinnott's list (uomus.edu.iq, MUCLecture_2024_4231334.pdf), the Reynolds range is "
     "restated from memory. Inside the coil: the straight-tube coefficient 0.027·Re^0.8·Pr^(1/3)·k/d_i "
-    "multiplied by 1 + 3.5·d_i/D_c, restated from memory. Turbulent flow in the coil starts at about "
-    "2100·(1 + 12·√(d_i/D_c)); this expression equals helical_transition_Re_Srinivasan in the fluids library. The "
-    "coil-side result was compared with Schmidt's correlation in the ht library (helical_turbulent_Nu_Schmidt): "
-    "within about 8 % for a water-like liquid at Re 2·10⁴ to 10⁵. None of the papers or books was read.",
+    "multiplied by 1 + 3.5·d_i/D_c, which was found on 2026-12-22 in the notes of an open simulation model "
+    "(FOSSEE, DWSIM) that follows Patil and others, Designing a helical-coil heat exchanger (1984). Turbulent "
+    "flow in the coil starts at about 2100·(1 + 12·√(d_i/D_c)); this expression equals "
+    "helical_transition_Re_Srinivasan in the fluids library. The coil-side result was compared with Schmidt's "
+    "correlation in the ht library (helical_turbulent_Nu_Schmidt): within about 8 % for a water-like liquid at "
+    "Re 2·10⁴ to 10⁵. None of the papers or books was read.",
     url="https://uomus.edu.iq/img/lectures21/MUCLecture_2024_4231334.pdf",
 )
 

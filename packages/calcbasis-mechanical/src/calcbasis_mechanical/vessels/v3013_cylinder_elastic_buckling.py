@@ -16,19 +16,20 @@ WINDENBURG = Source(
     title="Windenburg and Trilling, Collapse by instability of thin cylindrical shells under external "
     "pressure, Transactions of the ASME 56 (1934); U.S. Experimental Model Basin report 385",
     license_status="method_cited",
-    note="Approximation to the von Mises buckling pressure that does not need the number of lobes: "
-    "p = 2.42·E·(t/D)^2.5/[(1 − ν²)^0.75·(L/D − 0.45·(t/D)^0.5)]. For ν = 0.3 this is the "
-    "2.6·E·(t/D)^2.5/(L/D − 0.45·(t/D)^0.5) on which the short-cylinder rules of pressure vessel codes rest. "
-    "First written from memory; checked on 2026-12-22 against equation (19) of Bates and others, Simplified "
-    "formulas for external pressure design, ASME PVP2022-78354 (OSTI 1897867), which gives the coefficient "
-    "4.5·π/10.5^(3/4) = 2.424 and the length term π·√(t/D)/(4·[10.5·(1 − ν²)]^(1/4)), equal to 0.447·√(t/D) at "
-    "ν = 0.3; the rounded 2.42 and 0.45 used here change the pressure by well under 1 %. The 1934 report was "
-    "not read. Against the von Mises pressure it lies within about 5 % for most "
-    "proportions and up to 15 % above it where the mode changes between two and three lobes (unit tests); "
-    "the lower of the two is reported. Setting it equal, without the small 0.45 term, to "
-    "the long-cylinder pressure 2·E·(t/D)³/(1 − ν²) gives the critical length "
-    "L_c = 1.21·(1 − ν²)^(1/4)·D·(D/t)^0.5, about 1.18·D·(D/t)^0.5 for steel; codes and texts quote "
-    "coefficients from 1.11 to 1.17, depending on the short-cylinder formula they start from.",
+    note="Approximation to the von Mises buckling pressure that does not need the number of lobes: p = "
+    "2.42·E·(t/D)^2.5/[(1 − ν²)^0.75·(L/D − 0.45·(t/D)^0.5)]. For ν = 0.3 this is the 2.6·E·(t/D)^2.5/(L/D − "
+    "0.45·(t/D)^0.5) on which the short-cylinder rules of pressure vessel codes rest. First written from "
+    "memory; checked on 2026-12-22 against equation (19) of Bates and others, Simplified formulas for external "
+    "pressure design, ASME PVP2022-78354 (OSTI 1897867), which gives the coefficient 4.5·π/10.5^(3/4) = 2.424 "
+    "and the length term π·√(t/D)/(4·[10.5·(1 − ν²)]^(1/4)), equal to 0.447·√(t/D) at ν = 0.3; the rounded "
+    "2.42 and 0.45 used here change the pressure by well under 1 %. The formula was also found, with the same "
+    "2.42, 0.45 and 2.60, as equations 9 and 10 of the 1934 report (U.S. Experimental Model Basin 385, MIT "
+    "copy), whose exponents were not legible in the text of the copy. Against the von Mises pressure it lies "
+    "within about 5 % for most proportions and up to 15 % above it where the mode changes between two and "
+    "three lobes (unit tests); the lower of the two is reported. Setting it equal, without the small 0.45 "
+    "term, to the long-cylinder pressure 2·E·(t/D)³/(1 − ν²) gives the critical length L_c = 1.21·(1 − "
+    "ν²)^(1/4)·D·(D/t)^0.5, about 1.18·D·(D/t)^0.5 for steel; codes and texts quote coefficients from 1.11 to "
+    "1.17, depending on the short-cylinder formula they start from.",
 )
 
 

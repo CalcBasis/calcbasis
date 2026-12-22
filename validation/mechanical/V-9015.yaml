@@ -77,6 +77,34 @@ cases:
         friction_correction_turbulent: {value: 2.313601, unit: "1", rel_tol: 1.0e-6}
         friction_correction_laminar: {value: 4.472136, unit: "1", rel_tol: 1.0e-6}
         viscosity_ratio: {value: 0.0025, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9015-P1
+    title: Kern example 5.6, hot stream cooled from 300 to 200 degF
+    kind: published
+    source: >-
+      D. Q. Kern, Process Heat Transfer, example 5.6, as solved in the FOSSEE textbook companion (chapter 5):
+      F_c = 0.425, caloric temperature 242.5 degF.
+    inputs:
+      inlet_temperature: {value: 300, unit: degF}
+      outlet_temperature: {value: 200, unit: degF}
+      caloric_fraction: 0.425
+    expect:
+      no_warnings: true
+      results:
+        caloric_temperature: {value: 242.5, unit: degF, rel_tol: 1.0e-6}
+  - id: V-9015-P2
+    title: Kern example 5.6, cold stream heated from 80 to 120 degF
+    kind: published
+    source: >-
+      Same example, cold stream: F_c = 0.425, caloric temperature 97 degF, counted from the inlet because that
+      is the colder end.
+    inputs:
+      inlet_temperature: {value: 80, unit: degF}
+      outlet_temperature: {value: 120, unit: degF}
+      caloric_fraction: 0.425
+    expect:
+      no_warnings: true
+      results:
+        caloric_temperature: {value: 97, unit: degF, rel_tol: 1.0e-6}
   - id: V-9015-B1
     title: Equal viscosities and a caloric fraction of 0.5
     kind: boundary
