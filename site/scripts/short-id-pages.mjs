@@ -1,5 +1,7 @@
-// Writes a redirect page for each short id that has no rule in _redirects, for example
+// Writes a redirect page for each short id, for example
 // /calculations/mechanical/w-900/ -> /calculations/mechanical/w-900-nozzle-weld-strength-paths/.
+// Most short ids also have a 301 rule in _redirects, which goes first. The page is still needed: a rule matches only the
+// address with the final slash, and the address without it was a 404. With a page there, it leads to the one with the slash.
 // Runs after check-site.mjs, because these pages are not content: they are not in the sitemap and have no share image.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
