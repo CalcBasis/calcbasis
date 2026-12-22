@@ -1,0 +1,695 @@
+calculation: mechanical/G-7605
+cases:
+- id: G-7605-V1
+  title: Circular column in pure compression, 600 × 12 mm, C40, 6 m
+  kind: hand_calculation
+  source: A_c = π·288² = 260576.3 mm², A_a = 22167.1 mm², θ = 1.31390, N_0 = 15499.09 kN; L_e/D = 10, φ_0 = 1 −
+    0.115·√6 = 0.718309; N_u = 11133.13 kN.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 12 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: 8000 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.718576
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 11133.1
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.718576
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 1339.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.3139
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 22167.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 260576.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.718309
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_slenderness_factor:
+        value: 0.718309
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V2
+  title: Circular column, compression with bending in a braced frame
+  kind: hand_calculation
+  source: β = 0.5 gives k = 0.7 and L_e/D = 7, φ_l = 0.800814; e_0/r_c = 120/288 = 0.416667, φ_e = 0.564706; N_u
+    = 7009.07 kN. The straight line of the commentary, N_u/(φ_l·N_0) + 0.74·M_u/(φ_l·M_1) = 1 with M_1 = 0.4·N_0·r_c,
+    gives 7009.07 kN.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 12 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: 5000 kN
+    moment: 600 kN*m
+    end_moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.713362
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 7009.07
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.713362
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 1339.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.3139
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 22167.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 260576.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_length_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.800814
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_slenderness_factor:
+        value: 0.718309
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_factor:
+        value: 0.564706
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V3
+  title: Circular C60 column in a sway frame, seismic, large eccentricity and shear
+  kind: hand_calculation
+  source: k = 0.5, L_e/D = 5, φ_l = 0.885000; e_0/r_c = 2.816901 > 1.55, φ_e = 0.130493; N_u = φ_l·φ_e·N_0/0.8 =
+    2930.480 kN. a = M/V = 857.143 mm < 2·D, V_u = 3512.726 kN.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 16 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 27.5 MPa
+    grade: 60
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: 1500 kN
+    moment: 1200 kN*m
+    frame: sway
+    situation: seismic
+    shear: 1400 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.511862
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2930.48
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.511862
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 2161.96
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 3512.73
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.398551
+        unit: '1'
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.24275
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 29355.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 253388.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 20300.1
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.885
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_slenderness_factor:
+        value: 0.718309
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_factor:
+        value: 0.130493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V4
+  title: Rectangular column in pure compression
+  kind: hand_calculation
+  source: A_a = 30016 mm², A_c = 472·572 = 269984 mm²; N = 0.9·0.95·(19.1·A_c + 295·A_a) = 11979.759 kN.
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: 8000 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.667793
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 11979.8
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.667793
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 30016.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 269984.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      pure_axial_resistance:
+        value: 11979.8
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7605-V5
+  title: Rectangular column, part of the section elastic
+  kind: cross_check
+  source: 'Equilibrium of the stress blocks about the centroid, written separately from the code equations, for
+    e_i = 225 + 20 mm: x = 360.489 mm, N = 7022.091 kN; summing 40 000 wall strips gives 7022.09 kN.'
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: 4000 kN
+    moment: 900 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.569631
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 7022.09
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.569631
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 30016.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 269984.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      pure_axial_resistance:
+        value: 11979.8
+        unit: kN
+        rel_tol: 1.0e-05
+      eccentric_resistance:
+        value: 7022.09
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 360.489
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7605-V6
+  title: Rectangular column, large eccentricity, with shear
+  kind: cross_check
+  source: 'As V5 for e_i = 820 mm: x = 251.452 mm, N = 2734.666 kN (strips 2734.67 kN). Shear span ratio M/(V·h)
+    = 4, taken as 3: V_u = 1265.142 kN.'
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: 1500 kN
+    moment: 1200 kN*m
+    shear: 500 kN
+    concrete_tensile_strength: 1.71 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.548513
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2734.67
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.548513
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1265.14
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.395213
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 30016.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 269984.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      pure_axial_resistance:
+        value: 11979.8
+        unit: kN
+        rel_tol: 1.0e-05
+      eccentric_resistance:
+        value: 2734.67
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 251.452
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V7
+  title: Circular column in tension with a moment
+  kind: hand_calculation
+  source: N = 1/(1/N_ut + e_0/M_u) with N_ut = f_a·A_a and M_u = 0.3·r_c·N_0.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 12 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: -2000 kN
+    moment: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.529871
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 3774.5
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.529871
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 1339.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.3139
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 22167.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 260576.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7605-V8
+  title: Circular tube in pure bending
+  kind: boundary
+  source: Without axial force the utilization is M/M_u, clause 8.2.9.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 12 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: 0 kN
+    moment: 600 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.448055
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.448055
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 1339.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.3139
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 22167.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 260576.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7605-V9
+  title: 'Stocky circular column: no slenderness reduction'
+  kind: boundary
+  source: L_e/D = 4 gives φ_0 = 1 and N_u = N_0.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 12 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 2.4 m
+    effective_length_factor: 1.0
+    axial_force: 8000 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.516159
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.516159
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_resistance:
+        value: 1339.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      confinement_index:
+        value: 1.3139
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 22167.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 260576.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      short_column_strength:
+        value: 15499.1
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V10
+  title: 'Rectangular tension: the walls alone'
+  kind: boundary
+  source: N = f_a·A_a/0.85 in the seismic situation.
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: -3000 kN
+    situation: seismic
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.287982
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 10417.3
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.287982
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 30016.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 269984.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: G-7605-V11
+  title: Rectangular column in seismic shear
+  kind: boundary
+  source: M/(V·h) = 0.5 is taken as 1; V_u = (1.16·f_a·t·h + 1.05/2·f_t·A_c + 0.056·N)/0.85.
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: 1500 kN
+    moment: 450 kN*m
+    shear: 1500 kN
+    concrete_tensile_strength: 1.71 MPa
+    situation: seismic
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.398331
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 7477.14
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.200611
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 3765.72
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.398331
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 30016.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_area:
+        value: 269984.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      pure_axial_resistance:
+        value: 14974.7
+        unit: kN
+        rel_tol: 1.0e-05
+      eccentric_resistance:
+        value: 7477.14
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 338.981
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_span_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7605-V12
+  title: Wall thinner than the local buckling limit
+  kind: reject
+  source: D/t = 100 is above 135·235/355 = 89.4.
+  inputs:
+    section: circular
+    diameter: 600 mm
+    wall_thickness: 6 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    length: 6 m
+    effective_length_factor: 1.0
+    axial_force: 3000 kN
+  expect_error: out_of_scope
+- id: G-7605-V13
+  title: Rectangular tube in tension with a moment
+  kind: reject
+  source: Not covered.
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    stability_factor: 0.95
+    axial_force: -1000 kN
+    moment: 100 kN*m
+  expect_error: out_of_scope
+- id: G-7605-V14
+  title: Rectangular column without the stability factor
+  kind: reject
+  source: The factor comes from a table of the code and has to be entered.
+  inputs:
+    section: rectangular
+    width: 500 mm
+    height: 600 mm
+    wall_thickness: 14 mm
+    steel_strength: 295 MPa
+    steel_yield: 355 MPa
+    concrete_strength: 19.1 MPa
+    grade: 40
+    axial_force: 1000 kN
+  expect_error: missing_input
