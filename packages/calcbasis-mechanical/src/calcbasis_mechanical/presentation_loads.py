@@ -70,6 +70,23 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "ψ_0,used": r"\psi_{0,used}",
+    "ψ_1,used": r"\psi_{1,used}",
+    "ψ_2,used": r"\psi_{2,used}",
+    "ψ_0 Q_k": r"\psi_0 Q_k",
+    "ψ_1 Q_k": r"\psi_1 Q_k",
+    "ψ_2 Q_k": r"\psi_2 Q_k",
+    "G_er": r"G_{er}",
+    "c_pe,n": r"c_{pe,n}",
+    "A_shed": r"A_{shed}",
+    "F_h,min": r"F_{h,min}",
+    "μ_lim": r"\mu_{lim}",
+    "l_s2": r"l_{s2}",
+    "λ α_max": r"\lambda \alpha_{max}",
+    "m_rec": r"m_{rec}",
+    "m_rot": r"m_{rot}",
+    "F_rot": r"F_{rot}",
+    "e_used": r"e_{used}",
     "K_FI": r"K_{FI}",
     "K_FI γ_F": r"K_{FI} \gamma_F",
     "β_50": r"\beta_{50}",
@@ -422,6 +439,17 @@ LOADS = {
             r"v_{b,exe} = c_{prob}\, v_b \ge v_{min}\ \text{for}\ \le 3\ \text{months}",
         ],
     },
+    "mechanical/L-1008": {
+        "group": "load-basis",
+        "slug": "l-1008-representative-values",
+        "featured_case": "L-1008-V1",
+        "guidance": ("Use this to reduce a characteristic variable load before a load combination."),
+        "formulas_latex": [
+            r"\text{combination value} = \psi_0 Q_k",
+            r"\text{frequent value} = \psi_1 Q_k",
+            r"\text{quasi-permanent value} = \psi_2 Q_k",
+        ],
+    },
     "mechanical/L-1102": {
         "group": "load-basis",
         "slug": "l-1102-layered-dead-load",
@@ -432,6 +460,18 @@ LOADS = {
             r"g_p = \dfrac{g}{\cos\alpha}",
             r"G = g_p A",
             r"G_w = g h_w",
+        ],
+    },
+    "mechanical/L-1104": {
+        "group": "load-basis",
+        "slug": "l-1104-equipment-weights",
+        "featured_case": "L-1104-V1",
+        "guidance": ("Use this for the loads of a vessel, tank or pipe on its support, structure or foundation."),
+        "formulas_latex": [
+            r"m_o = \sum f V \rho, \quad m_t = \rho_t \sum V",
+            r"G_o = g \left(\sum m_e + \sum m_i + m_o\right)",
+            r"G_t = g \left(\sum m_e + s_i \sum m_i + m_t\right)",
+            r"G_e = g \left(\sum m_e + \sum m_i\right), \quad G_{er} = g \sum m_e",
         ],
     },
     "mechanical/L-1107": {
@@ -748,6 +788,19 @@ LOADS = {
         "formulas_latex": [
             r"c_{pe} = c_{pe,1} - (c_{pe,1} - c_{pe,10}) \log_{10} A",
             r"w_e = q_p\, c_{pe}",
+        ],
+    },
+    "mechanical/L-3107": {
+        "group": "wind-eurocode",
+        "slug": "l-3107-en-multispan-roof",
+        "featured_case": "L-3107-V1",
+        "guidance": ("Use this after the pressure coefficients of the single roof, for halls with several spans."),
+        "formulas_latex": [
+            r"c_{pe,n} = k_n c_{pe}",
+            r"\text{a, d, b with } c_{pe} < 0\text{: } k_n = 1.0,\ 0.8,\ 0.6,\ 0.6 \ldots; \quad \text{c: } k_n = 1.0,\ 1.0,\ 0.6,\ 0.6 \ldots",
+            r"\text{b with } c_{pe} > 0\text{: } c_{pe,n} = -0.4\ \text{for } n \ge 2",
+            r"w_e = c_{pe,n} q_p",
+            r"F_{h,min} = 0.05\, q_p A_{shed}",
         ],
     },
     "mechanical/L-3109": {
@@ -1231,6 +1284,17 @@ LOADS = {
             r"a_{L,z} = \dfrac{2.8\, g\, w_R\, \mu_H B}{m}\, \varphi_{L1}(z) \sqrt{\dfrac{\pi\, S_{F_L} C_{sm}}{4(\zeta_1 + \zeta_{a1})}}",
         ],
     },
+    "mechanical/L-5101": {
+        "group": "snow-eurocode",
+        "slug": "l-5101-en-ground-snow-load",
+        "featured_case": "L-5101-V1",
+        "guidance": ("Use this first for a site in Europe, before the snow load on the roof."),
+        "formulas_latex": [
+            r"\text{Alpine: } s_k = (0.642 Z + 0.009)\left[1 + \left(\dfrac{A}{728}\right)^2\right]; \quad \text{Central East: } (0.264 Z - 0.002)\left[1 + \left(\dfrac{A}{256}\right)^2\right]",
+            r"\text{Greece: } (0.420 Z - 0.030)\left[1 + \left(\dfrac{A}{917}\right)^2\right]; \quad \text{Iberian: } (0.190 Z - 0.095)\left[1 + \left(\dfrac{A}{524}\right)^2\right]; \quad \text{Mediterranean: } (0.498 Z - 0.209)\left[1 + \left(\dfrac{A}{452}\right)^2\right]",
+            r"\text{Central West: } s_k = 0.164 Z - 0.082 + \dfrac{A}{966}; \quad \text{Sweden, Finland: } 0.790 Z + 0.375 + \dfrac{A}{336}; \quad \text{UK, Ireland: } 0.140 Z - 0.1 + \dfrac{A}{501}",
+        ],
+    },
     "mechanical/L-5102": {
         "group": "snow-eurocode",
         "slug": "l-5102-en-roof-snow-load",
@@ -1321,6 +1385,19 @@ LOADS = {
         "formulas_latex": [
             r"F_s = s\,b\sin\alpha",
             r"F = F_s e",
+        ],
+    },
+    "mechanical/L-5111": {
+        "group": "snow-eurocode",
+        "slug": "l-5111-en-exceptional-drift",
+        "featured_case": "L-5111-V1",
+        "guidance": ("Use this where the National Annex asks for exceptional snow drifts as an accidental load."),
+        "formulas_latex": [
+            r"s_d = \mu_d s_k",
+            r"\text{valley: } \mu = \min\left[\dfrac{2 h}{s_k},\ \dfrac{2 b_3}{l_{s1} + l_{s2}},\ 5\right], \quad l_{s1} = b_1,\ l_{s2} = b_2",
+            r"\text{taller structure, parapet: } \mu = \min\left[\dfrac{2 h}{s_k},\ \dfrac{2 b}{l_s},\ 8\right], \quad l_s = \min(5 h,\ b_1,\ 15\ \text{m}), \quad b = \max(b_1,\ b_2)",
+            r"\text{obstruction: } \mu = \min\left[\dfrac{2 h}{s_k},\ 5\right], \quad \text{canopy also } \dfrac{2 b}{l_s}; \quad l_s = \min(5 h,\ b_1)",
+            r"\text{taller structure: } \mu_d = \mu \dfrac{60 - \alpha}{30}\ (30° < \alpha < 60°), \quad \mu_r = \mu \dfrac{30 - \alpha}{15}\ (15° < \alpha \le 30°)",
         ],
     },
     "mechanical/L-5113": {
@@ -1706,6 +1783,17 @@ LOADS = {
             r"\psi_E = 0.5\ \text{snow, dust}; \ 1.0,\ 0.8,\ 0.5\ \text{floor}; \ 0.3\ \text{hard-hook crane}; \ 0\ \text{roof live, soft-hook crane}",
         ],
     },
+    "mechanical/L-8009": {
+        "group": "seismic-gb",
+        "slug": "l-8009-gb-topographic-amplification",
+        "featured_case": "L-8009-V1",
+        "guidance": ("Use this for a building on a hill, ridge or near the edge of a slope or terrace."),
+        "formulas_latex": [
+            r"\lambda = 1 + \xi a, \quad 1.1 \le \lambda \le 1.6",
+            r"a = 0.1 (i + j), \quad i\text{: } H \ge 5,\ 15,\ 25\ \text{m (soil) or } 20,\ 40,\ 60\ \text{m (rock)}, \quad j\text{: } \dfrac{H}{L} \ge 0.3,\ 0.6,\ 1.0",
+            r"\xi = 1.0\ (L_1/H < 2.5),\ 0.6\ (2.5 \le L_1/H < 5),\ 0.3\ (L_1/H \ge 5)",
+        ],
+    },
     "mechanical/L-8101": {
         "group": "seismic-gb",
         "slug": "l-8101-gb-base-shear-method",
@@ -1915,6 +2003,18 @@ LOADS = {
             r"E_{CQC} = \sqrt{\sum_j \sum_k \rho_{jk} E_j E_k}",
             r"\rho_{jk} = \dfrac{8 \sqrt{\zeta_j \zeta_k}\, (\zeta_j + r \zeta_k)\, r^{1.5}}{(1 - r^2)^2 + 4 \zeta_j \zeta_k r (1 + r^2) + 4 (\zeta_j^2 + \zeta_k^2) r^2}, \quad r = \dfrac{T_k}{T_j}",
             r"E_{ABS} = \sum |E_i|",
+        ],
+    },
+    "mechanical/L-9011": {
+        "group": "load-dynamics",
+        "slug": "l-9011-machine-unbalance-force",
+        "featured_case": "L-9011-V1",
+        "guidance": ("Use this for the dynamic load of a machine on its foundation or floor."),
+        "formulas_latex": [
+            r"\omega = \dfrac{2 \pi n}{60}, \quad f = \dfrac{n}{60}",
+            r"\text{rotating: } F_{dyn} = S_f m_r e\, \omega^2, \quad e = \dfrac{G}{\omega}",
+            r"\text{reciprocating: } F_1 = m_{rec} r \omega^2, \quad F_2 = F_1 \dfrac{r}{l}, \quad F_{rot} = m_{rot} r \omega^2",
+            r"\text{reciprocating: } F_{dyn} = S_f \left[F_1 \left(1 + \dfrac{r}{l}\right) + F_{rot}\right]",
         ],
     },
     "mechanical/L-9101": {

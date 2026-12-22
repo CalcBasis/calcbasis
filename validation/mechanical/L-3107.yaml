@@ -1,0 +1,141 @@
+calculation: mechanical/L-3107
+cases:
+- id: L-3107-V1
+  title: Second span of a sawtooth roof
+  kind: hand_calculation
+  source: 0.8 x (-0.9) = -0.72; x 0.8 = -0.576 kN/m2; 0.05 x 0.8 x 1200 = 48 kN.
+  inputs:
+    roof_shape: monopitch_high_eaves_windward
+    span_number: 2
+    pressure_coefficient: -0.9
+    peak_pressure:
+      value: 0.8
+      unit: kN/m^2
+    base_area:
+      value: 1200
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      modified_coefficient:
+        value: -0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: -0.576
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      minimum_horizontal_force:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3107-V2
+  title: Rising slopes with pressure on the first span
+  kind: hand_calculation
+  source: 'Figure 7.10 b, c_pe > 0: -0.4 on the third span; x 0.9 = -0.36.'
+  inputs:
+    roof_shape: monopitch_low_eaves_windward
+    span_number: 3
+    pressure_coefficient: 0.2
+    peak_pressure:
+      value: 0.9
+      unit: kN/m^2
+  expect:
+    warnings:
+    - two_cases
+    results:
+      modified_coefficient:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: -0.36
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-3107-V3
+  title: Rising slopes with suction
+  kind: hand_calculation
+  source: 'c_pe < 0: 0.6 x (-0.5) = -0.3 on the third span.'
+  inputs:
+    roof_shape: monopitch_low_eaves_windward
+    span_number: 3
+    pressure_coefficient: -0.5
+  expect:
+    warnings:
+    - two_cases
+    results:
+      modified_coefficient:
+        value: -0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3107-V4
+  title: Duopitch roof that starts with a half span
+  kind: hand_calculation
+  source: 'Number 2: 1.0; -0.7 stays.'
+  inputs:
+    roof_shape: duopitch_ridges
+    span_number: 2
+    pressure_coefficient: -0.7
+  expect:
+    results:
+      modified_coefficient:
+        value: -0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3107-V5
+  title: Troughs, fourth span
+  kind: hand_calculation
+  source: 0.6 x (-0.8) = -0.48.
+  inputs:
+    roof_shape: duopitch_troughs
+    span_number: 4
+    pressure_coefficient: -0.8
+  expect:
+    results:
+      modified_coefficient:
+        value: -0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3107-B1
+  title: First span
+  kind: boundary
+  source: Factor 1.
+  inputs:
+    roof_shape: monopitch_low_eaves_windward
+    span_number: 1
+    pressure_coefficient: 0.2
+  expect:
+    no_warnings: true
+    results:
+      modified_coefficient:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3107-R1
+  title: Area without pressure
+  kind: reject
+  source: The least force needs q_p.
+  inputs:
+    roof_shape: duopitch_troughs
+    span_number: 1
+    pressure_coefficient: -0.8
+    base_area:
+      value: 100
+      unit: m^2
+  expect_error: missing_input

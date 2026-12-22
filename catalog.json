@@ -409,7 +409,7 @@
     }
   },
   "counts": {
-    "available": 1468,
+    "available": 1475,
     "hosted": 113,
     "planned": 0
   },
@@ -202020,7 +202020,7 @@
       "group": "load-basis",
       "slug": "l-1002-en-consequence-class",
       "guidance": "Use this to choose the consequences class of a structure and the factor on its partial factors.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -202831,6 +202831,224 @@
       "featured_case": "L-1007-V1"
     },
     {
+      "id": "mechanical/L-1008",
+      "name": "Representative values of a variable load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combination, frequent and quasi-permanent value of an imposed, snow, wind or temperature load from its characteristic value, with the factors of EN 1990 Table A1.1 or your own factors, for example of GB 50009.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "characteristic_value",
+          "description": "Characteristic value of the variable load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "Q_k"
+        },
+        {
+          "name": "action",
+          "description": "Type of load by EN 1990 Table A1.1, or own_factors.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "imposed_a_residential",
+            "imposed_b_office",
+            "imposed_c_congregation",
+            "imposed_d_shopping",
+            "imposed_e_storage",
+            "traffic_f_up_to_30_kn",
+            "traffic_g_30_to_160_kn",
+            "imposed_h_roof",
+            "snow_nordic_or_above_1000_m",
+            "snow_up_to_1000_m",
+            "wind",
+            "temperature",
+            "own_factors"
+          ]
+        },
+        {
+          "name": "combination_factor",
+          "description": "Factor of the combination value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_0"
+        },
+        {
+          "name": "frequent_factor",
+          "description": "Factor of the frequent value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ψ_{1}"
+        },
+        {
+          "name": "quasi_permanent_factor",
+          "description": "Factor of the quasi-permanent value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ψ_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "combination_value",
+          "description": "Combination value.",
+          "unit": "kN/m^2",
+          "symbol": "ψ_0 Q_k",
+          "symbol_latex": "\\psi_0 Q_k"
+        },
+        {
+          "name": "frequent_value",
+          "description": "Frequent value.",
+          "unit": "kN/m^2",
+          "symbol": "ψ_1 Q_k",
+          "symbol_latex": "\\psi_1 Q_k"
+        },
+        {
+          "name": "quasi_permanent_value",
+          "description": "Quasi-permanent value.",
+          "unit": "kN/m^2",
+          "symbol": "ψ_2 Q_k",
+          "symbol_latex": "\\psi_2 Q_k"
+        },
+        {
+          "name": "combination_factor_used",
+          "description": "Factor used for the combination value.",
+          "unit": "1",
+          "symbol": "ψ_0,used",
+          "symbol_latex": "\\psi_{0,used}"
+        },
+        {
+          "name": "frequent_factor_used",
+          "description": "Factor used for the frequent value.",
+          "unit": "1",
+          "symbol": "ψ_1,used",
+          "symbol_latex": "\\psi_{1,used}"
+        },
+        {
+          "name": "quasi_permanent_factor_used",
+          "description": "Factor used for the quasi-permanent value.",
+          "unit": "1",
+          "symbol": "ψ_2,used",
+          "symbol_latex": "\\psi_{2,used}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "combination value = ψ_0 Q_k",
+          "latex": "\\text{combination value} = \\psi_0 Q_k"
+        },
+        {
+          "text": "frequent value = ψ_1 Q_k",
+          "latex": "\\text{frequent value} = \\psi_1 Q_k"
+        },
+        {
+          "text": "quasi-permanent value = ψ_2 Q_k",
+          "latex": "\\text{quasi-permanent value} = \\psi_2 Q_k"
+        }
+      ],
+      "assumptions": [
+        "The factors are the recommended values of EN 1990 for buildings."
+      ],
+      "limitations": [
+        "The National Annex can set other factors.",
+        "GB 50009 3.1.5 and 3.1.6 define the values in the same way; take its factors from the load table and use own_factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1990:2002+A1:2005, Eurocode — Basis of structural design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.1.3 and Table A1.1",
+          "note": "Factors read from a public PDF copy; a National Annex may set others."
+        }
+      ],
+      "related": [
+        "mechanical/L-1002",
+        "mechanical/L-1202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-1008.yaml"
+      },
+      "name_zh": "荷载代表值：组合值、频遇值、准永久值（EN 1990 表 A1.1）",
+      "keywords": [
+        "representative value",
+        "psi factors",
+        "combination value",
+        "frequent value",
+        "quasi-permanent value",
+        "EN 1990",
+        "Table A1.1",
+        "荷载代表值",
+        "组合值系数",
+        "频遇值",
+        "准永久值",
+        "ψ0 ψ1 ψ2"
+      ],
+      "group": "load-basis",
+      "slug": "l-1008-representative-values",
+      "guidance": "Use this to reduce a characteristic variable load before a load combination.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1008-V1"
+    },
+    {
       "id": "mechanical/L-1102",
       "name": "Dead load of a layered floor, roof or wall",
       "version": "1.0.0",
@@ -203067,7 +203285,7 @@
       "group": "load-basis",
       "slug": "l-1102-layered-dead-load",
       "guidance": "Use this for the dead load of a floor, roof or wall that is built up of several layers.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -203084,6 +203302,268 @@
         }
       ],
       "featured_case": "L-1102-V1"
+    },
+    {
+      "id": "mechanical/L-1104",
+      "name": "Empty, operating and test weight of equipment",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Erection, empty, operating and hydrostatic test weight of one or more vessels, tanks or pipes from their mass, insulation, volume, filling and density of the contents.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equipment",
+          "description": "One row for each vessel, tank or pipe run on the support.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "empty_mass",
+              "description": "Mass of steel, internals and fixed parts.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_e",
+              "unit": "kg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg"
+              },
+              "symbol_latex": "m_e"
+            },
+            {
+              "name": "insulation_mass",
+              "description": "Mass of insulation and fireproofing.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_i",
+              "unit": "kg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg"
+              },
+              "symbol_latex": "m_i"
+            },
+            {
+              "name": "volume",
+              "description": "Internal volume.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "V",
+              "unit": "m^3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m^3"
+              },
+              "symbol_latex": "V"
+            },
+            {
+              "name": "fill_fraction",
+              "description": "Share of the volume that is filled in operation.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "f",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "f"
+            },
+            {
+              "name": "operating_density",
+              "description": "Density of the contents in operation.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ",
+              "unit": "kg/m^3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg/m^3"
+              },
+              "symbol_latex": "\\rho"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "test_density",
+          "description": "Density of the test liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_t",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "Water.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho_t"
+        },
+        {
+          "name": "insulation_share_in_test",
+          "description": "Share of the insulation in place during the test: 0 when it is fitted after the test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "On the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "s_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "operating_weight",
+          "description": "Weight in operation.",
+          "unit": "kN",
+          "symbol": "G_o",
+          "symbol_latex": "G_{o}"
+        },
+        {
+          "name": "test_weight",
+          "description": "Weight during the hydrostatic test, all items full.",
+          "unit": "kN",
+          "symbol": "G_t",
+          "symbol_latex": "G_{t}"
+        },
+        {
+          "name": "empty_weight",
+          "description": "Empty weight with insulation.",
+          "unit": "kN",
+          "symbol": "G_e",
+          "symbol_latex": "G_e"
+        },
+        {
+          "name": "erection_weight",
+          "description": "Weight without insulation and contents.",
+          "unit": "kN",
+          "symbol": "G_er",
+          "symbol_latex": "G_{er}"
+        },
+        {
+          "name": "operating_contents",
+          "description": "Mass of the contents in operation.",
+          "unit": "kg",
+          "symbol": "m_o",
+          "symbol_latex": "m_o"
+        },
+        {
+          "name": "test_contents",
+          "description": "Mass of the test liquid.",
+          "unit": "kg",
+          "symbol": "m_t",
+          "symbol_latex": "m_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_o = Σ f V ρ, m_t = ρ_t Σ V",
+          "latex": "m_o = \\sum f V \\rho, \\quad m_t = \\rho_t \\sum V"
+        },
+        {
+          "text": "G_o = g (Σ m_e + Σ m_i + m_o)",
+          "latex": "G_o = g \\left(\\sum m_e + \\sum m_i + m_o\\right)"
+        },
+        {
+          "text": "G_t = g (Σ m_e + s_i Σ m_i + m_t)",
+          "latex": "G_t = g \\left(\\sum m_e + s_i \\sum m_i + m_t\\right)"
+        },
+        {
+          "text": "G_e = g (Σ m_e + Σ m_i), G_er = g Σ m_e",
+          "latex": "G_e = g \\left(\\sum m_e + \\sum m_i\\right), \\quad G_{er} = g \\sum m_e"
+        }
+      ],
+      "assumptions": [
+        "All items are tested at the same time, which gives the largest test weight."
+      ],
+      "limitations": [
+        "Platforms, piping, snow, ice and people come on top.",
+        "Uplift from wind or earthquake is governed by the empty or erection weight, not by the operating weight."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Weight of equipment from its masses",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Sum of masses",
+          "note": "Own derivation: mass times standard gravity, 9.80665 m/s²."
+        }
+      ],
+      "related": [
+        "mechanical/L-1108",
+        "mechanical/L-1102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-1104.yaml"
+      },
+      "name_zh": "设备空重、操作重与试水重",
+      "keywords": [
+        "equipment weight",
+        "operating weight",
+        "test weight",
+        "empty weight",
+        "erection weight",
+        "hydrotest load",
+        "foundation load",
+        "设备操作重",
+        "设备空重",
+        "试水重",
+        "设备荷载",
+        "充水重量"
+      ],
+      "group": "load-basis",
+      "slug": "l-1104-equipment-weights",
+      "guidance": "Use this for the loads of a vessel, tank or pipe on its support, structure or foundation.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1104-V1"
     },
     {
       "id": "mechanical/L-1107",
@@ -203536,7 +204016,7 @@
       "group": "load-basis",
       "slug": "l-1108-column-load-takedown",
       "guidance": "Use this for the axial load of a column or footing that carries several floors.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -206414,7 +206894,7 @@
       "group": "load-basis",
       "slug": "l-1302-surcharge-wall-pressure",
       "guidance": "Use this for a basement or retaining wall with traffic, storage or a strip footing beside it.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207010,7 +207490,7 @@
       "group": "load-basis",
       "slug": "l-1304-en-silo-wall-pressure",
       "guidance": "Use this for the wall of a silo or bin for grain, cement, coal or another bulk solid.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207329,7 +207809,7 @@
       "group": "load-basis",
       "slug": "l-1309-seismic-active-pressure",
       "guidance": "Use this for a retaining wall that can move, in a seismic area.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -209429,6 +209909,208 @@
         }
       ],
       "featured_case": "L-3102-V1"
+    },
+    {
+      "id": "mechanical/L-3107",
+      "name": "Wind pressure on multispan and sawtooth roofs (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "External pressure coefficient of each span of a sawtooth or multispan duopitch roof from the coefficient of the single roof, and the minimum horizontal force, by EN 1991-1-4 7.2.7 and Figure 7.10.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roof_shape",
+          "description": "monopitch_high_eaves_windward: each slope falls away from the wind (Figure 7.10 a); monopitch_low_eaves_windward: each slope rises from the wind (b); duopitch_ridges: starts with a rising half span (c); duopitch_troughs: starts with a whole trough (d).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "monopitch_high_eaves_windward",
+            "monopitch_low_eaves_windward",
+            "duopitch_ridges",
+            "duopitch_troughs"
+          ]
+        },
+        {
+          "name": "span_number",
+          "description": "Number of the span from the windward side. For duopitch_ridges the first half span is number 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 100,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pressure_coefficient",
+          "description": "External pressure coefficient of the single roof. For monopitch_low_eaves_windward its sign on the first span decides. For duopitch_ridges: monopitch roof for number 1, trough roof for the others.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pe",
+          "unit": "1",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{\\mathrm{pe}}"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak velocity pressure at the reference height, the height h of the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "base_area",
+          "description": "Base area of the multispan roof, for the minimum horizontal force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_shed",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_{shed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "modified_coefficient",
+          "description": "External pressure coefficient of this span.",
+          "unit": "1",
+          "symbol": "c_pe,n",
+          "symbol_latex": "c_{pe,n}"
+        },
+        {
+          "name": "external_pressure",
+          "description": "External pressure on this span; negative is suction.",
+          "unit": "kN/m^2",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        },
+        {
+          "name": "minimum_horizontal_force",
+          "description": "Least total horizontal force on the roof.",
+          "unit": "kN",
+          "symbol": "F_h,min",
+          "symbol_latex": "F_{h,min}"
+        },
+        {
+          "name": "position_factor",
+          "description": "Factor on the coefficient of the single roof.",
+          "unit": "1",
+          "symbol": "k_n",
+          "symbol_latex": "k_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_pe,n = k_n c_pe",
+          "latex": "c_{pe,n} = k_n c_{pe}"
+        },
+        {
+          "text": "figure a, d and b with c_pe < 0: k_n = 1.0, 0.8, 0.6, 0.6 ...; figure c: k_n = 1.0, 1.0, 0.6, 0.6 ...",
+          "latex": "\\text{a, d, b with } c_{pe} < 0\\text{: } k_n = 1.0,\\ 0.8,\\ 0.6,\\ 0.6 \\ldots; \\quad \\text{c: } k_n = 1.0,\\ 1.0,\\ 0.6,\\ 0.6 \\ldots"
+        },
+        {
+          "text": "figure b with c_pe > 0 on the first span: c_pe,n = −0.4 from the second span",
+          "latex": "\\text{b with } c_{pe} > 0\\text{: } c_{pe,n} = -0.4\\ \\text{for } n \\ge 2"
+        },
+        {
+          "text": "w_e = c_pe,n q_p",
+          "latex": "w_e = c_{pe,n} q_p"
+        },
+        {
+          "text": "F_h,min = 0.05 q_p A_shed",
+          "latex": "F_{h,min} = 0.05\\, q_p A_{shed}"
+        }
+      ],
+      "assumptions": [
+        "Wind at right angles to the ridges (0° and 180°)."
+      ],
+      "limitations": [
+        "Zones F, G and J count only for the upwind face; zones H and I for each span.",
+        "The coefficients of the single roof come from EN 1991-1-4 7.2.4 and 7.2.5 and are inputs.",
+        "Internal pressure is added with mechanical/L-3109."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.7 and Figure 7.10",
+          "note": "Factors 1.0, 0.8 and 0.6, value −0.4 and minimum force 0.05 q_p A_shed read from the figure. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3107.yaml"
+      },
+      "name_zh": "欧标多跨与锯齿形屋面外压（EN 1991-1-4 7.2.7）",
+      "keywords": [
+        "EN 1991-1-4",
+        "multispan roof",
+        "sawtooth roof",
+        "shed roof",
+        "external pressure coefficient",
+        "wind on industrial hall",
+        "多跨屋面风压",
+        "锯齿形屋面",
+        "欧标外压系数",
+        "连跨厂房"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3107-en-multispan-roof",
+      "guidance": "Use this after the pressure coefficients of the single roof, for halls with several spans.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3107-V1"
     },
     {
       "id": "mechanical/L-3109",
@@ -215382,7 +216064,7 @@
       "group": "wind-gb",
       "slug": "l-4007-gb-wind-factor-limits",
       "guidance": "Use this after the gust or vibration factor, to check it against the lower limits of the general code.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -217381,6 +218063,160 @@
       "featured_case": "L-4209-V1"
     },
     {
+      "id": "mechanical/L-5101",
+      "name": "Ground snow load from zone and altitude (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic snow load on the ground from the climatic region, the zone number of the European snow map and the altitude of the site, by EN 1991-1-3 Annex C, Table C.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "climatic_region",
+          "description": "Climatic region of Figure C.1.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "alpine",
+            "central_east",
+            "greece",
+            "iberian_peninsula",
+            "mediterranean",
+            "central_west",
+            "sweden_finland",
+            "uk_ireland"
+          ]
+        },
+        {
+          "name": "zone_number",
+          "description": "Zone number on the map of the region.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "altitude",
+          "description": "Altitude of the site above sea level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ground_snow_load",
+          "description": "Characteristic snow load on the ground, 50 years.",
+          "unit": "kN/m^2",
+          "symbol": "s_k",
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "sea_level_load",
+          "description": "Value of the expression at sea level.",
+          "unit": "kN/m^2",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Alpine: s_k = (0.642 Z + 0.009) [1 + (A/728)²]; Central East: (0.264 Z − 0.002) [1 + (A/256)²]",
+          "latex": "\\text{Alpine: } s_k = (0.642 Z + 0.009)\\left[1 + \\left(\\dfrac{A}{728}\\right)^2\\right]; \\quad \\text{Central East: } (0.264 Z - 0.002)\\left[1 + \\left(\\dfrac{A}{256}\\right)^2\\right]"
+        },
+        {
+          "text": "Greece: (0.420 Z − 0.030) [1 + (A/917)²]; Iberian Peninsula: (0.190 Z − 0.095) [1 + (A/524)²]; Mediterranean: (0.498 Z − 0.209) [1 + (A/452)²]",
+          "latex": "\\text{Greece: } (0.420 Z - 0.030)\\left[1 + \\left(\\dfrac{A}{917}\\right)^2\\right]; \\quad \\text{Iberian: } (0.190 Z - 0.095)\\left[1 + \\left(\\dfrac{A}{524}\\right)^2\\right]; \\quad \\text{Mediterranean: } (0.498 Z - 0.209)\\left[1 + \\left(\\dfrac{A}{452}\\right)^2\\right]"
+        },
+        {
+          "text": "Central West: s_k = 0.164 Z − 0.082 + A/966; Sweden, Finland: 0.790 Z + 0.375 + A/336; UK, Ireland: 0.140 Z − 0.1 + A/501",
+          "latex": "\\text{Central West: } s_k = 0.164 Z - 0.082 + \\dfrac{A}{966}; \\quad \\text{Sweden, Finland: } 0.790 Z + 0.375 + \\dfrac{A}{336}; \\quad \\text{UK, Ireland: } 0.140 Z - 0.1 + \\dfrac{A}{501}"
+        }
+      ],
+      "assumptions": [
+        "The zone number is read from the map of the region, Figures C.2 to C.10."
+      ],
+      "limitations": [
+        "The annex is informative. The National Annex gives the values to use and often differs, for example in Germany, the UK and France.",
+        "Norway, Iceland, Poland and the Czech Republic have their own maps with loads."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex C, Table C.1",
+          "note": "Coefficients of the eight altitude expressions read from the table image. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5102",
+        "mechanical/L-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5101.yaml"
+      },
+      "name_zh": "欧标地面雪荷载：分区与海拔（EN 1991-1-3 附录 C）",
+      "keywords": [
+        "EN 1991-1-3",
+        "ground snow load",
+        "snow zone",
+        "altitude",
+        "characteristic snow load",
+        "European snow map",
+        "sk",
+        "欧标地面雪荷载",
+        "雪荷载分区",
+        "海拔 雪压"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5101-en-ground-snow-load",
+      "guidance": "Use this first for a site in Europe, before the snow load on the roof.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5101-V1"
+    },
+    {
       "id": "mechanical/L-5102",
       "name": "Roof snow load (EN 1991-1-3)",
       "version": "1.0.0",
@@ -218974,6 +219810,258 @@
         }
       ],
       "featured_case": "L-5110-V1"
+    },
+    {
+      "id": "mechanical/L-5111",
+      "name": "Exceptional snow drift on roofs (EN 1991-1-3 Annex B)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak load, shape coefficient and length of exceptional snow drifts in valleys of multispan roofs, against taller buildings, behind parapets, at obstructions and on door canopies, by EN 1991-1-3 Annex B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Valley of a multispan roof (B2); roof against a taller structure (B3); behind a parapet, or an obstruction up to 1 m high, or a canopy over a door that projects at most 5 m (B4).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "multispan_valley",
+            "taller_structure",
+            "parapet",
+            "obstruction",
+            "door_canopy"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the ridge above the valley, of the taller structure above the roof, of the parapet or of the obstruction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ground_snow_load",
+          "description": "Characteristic snow load on the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "width_1",
+          "description": "Width b_1 of the figure: slope beside the valley, lower roof, roof behind the parapet, roof beside the obstruction, or projection of the canopy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "width_2",
+          "description": "Width b_2: other slope of the valley, width of the taller structure, or whole width of the building behind the parapet or canopy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "width_3",
+          "description": "Width b_3 from which the snow is blown into the valley; 1.5 times the span for equal spans.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_3",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_3"
+        },
+        {
+          "name": "roof_pitch",
+          "description": "Pitch of the lower roof, whose ridge runs at right angles to the wall of the taller structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drift_load",
+          "description": "Largest snow load of the drift.",
+          "unit": "kN/m^2",
+          "symbol": "s_d",
+          "symbol_latex": "s_{d}"
+        },
+        {
+          "name": "drift_coefficient",
+          "description": "Shape coefficient at the valley, parapet or obstruction; at a taller structure μ_2, at the eaves beside the wall.",
+          "unit": "1",
+          "symbol": "μ_d",
+          "symbol_latex": "\\mu_{d}"
+        },
+        {
+          "name": "drift_length",
+          "description": "Drift length; the load falls to zero over it.",
+          "unit": "m",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "limiting_coefficient",
+          "description": "Coefficient before the reduction for the roof pitch.",
+          "unit": "1",
+          "symbol": "μ_lim",
+          "symbol_latex": "\\mu_{lim}"
+        },
+        {
+          "name": "second_drift_length",
+          "description": "Drift length on the other slope of the valley.",
+          "unit": "m",
+          "symbol": "l_s2",
+          "symbol_latex": "l_{s2}"
+        },
+        {
+          "name": "ridge_coefficient",
+          "description": "Coefficient at the ridge of the lower roof beside the wall, μ_1 of Table B1.",
+          "unit": "1",
+          "symbol": "μ_r",
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "ridge_load",
+          "description": "Snow load at the ridge of the lower roof beside the wall.",
+          "unit": "kN/m^2",
+          "symbol": "s_r",
+          "symbol_latex": "s_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s_d = μ_d s_k",
+          "latex": "s_d = \\mu_d s_k"
+        },
+        {
+          "text": "valley: μ = min[2 h/s_k, 2 b_3/(l_s1 + l_s2), 5], l_s1 = b_1, l_s2 = b_2",
+          "latex": "\\text{valley: } \\mu = \\min\\left[\\dfrac{2 h}{s_k},\\ \\dfrac{2 b_3}{l_{s1} + l_{s2}},\\ 5\\right], \\quad l_{s1} = b_1,\\ l_{s2} = b_2"
+        },
+        {
+          "text": "taller structure and parapet: μ = min[2 h/s_k, 2 b/l_s, 8], l_s = min(5 h, b_1, 15 m), b = max(b_1, b_2)",
+          "latex": "\\text{taller structure, parapet: } \\mu = \\min\\left[\\dfrac{2 h}{s_k},\\ \\dfrac{2 b}{l_s},\\ 8\\right], \\quad l_s = \\min(5 h,\\ b_1,\\ 15\\ \\text{m}), \\quad b = \\max(b_1,\\ b_2)"
+        },
+        {
+          "text": "obstruction: μ = min[2 h/s_k, 5], canopy also 2 b/l_s; l_s = min(5 h, b_1)",
+          "latex": "\\text{obstruction: } \\mu = \\min\\left[\\dfrac{2 h}{s_k},\\ 5\\right], \\quad \\text{canopy also } \\dfrac{2 b}{l_s}; \\quad l_s = \\min(5 h,\\ b_1)"
+        },
+        {
+          "text": "taller structure: μ_d = μ up to 30°, μ (60 − α)/30 to 60°, then 0; μ_r = μ up to 15°, μ (30 − α)/15 to 30°, then 0",
+          "latex": "\\text{taller structure: } \\mu_d = \\mu \\dfrac{60 - \\alpha}{30}\\ (30° < \\alpha < 60°), \\quad \\mu_r = \\mu \\dfrac{30 - \\alpha}{15}\\ (15° < \\alpha \\le 30°)"
+        }
+      ],
+      "assumptions": [
+        "The snow load on the roof is s = μ s_k, expression (5.3), without C_e and C_t."
+      ],
+      "limitations": [
+        "Use Annex B only where the National Annex allows it.",
+        "For simultaneous drifts in several valleys the total is limited by B2(5), which is not checked.",
+        "A valley behind a parapet at a gable end has the extra rule B4(5)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex B, B2 to B4, Table B1, Figures B1 to B4; 5.2(3)P c)",
+          "note": "Limits 5 and 8, drift lengths 5 h and 15 m. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5101",
+        "mechanical/L-5107",
+        "mechanical/L-5108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-5111.yaml"
+      },
+      "name_zh": "欧标异常堆雪：天沟、高低跨、女儿墙与雨篷（EN 1991-1-3 附录 B）",
+      "keywords": [
+        "EN 1991-1-3",
+        "exceptional snow drift",
+        "Annex B",
+        "parapet drift",
+        "valley drift",
+        "canopy snow",
+        "accidental snow",
+        "异常堆雪",
+        "女儿墙堆雪",
+        "欧标积雪漂移",
+        "偶然雪荷载"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5111-en-exceptional-drift",
+      "guidance": "Use this where the National Annex asks for exceptional snow drifts as an accidental load.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5111-V1"
     },
     {
       "id": "mechanical/L-5113",
@@ -220843,7 +221931,7 @@
       "group": "seismic-eurocode",
       "slug": "l-7001-en-ground-type",
       "guidance": "Use this first, before the elastic or design response spectrum of Eurocode 8.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -222309,7 +223397,7 @@
       "group": "seismic-eurocode",
       "slug": "l-7101-en-structural-regularity",
       "guidance": "Use this before the analysis: it decides the model, the method and a factor on q.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223688,7 +224776,7 @@
       "group": "seismic-eurocode",
       "slug": "l-7107-en-behaviour-factor",
       "guidance": "Use this for the behaviour factor that the design spectrum needs.",
-      "updated": "2026-12-22T15:53:27+00:00",
+      "updated": "2026-12-22T15:55:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -225973,6 +227061,211 @@
         }
       ],
       "featured_case": "L-8008-V1"
+    },
+    {
+      "id": "mechanical/L-8009",
+      "name": "Seismic amplification on hills and slope edges (GB 55002)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Amplification factor of the horizontal seismic influence coefficient for buildings on hills, ridges, slopes and terrace edges, from the height, the slope and the distance to the edge, by the commentary to GB 55002-2021 4.1.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground",
+          "description": "soil: ground that is not rock; rock.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "soil",
+            "rock"
+          ]
+        },
+        {
+          "name": "terrain_height",
+          "description": "Height of the hill or terrace above its foot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "slope_run",
+          "description": "Horizontal length of the slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Smallest distance of the site from the edge of the terrace or slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "maximum_influence_coefficient",
+          "description": "Largest horizontal seismic influence coefficient (mechanical/L-8003).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amplification_factor",
+          "description": "Amplification factor, 1.1 to 1.6.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "amplified_coefficient",
+          "description": "Largest horizontal seismic influence coefficient with amplification.",
+          "unit": "1",
+          "symbol": "λ α_max",
+          "symbol_latex": "\\lambda \\alpha_{max}"
+        },
+        {
+          "name": "calculated_factor",
+          "description": "Factor before the limits.",
+          "unit": "1",
+          "symbol": "λ_c",
+          "symbol_latex": "\\lambda_c"
+        },
+        {
+          "name": "increase",
+          "description": "Increase for the height and the slope.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "distance_adjustment",
+          "description": "Adjustment for the distance to the edge.",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "average_slope",
+          "description": "Average slope.",
+          "unit": "1",
+          "symbol": "H/L",
+          "symbol_latex": "\\mathrm{H/L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "λ = 1 + ξ a, 1.1 ≤ λ ≤ 1.6",
+          "latex": "\\lambda = 1 + \\xi a, \\quad 1.1 \\le \\lambda \\le 1.6"
+        },
+        {
+          "text": "a = 0.1 (i + j), i = number of height steps reached: 5, 15, 25 m (soil) or 20, 40, 60 m (rock), j = number of slope steps reached: H/L = 0.3, 0.6, 1.0",
+          "latex": "a = 0.1 (i + j), \\quad i\\text{: } H \\ge 5,\\ 15,\\ 25\\ \\text{m (soil) or } 20,\\ 40,\\ 60\\ \\text{m (rock)}, \\quad j\\text{: } \\dfrac{H}{L} \\ge 0.3,\\ 0.6,\\ 1.0"
+        },
+        {
+          "text": "ξ = 1.0 for L_1/H < 2.5, 0.6 for 2.5 ≤ L_1/H < 5, 0.3 for L_1/H ≥ 5",
+          "latex": "\\xi = 1.0\\ (L_1/H < 2.5),\\ 0.6\\ (2.5 \\le L_1/H < 5),\\ 0.3\\ (L_1/H \\ge 5)"
+        }
+      ],
+      "assumptions": [
+        "The step rule gives exactly the values of Table 4 of the commentary, 0 to 0.6."
+      ],
+      "limitations": [
+        "Only the horizontal influence coefficient is increased, not the vertical one.",
+        "The factor does not replace the check of slope stability.",
+        "Distance from an active fault and near-fault effects within 10 km are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.1.1 item 2 and commentary, Table 4",
+          "note": "Limits 1.1 and 1.6; λ = 1 + ξ a; steps of height, slope and L1/H. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8002",
+        "mechanical/L-8003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8009.yaml"
+      },
+      "name_zh": "不利地段（突出地形、边坡边缘）地震影响系数放大（GB 55002 4.1.1）",
+      "keywords": [
+        "GB 55002",
+        "topographic amplification",
+        "hill",
+        "slope edge",
+        "unfavourable site",
+        "seismic influence coefficient",
+        "不利地段放大系数",
+        "局部突出地形",
+        "边坡地震放大",
+        "山包 地震",
+        "水平地震影响系数增大"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8009-gb-topographic-amplification",
+      "guidance": "Use this for a building on a hill, ridge or near the edge of a slope or terrace.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8009-V1"
     },
     {
       "id": "mechanical/L-8101",
@@ -230358,6 +231651,305 @@
         }
       ],
       "featured_case": "L-9010-V1"
+    },
+    {
+      "id": "mechanical/L-9011",
+      "name": "Dynamic force of rotating and reciprocating machines",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Unbalance force of a rotor from its eccentricity or balance grade, and the primary, secondary and rotating inertia forces of a single-cylinder reciprocating machine.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "machine",
+          "description": "rotating: fan, motor, pump, turbine; reciprocating: one cylinder of a piston machine.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rotating",
+            "reciprocating"
+          ]
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "rotor_mass",
+          "description": "Mass of the rotor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_r",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{r}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity of the mass centre of the rotor in operation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "balance_grade",
+          "description": "Balance grade, eccentricity times angular speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/s"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "reciprocating_mass",
+          "description": "Mass of piston, piston rod and crosshead, with the reciprocating part of the connecting rod.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_rec",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{rec}"
+        },
+        {
+          "name": "rotating_mass",
+          "description": "Unbalanced rotating mass of the crank, reduced to the crank radius, after counterweights.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_rot",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Balanced crank.",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{rot}"
+        },
+        {
+          "name": "crank_radius",
+          "description": "Crank radius, half the stroke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "rod_length",
+          "description": "Length of the connecting rod.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "service_factor",
+          "description": "Factor for the loss of balance in service, as set by the design code or the owner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No increase.",
+            "unit": "1"
+          },
+          "symbol_latex": "S_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_force",
+          "description": "Largest dynamic force with the service factor. Reciprocating: along the cylinder at top dead centre.",
+          "unit": "kN",
+          "symbol": "F_dyn",
+          "symbol_latex": "F_{dyn}"
+        },
+        {
+          "name": "primary_force",
+          "description": "Amplitude of the primary force, at the speed of the machine.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "secondary_force",
+          "description": "Amplitude of the secondary force, at twice the speed.",
+          "unit": "kN",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "rotating_force",
+          "description": "Rotating unbalance force of the crank.",
+          "unit": "kN",
+          "symbol": "F_rot",
+          "symbol_latex": "F_{rot}"
+        },
+        {
+          "name": "eccentricity_used",
+          "description": "Eccentricity used.",
+          "unit": "mm",
+          "symbol": "e_used",
+          "symbol_latex": "e_{used}"
+        },
+        {
+          "name": "forcing_frequency",
+          "description": "Frequency of the primary force.",
+          "unit": "Hz",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "angular_speed",
+          "description": "Angular speed.",
+          "unit": "rad/s",
+          "symbol": "ω",
+          "symbol_latex": "ω"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ω = 2 π n/60, f = n/60",
+          "latex": "\\omega = \\dfrac{2 \\pi n}{60}, \\quad f = \\dfrac{n}{60}"
+        },
+        {
+          "text": "rotating: F_dyn = S_f m_r e ω², e = G/ω",
+          "latex": "\\text{rotating: } F_{dyn} = S_f m_r e\\, \\omega^2, \\quad e = \\dfrac{G}{\\omega}"
+        },
+        {
+          "text": "reciprocating: F_1 = m_rec r ω², F_2 = F_1 r/l, F_rot = m_rot r ω²",
+          "latex": "\\text{reciprocating: } F_1 = m_{rec} r \\omega^2, \\quad F_2 = F_1 \\dfrac{r}{l}, \\quad F_{rot} = m_{rot} r \\omega^2"
+        },
+        {
+          "text": "reciprocating: F_dyn = S_f [F_1 (1 + r/l) + F_rot]",
+          "latex": "\\text{reciprocating: } F_{dyn} = S_f \\left[F_1 \\left(1 + \\dfrac{r}{l}\\right) + F_{rot}\\right]"
+        }
+      ],
+      "assumptions": [
+        "Rigid rotor; constant speed.",
+        "The piston acceleration is developed to the second order: r ω² (cos ω t + (r/l) cos 2 ω t). At top dead centre the exact value is the same."
+      ],
+      "limitations": [
+        "One cylinder. For several cylinders add the forces with their crank angles; couples are not included.",
+        "Gas forces are internal and balance in the frame.",
+        "Codes and manufacturers often give larger design forces; use the data of the manufacturer when available."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Inertia forces of rotors and crank drives",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Second law of motion",
+          "note": "Own derivation: centripetal force of an eccentric mass and the slider-crank acceleration; a unit test compares it with the exact motion of the piston."
+        }
+      ],
+      "related": [
+        "mechanical/L-9005",
+        "mechanical/L-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-9011.yaml"
+      },
+      "name_zh": "旋转与往复机械的扰力",
+      "keywords": [
+        "machine foundation",
+        "unbalance force",
+        "balance grade",
+        "reciprocating compressor",
+        "primary force",
+        "secondary force",
+        "dynamic load",
+        "机器扰力",
+        "不平衡力",
+        "往复式压缩机",
+        "活塞惯性力",
+        "动力基础",
+        "动平衡等级"
+      ],
+      "group": "load-dynamics",
+      "slug": "l-9011-machine-unbalance-force",
+      "guidance": "Use this for the dynamic load of a machine on its foundation or floor.",
+      "updated": "2026-12-22T16:03:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-9011-V1"
     },
     {
       "id": "mechanical/L-9101",

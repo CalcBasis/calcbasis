@@ -667,3 +667,45 @@ def test_silo_wall_friction_and_vertical_pressure_carry_the_weight(height):
     area, perimeter = math.pi * 25.0 / 4.0, math.pi * 5.0
     carried = r["vertical_pressure_filling"] * area + r["wall_force_filling"] * perimeter
     assert carried == pytest.approx(9.0 * area * height)
+
+
+def test_topographic_step_rule_gives_the_table_of_the_commentary():
+    table = {"soil": (4.0, 10.0, 20.0, 30.0), "rock": (10.0, 30.0, 50.0, 70.0)}
+    rows = {0.2: (0.0, 0.1, 0.2, 0.3), 0.4: (0.1, 0.2, 0.3, 0.4), 0.8: (0.2, 0.3, 0.4, 0.5), 1.2: (0.3, 0.4, 0.5, 0.6)}
+    for ground, heights in table.items():
+        for slope, increases in rows.items():
+            for height, increase in zip(heights, increases, strict=True):
+                r = _run(
+                    "L-8009",
+                    ground=ground,
+                    terrain_height=f"{height} m",
+                    slope_run=f"{height / slope} m",
+                    edge_distance="0 m",
+                )
+                assert r["increase"] == pytest.approx(increase)
+
+
+def test_piston_force_matches_the_exact_slider_crank_motion():
+    radius, rod, mass, omega = 0.1, 0.45, 50.0, 2.0 * math.pi * 10.0
+
+    def position(t):
+        return radius * math.cos(omega * t) + math.sqrt(rod**2 - (radius * math.sin(omega * t)) ** 2)
+
+    dt = 1e-5
+    exact = [
+        -mass * (position(t + dt) - 2.0 * position(t) + position(t - dt)) / dt**2 / 1000.0
+        for t in (i * 0.1 / 40 for i in range(40))
+    ]
+    r = _run(
+        "L-9011",
+        machine="reciprocating",
+        speed="600 rpm",
+        reciprocating_mass="50 kg",
+        crank_radius="100 mm",
+        rod_length="450 mm",
+    )
+    assert r["dynamic_force"] == pytest.approx(max(exact), rel=1e-4)
+    for i, force in enumerate(exact):
+        angle = 2.0 * math.pi * i / 40
+        series = r["primary_force"] * math.cos(angle) + r["secondary_force"] * math.cos(2.0 * angle)
+        assert series == pytest.approx(force, abs=0.01 * r["primary_force"])
