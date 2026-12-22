@@ -1,0 +1,201 @@
+calculation: mechanical/M-1014
+cases:
+- id: M-1014-V1
+  title: Steel ring in an aluminium housing at 80 °C
+  kind: hand_calculation
+  source: '80 mm, interference 0.010 to 0.040 mm at 20 °C. ΔS = 80 x (23 − 12)e-6 x 60 = 0.0528 mm: clearance of
+    0.0428 down to 0.0128 mm, so the ring comes loose.'
+  inputs:
+    nominal_size:
+      value: 80
+      unit: mm
+    max_clearance:
+      value: -0.01
+      unit: mm
+    min_clearance:
+      value: -0.04
+      unit: mm
+    hole_expansion_coefficient:
+      value: 2.3e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    hole_temperature:
+      value: 80
+      unit: degC
+    shaft_temperature:
+      value: 80
+      unit: degC
+  expect:
+    warnings:
+    - fit_type_changes
+    results:
+      clearance_change:
+        value: 0.0528
+        unit: mm
+        rel_tol: 1.0e-06
+      max_clearance_operating:
+        value: 0.0428
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance_operating:
+        value: 0.0128
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type_operating:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1014-V2
+  title: Shaft hotter than the housing
+  kind: hand_calculation
+  source: Both steel, 50 mm; housing at 40 °C grows 0.01150 mm, shaft at 90 °C 0.04025 mm. Clearance falls by 0.02875
+    mm.
+  inputs:
+    nominal_size:
+      value: 50
+      unit: mm
+    max_clearance:
+      value: 0.05
+      unit: mm
+    min_clearance:
+      value: 0.009
+      unit: mm
+    hole_expansion_coefficient:
+      value: 1.15e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.15e-05
+      unit: 1/K
+    hole_temperature:
+      value: 40
+      unit: degC
+    shaft_temperature:
+      value: 90
+      unit: degC
+  expect:
+    warnings:
+    - fit_type_changes
+    results:
+      clearance_change:
+        value: -0.02875
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance_operating:
+        value: -0.01975
+        unit: mm
+        rel_tol: 1.0e-06
+      hole_growth:
+        value: 0.0115
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_growth:
+        value: 0.04025
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1014-V3
+  title: Cold start at −40 °C
+  kind: hand_calculation
+  source: 'The housing of V1 at −40 °C: ΔS = -0.0528 mm, interference 0.0628 to 0.0928 mm.'
+  inputs:
+    nominal_size:
+      value: 80
+      unit: mm
+    max_clearance:
+      value: -0.01
+      unit: mm
+    min_clearance:
+      value: -0.04
+      unit: mm
+    hole_expansion_coefficient:
+      value: 2.3e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    hole_temperature:
+      value: -40
+      unit: degC
+    shaft_temperature:
+      value: -40
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      clearance_change:
+        value: -0.0528
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance_operating:
+        value: -0.0928
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type_operating:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1014-B1
+  title: At the reference temperature
+  kind: boundary
+  source: No temperature difference, no change.
+  inputs:
+    nominal_size:
+      value: 80
+      unit: mm
+    max_clearance:
+      value: 0.05
+      unit: mm
+    min_clearance:
+      value: 0.01
+      unit: mm
+    hole_expansion_coefficient:
+      value: 2.3e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    hole_temperature:
+      value: 20
+      unit: degC
+    shaft_temperature:
+      value: 20
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      clearance_change:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      max_clearance_operating:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1014-R1
+  title: Clearances in the wrong order
+  kind: reject
+  source: An interference of 0.01 to 0.04 mm is S_max = −0.01, S_min = −0.04 mm.
+  inputs:
+    nominal_size:
+      value: 80
+      unit: mm
+    max_clearance:
+      value: -0.04
+      unit: mm
+    min_clearance:
+      value: -0.01
+      unit: mm
+    hole_expansion_coefficient:
+      value: 2.3e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    hole_temperature:
+      value: 80
+      unit: degC
+    shaft_temperature:
+      value: 80
+      unit: degC
+  expect_error: out_of_scope

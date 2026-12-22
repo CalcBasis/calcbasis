@@ -1,0 +1,30 @@
+---
+/** Tolerance zones of a hole and a shaft on either side of the zero line, drawn for a clearance fit.
+ *  Slots: D (nominal size), ES, EI (hole deviations), es, ei (shaft deviations), Smax, Smin (extreme clearances). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 248" role="img" aria-label="Tolerance zone diagram: the zone of the hole lies above the zero line and the zone of the shaft below it. The smallest clearance is the distance between the facing edges of the two zones, the largest clearance the distance between their far edges.">
+  <Defs />
+  <line x1="24" y1="122" x2="416" y2="122" stroke="#14232b" stroke-width="1.5" />
+  <rect x="150" y="50" width="64" height="50" fill="#d7e6ec" stroke="#1f6f8b" stroke-width="1.5" />
+  <rect x="236" y="144" width="64" height="50" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="48" y1="232" x2="48" y2="122" marker-end="url(#ah)" />
+    {l.ES && <line x1="96" y1="50" x2="150" y2="50" />}
+    {l.ES && <line x1="102" y1="122" x2="102" y2="50" marker-end="url(#ah)" />}
+    {l.EI && <line x1="126" y1="100" x2="150" y2="100" />}
+    {l.EI && <line x1="132" y1="122" x2="132" y2="100" marker-end="url(#ah)" />}
+    {l.es && <line x1="194" y1="144" x2="236" y2="144" />}
+    {l.es && <line x1="206" y1="122" x2="206" y2="144" marker-end="url(#ah)" />}
+    {l.ei && <line x1="160" y1="194" x2="236" y2="194" />}
+    {l.ei && <line x1="170" y1="122" x2="170" y2="194" marker-end="url(#ah)" />}
+    <g stroke-dasharray="4 3"><line x1="214" y1="50" x2="392" y2="50" /><line x1="300" y1="194" x2="392" y2="194" /><line x1="214" y1="100" x2="340" y2="100" /><line x1="300" y1="144" x2="340" y2="144" /></g>
+    <line x1="328" y1="100" x2="328" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="380" y1="50" x2="380" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={56} y={184} /><Sym s={l.ES} x={94} y={86} anchor="end" /><Sym s={l.EI} x={126} y={116} anchor="end" /><Sym s={l.es} x={212} y={140} /><Sym s={l.ei} x={164} y={172} anchor="end" /><Sym s={l.Smin} x={334} y={112} /><Sym s={l.Smax} x={386} y={92} /></g>
+  <g class="note"><text x="182" y="42" text-anchor="middle">hole</text><text x="268" y="212" text-anchor="middle">shaft</text><text x="26" y="114">zero line</text></g>
+</svg>

@@ -1,0 +1,24 @@
+---
+/** Three parts side by side in a housing: the housing opens the gap, the parts close it.
+ *  Slots: X (the closing dimension, the gap). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const parts = [[70, 84], [154, 112], [266, 62]];
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Three parts stand side by side in a housing and leave a gap at one end. The inside width of the housing counts plus one, the width of each part counts minus one, and the gap is the closing dimension.">
+  <Defs />
+  <path d="M40 64 H70 V148 H364 V64 H394 V178 H40 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  {parts.map(([x, w]) => <rect x={x} y="84" width={w} height="64" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />)}
+  <rect x="328" y="84" width="36" height="64" fill="#f3ddd3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="70" y1="64" x2="70" y2="26" /><line x1="364" y1="64" x2="364" y2="26" />
+    <line x1="70" y1="34" x2="364" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" />
+    {[70, 154, 266, 328].map((x) => <line x1={x} y1="148" x2={x} y2="212" stroke-dasharray="4 3" />)}
+    {parts.map(([x, w]) => <line x1={x + w} y1="204" x2={x} y2="204" marker-start="url(#ah)" marker-end="url(#ah)" />)}
+  </g>
+  <line x1="328" y1="122" x2="364" y2="122" stroke="#b93a0a" stroke-width="2" marker-start="url(#af)" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.X} x={346} y={101} anchor="middle" /></g>
+  <g class="note"><text x="217" y="28" text-anchor="middle">housing, +1</text>{parts.map(([x, w]) => <text x={x + w / 2} y="222" text-anchor="middle">−1</text>)}</g>
+</svg>

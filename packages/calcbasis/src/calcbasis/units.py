@@ -43,6 +43,9 @@ _ALIASES = {
     "in-lb": "in*lbf",
     "ft-lbf": "ft*lbf",
     "in-lbf": "in*lbf",
+    "r/min": "rpm",
+    "rev/min": "rpm",
+    "RPM": "rpm",
     "%": "percent",
     "wt%": "percent",
     "wt.%": "percent",
@@ -50,8 +53,6 @@ _ALIASES = {
     "mL/100g": "ml/hg",
     "ml/100 g": "ml/hg",
     "mL/100 g": "ml/hg",
-    "r/min": "rpm",
-    "rev/min": "rpm",
     "min-1": "1/min",
     "gpm": "gal/min",
     "GPM": "gal/min",
@@ -67,14 +68,6 @@ _ALIASES = {
 
 _NUMBER_THEN_UNIT = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(.*?)\s*$")
 _MAX_UNIT_LENGTH = 40
-
-# A shaft speed is often written 1/min or 1/s, meaning revolutions. Pint counts a revolution as 2*pi, so it would
-# read 1480 1/min as 236 rpm. The other way round, a rate of cycles given in rpm means cycles.
-_COUNT_UNITS = {
-    "rpm": {"1/min": "rpm", "min^-1": "rpm", "min**-1": "rpm", "min-1": "rpm", "/min": "rpm",
-            "1/s": "turn/s", "s^-1": "turn/s", "s**-1": "turn/s", "s-1": "turn/s", "Hz": "turn/s"},
-    "1/min": {"rpm": "1/min", "r/min": "1/min", "rev/min": "1/min"},
-}  # fmt: skip
 
 # Displacement of pumps and motors: "28 cm3/rev", "28 cc/rev", "1.71 in3/rev". A volume per revolution is that
 # volume. Pint would count a revolution as 2*pi (or not know "rev"), and the result would be wrong by 6.28.
@@ -188,6 +181,27 @@ def split_quantity(raw: Any, *, param: str | None = None, example_unit: str = "m
     return _check_number(raw, param=param), None
 
 
+# Units that count turns per time. Pint measures them in rad/s.
+_TURN_RATES = ("revolutions_per_minute", "revolutions_per_second", "turn")
+
+
+def _convert(number: float, given, target) -> float:
+    """Convert between units of the same dimension.
+
+    Pint treats an angle as a pure number, so it reads "1500 1/min" or "25 Hz" as radians per time and
+    gives 239 rpm. A speed written that way means revolutions per time (1500 min⁻¹ = 25 Hz = 1500 rpm).
+    """
+    ureg = get_ureg()
+    if given.dimensionality == {"[time]": -1}:
+        angular = [any("radian" in name for name in ureg.get_base_units(unit)[1]._units) for unit in (given, target)]
+        turns = [any(name in _TURN_RATES for name in unit._units) for unit in (given, target)]
+        if turns[1] and not angular[0]:
+            number *= 2.0 * math.pi
+        elif turns[0] and not angular[1]:
+            number /= 2.0 * math.pi
+    return float(ureg.Quantity(number, given).to(target).magnitude)
+
+
 def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, dict[str, Any]]:
     """Convert a raw input to a float in ``canonical_unit``.
 
@@ -208,7 +222,7 @@ def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, d
                 details={"param": param, "expected_unit": canonical_unit},
             )
         return number, {"value": number, "unit": DIMENSIONLESS}
-    given = _unit(_COUNT_UNITS.get(canonical_unit, {}).get(unit_text.strip(), unit_text), param=param)
+    given = _unit(unit_text, param=param)
     if given.dimensionality != target.dimensionality:
         raise CalcError(
             errors.WRONG_DIMENSION,
@@ -216,7 +230,7 @@ def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, d
             hint=f'Give "{param}" in "{canonical_unit}" or a unit of the same kind.',
             details={"param": param, "given_unit": unit_text, "expected_unit": canonical_unit},
         )
-    magnitude = float(get_ureg().Quantity(number, given).to(target).magnitude)
+    magnitude = _convert(number, given, target)
     return magnitude, {"value": number, "unit": unit_text.strip()}
 
 
@@ -234,7 +248,7 @@ def convert(value: float, from_unit: str, to_unit: str, *, param: str | None = N
             f'"{to_unit}" is {target.dimensionality or "dimensionless"}.',
             details={"from_unit": from_unit, "to_unit": to_unit, **({"param": param} if param else {})},
         )
-    return float(get_ureg().Quantity(number, source).to(target).magnitude)
+    return _convert(number, source, target)
 
 
 def dimensionality(unit: str) -> str:

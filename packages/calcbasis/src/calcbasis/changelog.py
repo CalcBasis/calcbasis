@@ -125,13 +125,19 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
     },
     {
         "date": "2026-12-22",
-        "summary": "Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as "
-        "makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, "
-        "cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet "
-        "per minute.",
-        "reason": "Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected "
-        "mechanical/P-339, P-340, P-345, V-9603 and V-9605 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were "
-        "always right. The other spellings were refused or misread.",
+        "summary": "A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and "
+        "rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm "
+        "or rad/s were always right.",
+        "reason": "The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an "
+        "error.",
+        "pr": 451,
+    },
+    {
+        "date": "2026-12-22",
+        "summary": "A displacement can be given per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. "
+        "gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute, and cm3, in3 and ft3 are accepted.",
+        "reason": "Makers of hydraulic pumps and motors write displacement and flow this way; these spellings were "
+        "refused or misread before.",
         "pr": 450,
     },
 ]
