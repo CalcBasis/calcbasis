@@ -592,7 +592,9 @@ LOADS = {
         "group": "wind-eurocode",
         "slug": "l-3212-en-flag-force",
         "featured_case": "L-3212-V1",
-        "guidance": ("Use this for the force that a flag or banner puts on its pole, including the effect of fluttering for free flags."),
+        "guidance": (
+            "Use this for the force that a flag or banner puts on its pole, including the effect of fluttering for free flags."
+        ),
         "formulas_latex": [
             r"A_{ref} = h l, \quad 0.5\, h l\ \text{(tapered)}",
             r"c_f = 1.8\ \text{(fixed)}",
