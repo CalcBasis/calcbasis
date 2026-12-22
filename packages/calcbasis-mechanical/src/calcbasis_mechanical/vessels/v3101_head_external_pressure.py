@@ -96,7 +96,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Formed heads under external pressure (ASME VIII-1 UG-33)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Allowable external pressure of a hemispherical, ellipsoidal or torispherical head by the ASME "
             "VIII-1 rule: the equivalent spherical radius (K_o·D_o for ellipsoidal heads), factor A, and the "

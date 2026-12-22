@@ -1052,7 +1052,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2012`](#mechanicalv-2012) | Pipe as shell or nozzle neck: nominal wall with mill under-tolerance | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-2013`](#mechanicalv-2013) | Taper length at a butt joint between unequal thicknesses | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2014`](#mechanicalv-2014) | Edge bending and discontinuity stress at a shell junction | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-2015`](#mechanicalv-2015) | Radial growth and volume increase of a shell under pressure | `open` | available | 1.0.0 | 5 |
+| [`mechanical/V-2015`](#mechanicalv-2015) | Radial growth and volume increase of a shell under pressure | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-2016`](#mechanicalv-2016) | Thermal stress from a temperature difference through the wall | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-2101`](#mechanicalv-2101) | Ellipsoidal head thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-2102`](#mechanicalv-2102) | Torispherical head thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 5 |
@@ -1089,20 +1089,20 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2607`](#mechanicalv-2607) | Double-cone seal: ring, bolt loads and cover section (GB/T 150.3 annex C) | `cloud` | hosted | — | — |
 | [`mechanical/V-2607-casale`](#mechanicalv-2607-casale) | Casale seal: loads and strength of its parts (GB/T 150.3 annex C) | `cloud` | hosted | — | — |
 | [`mechanical/V-2607-wood`](#mechanicalv-2607-wood) | Wood seal: loads and strength of its parts (GB/T 150.3 annex C) | `cloud` | hosted | — | — |
-| [`mechanical/V-3001`](#mechanicalv-3001) | Design length for external pressure | `open` | available | 1.0.0 | 6 |
-| [`mechanical/V-3003`](#mechanicalv-3003) | Spherical shell under external pressure (ASME VIII-1 UG-28(d)) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-3001`](#mechanicalv-3001) | Design length for external pressure | `open` | available | 1.1.0 | 7 |
+| [`mechanical/V-3003`](#mechanicalv-3003) | Spherical shell under external pressure (ASME VIII-1 UG-28(d)) | `open` | available | 1.1.0 | 7 |
 | [`mechanical/V-3009`](#mechanicalv-3009) | Cylinder under external pressure with A and B looked up (GB/T 150.3) | `cloud` | hosted | — | — |
-| [`mechanical/V-3010`](#mechanicalv-3010) | Spherical shell under external pressure (GB/T 150.3) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/V-3010`](#mechanicalv-3010) | Spherical shell under external pressure (GB/T 150.3) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-3013`](#mechanicalv-3013) | Elastic buckling of short and long cylinders under external pressure | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-3014`](#mechanicalv-3014) | Vacuum design condition of a vessel | `open` | available | 1.0.0 | 6 |
-| [`mechanical/V-3101`](#mechanicalv-3101) | Formed heads under external pressure (ASME VIII-1 UG-33) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-3105`](#mechanicalv-3105) | Formed heads under external pressure (GB/T 150.3) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/V-3101`](#mechanicalv-3101) | Formed heads under external pressure (ASME VIII-1 UG-33) | `open` | available | 1.1.0 | 8 |
+| [`mechanical/V-3105`](#mechanicalv-3105) | Formed heads under external pressure (GB/T 150.3) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/V-3106`](#mechanicalv-3106) | Conical shell under external pressure (GB/T 150.3) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-3201`](#mechanicalv-3201) | Stiffening ring section properties with the effective width of shell | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-3206`](#mechanicalv-3206) | Stiffening ring for external pressure (GB/T 150.3) | `cloud` | hosted | — | — |
-| [`mechanical/V-3301`](#mechanicalv-3301) | Allowable axial compressive stress of a cylinder (ASME VIII-1 UG-23(b)) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/V-3301`](#mechanicalv-3301) | Allowable axial compressive stress of a cylinder (ASME VIII-1 UG-23(b)) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-3304`](#mechanicalv-3304) | Allowable axial compressive stress of a cylinder (GB/T 150.1) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/V-3305`](#mechanicalv-3305) | Axial buckling of a thin cylinder: classical stress and knockdown factor | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-3305`](#mechanicalv-3305) | Axial buckling of a thin cylinder: classical stress and knockdown factor | `open` | available | 1.1.0 | 7 |
 | [`mechanical/V-4001`](#mechanicalv-4001) | Openings exempt from reinforcement calculation (UG-36(c)(3), GB/T 150.3) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/V-4002`](#mechanicalv-4002) | Nozzle reinforcement by area replacement (ASME VIII-1 UG-37) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-4004`](#mechanicalv-4004) | Nozzle reinforcement under external pressure (ASME VIII-1 UG-37(d)) | `open` | available | 1.0.0 | 4 |
@@ -1142,7 +1142,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-6604`](#mechanicalv-6604) | Transport loads on a horizontal vessel on two saddles | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-7012`](#mechanicalv-7012) | Rainflow cycle counting, equivalent stress range and cumulative damage | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-7013`](#mechanicalv-7013) | Thermal stress ratchet limit (Bree diagram) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-7014`](#mechanicalv-7014) | Stress magnification from weld misalignment (offset and peaking) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-7014`](#mechanicalv-7014) | Stress magnification from weld misalignment (offset and peaking) | `open` | available | 1.1.0 | 7 |
 | [`mechanical/V-7015`](#mechanicalv-7015) | Thermal shock stress from a sudden temperature change | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-7018`](#mechanicalv-7018) | Larson-Miller parameter and equivalent rupture time | `open` | available | 1.0.0 | 4 |
 | [`mechanical/V-7101`](#mechanicalv-7101) | Stress category limits in elastic analysis (ASME VIII-2 Part 5) | `open` | available | 1.0.0 | 7 |
@@ -1170,7 +1170,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-8309`](#mechanicalv-8309) | Floating head cover: spherical cap head and floating flange (GB/T 151) | `cloud` | hosted | — | — |
 | [`mechanical/V-8310`](#mechanicalv-8310) | Hook ring of a floating head (GB/T 151) | `cloud` | hosted | — | — |
 | [`mechanical/V-8312`](#mechanicalv-8312) | Heat exchanger tube wall for internal and external pressure (ASME VIII-1) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-8313`](#mechanicalv-8313) | U-bend tube wall thickness before bending (TEMA) | `open` | available | 1.0.1 | 5 |
+| [`mechanical/V-8313`](#mechanicalv-8313) | U-bend tube wall thickness before bending (TEMA) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-8314`](#mechanicalv-8314) | Heat exchanger tube characteristics (bore, areas, surface, mass, moment of inertia) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-8315`](#mechanicalv-8315) | Tube joint pull-out load of U-tube exchangers (GB/T 151) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/V-8316`](#mechanicalv-8316) | Mean metal temperatures of shell and tubes | `open` | available | 1.0.0 | 6 |
@@ -1215,7 +1215,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-9208`](#mechanicalv-9208) | Bell-Delaware shell-side pressure drop | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-9211`](#mechanicalv-9211) | Exchanger nozzle pressure drop and ρv² | `open` | available | 1.0.1 | 5 |
 | [`mechanical/V-9301`](#mechanicalv-9301) | Film condensation (Nusselt): vertical surfaces and horizontal tubes | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-9302`](#mechanicalv-9302) | Condensation inside tubes (Shah, Akers, Boyko-Kruzhilin) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/V-9302`](#mechanicalv-9302) | Condensation inside tubes (Shah, Akers, Boyko-Kruzhilin) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/V-9304`](#mechanicalv-9304) | Nucleate pool boiling coefficient (Rohsenow, Mostinski, Cooper) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/V-9305`](#mechanicalv-9305) | Critical heat flux of pool boiling: plate, tube and tube bundle | `open` | available | 1.0.0 | 9 |
 | [`mechanical/V-9306`](#mechanicalv-9306) | Flow boiling inside tubes (Chen) | `open` | available | 1.0.0 | 6 |
@@ -66628,7 +66628,7 @@ Related: `mechanical/V-2001`, `mechanical/V-2002`, `mechanical/V-2103`, `mechani
 
 **Radial growth and volume increase of a shell under pressure**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Elastic radial growth, strain and increase of contained volume of a thin cylindrical or spherical shell under internal pressure, for clearances, strain-gauge checks and the extra liquid a vessel takes during a pressure test.
 
@@ -66678,12 +66678,13 @@ When to use: Use this to find how much a shell grows under pressure: for clearan
 
 - Elastic strains of thin pressure shells from the membrane stresses and Hooke's law (strength of materials). Status: public_domain. Closed cylinder: hoop strain P·R·(1 − ν/2)/(E·t), axial strain P·R·(1 − 2·ν)/(2·E·t). Sphere: strain P·R·(1 − ν)/(2·E·t) in every direction. The radial growth is the hoop strain times the radius and the volume strain is twice the hoop strain plus the axial strain (three times the strain for a sphere). The two radial growths were checked on 2026-12-17 against equations 4 and 7 of the MIT OpenCourseWare notes 22.314J, Structural design notes topic C, appendix 1, which carry an extra term ν·t/R for the radial stress that thin-shell theory drops. <https://ocw.mit.edu/courses/22-314j-structural-mechanics-in-nuclear-power-technology-fall-2006/>
 
-**Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/V-2015.yaml`](validation/mechanical/V-2015.yaml).
+**Verification**: 6 cases (2 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/V-2015.yaml`](validation/mechanical/V-2015.yaml).
 
 Related: `mechanical/P-231`, `mechanical/V-2001`, `mechanical/V-2014`, `mechanical/V-1301`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#216](https://github.com/CalcBasis/calcbasis/pull/216))
 
 ## mechanical/V-2016
@@ -67213,7 +67214,7 @@ When to use: Use this to size a cone or reducer of a GB/T 150 vessel for interna
 **Formulas**
 
 - `δ_c = p_c·D_iL / (2·[σ]^t·φ − p_c) / cos α`
-- `δ_r = Q·δ, with δ = p_c·D_i / (2·[σ]^t·φ − p_c) of the cylinder at that end`
+- `δ_r = max(Q·δ, δ_c, 0.0015·D_i), with δ = p_c·D_i / (2·[σ]^t·φ − p_c) of the cylinder at that end`
 - `knuckle: δ_r = max[ K·p_c·D_iL / (2·[σ]^t·φ − 0.5·p_c), f·p_c·D_iL / ([σ]^t·φ − 0.5·p_c) ]`
 - `f = [1 − 2·(r/D_iL)·(1 − cos α)] / (2·cos α), K = f·[3 + √(f·D_iL/r)] / 4`
 - `L_1 = √(2·D_i·δ_r / cos α), L = √(2·D_i·δ_r); with a small-end knuckle without the factor 2`
@@ -67865,10 +67866,10 @@ When to use: Use this for a flat wall held by stays or staybolts, such as a stay
 | Name | Unit | Description |
 | --- | --- | --- |
 | `required_thickness` | mm | Required plate thickness, before corrosion allowance. |
-| `allowable_pressure` | MPa | Pressure the chosen plate allows at this pitch. |
+| `allowable_pressure` | MPa | Pressure the chosen plate allows at this pitch, with C for the chosen thickness (for welded stays 2.2 above 11 mm, so it can differ from the C of the required thickness). |
 | `maximum_pitch` | mm | Largest pitch for the chosen plate at the design pressure. |
 | `thickness_ratio` | — | Chosen thickness over the required one. |
-| `stay_factor` | — | Factor C used for the required thickness. |
+| `stay_factor` | — | Factor C used for the required thickness; the chosen plate uses C for its own thickness. |
 
 **Formulas**
 
@@ -68279,7 +68280,7 @@ When to use: Use this for a jacketed vessel whose inner shell and jacket run at 
 
 | Name | Unit | Description |
 | --- | --- | --- |
-| `axial_force` | kN | Axial force in each cylinder (equal and opposite). |
+| `axial_force` | kN | Size of the axial force in each cylinder (equal and opposite; the signs are in the two stresses). |
 | `shell_stress` | MPa | Axial stress in the inner shell (negative is compression). |
 | `jacket_stress` | MPa | Axial stress in the jacket (negative is compression). |
 | `free_expansion_difference` | mm | Inner shell minus jacket free expansion. |
@@ -68288,7 +68289,7 @@ When to use: Use this for a jacketed vessel whose inner shell and jacket run at 
 **Formulas**
 
 - `F = (α_i·(T_i − T_0) − α_o·(T_o − T_0))/(1/(E_i·A_i) + 1/(E_o·A_o))`
-- `σ_i = −F/A_i, σ_o = F/A_o, A = π·(D − t)·t`
+- `σ_i = −F/A_i, σ_o = F/A_o, A = π·(D − t)·t; F > 0 compresses the inner shell, the output is |F|`
 - `Δ_f = (α_i·(T_i − T_0) − α_o·(T_o − T_0))·L`
 
 **Assumptions**
@@ -68448,7 +68449,7 @@ Related: `mechanical/V-2607`
 
 **Design length for external pressure**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Unsupported length L of a cylinder for the external pressure charts: the straight length between two lines of support plus one third of the depth of each head at its ends, with L/D_o and D_o/t for entering the charts.
 
@@ -68492,19 +68493,20 @@ When to use: Use this before an external pressure or vacuum check of a cylinder:
 
 - ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-28(b): design length L of a cylinder under external pressure (the same convention in GB/T 150.3 and EN 13445-3). Status: method_cited. The unsupported length runs between lines of support: a stiffening ring, a jacket closure, a cone-to-cylinder junction that qualifies as a line of support, or a head. A formed head does not support the shell at its tangent line but one third of its depth further on, so each head adds a third of its depth to the length. The rule is restated from memory; the code texts were not read. Whether a cone junction or a ring qualifies as a line of support is a separate code check.
 
-**Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/V-3001.yaml`](validation/mechanical/V-3001.yaml).
+**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-3001.yaml`](validation/mechanical/V-3001.yaml).
 
 Related: `mechanical/V-3013`, `mechanical/V-3201`, `mechanical/V-3014`, `mechanical/V-1011`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than half the outside diameter is refused (invalid_value): no such cylinder exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3003
 
 **Spherical shell under external pressure (ASME VIII-1 UG-28(d))**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Factor A and the allowable external pressure of a spherical shell or hemispherical head by the ASME VIII-1 rule, from the chart factor B or, in the elastic range, from 0.0625·E/(R_o/t)², with the classical buckling pressure for comparison.
 
@@ -68552,12 +68554,13 @@ When to use: Use this for a sphere or hemispherical head under vacuum or externa
 - ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-28(d): spherical shells under external pressure. Status: method_cited. The rule: factor A = 0.125/(R_o/t); with A enter the external pressure chart of the material (Section II, Part D) for factor B; the allowable pressure is P_a = B/(R_o/t). Where A falls to the left of the material line (elastic range) P_a = 0.0625·E/(R_o/t)², which is the same thing with B = A·E/2. The code text was not read; the rule is restated from memory. A published sample calculation by Pressure Vessel Engineering (external pressure calculations, 2011) uses A = 0.125/(R_o/t) and P_a = B/(R_o/t) for heads and is reproduced in the verification cases. The material chart is not included here: B is an input, and without it the elastic formula is used and a note says so.
 - Classical buckling pressure of a complete sphere (Zoelly 1915; Timoshenko and Gere, Theory of Elastic Stability). Status: public_domain_theory. p_cr = 2·E·(t/R)²/√(3·(1 − ν²)), about 1.21·E·(t/R)² for steel. Real shells buckle far below it; the code's elastic rule is about 1/19 of it. Given for comparison only; formula from memory.
 
-**Verification**: 6 cases (1 boundary, 3 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/V-3003.yaml`](validation/mechanical/V-3003.yaml).
+**Verification**: 7 cases (1 boundary, 3 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/V-3003.yaml`](validation/mechanical/V-3003.yaml).
 
 Related: `mechanical/V-3101`, `mechanical/V-3013`, `mechanical/V-3014`, `mechanical/V-2003`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3009
@@ -68580,7 +68583,7 @@ Related: `mechanical/V-3206`, `mechanical/V-3013`, `mechanical/V-3001`, `mechani
 
 **Spherical shell under external pressure (GB/T 150.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Factor A and the allowable external pressure of a spherical shell by GB/T 150.3-2024 clause 6.4, from the chart factor B or, to the left of the material line, from B = 2·A·E/3, with the check against the calculation pressure.
 
@@ -68624,12 +68627,13 @@ When to use: Use this to check a spherical shell of a GB/T 150 vessel under vacu
 
 - GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 6.4 (spherical shells under external pressure) with formula (6-1) of clause 6.3.2.2. Status: method_cited. Read on 2026-12-17 in the 2024 edition and restated here in our own words. Factor A = 0.125/(R_o/δ_e), formula (6-5); factor B is read at A from the chart of the material (figures 6-3 to 6-14, chosen by table 6-1), taking the right-hand end of the temperature line where A lies beyond it and B = 2·A·E^t/3, formula (6-1), where A lies to the left of the line; the allowable pressure is [p] = B/(R_o/δ_e), formula (6-6), and must be at least p_c. The charts and their tables of values are not reproduced: B is an input, and without it formula (6-1) is used and a note says so. The 2011 edition (clause 4.4) was not read, so differences between the editions are not known.
 
-**Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/V-3010.yaml`](validation/mechanical/V-3010.yaml).
+**Verification**: 6 cases (2 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/V-3010.yaml`](validation/mechanical/V-3010.yaml).
 
 Related: `mechanical/V-3105`, `mechanical/V-3003`, `mechanical/V-2007`, `mechanical/V-3013`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-3013
@@ -68760,7 +68764,7 @@ Related: `mechanical/V-3013`, `mechanical/P-220`, `mechanical/P-122`, `mechanica
 
 **Formed heads under external pressure (ASME VIII-1 UG-33)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Allowable external pressure of a hemispherical, ellipsoidal or torispherical head by the ASME VIII-1 rule: the equivalent spherical radius (K_o·D_o for ellipsoidal heads), factor A, and the pressure from the chart factor B or the elastic formula.
 
@@ -68811,19 +68815,20 @@ When to use: Use this for a dished head with pressure on its convex side to ASME
 
 - ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-33: formed heads, pressure on convex side. Status: method_cited. A head under external pressure is treated as a sphere of an equivalent outside radius: half the outside diameter for a hemispherical head, K_o·D_o for an ellipsoidal head (K_o depends on D_o/(2·h_o); 0.90 for a 2:1 head) and the outside crown radius for a torispherical head; then A = 0.125/(R_o/t) and P_a = B/(R_o/t) as for a sphere. The code text was not read. The K_o values (0.50 at a ratio of 1.0 to 1.36 at 3.0) are restated from memory in our own tabulation; a published sample calculation by Pressure Vessel Engineering (2011) shows K_o = 0.895 for a head just under 2:1 and R_o = L + t for a torispherical head, both of which this calculation reproduces. The code also requires ellipsoidal and torispherical heads to be checked as for internal pressure at 1.67 times the external pressure; that check is made with V-2101 or V-2102 and is stated in a note.
 
-**Verification**: 7 cases (1 boundary, 2 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/V-3101.yaml`](validation/mechanical/V-3101.yaml).
+**Verification**: 8 cases (1 boundary, 2 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/V-3101.yaml`](validation/mechanical/V-3101.yaml).
 
 Related: `mechanical/V-3003`, `mechanical/V-2101`, `mechanical/V-2102`, `mechanical/V-3014`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3105
 
 **Formed heads under external pressure (GB/T 150.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Allowable external pressure of an ellipsoidal, torispherical, spherical cap or hemispherical head with pressure on the convex side by GB/T 150.3-2024: the equivalent spherical radius, factor A and [p] from the chart factor B.
 
@@ -68873,12 +68878,13 @@ When to use: Use this to check an ellipsoidal, torispherical, spherical cap or h
 
 - GB/T 150.3-2024 Pressure vessels, Part 3: Design, clauses 7.3.3 (ellipsoidal heads), 7.4.3 (torispherical heads) and 7.5.2 (spherical cap heads) under pressure on the convex side. Status: method_cited. Read on 2026-12-17 in the 2024 edition and restated here in our own words. A head with pressure on its convex side is designed as a sphere under external pressure (clause 6.4, V-3010) with an equivalent outside radius: R_o = K_1·D_o for an ellipsoidal head, K_1 from table 7-2 by D_o/(2·h_o) with linear interpolation (0.9 for the standard head); the outside radius of the crown for a torispherical head and for a spherical cap. A hemispherical head is a sphere of its own radius. The nine values of K_1 are restated in our own tabulation. The 2011 edition was not read.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-3105.yaml`](validation/mechanical/V-3105.yaml).
+**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/V-3105.yaml`](validation/mechanical/V-3105.yaml).
 
 Related: `mechanical/V-3010`, `mechanical/V-3101`, `mechanical/V-2108`, `mechanical/V-2109`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-3106
@@ -69036,7 +69042,7 @@ Related: `mechanical/V-3009`, `mechanical/V-3201`, `mechanical/V-3013`
 
 **Allowable axial compressive stress of a cylinder (ASME VIII-1 UG-23(b))**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Maximum allowable longitudinal compressive stress of a cylindrical shell or skirt: the smaller of the allowable tensile stress and factor B at A = 0.125/(R_o/t), with the elastic value 0.0625·E·t/R_o when no chart reading is given.
 
@@ -69083,12 +69089,13 @@ When to use: Use this to get the allowable compressive stress for a shell or ski
 
 - ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-23(b): maximum allowable longitudinal compressive stress. Status: method_cited. The allowable longitudinal compressive stress of a cylinder is the smaller of the allowable tensile stress S and factor B, found with A = 0.125/(R_o/t) from the external pressure chart of the material; in the elastic range B = A·E/2 = 0.0625·E·t/R_o. The code text was not read; the rule is restated from memory. The classical buckling stress of a perfect cylinder in axial compression, 0.605·E·t/R for ν = 0.3, is about ten times the elastic B. The material chart is not included: B is an input, and without it the elastic value is used and a note says so.
 
-**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/V-3301.yaml`](validation/mechanical/V-3301.yaml).
+**Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/V-3301.yaml`](validation/mechanical/V-3301.yaml).
 
 Related: `mechanical/V-3305`, `mechanical/V-6101`, `mechanical/V-2011`, `mechanical/V-3003`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such cylinder exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3304
@@ -69158,7 +69165,7 @@ Related: `mechanical/V-3301`, `mechanical/V-3305`, `mechanical/V-6101`
 
 **Axial buckling of a thin cylinder: classical stress and knockdown factor**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Classical elastic buckling stress of a thin unstiffened cylinder under axial compression or bending, the NASA SP-8007 lower-bound knockdown factor for imperfections, and the resulting buckling stress, axial force or bending moment, without a safety factor.
 
@@ -69213,12 +69220,13 @@ When to use: Use this to see how close a thin cylinder is to buckling under axia
 - Classical buckling stress of a thin circular cylinder under axial compression (Lorenz 1908, Timoshenko 1910, Southwell 1914; Timoshenko and Gere, Theory of Elastic Stability, chapter 11). Status: public_domain. σ_cl = E·t/(r·√(3·(1 − ν²))), about 0.605·E·t/r for ν = 0.3, for a perfect, moderately long, simply supported elastic cylinder. Real cylinders buckle far below it because of shape imperfections.
 - NASA SP-8007, Buckling of Thin-Walled Circular Cylinders (1965, revised 1968; revision 2 of 2020 as NASA/SP-8007-2020/REV 2), section 4.1. Status: public_domain. Lower-bound correlation (knockdown) factor for unstiffened isotropic cylinders: γ = 1 − 0.901·(1 − e^(−φ)) in axial compression with φ = (1/16)·√(r/t), for r/t below 1500, to be used with caution for L/r above 5; the classical stress is multiplied by γ. These statements were read on 2026-12-17 in the 2020 revision on the NASA Technical Reports Server (equations 7 to 10). The bending factor γ = 1 − 0.731·(1 − e^(−φ)), with the same φ, was first written from memory and checked on 2026-12-22 in the 1968 revision (section 4.2.2, equations 9 and 10, page 7), which also cautions against r/t above 1500. The short-cylinder buckling coefficient (curvature parameter γ·Z below 2.85) is not implemented.
 
-**Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/V-3305.yaml`](validation/mechanical/V-3305.yaml).
+**Verification**: 7 cases (2 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/V-3305.yaml`](validation/mechanical/V-3305.yaml).
 
 Related: `mechanical/V-3013`, `mechanical/V-6101`, `mechanical/P-220`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
 
 ## mechanical/V-4001
@@ -71313,7 +71321,7 @@ Related: `mechanical/V-2016`, `mechanical/V-7015`, `mechanical/V-7103`
 
 **Stress magnification from weld misalignment (offset and peaking)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Stress magnification factor at a butt weld from offset of the plate mid-planes and from angular misalignment (peaking), including the straightening effect of the membrane stress, for fatigue and fitness-for-service assessments.
 
@@ -71363,12 +71371,13 @@ When to use: Use this when a butt weld has offset or peaking and you need its ef
 
 - Secondary bending at misaligned butt joints (beam theory; formulas as used in BS 7910 Annex D, PD 5500 Annex C and EN 13445-3 clause 18). Status: public_domain_theory. An offset e between the mid-planes of two plates of equal thickness t makes the membrane force eccentric: with the joint free to rotate the bending stress is 3·e/t times the membrane stress, so K_m = 1 + 3·e/t. Angular misalignment of height y at the joint (y = l·α/2 for an angle α over a half span l) gives K_m = 1 + 3·(y/t)·tanh(β/2)/(β/2) with fixed ends and 1 + 6·(y/t)·tanh(β)/β with pinned ends, β = (2·l/t)·√(3·σ_m/E) accounting for the straightening under tension. The two bending terms add. The offset term follows from statics; the angular expressions are restated from memory of BS 7910 and none of the three documents was read. Their own detailed rules (different thicknesses, cylinders, ovality) are not reproduced.
 
-**Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/V-7014.yaml`](validation/mechanical/V-7014.yaml).
+**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-7014.yaml`](validation/mechanical/V-7014.yaml).
 
 Related: `mechanical/V-7012`, `mechanical/V-2013`, `mechanical/V-7101`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · An offset not less than the plate thickness is refused (out_of_scope): the plates no longer overlap and the bending model does not apply. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#232](https://github.com/CalcBasis/calcbasis/pull/232))
 
 ## mechanical/V-7015
@@ -72553,7 +72562,7 @@ Related: `mechanical/V-8313`, `mechanical/V-8314`, `mechanical/V-2002`, `mechani
 
 **U-bend tube wall thickness before bending (TEMA)**
 
-Tier `open` · version 1.0.1 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Minimum tube wall before bending a U-tube so that the thinned outer side of the bend still has the wall a straight tube needs, by the TEMA rule t0 = t1·(1 + do/4R), with a check of a chosen gauge.
 
@@ -72596,12 +72605,13 @@ When to use: Use this when choosing the tube gauge for the inner rows of a U-tub
 
 - Standards of the Tubular Exchanger Manufacturers Association, section 5, U-bend requirements (RCB-2.31 in the editions that number it so). Status: method_cited. t_0 = t_1·(1 + d_o/(4·R)): t_0 the wall before bending, t_1 the minimum wall a straight tube needs by the pressure code, d_o the tube outside diameter and R the mean bend radius. The TEMA standard was not read. The formula and the definitions of its four symbols were read on a tube maker's public data page for U-bent exchanger tubes (Zhejiang Guanyu, tubingchina.com), and the same expression is quoted from vessel software output in an Eng-Tips thread. The same page states that thinning in the bend should not exceed a nominal 17 % of the original wall for materials that do not work-harden much, and flattening 10 % of the outside diameter. On 2026-12-17 the formula was also checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), which gives the minimum thickness before bending as the straight-tube thickness times (1 + d/(4R)); it agrees.
 
-**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/V-8313.yaml`](validation/mechanical/V-8313.yaml).
+**Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/V-8313.yaml`](validation/mechanical/V-8313.yaml).
 
 Related: `mechanical/V-8312`, `mechanical/V-8314`, `mechanical/V-8112`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A bend mean radius not more than half the tube outside diameter is refused (invalid_value): the inside of the bend would have zero or negative radius. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - 2026-12-17 · 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 
@@ -73998,7 +74008,7 @@ When to use: Use this when you need a fouling resistance for the overall heat tr
 
 **Methods and sources**
 
-- Coulson and Richardson's Chemical Engineering, Volume 6 (Sinnott), chapter 12, table of typical fouling factors (coefficients). Status: method_cited. Typical fouling coefficients in W/(m²·K) for nineteen fluids, restated in this project's own table. The book was not read: the values were taken from the reproduction of the table in a public NPTEL course (Process Design of Heat Exchangers, module 1, lecture 2), which gives both the coefficient and the resistance; the two columns were checked against each other as reciprocals, and the one entry that does not match (oil-free steam, printed as 0.0025) is taken from the coefficient, 1/4000 = 0.00025 m²·K/W. These are typical ranges, not the TEMA RGP-T-2.4 table, which was not found in a readable public source.
+- Coulson and Richardson's Chemical Engineering, Volume 6 (Sinnott), chapter 12, table of typical fouling factors (coefficients). Status: method_cited. Typical fouling coefficients in W/(m²·K) for nineteen fluids, restated in this project's own table. The book was not read: the values were taken from the reproduction of the table in a public NPTEL course (Process Design of Heat Exchangers, module 1, lecture 2), which gives both the coefficient and the resistance; the two columns were checked against each other as reciprocals, and the one entry that does not match (oil-free steam, printed as 0.0025) is taken from the coefficient, 1/4000 = 0.00025 m²·K/W. The printed resistance column is rounded (0.0003 for 3000 W/(m²·K), 0.0001 for 12 000); here the resistance is the exact reciprocal of the coefficient. These are typical ranges, not the TEMA RGP-T-2.4 table, which was not found in a readable public source.
 
 **Verification**: 6 cases (1 boundary, 1 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/V-9009.yaml`](validation/mechanical/V-9009.yaml).
 
@@ -74663,7 +74673,7 @@ When to use: Use this for the film coefficient inside the tubes of a shell-and-t
 - `Re = G·d_i/μ, G = ṁ·N_p/(N_t·π·d_i²/4), Pr = c_p·μ/k`
 - `Nu = (f/8)·(Re − 1000)·Pr/[1 + 12.7·√(f/8)·(Pr^(2/3) − 1)]·[1 + (d_i/L)^(2/3)]·φ, f = (0.790·ln Re − 1.64)^(−2)   (Re ≥ 2300)`
 - `Nu = [3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3))]·φ, Gz = Re·Pr·d_i/L   (Re < 2300)`
-- `φ = (μ/μ_w)^0.14`
+- `φ = (μ/μ_w)^0.14; without L the entry factor [1 + (d_i/L)^(2/3)] is 1`
 - `h_i = Nu·k/d_i, h_io = h_i·d_i/d_o`
 
 **Assumptions**
@@ -75387,7 +75397,7 @@ Related: `mechanical/V-9012`, `mechanical/V-9008`, `mechanical/V-9001`, `mechani
 
 **Condensation inside tubes (Shah, Akers, Boyko-Kruzhilin)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Local heat transfer coefficient of a pure vapour condensing inside a tube at a given vapour quality, by the Shah, Akers-Deans-Crosser or Boyko-Kruzhilin correlation, from the mass flow per tube and the liquid properties.
 
@@ -75400,7 +75410,7 @@ When to use: Use this for vapour condensing inside tubes, as in air-cooled conde
 | `method` | — | yes | one of: `shah`, `akers`, `boyko_kruzhilin` | shah (reduced pressure), akers (equivalent liquid flow) or boyko_kruzhilin (homogeneous density). No default: compare two, they can differ by 50 %. |
 | `mass_flow` | kg/s | yes | > 0 | Total mass flow (vapour plus liquid) in one tube. |
 | `tube_inside_diameter` | mm | yes | > 0 | Inside diameter of the tube. |
-| `vapour_quality` | — | yes | ≥ 0, ≤ 1 | Mass fraction of vapour at the point considered. For a mean over a total condenser use several qualities and average, or 0.5 as a first estimate. |
+| `vapour_quality` | — | yes | ≥ 0, ≤ 1 | Mass fraction of vapour at the point considered. For a mean over a total condenser use several qualities and average, or 0.5 as a first estimate. Below 1: at 1 there is no condensate. |
 | `liquid_viscosity` | mPa*s | yes | > 0 | Dynamic viscosity of the condensate. |
 | `liquid_conductivity` | W/(m*K) | yes | > 0 | Thermal conductivity of the condensate. |
 | `liquid_specific_heat` | J/(kg*K) | yes | > 0 | Specific heat of the condensate. |
@@ -75445,12 +75455,13 @@ When to use: Use this for vapour condensing inside tubes, as in air-cooled conde
 - Akers, W. W., Deans, H. A., and Crosser, O. K., Condensing heat transfer within horizontal tubes, Chemical Engineering Progress Symposium Series 55(29) (1959), 171-176. Status: method_cited. An equivalent liquid mass velocity G_e = G·[(1 − x) + x·√(ρ_l/ρ_v)] and Nu = 0.0265·Re_e^0.8·Pr_l^(1/3) for Re_e above 50 000, 5.03·Re_e^(1/3)·Pr_l^(1/3) below. The paper was not read; as coded in ht, whose example (7117.24 W/(m²·K)) is reproduced as a verification case.
 - Boyko, L. D., and Kruzhilin, G. N., Heat transfer and hydraulic resistance during condensation of steam in a horizontal tube and in a bundle of tubes, International Journal of Heat and Mass Transfer 10 (1967), 361-373. Status: method_cited. h = 0.021·(k_l/D)·Re_lo^0.8·Pr_l^0.43·√(1 + x·(ρ_l/ρ_v − 1)). The paper was not read; as coded in ht, whose example (10 598.66 W/(m²·K), attributed there to Kakaç, Boilers, Evaporators and Condensers, page 589) is reproduced as a verification case.
 
-**Verification**: 7 cases (2 boundary, 3 published, 2 reject), in [`validation/mechanical/V-9302.yaml`](validation/mechanical/V-9302.yaml).
+**Verification**: 8 cases (2 boundary, 3 published, 3 reject), in [`validation/mechanical/V-9302.yaml`](validation/mechanical/V-9302.yaml).
 
 Related: `mechanical/V-9301`, `mechanical/V-9102`, `mechanical/V-9008`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A vapour quality of 1 is refused (out_of_scope): there is no condensate, and Shah's correlation gave a heat transfer coefficient of zero. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 
 ## mechanical/V-9304
@@ -76650,7 +76661,8 @@ When to use: Use this for the annulus stream of a double-pipe or hairpin exchang
 
 - `A_a = π·(D_2² − D_1²)/4, G = ṁ/(n·A_a), v = G/ρ`
 - `D_e = (D_2² − D_1²)/D_1 (heated perimeter) or D_2 − D_1 (hydraulic); D_h = D_2 − D_1`
-- `Re = G·D_e/μ; Nu by Gnielinski (Re ≥ 2300) or Hausen, with (μ/μ_w)^0.14; h_o = Nu·k/D_e`
+- `Re = G·D_e/μ; Re ≥ 2300: Nu = Gnielinski with the smooth-tube f = (0.790·ln Re − 1.64)^(−2), times [1 + (D_e/L)^(2/3)]·(μ/μ_w)^0.14, L = one leg`
+- `Re < 2300: Nu = [3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3))]·(μ/μ_w)^0.14, Gz = Re·Pr·D_e/L; h_o = Nu·k/D_e`
 - `ΔP_f = f·(2·L·N_h/n)/D_h·ρ·v²/2·(μ/μ_w)^(−m), f = f(G·D_h/μ, ε/D_h), m = 0.14 (0.25 laminar)`
 - `ΔP_r = K_r·(N_h/n)·ρ·v²/2, ΔP = ΔP_f + ΔP_r`
 

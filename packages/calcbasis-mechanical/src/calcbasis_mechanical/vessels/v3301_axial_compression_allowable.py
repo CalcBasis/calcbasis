@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 from .v3003_sphere_external_pressure import E_MOD, FACTOR_B, THICKNESS
 
@@ -22,7 +22,15 @@ UG23B = Source(
 
 
 def _formula(v, ctx):
-    ratio = v["outside_radius"] / v["thickness"]
+    radius, t = v["outside_radius"], v["thickness"]
+    if t >= radius:
+        raise CalcError(
+            "invalid_value",
+            f"The thickness ({t:g} mm) is not less than the outside radius ({radius:g} mm): no such cylinder "
+            "exists. No result is returned.",
+            hint="Check the units, and whether a diameter was given as the radius.",
+        )
+    ratio = radius / t
     factor_a = 0.125 / ratio
     elastic = factor_a * v["elastic_modulus"] / 2.0
     factor_b = v["factor_b"]
@@ -62,7 +70,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Allowable axial compressive stress of a cylinder (ASME VIII-1 UG-23(b))",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Maximum allowable longitudinal compressive stress of a cylindrical shell or skirt: the smaller of "
             "the allowable tensile stress and factor B at A = 0.125/(R_o/t), with the elastic value "

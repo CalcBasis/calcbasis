@@ -38,6 +38,13 @@ def _formula(v, ctx):
     length = v["straight_length"] + add_1 + add_2
     out = {"design_length": length, "head_allowance": add_1 + add_2}
     d_o, t = v["outside_diameter"], v["thickness"]
+    if d_o is not None and t is not None and 2.0 * t >= d_o:
+        raise CalcError(
+            "invalid_value",
+            f"The thickness ({t:g} mm) is not less than half the outside diameter ({d_o:g} mm): no such cylinder "
+            "exists. No result is returned.",
+            hint="Check the units of the diameter and the thickness.",
+        )
     if d_o is not None:
         out["length_diameter_ratio"] = length / d_o
         if length / d_o > 50.0:
@@ -68,7 +75,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Design length for external pressure",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Unsupported length L of a cylinder for the external pressure charts: the straight length between "
             "two lines of support plus one third of the depth of each head at its ends, with L/D_o and D_o/t "
