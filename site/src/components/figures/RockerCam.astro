@@ -1,0 +1,24 @@
+---
+/** Disc cam with a roller on a swinging arm. Slots: l, a, psi, Db, Dr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { camPath, follower } from "../../lib/cam-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 150, cy = 178, px = 352, R = 58, rr = 17, arm = 192; const reach = 102; const d = px - cx, q = (arm * arm + d * d - reach * reach) / (2 * arm * d), ang = Math.acos(q); const x = px - arm * Math.cos(ang), y = cy - arm * Math.sin(ang); const c = { cx: 0, cy: 0, base: R, roller: rr, lift: 48 }, turn = 62; const f = follower(c, turn); const lean = Math.atan2(x - cx, cy - y) / Math.PI * 180; const k = reach / Math.hypot(f.x, f.y);
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="Disc cam that swings an arm with a roller about a fixed pivot.">
+  <Defs />
+  <path d={camPath(c, turn)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" transform={`translate(${cx} ${cy}) rotate(${lean}) scale(${k})`} />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={R * k} stroke-dasharray="5 3" /><line x1={cx - 14} y1={cy} x2={px + 30} y2={cy} stroke-dasharray="12 4 2 4" /></g>
+  <circle cx={cx} cy={cy} r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1={x} y1={y} x2={px} y2={cy} stroke="#14232b" stroke-width="13" stroke-linecap="round" /><line x1={x} y1={y} x2={px} y2={cy} stroke="#dfe6e8" stroke-width="10" stroke-linecap="round" />
+  <path d={`M${px} ${cy} l-15 28 h30 z`} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x={px - 24} y={cy + 28} width="48" height="9" fill="url(#hatch)" /><circle cx={px} cy={cy} r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx={x} cy={y} r={rr * k} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx={x} cy={y} r="4" fill="#14232b" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={cy + 12} x2={cx} y2="266" /><line x1={px} y1={cy + 40} x2={px} y2="266" /><line x1={cx} y1="260" x2={px} y2="260" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${px - 82} ${cy} A82 82 0 0 1 ${px - 82 * Math.cos(ang)} ${cy - 82 * Math.sin(ang)}`} marker-end="url(#ah)" />
+    <line x1={x + 34 * Math.sin(ang)} y1={y - 34 * Math.cos(ang)} x2={px + 34 * Math.sin(ang)} y2={cy - 34 * Math.cos(ang)} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={x + 20 * Math.sin(ang)} y1={y - 20 * Math.cos(ang)} x2={x + 40 * Math.sin(ang)} y2={y - 40 * Math.cos(ang)} /><line x1={px + 8 * Math.sin(ang)} y1={cy - 8 * Math.cos(ang)} x2={px + 40 * Math.sin(ang)} y2={cy - 40 * Math.cos(ang)} />
+    <line x1={x + 12} y1={y + 12} x2={x - 12} y2={y - 12} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={x - 12} y1={y - 12} x2={x - 36} y2={y - 36} />
+    <path d={`M${cx + 30} ${cy - 8} A31 31 0 0 0 ${cx - 8} ${cy - 30}`} stroke-width="1.6" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.l} x={(x + px) / 2 + 40 * Math.sin(ang)} y={(y + cy) / 2 - 42 * Math.cos(ang)} /><Sym s={l.a} x={(cx + px) / 2 + 20} y="254" anchor="middle" /><Sym s={l.psi} x={px - 62} y={cy - 8} anchor="middle" /><Sym s={l.Dr} x={x - 40} y={y - 38} anchor="end" /></g>
+</svg>

@@ -1,0 +1,255 @@
+calculation: mechanical/M-7301
+cases:
+- id: M-7301-V1
+  title: Steel cylinder
+  kind: hand_calculation
+  source: V = π·50²·50 = 392 699 mm³, m = 3.08269 kg, J = m·0.05²/2 = 0.00385336 kg·m².
+  inputs:
+    diameter:
+      value: 100
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 392699.082
+        unit: mm**3
+        rel_tol: 1.0e-06
+      body_mass:
+        value: 3.08268779
+        unit: kg
+        rel_tol: 1.0e-06
+      inertia:
+        value: 0.00385335974
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+- id: M-7301-X1
+  title: Three aluminium tubes beside the axis
+  kind: cross_check
+  source: Tube integrated slice by slice along its axis; 150 mm away from the axis of rotation, across it.
+  inputs:
+    diameter:
+      value: 120
+      unit: mm
+    inner_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 200
+      unit: mm
+    density:
+      value: 2700
+      unit: kg/m**3
+    rotation_axis: across
+    axis_distance:
+      value: 150
+      unit: mm
+    count: 3
+    speed:
+      value: 600
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      body_mass:
+        value: 5.42867211
+        unit: kg
+        rel_tol: 1.0e-06
+      inertia_axial:
+        value: 0.0108573442
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia_transverse:
+        value: 0.0235242458
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia:
+        value: 0.437008104
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 0.862619422
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-7301-X2
+  title: Cone
+  kind: cross_check
+  source: Cone integrated slice by slice about its centre of mass.
+  inputs:
+    shape: cone
+    diameter:
+      value: 80
+      unit: mm
+    length:
+      value: 90
+      unit: mm
+    mass:
+      value: 2
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 150796.447
+        unit: mm**3
+        rel_tol: 1.0e-06
+      inertia_axial:
+        value: 0.00096
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia_transverse:
+        value: 0.0010875
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      radius_of_gyration:
+        value: 21.9089023
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7301-X3
+  title: Hollow sphere
+  kind: cross_check
+  source: Large sphere less small sphere, both integrated slice by slice.
+  inputs:
+    shape: sphere
+    diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 70
+      unit: mm
+    mass:
+      value: 1
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 344004.396
+        unit: mm**3
+        rel_tol: 1.0e-06
+      inertia:
+        value: 0.00126625571
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia_transverse:
+        value: 0.00126625571
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+- id: M-7301-X4
+  title: Ring of round section
+  kind: cross_check
+  source: Torus integrated in slices square to its axis.
+  inputs:
+    shape: torus
+    diameter:
+      value: 120
+      unit: mm
+    section_diameter:
+      value: 25
+      unit: mm
+    mass:
+      value: 3
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 185055.095
+        unit: mm**3
+        rel_tol: 1.0e-06
+      inertia_axial:
+        value: 0.0111515625
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia_transverse:
+        value: 0.00569296876
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+- id: M-7301-V2
+  title: Box about its edge
+  kind: hand_calculation
+  source: J = m·(B² + H²)/12 + m·e² with e at the corner gives m·(B² + H²)/3 = 6·(0.09 + 0.16)/3 = 0.5 kg·m².
+  inputs:
+    shape: box
+    width:
+      value: 300
+      unit: mm
+    height:
+      value: 400
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    mass:
+      value: 6
+      unit: kg
+    axis_distance:
+      value: 250
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 0.5
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      inertia_axial:
+        value: 0.125
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+- id: M-7301-B1
+  title: Thin tube
+  kind: boundary
+  source: 'A tube with almost no wall has its whole mass at the radius: J ≈ m·R² = 0.01 kg·m² for 1 kg at 100 mm.'
+  inputs:
+    diameter:
+      value: 200
+      unit: mm
+    inner_diameter:
+      value: 199.9999
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    mass:
+      value: 1
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 0.01
+        unit: kg*m**2
+        rel_tol: 1.0e-05
+- id: M-7301-R1
+  title: Box without its sizes
+  kind: reject
+  source: A box needs width, height and length.
+  inputs:
+    shape: box
+    diameter:
+      value: 100
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+  expect_error: missing_input
+- id: M-7301-R2
+  title: Hole in a cone
+  kind: reject
+  source: A hole is only taken into account in a cylinder or a sphere.
+  inputs:
+    shape: cone
+    diameter:
+      value: 100
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    inner_diameter:
+      value: 20
+      unit: mm
+  expect_error: conflicting_inputs

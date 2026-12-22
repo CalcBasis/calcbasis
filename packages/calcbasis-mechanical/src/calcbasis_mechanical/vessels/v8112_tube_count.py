@@ -22,10 +22,11 @@ POWER_LAW = Source(
     "Design (Coulson and Richardson's Chemical Engineering, volume 6), chapter 12, table of constants for "
     "triangular and square pitch of 1.25 d_o",
     license_status="method_cited",
-    note="An empirical fit to standard tube layouts that includes the lanes for the pass partitions. Six of "
-    "the ten pairs of constants (triangular 1, 2 and 4 passes; square 1, 2 and 6 passes) were confirmed on "
-    "2026-12-17 on public formula pages that restate the table (formuladen.com); the other four (triangular 6 "
-    "and 8 passes; square 4 and 8 passes) are restated from memory. For another pitch the count is scaled with "
+    note="An empirical fit to standard tube layouts that includes the lanes for the pass partitions. Six of the ten "
+    "pairs of constants (triangular 1, 2 and 4 passes; square 1, 2 and 6 passes) were confirmed on 2026-12-17 "
+    "on public formula pages that restate the table (formuladen.com); all ten, including the other four "
+    "(triangular 6 and 8 passes; square 4 and 8 passes), were confirmed on 2026-12-22 in table 1.5 of the "
+    "NPTEL course Process Design of Heat Exchanger (module 1). For another pitch the count is scaled with "
     "(1.25·d_o/P_t)², which is this tool's approximation, not part of the table. The book was not read.",
     url="https://www.formuladen.com/en/number-of-tubes-in-one-pass-square-pitch-given-bundle-diameter-formula/Formula-42895",
 )

@@ -1,0 +1,26 @@
+---
+/** Ratchet wheel with pawl. Slots: D, gamma, F, T, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = [186, 178], R = 104, z = 12, h = 20, g = Math.PI * 14 / 180, on = Math.PI / 2;
+const at = (rad: number, a: number) => [c[0] + rad * Math.cos(a), c[1] - rad * Math.sin(a)];
+// loaded flank: from the tip inwards, leaning back under the tooth by the flank angle
+const tip = (k: number) => at(R, on + k * 2 * Math.PI / z), foot = (k: number) => { const a = on + k * 2 * Math.PI / z, t = tip(k); return [t[0] - h * Math.cos(a - g), t[1] + h * Math.sin(a - g)]; };
+let path = ""; for (let k = 0; k < z; k++) { const f = foot(k), t = tip(k); path += `${k ? "L" : "M"}${f[0]} ${f[1]} L${t[0]} ${t[1]} `; }
+const T0 = tip(0), F0 = foot(0), P = [T0[0] + 168, T0[1] + 2];
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Ratchet wheel held by a pawl that pushes on the undercut flank of a tooth.">
+  <Defs />
+  <path d={path + "z"} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" /><circle cx={c[0]} cy={c[1]} r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${T0[0] + 1} ${T0[1] - 5} L${F0[0] + 2} ${F0[1] - 2} L${F0[0] + 24} ${F0[1] - 7} L${P[0]} ${P[1] + 9} A9 9 0 0 0 ${P[0]} ${P[1] - 9} z`} fill="#dfe6e8" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx={P[0]} cy={P[1]} r="4.5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={c[0]} y1={c[1] - 16} x2={c[0]} y2="22" stroke-dasharray="12 4 2 4" /><line x1={T0[0]} y1={T0[1]} x2={T0[0] + 48 * Math.sin(g)} y2={T0[1] - 48 * Math.cos(g)} /><path d={`M${T0[0]} ${T0[1] - 42} A42 42 0 0 1 ${T0[0] + 42 * Math.sin(g)} ${T0[1] - 42 * Math.cos(g)}`} />
+    <circle cx={c[0]} cy={c[1]} r={R} stroke-dasharray="5 3" /><line x1={at(R, 3.7)[0]} y1={at(R, 3.7)[1]} x2={at(R, 3.7 - Math.PI)[0]} y2={at(R, 3.7 - Math.PI)[1]} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={at(R, 3.7)[0]} y1={at(R, 3.7)[1]} x2={at(R + 30, 3.7)[0]} y2={at(R + 30, 3.7)[1]} /></g>
+  <line x1={T0[0] - 74} y1={T0[1] + 2} x2={T0[0] - 6} y2={T0[1] + 2} stroke="#b93a0a" stroke-width="2.6" marker-start="url(#af)" />
+  <path d={`M${at(48, 0.2)[0]} ${at(48, 0.2)[1]} A48 48 0 0 1 ${at(48, -1.3)[0]} ${at(48, -1.3)[1]}`} fill="none" stroke="#3a4a52" stroke-width="1.6" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.D} x={at(R + 36, 3.7)[0]} y={at(R + 36, 3.7)[1] + 4} anchor="end" /><Sym s={l.gamma} x={T0[0] + 16} y={T0[1] - 40} /><Sym s={l.T} x={at(56, -0.7)[0]} y={at(56, -0.7)[1] + 4} /></g><g class="sym load halo"><Sym s={l.F} x={T0[0] - 82} y={T0[1] + 2} anchor="end" /></g>
+</svg>

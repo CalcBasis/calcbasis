@@ -12,13 +12,15 @@ TABOREK = Source(
     title="Auxiliary shell-side geometry of the Bell-Delaware method (J. Taborek, Heat Exchanger Design "
     "Handbook, section 3.3.5; also in Shah and Sekulic, Fundamentals of Heat Exchanger Design, chapter 8)",
     license_status="method_cited",
-    note="The crossflow area at the shell centre line, the two baffle leakage areas, the bypass area, the "
-    "window area and the fraction of tubes in crossflow follow from the bundle dimensions by plane geometry "
-    "(circle segments and annuli); the unit test checks the segment results by numerical integration. The "
-    "crossflow area uses the smallest gap in a tube row: the transverse gap, or twice the diagonal gap where "
-    "that is smaller, which gives Taborek's effective pitch for the 30°, 90° and 45° layouts. The row counts "
-    "(rows between baffle tips, and 0.8 of the rows in the window height as effective) are his conventions, "
-    "restated from memory; the handbook was not read.",
+    note="The crossflow area at the shell centre line, the two baffle leakage areas, the bypass area, the window "
+    "area and the fraction of tubes in crossflow follow from the bundle dimensions by plane geometry (circle "
+    "segments and annuli); the unit test checks the segment results by numerical integration. The crossflow "
+    "area uses the smallest gap in a tube row: the transverse gap, or twice the diagonal gap where that is "
+    "smaller, which gives Taborek's effective pitch for the 30°, 90° and 45° layouts. The row counts (rows "
+    "between baffle tips, and 0.8 of the rows in the window height as effective) are his conventions; on "
+    "2026-12-22 they were compared with Gonçalves and others (2019, University of Oklahoma copy), which prints "
+    "the same areas, fractions and row counts (one division by two in the window row count was not legible in "
+    "that copy and follows from the geometry). The handbook was not read.",
 )
 
 # layout: (transverse pitch, row spacing along the flow), both as multiples of the tube pitch

@@ -1,0 +1,24 @@
+---
+/** Flat spring clamped at one end: side view above, plan below. Slots: L, t, b, b1, F, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 92, x1 = 340, y = 72, drop = 46, p = 206, B = 34, E = 14;
+const w = (u: number) => drop * (3 * u * u - u * u * u) / 2;
+const line = (o: number) => Array.from({ length: 25 }, (_, i) => i / 24).map((u) => `${(x0 + (x1 - x0) * u).toFixed(1)} ${(y + w(u) + o).toFixed(1)}`);
+const shape = `M${line(-5).join(' L')} L${line(5).reverse().join(' L')} Z`;
+---
+<svg class="fig" viewBox="0 0 440 282" role="img" aria-label="A flat spring clamped at its left end and bent by a force at the right end, with its plan below.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="48" y={y - 33} width={x0 - 48} height="28" fill="url(#hatch)" /><rect x="48" y={y + 5} width={x0 - 48} height="28" fill="url(#hatch)" /><rect x="48" y={y - 5} width={x0 - 48} height="10" fill="#eef2f3" /><path d={shape} fill="#eef2f3" />
+    <path d={`M48 ${p - B} H${x0} L${x1} ${p - E} V${p + E} L${x0} ${p + B} H48 Z`} fill="#eef2f3" /><rect x="48" y={p - B} width={x0 - 48} height={2 * B} fill="url(#hatch)" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={x0} y1={y} x2={x1 + 48} y2={y} stroke-dasharray="4 3" /><line x1={x1 + 4} y1={y + drop} x2={x1 + 48} y2={y + drop} /><line x1={x1 + 42} y1={y} x2={x1 + 42} y2={y + drop} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="30" y1={y - 5} x2="46" y2={y - 5} /><line x1="30" y1={y + 5} x2="46" y2={y + 5} /><line x1="36" y1={y - 27} x2="36" y2={y - 5} marker-end="url(#ah)" /><line x1="36" y1={y + 27} x2="36" y2={y + 5} marker-end="url(#ah)" />
+    <line x1="30" y1={p} x2={x1 + 24} y2={p} stroke-dasharray="12 4 2 4" /><line x1={x0} y1={p + B + 2} x2={x0} y2="268" /><line x1={x1} y1={p + E + 2} x2={x1} y2="268" /><line x1={x0} y1="262" x2={x1} y2="262" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="22" y1={p - B} x2="46" y2={p - B} /><line x1="22" y1={p + B} x2="46" y2={p + B} /><line x1="28" y1={p - B} x2="28" y2={p + B} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x1 + 3} y1={p - E} x2={x1 + 40} y2={p - E} /><line x1={x1 + 3} y1={p + E} x2={x1 + 40} y2={p + E} /><line x1={x1 + 34} y1={p - E} x2={x1 + 34} y2={p + E} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <line x1={x1 - 2} y1={y + drop - 74} x2={x1 - 2} y2={y + drop - 7} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.s} x={x1 + 49} y={y + drop / 2 + 5} /><Sym s={l.t} x="28" y={y - 14} anchor="end" /><Sym s={l.L} x={(x0 + x1) / 2} y="256" anchor="middle" /><Sym s={l.b} x="22" y={p - 6} anchor="end" /><Sym s={l.b1} x={x1 + 41} y={p + 5} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={x1 + 7} y={y + drop - 58} /></g>
+</svg>

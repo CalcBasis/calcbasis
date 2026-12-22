@@ -1,0 +1,144 @@
+calculation: mechanical/M-7208
+cases:
+- id: M-7208-V1
+  title: Convection only
+  kind: hand_calculation
+  source: P = 50·0.4·(120 − 20) = 2000 W, that is 144 stops of 50 kJ per hour.
+  inputs:
+    surface_temperature:
+      value: 120
+      unit: degC
+    cooling_area:
+      value: 400000
+      unit: mm**2
+    heat_transfer_coefficient:
+      value: 50
+      unit: W/(m**2*K)
+    friction_work:
+      value: 50
+      unit: kJ
+  expect:
+    no_warnings: true
+    results:
+      dissipated_heat:
+        value: 2.0
+        unit: kW
+        rel_tol: 1.0e-06
+      stops_per_hour:
+        value: 144.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      total_coefficient:
+        value: 50.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: M-7208-X1
+  title: Hot drum with radiation, turning 30 % of the time
+  kind: cross_check
+  source: The heat balance is an equation of fourth degree; its positive root is 429.516977 K.
+  inputs:
+    heat_flow:
+      value: 1.5
+      unit: kW
+    cooling_area:
+      value: 350000
+      unit: mm**2
+    heat_transfer_coefficient:
+      value: 60
+      unit: W/(m**2*K)
+    running_share: 0.3
+    coefficient_at_rest:
+      value: 8
+      unit: W/(m**2*K)
+    emissivity: 0.8
+    air_temperature:
+      value: 25
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 156.366977
+        unit: degC
+        rel_tol: 1.0e-06
+      convection:
+        value: 1.08509123
+        unit: kW
+        rel_tol: 1.0e-06
+      radiation:
+        value: 0.414908767
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7208-B1
+  title: Exactly at the allowable temperature
+  kind: boundary
+  source: At 150 °C the surface gives off 1.85383497 kW.
+  inputs:
+    surface_temperature:
+      value: 150
+      unit: degC
+    cooling_area:
+      value: 300000
+      unit: mm**2
+    heat_transfer_coefficient:
+      value: 40
+      unit: W/(m**2*K)
+    emissivity: 0.7
+    allowable_temperature:
+      value: 150
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      dissipated_heat:
+        value: 1.85383497
+        unit: kW
+        rel_tol: 1.0e-06
+      allowable_heat:
+        value: 1.85383497
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7208-W1
+  title: Too hot
+  kind: boundary
+  source: 3 kW from 0.3 m² with 40 W/(m²·K) need 250 K above the air.
+  inputs:
+    heat_flow:
+      value: 3
+      unit: kW
+    cooling_area:
+      value: 300000
+      unit: mm**2
+    heat_transfer_coefficient:
+      value: 40
+      unit: W/(m**2*K)
+    allowable_temperature:
+      value: 200
+      unit: degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      temperature:
+        value: 270.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-7208-R1
+  title: Surface colder than the air
+  kind: reject
+  source: A surface at 10 °C gives off no heat to air at 20 °C.
+  inputs:
+    surface_temperature:
+      value: 10
+      unit: degC
+    cooling_area:
+      value: 300000
+      unit: mm**2
+    heat_transfer_coefficient:
+      value: 40
+      unit: W/(m**2*K)
+  expect_error: invalid_value

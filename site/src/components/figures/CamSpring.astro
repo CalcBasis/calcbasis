@@ -1,0 +1,19 @@
+---
+/** Cam follower with a return spring. Slots: m, c, F0, T, F, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { camPath, follower } from "../../lib/cam-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = { cx: 206, cy: 208, base: 44, roller: 15, lift: 34 }, turn = 58, f = follower(c, turn); const top = 34, bot = f.y - 52, n = 7; const zig = Array.from({ length: n + 1 }, (_, k) => top + (bot - top) * k / n);
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Cam that lifts a follower against a spring.">
+  <Defs />
+  <path d={camPath(c, turn)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={c.cx} cy={c.cy} r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x={f.x - 48} y={top - 12} width="96" height="12" fill="url(#hatch)" /><line x1={f.x - 48} y1={top} x2={f.x + 48} y2={top} stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x={f.x - 34} y={bot} width="68" height="12" fill="#dfe6e8" /><rect x={f.x - 7} y={bot + 12} width="14" height={f.y - bot - 12} fill="#dfe6e8" /><circle cx={f.x} cy={f.y} r={c.roller} fill="#ffffff" /><circle cx={f.x} cy={f.y} r="4" fill="#14232b" /></g>
+  <g fill="none" stroke="#14232b" stroke-width="3" stroke-linecap="round">{zig.slice(0, -1).map((y, k) => <line x1={f.x - 24} y1={y + 3} x2={f.x + 24} y2={zig[k + 1] - 1} />)}</g>
+  <path d={`M${c.cx + 26} ${c.cy - 8} A27 27 0 0 0 ${c.cx - 8} ${c.cy - 26}`} fill="none" stroke="#3a4a52" stroke-width="1.6" marker-end="url(#ah)" />
+  <line x1={f.x - 86} y1={bot - 40} x2={f.x - 86} y2={bot + 6} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1={f.x - 86} y1={bot + 6} x2={f.x - 36} y2={bot + 6} stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  <g class="sym halo"><Sym s={l.m} x={f.x + 42} y={bot + 12} /><Sym s={l.c} x={f.x + 34} y={(top + bot) / 2 + 6} /><Sym s={l.T} x={c.cx - 14} y={c.cy + 30} anchor="end" /></g><g class="sym load halo"><Sym s={l.F0} x={f.x - 94} y={bot - 18} anchor="end" /></g>
+</svg>

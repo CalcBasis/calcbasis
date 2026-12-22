@@ -1,0 +1,147 @@
+calculation: mechanical/M-7103
+cases:
+- id: M-7103-X1
+  title: Worn-in cone clutch
+  kind: cross_check
+  source: Pressure and friction integrated over the cone; axial balance with and without friction along the cone.
+    2000 N give 415.820368 N·m.
+  inputs:
+    outer_diameter:
+      value: 320
+      unit: mm
+    inner_diameter:
+      value: 280
+      unit: mm
+    cone_angle:
+      value: 12.5
+      unit: deg
+    friction_coefficient: 0.3
+    axial_force:
+      value: 2000
+      unit: N
+  expect:
+    warnings:
+    - cone_sticks
+    results:
+      friction_torque:
+        value: 415.820368
+        unit: N*m
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 9240.45263
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.113682102
+        unit: MPa
+        rel_tol: 1.0e-06
+      engagement_force:
+        value: 4706.4251
+        unit: N
+        rel_tol: 1.0e-06
+      release_force:
+        value: 706.425102
+        unit: N
+        rel_tol: 1.0e-06
+      face_width:
+        value: 92.4045263
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7103-X2
+  title: New lining, needed force
+  kind: cross_check
+  source: Same integrals with even pressure; 195 N·m need 2952.026319 N. The cone comes loose by itself.
+  inputs:
+    outer_diameter:
+      value: 200
+      unit: mm
+    inner_diameter:
+      value: 160
+      unit: mm
+    cone_angle:
+      value: 20
+      unit: deg
+    friction_coefficient: 0.25
+    required_torque:
+      value: 150
+      unit: N*m
+    service_factor: 1.3
+    lining_state: new
+  expect:
+    no_warnings: true
+    results:
+      clamp_force:
+        value: 2952.02632
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.261016434
+        unit: MPa
+        rel_tol: 1.0e-06
+      release_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      sticking_angle:
+        value: 14.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7103-B1
+  title: Flat disc as the limit
+  kind: boundary
+  source: 'At 90° the cone is a flat disc: T = 0.3·4000·0.125 = 150 N·m, half of case M-7101-V1 with its two faces.'
+  inputs:
+    outer_diameter:
+      value: 300
+      unit: mm
+    inner_diameter:
+      value: 200
+      unit: mm
+    cone_angle:
+      value: 90
+      unit: deg
+    friction_coefficient: 0.3
+    axial_force:
+      value: 4000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      friction_torque:
+        value: 150.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+      engagement_force:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+      face_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7103-R1
+  title: Force and torque both given
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    outer_diameter:
+      value: 300
+      unit: mm
+    inner_diameter:
+      value: 200
+      unit: mm
+    cone_angle:
+      value: 12
+      unit: deg
+    friction_coefficient: 0.3
+    axial_force:
+      value: 4000
+      unit: N
+    required_torque:
+      value: 100
+      unit: N*m
+  expect_error: conflicting_inputs

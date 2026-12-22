@@ -1,0 +1,18 @@
+---
+/** Cam with a swinging roller arm: joints of a mechanism. Slots: one, two. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+import { camPath, follower } from "../../lib/cam-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = { cx: 150, cy: 178, base: 50, roller: 18, lift: 40 }, turn = 60, f = follower(c, turn), P = [350, 128];
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Cam, roller and swinging arm. Pins leave one freedom, the contact between cam and roller leaves two.">
+  <Defs />
+  <path d={camPath(c, turn)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${c.cx} ${c.cy} l-13 24 h26 z`} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x={c.cx - 22} y={c.cy + 24} width="44" height="8" fill="url(#hatch)" /><circle cx={c.cx} cy={c.cy} r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx={f.x} cy={f.y} r={c.roller} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><LinkBar a={P} b={[f.x, f.y]} ground w={10} />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="254" y1="218" x2={c.cx + 6} y2={c.cy + 3} marker-end="url(#ah)" /><line x1="386" y1="84" x2={P[0] + 4} y2={P[1] - 6} marker-end="url(#ah)" /><line x1="214" y1="34" x2={f.x + 3} y2={f.y - 6} marker-end="url(#ah)" /><line x1="74" y1="52" x2={f.x + c.roller * Math.sin(f.alpha) - 2} y2={f.y + c.roller * Math.cos(f.alpha) - 1} marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.one} x="258" y="224" /><Sym s={l.one} x="390" y="82" /><Sym s={l.one} x="218" y="34" /><Sym s={l.two} x="70" y="50" anchor="end" /></g>
+</svg>

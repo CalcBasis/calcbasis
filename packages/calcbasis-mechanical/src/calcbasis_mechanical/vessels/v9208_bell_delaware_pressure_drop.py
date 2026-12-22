@@ -14,13 +14,16 @@ BELL = Source(
     title="Bell-Delaware method, shell-side pressure drop (K. J. Bell, University of Delaware Engineering "
     "Experiment Station Bulletin 5, 1963; J. Taborek, Heat Exchanger Design Handbook, section 3.3)",
     license_status="method_cited",
-    note="The shell-side pressure drop is built from the pressure drop of one ideal crossflow section: the "
-    "central sections corrected for bypass (R_b) and leakage (R_l), the windows with 2 + 0.6·N_cw velocity "
-    "heads each on the geometric mean of crossflow and window velocity, corrected for leakage, and the two end "
-    "sections, which have no leakage but more rows and their own spacing (R_s). The correction formulas are "
-    "the closed forms attributed to Taborek, for turbulent flow (Reynolds number of 100 and above). They are "
-    "restated from memory and were not compared with an independent implementation; the bulletin and the "
-    "handbook were not read. The unit test checks the limits (no leakage, no bypass, equal spacing).",
+    note="The shell-side pressure drop is built from the pressure drop of one ideal crossflow section: the central "
+    "sections corrected for bypass (R_b) and leakage (R_l), the windows with 2 + 0.6·N_cw velocity heads each "
+    "on the geometric mean of crossflow and window velocity, corrected for leakage, and the two end sections, "
+    "which have no leakage but more rows and their own spacing (R_s). The correction formulas are the closed "
+    "forms attributed to Taborek, for turbulent flow (Reynolds number of 100 and above). On 2026-12-22 the "
+    "leakage, bypass and spacing factors, the window term and the assembly of the total were compared with the "
+    "same equations as printed by Gonçalves and others (2019, linear design method with the Bell-Delaware "
+    "equations, University of Oklahoma copy) and in the shell-and-tube chapter of an IIT Delhi course, and "
+    "agree. The bulletin and the handbook were not read. The unit test checks the limits (no leakage, no "
+    "bypass, equal spacing).",
 )
 
 

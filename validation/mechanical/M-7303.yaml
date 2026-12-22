@@ -1,0 +1,250 @@
+calculation: mechanical/M-7303
+cases:
+- id: M-7303-V1
+  title: Constant torques
+  kind: hand_calculation
+  source: t = 2·157.0796/(100 − 40) = 5.23599 s; half the final speed on average gives 65.45 turns.
+  inputs:
+    inertia:
+      value: 2
+      unit: kg*m**2
+    torque_curve:
+    - speed:
+        value: 0
+        unit: rpm
+      motor_torque:
+        value: 100
+        unit: N*m
+      load_torque:
+        value: 40
+        unit: N*m
+    - speed:
+        value: 1500
+        unit: rpm
+      motor_torque:
+        value: 100
+        unit: N*m
+      load_torque:
+        value: 40
+        unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 5.23598776
+        unit: s
+        rel_tol: 1.0e-06
+      turns:
+        value: 65.4498469
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_gain:
+        value: 24.674011
+        unit: kJ
+        rel_tol: 1.0e-06
+      mean_surplus:
+        value: 60.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7303-X1
+  title: Fan on a squirrel cage motor
+  kind: cross_check
+  source: '∫J/T_B dω and ∫J·ω/T_B dω by numerical integration: 3.3641324 s and 43.411440 turns.'
+  inputs:
+    inertia:
+      value: 3.2
+      unit: kg*m**2
+    torque_curve:
+    - speed:
+        value: 0
+        unit: rpm
+      motor_torque:
+        value: 220
+        unit: N*m
+      load_torque:
+        value: 20
+        unit: N*m
+    - speed:
+        value: 300
+        unit: rpm
+      motor_torque:
+        value: 190
+        unit: N*m
+      load_torque:
+        value: 22
+        unit: N*m
+    - speed:
+        value: 900
+        unit: rpm
+      motor_torque:
+        value: 160
+        unit: N*m
+      load_torque:
+        value: 50
+        unit: N*m
+    - speed:
+        value: 1200
+        unit: rpm
+      motor_torque:
+        value: 260
+        unit: N*m
+      load_torque:
+        value: 80
+        unit: N*m
+    - speed:
+        value: 1400
+        unit: rpm
+      motor_torque:
+        value: 300
+        unit: N*m
+      load_torque:
+        value: 105
+        unit: N*m
+    - speed:
+        value: 1470
+        unit: rpm
+      motor_torque:
+        value: 140
+        unit: N*m
+      load_torque:
+        value: 115
+        unit: N*m
+    allowable_time:
+      value: 10
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 3.36413243
+        unit: s
+        rel_tol: 1.0e-06
+      turns:
+        value: 43.4114401
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_surplus:
+        value: 25.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 1470.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 62.5
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      time_utilization:
+        value: 33.6413243
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7303-B1
+  title: Hardly any torque left
+  kind: boundary
+  source: With 1 N·m of 50 left the start takes very long; almost equal torques at both ends test the limit of the
+    formula.
+  inputs:
+    inertia:
+      value: 1
+      unit: kg*m**2
+    torque_curve:
+    - speed:
+        value: 0
+        unit: rpm
+      motor_torque:
+        value: 50
+        unit: N*m
+      load_torque:
+        value: 49
+        unit: N*m
+    - speed:
+        value: 1000
+        unit: rpm
+      motor_torque:
+        value: 50
+        unit: N*m
+      load_torque:
+        value: 48.9999
+        unit: N*m
+    allowable_time:
+      value: 60
+      unit: s
+  expect:
+    warnings:
+    - small_surplus
+    - start_too_long
+    results:
+      starting_time:
+        value: 104.714519
+        unit: s
+        rel_tol: 1.0e-06
+      turns:
+        value: 872.606453
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7303-R1
+  title: Motor too weak
+  kind: reject
+  source: At 900 rpm the load needs 170 N·m and the motor gives 160 N·m.
+  inputs:
+    inertia:
+      value: 1
+      unit: kg*m**2
+    torque_curve:
+    - speed:
+        value: 0
+        unit: rpm
+      motor_torque:
+        value: 220
+        unit: N*m
+      load_torque:
+        value: 20
+        unit: N*m
+    - speed:
+        value: 900
+        unit: rpm
+      motor_torque:
+        value: 160
+        unit: N*m
+      load_torque:
+        value: 170
+        unit: N*m
+    - speed:
+        value: 1400
+        unit: rpm
+      motor_torque:
+        value: 300
+        unit: N*m
+      load_torque:
+        value: 100
+        unit: N*m
+  expect_error: out_of_scope
+- id: M-7303-R2
+  title: Speeds not in order
+  kind: reject
+  source: The speeds have to rise.
+  inputs:
+    inertia:
+      value: 1
+      unit: kg*m**2
+    torque_curve:
+    - speed:
+        value: 900
+        unit: rpm
+      motor_torque:
+        value: 220
+        unit: N*m
+      load_torque:
+        value: 20
+        unit: N*m
+    - speed:
+        value: 0
+        unit: rpm
+      motor_torque:
+        value: 160
+        unit: N*m
+      load_torque:
+        value: 17
+        unit: N*m
+  expect_error: invalid_value

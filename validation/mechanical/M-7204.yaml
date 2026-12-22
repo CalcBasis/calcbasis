@@ -1,0 +1,176 @@
+calculation: mechanical/M-7204
+cases:
+- id: M-7204-V1
+  title: Floating caliper with one piston
+  kind: hand_calculation
+  source: F = 5·π·48²/4 = 9047.78684 N; r_m = (260 + 160)/4 = 105 mm; T = 2·0.35·F·0.105 = 665.012333 N·m; at a
+    600 mm wheel this is 2216.70778 N.
+  inputs:
+    outer_diameter:
+      value: 260
+      unit: mm
+    inner_diameter:
+      value: 160
+      unit: mm
+    pad_angle:
+      value: 60
+      unit: deg
+    friction_coefficient: 0.35
+    line_pressure:
+      value: 5
+      unit: MPa
+    piston_diameter:
+      value: 48
+      unit: mm
+    wheel_diameter:
+      value: 600
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force_on_pad:
+        value: 9047.78684
+        unit: N
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 665.012333
+        unit: N*m
+        rel_tol: 1.0e-06
+      wheel_force:
+        value: 2216.70778
+        unit: N
+        rel_tol: 1.0e-06
+      effective_radius:
+        value: 105.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7204-X1
+  title: Two calipers, needed pressure
+  kind: cross_check
+  source: 'Force, moment and centre of pressure integrated over the worn-in pad: 800 N·m with four pads need 4761.90476
+    N on each, acting at 100.267614 mm.'
+  inputs:
+    outer_diameter:
+      value: 260
+      unit: mm
+    inner_diameter:
+      value: 160
+      unit: mm
+    pad_angle:
+      value: 60
+      unit: deg
+    friction_coefficient: 0.4
+    friction_faces: 4
+    required_torque:
+      value: 800
+      unit: N*m
+    piston_diameter:
+      value: 36
+      unit: mm
+    pistons_per_pad: 2
+  expect:
+    no_warnings: true
+    results:
+      force_on_pad:
+        value: 4761.90476
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 1.13682102
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_radius:
+        value: 100.267614
+        unit: mm
+        rel_tol: 1.0e-06
+      hydraulic_pressure:
+        value: 2.33913791
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7204-X2
+  title: New pads
+  kind: cross_check
+  source: 'Even pressure integrated over the pad: r_m = 106.984127 mm, piston at 102.162316 mm.'
+  inputs:
+    outer_diameter:
+      value: 260
+      unit: mm
+    inner_diameter:
+      value: 160
+      unit: mm
+    pad_angle:
+      value: 60
+      unit: deg
+    friction_coefficient: 0.4
+    pad_force:
+      value: 9000
+      unit: N
+    lining_state: new
+  expect:
+    no_warnings: true
+    results:
+      brake_torque:
+        value: 770.285714
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 1.63702227
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.63702227
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_radius:
+        value: 102.162316
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7204-B1
+  title: Pad as a full ring
+  kind: boundary
+  source: 'A pad of 360° is the disc clutch of case M-7101-V1: 300 N·m and 0.127324 MPa.'
+  inputs:
+    outer_diameter:
+      value: 300
+      unit: mm
+    inner_diameter:
+      value: 200
+      unit: mm
+    pad_angle:
+      value: 360
+      unit: deg
+    friction_coefficient: 0.3
+    pad_force:
+      value: 4000
+      unit: N
+  expect:
+    warnings:
+    - wide_pad
+    results:
+      brake_torque:
+        value: 300.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.127323954
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7204-R1
+  title: Line pressure without a piston
+  kind: reject
+  source: The pressure needs a piston area to act on.
+  inputs:
+    outer_diameter:
+      value: 260
+      unit: mm
+    inner_diameter:
+      value: 160
+      unit: mm
+    pad_angle:
+      value: 60
+      unit: deg
+    friction_coefficient: 0.4
+    line_pressure:
+      value: 5
+      unit: MPa
+  expect_error: missing_input

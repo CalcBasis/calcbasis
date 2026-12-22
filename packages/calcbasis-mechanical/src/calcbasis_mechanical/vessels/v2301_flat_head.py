@@ -24,14 +24,14 @@ UG34 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-34 (unstayed flat heads and "
     "covers), equation (1)",
     license_status="method_cited",
-    note="UG-34(c)(2): t = d·√(C·P/(S·E)) for a circular flat head without an edge moment from bolting. The "
-    "factor C depends on how the head is attached and is read from Figure UG-34 by the user; it is an input "
-    "here with no default. On 2026-12-17 the formula was checked against two public sources (a Lawrence "
-    "Berkeley Laboratory design note citing UG-34 eq. (1), and a worked example with d = 12 in, P = 150 psi, "
-    "S = 20,000 psi, C = 0.30 giving 0.569 in, used as a validation case). With C = 0.30 the formula is the "
-    "bending stress of a simply supported plate, 3·(3 + ν)·P·d²/(32·t²), at ν = 0.3. The code text and the "
-    "table of C values were not read; the span of C quoted in the input description (about 0.10 to 0.75) is "
-    "from memory.",
+    note="UG-34(c)(2): t = d·√(C·P/(S·E)) for a circular flat head without an edge moment from bolting. The factor "
+    "C depends on how the head is attached and is read from Figure UG-34 by the user; it is an input here with "
+    "no default. On 2026-12-17 the formula was checked against two public sources (a Lawrence Berkeley "
+    "Laboratory design note citing UG-34 eq. (1), and a worked example with d = 12 in, P = 150 psi, S = 20,000 "
+    "psi, C = 0.30 giving 0.569 in, used as a validation case). With C = 0.30 the formula is the bending "
+    "stress of a simply supported plate, 3·(3 + ν)·P·d²/(32·t²), at ν = 0.3. The code text and the table of C "
+    "values were not read; the span of C quoted in the input description (about 0.10 to 0.75) is from memory, "
+    "except that 0.75 for a screwed head was read in the 1943 edition of the code (paragraph U-39).",
     url="https://industrialmonitordirect.com/blogs/knowledgebase/asme-ug-34-unstayed-flat-head-thickness-calculation",
 )
 

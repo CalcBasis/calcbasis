@@ -12,12 +12,12 @@ ZICK = Source(
     title="Zick, L. P., Stresses in large horizontal cylindrical pressure vessels on two saddle supports, "
     "Welding Journal Research Supplement, September 1951; beam statics",
     license_status="method_cited",
-    note="The moments come from the beam model of mechanical/V-6001. The balanced position is the saddle "
-    "distance at which the moment over the saddle equals the moment at mid-span, found numerically; for a "
-    "plain beam with overhangs it is 0.207 of the length. The rule that a head stiffens the shell over the "
-    "saddle when the saddle is within half a shell radius of the tangent line, and that saddles are kept "
-    "within 0.2 L, is the common statement of Zick's recommendation and is restated from memory; the paper's "
-    "wording was not read.",
+    note="The moments come from the beam model of mechanical/V-6001. The balanced position is the saddle distance "
+    "at which the moment over the saddle equals the moment at mid-span, found numerically; for a plain beam "
+    "with overhangs it is 0.207 of the length. The rule that a head stiffens the shell over the saddle when "
+    "the saddle is within half a shell radius of the tangent line, and that saddles are kept within 0.2 L, is "
+    "the common statement of Zick's recommendation, found on 2026-12-22 in a public design guide "
+    "(kezareng.com), which attributes the 0.2 L to Moss; the paper's wording was not read.",
 )
 
 

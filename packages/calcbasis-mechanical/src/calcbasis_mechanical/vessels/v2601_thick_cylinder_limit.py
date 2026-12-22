@@ -24,21 +24,21 @@ LAME_YIELD = Source(
 FAUPEL = Source(
     title="Faupel, Yield and bursting characteristics of heavy-wall cylinders, Transactions of the ASME 78 (1956)",
     license_status="method_cited",
-    note="Empirical burst pressure p_b = (2/√3)·σ_y·ln K·(2 − σ_y/σ_u): the full-plastic pressure raised "
-    "towards the value for the tensile strength according to the yield ratio. Written from memory; the paper "
-    "was not read. The review cited above confirms that Faupel's model is empirical and uses the von Mises "
-    "criterion with both yield and tensile strength, but its equations could not be read from the copy "
-    "retrieved.",
+    note="Empirical burst pressure p_b = (2/√3)·σ_y·ln K·(2 − σ_y/σ_u): the full-plastic pressure raised towards "
+    "the value for the tensile strength according to the yield ratio. The paper was not read; on 2026-12-22 "
+    "the formula was found to equal equation (3) of the review cited above, which also reports that it "
+    "overestimates the burst pressure of thick-walled pipe. It describes the model as empirical, using the von "
+    "Mises criterion with both yield and tensile strength.",
 )
 SVENSSON = Source(
     title="Svensson, The bursting pressure of cylindrical and spherical vessels, Journal of Applied Mechanics "
     "25 (1958)",
     license_status="method_cited",
-    note="Burst pressure of a cylinder of strain-hardening material, σ = C·ε^n: "
-    "p_b = σ_u·[0.25/(n + 0.227)]·(e/n)^n·ln K. Written from memory; the paper was not read. The review cited "
-    "above confirms only that the model contains Euler's number e and the strain-hardening exponent n. For "
-    "n between 0.05 and 0.3 the factor in front of σ_u·ln K lies between 1.04 and 1.09, between the Turner "
-    "value 1 and the Nadai value 1.155.",
+    note="Burst pressure of a cylinder of strain-hardening material, σ = C·ε^n: p_b = σ_u·[0.25/(n + "
+    "0.227)]·(e/n)^n·ln K. The paper was not read; on 2026-12-22 the formula was found to equal equation (4) "
+    "of the review cited above, which also reports that it overestimates the burst pressure of thick-walled "
+    "pipe. For n between 0.05 and 0.3 the factor in front of σ_u·ln K lies between 1.04 and 1.09, between the "
+    "Turner value 1 and the Nadai value 1.155.",
 )
 
 
@@ -174,7 +174,8 @@ register(
             "Failure pressures, not design pressures: no safety factor is applied. A design code (for example "
             "ASME VIII-3) divides a collapse pressure of this kind by its own margin.",
             "Not for brittle materials, cracks, corrosion defects, fatigue or creep.",
-            "The Faupel and Svensson formulas are written from memory and are not checked against the original papers.",
+            "The Faupel and Svensson formulas were checked against a review paper, not the original papers; the review "
+            "reports that both overestimate the burst pressure of thick-walled pipe.",
         ),
         sources=(LAME_YIELD, FAUPEL, SVENSSON),
         related=("mechanical/V-2004", "mechanical/P-209", "mechanical/V-2002"),

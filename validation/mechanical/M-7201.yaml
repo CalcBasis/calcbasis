@@ -1,0 +1,199 @@
+calculation: mechanical/M-7201
+cases:
+- id: M-7201-V1
+  title: Friction lifts the lever
+  kind: hand_calculation
+  source: N = 400·900/(300 + 0.3·50) = 1142.857 N; T = 0.3·1142.857·0.15 = 51.42857 N·m. The other way round 300
+    − 15 = 285 mm counts.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.3
+    lever_length:
+      value: 900
+      unit: mm
+    block_distance:
+      value: 300
+      unit: mm
+    friction_offset:
+      value: 50
+      unit: mm
+    lever_force:
+      value: 400
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      normal_force:
+        value: 1142.85714
+        unit: N
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 51.4285714
+        unit: N*m
+        rel_tol: 1.0e-06
+      reverse_torque:
+        value: 56.8421053
+        unit: N*m
+        rel_tol: 1.0e-06
+      grabbing_friction:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7201-X1
+  title: Friction helps, needed force
+  kind: cross_check
+  source: Moment balance and friction law solved as two equations for 250 N give 35.52631579 N·m; the calculation
+    has to return the 250 N.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.3
+    lever_length:
+      value: 900
+      unit: mm
+    block_distance:
+      value: 300
+      unit: mm
+    friction_offset:
+      value: 50
+      unit: mm
+    friction_effect: helps
+    required_torque:
+      value: 35.5263157895
+      unit: N*m
+    block_length:
+      value: 100
+      unit: mm
+    block_width:
+      value: 60
+      unit: mm
+    allowable_pressure:
+      value: 0.3
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      force_on_lever:
+        value: 250.0
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 789.473684
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 236.842105
+        unit: N
+        rel_tol: 1.0e-06
+      pressure:
+        value: 0.131578947
+        unit: MPa
+        rel_tol: 1.0e-06
+      contact_angle:
+        value: 38.9424413
+        unit: deg
+        rel_tol: 1.0e-06
+      self_help:
+        value: 1.05263158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7201-B1
+  title: Pivot on the line of friction
+  kind: boundary
+  source: 'With c = 0 both directions brake alike: N = 1200 N, T = 0.3·1200·0.15 = 54 N·m.'
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.3
+    lever_length:
+      value: 900
+      unit: mm
+    block_distance:
+      value: 300
+      unit: mm
+    friction_offset:
+      value: 0
+      unit: mm
+    lever_force:
+      value: 400
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      brake_torque:
+        value: 54.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      reverse_torque:
+        value: 54.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      self_help:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7201-W1
+  title: Close to grabbing and a long block
+  kind: boundary
+  source: b − μ·c = 300 − 0.3·800 = 60 mm, so N = 400·900/60 = 6000 N; the 150 mm block covers 60°.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.3
+    lever_length:
+      value: 900
+      unit: mm
+    block_distance:
+      value: 300
+      unit: mm
+    friction_offset:
+      value: 800
+      unit: mm
+    friction_effect: helps
+    lever_force:
+      value: 400
+      unit: N
+    block_length:
+      value: 150
+      unit: mm
+  expect:
+    warnings:
+    - near_grabbing
+    - long_shoe
+    results:
+      normal_force:
+        value: 6000.0
+        unit: N
+        rel_tol: 1.0e-06
+      contact_angle:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7201-R1
+  title: Brake that grabs
+  kind: reject
+  source: 0.3·1100 = 330 mm is more than b = 300 mm.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.3
+    lever_length:
+      value: 900
+      unit: mm
+    block_distance:
+      value: 300
+      unit: mm
+    friction_offset:
+      value: 1100
+      unit: mm
+    friction_effect: helps
+    lever_force:
+      value: 400
+      unit: N
+  expect_error: out_of_scope

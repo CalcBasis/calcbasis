@@ -1,0 +1,175 @@
+calculation: mechanical/M-7302
+cases:
+- id: M-7302-V1
+  title: Slide on a ball screw
+  kind: hand_calculation
+  source: '200 kg on a lead of 10 mm: J = 200·(0.01/2π)² = 0.000506605918 kg·m²; 500 N need 500·0.01/(2π·0.9) =
+    0.8841941 N·m.'
+  inputs:
+    moving_mass:
+      value: 200
+      unit: kg
+    travel_per_turn:
+      value: 10
+      unit: mm
+    load_force:
+      value: 500
+      unit: N
+    efficiency: 0.9
+    load_speed:
+      value: 0.5
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      referred_inertia:
+        value: 0.000506605918
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      static_torque:
+        value: 0.884194128
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 3000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7302-X1
+  title: Belt axis behind a gearbox
+  kind: cross_check
+  source: Inertia from the kinetic energy at a motor speed of 1 rad/s, torque from the power balance at that speed
+    with the losses.
+  inputs:
+    moving_mass:
+      value: 60.0
+      unit: kg
+    travel_per_turn:
+      value: 251.327412287
+      unit: mm
+    output_inertia:
+      value: 0.02
+      unit: kg*m**2
+    gear_ratio: 7.0
+    input_inertia:
+      value: 0.0002
+      unit: kg*m**2
+    motor_inertia:
+      value: 0.0015
+      unit: kg*m**2
+    load_force:
+      value: 150
+      unit: N
+    efficiency: 0.92
+    acceleration:
+      value: 4.0
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      referred_inertia:
+        value: 0.00236734694
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 0.00406734694
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 3.92291925
+        unit: N*m
+        rel_tol: 1.0e-06
+      static_torque:
+        value: 0.931677019
+        unit: N*m
+        rel_tol: 1.0e-06
+      inertia_ratio:
+        value: 1.71156463
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7302-X2
+  title: Best gear ratio for a turntable
+  kind: cross_check
+  source: 'Ratio with the largest acceleration of the table found by a search: √(0.5/0.002) = 15.811.'
+  inputs:
+    output_inertia:
+      value: 0.5
+      unit: kg*m**2
+    motor_inertia:
+      value: 0.002
+      unit: kg*m**2
+    gear_ratio: 10
+    angular_acceleration:
+      value: 5
+      unit: rad/s**2
+    load_torque:
+      value: 8
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      best_ratio:
+        value: 15.8113885
+        unit: '1'
+        rel_tol: 1.0e-05
+      acceleration_torque:
+        value: 0.35
+        unit: N*m
+        rel_tol: 1.0e-06
+      static_torque:
+        value: 0.8
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 1.15
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7302-B1
+  title: Heavy load on a small motor
+  kind: boundary
+  source: An inertia ratio of 0.1/0.005 = 20 is above the usual limit.
+  inputs:
+    output_inertia:
+      value: 0.1
+      unit: kg*m**2
+    motor_inertia:
+      value: 0.005
+      unit: kg*m**2
+  expect:
+    warnings:
+    - inertia_ratio
+    results:
+      inertia_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+- id: M-7302-R1
+  title: Mass without travel per turn
+  kind: reject
+  source: The inertia of a mass depends on how far it moves in one turn.
+  inputs:
+    moving_mass:
+      value: 100
+      unit: kg
+  expect_error: missing_input
+- id: M-7302-R2
+  title: Two accelerations
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    moving_mass:
+      value: 100
+      unit: kg
+    travel_per_turn:
+      value: 10
+      unit: mm
+    acceleration:
+      value: 1
+      unit: m/s**2
+    angular_acceleration:
+      value: 5
+      unit: rad/s**2
+  expect_error: conflicting_inputs

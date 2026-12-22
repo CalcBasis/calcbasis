@@ -17,13 +17,14 @@ DIAMETERS = ("heated_perimeter", "hydraulic")
 KERN = Source(
     title="Kern, D. Q., Process Heat Transfer, McGraw-Hill, 1950, chapter 6: double pipe exchangers",
     license_status="method_cited",
-    note="For the annulus Kern uses two equivalent diameters: four times the flow area over the heated "
-    "perimeter, D_e = (D_2² − D_1²)/D_1, for heat transfer, and four times the flow area over the whole wetted "
-    "perimeter, D_2 − D_1, for the pressure drop; hairpins are connected in series, with the annulus stream "
-    "split over parallel banks where its pressure drop is too high, and one velocity head is lost at each "
-    "return of the annulus stream. Restated from memory; the book was not read. Later texts use the hydraulic "
-    "diameter D_2 − D_1 for heat transfer as well, which gives a lower coefficient, so the choice is an input "
-    "without a default.",
+    note="For the annulus Kern uses two equivalent diameters: four times the flow area over the heated perimeter, "
+    "D_e = (D_2² − D_1²)/D_1, for heat transfer, and four times the flow area over the whole wetted perimeter, "
+    "D_2 − D_1, for the pressure drop; hairpins are connected in series, with the annulus stream split over "
+    "parallel banks where its pressure drop is too high, and one velocity head is lost at each return of the "
+    "annulus stream. The book was not read; on 2026-12-22 both equivalent diameters were found on a public "
+    "calculator page that cites chapter 6 of the book (checalc.com), while the velocity head per return is "
+    "restated from memory. Later texts use the hydraulic diameter D_2 − D_1 for heat transfer as well, which "
+    "gives a lower coefficient, so the choice is an input without a default.",
 )
 GNIELINSKI = Source(
     title="Gnielinski (1976) correlation for transitional and turbulent flow in ducts, with the entry-length "
