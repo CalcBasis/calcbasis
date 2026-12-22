@@ -1,0 +1,251 @@
+calculation: mechanical/M-2407
+cases:
+- id: M-2407-V1
+  title: Impeller hub at 9000 rpm
+  kind: hand_calculation
+  source: Radial movement of ring and shaft from a spectral solution of the equilibrium equation; release speed
+    by bisection.
+  inputs:
+    joint_diameter:
+      value: 80
+      unit: mm
+    hub_diameter:
+      value: 240
+      unit: mm
+    joint_length:
+      value: 60
+      unit: mm
+    interference:
+      value: 90
+      unit: um
+    speed:
+      value: 9000
+      unit: rpm
+    friction_coefficient: 0.15
+    torque:
+      value: 2000
+      unit: N*m
+    hub_yield_strength:
+      value: 500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 66.1832173
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_at_rest:
+        value: 103.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      remaining_interference:
+        value: 57.8299957
+        unit: um
+        rel_tol: 1.0e-06
+      loss_from_speed:
+        value: 32.1700043
+        unit: um
+        rel_tol: 1.0e-06
+      loss_from_heat:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+      release_speed:
+        value: 15053.5249
+        unit: rpm
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 167.519188
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 208.638097
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_yield_safety:
+        value: 2.39649426
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 5988.11643
+        unit: N*m
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 2.99405821
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2407-V2
+  title: Warm aluminium hub on a hollow steel shaft
+  kind: hand_calculation
+  source: The same solution with heat growth of both parts.
+  inputs:
+    joint_diameter:
+      value: 50
+      unit: mm
+    hub_diameter:
+      value: 110
+      unit: mm
+    joint_length:
+      value: 40
+      unit: mm
+    interference:
+      value: 120
+      unit: um
+    speed:
+      value: 6000
+      unit: rpm
+    shaft_bore:
+      value: 20
+      unit: mm
+    hub_temperature_rise:
+      value: 60
+      unit: delta_degC
+    shaft_temperature_rise:
+      value: 50
+      unit: delta_degC
+    hub_modulus:
+      value: 70000
+      unit: MPa
+    hub_poisson_ratio: 0.33
+    hub_density:
+      value: 2700
+      unit: kg/m**3
+    hub_expansion:
+      value: 2.3e-05
+      unit: 1/K
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 49.9543744
+        unit: MPa
+        rel_tol: 1.0e-06
+      remaining_interference:
+        value: 79.1472558
+        unit: um
+        rel_tol: 1.0e-06
+      loss_from_heat:
+        value: 39.0
+        unit: um
+        rel_tol: 1.0e-06
+      release_speed:
+        value: 39672.177
+        unit: rpm
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 78.7681788
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2407-B1
+  title: At rest and at room temperature
+  kind: boundary
+  source: Without speed and heat the pressure is that of the plain fit.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 120
+      unit: mm
+    joint_length:
+      value: 50
+      unit: mm
+    interference:
+      value: 40
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 51.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_at_rest:
+        value: 51.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      remaining_interference:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+      loss_from_speed:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: M-2407-W1
+  title: Hub comes loose
+  kind: hand_calculation
+  source: The growth from speed is larger than the interference.
+  inputs:
+    joint_diameter:
+      value: 80
+      unit: mm
+    hub_diameter:
+      value: 240
+      unit: mm
+    joint_length:
+      value: 60
+      unit: mm
+    interference:
+      value: 30
+      unit: um
+    speed:
+      value: 14000
+      unit: rpm
+    friction_coefficient: 0.15
+    torque:
+      value: 100
+      unit: N*m
+  expect:
+    warnings:
+    - joint_opens
+    - joint_slips
+    results:
+      pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      remaining_interference:
+        value: -47.8434672
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2407-R1
+  title: Friction coefficient missing
+  kind: reject
+  source: A torque needs the friction coefficient.
+  inputs:
+    joint_diameter:
+      value: 80
+      unit: mm
+    hub_diameter:
+      value: 240
+      unit: mm
+    joint_length:
+      value: 60
+      unit: mm
+    interference:
+      value: 90
+      unit: um
+    torque:
+      value: 100
+      unit: N*m
+  expect_error: missing_input
+- id: M-2407-R2
+  title: Hub smaller than the shaft
+  kind: reject
+  source: The diameters do not rise outwards.
+  inputs:
+    joint_diameter:
+      value: 80
+      unit: mm
+    hub_diameter:
+      value: 70
+      unit: mm
+    joint_length:
+      value: 60
+      unit: mm
+    interference:
+      value: 90
+      unit: um
+  expect_error: out_of_scope

@@ -1,0 +1,188 @@
+calculation: mechanical/M-6403
+cases:
+- id: M-6403-V1
+  title: Hoist with four falls
+  kind: hand_calculation
+  source: Rope forces followed from the drum over every sheave.
+  inputs:
+    load_mass:
+      value: 5000
+      unit: kg
+    falls_per_end: 4
+    sheave_efficiency:
+      value: 97
+      unit: percent
+    hook_mass:
+      value: 120
+      unit: kg
+    guide_sheaves: 1
+    hook_speed:
+      value: 6
+      unit: m/min
+    breaking_force:
+      value: 90
+      unit: kN
+    required_safety: 5
+  expect:
+    no_warnings: true
+    results:
+      rope_pull_lifting:
+        value: 13.5378443
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_pull_lowering:
+        value: 11.6254076
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_pull_ideal:
+        value: 12.552512
+        unit: kN
+        rel_tol: 1.0e-06
+      dead_end_force:
+        value: 11.9849563
+        unit: kN
+        rel_tol: 1.0e-06
+      reeving_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 92.7216452
+        unit: percent
+        rel_tol: 1.0e-06
+      hoisted_weight:
+        value: 50.210048
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_speed:
+        value: 24.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      drum_power:
+        value: 5.41513773
+        unit: kW
+        rel_tol: 1.0e-06
+      rope_safety:
+        value: 6.64803035
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_breaking_force:
+        value: 67.6892217
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-6403-V2
+  title: Twin drum 4/2
+  kind: hand_calculation
+  source: Two rope ends with two falls each.
+  inputs:
+    load_mass:
+      value: 20000
+      unit: kg
+    falls_per_end: 2
+    sheave_efficiency:
+      value: 98
+      unit: percent
+    rope_ends: 2
+    hook_speed:
+      value: 8
+      unit: m/min
+  expect:
+    no_warnings: true
+    results:
+      rope_pull_lifting:
+        value: 49.5285354
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_pull_lowering:
+        value: 48.5379646
+        unit: kN
+        rel_tol: 1.0e-06
+      drum_power:
+        value: 26.4152189
+        unit: kW
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 99.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6403-B1
+  title: Sheaves without loss
+  kind: boundary
+  source: All forces are equal.
+  inputs:
+    load_mass:
+      value: 1000
+      unit: kg
+    falls_per_end: 3
+    sheave_efficiency:
+      value: 100
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      rope_pull_lifting:
+        value: 3.26888333
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_pull_lowering:
+        value: 3.26888333
+        unit: kN
+        rel_tol: 1.0e-06
+      reeving_efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      dead_end_force:
+        value: 3.26888333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-6403-W1
+  title: Rope too weak
+  kind: hand_calculation
+  source: Breaking force 60 kN for a safety of 5.
+  inputs:
+    load_mass:
+      value: 3000
+      unit: kg
+    falls_per_end: 2
+    sheave_efficiency:
+      value: 95
+      unit: percent
+    breaking_force:
+      value: 60
+      unit: kN
+    required_safety: 5
+  expect:
+    warnings:
+    - rope_too_weak
+    results:
+      rope_safety:
+        value: 3.97689323
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6403-R1
+  title: Half a fall
+  kind: reject
+  source: Falls are whole numbers.
+  inputs:
+    load_mass:
+      value: 3000
+      unit: kg
+    falls_per_end: 2.5
+    sheave_efficiency:
+      value: 95
+      unit: percent
+  expect_error: invalid_value
+- id: M-6403-R2
+  title: Efficiency as a fraction
+  kind: reject
+  source: 0.97 % is below the range.
+  inputs:
+    load_mass:
+      value: 3000
+      unit: kg
+    falls_per_end: 2
+    sheave_efficiency:
+      value: 0.97
+      unit: percent
+  expect_error: out_of_scope

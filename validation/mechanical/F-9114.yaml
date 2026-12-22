@@ -1,0 +1,147 @@
+calculation: mechanical/F-9114
+cases:
+- id: F-9114-V1
+  title: 600 W motor with a gear of 8
+  kind: hand_calculation
+  source: The straight line whose greatest power is 600 W starts at 3.819719 N·m. 12 N·m behind the gear are 1.666667 N·m
+    at the motor, which then turns at 3382.0061 rpm and gives 590.2714 W. The air lies between 150 and 900 L/min on a straight
+    line.
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 12 N*m
+    gear_ratio: 8
+    gear_efficiency: 0.9
+    starting_torque: 2.4 N*m
+    free_speed_consumption: 900 L/min
+    standstill_consumption: 150 L/min
+  expect:
+    no_warnings: true
+    results:
+      stall_torque:
+        value: 3.81971863
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_at_maximum_power:
+        value: 1.90985932
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 1.66666667
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 3382.00612
+        unit: rpm
+        rel_tol: 1.0e-06
+      load_speed:
+        value: 422.750765
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.590271422
+        unit: kW
+        rel_tol: 1.0e-06
+      power_share:
+        value: 0.983785703
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_share:
+        value: 0.436332313
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_gear_ratio:
+        value: 6.98131701
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_consumption:
+        value: 572.750765
+        unit: L/min
+        rel_tol: 1.0e-06
+      specific_consumption:
+        value: 16.1719605
+        unit: L/kJ
+        rel_tol: 1.0e-06
+- id: F-9114-V2
+  title: Heavy load
+  kind: hand_calculation
+  source: '2.8 N·m are more than half the stall torque and more than the least starting torque: 1601.770 rpm.'
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 2.8 N*m
+    starting_torque: 2.5 N*m
+  expect:
+    warnings:
+    - beyond_best_point
+    - may_not_start
+    results:
+      motor_speed:
+        value: 1601.77028
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: F-9114-B1
+  title: No load
+  kind: boundary
+  source: Without a load the motor runs at its free speed and gives no power.
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 0 N*m
+    free_speed_consumption: 900 L/min
+  expect:
+    results:
+      motor_speed:
+        value: 6000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      air_consumption:
+        value: 900.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9114-B2
+  title: Best point
+  kind: boundary
+  source: At half the stall torque the motor gives its greatest power.
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 1.9098593171 N*m
+  expect:
+    results:
+      motor_speed:
+        value: 3000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_gear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9114-R1
+  title: Load above the stall torque
+  kind: reject
+  source: The motor stands still.
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 5 N*m
+  expect_error: out_of_scope
+- id: F-9114-R2
+  title: Consumption swapped
+  kind: reject
+  source: The consumption is highest at free speed.
+  inputs:
+    maximum_power: 0.6 kW
+    free_speed: 6000 rpm
+    load_torque: 1 N*m
+    free_speed_consumption: 150 L/min
+    standstill_consumption: 900 L/min
+  expect_error: out_of_scope

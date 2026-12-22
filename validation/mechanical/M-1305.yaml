@@ -1,0 +1,189 @@
+calculation: mechanical/M-1305
+cases:
+- id: M-1305-V1
+  title: Steel at 0.5 % strain
+  kind: hand_calculation
+  source: Life by bisection on the sum of both lines, transition life where they cross.
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    strain_amplitude:
+      value: 0.5
+      unit: percent
+    load_cycles: 2000
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 13056.7449
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.171796203
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.328203797
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 353.900178
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_life:
+        value: 59884.9051
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.153177535
+        unit: '1'
+        rel_tol: 1.0e-06
+      cyclic_hardening_exponent:
+        value: 0.182692308
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1305-V2
+  title: With tensile mean stress
+  kind: hand_calculation
+  source: 'Morrow: 930 − 200 MPa in the elastic part.'
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    strain_amplitude:
+      value: 0.3
+      unit: percent
+    mean_stress:
+      value: 200
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 41780.1031
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1305-V3
+  title: Universal slopes, strain for 10 000 cycles
+  kind: hand_calculation
+  source: Strain range 3.5·(900/206000)·N^−0.12 + D^0.6·N^−0.6 with D = ln(1/0.4), half of it as amplitude (NASA
+    TM X-52084).
+  inputs:
+    material_data: universal_slopes
+    tensile_strength:
+      value: 900
+      unit: MPa
+    reduction_of_area:
+      value: 60
+      unit: percent
+    cycles: 10000.0
+  expect:
+    warnings:
+    - estimated_material
+    results:
+      total_strain:
+        value: 0.442052381
+        unit: percent
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.253170639
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1305-B1
+  title: At the transition life
+  kind: boundary
+  source: Both parts are equal there.
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    cycles:
+      value: 59884.9050657
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      elastic_strain:
+        value: 0.148652675
+        unit: percent
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.148652675
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1305-W1
+  title: More cycles than the life
+  kind: hand_calculation
+  source: V1 with 50 000 cycles.
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    strain_amplitude:
+      value: 0.5
+      unit: percent
+    load_cycles: 50000
+  expect:
+    warnings:
+    - life_too_short
+    results:
+      damage:
+        value: 3.82943838
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1305-R1
+  title: Strain and cycles given
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    strain_amplitude:
+      value: 0.5
+      unit: percent
+    cycles: 1000
+  expect_error: conflicting_inputs
+- id: M-1305-R2
+  title: Constant missing
+  kind: reject
+  source: Four constants are needed.
+  inputs:
+    strain_amplitude:
+      value: 0.5
+      unit: percent
+    strength_coefficient:
+      value: 930
+      unit: MPa
+  expect_error: missing_input
+- id: M-1305-R3
+  title: Breaks at once
+  kind: reject
+  source: 200 % strain amplitude is above the curve at one cycle.
+  inputs:
+    strength_coefficient:
+      value: 930
+      unit: MPa
+    strength_exponent: -0.095
+    ductility_coefficient: 0.65
+    ductility_exponent: -0.52
+    strain_amplitude:
+      value: 200
+      unit: percent
+  expect_error: out_of_scope

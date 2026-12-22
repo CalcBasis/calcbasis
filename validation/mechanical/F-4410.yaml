@@ -1,0 +1,136 @@
+calculation: mechanical/F-4410
+cases:
+- id: F-4410-V1
+  title: Valve with small hysteresis on a 25 cm² axis
+  kind: hand_calculation
+  source: Full speed 400.0 mm/s; each percent of the signal is worth 0.2 mm. The six shares 0.03, 0.02, 0.01, 0.4, 0.1,
+    0.005 mm add up to 0.565000 mm; the squares give 0.4140350 mm. For 0.2 mm the valve part of 0.5600 mm must fall to 0.195
+    mm.
+  inputs:
+    full_flow: 60 L/min
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    hysteresis: 0.3 %
+    repeatability: 0.1 %
+    resolution: 0.05 %
+    zero_drift: 2 %
+    overlap: 0.5 %
+    sensor_error: 0.005 mm
+    allowed_error: 0.2 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      full_speed:
+        value: 0.4
+        unit: m/s
+        rel_tol: 1.0e-06
+      hysteresis_error:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+      repeatability_error:
+        value: 0.02
+        unit: mm
+        rel_tol: 1.0e-06
+      resolution_error:
+        value: 0.01
+        unit: mm
+        rel_tol: 1.0e-06
+      zero_drift_error:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap_error:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_error:
+        value: 0.565
+        unit: mm
+        rel_tol: 1.0e-06
+      likely_error:
+        value: 0.414035023
+        unit: mm
+        rel_tol: 1.0e-06
+      error_per_percent:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_loop_gain:
+        value: 57.4358974
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: F-4410-V2
+  title: Only a hysteresis of 5 %
+  kind: hand_calculation
+  source: Half of 5 % is 2.5 x 0.2 mm to each side.
+  inputs:
+    full_flow: 60 L/min
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    hysteresis: 5 %
+    allowed_error: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      largest_error:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      likely_error:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_loop_gain:
+        value: 10.0
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: F-4410-V3
+  title: Sensor too coarse
+  kind: hand_calculation
+  source: The sensor alone is off by 0.1 mm, the allowed error is 0.05 mm.
+  inputs:
+    full_flow: 60 L/min
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    hysteresis: 1 %
+    sensor_error: 0.1 mm
+    allowed_error: 0.05 mm
+  expect:
+    warnings:
+    - error_too_large
+    - sensor_too_coarse
+    results:
+      largest_error:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4410-B1
+  title: Ideal valve and sensor
+  kind: boundary
+  source: Without any fault the axis stops on its target.
+  inputs:
+    full_flow: 60 L/min
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+  expect:
+    results:
+      largest_error:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      likely_error:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-4410-R1
+  title: Hysteresis of 150 %
+  kind: reject
+  source: A share of the signal cannot exceed 1.
+  inputs:
+    full_flow: 60 L/min
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    hysteresis: 150 %
+  expect_error: out_of_scope

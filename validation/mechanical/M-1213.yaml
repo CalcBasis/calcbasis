@@ -1,0 +1,269 @@
+calculation: mechanical/M-1213
+cases:
+- id: M-1213-V1
+  title: C-frame with rectangular section
+  kind: hand_calculation
+  source: Strain a + b/r with a and b from force and moment balance, integrals by Gauss points.
+  inputs:
+    section: rectangle
+    inner_radius:
+      value: 50
+      unit: mm
+    height:
+      value: 50
+      unit: mm
+    inner_width:
+      value: 20
+      unit: mm
+    force:
+      value: 10
+      unit: kN
+    allowable_stress:
+      value: 160
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_inner:
+        value: 125.878725
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_outer:
+        value: -62.9393626
+        unit: MPa
+        rel_tol: 1.0e-06
+      area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      centroid_radius:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 72.134752
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_offset:
+        value: 2.86524796
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_factor:
+        value: 1.28754139
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_factor:
+        value: 0.810437363
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 750.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.786742033
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1213-V2
+  title: Crane hook with trapezoidal section
+  kind: hand_calculation
+  source: The same balance with the width falling from 60 to 25 mm.
+  inputs:
+    section: trapezoid
+    inner_radius:
+      value: 60
+      unit: mm
+    height:
+      value: 90
+      unit: mm
+    inner_width:
+      value: 60
+      unit: mm
+    outer_width:
+      value: 25
+      unit: mm
+    force:
+      value: 50
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stress_inner:
+        value: 123.437327
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_outer:
+        value: -65.0851358
+        unit: MPa
+        rel_tol: 1.0e-06
+      area:
+        value: 3825.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      centroid_radius:
+        value: 98.8235294
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 92.4861116
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_offset:
+        value: 6.33741784
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_factor:
+        value: 1.40144837
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_factor:
+        value: 0.752899099
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-1213-V3
+  title: Round bar with an outside line of force
+  kind: hand_calculation
+  source: The force acts 70 mm from the centroid and a moment of 5 N·m is added; the same balance for the circle.
+  inputs:
+    section: circle
+    inner_radius:
+      value: 30
+      unit: mm
+    diameter:
+      value: 20
+      unit: mm
+    force:
+      value: 2
+      unit: kN
+    load_distance:
+      value: 70
+      unit: mm
+    moment:
+      value: 5
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      stress_inner:
+        value: 233.232568
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_outer:
+        value: -148.215598
+        unit: MPa
+        rel_tol: 1.0e-05
+      area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_radius:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_radius:
+        value: 39.3649167
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_offset:
+        value: 0.635083269
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_factor:
+        value: 1.22883056
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_factor:
+        value: 0.837298335
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-1213-B1
+  title: Nearly straight bar
+  kind: boundary
+  source: With r/h = 100 the stress comes close to M/W = 10⁶/(20·50²/6); first correction h/(3·r).
+  inputs:
+    section: rectangle
+    inner_radius:
+      value: 4975.0
+      unit: mm
+    height:
+      value: 50
+      unit: mm
+    inner_width:
+      value: 20
+      unit: mm
+    moment:
+      value: 1000
+      unit: N*m
+  expect:
+    warnings:
+    - nearly_straight
+    results:
+      stress_inner:
+        value: 120.4
+        unit: MPa
+        rel_tol: 0.0001
+      stress_outer:
+        value: -119.6
+        unit: MPa
+        rel_tol: 0.0001
+- id: M-1213-W1
+  title: Overloaded clamp
+  kind: hand_calculation
+  source: V1 with an allowable stress of 100 MPa and the load reversed.
+  inputs:
+    section: rectangle
+    inner_radius:
+      value: 50
+      unit: mm
+    height:
+      value: 50
+      unit: mm
+    inner_width:
+      value: 20
+      unit: mm
+    force:
+      value: -10
+      unit: kN
+    allowable_stress:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      stress_inner:
+        value: -125.878725
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1213-R1
+  title: No load
+  kind: reject
+  source: Neither force nor moment.
+  inputs:
+    section: circle
+    inner_radius:
+      value: 30
+      unit: mm
+    diameter:
+      value: 20
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1213-R2
+  title: Outer width missing
+  kind: reject
+  source: A trapezoid has two widths.
+  inputs:
+    section: trapezoid
+    inner_radius:
+      value: 60
+      unit: mm
+    height:
+      value: 90
+      unit: mm
+    inner_width:
+      value: 60
+      unit: mm
+    force:
+      value: 50
+      unit: kN
+  expect_error: missing_input

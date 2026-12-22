@@ -1,0 +1,116 @@
+calculation: mechanical/F-4502
+cases:
+- id: F-4502-V1
+  title: Size 16 with an orifice of 1 mm
+  kind: hand_calculation
+  source: '2.826 cm³ pass the orifice in 55.9359 ms when closing (50 bar) and in 32.2946 ms when opening (150 bar), plus
+    15 ms of the pilot valve. For 60 ms in all the orifices were searched: 1.11491 and 0.84715 mm.'
+  inputs:
+    pilot_area: 3.14 cm**2
+    stroke: 9 mm
+    pilot_pressure: 200 bar
+    cover_pressure: 150 bar
+    orifice_diameter: 1 mm
+    pilot_valve_time: 15 ms
+    wanted_time: 60 ms
+  expect:
+    no_warnings: true
+    results:
+      pilot_volume:
+        value: 2.826
+        unit: cm**3
+        rel_tol: 1.0e-06
+      closing_time:
+        value: 70.9359028
+        unit: ms
+        rel_tol: 1.0e-06
+      opening_time:
+        value: 47.2946085
+        unit: ms
+        rel_tol: 1.0e-06
+      closing_flow:
+        value: 3.03132678
+        unit: L/min
+        rel_tol: 1.0e-06
+      opening_flow:
+        value: 5.25041199
+        unit: L/min
+        rel_tol: 1.0e-06
+      closing_speed:
+        value: 0.160898449
+        unit: m/s
+        rel_tol: 1.0e-06
+      opening_speed:
+        value: 0.278684288
+        unit: m/s
+        rel_tol: 1.0e-06
+      closing_orifice:
+        value: 1.1149081
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_orifice:
+        value: 0.847146958
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4502-P1
+  title: Volume under the cover, size 25
+  kind: published
+  source: 'Bosch Rexroth RE 21004-01, directional function, size 25: area at X 6.16 cm², stroke 12 mm, printed pilot volume
+    7.4 cm³.'
+  inputs:
+    pilot_area: 6.16 cm**2
+    stroke: 12 mm
+    pilot_pressure: 200 bar
+    cover_pressure: 150 bar
+    orifice_diameter: 1.2 mm
+  expect:
+    no_warnings: true
+    results:
+      pilot_volume:
+        value: 7.4
+        unit: cm**3
+        rel_tol: 0.002
+- id: F-4502-B1
+  title: Pressure half way
+  kind: boundary
+  source: With the cover at half the pilot pressure both directions take the same time.
+  inputs:
+    pilot_area: 3.14 cm**2
+    stroke: 9 mm
+    pilot_pressure: 200 bar
+    cover_pressure: 100 bar
+    orifice_diameter: 0.8 mm
+  expect:
+    results:
+      closing_time:
+        value: 61.8010253
+        unit: ms
+        rel_tol: 1.0e-06
+      opening_time:
+        value: 61.8010253
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-4502-R1
+  title: Pressure under the cover above the pilot pressure
+  kind: reject
+  source: Then the valve cannot close.
+  inputs:
+    pilot_area: 3.14 cm**2
+    stroke: 9 mm
+    pilot_pressure: 200 bar
+    cover_pressure: 210 bar
+    orifice_diameter: 1 mm
+  expect_error: out_of_scope
+- id: F-4502-R2
+  title: Faster than the pilot valve
+  kind: reject
+  source: The pilot valve alone needs 30 ms.
+  inputs:
+    pilot_area: 3.14 cm**2
+    stroke: 9 mm
+    pilot_pressure: 200 bar
+    cover_pressure: 150 bar
+    orifice_diameter: 1 mm
+    pilot_valve_time: 30 ms
+    wanted_time: 25 ms
+  expect_error: out_of_scope

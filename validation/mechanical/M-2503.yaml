@@ -1,0 +1,267 @@
+calculation: mechanical/M-2503
+cases:
+- id: M-2503-V1
+  title: Cross pin 8 mm
+  kind: hand_calculation
+  source: Moment of the pressure on the pin, integrated over shaft and hub wall.
+  inputs:
+    torque:
+      value: 80
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hub_diameter:
+      value: 50
+      unit: mm
+    pin_diameter:
+      value: 8
+      unit: mm
+    allowable_shear_stress:
+      value: 100
+      unit: MPa
+    allowable_pressure_shaft:
+      value: 120
+      unit: MPa
+    allowable_pressure_hub:
+      value: 90
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 53.0516477
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_shaft:
+        value: 66.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_hub:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.530516477
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_utilization:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_utilization:
+        value: 0.277777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_pin_diameter:
+        value: 5.82692496
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 144.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2503-V2
+  title: Two pins with axial force
+  kind: hand_calculation
+  source: The same integrals with 6 kN along the shaft at right angles to the force from the torque.
+  inputs:
+    torque:
+      value: 50
+      unit: N*m
+    axial_force:
+      value: 6
+      unit: kN
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_diameter:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 10
+      unit: mm
+    pin_count: 2
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 20.6901426
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_shaft:
+        value: 12.0058579
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_hub:
+        value: 15.8113883
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2503-V3
+  title: Round key
+  kind: hand_calculation
+  source: 8000 N at the shaft surface over 8 × 40 mm.
+  inputs:
+    arrangement: lengthwise
+    torque:
+      value: 120
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    pin_diameter:
+      value: 8
+      unit: mm
+    pin_length:
+      value: 40
+      unit: mm
+    allowable_shear_stress:
+      value: 60
+      unit: MPa
+    allowable_pressure_hub:
+      value: 100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_shaft:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_hub:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_pin_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 240.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2503-B1
+  title: Only axial force
+  kind: boundary
+  source: 'Two shear planes: F/(2·A).'
+  inputs:
+    axial_force:
+      value: 6
+      unit: kN
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_diameter:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 38.1971863
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_shaft:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_hub:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2503-W1
+  title: Overloaded thick pin
+  kind: hand_calculation
+  source: 12 mm pin in a 30 mm shaft with 300 N·m.
+  inputs:
+    torque:
+      value: 300
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hub_diameter:
+      value: 50
+      unit: mm
+    pin_diameter:
+      value: 12
+      unit: mm
+    allowable_shear_stress:
+      value: 80
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - pin_weakens_shaft
+    results:
+      shear_stress:
+        value: 88.4194128
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 1.10524266
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_pin_diameter:
+        value: 12.6156626
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2503-R1
+  title: Hub smaller than the shaft
+  kind: reject
+  source: 25 mm hub on a 30 mm shaft.
+  inputs:
+    torque:
+      value: 80
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hub_diameter:
+      value: 25
+      unit: mm
+    pin_diameter:
+      value: 8
+      unit: mm
+  expect_error: out_of_scope
+- id: M-2503-R2
+  title: Pin length missing
+  kind: reject
+  source: A lengthwise pin needs its length.
+  inputs:
+    arrangement: lengthwise
+    torque:
+      value: 120
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    pin_diameter:
+      value: 8
+      unit: mm
+  expect_error: missing_input
+- id: M-2503-R3
+  title: No load
+  kind: reject
+  source: Neither torque nor axial force.
+  inputs:
+    torque:
+      value: 0
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hub_diameter:
+      value: 50
+      unit: mm
+    pin_diameter:
+      value: 8
+      unit: mm
+  expect_error: invalid_value

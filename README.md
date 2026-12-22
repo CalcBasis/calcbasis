@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,437** in total: 1,328 open source, 109 closed source in the hosted service |
-| **Verification cases** | **8,890**: 656 from published literature, 3,822 hand calculations, 311 cross-checks, 1,793 boundary and 2,308 reject cases |
+| **Calculations** | **1,526** in total: 1,414 open source, 112 closed source in the hosted service |
+| **Verification cases** | **9,413**: 703 from published literature, 4,064 hand calculations, 311 cross-checks, 1,890 boundary and 2,445 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,19 +220,20 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 165 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 192 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 4 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 3 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 8 |
+| [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 5 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 5 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 14 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 7 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 6 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 14 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 7 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 7 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 8 |
+| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 1 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 9 |
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 10 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 3 |
@@ -243,15 +244,18 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 19 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 3 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 7 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 14 |
-| [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 11 |
+| [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 4 |
+| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 2 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 15 |
+| [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 12 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 10 |
 | [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |
 
 Clearance and interference of a fit, also at operating temperature, worst-case and statistical tolerance chains,
 press and shrink fits, shafts in torsion and bending, their deflection, fatigue strength and critical speeds, parallel
-keys, strength theories, mean stress and fatigue life, Hertz contact pressure, oil film thickness, the static and
-dynamic load, life, reliability and selection of rolling bearings, the geometry, profile shift, contact ratio, forces and
+keys, splines, taper joints and pins, shaft reactions, curved beams, impact, buckling, torsion of bars that are not round, strength theories,
+mean stress and fatigue life, process capability and reliability, Hertz contact pressure, oil film thickness, the static and
+dynamic load, life, reliability and selection of rolling bearings, linear guides, wire ropes and rope drums, adhesive joints, the geometry, profile shift, contact ratio, forces and
 measurement of spur and helical gears, planetary, bevel and worm gears with their ratios, forces and efficiency, and the
 geometry, tensions and shaft loads of belt and chain drives, springs, couplings, clutches and brakes, flywheels and the
 choice of drives, cams, linkages, vibration mounts, and plain and hydrostatic bearings with their oil film. Gear strength
@@ -260,48 +264,52 @@ and disc springs follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 200 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 229 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 13 |
-| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 29 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 34 |
-| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 30 |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 14 |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 33 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 37 |
+| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 36 |
 | [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 3 |
 | [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 7 |
-| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 12 |
-| [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 5 |
-| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 13 |
-| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 16 |
-| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 9 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 19 |
+| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 15 |
+| [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 8 |
+| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 15 |
+| [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 17 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 12 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 22 |
 | [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 10 |
 
-Hydraulic power, size, flow, flow ripple, piston motion, noise, torque, friction losses and efficiency of pumps and
-motors, the load on gears and bearings of gear pumps, power limiters, motors in series and in parallel, high-low double
-pumps, hydrostatic and traction drives with their torque and power range, charge pumps and loop flushing, braking, hand
-pumps, winches and rotating loads, load force, pump pressure, bore, wall and barrel expansion, force, speed, cushioning,
-end stop impact, stick-slip, tilting, drift, side load and rod buckling of cylinders, their volume and mass, heads held
-by bolted flanges, tie rods, threads or split rings, trunnions, the piston on its rod, scissor lifts, cylinders that
-move together, run ahead of the pump or work in a closed circuit, plunger, double-rod, tandem and telescopic cylinders
-and cylinders in series, the regenerative circuit, pressure boosters, orifices, throttles, spool, notch and poppet
-openings, flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo,
-three-way and counterbalance valves, leakage, friction and side force in gaps, single-rod cylinders on servo valves,
-line bore and pressure drop, also with cold oil, pump inlet pressure, hose length, swelling and whip, filters and
-offline cleaning, density, compressibility and water content of the oil, its viscosity over temperature and pressure,
-force between two pistons, air bubbles under pressure, gas laws, accumulators for energy, emergencies, pulsation, shocks
-and thermal expansion, weight and spring accumulators, the time to empty an accumulator, hydropneumatic springs, work
-cycles, circuit efficiency, supply systems compared, press filling, reservoirs, their walls, air cushion, oil level and
-air release, pressure build-up and decompression, surges, natural frequency, also on an elastic frame, speed droop,
-position control, its ramps and its error under load, the reliability of valves in safety functions, the heat balance
-with cooler, offline cooling loop and heater, pneumatic cylinders, their speed and stiffness, also with an oil brake,
-grippers, valves and blow nozzles, compressors, their power, yearly cost and heat recovery, altitude, free air, leaks
-and leak tests, receivers and their filling time and temperature, ring mains, signal tubes, dew point and condensate,
-and vacuum levels, grippers, also without contact, reservoirs, lines, suction rate and release time. Seals and complete
-circuits follow.
+Hydraulic power, size, true displacement from a test, flow, flow ripple, piston motion, noise, torque, friction losses
+and efficiency of pumps and motors, the load on gears and bearings of gear pumps, the pv value of pistons and slippers,
+power limiters, pumps at variable speed, motors in series and in parallel, high-low double pumps, hydrostatic and
+traction drives with their torque and power range, charge pumps and loop flushing, braking, hand pumps, starting torque,
+winches and rotating loads, load force, pump pressure, bore, wall and barrel expansion, force, speed, cushioning, end
+stop impact, stick-slip, tilting, drift, side load and rod buckling of cylinders, their volume and mass, heads held by
+bolted flanges, tie rods, threads, split rings or wire rings, stop tubes, trunnions, the piston on its rod, scissor
+lifts, cylinders that move together, run ahead of the pump or work in a closed circuit, plunger, double-rod, tandem and
+telescopic cylinders with their sleeves, and cylinders in series, the regenerative circuit, pressure boosters, orifices,
+also with thick oil, short holes, throttles and their drift with the oil temperature, spool, notch and poppet openings,
+flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way,
+cartridge and counterbalance valves, pressure drop curves, leakage, friction and side force in gaps, single-rod
+cylinders on servo valves, line bore and pressure drop, also with cold oil, pump inlet pressure, hose length, swelling
+and whip, filters and offline cleaning, density, compressibility, water content, specific heat and thermal conductivity
+of the oil, its viscosity over temperature and pressure, force between two pistons, air bubbles under pressure, gas
+laws, accumulators for energy, emergencies, pulsation, shocks and thermal expansion, with nitrogen as a real gas or with
+gas bottles, weight and spring accumulators, the time to empty an accumulator, pressure compensators under water,
+hydropneumatic springs, load and work cycles, circuit efficiency, supply systems compared, press filling, reservoirs,
+their walls, air cushion, oil level and air release, pressure build-up and decompression, surges, natural frequency,
+also on an elastic frame, speed droop, position control, its ramps and its error under load and from the valve, the
+reliability of valves in safety functions, the B10 life from a life test, the heat balance with air or water cooler,
+offline cooling loop and heater, pneumatic cylinders, their speed and stiffness, also with an oil brake, rotary
+actuators, air motors, pneumatic muscles, grippers, valves, also from a flow test, blow nozzles, pressure boosters,
+compressors, their power, yearly cost and heat recovery, altitude, free air, leaks and leak tests, receivers and their
+filling time and temperature, ring mains, signal tubes, dew point, condensate and dryers, and vacuum levels, grippers,
+also without contact, reservoirs, lines, suction rate and release time. Seals and complete circuits follow.
 
 </details>
 
@@ -436,7 +444,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,328 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,414 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

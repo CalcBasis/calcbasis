@@ -1,0 +1,221 @@
+calculation: mechanical/M-1503
+cases:
+- id: M-1503-V1
+  title: Slender push rod
+  kind: hand_calculation
+  source: Buckling load as the smallest eigenvalue of the bending equation in finite differences; diameter by bisection
+    on it.
+  inputs:
+    force:
+      value: 8
+      unit: kN
+    length:
+      value: 600
+      unit: mm
+    outer_diameter:
+      value: 20
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_load:
+        value: 44.3562014
+        unit: kN
+        rel_tol: 1.0e-06
+      safety_factor_result:
+        value: 5.54452517
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.541074286
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 17.1531632
+        unit: mm
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 44.3562014
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-1503-V2
+  title: Short tube, fixed and pinned
+  kind: hand_calculation
+  source: Parabola a − b·λ² from equal value and slope at λ_1; length factor from the first root of tan x = x.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    length:
+      value: 500
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+    inner_diameter:
+      value: 30
+      unit: mm
+    ends: fixed_pinned
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 27.9662264
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_slenderness:
+        value: 107.02477
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 342.880143
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 188.508204
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 349.57783
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1503-V3
+  title: Off-centre load
+  kind: hand_calculation
+  source: Deflection from finite differences, stress F/A + F·(e + y)·r/I; failure load where it reaches the yield
+    strength.
+  inputs:
+    force:
+      value: 20
+      unit: kN
+    length:
+      value: 800
+      unit: mm
+    outer_diameter:
+      value: 30
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+    eccentricity:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_stress:
+        value: 46.9026757
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 85.435788
+        unit: kN
+        rel_tol: 1.0e-05
+- id: M-1503-B1
+  title: At the limit slenderness
+  kind: boundary
+  source: Both curves give half the yield strength.
+  inputs:
+    force:
+      value: 8
+      unit: kN
+    length:
+      value: 535.12385122
+      unit: mm
+    outer_diameter:
+      value: 20
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 177.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 55.7632696
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-1503-W1
+  title: Thin free-standing rod
+  kind: hand_calculation
+  source: 'One end free: twice the length; slenderness 240, a quarter of the pinned load.'
+  inputs:
+    force:
+      value: 1
+      unit: kN
+    length:
+      value: 300
+      unit: mm
+    outer_diameter:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+    ends: fixed_free
+  expect:
+    warnings:
+    - column_too_weak
+    - very_slender
+    results:
+      slenderness:
+        value: 240.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 2.77226258
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-1503-R1
+  title: Bore too large
+  kind: reject
+  source: 20 mm bore in a 20 mm rod.
+  inputs:
+    force:
+      value: 8
+      unit: kN
+    length:
+      value: 600
+      unit: mm
+    outer_diameter:
+      value: 20
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+    inner_diameter:
+      value: 20
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1503-R2
+  title: No length
+  kind: reject
+  source: The length must be above zero.
+  inputs:
+    force:
+      value: 8
+      unit: kN
+    length:
+      value: 0
+      unit: mm
+    outer_diameter:
+      value: 20
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope
