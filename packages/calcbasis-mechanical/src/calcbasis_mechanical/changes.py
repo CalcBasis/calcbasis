@@ -4484,6 +4484,9 @@ CATALOG_CHANGES = {
     "mechanical/M-1306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 455},
     ],
+    "mechanical/M-1307": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-1308": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
     ],
@@ -4516,6 +4519,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-1415": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 467},
+    ],
+    "mechanical/M-1417": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-1418": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 494},
@@ -4601,8 +4607,20 @@ CATALOG_CHANGES = {
     "mechanical/M-2209": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
+    "mechanical/M-2210": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-2306": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-2307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
+    ],
+    "mechanical/M-2314": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-2315": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-2316": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -4628,6 +4646,9 @@ CATALOG_CHANGES = {
     "mechanical/M-2409": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
+    "mechanical/M-2412": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-2413": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
     ],
@@ -4639,6 +4660,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-2503": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
+    ],
+    "mechanical/M-2506": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-2507": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-2508": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-2511": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -4754,6 +4784,9 @@ CATALOG_CHANGES = {
     "mechanical/M-4012": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 471},
     ],
+    "mechanical/M-4013": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-4018": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 471},
     ],
@@ -4777,9 +4810,24 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4202": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 494},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": "The warning undercut now also comes for light undercut.",
+            "reason": "The check compared the centre of the tip rounding of the tool with the limit, not the end of its straight flank. Slightly undercut teeth got no warning.",
+            "effect_on_results": "No numerical result changes; the warning appears for a few more gears.",
+            "pr": 502,
+        },
     ],
     "mechanical/M-4203": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 494},
+    ],
+    "mechanical/M-4204": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-4404": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-4407": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
@@ -4792,6 +4840,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4504": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},
+    ],
+    "mechanical/M-4505": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-4601": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},
@@ -4820,6 +4871,9 @@ CATALOG_CHANGES = {
     "mechanical/M-4704": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},
     ],
+    "mechanical/M-4705": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-4706": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 494},
     ],
@@ -4829,7 +4883,13 @@ CATALOG_CHANGES = {
     "mechanical/M-4709": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
+    "mechanical/M-4710": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
     "mechanical/M-4711": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-4804": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
     "mechanical/M-5009": [

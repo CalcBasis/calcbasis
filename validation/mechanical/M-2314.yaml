@@ -1,0 +1,315 @@
+calculation: mechanical/M-2314
+cases:
+- id: M-2314-V1
+  title: Profile 40 mm wide
+  kind: hand_calculation
+  source: Torsion solved with logarithmic sources outside the section; contact forces summed over a drawn outline.
+  inputs:
+    mean_diameter:
+      value: 40.0
+      unit: mm
+    eccentricity:
+      value: 1.2
+      unit: mm
+    length:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 600.0
+      unit: N*m
+    allowable_pressure:
+      value: 120.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 106.103293
+        unit: MPa
+        rel_tol: 0.0002
+      area:
+        value: 1238.54148
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 240741.454
+        unit: mm**4
+        rel_tol: 0.001
+      torsion_modulus:
+        value: 11133.7218
+        unit: mm**3
+        rel_tol: 0.004
+      shear_stress:
+        value: 53.8903353
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_stress:
+        value: 93.3407989
+        unit: MPa
+        rel_tol: 0.004
+      allowable_torque:
+        value: 678.584029
+        unit: N*m
+        rel_tol: 0.0002
+      length_needed:
+        value: 44.2097054
+        unit: mm
+        rel_tol: 0.0002
+      safety:
+        value: 5.35671439
+        unit: '1'
+        rel_tol: 0.004
+      inner_diameter:
+        value: 37.6
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 42.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2314-V2
+  title: With bending
+  kind: hand_calculation
+  source: Torsion solved with logarithmic sources outside the section; contact forces summed over a drawn outline.
+  inputs:
+    mean_diameter:
+      value: 30.0
+      unit: mm
+    eccentricity:
+      value: 1.0
+      unit: mm
+    length:
+      value: 30.0
+      unit: mm
+    torque:
+      value: 250.0
+      unit: N*m
+    bending_moment:
+      value: 200.0
+      unit: N*m
+    yield_strength:
+      value: 600.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 117.892548
+        unit: MPa
+        rel_tol: 0.0002
+      area:
+        value: 694.291972
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 75411.0441
+        unit: mm**4
+        rel_tol: 0.001
+      torsion_modulus:
+        value: 4629.84149
+        unit: mm**3
+        rel_tol: 0.004
+      shear_stress:
+        value: 53.9975289
+        unit: MPa
+        rel_tol: 0.004
+      bending_stress:
+        value: 82.7064245
+        unit: MPa
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 124.850118
+        unit: MPa
+        rel_tol: 0.004
+      safety:
+        value: 4.80576237
+        unit: '1'
+        rel_tol: 0.004
+      inner_diameter:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2314-V3
+  title: Nearly round profile
+  kind: hand_calculation
+  source: Torsion solved with logarithmic sources outside the section; contact forces summed over a drawn outline.
+  inputs:
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    eccentricity:
+      value: 0.5
+      unit: mm
+    length:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 500.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 117.892548
+        unit: MPa
+        rel_tol: 0.0002
+      area:
+        value: 2824.29178
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1268112.12
+        unit: mm**4
+        rel_tol: 0.001
+      torsion_modulus:
+        value: 41035.064
+        unit: mm**3
+        rel_tol: 0.004
+      shear_stress:
+        value: 12.1847013
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_stress:
+        value: 21.1045218
+        unit: MPa
+        rel_tol: 0.004
+      inner_diameter:
+        value: 59.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 61.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2314-B1
+  title: At the allowable pressure
+  kind: boundary
+  source: T = 3·π·e·d·l·p/4 gives the allowable pressure exactly.
+  inputs:
+    mean_diameter:
+      value: 50.0
+      unit: mm
+    eccentricity:
+      value: 1.8
+      unit: mm
+    length:
+      value: 45.0
+      unit: mm
+    torque:
+      value: 763.407014822
+      unit: N*m
+    allowable_pressure:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_radius:
+        value: 10.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2314-W1
+  title: Too short, too weak
+  kind: hand_calculation
+  source: Torsion solved with logarithmic sources outside the section; contact forces summed over a drawn outline.
+  inputs:
+    mean_diameter:
+      value: 25.0
+      unit: mm
+    eccentricity:
+      value: 0.8
+      unit: mm
+    length:
+      value: 15.0
+      unit: mm
+    torque:
+      value: 600.0
+      unit: N*m
+    allowable_pressure:
+      value: 100.0
+      unit: MPa
+    yield_strength:
+      value: 300.0
+      unit: MPa
+  expect:
+    warnings:
+    - pressure_high
+    - shaft_yields
+    results:
+      pressure:
+        value: 848.826344
+        unit: MPa
+        rel_tol: 0.0002
+      area:
+        value: 482.831372
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 36518.1118
+        unit: mm**4
+        rel_tol: 0.001
+      torsion_modulus:
+        value: 2694.89446
+        unit: mm**3
+        rel_tol: 0.004
+      shear_stress:
+        value: 222.643227
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_stress:
+        value: 385.629382
+        unit: MPa
+        rel_tol: 0.004
+      allowable_torque:
+        value: 70.6858363
+        unit: N*m
+        rel_tol: 0.0002
+      length_needed:
+        value: 127.323952
+        unit: mm
+        rel_tol: 0.0002
+      safety:
+        value: 0.777949021
+        unit: '1'
+        rel_tol: 0.004
+      inner_diameter:
+        value: 23.4
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 26.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2314-R1
+  title: Hollow sides
+  kind: reject
+  source: Above d/16 the outline is no longer round outwards.
+  inputs:
+    mean_diameter:
+      value: 40.0
+      unit: mm
+    eccentricity:
+      value: 3.0
+      unit: mm
+    length:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 600.0
+      unit: N*m
+  expect_error: out_of_scope

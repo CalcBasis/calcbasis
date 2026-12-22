@@ -1,0 +1,288 @@
+calculation: mechanical/M-4013
+cases:
+- id: M-4013-V1
+  title: Gear with 30 teeth
+  kind: hand_calculation
+  source: Fillet drawn as the envelope of the rack tip in 200 000 positions; tangent and radius measured on the
+    drawing.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 30
+    contact_diameter:
+      value: 86.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      root_diameter:
+        value: 82.5
+        unit: mm
+        rel_tol: 1.0e-05
+      form_diameter:
+        value: 85.6023179
+        unit: mm
+        rel_tol: 2.0e-05
+      base_diameter:
+        value: 84.5723359
+        unit: mm
+        rel_tol: 1.0e-06
+      root_radius:
+        value: 1.28318405
+        unit: mm
+        rel_tol: 0.001
+      critical_thickness:
+        value: 6.1969548
+        unit: mm
+        rel_tol: 0.0001
+      critical_radius:
+        value: 1.64706225
+        unit: mm
+        rel_tol: 0.001
+      critical_diameter:
+        value: 83.7080696
+        unit: mm
+        rel_tol: 0.0001
+      notch_parameter:
+        value: 1.8812145
+        unit: '1'
+        rel_tol: 0.001
+      contact_margin:
+        value: 0.198841046
+        unit: mm
+        rel_tol: 0.002
+- id: M-4013-V2
+  title: Pinion with 14 teeth and profile shift
+  kind: hand_calculation
+  source: Fillet drawn as the envelope of the rack tip in 200 000 positions; tangent and radius measured on the
+    drawing.
+  inputs:
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 14
+    profile_shift: 0.4
+  expect:
+    no_warnings: true
+    results:
+      root_diameter:
+        value: 24.6
+        unit: mm
+        rel_tol: 1.0e-05
+      form_diameter:
+        value: 26.4355944
+        unit: mm
+        rel_tol: 2.0e-05
+      base_diameter:
+        value: 26.3113934
+        unit: mm
+        rel_tol: 1.0e-06
+      root_radius:
+        value: 0.81918548
+        unit: mm
+        rel_tol: 0.001
+      critical_thickness:
+        value: 4.15852392
+        unit: mm
+        rel_tol: 0.0001
+      critical_radius:
+        value: 0.909803205
+        unit: mm
+        rel_tol: 0.001
+      critical_diameter:
+        value: 25.189675
+        unit: mm
+        rel_tol: 0.0001
+      notch_parameter:
+        value: 2.28539749
+        unit: '1'
+        rel_tol: 0.001
+- id: M-4013-V3
+  title: Tool with a 25° flank and a small rounding
+  kind: hand_calculation
+  source: Fillet drawn as the envelope of the rack tip in 200 000 positions; tangent and radius measured on the
+    drawing.
+  inputs:
+    module:
+      value: 5.0
+      unit: mm
+    teeth: 40
+    pressure_angle:
+      value: 25.0
+      unit: deg
+    root_radius_coefficient: 0.25
+    profile_shift: -0.2
+  expect:
+    no_warnings: true
+    results:
+      root_diameter:
+        value: 185.5
+        unit: mm
+        rel_tol: 1.0e-05
+      form_diameter:
+        value: 189.028622
+        unit: mm
+        rel_tol: 2.0e-05
+      base_diameter:
+        value: 181.261557
+        unit: mm
+        rel_tol: 1.0e-06
+      root_radius:
+        value: 1.58977108
+        unit: mm
+        rel_tol: 0.001
+      critical_thickness:
+        value: 11.3571824
+        unit: mm
+        rel_tol: 0.0001
+      critical_radius:
+        value: 2.52902801
+        unit: mm
+        rel_tol: 0.001
+      critical_diameter:
+        value: 187.20638
+        unit: mm
+        rel_tol: 0.0001
+      notch_parameter:
+        value: 2.24536509
+        unit: '1'
+        rel_tol: 0.001
+- id: M-4013-W1
+  title: Undercut pinion with 10 teeth
+  kind: hand_calculation
+  source: Fillet drawn as the envelope of the rack tip in 200 000 positions; tangent and radius measured on the
+    drawing.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth: 10
+  expect:
+    warnings:
+    - undercut
+    results:
+      root_diameter:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      form_diameter:
+        value: 37.8048176
+        unit: mm
+        rel_tol: 2.0e-05
+      base_diameter:
+        value: 37.5877048
+        unit: mm
+        rel_tol: 1.0e-06
+      root_radius:
+        value: 2.03612164
+        unit: mm
+        rel_tol: 0.001
+      critical_thickness:
+        value: 6.47842725
+        unit: mm
+        rel_tol: 0.0001
+      critical_radius:
+        value: 2.41171115
+        unit: mm
+        rel_tol: 0.001
+      critical_diameter:
+        value: 31.3050914
+        unit: mm
+        rel_tol: 0.0001
+      notch_parameter:
+        value: 1.3431184
+        unit: '1'
+        rel_tol: 0.001
+      undercut:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4013-B1
+  title: Profile shift at the undercut limit
+  kind: boundary
+  source: At x_min the involute begins exactly at the base circle.
+  inputs:
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 12
+    profile_shift: 0.2981009838206883
+  expect:
+    no_warnings: true
+    results:
+      form_diameter:
+        value: 22.5526229
+        unit: mm
+        rel_tol: 1.0e-06
+      least_shift:
+        value: 0.298100984
+        unit: '1'
+        rel_tol: 1.0e-06
+      undercut:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-4013-W2
+  title: Mating tip reaches into the fillet
+  kind: hand_calculation
+  source: Fillet drawn as the envelope of the rack tip in 200 000 positions; tangent and radius measured on the
+    drawing.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 30
+    contact_diameter:
+      value: 85.0
+      unit: mm
+  expect:
+    warnings:
+    - fillet_interference
+    results:
+      root_diameter:
+        value: 82.5
+        unit: mm
+        rel_tol: 1.0e-05
+      form_diameter:
+        value: 85.6023179
+        unit: mm
+        rel_tol: 2.0e-05
+      base_diameter:
+        value: 84.5723359
+        unit: mm
+        rel_tol: 1.0e-06
+      root_radius:
+        value: 1.28318405
+        unit: mm
+        rel_tol: 0.001
+      critical_thickness:
+        value: 6.1969548
+        unit: mm
+        rel_tol: 0.0001
+      critical_radius:
+        value: 1.64706225
+        unit: mm
+        rel_tol: 0.001
+      critical_diameter:
+        value: 83.7080696
+        unit: mm
+        rel_tol: 0.0001
+      notch_parameter:
+        value: 1.8812145
+        unit: '1'
+        rel_tol: 0.001
+      contact_margin:
+        value: -0.301158954
+        unit: mm
+        rel_tol: 0.002
+- id: M-4013-R1
+  title: Part of a tooth
+  kind: reject
+  source: The number of teeth has to be whole.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 17.5
+  expect_error: invalid_value

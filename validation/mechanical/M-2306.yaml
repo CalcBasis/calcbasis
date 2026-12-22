@@ -1,0 +1,307 @@
+calculation: mechanical/M-2306
+cases:
+- id: M-2306-V1
+  title: Shaft with 24 teeth, 30°
+  kind: hand_calculation
+  source: Pin pushed against drawn involute flanks until its distance is half its diameter.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 24
+    pin_diameter:
+      value: 5.0
+      unit: mm
+    width:
+      value: 3.87699081699
+      unit: mm
+    end_diameter:
+      value: 62.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_result:
+        value: 67.917217
+        unit: mm
+        rel_tol: 1.0e-06
+      width_result:
+        value: 3.87699082
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 60.2396217
+        unit: mm
+        rel_tol: 0.0001
+      pin_circle:
+        value: 62.917217
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 51.9615242
+        unit: mm
+        rel_tol: 1.0e-06
+      pin_overhang:
+        value: 2.70860848
+        unit: mm
+        rel_tol: 0.0001
+- id: M-2306-V2
+  title: Hub with 24 teeth, 30°
+  kind: hand_calculation
+  source: Pin pushed against drawn involute flanks until its distance is half its diameter.
+  inputs:
+    part: hub
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 24
+    pin_diameter:
+      value: 4.25
+      unit: mm
+    width:
+      value: 3.98699081699
+      unit: mm
+    end_diameter:
+      value: 57.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_result:
+        value: 54.0819107
+        unit: mm
+        rel_tol: 1.0e-06
+      width_result:
+        value: 3.98699082
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 60.3819702
+        unit: mm
+        rel_tol: 0.0001
+      pin_circle:
+        value: 58.3319107
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 51.9615242
+        unit: mm
+        rel_tol: 1.0e-06
+      pin_overhang:
+        value: 1.70904464
+        unit: mm
+        rel_tol: 0.0001
+- id: M-2306-V3
+  title: Odd number of teeth, 45°, from the measurement
+  kind: hand_calculation
+  source: Pin pushed against drawn involute flanks until its distance is half its diameter.
+  inputs:
+    module:
+      value: 1.25
+      unit: mm
+    teeth: 21
+    pressure_angle:
+      value: 45.0
+      unit: deg
+    pin_diameter:
+      value: 2.25
+      unit: mm
+    measurement:
+      value: 29.55533886
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_result:
+        value: 29.5553389
+        unit: mm
+        rel_tol: 1.0e-06
+      width_result:
+        value: 1.9
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 25.7729293
+        unit: mm
+        rel_tol: 0.0001
+      pin_circle:
+        value: 27.3819042
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 26.25
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 18.561553
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2306-V4
+  title: Hub with 17 spaces, 37.5°, from the measurement
+  kind: hand_calculation
+  source: Pin pushed against drawn involute flanks until its distance is half its diameter.
+  inputs:
+    part: hub
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 17
+    pressure_angle:
+      value: 37.5
+      unit: deg
+    pin_diameter:
+      value: 5.0
+      unit: mm
+    measurement:
+      value: 43.75984356
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_result:
+        value: 43.7598436
+        unit: mm
+        rel_tol: 1.0e-06
+      width_result:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 51.9496955
+        unit: mm
+        rel_tol: 0.0001
+      pin_circle:
+        value: 48.9687356
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 51.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 40.4610204
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2306-B1
+  title: Pin centre on the pitch circle
+  kind: boundary
+  source: With D_p = d_b·(π/z − s/d) the pin centre lies on the pitch circle, so M = d + D_p.
+  inputs:
+    module:
+      value: 2.0
+      unit: mm
+    teeth: 20
+    pin_diameter:
+      value: 2.72069904635
+      unit: mm
+    width:
+      value: 3.14159265359
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_result:
+        value: 42.720699
+        unit: mm
+        rel_tol: 1.0e-06
+      pin_circle:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 1.73205081
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2306-W1
+  title: Pin too small to stand out
+  kind: hand_calculation
+  source: Pin pushed against drawn involute flanks until its distance is half its diameter.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 24
+    pin_diameter:
+      value: 3.9
+      unit: mm
+    width:
+      value: 3.92699081699
+      unit: mm
+    end_diameter:
+      value: 65.0
+      unit: mm
+  expect:
+    warnings:
+    - pin_hidden
+    results:
+      measurement_result:
+        value: 64.8752164
+        unit: mm
+        rel_tol: 1.0e-06
+      width_result:
+        value: 3.92699082
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 59.0281472
+        unit: mm
+        rel_tol: 0.0001
+      pin_circle:
+        value: 60.9752164
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 51.9615242
+        unit: mm
+        rel_tol: 1.0e-06
+      pin_overhang:
+        value: -0.0623917846
+        unit: mm
+        rel_tol: 0.0001
+- id: M-2306-R1
+  title: Pin that falls through the space
+  kind: reject
+  source: It does not touch the flanks above the base circle.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 24
+    pin_diameter:
+      value: 0.4
+      unit: mm
+    width:
+      value: 3.92699081699
+      unit: mm
+  expect_error: invalid_value
+- id: M-2306-R2
+  title: Thickness and measurement together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 24
+    pin_diameter:
+      value: 5.0
+      unit: mm
+    width:
+      value: 3.9
+      unit: mm
+    measurement:
+      value: 68.0
+      unit: mm
+  expect_error: conflicting_inputs
