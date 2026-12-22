@@ -1,0 +1,80 @@
+calculation: mechanical/F-2201
+cases:
+- id: F-2201-V1
+  title: 50 L/min into 100 cm³/rev, 95 %
+  kind: hand_calculation
+  source: n = 50000 x 0.95/100 = 475 rpm; without leakage 500 rpm; leakage 2.5 L/min.
+  inputs:
+    flow: 50 L/min
+    displacement: 100 cm3/rev
+    volumetric_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 475.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      theoretical_speed:
+        value: 500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 2.5
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2201-P1
+  title: Esposito Example 7.5
+  kind: published
+  source: 'Displacement 0.082 L, flow 0.0006 m³/s: printed motor speed 439 rpm.'
+  inputs:
+    flow: 0.0006 m**3/s
+    displacement: 0.082 L
+    volumetric_efficiency: 1
+  expect:
+    results:
+      speed:
+        value: 439.0
+        unit: rpm
+        rel_tol: 0.001
+- id: F-2201-P2
+  title: Esposito Example 7.2, US units
+  kind: published
+  source: 'Displacement 5 in³, flow 10 gpm: printed motor speed 462 rpm.'
+  inputs:
+    flow: 10 gpm
+    displacement: 5 in3/rev
+    volumetric_efficiency: 1
+  expect:
+    results:
+      speed:
+        value: 462.0
+        unit: rpm
+        rel_tol: 0.0001
+- id: F-2201-B1
+  title: Very low efficiency
+  kind: boundary
+  source: 'At η_v = 0.1 nine tenths of the flow leak past: n = 50 rpm.'
+  inputs:
+    flow: 50 L/min
+    displacement: 100 cm3/rev
+    volumetric_efficiency: 0.1
+  expect:
+    results:
+      speed:
+        value: 50.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 45.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2201-R1
+  title: No flow
+  kind: reject
+  source: Without flow the motor stands still.
+  inputs:
+    flow: 0 L/min
+    displacement: 100 cm3/rev
+    volumetric_efficiency: 0.95
+  expect_error: out_of_scope

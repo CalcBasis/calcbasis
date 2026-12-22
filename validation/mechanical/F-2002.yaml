@@ -1,0 +1,114 @@
+calculation: mechanical/F-2002
+cases:
+- id: F-2002-P1
+  title: NPTEL Example 1.16
+  kind: published
+  source: 'NPTEL Lecture 9, Example 1.16: 120 cm³/rev, 1440 rpm, 60 bar, 0.0015 m³/s, 130 N·m. Printed: volumetric
+    52 %, mechanical 88 %, overall 46 %, input 19.6 kW, output 9 kW, theoretical torque 114.7 N·m.'
+  inputs:
+    displacement: 120 cm3/rev
+    speed: 1440 rpm
+    pressure_difference: 60 bar
+    actual_flow: 0.0015 m**3/s
+    input_torque: 130 N*m
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.52
+        unit: '1'
+        rel_tol: 0.005
+      hydromechanical_efficiency:
+        value: 0.88
+        unit: '1'
+        rel_tol: 0.005
+      overall_efficiency:
+        value: 0.46
+        unit: '1'
+        rel_tol: 0.005
+      input_power:
+        value: 19.6
+        unit: kW
+        rel_tol: 0.002
+      output_power:
+        value: 9.0
+        unit: kW
+        rel_tol: 1.0e-06
+      theoretical_torque:
+        value: 114.7
+        unit: N*m
+        rel_tol: 0.002
+- id: F-2002-V1
+  title: 45 cm³/rev pump on a test stand
+  kind: hand_calculation
+  source: Q_th = 67.5 L/min, η_v = 63/67.5 = 0.933333; T_th = 45e-6 x 210e5/2π = 150.401 N·m, η_hm = 150.401/163 =
+    0.922707; P_in = 163 x 157.0796 = 25.6040 kW, P = 210e5 x 0.00105 = 22.05 kW, loss 3.5540 kW.
+  inputs:
+    displacement: 45 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 210 bar
+    actual_flow: 63 L/min
+    input_torque: 163 N*m
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydromechanical_efficiency:
+        value: 0.922708106
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.861194232
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 3.55398013
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2002-B1
+  title: Loss-free pump
+  kind: boundary
+  source: Flow and torque equal to the theoretical values give efficiencies of 1 and no loss.
+  inputs:
+    displacement: 100 cm3/rev
+    speed: 1000 rpm
+    pressure_difference: 100 bar
+    actual_flow: 100 L/min
+    input_torque:
+      value: 159.15494309189535
+      unit: N*m
+  expect:
+    results:
+      overall_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2002-R1
+  title: More flow than the displacement allows
+  kind: reject
+  source: '75 L/min measured, 67.5 L/min theoretical: the values do not belong together.'
+  inputs:
+    displacement: 45 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 210 bar
+    actual_flow: 75 L/min
+    input_torque: 163 N*m
+  expect_error: out_of_scope
+- id: F-2002-R2
+  title: Torque below the theoretical torque
+  kind: reject
+  source: 140 N·m measured, 150.4 N·m theoretical.
+  inputs:
+    displacement: 45 cm3/rev
+    speed: 1500 rpm
+    pressure_difference: 210 bar
+    actual_flow: 63 L/min
+    input_torque: 140 N*m
+  expect_error: out_of_scope

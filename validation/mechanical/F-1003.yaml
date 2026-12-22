@@ -1,0 +1,112 @@
+calculation: mechanical/F-1003
+cases:
+- id: F-1003-V1
+  title: Pump at 200 bar and 60 L/min, overall efficiency 0.85
+  kind: hand_calculation
+  source: P = 200e5 Pa x 0.001 m³/s = 20 kW; shaft power 20/0.85 = 23.5294 kW.
+  inputs:
+    pressure_difference:
+      value: 200
+      unit: bar
+    flow:
+      value: 60
+      unit: L/min
+    overall_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      power:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 23.5294118
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-1003-V2
+  title: Flow a 7.5 kW drive allows at 150 bar
+  kind: hand_calculation
+  source: Q = 7500/(150e5) = 0.0005 m³/s = 30 L/min.
+  inputs:
+    pressure_difference:
+      value: 150
+      unit: bar
+    hydraulic_power:
+      value: 7.5
+      unit: kW
+  expect:
+    results:
+      flow_rate:
+        value: 30.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1003-V3
+  title: Pressure from power and flow
+  kind: hand_calculation
+  source: p = 10000 W/(40/60000 m³/s) = 150 bar.
+  inputs:
+    flow:
+      value: 40
+      unit: L/min
+    hydraulic_power:
+      value: 10
+      unit: kW
+  expect:
+    results:
+      pressure:
+        value: 150.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1003-P1
+  title: US formula hp = gpm x psi/1714
+  kind: published
+  source: 'CFI fluid power formulas: 10 gpm at 1000 psi and pump efficiency 0.85 need 10 x 1000/(1714 x 0.85) = 6.864
+    hp (the constant is rounded).'
+  inputs:
+    pressure_difference:
+      value: 1000
+      unit: psi
+    flow:
+      value: 10
+      unit: gpm
+    overall_efficiency: 0.85
+  expect:
+    results:
+      input_power:
+        value: 6.86388908
+        unit: hp
+        rel_tol: 0.0003
+- id: F-1003-B1
+  title: Above 700 bar
+  kind: boundary
+  source: 800e5 x 0.0001 = 8 kW; the pressure is flagged.
+  inputs:
+    pressure_difference:
+      value: 800
+      unit: bar
+    flow:
+      value: 6
+      unit: L/min
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      power:
+        value: 8.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-1003-R1
+  title: All three given
+  kind: reject
+  source: Two of the three are needed; three over-determine the result.
+  inputs:
+    pressure_difference:
+      value: 200
+      unit: bar
+    flow:
+      value: 60
+      unit: L/min
+    hydraulic_power:
+      value: 20
+      unit: kW
+  expect_error: missing_input
