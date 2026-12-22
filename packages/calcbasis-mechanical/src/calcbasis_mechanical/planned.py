@@ -1119,6 +1119,18 @@ _PLANNED = (
         keywords=('reduced stress method', 'EN 1993-1-5 section 10', 'plate buckling combined stresses', 'alpha ult k plate', '板件 折减应力法', '欧标 板件屈曲 组合应力', '腹板 组合应力 屈曲 欧标'),
         related=('mechanical/G-5004', 'mechanical/G-5005', 'mechanical/G-5101', 'mechanical/G-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-6503',
+        name='Initial rotational stiffness of a beam-to-column joint by the component method (EN 1993-1-8 6.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Rotational stiffness S_j,ini and S_j of a single-sided or double-sided beam-to-column joint with a welded or bolted end-plate connection by the component method of EN 1993-1-8 6.3: stiffness coefficients k1 to k5 and k10 of table 6.11, the equivalent coefficient k_eq and lever arm z_eq for two or three bolt-rows (6.29 to 6.31), and μ for the moment level (6.28).'
+        ),
+        methods=('EN 1993-1-8:2005 incl. AC:2009 6.3.1 to 6.3.3 (6.27) to (6.31); tables 5.4, 6.8 to 6.11',),
+        keywords=('joint rotational stiffness', 'Sj,ini component method', 'EN 1993-1-8 6.3', 'stiffness coefficients k1 k2 k3', 'keq zeq end plate', '欧标 节点 初始转动刚度', '组件法 刚度系数', '梁柱节点 刚度 欧标'),
+        related=('mechanical/G-6501', 'mechanical/G-6308'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

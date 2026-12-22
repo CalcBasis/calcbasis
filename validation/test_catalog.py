@@ -475,6 +475,7 @@ def test_published_slugs_never_change():
         "mechanical/G-4106": "g-4106-en-interaction-method-1",
         "mechanical/G-4109": "g-4109-en-general-method",
         "mechanical/G-5009": "g-5009-en-reduced-stress-method",
+        "mechanical/G-6503": "g-6503-en-joint-initial-stiffness",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
