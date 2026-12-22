@@ -1,0 +1,89 @@
+calculation: mechanical/F-6102
+cases:
+- id: F-6102-P1
+  title: Sullivan Example 12.4, isothermal
+  kind: published
+  source: 'Sullivan Example 12.4 (FOSSEE companion): 5 gal between 3000 and 2000 psi, precharge 1500 psi. Printed:
+    20.049 gal.'
+  inputs:
+    usable_volume: 5 gal
+    polytropic_exponent: 1
+    precharge_pressure: 1500 psi
+    minimum_pressure: 2000 psi
+    maximum_pressure: 3000 psi
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      accumulator_volume:
+        value: 20.049
+        unit: gal
+        rel_tol: 5.0e-05
+- id: F-6102-P2
+  title: Sullivan Example 12.5, adiabatic
+  kind: published
+  source: 'Sullivan Example 12.5: the same 1155 in³ with n = 1.4. Printed: 5660.756 in³.'
+  inputs:
+    usable_volume: 1155 inch**3
+    polytropic_exponent: 1.4
+    precharge_pressure: 1500 psi
+    minimum_pressure: 2000 psi
+    maximum_pressure: 3000 psi
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      accumulator_volume:
+        value: 5660.756
+        unit: inch**3
+        rel_tol: 1.0e-06
+- id: F-6102-V1
+  title: 3 L in a fast cycle, 90/100/200 bar
+  kind: hand_calculation
+  source: 'V_0 = 3/0.36043691 = 8.323232 L; slow: 3/0.44823069 = 6.692982 L.'
+  inputs:
+    usable_volume: 3 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    polytropic_exponent: 1.4
+  expect:
+    no_warnings: true
+    results:
+      accumulator_volume:
+        value: 8.32323192
+        unit: L
+        rel_tol: 1.0e-06
+      isothermal_size:
+        value: 6.69298207
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6102-B1
+  title: Precharge above 0.9 of the lowest pressure
+  kind: boundary
+  source: V_0 = 3/0.47285517 = 6.344437 L, and the precharge is flagged.
+  inputs:
+    usable_volume: 3 L
+    precharge_pressure: 95 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    polytropic_exponent: 1
+  expect:
+    warnings:
+    - precharge_high
+    results:
+      accumulator_volume:
+        value: 6.34443736
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6102-R1
+  title: No pressure difference
+  kind: reject
+  source: Without a pressure difference no oil is given.
+  inputs:
+    usable_volume: 3 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 100 bar
+    polytropic_exponent: 1
+  expect_error: out_of_scope

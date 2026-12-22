@@ -1,0 +1,73 @@
+calculation: mechanical/F-1205
+cases:
+- id: F-1205-V1
+  title: Steel pipe 24 x 2 mm
+  kind: hand_calculation
+  source: (576 + 400)/(576 - 400) + 0.3 = 5.8454545; K_c = 210000/11.690909 = 17962.6750 MPa; K_e = 1/(1/1500 + 1/K_c)
+    = 1384.39410 MPa.
+  inputs:
+    bulk_modulus: 1500 MPa
+    inside_diameter: 20 mm
+    wall_thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      wall_modulus:
+        value: 17962.675
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_bulk_modulus:
+        value: 1384.3941
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1205-V2
+  title: Hose of 600 MPa
+  kind: hand_calculation
+  source: K_e = 1500 x 600/2100 = 428.571 MPa.
+  inputs:
+    bulk_modulus: 1500 MPa
+    container_modulus: 600 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_bulk_modulus:
+        value: 428.571429
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1205-B1
+  title: Thin wall
+  kind: boundary
+  source: 'D/t = 100: K_c = 1968.3121 MPa, against t·E/D = 2000 MPa of the thin-wall formula.'
+  inputs:
+    bulk_modulus: 1500 MPa
+    inside_diameter: 100 mm
+    wall_thickness: 1 mm
+    elastic_modulus: 200 GPa
+  expect:
+    results:
+      wall_modulus:
+        value: 1968.31212
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1205-R1
+  title: Neither wall nor hose modulus
+  kind: reject
+  source: Nothing says how much the walls stretch.
+  inputs:
+    bulk_modulus: 1500 MPa
+    inside_diameter: 20 mm
+  expect_error: missing_input
+- id: F-1205-R2
+  title: Wall and hose modulus together
+  kind: reject
+  source: Only one of them describes the container.
+  inputs:
+    bulk_modulus: 1500 MPa
+    inside_diameter: 20 mm
+    wall_thickness: 2 mm
+    container_modulus: 600 MPa
+  expect_error: invalid_value

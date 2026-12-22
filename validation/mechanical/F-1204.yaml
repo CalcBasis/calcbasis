@@ -1,0 +1,90 @@
+calculation: mechanical/F-1204
+cases:
+- id: F-1204-V1
+  title: 1 % air at 50 bar, fast change
+  kind: hand_calculation
+  source: V_g = 0.01 x (1.01325/51.01325)^(1/1.4) = 0.000608569; V_l = 0.99 x (1 - 5/1500) = 0.9867; K_g = 1.4 x 5.101325
+    = 7.141855 MPa; K_e = 1328.79295 MPa.
+  inputs:
+    bulk_modulus: 1500 MPa
+    air_fraction: 1 %
+    working_pressure: 50 bar
+    polytropic_exponent: 1.4
+  expect:
+    no_warnings: true
+    results:
+      effective_bulk_modulus:
+        value: 1328.79295
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 0.885861965
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1204-V2
+  title: 2 % air at 5 bar, slow change
+  kind: hand_calculation
+  source: 'K_g = 0.601325 MPa; the air takes 0.00337006 of the volume and governs: K_e = 159.88763 MPa, a tenth of
+    the oil alone.'
+  inputs:
+    bulk_modulus: 1800 MPa
+    air_fraction: 0.02
+    working_pressure: 5 bar
+    polytropic_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_bulk_modulus:
+        value: 159.887628
+        unit: MPa
+        rel_tol: 1.0e-06
+      gas_modulus:
+        value: 0.601325
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1204-B1
+  title: Oil without air
+  kind: boundary
+  source: Without air the modulus is that of the oil.
+  inputs:
+    bulk_modulus: 1500 MPa
+    air_fraction: 0
+    working_pressure: 100 bar
+    polytropic_exponent: 1.4
+  expect:
+    results:
+      effective_bulk_modulus:
+        value: 1500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      air_fraction_at_pressure:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-1204-B2
+  title: Foam
+  kind: boundary
+  source: 20 % air is flagged; K_e = 758.08504 MPa.
+  inputs:
+    bulk_modulus: 1500 MPa
+    air_fraction: 0.2
+    working_pressure: 100 bar
+    polytropic_exponent: 1.4
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      effective_bulk_modulus:
+        value: 758.085043
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-1204-R1
+  title: Air fraction of 1.5
+  kind: reject
+  source: A fraction above one half is not oil with air.
+  inputs:
+    bulk_modulus: 1500 MPa
+    air_fraction: 1.5
+    working_pressure: 100 bar
+    polytropic_exponent: 1.4
+  expect_error: out_of_scope
