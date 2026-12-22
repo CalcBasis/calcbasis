@@ -97,6 +97,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "k_z": r"k_z",
+    "u_k": r"u_k",
+    "i_y/h": r"i_y/h",
+    "i_z/b": r"i_z/b",
+    "e_z": r"e_z",
+    "e_y": r"e_y",
     "z_s": r"z_s",
     "z_c": r"z_c",
     "h_c,eff": r"h_{c,eff}",
@@ -7732,6 +7738,20 @@ STEEL = {
             r"\beta_y = \dfrac{1}{I_y}\int z(y^2 + z^2)\,dA - 2z_s",
             r"z_s = \dfrac{h_s I_{z2}}{I_{z1} + I_{z2}}, \quad I_w = \dfrac{I_{z1}I_{z2}h_s^2}{I_{z1} + I_{z2}}",
             r"M_{cr,0} = \dfrac{\pi^2EI_z}{L^2}\left[\dfrac{\beta_y}{2} + \sqrt{\dfrac{\beta_y^2}{4} + \dfrac{I_w + GI_tL^2/(\pi^2E)}{I_z}}\right]",
+        ],
+    },
+    "mechanical/G-1219": {
+        "group": "steel-sections",
+        "slug": "g-1219-section-kern",
+        "featured_case": "G-1219-V3",
+        "guidance": (
+            "Use this to see how far off centre a load may act on a column, base plate or pedestal before one side goes into tension, or to get the exact ratio of the radius of gyration to the outside size when you pick a first section. Enter the shape and its dimensions, and the force and eccentricities if you want the stresses."
+        ),
+        "formulas_latex": [
+            r"k_z = \dfrac{2I_y}{Ah}, \quad k_y = \dfrac{2I_z}{Ab}",
+            r"u_k = \dfrac{|e_z|}{k_z} + \dfrac{|e_y|}{k_y} \quad \left(\text{round: } \dfrac{\sqrt{e_z^2 + e_y^2}}{k}\right)",
+            r"\sigma_1 = \dfrac{N}{A}(1 + u_k), \quad \sigma_2 = \dfrac{N}{A}(1 - u_k)",
+            r"i_y = \sqrt{I_y/A}, \quad i_z = \sqrt{I_z/A}",
         ],
     },
 }
