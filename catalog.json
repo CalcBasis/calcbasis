@@ -62,6 +62,26 @@
       "name_zh": "安全泄放",
       "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
     },
+    "fluid-power-basics": {
+      "name": "Fluid power basics",
+      "name_zh": "流体动力基础",
+      "description": "Pressure, flow and power of hydraulic oil, and the basic relations that pumps, cylinders and valves share."
+    },
+    "hydraulic-pumps-motors": {
+      "name": "Hydraulic pumps and motors",
+      "name_zh": "液压泵与液压马达",
+      "description": "Flow, torque, power and efficiency of positive-displacement pumps and hydraulic motors from their displacement, speed and pressure."
+    },
+    "hydraulic-cylinders": {
+      "name": "Hydraulic cylinders",
+      "name_zh": "液压缸",
+      "description": "Areas, force, speed and return flow of single-rod hydraulic cylinders, and the regenerative connection for rapid advance."
+    },
+    "pneumatics": {
+      "name": "Pneumatics",
+      "name_zh": "气动",
+      "description": "Force, load ratio and air consumption of pneumatic cylinders."
+    },
     "load-basis": {
       "name": "Design basis, dead and live loads",
       "name_zh": "荷载基础、恒载与活载",
@@ -219,11 +239,23 @@
     }
   },
   "counts": {
-    "available": 942,
+    "available": 955,
     "hosted": 94,
     "planned": 0
   },
   "engine_changes": [
+    {
+      "date": "2026-12-22",
+      "summary": "A displacement can be given per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute, and cm3, in3 and ft3 are accepted.",
+      "reason": "Makers of hydraulic pumps and motors write displacement and flow this way; these spellings were refused or misread before.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 450,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "summary": "A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm or rad/s were always right.",
@@ -10490,7 +10522,7 @@
             "hard_min_exclusive": true,
             "unit": "N*m"
           },
-          "symbol_latex": "T_{\\mathrm{th}}"
+          "symbol_latex": "T_{th}"
         }
       ],
       "outputs": [
@@ -15531,6 +15563,2925 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/F-1003",
+      "name": "Hydraulic power from pressure and flow (P = p·Q)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydraulic power P = Δp·Q of an oil flow, in the working form P [kW] = Δp [bar]·Q [L/min]/600, solved for whichever of power, pressure or flow is left out, with the shaft power a pump of the given overall efficiency needs. The same expression gives the heat released when oil is throttled through a valve.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference across the pump, motor or valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "flow",
+          "description": "Volume flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "hydraulic_power",
+          "description": "Hydraulic power, when pressure or flow is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "overall_efficiency",
+          "description": "Overall efficiency of the pump, for its shaft power. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal pump: the shaft power then equals the hydraulic power",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "power",
+          "description": "Hydraulic power.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure difference.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "flow_rate",
+          "description": "Volume flow.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "input_power",
+          "description": "Shaft power at the given overall efficiency.",
+          "unit": "kW",
+          "symbol": "P_in",
+          "symbol_latex": "P_{in}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = Δp·Q (P [kW] = Δp [bar]·Q [L/min]/600)",
+          "latex": "P = \\Delta p\\, Q \\quad \\left( P\\,[\\text{kW}] = \\frac{\\Delta p\\,[\\text{bar}]\\; Q\\,[\\text{L/min}]}{600} \\right)"
+        },
+        {
+          "text": "P_in = P/η_t",
+          "latex": "P_{in} = \\frac{P}{\\eta_t}"
+        }
+      ],
+      "assumptions": [
+        "The flow is the same at the inlet and the outlet: compression of the oil is neglected."
+      ],
+      "limitations": [
+        "Steady flow; the efficiency is an input and is not estimated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-2003",
+        "mechanical/F-2202",
+        "mechanical/P-338"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-1003.yaml"
+      },
+      "name_zh": "液压功率（压力乘流量，P = p·Q/600）",
+      "keywords": [
+        "hydraulic power",
+        "fluid power",
+        "hydraulic horsepower",
+        "pressure times flow",
+        "pQ/600",
+        "gpm psi 1714",
+        "power pack",
+        "液压功率",
+        "压力乘流量"
+      ],
+      "group": "fluid-power-basics",
+      "slug": "f-1003-hydraulic-power",
+      "guidance": "Use this for the power carried by a flow of oil, or for the pressure or flow that a given power allows: give any two of the three. With the overall efficiency of the pump it also gives the shaft power. Use the pressure drop of a valve instead of the pump pressure to get the heat it releases. For a pump known by its displacement use mechanical/F-2003.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-1003-V1"
+    },
+    {
+      "id": "mechanical/F-2001",
+      "name": "Hydraulic pump flow from displacement and speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Theoretical flow Q_th = V_g·n of a gear, vane or piston pump and the flow it delivers, Q = Q_th·η_v, with the internal leakage as the difference. For a variable pump give the displacement at its present setting.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "displacement",
+          "description": "Geometric displacement of the pump per shaft revolution. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "speed",
+          "description": "Shaft speed of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10000.0,
+            "unit": "rpm",
+            "reason": "positive-displacement machines rarely turn faster than this; check the unit of the speed"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency of the pump at the working pressure, speed and viscosity, from its data sheet. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "actual_flow",
+          "description": "Flow delivered.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "theoretical_flow",
+          "description": "Theoretical flow, without leakage.",
+          "unit": "L/min",
+          "symbol": "Q_th",
+          "symbol_latex": "Q_{th}"
+        },
+        {
+          "name": "leakage_flow",
+          "description": "Internal leakage.",
+          "unit": "L/min",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_th = V_g·n",
+          "latex": "Q_{th} = V_g\\, n"
+        },
+        {
+          "text": "Q = Q_th·η_v",
+          "latex": "Q = Q_{th}\\, \\eta_v"
+        },
+        {
+          "text": "Q_L = Q_th − Q",
+          "latex": "Q_L = Q_{th} - Q"
+        }
+      ],
+      "assumptions": [
+        "The flow is stated at the inlet density; compression of the oil at the outlet pressure is neglected."
+      ],
+      "limitations": [
+        "The volumetric efficiency depends on pressure, speed and viscosity; use the value of the working point.",
+        "Flow lost to cavitation at the inlet is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 1, Lecture 9 (pump performance)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Definitions of volumetric, mechanical and overall efficiency; Examples 1.16 and 1.17",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%209.pdf",
+          "note": "Read for the definitions and the worked numbers; the relations are restated in our own words."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-2002",
+        "mechanical/F-2003",
+        "mechanical/F-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2001.yaml"
+      },
+      "name_zh": "液压泵流量（理论流量与实际流量）",
+      "keywords": [
+        "hydraulic pump flow",
+        "pump delivery",
+        "displacement",
+        "cc/rev",
+        "volumetric efficiency",
+        "gear pump",
+        "vane pump",
+        "piston pump",
+        "液压泵流量",
+        "排量",
+        "容积效率",
+        "pump flow rate",
+        "pump gpm",
+        "齿轮泵流量",
+        "泵排量 转速 流量"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2001-hydraulic-pump-flow",
+      "guidance": "Use this to get the flow a hydraulic pump delivers at a shaft speed. Give the displacement per revolution and the volumetric efficiency at the working pressure from the data sheet. The result feeds the cylinder speed, mechanical/F-3003, or the motor speed, mechanical/F-2201. For the power and torque of the drive use mechanical/F-2003.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-2001-V1"
+    },
+    {
+      "id": "mechanical/F-2002",
+      "name": "Hydraulic pump efficiencies from measured flow and torque",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volumetric efficiency η_v = Q/(V_g·n), hydromechanical efficiency η_hm = V_g·Δp/(2π·T) and overall efficiency η_t = η_v·η_hm of a hydraulic pump from a test: flow, pressure difference, speed and shaft torque. Also the shaft power, the hydraulic power and the loss that turns into heat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "displacement",
+          "description": "Geometric displacement of the pump per shaft revolution. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "speed",
+          "description": "Shaft speed of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10000.0,
+            "unit": "rpm",
+            "reason": "positive-displacement machines rarely turn faster than this; check the unit of the speed"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference between outlet and inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "actual_flow",
+          "description": "Measured flow at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "input_torque",
+          "description": "Measured torque at the pump shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "hydromechanical_efficiency",
+          "description": "Hydromechanical efficiency.",
+          "unit": "1",
+          "symbol": "η_hm",
+          "symbol_latex": "\\eta_{hm}"
+        },
+        {
+          "name": "overall_efficiency",
+          "description": "Overall efficiency.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "input_power",
+          "description": "Shaft power.",
+          "unit": "kW",
+          "symbol": "P_in",
+          "symbol_latex": "P_{in}"
+        },
+        {
+          "name": "output_power",
+          "description": "Hydraulic power delivered.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "power_loss",
+          "description": "Power turned into heat.",
+          "unit": "kW",
+          "symbol": "P_L",
+          "symbol_latex": "P_{L}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "theoretical_flow",
+          "description": "Theoretical flow.",
+          "unit": "L/min",
+          "symbol": "Q_th",
+          "symbol_latex": "Q_{th}"
+        },
+        {
+          "name": "theoretical_torque",
+          "description": "Theoretical torque.",
+          "unit": "N*m",
+          "symbol": "T_th",
+          "symbol_latex": "T_{th}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_v = Q/(V_g·n)",
+          "latex": "\\eta_v = \\frac{Q}{V_g\\, n}"
+        },
+        {
+          "text": "η_hm = V_g·Δp/(2π·T)",
+          "latex": "\\eta_{hm} = \\frac{V_g\\, \\Delta p}{2 \\pi T}"
+        },
+        {
+          "text": "η_t = η_v·η_hm = Δp·Q/(2π·n·T)",
+          "latex": "\\eta_t = \\eta_v\\, \\eta_{hm} = \\frac{\\Delta p\\, Q}{2 \\pi n T}"
+        },
+        {
+          "text": "P_L = 2π·n·T − Δp·Q",
+          "latex": "P_L = 2 \\pi n T - \\Delta p\\, Q"
+        }
+      ],
+      "assumptions": [
+        "The flow is measured, or converted, at the outlet pressure; compression of the oil is neglected."
+      ],
+      "limitations": [
+        "Pumps only. In a motor the losses act the other way round, so the expressions invert."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 1, Lecture 9 (pump performance)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Definitions of volumetric, mechanical and overall efficiency; Examples 1.16 and 1.17",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%209.pdf",
+          "note": "Read for the definitions and the worked numbers; the relations are restated in our own words."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-2001",
+        "mechanical/F-2003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-2002.yaml"
+      },
+      "name_zh": "液压泵效率（由实测流量和扭矩求容积、机械与总效率）",
+      "keywords": [
+        "pump efficiency",
+        "volumetric efficiency",
+        "mechanical efficiency",
+        "hydromechanical efficiency",
+        "overall efficiency",
+        "pump test",
+        "worn pump",
+        "液压泵效率",
+        "容积效率",
+        "机械效率",
+        "总效率"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2002-hydraulic-pump-efficiency",
+      "guidance": "Use this to evaluate a pump test or to judge whether a pump is worn: give the displacement, the speed, the pressure difference, the measured flow and the shaft torque, all at the same working point. A volumetric efficiency well below the data sheet points to internal leakage. A result above 1 is refused, because the measured values then cannot belong together.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-2002-V1"
+    },
+    {
+      "id": "mechanical/F-2003",
+      "name": "Hydraulic pump drive torque and input power",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque T = V_g·Δp/(2π·η_hm) at the shaft of a hydraulic pump and the input power P_in = 2π·n·T = Δp·Q/η_t, with the flow delivered. Use it to choose the electric motor or engine and the coupling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "displacement",
+          "description": "Geometric displacement of the pump per shaft revolution. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference between outlet and inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "speed",
+          "description": "Shaft speed of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10000.0,
+            "unit": "rpm",
+            "reason": "positive-displacement machines rarely turn faster than this; check the unit of the speed"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency of the pump, from its data sheet. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "hydromechanical_efficiency",
+          "description": "Hydromechanical efficiency of the pump, from its data sheet. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_hm",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{hm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drive_torque",
+          "description": "Torque at the pump shaft.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "input_power",
+          "description": "Power at the pump shaft.",
+          "unit": "kW",
+          "symbol": "P_in",
+          "symbol_latex": "P_{in}"
+        },
+        {
+          "name": "flow",
+          "description": "Flow delivered.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "hydraulic_power",
+          "description": "Hydraulic power delivered.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "overall_efficiency",
+          "description": "Overall efficiency.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "theoretical_torque",
+          "description": "Torque without losses.",
+          "unit": "N*m",
+          "symbol": "T_th",
+          "symbol_latex": "T_{th}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T = V_g·Δp/(2π·η_hm)",
+          "latex": "T = \\frac{V_g\\, \\Delta p}{2 \\pi\\, \\eta_{hm}}"
+        },
+        {
+          "text": "P_in = 2π·n·T = Δp·Q/(η_v·η_hm)",
+          "latex": "P_{in} = 2 \\pi n T = \\frac{\\Delta p\\, Q}{\\eta_v\\, \\eta_{hm}}"
+        },
+        {
+          "text": "Q = V_g·n·η_v",
+          "latex": "Q = V_g\\, n\\, \\eta_v"
+        }
+      ],
+      "assumptions": [
+        "Steady speed and pressure, with the inlet at or near atmospheric pressure."
+      ],
+      "limitations": [
+        "Steady running. Starting torque and the torque ripple of the pumping elements are not included.",
+        "The size of the electric motor also depends on its duty and service factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 1, Lecture 9 (pump performance)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Definitions of volumetric, mechanical and overall efficiency; Examples 1.16 and 1.17",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%209.pdf",
+          "note": "Read for the definitions and the worked numbers; the relations are restated in our own words."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-1003",
+        "mechanical/F-2001",
+        "mechanical/F-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2003.yaml"
+      },
+      "name_zh": "液压泵驱动扭矩与输入功率",
+      "keywords": [
+        "pump torque",
+        "pump input power",
+        "electric motor size",
+        "drive power",
+        "shaft torque",
+        "hydraulic pump",
+        "液压泵扭矩",
+        "驱动功率",
+        "电机功率",
+        "输入功率"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2003-hydraulic-pump-torque-power",
+      "guidance": "Use this to choose the electric motor, engine or coupling for a hydraulic pump: it gives the shaft torque and the input power at a pressure and speed. Take both efficiencies from the data sheet at that working point. Torque depends on the hydromechanical efficiency only; the volumetric efficiency lowers the flow.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-2003-V1"
+    },
+    {
+      "id": "mechanical/F-2201",
+      "name": "Hydraulic motor speed from flow and displacement",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed n = Q·η_v/V_g of a hydraulic motor fed with the flow Q. The volumetric efficiency allows for the oil that leaks past without turning the shaft; the leakage flow is returned as well.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow supplied to the motor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "displacement",
+          "description": "Geometric displacement of the motor per shaft revolution. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency of the motor at its working point, from its data sheet. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speed",
+          "description": "Speed of the motor shaft.",
+          "unit": "rpm",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "theoretical_speed",
+          "description": "Speed without leakage.",
+          "unit": "rpm",
+          "symbol": "n_th",
+          "symbol_latex": "n_{th}"
+        },
+        {
+          "name": "leakage_flow",
+          "description": "Flow that leaks past.",
+          "unit": "L/min",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n = Q·η_v/V_g",
+          "latex": "n = \\frac{Q\\, \\eta_v}{V_g}"
+        },
+        {
+          "text": "n_th = Q/V_g",
+          "latex": "n_{th} = \\frac{Q}{V_g}"
+        },
+        {
+          "text": "Q_L = Q·(1 − η_v)",
+          "latex": "Q_L = Q\\, (1 - \\eta_v)"
+        }
+      ],
+      "assumptions": [
+        "Constant flow and load; compression of the oil is neglected."
+      ],
+      "limitations": [
+        "Not for speeds near the lowest stable speed of the motor, where it runs unevenly; see its data sheet."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Worked examples of chapter 7, Hydraulic motors, of A. Esposito, Fluid Power with Applications",
+          "license_status": "method_cited",
+          "publisher": "FOSSEE, IIT Bombay (Python companion of the textbook)",
+          "url": "https://tbc-python.fossee.in/convert-notebook/Fluid_Power_With_Applications_by_A._Esposito/Chapter_7_Hydraulic_Motors.ipynb",
+          "note": "Examples 7.2, 7.3, 7.5 and 7.6 were read in the companion notebook; the book itself was not read."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-2202",
+        "mechanical/F-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2201.yaml"
+      },
+      "name_zh": "液压马达转速",
+      "keywords": [
+        "hydraulic motor speed",
+        "motor rpm",
+        "motor displacement",
+        "volumetric efficiency",
+        "orbital motor",
+        "液压马达转速",
+        "马达排量",
+        "容积效率"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2201-hydraulic-motor-speed",
+      "guidance": "Use this for the shaft speed of a hydraulic motor fed with a known flow. Give the displacement per revolution and the volumetric efficiency of the motor. For the torque at that speed use mechanical/F-2202.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-2201-V1"
+    },
+    {
+      "id": "mechanical/F-2202",
+      "name": "Hydraulic motor torque from pressure and displacement",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque T = V_g·Δp·η_hm/(2π) at the shaft of a hydraulic motor from the pressure difference across its ports, and the output power when the speed is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "displacement",
+          "description": "Geometric displacement of the motor per shaft revolution. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference between the inlet and the outlet port: subtract the back pressure in the return.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "hydromechanical_efficiency",
+          "description": "Hydromechanical efficiency of the motor, from its data sheet. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_hm",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{hm}"
+        },
+        {
+          "name": "speed",
+          "description": "Shaft speed of the motor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10000.0,
+            "unit": "rpm",
+            "reason": "positive-displacement machines rarely turn faster than this; check the unit of the speed"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_torque",
+          "description": "Torque at the motor shaft.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "output_power",
+          "description": "Power at the motor shaft, when the speed is given.",
+          "unit": "kW",
+          "symbol": "P_out",
+          "symbol_latex": "P_{out}"
+        },
+        {
+          "name": "theoretical_torque",
+          "description": "Torque without losses.",
+          "unit": "N*m",
+          "symbol": "T_th",
+          "symbol_latex": "T_{th}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_th = V_g·Δp/(2π)",
+          "latex": "T_{th} = \\frac{V_g\\, \\Delta p}{2 \\pi}"
+        },
+        {
+          "text": "T = T_th·η_hm",
+          "latex": "T = T_{th}\\, \\eta_{hm}"
+        },
+        {
+          "text": "P_out = 2π·n·T",
+          "latex": "P_{out} = 2 \\pi n T"
+        }
+      ],
+      "assumptions": [
+        "Constant pressure difference; torque ripple of the pistons, gears or vanes is averaged out."
+      ],
+      "limitations": [
+        "Running torque. The starting torque is lower; take it from the data sheet."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Worked examples of chapter 7, Hydraulic motors, of A. Esposito, Fluid Power with Applications",
+          "license_status": "method_cited",
+          "publisher": "FOSSEE, IIT Bombay (Python companion of the textbook)",
+          "url": "https://tbc-python.fossee.in/convert-notebook/Fluid_Power_With_Applications_by_A._Esposito/Chapter_7_Hydraulic_Motors.ipynb",
+          "note": "Examples 7.2, 7.3, 7.5 and 7.6 were read in the companion notebook; the book itself was not read."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-2201",
+        "mechanical/F-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2202.yaml"
+      },
+      "name_zh": "液压马达输出扭矩与功率",
+      "keywords": [
+        "hydraulic motor torque",
+        "motor output power",
+        "pressure drop across motor",
+        "hydromechanical efficiency",
+        "winch drive",
+        "液压马达扭矩",
+        "马达输出扭矩",
+        "机械效率"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2202-hydraulic-motor-torque",
+      "guidance": "Use this for the torque a hydraulic motor gives at a pressure difference across its ports; subtract the back pressure in the return line first. Give the speed as well to get the output power. The result is the running torque; a motor starts with less.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-2202-V1"
+    },
+    {
+      "id": "mechanical/F-3001",
+      "name": "Hydraulic cylinder piston area, annulus area and area ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Piston area A_1 = π·D²/4, annulus area on the rod side A_2 = π·(D² − d²)/4, rod area and area ratio φ = A_1/A_2 of a single-rod cylinder. With the stroke it also gives the oil volume of each side and the rod volume, by which the oil level in the tank rises and falls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke of the cylinder, for the oil volumes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "piston_area",
+          "description": "Piston area (cap end).",
+          "unit": "cm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "annulus_area",
+          "description": "Annulus area (rod end).",
+          "unit": "cm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "rod_area",
+          "description": "Cross section of the rod.",
+          "unit": "cm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Piston area over annulus area.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cap_end_volume",
+          "description": "Oil volume of the cap end over the stroke.",
+          "unit": "L",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "rod_end_volume",
+          "description": "Oil volume of the rod end over the stroke.",
+          "unit": "L",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "rod_volume",
+          "description": "Volume of the rod over the stroke.",
+          "unit": "L",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_1 = π·D²/4",
+          "latex": "A_1 = \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "A_2 = π·(D² − d²)/4",
+          "latex": "A_2 = \\frac{\\pi (D^2 - d^2)}{4}"
+        },
+        {
+          "text": "A_r = π·d²/4",
+          "latex": "A_r = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "φ = A_1/A_2",
+          "latex": "\\varphi = \\frac{A_1}{A_2}"
+        },
+        {
+          "text": "V_1 = A_1·L, V_2 = A_2·L, V_r = A_r·L",
+          "latex": "V_1 = A_1 L, \\quad V_2 = A_2 L, \\quad V_r = A_r L"
+        }
+      ],
+      "assumptions": [
+        "Nominal diameters; seals and guides do not change the area the pressure acts on."
+      ],
+      "limitations": [
+        "Single-rod cylinders. With a rod on both sides the annulus area applies in both directions."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 2, Lecture 13 (hydraulic cylinders)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Force, velocity and power of a double-acting cylinder; Examples 1.5, 1.6, 1.8 and 1.14",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf",
+          "note": "Read for the relations and the worked numbers. Some printed answers of the notes do not follow from their own givens; only answers that do are used as verification cases."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-3002",
+        "mechanical/F-3003",
+        "mechanical/F-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-3001.yaml"
+      },
+      "name_zh": "液压缸活塞面积、环形面积与面积比",
+      "keywords": [
+        "piston area",
+        "annulus area",
+        "rod side area",
+        "area ratio",
+        "cylinder volume",
+        "bore and rod",
+        "活塞面积",
+        "环形面积",
+        "有杆腔",
+        "无杆腔",
+        "面积比"
+      ],
+      "group": "hydraulic-cylinders",
+      "slug": "f-3001-hydraulic-cylinder-area-ratio",
+      "guidance": "Use this for the areas of a cylinder from its bore and rod diameter. The area ratio decides how much faster and weaker the cylinder is when it retracts. Give the stroke to get the oil volumes: the rod volume is what the oil level in the tank changes by over a stroke. For force use mechanical/F-3002, for speed mechanical/F-3003.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-3001-V1"
+    },
+    {
+      "id": "mechanical/F-3002",
+      "name": "Hydraulic cylinder push and pull force from pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pushing force (p·A_1 − p_b·A_2)·η and pulling force (p·A_2 − p_b·A_1)·η of a single-rod hydraulic cylinder with working pressure p on one side and back pressure p_b on the other. Give a load instead of the pressure and it returns the pressure needed in each direction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "working_pressure",
+          "description": "Gauge pressure on the driving side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "load",
+          "description": "Force the cylinder has to overcome, when the pressure is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Gauge pressure on the outlet side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "outlet side open to the tank; a return line, filter or flow control raises it",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "cylinder_efficiency",
+          "description": "Hydromechanical efficiency of the cylinder (friction of seals and guides). Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "theoretical force without friction; the NPTEL notes use 0.9 for a moving cylinder",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "push_force",
+          "description": "Pushing force (extending).",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "pull_force",
+          "description": "Pulling force (retracting).",
+          "unit": "kN",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "push_pressure",
+          "description": "Pressure on the piston side to push the load.",
+          "unit": "bar",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "pull_pressure",
+          "description": "Pressure on the rod side to pull the load.",
+          "unit": "bar",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "piston_area",
+          "description": "Piston area.",
+          "unit": "cm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "annulus_area",
+          "description": "Annulus area.",
+          "unit": "cm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_1 = (p·A_1 − p_b·A_2)·η",
+          "latex": "F_1 = (p\\, A_1 - p_b\\, A_2)\\, \\eta"
+        },
+        {
+          "text": "F_2 = (p·A_2 − p_b·A_1)·η",
+          "latex": "F_2 = (p\\, A_2 - p_b\\, A_1)\\, \\eta"
+        },
+        {
+          "text": "p_1 = (F/η + p_b·A_2)/A_1",
+          "latex": "p_1 = \\frac{F/\\eta + p_b\\, A_2}{A_1}"
+        },
+        {
+          "text": "p_2 = (F/η + p_b·A_1)/A_2",
+          "latex": "p_2 = \\frac{F/\\eta + p_b\\, A_1}{A_2}"
+        }
+      ],
+      "assumptions": [
+        "Steady motion or standstill: the force to accelerate the load is part of the load."
+      ],
+      "limitations": [
+        "Strength of the cylinder and buckling of the rod are not checked.",
+        "Single-rod, double-acting cylinders, not telescopic ones."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 2, Lecture 13 (hydraulic cylinders)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Force, velocity and power of a double-acting cylinder; Examples 1.5, 1.6, 1.8 and 1.14",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf",
+          "note": "Read for the relations and the worked numbers. Some printed answers of the notes do not follow from their own givens; only answers that do are used as verification cases."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-3001",
+        "mechanical/F-3003",
+        "mechanical/F-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-3002.yaml"
+      },
+      "name_zh": "液压缸推力与拉力（含背压和效率）",
+      "keywords": [
+        "hydraulic cylinder force",
+        "cylinder thrust",
+        "push force",
+        "pull force",
+        "cylinder tonnage",
+        "back pressure",
+        "required pressure",
+        "液压缸推力",
+        "液压缸拉力",
+        "油缸推力",
+        "背压",
+        "how much force",
+        "bore and pressure",
+        "cylinder tons",
+        "能推多少吨"
+      ],
+      "group": "hydraulic-cylinders",
+      "slug": "f-3002-hydraulic-cylinder-force",
+      "guidance": "Use this for the force of a hydraulic cylinder at a pressure, or for the pressure a load needs; give one of the two. Back pressure in the outlet side takes force away, and counts more when the cylinder pulls. The default efficiency of 1.0 gives the theoretical force; enter the efficiency of the cylinder for the force that reaches the load. Check a long rod in compression for buckling.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-3002-V1"
+    },
+    {
+      "id": "mechanical/F-3003",
+      "name": "Hydraulic cylinder speed, required flow and stroke time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Extending speed Q/A_1 and retracting speed Q/A_2 of a hydraulic cylinder for a given flow, or the flow each direction needs for a wanted speed, and the time for the stroke.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flow",
+          "description": "Flow into the cylinder, when the speed is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "speed",
+          "description": "Wanted speed of the rod, when the flow is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke, for the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extend_speed",
+          "description": "Extending speed.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "retract_speed",
+          "description": "Retracting speed.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "extend_flow",
+          "description": "Flow needed to extend at the wanted speed.",
+          "unit": "L/min",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "retract_flow",
+          "description": "Flow needed to retract at the wanted speed.",
+          "unit": "L/min",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_2"
+        },
+        {
+          "name": "extend_time",
+          "description": "Time to extend over the stroke.",
+          "unit": "s",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "retract_time",
+          "description": "Time to retract over the stroke.",
+          "unit": "s",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "piston_area",
+          "description": "Piston area.",
+          "unit": "cm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "annulus_area",
+          "description": "Annulus area.",
+          "unit": "cm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_1 = Q/A_1, v_2 = Q/A_2",
+          "latex": "v_1 = \\frac{Q}{A_1}, \\quad v_2 = \\frac{Q}{A_2}"
+        },
+        {
+          "text": "Q_1 = v·A_1, Q_2 = v·A_2",
+          "latex": "Q_1 = v\\, A_1, \\quad Q_2 = v\\, A_2"
+        },
+        {
+          "text": "t_1 = L/v_1, t_2 = L/v_2",
+          "latex": "t_1 = \\frac{L}{v_1}, \\quad t_2 = \\frac{L}{v_2}"
+        }
+      ],
+      "assumptions": [
+        "All of the flow enters the cylinder: leakage past the piston seal is neglected."
+      ],
+      "limitations": [
+        "Constant speed; acceleration, deceleration and cushioning make the real stroke longer."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 2, Lecture 13 (hydraulic cylinders)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Force, velocity and power of a double-acting cylinder; Examples 1.5, 1.6, 1.8 and 1.14",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf",
+          "note": "Read for the relations and the worked numbers. Some printed answers of the notes do not follow from their own givens; only answers that do are used as verification cases."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-3001",
+        "mechanical/F-3002",
+        "mechanical/F-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-3003.yaml"
+      },
+      "name_zh": "液压缸速度、所需流量与行程时间",
+      "keywords": [
+        "hydraulic cylinder speed",
+        "extension speed",
+        "retraction speed",
+        "cylinder flow",
+        "cycle time",
+        "stroke time",
+        "液压缸速度",
+        "油缸速度",
+        "所需流量",
+        "行程时间",
+        "how fast",
+        "how fast will a cylinder extend",
+        "gpm to speed"
+      ],
+      "group": "hydraulic-cylinders",
+      "slug": "f-3003-hydraulic-cylinder-speed",
+      "guidance": "Use this to get the speed of a cylinder from the flow it receives, or the flow for a wanted speed; give one of the two. Give the stroke for the time out and back. The cylinder retracts faster than it extends on the same flow. The flow that comes back is in mechanical/F-3004.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-3003-V1"
+    },
+    {
+      "id": "mechanical/F-3004",
+      "name": "Return flow of a hydraulic cylinder (flow intensification by the area ratio)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow that leaves a single-rod cylinder while a given flow enters: Q/φ when it extends and Q·φ when it retracts, with φ = A_1/A_2. When retracting, the return line, its filter and the directional valve carry more than the pump delivers; give their rated flow to have it compared.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flow",
+          "description": "Flow that enters the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "rated_flow",
+          "description": "Rated flow of the valve, filter or line in the return, to compare with.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_N",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{N}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "return_flow_retracting",
+          "description": "Return flow from the piston side when retracting.",
+          "unit": "L/min",
+          "symbol": "Q_r2",
+          "symbol_latex": "Q_{r2}"
+        },
+        {
+          "name": "return_flow_extending",
+          "description": "Return flow from the rod side when extending.",
+          "unit": "L/min",
+          "symbol": "Q_r1",
+          "symbol_latex": "Q_{r1}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Piston area over annulus area.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ = D²/(D² − d²)",
+          "latex": "\\varphi = \\frac{D^2}{D^2 - d^2}"
+        },
+        {
+          "text": "Q_r1 = Q/φ",
+          "latex": "Q_{r1} = \\frac{Q}{\\varphi}"
+        },
+        {
+          "text": "Q_r2 = Q·φ",
+          "latex": "Q_{r2} = Q\\, \\varphi"
+        }
+      ],
+      "assumptions": [
+        "Incompressible oil and a constant speed."
+      ],
+      "limitations": [
+        "A decompression surge when a valve opens a pressurised side can exceed this flow for a moment."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 2, Lecture 13 (hydraulic cylinders)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Force, velocity and power of a double-acting cylinder; Examples 1.5, 1.6, 1.8 and 1.14",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf",
+          "note": "Read for the relations and the worked numbers. Some printed answers of the notes do not follow from their own givens; only answers that do are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/F-3001",
+        "mechanical/F-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-3004.yaml"
+      },
+      "name_zh": "液压缸回油流量（面积比放大）",
+      "keywords": [
+        "return flow",
+        "flow intensification",
+        "area ratio",
+        "return line sizing",
+        "return filter",
+        "directional valve size",
+        "回油流量",
+        "流量放大",
+        "回油管",
+        "面积比"
+      ],
+      "group": "hydraulic-cylinders",
+      "slug": "f-3004-hydraulic-cylinder-return-flow",
+      "guidance": "Use this before choosing the return filter, the return line and the directional valve of a cylinder with a single rod. When it retracts, the piston side pushes out more oil than the pump puts in, by the area ratio. Give the rated flow of the component to have it compared.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-3004-V1"
+    },
+    {
+      "id": "mechanical/F-3005",
+      "name": "Regenerative (differential) cylinder circuit: speed and force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Extending speed Q/A_r and force p·A_r of a single-rod cylinder whose rod side is connected back to the piston side, so that the returning oil joins the pump flow. Compared with normal extension the speed rises, and the force falls, by A_1/A_r. Also the flows in the loop, which size the valve and the lines, and the force lost to the pressure drop in the loop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flow",
+          "description": "Pump flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "working_pressure",
+          "description": "Gauge pressure on the piston side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "loop_pressure_loss",
+          "description": "Pressure loss from the rod side through the valve and lines to the piston side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_L",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "loss-free loop; at the loop flow a real valve has a loss, take it from its curve",
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_L"
+        },
+        {
+          "name": "cylinder_efficiency",
+          "description": "Hydromechanical efficiency of the cylinder. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "theoretical force without friction",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "regenerative_speed",
+          "description": "Extending speed in the regenerative connection.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_d"
+        },
+        {
+          "name": "regenerative_force",
+          "description": "Pushing force in the regenerative connection.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_d"
+        },
+        {
+          "name": "normal_speed",
+          "description": "Extending speed in the normal connection.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "normal_force",
+          "description": "Pushing force in the normal connection.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "retract_speed",
+          "description": "Retracting speed.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "cap_end_flow",
+          "description": "Flow into the piston side.",
+          "unit": "L/min",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "rod_end_flow",
+          "description": "Flow from the rod side round the loop.",
+          "unit": "L/min",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "rod_end_pressure",
+          "description": "Pressure on the rod side.",
+          "unit": "bar",
+          "symbol": "p_a",
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "speed_gain",
+          "description": "Regenerative over normal extending speed, A_1/A_r.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_d = Q/A_r",
+          "latex": "v_d = \\frac{Q}{A_r}"
+        },
+        {
+          "text": "F_d = (p·A_r − Δp_L·A_2)·η",
+          "latex": "F_d = (p\\, A_r - \\Delta p_L\\, A_2)\\, \\eta"
+        },
+        {
+          "text": "v_1 = Q/A_1, F_1 = p·A_1·η, v_2 = Q/A_2",
+          "latex": "v_1 = \\frac{Q}{A_1}, \\quad F_1 = p\\, A_1\\, \\eta, \\quad v_2 = \\frac{Q}{A_2}"
+        },
+        {
+          "text": "Q_c = Q·A_1/A_r, Q_a = Q·A_2/A_r",
+          "latex": "Q_c = Q\\, \\frac{A_1}{A_r}, \\quad Q_a = Q\\, \\frac{A_2}{A_r}"
+        },
+        {
+          "text": "p_a = p + Δp_L",
+          "latex": "p_a = p + \\Delta p_L"
+        },
+        {
+          "text": "k = A_1/A_r",
+          "latex": "k = \\frac{A_1}{A_r}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible oil, constant speed, and the whole return flow led to the piston side."
+      ],
+      "limitations": [
+        "The rod side stands at a higher pressure than the piston side; compare it with the rating of the seals.",
+        "Buckling of the rod is not checked."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NPTEL lecture notes on hydraulics and pneumatics (course 112106175), Module 3, Lecture 25 (hydraulic circuits)",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Regenerative cylinder circuit; Example 1.1",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2025.pdf",
+          "note": "Read for the relations and the worked numbers."
+        },
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units)",
+          "license_status": "method_cited",
+          "publisher": "Relevant Industrial",
+          "url": "https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf",
+          "note": "Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28."
+        }
+      ],
+      "related": [
+        "mechanical/F-3002",
+        "mechanical/F-3003",
+        "mechanical/F-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-3005.yaml"
+      },
+      "name_zh": "液压缸差动连接的速度与推力",
+      "keywords": [
+        "regenerative circuit",
+        "regeneration",
+        "differential circuit",
+        "differential connection",
+        "rapid advance",
+        "fast approach",
+        "cylinder speed",
+        "差动连接",
+        "差动回路",
+        "快进",
+        "液压缸"
+      ],
+      "group": "hydraulic-cylinders",
+      "slug": "f-3005-regenerative-cylinder-circuit",
+      "guidance": "Use this for rapid advance with a small pump: the rod side is connected to the piston side and only the rod area counts, for speed and for force. A rod area of half the piston area makes the cylinder go out as fast as it comes back. Size the regeneration valve for the loop flow, not for the pump flow, and give its pressure loss, which takes force away.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-3005-V1"
+    },
+    {
+      "id": "mechanical/F-9101",
+      "name": "Pneumatic cylinder force and load ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Theoretical pushing force p·A_1 and pulling force p·A_2 of a double-acting air cylinder and the load ratio, load over theoretical force, compared with the most a maker's selection guide advises: 0.7 for static work such as clamping, 0.5 for moving a load, 1.0 for a load moved horizontally on a guide.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod; 0 for a rodless cylinder or to neglect the rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "supply_pressure",
+          "description": "Gauge pressure of the air at the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "bar",
+            "reason": "most compressed air networks and cylinders work at up to about 10 bar; check the unit"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "load",
+          "description": "Force the cylinder has to move or hold, for the load ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "work",
+          "description": "Kind of work: static (clamping, pressing at low speed), dynamic (moving a load), or guided_horizontal (load carried by a guide, the cylinder overcomes its friction only).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "static",
+            "dynamic",
+            "guided_horizontal"
+          ],
+          "default": {
+            "value": "dynamic",
+            "reason": "moving a load is the common case and the stricter one"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "push_force",
+          "description": "Theoretical pushing force.",
+          "unit": "N",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "pull_force",
+          "description": "Theoretical pulling force.",
+          "unit": "N",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "push_load_ratio",
+          "description": "Load over pushing force.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "η_{1}"
+        },
+        {
+          "name": "pull_load_ratio",
+          "description": "Load over pulling force.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "η_{2}"
+        },
+        {
+          "name": "usable_push_force",
+          "description": "Largest advised load when pushing.",
+          "unit": "N",
+          "symbol": "F_1,max",
+          "symbol_latex": "F_{1,max}"
+        },
+        {
+          "name": "usable_pull_force",
+          "description": "Largest advised load when pulling.",
+          "unit": "N",
+          "symbol": "F_2,max",
+          "symbol_latex": "F_{2,max}"
+        },
+        {
+          "name": "load_ratio_limit",
+          "description": "Largest advised load ratio for the kind of work.",
+          "unit": "1",
+          "symbol": "η_max",
+          "symbol_latex": "\\eta_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_1 = p·π·D²/4",
+          "latex": "F_1 = p\\, \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "F_2 = p·π·(D² − d²)/4",
+          "latex": "F_2 = p\\, \\frac{\\pi (D^2 - d^2)}{4}"
+        },
+        {
+          "text": "η_1 = F/F_1, η_2 = F/F_2",
+          "latex": "\\eta_1 = \\frac{F}{F_1}, \\quad \\eta_2 = \\frac{F}{F_2}"
+        },
+        {
+          "text": "F_1,max = η_max·F_1, F_2,max = η_max·F_2",
+          "latex": "F_{1,max} = \\eta_{max} F_1, \\quad F_{2,max} = \\eta_{max} F_2"
+        }
+      ],
+      "assumptions": [
+        "The other side of the piston is vented to atmosphere, and seal friction is covered by the load ratio."
+      ],
+      "limitations": [
+        "Double-acting cylinders; in a single-acting one the spring force has to be subtracted.",
+        "For fast strokes the guide advises lower load ratios than 0.5. Cushioning, side load and buckling of the rod are separate checks."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "SMC Best Pneumatics technical data: air cylinder model selection",
+          "license_status": "method_cited",
+          "publisher": "SMC Corporation",
+          "section": "Theoretical output, load ratio, air consumption and required air volume",
+          "url": "https://ca01.smcworld.com/catalog/BEST-technical-data-en/pdf/6-2-1-m21-43-tech_en.pdf",
+          "note": "Read for the method, the advised load ratios (0.7 static, 0.5 dynamic, 1.0 on a horizontal guide) and the worked example of ten 50 mm cylinders. It rounds the atmospheric pressure to 0.1 MPa."
+        }
+      ],
+      "related": [
+        "mechanical/F-9103",
+        "mechanical/F-3002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9101.yaml"
+      },
+      "name_zh": "气缸理论推力、拉力与负载率",
+      "keywords": [
+        "pneumatic cylinder force",
+        "air cylinder",
+        "theoretical output",
+        "load ratio",
+        "load factor",
+        "cylinder thrust",
+        "clamping",
+        "气缸推力",
+        "气缸拉力",
+        "负载率",
+        "理论输出力",
+        "what bore air cylinder",
+        "air cylinder push force",
+        "气缸能推多重"
+      ],
+      "group": "pneumatics",
+      "slug": "f-9101-pneumatic-cylinder-force",
+      "guidance": "Use this to choose or check the bore of an air cylinder. Give the load and the kind of work: the load should stay well below the theoretical force, because the pressure in a moving air cylinder is lower than the supply. When the load is pulled, look at the pull side. For the air it uses go on to mechanical/F-9103.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9101-V1"
+    },
+    {
+      "id": "mechanical/F-9103",
+      "name": "Pneumatic cylinder air consumption",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Free air used by a pneumatic cylinder: the volume swept in both strokes times the absolute pressure ratio (p + p_atm)/p_atm, plus the air that fills the tubes between valve and cylinder, per cycle and per minute. It gives the running demand on the compressor; the peak flow for sizing the valve is higher.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod; 0 for a rodless cylinder or to neglect the rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "supply_pressure",
+          "description": "Gauge pressure of the air at the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10.0,
+            "unit": "bar",
+            "reason": "most compressed air networks and cylinders work at up to about 10 bar; check the unit"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "cycles_per_minute",
+          "description": "Cycles per minute; one cycle is out and back.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/min"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "action",
+          "description": "double_acting (air in both strokes) or single_acting (air out, spring back).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "double_acting",
+            "single_acting"
+          ],
+          "default": {
+            "value": "double_acting",
+            "reason": "the common type"
+          }
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of one tube between the valve and the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "tube_inside_diameter",
+          "description": "Inside diameter of the tube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "cylinder_count",
+          "description": "Number of equal cylinders working at this rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one cylinder",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute atmospheric pressure the free air is stated at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.1,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level; makers also round it to 1 bar",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "air_consumption",
+          "description": "Free air per minute, all cylinders.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "air_per_cycle",
+          "description": "Free air of one cylinder per cycle.",
+          "unit": "L",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "cylinder_air_per_cycle",
+          "description": "Part that fills the cylinder.",
+          "unit": "L",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "tube_air_per_cycle",
+          "description": "Part that fills the tubes.",
+          "unit": "L",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "compression_ratio",
+          "description": "Absolute pressure over atmospheric pressure.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "swept_volume",
+          "description": "Volume swept per cycle.",
+          "unit": "L",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_s = (A_1 + A_2)·L (single-acting: A_1·L)",
+          "latex": "V_s = (A_1 + A_2)\\, L \\quad \\text{(single-acting: } A_1 L\\text{)}"
+        },
+        {
+          "text": "r = (p + p_atm)/p_atm",
+          "latex": "r = \\frac{p + p_{atm}}{p_{atm}}"
+        },
+        {
+          "text": "V_c = V_s·r",
+          "latex": "V_c = V_s\\, r"
+        },
+        {
+          "text": "V_t = 2·(π·d_t²/4)·l·p/p_atm (single-acting: one tube)",
+          "latex": "V_t = 2\\, \\frac{\\pi d_t^2}{4}\\, l\\, \\frac{p}{p_{atm}} \\quad \\text{(single-acting: one tube)}"
+        },
+        {
+          "text": "V = V_c + V_t",
+          "latex": "V = V_c + V_t"
+        },
+        {
+          "text": "Q = V·N·z",
+          "latex": "Q = V\\, N\\, z"
+        }
+      ],
+      "assumptions": [
+        "The air in the cylinder and the tubes is at room temperature when the stroke ends.",
+        "The cylinder reaches the full supply pressure at the end of each stroke.",
+        "A vented tube keeps its air at atmospheric pressure, so it takes p/p_atm of its volume per filling."
+      ],
+      "limitations": [
+        "Leakage, cushioning volumes and dead space at the stroke ends are not included.",
+        "This is the average demand. Size valves and tubes for the flow during the stroke instead."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "SMC Best Pneumatics technical data: air cylinder model selection",
+          "license_status": "method_cited",
+          "publisher": "SMC Corporation",
+          "section": "Theoretical output, load ratio, air consumption and required air volume",
+          "url": "https://ca01.smcworld.com/catalog/BEST-technical-data-en/pdf/6-2-1-m21-43-tech_en.pdf",
+          "note": "Read for the method, the advised load ratios (0.7 static, 0.5 dynamic, 1.0 on a horizontal guide) and the worked example of ten 50 mm cylinders. It rounds the atmospheric pressure to 0.1 MPa."
+        },
+        {
+          "title": "Cylinder air consumption calculation",
+          "license_status": "method_cited",
+          "publisher": "AutomationDirect",
+          "url": "https://automationdirect.com/pneumatics/misc/air_consumption",
+          "note": "Read for the method in US units and its worked example (2 in bore, 4 in stroke, 30 cycles/min, 80 psi)."
+        }
+      ],
+      "related": [
+        "mechanical/F-9101",
+        "mechanical/P-411",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9103.yaml"
+      },
+      "name_zh": "气缸耗气量（含气管容积）",
+      "keywords": [
+        "air consumption",
+        "pneumatic cylinder",
+        "free air",
+        "compressor demand",
+        "scfm",
+        "NL/min",
+        "ANR",
+        "compressed air use",
+        "气缸耗气量",
+        "耗气量",
+        "用气量",
+        "自由空气",
+        "how much air does a cylinder use",
+        "气缸用多少气",
+        "空压机够不够"
+      ],
+      "group": "pneumatics",
+      "slug": "f-9103-pneumatic-cylinder-air-consumption",
+      "guidance": "Use this for the compressed air a cylinder uses at a cycle rate, as free air, to add up the load on a compressor or the cost of a machine. Give the length and inside diameter of the tubes as well: they are filled and vented on every stroke. The result is an average; the valve and the tubes have to pass the higher flow during the stroke.",
+      "updated": "2026-12-22T05:57:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 450,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/450"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9103-V1"
     },
     {
       "id": "mechanical/G-1006",
@@ -140812,7 +143763,7 @@
       "group": "fits-tolerances",
       "slug": "m-1003-fit-clearance-interference",
       "guidance": "Use this when the limit deviations of a hole and a shaft are known, from a tolerance table or a drawing, and the question is how loose or tight the parts can be. It returns the limits of size, the extreme clearances or interferences and the type of fit. Enter each deviation with its sign. It does not look up classes such as H7 or g6. For the fit in a warm machine go on with mechanical/M-1014.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -141038,7 +143989,7 @@
       "group": "fits-tolerances",
       "slug": "m-1010-tolerance-stack-worst-case",
       "guidance": "Use this for a gap, end play or protrusion that results from several toleranced dimensions, when every assembly must fit without selection. Go once around the loop from one side of the gap to the other and list each dimension with +1 if it opens the gap and −1 if it closes it. Give the allowed range of the gap to see the margins. For long chains in series production compare with the statistical method, mechanical/M-1011.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -141313,7 +144264,7 @@
       "group": "fits-tolerances",
       "slug": "m-1011-tolerance-stack-rss",
       "guidance": "Use this for a dimension chain in series production, where it is very unlikely that all parts sit at their worst limit together. The input is the same table as for the worst case. Give the allowed range of the closing dimension to get the expected reject rate. The plain root-sum-square assumes centred processes with the tolerance at ±3σ; raise the correction factor when that is not assured.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -141590,7 +144541,7 @@
       "group": "fits-tolerances",
       "slug": "m-1014-fit-at-temperature",
       "guidance": "Use this when hole and shaft are of different materials or run at different temperatures: a steel bearing ring in an aluminium housing, a bronze bush, a hot impeller. Take the clearances at 20 °C from mechanical/M-1003, with an interference as a negative clearance, and give the expansion coefficients and temperatures. A warning appears when the type of fit changes. Check the cold start as well as the hot condition.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -141761,7 +144712,7 @@
       "group": "shafts",
       "slug": "m-2001-power-torque-speed",
       "guidance": "Use this first in any drive calculation: give two of power, torque and speed in any units and get the third. The torque is the mean torque at that shaft; behind a gearbox use the speed and power of the shaft in question. For the stress in the shaft go on with mechanical/M-2005, or with mechanical/M-2006 when the shaft also bends.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -142058,7 +145009,7 @@
       "group": "shafts",
       "slug": "m-2005-shaft-torsion-twist",
       "guidance": "Use this for a round shaft, solid or hollow, that mainly carries torque: it gives the shear stress, the twist, and the diameter needed for an allowable stress or twist. Long, slender drives are often sized by twist rather than stress, so give both limits. The stress is nominal; shoulders and keyways raise it. With bending as well use mechanical/M-2006.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -142367,7 +145318,7 @@
       "group": "shafts",
       "slug": "m-2006-shaft-bending-torsion",
       "guidance": "Use this for the static strength of a shaft section under bending and torsion, with an axial force if there is one: it gives the stresses, one equivalent stress and the diameter needed. Combine the moments of two planes first. Choose the distortion energy criterion for ductile steel. A rotating shaft sees the bending stress alternate, so this checks yielding under the peak load only; fatigue needs its own check.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -142699,7 +145650,7 @@
       "group": "shafts",
       "slug": "m-2205-parallel-key-strength",
       "guidance": "Use this to check a parallel key between shaft and hub, or to find its length. Give the torque, the shaft diameter and the key size from the standard; enter the overall key length and the shape of its ends. The bearing pressure is judged against the weakest of key, shaft and hub, which is often a cast hub. The method is the simple one with uniform pressure; use reduced allowable values for shock or alternating torque.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -142909,7 +145860,7 @@
       "group": "rolling-bearings",
       "slug": "m-3101-bearing-life-l10",
       "guidance": "Use this when the bearing is chosen and its life is asked: take C from the catalogue and the equivalent load P of the bearing. Add the speed for the life in hours, or the wheel diameter for the life in kilometres. For a duty cycle find the equivalent load with mechanical/M-3106 first; to size a bearing for a required life use mechanical/M-3107. L10 is the life nine bearings in ten reach.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -143127,7 +146078,7 @@
       "group": "rolling-bearings",
       "slug": "m-3106-bearing-variable-load",
       "guidance": "Use this when load or speed change during operation: list the steps of the duty cycle with load, speed and time share. It returns the constant load and mean speed that wear the bearing out at the same rate, and with C the life in hours. High loads dominate because damage grows with the third power of the load or more; the largest damage share shows which step to look at.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -143384,7 +146335,7 @@
       "group": "rolling-bearings",
       "slug": "m-3107-bearing-selection",
       "guidance": "Use this to pick a bearing: give the equivalent load and the life the machine needs, in hours with the speed or in revolutions, and choose a catalogue bearing with at least the returned load rating. Ask for more than 90 % reliability when a failure is costly. Enter the C of the bearing you chose to see the life it reaches. Static load, limiting speed and shaft size still have to be checked.",
-      "updated": "2026-12-22T05:46:22+00:00",
+      "updated": "2026-12-22T05:32:56+00:00",
       "changes": [
         {
           "version": "1.0.0",

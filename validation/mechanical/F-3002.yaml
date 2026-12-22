@@ -1,0 +1,112 @@
+calculation: mechanical/F-3002
+cases:
+- id: F-3002-V1
+  title: 100/70 mm cylinder at 160 bar, efficiency 0.9
+  kind: hand_calculation
+  source: F_1 = 160e5 x 0.00785398 x 0.9 = 113.0973 kN; F_2 = 160e5 x 0.00400553 x 0.9 = 57.6796 kN.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    working_pressure: 160 bar
+    cylinder_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      push_force:
+        value: 113.097336
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_force:
+        value: 57.6796411
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3002-V2
+  title: With 10 bar back pressure
+  kind: hand_calculation
+  source: 'F_1 = 125.6637 − 4.0055 = 121.6582 kN; F_2 = 64.0885 − 7.8540 = 56.2345 kN: back pressure counts more when
+    pulling.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    working_pressure: 160 bar
+    back_pressure: 10 bar
+  expect:
+    results:
+      push_force:
+        value: 121.658176
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_force:
+        value: 56.2345085
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3002-P1
+  title: NPTEL Example 1.6, pressure for a load
+  kind: published
+  source: 'NPTEL Lecture 13, Example 1.6: 40 mm bore, 20 mm rod, load 5000 N. Printed: 3979 kPa extending and 5305
+    kPa retracting.'
+  inputs:
+    bore_diameter: 40 mm
+    rod_diameter: 20 mm
+    load: 5000 N
+  expect:
+    results:
+      push_pressure:
+        value: 3979.0
+        unit: kPa
+        rel_tol: 0.0002
+      pull_pressure:
+        value: 5305.0
+        unit: kPa
+        rel_tol: 0.0002
+- id: F-3002-P2
+  title: NPTEL Example 1.5, thrust
+  kind: published
+  source: 'NPTEL Lecture 13, Example 1.5: 8 cm bore, 4 cm rod, 12 MPa. Printed extending force 60.3 kN. The printed
+    retracting force does not follow from the givens and is not used.'
+  inputs:
+    bore_diameter: 8 cm
+    rod_diameter: 4 cm
+    working_pressure: 12 MPa
+  expect:
+    results:
+      push_force:
+        value: 60.3
+        unit: kN
+        rel_tol: 0.001
+- id: F-3002-B1
+  title: Back pressure too high to pull
+  kind: boundary
+  source: '100 bar on the annulus against 60 bar on the piston: 40.055 < 47.124 kN, no pull. Push: 78.5398 − 24.0332
+    = 54.5066 kN.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    working_pressure: 100 bar
+    back_pressure: 60 bar
+  expect:
+    warnings:
+    - no_pull_force
+    results:
+      push_force:
+        value: 54.5066325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3002-R1
+  title: Neither pressure nor load
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+  expect_error: missing_input
+- id: F-3002-R2
+  title: Cylinder held by back pressure
+  kind: reject
+  source: '50 x 78.54 is less than 150 x 40.06: the cylinder does not extend.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    working_pressure: 50 bar
+    back_pressure: 150 bar
+  expect_error: out_of_scope

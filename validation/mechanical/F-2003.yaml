@@ -1,0 +1,96 @@
+calculation: mechanical/F-2003
+cases:
+- id: F-2003-V1
+  title: 28 cm³/rev at 180 bar and 1450 rpm
+  kind: hand_calculation
+  source: T = 28e-6 x 180e5/(2π x 0.92) = 87.1892 N·m; P_in = 2π x 24.1667 x T = 13.23913 kW; Q = 40.6 x 0.94 = 38.164
+    L/min.
+  inputs:
+    displacement: 28 cm3/rev
+    pressure_difference: 180 bar
+    speed: 1450 rpm
+    volumetric_efficiency: 0.94
+    hydromechanical_efficiency: 0.92
+  expect:
+    no_warnings: true
+    results:
+      drive_torque:
+        value: 87.1892297
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_power:
+        value: 13.2391304
+        unit: kW
+        rel_tol: 1.0e-06
+      flow:
+        value: 38.164
+        unit: L/min
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 11.4492
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.8648
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2003-P1
+  title: NPTEL Example 1.16, from the efficiencies back to the shaft
+  kind: published
+  source: 'NPTEL Lecture 9, Example 1.16: with 52.08 % volumetric and 88.15 % mechanical efficiency the measured torque
+    of 130 N·m, the input power of 19.6 kW and the output of 9 kW come back.'
+  inputs:
+    displacement: 120 cm3/rev
+    pressure_difference: 60 bar
+    speed: 1440 rpm
+    volumetric_efficiency: 0.5208333
+    hydromechanical_efficiency: 0.8815
+  expect:
+    results:
+      drive_torque:
+        value: 130.0
+        unit: N*m
+        rel_tol: 0.001
+      input_power:
+        value: 19.6
+        unit: kW
+        rel_tol: 0.002
+      hydraulic_power:
+        value: 9.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2003-B1
+  title: No pressure
+  kind: boundary
+  source: At zero pressure difference the theoretical torque and power are zero; the pump still delivers.
+  inputs:
+    displacement: 28 cm3/rev
+    pressure_difference: 0 bar
+    speed: 1450 rpm
+    volumetric_efficiency: 1
+    hydromechanical_efficiency: 0.9
+  expect:
+    results:
+      drive_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      input_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      flow:
+        value: 40.6
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2003-R1
+  title: Displacement zero
+  kind: reject
+  source: A pump set to zero displacement has no torque to calculate.
+  inputs:
+    displacement: 0 cm3/rev
+    pressure_difference: 180 bar
+    speed: 1450 rpm
+    volumetric_efficiency: 0.94
+    hydromechanical_efficiency: 0.92
+  expect_error: out_of_scope

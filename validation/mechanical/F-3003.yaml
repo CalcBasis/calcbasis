@@ -1,0 +1,102 @@
+calculation: mechanical/F-3003
+cases:
+- id: F-3003-V1
+  title: 60 L/min into a 100/70 mm cylinder, stroke 500 mm
+  kind: hand_calculation
+  source: v_1 = 0.001/0.00785398 = 0.127324 m/s, v_2 = 0.001/0.00400553 = 0.249655 m/s; times 3.92699 s and 2.00277
+    s.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    stroke: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      extend_speed:
+        value: 0.127323954
+        unit: m/s
+        rel_tol: 1.0e-06
+      retract_speed:
+        value: 0.249654813
+        unit: m/s
+        rel_tol: 1.0e-06
+      extend_time:
+        value: 3.92699082
+        unit: s
+        rel_tol: 1.0e-06
+      retract_time:
+        value: 2.00276532
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-3003-P1
+  title: NPTEL Example 1.5
+  kind: published
+  source: 'NPTEL Lecture 13, Example 1.5: 8 cm bore, 4 cm rod, 100 L/min. Printed: 0.3315 m/s extending, 0.442 m/s
+    retracting.'
+  inputs:
+    bore_diameter: 8 cm
+    rod_diameter: 4 cm
+    flow: 100 L/min
+  expect:
+    results:
+      extend_speed:
+        value: 0.3315
+        unit: m/s
+        rel_tol: 0.0003
+      retract_speed:
+        value: 0.442
+        unit: m/s
+        rel_tol: 0.0003
+- id: F-3003-P2
+  title: NPTEL Example 1.8, flow for a speed
+  kind: published
+  source: 'NPTEL Lecture 13, Example 1.8: 150 mm bore, 105 mm rod, 7 m/min. Printed: 123.69 L/min to extend and 63
+    L/min on the annulus side.'
+  inputs:
+    bore_diameter: 150 mm
+    rod_diameter: 105 mm
+    speed: 7 m/min
+  expect:
+    results:
+      extend_flow:
+        value: 123.69
+        unit: L/min
+        rel_tol: 0.0002
+      retract_flow:
+        value: 63.0
+        unit: L/min
+        rel_tol: 0.002
+- id: F-3003-B1
+  title: Speed given with a stroke
+  kind: boundary
+  source: At 0.1 m/s a 200 mm stroke takes 2 s both ways.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 28 mm
+    speed: 0.1 m/s
+    stroke: 200 mm
+  expect:
+    results:
+      extend_time:
+        value: 2.0
+        unit: s
+        rel_tol: 1.0e-06
+      retract_time:
+        value: 2.0
+        unit: s
+        rel_tol: 1.0e-06
+      extend_flow:
+        value: 11.7809725
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-3003-R1
+  title: Both flow and speed
+  kind: reject
+  source: They would over-determine the result.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 28 mm
+    speed: 0.1 m/s
+    flow: 20 L/min
+  expect_error: invalid_value

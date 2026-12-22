@@ -1,0 +1,123 @@
+calculation: mechanical/F-9103
+cases:
+- id: F-9103-P1
+  title: SMC example, ten 50 mm cylinders
+  kind: published
+  source: 'SMC technical data: ten 50 mm cylinders (20 mm rod), 600 mm stroke, 0.5 MPa, 5 cycles/min, 2 m of 6 mm
+    tube. Printed: 13 L per cycle in the cylinder, 0.56 L in the tubes, 678 L/min (ANR) in all, with the atmosphere
+    rounded to 0.1 MPa.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 600 mm
+    supply_pressure: 0.5 MPa
+    cycles_per_minute: 5 1/min
+    tube_length: 2 m
+    tube_inside_diameter: 6 mm
+    cylinder_count: 10
+    atmospheric_pressure: 0.1 MPa
+  expect:
+    no_warnings: true
+    results:
+      cylinder_air_per_cycle:
+        value: 13.0
+        unit: L
+        rel_tol: 0.001
+      tube_air_per_cycle:
+        value: 0.56
+        unit: L
+        rel_tol: 0.015
+      air_consumption:
+        value: 678.0
+        unit: L/min
+        rel_tol: 0.002
+- id: F-9103-P2
+  title: AutomationDirect example, US units
+  kind: published
+  source: '2 in bore, 4 in stroke, 30 cycles/min, 80 psi, rod neglected, 14.7 psi atmosphere: printed 2.81 scfm.'
+  inputs:
+    bore_diameter: 2 inch
+    rod_diameter: 0 inch
+    stroke: 4 inch
+    supply_pressure: 80 psi
+    cycles_per_minute: 30 1/min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    warnings:
+    - tubing_not_included
+    results:
+      air_consumption:
+        value: 2.81
+        unit: cfm
+        rel_tol: 0.001
+      compression_ratio:
+        value: 6.44
+        unit: '1'
+        rel_tol: 0.001
+- id: F-9103-V1
+  title: 63/20 mm cylinder at 6 bar with its tubes
+  kind: hand_calculation
+  source: Swept 1.184066 L x 6.921540 = 8.19556 L; tubes 2 x 0.0753982 L x 5.921540 = 0.892947 L; 9.08851 L per cycle
+    x 20 = 181.7702 L/min.
+  inputs:
+    bore_diameter: 63 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    supply_pressure: 6 bar
+    cycles_per_minute: 20 1/min
+    tube_length: 1.5 m
+    tube_inside_diameter: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      swept_volume:
+        value: 1.18406627
+        unit: L
+        rel_tol: 1.0e-06
+      cylinder_air_per_cycle:
+        value: 8.19556159
+        unit: L
+        rel_tol: 1.0e-06
+      tube_air_per_cycle:
+        value: 0.892947135
+        unit: L
+        rel_tol: 1.0e-06
+      air_consumption:
+        value: 181.770174
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9103-B1
+  title: Single-acting, tubes left out
+  kind: boundary
+  source: 'One stroke only: 0.0402124 L x 6.921540 = 0.278332 L per cycle; the missing tubes are pointed out.'
+  inputs:
+    bore_diameter: 32 mm
+    rod_diameter: 12 mm
+    stroke: 50 mm
+    supply_pressure: 6 bar
+    cycles_per_minute: 10 1/min
+    action: single_acting
+  expect:
+    warnings:
+    - tubing_not_included
+    results:
+      air_per_cycle:
+        value: 0.278331622
+        unit: L
+        rel_tol: 1.0e-06
+      tube_air_per_cycle:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+- id: F-9103-R1
+  title: Tube length without its diameter
+  kind: reject
+  source: Both are needed for the volume of the tubes.
+  inputs:
+    bore_diameter: 32 mm
+    rod_diameter: 12 mm
+    stroke: 50 mm
+    supply_pressure: 6 bar
+    cycles_per_minute: 10 1/min
+    tube_length: 2 m
+  expect_error: missing_input
