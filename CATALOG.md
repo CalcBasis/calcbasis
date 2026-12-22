@@ -66650,7 +66650,7 @@ Related: `mechanical/P-231`, `mechanical/V-2001`, `mechanical/V-2014`, `mechanic
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#216](https://github.com/CalcBasis/calcbasis/pull/216))
 
 ## mechanical/V-2016
@@ -68465,7 +68465,7 @@ Related: `mechanical/V-3013`, `mechanical/V-3201`, `mechanical/V-3014`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than half the outside diameter is refused (invalid_value): no such cylinder exists. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than half the outside diameter is refused (invalid_value): no such cylinder exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3003
@@ -68526,7 +68526,7 @@ Related: `mechanical/V-3101`, `mechanical/V-3013`, `mechanical/V-3014`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3009
@@ -68599,7 +68599,7 @@ Related: `mechanical/V-3105`, `mechanical/V-3003`, `mechanical/V-2007`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside radius is refused (invalid_value): no such sphere exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-3013
@@ -68787,7 +68787,7 @@ Related: `mechanical/V-3003`, `mechanical/V-2101`, `mechanical/V-2102`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3105
@@ -68850,7 +68850,7 @@ Related: `mechanical/V-3010`, `mechanical/V-3101`, `mechanical/V-2108`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · An effective thickness not less than the outside (crown or equivalent) radius is refused (invalid_value). ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-3106
@@ -69061,7 +69061,7 @@ Related: `mechanical/V-3305`, `mechanical/V-6101`, `mechanical/V-2011`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such cylinder exists. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than the outside radius is refused (invalid_value): no such cylinder exists. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 
 ## mechanical/V-3304
@@ -69192,7 +69192,7 @@ Related: `mechanical/V-3013`, `mechanical/V-6101`, `mechanical/P-220`
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
 
 ## mechanical/V-4001
@@ -71343,7 +71343,7 @@ Related: `mechanical/V-7012`, `mechanical/V-2013`, `mechanical/V-7101`
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · An offset not less than the plate thickness is refused (out_of_scope): the plates no longer overlap and the bending model does not apply. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · An offset not less than the plate thickness is refused (out_of_scope): the plates no longer overlap and the bending model does not apply. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#232](https://github.com/CalcBasis/calcbasis/pull/232))
 
 ## mechanical/V-7015
@@ -72577,7 +72577,7 @@ Related: `mechanical/V-8312`, `mechanical/V-8314`, `mechanical/V-8112`
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A bend mean radius not more than half the tube outside diameter is refused (invalid_value): the inside of the bend would have zero or negative radius. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A bend mean radius not more than half the tube outside diameter is refused (invalid_value): the inside of the bend would have zero or negative radius. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - 2026-12-17 · 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 
@@ -75427,7 +75427,7 @@ Related: `mechanical/V-9301`, `mechanical/V-9102`, `mechanical/V-9008`
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · A vapour quality of 1 is refused (out_of_scope): there is no condensate, and Shah's correlation gave a heat transfer coefficient of zero. ([#478](https://github.com/CalcBasis/calcbasis/pull/478))
+- 2026-12-22 · 1.1.0 · change · A vapour quality of 1 is refused (out_of_scope): there is no condensate, and Shah's correlation gave a heat transfer coefficient of zero. ([#479](https://github.com/CalcBasis/calcbasis/pull/479))
 - 2026-12-17 · 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 
 ## mechanical/V-9304
