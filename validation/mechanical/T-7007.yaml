@@ -1,0 +1,257 @@
+calculation: mechanical/T-7007
+cases:
+- id: T-7007-V1
+  title: 'Old tank in the cold: nothing clears it'
+  kind: hand_calculation
+  source: σ = 2.6·45.93·131.2·0.9/0.748 = 18,856 lbf/in²; 7,000 lbf/in² at 17.05 ft.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    warnings:
+    - assessment_needed
+    results:
+      acceptable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      deciding_step:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 130.008892
+        unit: MPa
+        rel_tol: 1.0e-06
+      low_stress_height:
+        value: 5.19723077
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-7007-P1
+  title: Curve at 0.7 in
+  kind: published
+  source: 'API Standard 653, 3rd edition with Addendum 1 (2003), Figure 5-2: 49 °F at 0.7 in.'
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 17.78
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: 10.0
+      unit: degC
+  expect:
+    warnings:
+    - shell_check_needed
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deciding_step:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exemption_temperature:
+        value: 9.44444444
+        unit: degC
+        rel_tol: 0.07
+- id: T-7007-V2
+  title: Low level
+  kind: hand_calculation
+  source: 5 m of liquid stay below 7,000 lbf/in².
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 5.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deciding_step:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 46.4317472
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7007-V3
+  title: Was full in the coldest winter
+  kind: hand_calculation
+  source: Step 8.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    full_in_cold: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deciding_step:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7007-V4
+  title: Water test, but later repairs not to the standard
+  kind: hand_calculation
+  source: The repairs send the tank to step 4, where it fails to the end.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    hydrotest_passed: 'yes'
+    repairs_to_standard: 'no'
+  expect:
+    warnings:
+    - assessment_needed
+    results:
+      deciding_step:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7007-B1
+  title: Exactly 0.5 in
+  kind: boundary
+  source: 12.7 mm passes step 4.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 12.7
+      unit: mm
+    stressed_thickness:
+      value: 12.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    warnings:
+    - shell_check_needed
+    results:
+      deciding_step:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7007-B2
+  title: Exactly 60 °F
+  kind: boundary
+  source: Step 5.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature:
+      value: 15.5555555556
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      deciding_step:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7007-R1
+  title: Bare number for the temperature
+  kind: reject
+  source: A temperature needs a unit.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    stressed_thickness:
+      value: 19.0
+      unit: mm
+    metal_temperature: -5.0
+  expect_error: missing_unit

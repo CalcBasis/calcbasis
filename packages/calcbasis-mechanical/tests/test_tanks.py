@@ -229,3 +229,46 @@ def test_pressure_and_added_head_give_the_same_shell():
     gas = out("T-2006", liquid_level=q(12.0, "m"), internal_pressure=q(10.0, "kPa"), **given)
     head = 12.0 + gas["added_head"]
     assert gas["design_thickness"] == pytest.approx(4.9 * 20.0 * (head - 0.3) * 0.8 / 160.0)
+
+
+@pytest.mark.parametrize("position", ["lower_two", "upper"])
+def test_the_level_of_an_old_shell_is_the_inverse_of_its_thickness(position):
+    tank = {"diameter": q(30.0, "m"), "specific_gravity": 0.85, "joint_efficiency": 0.85}
+    lower = 0.0 if position == "lower_two" else 5.0
+    plate = out(
+        "T-7001",
+        liquid_height=q(9.0, "m"),
+        course_position=position,
+        corrosion_allowance=q(1.0, "mm"),
+        **tank,
+    )["required_thickness"]
+    thick = [{"height": q(2.5, "m"), "thickness": q(40.0, "mm")}] * (2 if lower else 0)
+    shell = [*thick, {"height": q(12.0, "m"), "thickness": q(plate, "mm")}]
+    back = out("T-7003", courses=shell, corrosion_allowance=q(1.0, "mm"), **tank)
+    assert back["stress_level"] == pytest.approx(9.0 + lower)
+
+
+def test_the_bottom_ends_at_the_smallest_thickness_after_the_longest_interval():
+    bottom = {
+        "soil_side_thickness": q(5.0, "mm"),
+        "product_side_thickness": q(5.5, "mm"),
+        "soil_side_rate": q(0.2, "mm/year"),
+        "product_side_rate": q(0.05, "mm/year"),
+    }
+    longest = out("T-7005", interval=q(5.0, "year"), **bottom)["longest_interval"]
+    end = out("T-7005", interval=q(longest, "year"), **bottom)
+    assert end["remaining_thickness"] == pytest.approx(end["required_thickness"])
+
+
+@pytest.mark.parametrize("thickness", [13.0, 17.0, 21.0, 25.0])
+def test_old_steel_is_cleared_exactly_at_the_temperature_of_the_curve(thickness):
+    tank = {
+        "diameter": q(40.0, "m"),
+        "liquid_height": q(14.0, "m"),
+        "specific_gravity": 0.9,
+        "shell_thickness": q(thickness, "mm"),
+        "stressed_thickness": q(thickness, "mm"),
+    }
+    limit = out("T-7007", metal_temperature=q(-10.0, "degC"), **tank)["exemption_temperature"]
+    assert out("T-7007", metal_temperature=q(limit + 0.01, "degC"), **tank)["acceptable"] == 1.0
+    assert out("T-7007", metal_temperature=q(limit - 0.01, "degC"), **tank)["acceptable"] == 0.0

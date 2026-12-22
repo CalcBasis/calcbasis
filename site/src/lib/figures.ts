@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank';
@@ -1949,6 +1949,56 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-uplift', title: 'Movement at the edge of the tank',
     labels: { L: 'L', ta: 't_b', y: 'u_1' },
     caption: 'A tank without anchors lifts on one side, and the pipes there have to follow. The uplift is drawn much too large.',
+  },
+  'mechanical/T-7001': {
+    figure: 'tank-courses', title: 'Course of an old tank',
+    labels: { D: 'D', H: 'H', t: 't_1' },
+    caption: 'Plate thickness is drawn much too large. The liquid above the lower edge of the red course decides how thin it may get.',
+  },
+  'mechanical/T-7002': {
+    figure: 'tank-corroded-area', title: 'Corroded area in a shell',
+    labels: { L: 'L', t1: 't_1', t2: 't_2', ti: 't_i' },
+    caption: 'Readings along the worst vertical line are averaged over the critical length. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-7003': {
+    figure: 'tank-courses', title: 'Shell with measured courses',
+    labels: { D: 'D', HL: 'H_max', W: 'W_i', t: 't_i' },
+    caption: 'Plate thickness is drawn much too large. The weakest course sets the liquid level for the whole tank.',
+  },
+  'mechanical/T-7004': {
+    figure: 'tank-thickness-time', title: 'Thickness over the years',
+    labels: { tp: 't_p', tm: 't_m', tmin: 't_min', a: 'a', RCA: 'RCA', RL: 'RL', Tu: 'T_u', Tv: 'T_v' },
+    caption: 'The measured loss is drawn on into the future. Inspections come long before the smallest thickness.',
+  },
+  'mechanical/T-7005': {
+    figure: 'tank-bottom-corrosion', title: 'Bottom plate attacked from both sides',
+    labels: { bc: 'RT_bc', ip: 'RT_ip', to: 't_o', st: 'StP_r', up: 'UP_r' },
+    caption: 'Pits from the product side and from the soil side. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-7006': {
+    figure: 'tank-bottom-corrosion', title: 'Annular plate under the shell',
+    labels: { H: 'H', t: 't', ta: 't_a', c: 'c', te: 't_e' },
+    caption: 'The annular plate bends at the shell when the tank is filled. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-7007': {
+    figure: 'tank-fracture-curve', title: 'Safe temperature for unknown steel',
+    labels: { t: 't_o', T: 'T_m', Tx: 'T_x' },
+    caption: 'Above and to the left of the line old steel is safe. Below it one of the other steps has to clear the tank.',
+  },
+  'mechanical/T-7008': {
+    figure: 'tank-repair', title: 'Repairs on a tank',
+    labels: { D: 'D', H: 'H', t: 't', a: 'a' },
+    caption: 'New plate, new opening and the weld of shell and bottom. Their size and place decide about the water test.',
+  },
+  'mechanical/T-7009': {
+    figure: 'tank-hot-tap', title: 'Nozzle welded on a full tank',
+    labels: { H: 'H', t: 't', s: 's' },
+    caption: 'Liquid has to stand above the nozzle, and the welds keep a distance to the next one. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-7010': {
+    figure: 'tank-shape-errors', title: 'Errors of shape',
+    labels: { D: 'D', H: 'H_s', p: 'e_p', r: 'e_r', v: 'e_v', h: 'e_h' },
+    caption: 'Lean of the shell, error of the radius, peaking at a vertical weld and banding at a horizontal weld. All drawn much too large.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',

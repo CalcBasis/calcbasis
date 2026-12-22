@@ -1,0 +1,244 @@
+calculation: mechanical/T-7001
+cases:
+- id: T-7001-P1
+  title: A36, lower courses
+  kind: published
+  source: 'API Standard 653, 3rd edition with Addendum 1 (2003), Table 4-1: 24,900 lbf/in².'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    yield_strength:
+      value: 248.211262554
+      unit: MPa
+    tensile_strength:
+      value: 399.895923004
+      unit: MPa
+    course_position: lower_two
+  expect:
+    results:
+      allowable_stress:
+        value: 171.679457
+        unit: MPa
+        rel_tol: 0.003
+- id: T-7001-P2
+  title: A516-70, upper courses
+  kind: published
+  source: 'API Standard 653, 3rd edition with Addendum 1 (2003), Table 4-1: 33,000 lbf/in².'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    yield_strength:
+      value: 262.00077714
+      unit: MPa
+    tensile_strength:
+      value: 482.633010522
+      unit: MPa
+    course_position: upper
+  expect:
+    results:
+      allowable_stress:
+        value: 227.526991
+        unit: MPa
+        rel_tol: 0.003
+- id: T-7001-P3
+  title: A537 Class 2, lower courses
+  kind: published
+  source: 'API Standard 653, 3rd edition with Addendum 1 (2003), Table 4-1: 34,300 lbf/in².'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    tensile_strength:
+      value: 551.580583453
+      unit: MPa
+    course_position: lower_two
+  expect:
+    results:
+      allowable_stress:
+        value: 236.490175
+        unit: MPa
+        rel_tol: 0.003
+- id: T-7001-V1
+  title: Bottom course of unknown steel
+  kind: hand_calculation
+  source: S = min(0.80·206.8, 0.429·379.2) = 162.7 MPa; t = 2.6·(H − 1)·D·G/(S·E) worked in inches and feet.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+    measured_thickness:
+      value: 13.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 162.6768
+        unit: MPa
+        rel_tol: 1.0e-06
+      calculated_thickness:
+        value: 10.5705944
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_thickness:
+        value: 10.5705944
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 11.5705944
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_spot:
+        value: 7.34235664
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 89.0045723
+        unit: percent
+        rel_tol: 1.0e-06
+      spare_thickness:
+        value: 1.4294056
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7001-V2
+  title: Spot in an upper course, away from welds
+  kind: hand_calculation
+  source: S = 0.472·379.2 = 179.0 MPa, full height without 1 ft.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 5.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 1.0
+    extent: spot
+    course_position: upper
+    measured_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      calculated_thickness:
+        value: 3.49137083
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 116.379028
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-7001-X1
+  title: Same formula as mechanical/T-2001 in SI
+  kind: cross_check
+  source: 4.9·D·(H − 0.3)·G/(S·E) of API 650 differs by the rounding of its metric form.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+  expect:
+    results:
+      calculated_thickness:
+        value: 10.5724971
+        unit: mm
+        rel_tol: 0.002
+- id: T-7001-B1
+  title: 'Top course: 0.1 in counts'
+  kind: boundary
+  source: Liquid 1 m above the lower edge.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 1.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    course_position: upper
+  expect:
+    no_warnings: true
+    results:
+      minimum_thickness:
+        value: 2.54
+        unit: mm
+        rel_tol: 1.0e-06
+      calculated_thickness:
+        value: 0.571106119
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7001-B2
+  title: Strong steel is capped at 80,000 lbf/in²
+  kind: boundary
+  source: S = 0.472·80 ksi.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+    yield_strength:
+      value: 690.0
+      unit: MPa
+    tensile_strength:
+      value: 760.0
+      unit: MPa
+    course_position: upper
+  expect:
+    results:
+      allowable_stress:
+        value: 260.346035
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7001-R1
+  title: More than 200 ft
+  kind: reject
+  source: D = 62 m.
+  inputs:
+    diameter:
+      value: 62.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    joint_efficiency: 0.85
+  expect_error: out_of_scope

@@ -61,6 +61,15 @@ TANK_GROUPS = {
             "Appendix E of API 650."
         ),
     },
+    "tank-inspection": {
+        "name": "Inspection and repair of tanks",
+        "name_zh": "在役储罐检验与修理",
+        "description": (
+            "Smallest shell, bottom and annular plates of tanks in service, corroded areas and pits, safe "
+            "liquid level, inspection intervals, brittle fracture, water test after repairs, hot taps and "
+            "shape tolerances, by API 653."
+        ),
+    },
 }
 
 TANKS = {
@@ -770,6 +779,179 @@ TANKS = {
             r"y_u = \frac{12.1 F_y L^2}{t_b}, \quad F_y \text{ in MPa}, \; L \text{ in m}, \; t_b, y_u \text{ in mm}",
         ],
     },
+    "mechanical/T-7001": {
+        "group": "tank-inspection",
+        "slug": "t-7001-in-service-shell-thickness",
+        "featured_case": "T-7001-V1",
+        "guidance": (
+            "Use this after a thickness survey to see which courses are still good. The allowable stress for "
+            "an old tank is higher than for a new one, because the plates have already proved themselves. For "
+            "steel without papers keep the default strength. Repeat it for every course and add the loss you "
+            "expect until the next inspection."
+        ),
+        "formulas_latex": [
+            r"S = \begin{cases} \min(0.80 Y, 0.429 T) & \text{two lower courses} \\ \min(0.88 Y, 0.472 T) & \text{upper courses} \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"t_c = \begin{cases} \dfrac{4.90 (H - 0.305) D G}{S E} & \text{course} \\[2ex] \dfrac{4.90 H D G}{S E} & \text{spot} \end{cases} \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"t_{min} = \max(t_c, 2.54 \text{ mm}), \quad t_{req} = t_{min} + CA, \quad t_{2,min} = 0.6 \, t_{min} + CA",
+            r"\eta = \frac{t_{req}}{t_1}, \quad \Delta t = t_1 - t_{req}",
+        ],
+    },
+    "mechanical/T-7002": {
+        "group": "tank-inspection",
+        "slug": "t-7002-corroded-area",
+        "featured_case": "T-7002-V1",
+        "guidance": (
+            "Use this when only a part of a course is corroded. A short thin strip gets help from the thicker "
+            "plate above and below, so the average over the critical length counts. Take the readings with "
+            "the thinnest point first, find the length, then measure at least five points along the worst "
+            "vertical line."
+        ),
+        "formulas_latex": [
+            r"L = 3.7 \sqrt{D t_2} \le 40 \text{ in}, \quad D \text{ in ft}, \; t_2 \text{ in in}",
+            r"t_1 = \frac{1}{n} \sum t_i, \quad n \ge 5",
+            r"t_{min} = \max \left( \frac{4.90 H D G}{S E}, \; 2.54 \text{ mm} \right), \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"S = \begin{cases} \min(0.80 Y, 0.429 T) & \text{two lower courses} \\ \min(0.88 Y, 0.472 T) & \text{upper courses} \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"t_{1,min} = t_{min} + CA, \quad t_{2,min} = 0.6 \, t_{min} + CA, \quad \eta = \max \left( \frac{t_{1,min}}{t_1}, \frac{t_{2,min}}{t_2} \right)",
+            r"t_{p,min} = 0.5 \, t_{min}, \quad d_s \le 51 \text{ mm within } 203 \text{ mm}",
+        ],
+    },
+    "mechanical/T-7003": {
+        "group": "tank-inspection",
+        "slug": "t-7003-in-service-level",
+        "featured_case": "T-7003-V1",
+        "guidance": (
+            "Use this to find how full an old tank may be. Lowering the level is often the quickest way to "
+            "keep a corroded tank in service until the repair. The water test level can be lower than the "
+            "product level for light products, so look at both before you plan a test."
+        ),
+        "formulas_latex": [
+            r"H_S = \min_i \left( z_i + 0.305 + \frac{S_i E (t_i - CA)}{4.90 D G} \right), \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"H_{max} = \min(H_S, H_d), \quad \Delta h = H_d - H_{max}, \quad \eta = \frac{H_d}{H_S}",
+            r"H_t = \min \left[ \min_i \left( z_i + 0.305 + \frac{S_{ti} E t_i}{4.90 D} \right), \sum W_i \right]",
+            r"S_i = \begin{cases} \min(0.80 Y, 0.429 T) & i \le 2 \\ \min(0.88 Y, 0.472 T) & i > 2 \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"S_{ti} = \begin{cases} \min(0.88 Y, 0.472 T) & i \le 2 \\ \min(0.90 Y, 0.519 T) & i > 2 \end{cases}",
+        ],
+    },
+    "mechanical/T-7004": {
+        "group": "tank-inspection",
+        "slug": "t-7004-shell-inspection-interval",
+        "featured_case": "T-7004-V1",
+        "guidance": (
+            "Use this to plan the next visit of the inspector. The external inspection may take place after a "
+            "quarter of the remaining life, the thickness measurement after half of it, so there is always a "
+            "second chance to see the plate before it is used up. Compare readings from the same spots only."
+        ),
+        "formulas_latex": [
+            r"N = \frac{t_p - t_m}{a} \quad \text{or the given } N_g",
+            r"RCA = t_m - t_{min}, \quad RL = \frac{RCA}{N}",
+            r"T_v = \min \left( 5 \text{ years}, \frac{RCA}{4 N} \right)",
+            r"T_u = \begin{cases} \min \left( 15 \text{ years}, \dfrac{RCA}{2 N} \right) & N \text{ known} \\ 5 \text{ years} & N \text{ not known} \end{cases}",
+        ],
+    },
+    "mechanical/T-7005": {
+        "group": "tank-inspection",
+        "slug": "t-7005-bottom-inspection-interval",
+        "featured_case": "T-7005-V1",
+        "guidance": (
+            "Use this after a floor scan. Most leaks of storage tanks start in the bottom, and the attack "
+            "from the soil side cannot be seen. Cathodic protection and a lining slow the loss and give the "
+            "longest interval of 20 years. If the result is too short, patch the deepest spots and calculate "
+            "again with the new thickness."
+        ),
+        "formulas_latex": [
+            r"MRT = \min(RT_{bc}, RT_{ip}) - O_r (StP_r + UP_r)",
+            r"UP_r = \frac{t_o - RT_{bc}}{a}, \quad r = StP_r + UP_r",
+            r"MRT_{min} = \begin{cases} 2.54 \text{ mm} & \text{no leak protection} \\ 1.27 \text{ mm} & \text{leak detection with containment, or reinforced lining} \end{cases}",
+            r"O_{max} = \min \left( 20 \text{ years}, \frac{\min(RT_{bc}, RT_{ip}) - MRT_{min}}{r} \right), \quad RT_{req} = MRT_{min} + O_r \, r",
+            r"t_{cz} = \max \left[ \min(0.5 \, t_b, 0.5 \, t_{min}), \; 2.54 \text{ mm} \right]",
+        ],
+    },
+    "mechanical/T-7006": {
+        "group": "tank-inspection",
+        "slug": "t-7006-in-service-annular-plate",
+        "featured_case": "T-7006-V1",
+        "guidance": (
+            "Use this for tanks with a ring of thicker plates under the shell. This ring bends when the tank "
+            "is filled, so it needs more thickness than the rest of the bottom. Run the calculation once with "
+            "any table value to get the row and column, read Table 4-4 of the standard there, and run it "
+            "again."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{2.34 D (H - 1)}{t}, \quad D, H \text{ in ft}, \; t \text{ in in}, \; \sigma \text{ in lbf/in}^2",
+            r"i: t \le 19.05, \; 25.4, \; 31.75, \; 38.1 \text{ mm or more}, \quad j: \sigma < 167.5, \; 186.2, \; 204.8, \; 223.4 \text{ MPa}",
+            r"t_{req} = t_T + CA, \quad \eta = \frac{t_{req}}{t_a}",
+            r"c \ge 9.5 \text{ mm}, \quad t_e \ge 2.54 \text{ mm}",
+        ],
+    },
+    "mechanical/T-7007": {
+        "group": "tank-inspection",
+        "slug": "t-7007-brittle-fracture",
+        "featured_case": "T-7007-V1",
+        "guidance": (
+            "Use this before an old tank gets a colder or a heavier product, or before the first winter after "
+            "a change. Tanks have broken in one instant at the first cold fill. A tank that has already been "
+            "full on the coldest day, or that has passed a water test, is much less at risk than an unproven "
+            "one."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}",
+            r"k = 1 \text{ if one holds: } \text{API 650 (1)}, \; \text{water test (3)}, \; t_o \le 12.7 \text{ mm (4)}, \; T_m \ge 15.6 \, ^\circ\text{C (5)}, \; \sigma < 48.3 \text{ MPa (6)}, \; T_m \ge T_x \text{ (7)}, \; \text{full in the cold (8)}",
+            r"T_x(12.7 \text{ mm}) = -1.1 \, ^\circ\text{C}, \quad T_x(17.8 \text{ mm}) = 9.4 \, ^\circ\text{C}, \quad T_x(t_o \ge 22.4 \text{ mm}) = 15.6 \, ^\circ\text{C}",
+            r"H_7 = \frac{48.3 \, t}{4.90 D G}",
+        ],
+    },
+    "mechanical/T-7008": {
+        "group": "tank-inspection",
+        "slug": "t-7008-hydrotest-after-repair",
+        "featured_case": "T-7008-V2",
+        "guidance": (
+            "Use this when you plan a repair, because a water test costs time and leaves dirty water to "
+            "treat. Small patches and small nozzles need no test. For larger work the steel, the welds and "
+            "the papers decide. If the old steel has no proof of toughness, a repair high up on the shell can "
+            "still pass by its low stress."
+        ),
+        "formulas_latex": [
+            r"m = 1: \text{ rebuilding}; \; a > 305 \text{ mm for openings, plates, welds}; \; a \le 305 \text{ mm from the shell for bottom openings}; \; \text{edge of the bottom}; \; \text{jacking}",
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}",
+            r"c = \begin{cases} 1 & \text{steel to API 650} \\ 2 & t \le 12.7 \text{ mm or } T_m \ge T_x \text{ (Figure 5-2)} \\ 3 & \sigma \le 48.3 \text{ MPa} \\ 0 & \text{otherwise} \end{cases}",
+            r"k = 1 \text{ if } m = 1 \text{ and not (approved, rules met, } c \ge 1 \text{)}, \text{ always after rebuilding}",
+        ],
+    },
+    "mechanical/T-7009": {
+        "group": "tank-inspection",
+        "slug": "t-7009-hot-tap",
+        "featured_case": "T-7009-V1",
+        "guidance": (
+            "Use this before you weld a new nozzle on a tank that stays full. The liquid behind the plate "
+            "carries the welding heat away, so there has to be some of it above the nozzle, but not so much "
+            "that a cold, brittle shell is highly loaded. Measure the plate at four places around the nozzle "
+            "first."
+        ),
+        "formulas_latex": [
+            r"t_{min} = \begin{cases} 4.76 \text{ mm} & NPS \le 6 \\ 6.35 \text{ mm} & NPS \le 8 \\ 9.53 \text{ mm} & NPS \le 14 \\ 12.7 \text{ mm} & NPS \le 18 \end{cases}",
+            r"s_{min} = \sqrt{R t}, \quad R = \frac{D}{2}",
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}, \quad H \ge 0.914 \text{ m}",
+            r"\text{unknown steel}, \; t > 12.7 \text{ mm}, \; T_m < T_x: \quad NPS \le 4, \quad H < H_7 = \frac{48.3 \, t}{4.90 D G}",
+            r"p_t = 1.5 \, G \rho_w g H, \quad \rho_w = 1000 \text{ kg/m}^3",
+        ],
+    },
+    "mechanical/T-7010": {
+        "group": "tank-inspection",
+        "slug": "t-7010-shell-tolerances",
+        "featured_case": "T-7010-V1",
+        "guidance": (
+            "Use this to judge the survey of a tank that was moved and built up again. A floating roof only "
+            "seals well in a round and upright shell. Peaks and bands at the welds bend at every filling and "
+            "can crack in time. For old tanks in service take the limits as a warning, not as a reason to "
+            "scrap."
+        ),
+        "formulas_latex": [
+            r"e_{p,max} = \min \left( \frac{H_s}{100}, \; 127 \text{ mm} \right)",
+            r"e_{r,max} = \begin{cases} 12.7 \text{ mm} & D < 12.2 \text{ m} \\ 19.05 \text{ mm} & D < 45.7 \text{ m} \\ 25.4 \text{ mm} & D < 76.2 \text{ m} \\ 31.75 \text{ mm} & D \ge 76.2 \text{ m} \end{cases}, \quad \times 3 \text{ for } h_r > 0.305 \text{ m}",
+            r"e_{v,max} = 12.7 \text{ mm}, \quad e_{h,max} = 25.4 \text{ mm}",
+            r"\eta = \max \frac{e}{e_{max}}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
@@ -798,15 +980,20 @@ TANK_SYMBOLS = {
     "H_tr": r"H_{tr}",
     "L_max": r"L_{max}",
     "L_min": r"L_{min}",
+    "MRT_min": r"MRT_{min}",
     "M_DL": r"M_{DL}",
     "M_DLR": r"M_{DLR}",
     "M_Pi": r"M_{Pi}",
     "M_rw": r"M_{rw}",
     "N_min": r"N_{min}",
+    "O_max": r"O_{max}",
     "P_AB": r"P_{AB}",
     "P_WR": r"P_{WR}",
     "P_all": r"P_{all}",
     "P_max": r"P_{max}",
+    "RT_bc": r"RT_{bc}",
+    "RT_ip": r"RT_{ip}",
+    "RT_req": r"RT_{req}",
     "R_wi": r"R_{wi}",
     "S_D1": r"S_{D1}",
     "S_DS": r"S_{DS}",
@@ -830,8 +1017,10 @@ TANK_SYMBOLS = {
     "h_req": r"h_{req}",
     "n_min": r"n_{min}",
     "r_r/D": r"r_r / D",
+    "s_min": r"s_{min}",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
+    "t_cz": r"t_{cz}",
     "t_max": r"t_{max}",
     "t_min": r"t_{min}",
     "t_req": r"t_{req}",
@@ -842,8 +1031,10 @@ TANK_SYMBOLS = {
     "w_int": r"w_{int}",
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
+    "Δh": r"\Delta h",
     "Δp_F": r"\Delta p_F",
     "Δp_V": r"\Delta p_V",
+    "Δt": r"\Delta t",
     "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",
