@@ -1,0 +1,234 @@
+calculation: mechanical/M-5307
+cases:
+- id: M-5307-V1
+  title: Three turns of a flat spiral
+  kind: hand_calculation
+  source: 'Curvature of the strip: 6π over the length, times E·I.'
+  inputs:
+    strip_width:
+      value: 10
+      unit: mm
+    strip_thickness:
+      value: 0.5
+      unit: mm
+    strip_length:
+      value: 1500
+      unit: mm
+    turns: 3
+    allowable_stress:
+      value: 900
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torque_result:
+        value: 0.269653369
+        unit: N*m
+        rel_tol: 1.0e-06
+      turns_result:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 647.168087
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.719075652
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_turns:
+        value: 4.17202278
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 0.375
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_per_turn:
+        value: 0.0898844565
+        unit: N*m
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 0.0143055556
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      energy:
+        value: 2.54142313
+        unit: J
+        rel_tol: 1.0e-06
+- id: M-5307-V2
+  title: Clock spring in a drum
+  kind: hand_calculation
+  source: Turns counted by adding up the length coil by coil on the arbor and on the wall.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 3000
+      unit: mm
+    arbor_diameter:
+      value: 12
+      unit: mm
+    drum_diameter:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      useful_turns:
+        value: 18.0114791
+        unit: '1'
+        rel_tol: 1.0e-06
+      wound_diameter:
+        value: 40.8887204
+        unit: mm
+        rel_tol: 1.0e-06
+      arbor_stress:
+        value: 6645.16129
+        unit: MPa
+        rel_tol: 1.0e-06
+      fill:
+        value: 44.2097064
+        unit: percent
+        rel_tol: 1.0e-06
+      best_length:
+        value: 3392.92007
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5307-B1
+  title: Drum half full
+  kind: boundary
+  source: The strip fills half of the room; shorter and longer strips give fewer turns.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 3392.92006588
+      unit: mm
+    arbor_diameter:
+      value: 12
+      unit: mm
+    drum_diameter:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      useful_turns:
+        value: 18.1665383
+        unit: '1'
+        rel_tol: 1.0e-06
+      fill:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      best_length:
+        value: 3392.92007
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5307-W1
+  title: Too many turns for the drum
+  kind: hand_calculation
+  source: The torque asks for more turns than the drum has.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 3000
+      unit: mm
+    torque:
+      value: 1
+      unit: N*m
+    arbor_diameter:
+      value: 12
+      unit: mm
+    drum_diameter:
+      value: 60
+      unit: mm
+    allowable_stress:
+      value: 1500
+      unit: MPa
+  expect:
+    warnings:
+    - coils_touch
+    - overloaded
+    results:
+      turns_result:
+        value: 36.2154755
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5307-R1
+  title: Strip does not fit
+  kind: reject
+  source: More strip than room.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 9000
+      unit: mm
+    arbor_diameter:
+      value: 12
+      unit: mm
+    drum_diameter:
+      value: 60
+      unit: mm
+  expect_error: invalid_value
+- id: M-5307-R2
+  title: Torque and turns given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 900
+      unit: mm
+    turns: 2
+    torque:
+      value: 1
+      unit: N*m
+  expect_error: conflicting_inputs
+- id: M-5307-R3
+  title: Drum without arbor
+  kind: reject
+  source: Both are needed.
+  inputs:
+    strip_width:
+      value: 12
+      unit: mm
+    strip_thickness:
+      value: 0.4
+      unit: mm
+    strip_length:
+      value: 900
+      unit: mm
+    drum_diameter:
+      value: 60
+      unit: mm
+  expect_error: missing_input

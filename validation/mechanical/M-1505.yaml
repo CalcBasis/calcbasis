@@ -1,0 +1,270 @@
+calculation: mechanical/M-1505
+cases:
+- id: M-1505-V1
+  title: Supported cover with pressure and a central load
+  kind: hand_calculation
+  source: Slope of the plate integrated numerically from the shear force.
+  inputs:
+    support_diameter:
+      value: 300
+      unit: mm
+    thickness:
+      value: 12
+      unit: mm
+    pressure:
+      value: 0.4
+      unit: MPa
+    central_force:
+      value: 8
+      unit: kN
+    load_diameter:
+      value: 50
+      unit: mm
+    allowable_stress:
+      value: 250
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      largest_stress:
+        value: 165.526894
+        unit: MPa
+        rel_tol: 1.0e-06
+      centre_stress:
+        value: 165.526894
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.66447685
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_slope:
+        value: 0.355475023
+        unit: deg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.662107575
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 9.76439915
+        unit: mm
+        rel_tol: 1.0e-06
+      support_force:
+        value: 36.2743339
+        unit: kN
+        rel_tol: 1.0e-06
+      plate_stiffness:
+        value: 32597.8022
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-1505-V2
+  title: The same cover clamped
+  kind: hand_calculation
+  source: The same integration with no slope at the edge.
+  inputs:
+    support_diameter:
+      value: 300
+      unit: mm
+    thickness:
+      value: 12
+      unit: mm
+    edge: clamped
+    pressure:
+      value: 0.4
+      unit: MPa
+    central_force:
+      value: 8
+      unit: kN
+    load_diameter:
+      value: 50
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      centre_stress:
+        value: 92.4944841
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 73.0324096
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 92.4944841
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.199161133
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1505-V3
+  title: Aluminium disc with a small loaded area
+  kind: hand_calculation
+  source: Central load only.
+  inputs:
+    support_diameter:
+      value: 200
+      unit: mm
+    thickness:
+      value: 6
+      unit: mm
+    central_force:
+      value: 0.9
+      unit: kN
+    load_diameter:
+      value: 20
+      unit: mm
+    elastic_modulus:
+      value: 70000
+      unit: MPa
+    poisson_ratio: 0.33
+  expect:
+    no_warnings: true
+    results:
+      centre_stress:
+        value: 48.4717899
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.312227668
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_slope:
+        value: 0.217111394
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-1505-B1
+  title: Force on the whole plate
+  kind: boundary
+  source: A load area as large as the plate acts like an even pressure.
+  inputs:
+    support_diameter:
+      value: 200
+      unit: mm
+    thickness:
+      value: 10
+      unit: mm
+    central_force:
+      value: 20
+      unit: kN
+    load_diameter:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      centre_stress:
+        value: 78.7816968
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.214975063
+        unit: mm
+        rel_tol: 1.0e-06
+      support_line_load:
+        value: 31.8309886
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-1505-W1
+  title: Thin plate sags far
+  kind: hand_calculation
+  source: Deflection above half of the thickness.
+  inputs:
+    support_diameter:
+      value: 400
+      unit: mm
+    thickness:
+      value: 3
+      unit: mm
+    pressure:
+      value: 0.05
+      unit: MPa
+    allowable_stress:
+      value: 150
+      unit: MPa
+  expect:
+    warnings:
+    - large_deflection
+    - overloaded
+    results:
+      deflection_ratio:
+        value: 3.33513125
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1505-W2
+  title: Thick plate
+  kind: hand_calculation
+  source: Thicker than a tenth of the diameter.
+  inputs:
+    support_diameter:
+      value: 100
+      unit: mm
+    thickness:
+      value: 15
+      unit: mm
+    edge: clamped
+    pressure:
+      value: 10
+      unit: MPa
+  expect:
+    warnings:
+    - thick_plate
+    results:
+      edge_stress:
+        value: 83.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0153384574
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1505-R1
+  title: No load
+  kind: reject
+  source: Neither pressure nor force.
+  inputs:
+    support_diameter:
+      value: 100
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+  expect_error: missing_input
+- id: M-1505-R2
+  title: Load area missing
+  kind: reject
+  source: A force on a point gives an endless stress.
+  inputs:
+    support_diameter:
+      value: 100
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    central_force:
+      value: 1
+      unit: kN
+  expect_error: missing_input
+- id: M-1505-R3
+  title: Load area larger than the plate
+  kind: reject
+  source: The load would miss the plate.
+  inputs:
+    support_diameter:
+      value: 100
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    central_force:
+      value: 1
+      unit: kN
+    load_diameter:
+      value: 120
+      unit: mm
+  expect_error: out_of_scope

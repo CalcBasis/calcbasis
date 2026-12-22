@@ -1,0 +1,241 @@
+calculation: mechanical/M-1418
+cases:
+- id: M-1418-V1
+  title: Plastic slide
+  kind: hand_calculation
+  source: Volume 2e-6·400 N·1500 m = 1.2 mm³ over 600 mm²; 0.1 mm lasts 75 000 m.
+  inputs:
+    normal_load:
+      value: 400
+      unit: N
+    wearing_area:
+      value: 600
+      unit: mm**2
+    specific_wear_rate:
+      value: 2.0e-06
+      unit: mm**3/(N*m)
+    sliding_distance:
+      value: 1500
+      unit: m
+    sliding_speed:
+      value: 0.25
+      unit: m/s
+    allowable_depth:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wear_volume:
+        value: 1.2
+        unit: mm**3
+        rel_tol: 1.0e-06
+      wear_depth:
+        value: 0.002
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 0.666666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 75.0
+        unit: km
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 83.3333333
+        unit: h
+        rel_tol: 1.0e-06
+      depth_per_hour:
+        value: 1.2
+        unit: um/h
+        rel_tol: 1.0e-06
+      friction_pv:
+        value: 0.166666667
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+- id: M-1418-V2
+  title: Lubricated bronze from a wear coefficient
+  kind: hand_calculation
+  source: K/H = 5e-8 mm²/N; 200 h at 0.1 m/s are 72 km.
+  inputs:
+    normal_load:
+      value: 900
+      unit: N
+    wearing_area:
+      value: 300
+      unit: mm**2
+    wear_coefficient: 0.0001
+    hardness:
+      value: 2000
+      unit: MPa
+    operating_time:
+      value: 200
+      unit: h
+    sliding_speed:
+      value: 0.1
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      wear_volume:
+        value: 3240.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      wear_depth:
+        value: 10.8
+        unit: mm
+        rel_tol: 1.0e-06
+      distance:
+        value: 72000.0
+        unit: m
+        rel_tol: 1.0e-06
+      wear_rate:
+        value: 5.0e-05
+        unit: mm**3/(N*m)
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1418-B1
+  title: Exactly at the end of the life
+  kind: boundary
+  source: The way is chosen so that the depth is just the allowable one.
+  inputs:
+    normal_load:
+      value: 100
+      unit: N
+    wearing_area:
+      value: 100
+      unit: mm**2
+    specific_wear_rate:
+      value: 1.0e-05
+      unit: mm**3/(N*m)
+    sliding_distance:
+      value: 10000
+      unit: m
+    allowable_depth:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wear_depth:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 10.0
+        unit: km
+        rel_tol: 1.0e-06
+- id: M-1418-W1
+  title: Worn out
+  kind: hand_calculation
+  source: Twice the way of the life.
+  inputs:
+    normal_load:
+      value: 100
+      unit: N
+    wearing_area:
+      value: 100
+      unit: mm**2
+    specific_wear_rate:
+      value: 1.0e-05
+      unit: mm**3/(N*m)
+    sliding_distance:
+      value: 20000
+      unit: m
+    allowable_depth:
+      value: 0.1
+      unit: mm
+  expect:
+    warnings:
+    - worn_out
+    results:
+      wear_depth:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1418-W2
+  title: Wear rate with a wrong unit
+  kind: hand_calculation
+  source: A coefficient of 2 would take off more than touches.
+  inputs:
+    normal_load:
+      value: 100
+      unit: N
+    wearing_area:
+      value: 100
+      unit: mm**2
+    specific_wear_rate:
+      value: 1
+      unit: mm**3/(N*m)
+    hardness:
+      value: 2000
+      unit: MPa
+    sliding_distance:
+      value: 10
+      unit: m
+  expect:
+    warnings:
+    - coefficient_above_one
+    results:
+      coefficient:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wear_volume:
+        value: 1000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: M-1418-R1
+  title: Pressure above the hardness
+  kind: reject
+  source: The surface would yield.
+  inputs:
+    normal_load:
+      value: 5000
+      unit: N
+    wearing_area:
+      value: 2
+      unit: mm**2
+    wear_coefficient: 0.0001
+    hardness:
+      value: 2000
+      unit: MPa
+    sliding_distance:
+      value: 10
+      unit: m
+  expect_error: out_of_scope
+- id: M-1418-R2
+  title: No way and no time
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    normal_load:
+      value: 50
+      unit: N
+    wearing_area:
+      value: 2
+      unit: mm**2
+    specific_wear_rate:
+      value: 1.0e-06
+      unit: mm**3/(N*m)
+  expect_error: missing_input
+- id: M-1418-R3
+  title: Coefficient without hardness
+  kind: reject
+  source: K alone gives no volume.
+  inputs:
+    normal_load:
+      value: 50
+      unit: N
+    wearing_area:
+      value: 2
+      unit: mm**2
+    wear_coefficient: 0.0001
+    sliding_distance:
+      value: 10
+      unit: m
+  expect_error: missing_input

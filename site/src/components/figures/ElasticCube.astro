@@ -1,0 +1,16 @@
+---
+/** A block under tension, under shear and under pressure from all sides. Slots: E, nu, G, K. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 206" role="img" aria-label="Three blocks: one pulled and getting thinner, one sheared to a slanted shape and one pressed from all sides.">
+  <Defs />
+  <g fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3"><rect x="40" y="70" width="64" height="64" /><rect x="188" y="70" width="64" height="64" /><rect x="334" y="70" width="64" height="64" /></g>
+  <g stroke="#14232b" stroke-width="1.5" fill="#eef2f3" fill-opacity="0.8"><rect x="44" y="60" width="56" height="84" /><path d="M188 134 H252 L268 70 H204 Z" /><rect x="340" y="76" width="52" height="52" /></g>
+  <g stroke="#b93a0a" stroke-width="2.2"><line x1="72" y1="56" x2="72" y2="28" marker-end="url(#af)" /><line x1="72" y1="148" x2="72" y2="176" marker-end="url(#af)" /><line x1="206" y1="60" x2="264" y2="60" marker-end="url(#af)" /><line x1="250" y1="144" x2="192" y2="144" marker-end="url(#af)" />
+    <line x1="366" y1="42" x2="366" y2="70" marker-end="url(#af)" /><line x1="366" y1="162" x2="366" y2="134" marker-end="url(#af)" /><line x1="306" y1="102" x2="334" y2="102" marker-end="url(#af)" /><line x1="426" y1="102" x2="398" y2="102" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.E} x="72" y="92" anchor="middle" /><Sym s={l.nu} x="72" y="122" anchor="middle" /><Sym s={l.G} x="228" y="108" anchor="middle" /><Sym s={l.K} x="366" y="108" anchor="middle" /></g>
+  <g class="note"><text x="72" y="196" text-anchor="middle">pull</text><text x="228" y="196" text-anchor="middle">shear</text><text x="366" y="196" text-anchor="middle">pressure</text></g>
+</svg>

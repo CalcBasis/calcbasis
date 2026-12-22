@@ -1,0 +1,279 @@
+calculation: mechanical/M-8208
+cases:
+- id: M-8208-V1
+  title: Balanced pump seal
+  kind: hand_calculation
+  source: Forces on the ring added up; heat into the flush.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 52
+      unit: mm
+    pressure:
+      value: 1.6
+      unit: MPa
+    spring_force:
+      value: 180
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+    allowable_pv:
+      value: 15
+      unit: MPa*m/s
+    flush_temperature_rise:
+      value: 5
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      balance_ratio:
+        value: 0.814545455
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_pressure:
+        value: 0.711621016
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_pv:
+        value: 6.04549816
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 0.365605483
+        unit: kW
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 1.18348311
+        unit: N*m
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 8.49539013
+        unit: m/s
+        rel_tol: 1.0e-06
+      spring_pressure:
+        value: 0.208348289
+        unit: MPa
+        rel_tol: 1.0e-06
+      closing_force:
+        value: 1305.94681
+        unit: N
+        rel_tol: 1.0e-06
+      face_area:
+        value: 863.93798
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sealed_pv:
+        value: 13.5926242
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.403033211
+        unit: '1'
+        rel_tol: 1.0e-06
+      flush_flow:
+        value: 1.04708014
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: M-8208-V2
+  title: Pressure from inside
+  kind: hand_calculation
+  source: The fluid presses between bore and balance diameter.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 59
+      unit: mm
+    pressure:
+      value: 0.8
+      unit: MPa
+    spring_force:
+      value: 100
+      unit: N
+    speed:
+      value: 1450
+      unit: rpm
+    friction_coefficient: 0.1
+    pressure_side: inside
+  expect:
+    no_warnings: true
+    results:
+      balance_ratio:
+        value: 0.891818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_pressure:
+        value: 0.429203595
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 0.154837172
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-8208-B1
+  title: No pressure
+  kind: boundary
+  source: Only the springs press.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 52
+      unit: mm
+    pressure:
+      value: 0
+      unit: MPa
+    spring_force:
+      value: 180
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+  expect:
+    no_warnings: true
+    results:
+      face_pressure:
+        value: 0.208348289
+        unit: MPa
+        rel_tol: 1.0e-06
+      sealed_pv:
+        value: 0.0
+        unit: MPa*m/s
+        abs_tol: 1.0e-09
+- id: M-8208-W1
+  title: Unbalanced seal at high pressure
+  kind: hand_calculation
+  source: The whole face and more is pressed on.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 48
+      unit: mm
+    pressure:
+      value: 2.5
+      unit: MPa
+    spring_force:
+      value: 180
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+    allowable_pv:
+      value: 15
+      unit: MPa*m/s
+  expect:
+    warnings:
+    - pv_too_high
+    results:
+      balance_ratio:
+        value: 1.17818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_pv:
+        value: 16.1735478
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+- id: M-8208-W2
+  title: Faces open
+  kind: hand_calculation
+  source: The film carries more than the closing force.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 57
+      unit: mm
+    pressure:
+      value: 3
+      unit: MPa
+    spring_force:
+      value: 20
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+  expect:
+    warnings:
+    - faces_open
+    results:
+      face_pressure:
+        value: -0.519577463
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8208-R1
+  title: Face without width
+  kind: reject
+  source: Both diameters are equal.
+  inputs:
+    face_outer_diameter:
+      value: 50
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 48
+      unit: mm
+    pressure:
+      value: 1
+      unit: MPa
+    spring_force:
+      value: 20
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+  expect_error: invalid_value
+- id: M-8208-R2
+  title: Balance diameter outside the face
+  kind: reject
+  source: The fluid would pull the ring off.
+  inputs:
+    face_outer_diameter:
+      value: 60
+      unit: mm
+    face_inner_diameter:
+      value: 50
+      unit: mm
+    balance_diameter:
+      value: 62
+      unit: mm
+    pressure:
+      value: 1
+      unit: MPa
+    spring_force:
+      value: 20
+      unit: N
+    speed:
+      value: 2950
+      unit: rpm
+    friction_coefficient: 0.07
+  expect_error: invalid_value

@@ -1,0 +1,275 @@
+calculation: mechanical/M-5105
+cases:
+- id: M-5105-V1
+  title: Valve spring
+  kind: hand_calculation
+  source: Safety searched as the point where the stroke meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    lowest_force:
+      value: 200
+      unit: N
+    highest_force:
+      value: 400
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+    endurance_mean:
+      value: 380
+      unit: MPa
+    yield_strength:
+      value: 850
+      unit: MPa
+    safety_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.29302243
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 1.18805917
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 301.507671
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 603.015343
+        unit: MPa
+        rel_tol: 1.0e-06
+      reversed_endurance:
+        value: 387.096774
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 212.027804
+        unit: MPa
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.18401786
+        unit: '1'
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 1.40958271
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_highest_force:
+        value: 415.503739
+        unit: N
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 150.753836
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 452.261507
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5105-V2
+  title: No preload, reversed endurance
+  kind: hand_calculation
+  source: Without preload both safeties agree.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    lowest_force:
+      value: 0
+      unit: N
+    highest_force:
+      value: 60
+      unit: N
+    shear_strength:
+      value: 1100
+      unit: MPa
+    endurance_amplitude:
+      value: 300
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.30297561
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 1.30297561
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: M-5105-B1
+  title: Exactly on the line
+  kind: boundary
+  source: The highest force is the allowable one.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    lowest_force:
+      value: 200
+      unit: N
+    highest_force:
+      value: 458.604486878
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+    endurance_mean:
+      value: 380
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_highest_force:
+        value: 458.604487
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5105-W1
+  title: Stroke too large
+  kind: hand_calculation
+  source: The spring breaks and also sets.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    lowest_force:
+      value: 200
+      unit: N
+    highest_force:
+      value: 900
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+    endurance_mean:
+      value: 380
+      unit: MPa
+    yield_strength:
+      value: 850
+      unit: MPa
+  expect:
+    warnings:
+    - fatigue
+    - spring_sets
+    results:
+      stroke_safety:
+        value: 0.369434981
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 0.626481203
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5105-R1
+  title: No stroke
+  kind: reject
+  source: Both forces are equal.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    lowest_force:
+      value: 200
+      unit: N
+    highest_force:
+      value: 200
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+  expect_error: invalid_value
+- id: M-5105-R2
+  title: Preload breaks the wire
+  kind: reject
+  source: The lowest force alone reaches the strength.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 20
+      unit: mm
+    lowest_force:
+      value: 500
+      unit: N
+    highest_force:
+      value: 600
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-5105-R3
+  title: Test mean above the strength
+  kind: reject
+  source: The line would not exist.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    lowest_force:
+      value: 200
+      unit: N
+    highest_force:
+      value: 450
+      unit: N
+    shear_strength:
+      value: 1000
+      unit: MPa
+    endurance_amplitude:
+      value: 240
+      unit: MPa
+    endurance_mean:
+      value: 1000
+      unit: MPa
+  expect_error: invalid_value

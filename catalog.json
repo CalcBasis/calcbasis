@@ -267,6 +267,11 @@
       "name_zh": "胶接",
       "description": "Mean stress and overlap of bonded lap, scarf and sleeve joints, and the stress peaks at the ends of the overlap."
     },
+    "seals": {
+      "name": "Seals and packings",
+      "name_zh": "密封",
+      "description": "Filling of O-ring grooves after swelling and heating, face pressure and heat of mechanical seals, and gland force and friction of soft packings."
+    },
     "clutches-brakes": {
       "name": "Clutches and brakes",
       "name_zh": "离合器与制动器",
@@ -444,7 +449,7 @@
     }
   },
   "counts": {
-    "available": 1518,
+    "available": 1534,
     "hosted": 113,
     "planned": 0
   },
@@ -242725,6 +242730,252 @@
       "featured_case": "M-1014-V1"
     },
     {
+      "id": "mechanical/M-1111",
+      "name": "Elastic constants: E, G, K and Poisson's ratio",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "All elastic constants of an isotropic material from any two of modulus of elasticity, shear modulus, bulk modulus and Poisson's ratio, with the speeds of sound when the density is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity (Young's modulus).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus, pressure over change of volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "a stable isotropic material lies between −1 and 0.5"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "density",
+          "description": "Density, for the speeds of sound.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "young",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear",
+          "description": "Shear modulus.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "bulk",
+          "description": "Bulk modulus.",
+          "unit": "MPa",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "poisson",
+          "description": "Poisson's ratio.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "lame_constant",
+          "description": "First Lamé constant.",
+          "unit": "MPa",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "constrained_modulus",
+          "description": "Modulus in one direction when the sides cannot move.",
+          "unit": "MPa",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "plane_strain_modulus",
+          "description": "Modulus of a wide strip that cannot shrink sideways.",
+          "unit": "MPa",
+          "symbol": "E_s",
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "bar_wave_speed",
+          "description": "Speed of sound along a thin bar.",
+          "unit": "m/s",
+          "symbol": "c_b",
+          "symbol_latex": "c_b"
+        },
+        {
+          "name": "pressure_wave_speed",
+          "description": "Speed of pressure waves inside a thick body.",
+          "unit": "m/s",
+          "symbol": "c_p",
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "shear_wave_speed",
+          "description": "Speed of shear waves.",
+          "unit": "m/s",
+          "symbol": "c_s",
+          "symbol_latex": "c_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = E/(2·(1 + ν)), K = E/(3·(1 − 2·ν))",
+          "latex": "G = \\frac{E}{2 (1 + \\nu)}, \\quad K = \\frac{E}{3 (1 - 2 \\nu)}"
+        },
+        {
+          "text": "from E and G: ν = E/(2·G) − 1; from E and K: ν = 1/2 − E/(6·K)",
+          "latex": "E, G: \\; \\nu = \\frac{E}{2 G} - 1; \\quad E, K: \\; \\nu = \\frac{1}{2} - \\frac{E}{6 K}"
+        },
+        {
+          "text": "from G and K: ν = (3·K − 2·G)/(2·(3·K + G))",
+          "latex": "G, K: \\; \\nu = \\frac{3 K - 2 G}{2 (3 K + G)}"
+        },
+        {
+          "text": "λ = K − 2·G/3, M = K + 4·G/3, E_s = E/(1 − ν²)",
+          "latex": "\\lambda = K - \\frac{2 G}{3}, \\quad M = K + \\frac{4 G}{3}, \\quad E_s = \\frac{E}{1 - \\nu^2}"
+        },
+        {
+          "text": "c_b = √(E/ρ), c_p = √(M/ρ), c_s = √(G/ρ)",
+          "latex": "c_b = \\sqrt{\\frac{E}{\\rho}}, \\quad c_p = \\sqrt{\\frac{M}{\\rho}}, \\quad c_s = \\sqrt{\\frac{G}{\\rho}}"
+        }
+      ],
+      "assumptions": [
+        "The material is isotropic and linear elastic."
+      ],
+      "limitations": [
+        "Rolled sheet, wood, fibre composites and single crystals need more than two constants.",
+        "All constants belong to one temperature; they fall when the material gets hot."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hooke's law of an isotropic material",
+          "license_status": "own_derivation",
+          "note": "Two constants describe the material. A pull gives E and ν; pure shear is a pull and an equal push at 45°, so G = E/(2·(1 + ν)); the same pressure from all sides gives K = E/(3·(1 − 2·ν)). The other pairs follow by solving these two equations."
+        }
+      ],
+      "related": [
+        "mechanical/M-1401",
+        "mechanical/M-2405",
+        "mechanical/M-5306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1111.yaml"
+      },
+      "name_zh": "弹性常数换算（E、G、K、泊松比）",
+      "keywords": [
+        "elastic constants",
+        "shear modulus from Young's modulus",
+        "bulk modulus from E and nu",
+        "Poisson's ratio from E and G",
+        "Lame constants",
+        "speed of sound in metal",
+        "弹性常数",
+        "剪切模量换算",
+        "体积模量",
+        "泊松比",
+        "拉梅常数",
+        "get G from E and nu",
+        "由弹性模量和泊松比算剪切模量"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1111-elastic-constants",
+      "guidance": "Use this when a data sheet gives only two of the elastic constants. For most metals the shear modulus is a little below 0.4 times E. For rubber use E or G with the bulk modulus, because Poisson's ratio is so close to 0.5 that a rounded value is useless.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1111-V1"
+    },
+    {
       "id": "mechanical/M-1113",
       "name": "Strength theories: equivalent stress and safety factor",
       "version": "1.0.0",
@@ -248701,6 +248952,607 @@
       "featured_case": "M-1415-V1"
     },
     {
+      "id": "mechanical/M-1418",
+      "name": "Sliding wear and wear life (Archard)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Worn volume and depth of a sliding contact from load, way and wear rate, and the way or the time until an allowable depth is worn off.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "normal_load",
+          "description": "Force that presses the two parts together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "wearing_area",
+          "description": "Area of the part that wears, always in contact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "specific_wear_rate",
+          "description": "Worn volume per load and way, from a test with the same pair.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "mm**3/(N*m)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3/(N*m)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "wear_coefficient",
+          "description": "Wear coefficient without unit, instead of specific_wear_rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "hardness",
+          "description": "Hardness of the wearing part as a pressure; HV 200 is 1961 MPa.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "sliding_distance",
+          "description": "Way of sliding. Give this or operating_time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "operating_time",
+          "description": "Time of sliding, with sliding_speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "sliding_speed",
+          "description": "Sliding speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "allowable_depth",
+          "description": "Depth that may wear off, for the life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_zul",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wear_depth",
+          "description": "Depth worn off.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wear_volume",
+          "description": "Volume worn off.",
+          "unit": "mm**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "life_distance",
+          "description": "Way until the allowable depth is worn off.",
+          "unit": "km",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "life_hours",
+          "description": "Time until the allowable depth is worn off.",
+          "unit": "h",
+          "symbol": "t_L",
+          "symbol_latex": "t_{L}"
+        },
+        {
+          "name": "depth_per_hour",
+          "description": "Depth worn off per hour.",
+          "unit": "um/h",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Mean pressure.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "friction_pv",
+          "description": "Pressure times speed.",
+          "unit": "MPa*m/s",
+          "symbol": "pv",
+          "symbol_latex": "\\mathrm{pv}"
+        },
+        {
+          "name": "distance",
+          "description": "Way of sliding.",
+          "unit": "m",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "wear_rate",
+          "description": "Worn volume per load and way.",
+          "unit": "mm**3/(N*m)",
+          "symbol": "k_0",
+          "symbol_latex": "k_{0}"
+        },
+        {
+          "name": "coefficient",
+          "description": "Wear coefficient without unit.",
+          "unit": "1",
+          "symbol": "K_0",
+          "symbol_latex": "K_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_0 = k or K/H; s_0 = s or v·t",
+          "latex": "k_0 = k \\text{ or } \\frac{K}{H}, \\quad s_0 = s \\text{ or } v t"
+        },
+        {
+          "text": "V = k_0·F·s_0, p = F/A, h = V/A = k_0·p·s_0",
+          "latex": "V = k_0 F s_0, \\quad p = \\frac{F}{A}, \\quad h = \\frac{V}{A} = k_0 p s_0"
+        },
+        {
+          "text": "s_L = h_zul/(k_0·p), t_L = s_L/v, h_1 = k_0·p·v",
+          "latex": "s_L = \\frac{h_{zul}}{k_0 p}, \\quad t_L = \\frac{s_L}{v}, \\quad h_1 = k_0 p v"
+        }
+      ],
+      "assumptions": [
+        "The wear rate stays the same over the whole way; running in is not counted.",
+        "The part wears evenly over the area and the area does not change."
+      ],
+      "limitations": [
+        "The wear rate of one pair changes by powers of ten with lubrication, dirt, heat and surface. Take it from a test close to the real case.",
+        "Above a limit of pressure or speed mild wear turns into severe wear and the line no longer holds.",
+        "If the contact runs over a longer track, the track wears by its own share of the way."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Archard's wear law",
+          "license_status": "own_derivation",
+          "note": "The real area of contact is the load over the hardness, F/H. Of the material that slides over one contact length only the share K breaks away, so the volume is K·F·s/H. With k = K/H the same line describes a test in which only volume, load and way were measured."
+        }
+      ],
+      "related": [
+        "mechanical/M-3404",
+        "mechanical/M-7313",
+        "mechanical/M-1402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1418.yaml"
+      },
+      "name_zh": "滑动磨损量与磨损寿命（Archard）",
+      "keywords": [
+        "Archard wear",
+        "sliding wear",
+        "wear depth",
+        "specific wear rate",
+        "wear coefficient",
+        "wear life",
+        "磨损量",
+        "阿查德磨损",
+        "磨损深度",
+        "磨损率",
+        "磨损寿命",
+        "hours until sliding block has worn off",
+        "滑块磨掉多少"
+      ],
+      "group": "contact-lubrication",
+      "slug": "m-1418-archard-wear",
+      "guidance": "Use this for slides, bushes, seals and cam followers when you know a wear rate from a test. The result is an order of magnitude, not a promise: a drop of oil or a grain of sand changes the rate many times over. Compare two materials or two sizes rather than trusting one number.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1418-V1"
+    },
+    {
+      "id": "mechanical/M-1421",
+      "name": "Oil flow to carry away heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Oil flow of a circulating lubrication for a heat loss and a temperature rise, or the temperature rise for a given flow, with the time the oil rests in the tank.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power_loss",
+          "description": "Heat that the machine makes. Give this, or input_power and efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_V",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{V}"
+        },
+        {
+          "name": "input_power",
+          "description": "Power that goes into the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_1",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency of the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "housing_heat",
+          "description": "Heat that the housing gives off to the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_G",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "all heat goes into the oil, on the safe side",
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{G}"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Temperature rise of the oil in the machine. Give this or oil_flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Oil flow through the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Density of the oil at the mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the oil at the mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature of the oil at the inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "degC",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "highest_temperature",
+          "description": "Highest temperature of the oil at the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_max",
+          "unit": "degC",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "tank_volume",
+          "description": "Oil in the tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Oil flow.",
+          "unit": "L/min",
+          "symbol": "Q_0",
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "rise",
+          "description": "Temperature rise of the oil.",
+          "unit": "delta_degC",
+          "symbol": "Δt_0",
+          "symbol_latex": "\\Delta t_0"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the oil at the outlet.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "oil_heat",
+          "description": "Heat that the oil carries away.",
+          "unit": "kW",
+          "symbol": "P_Q",
+          "symbol_latex": "P_{Q}"
+        },
+        {
+          "name": "loss",
+          "description": "Heat of the machine.",
+          "unit": "kW",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "oil_share",
+          "description": "Share of the heat that the oil carries away.",
+          "unit": "percent",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "dwell_time",
+          "description": "Time the oil rests in the tank.",
+          "unit": "min",
+          "symbol": "t_V",
+          "symbol_latex": "t_{V}"
+        },
+        {
+          "name": "warm_up_rate",
+          "description": "Temperature rise per minute after the start, if only the oil in the tank takes up the heat.",
+          "unit": "K/min",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_0 = P_V or P_1·(1 − η), P_Q = P_0 − P_G",
+          "latex": "P_0 = P_V \\text{ or } P_1 (1 - \\eta), \\quad P_Q = P_0 - P_G"
+        },
+        {
+          "text": "Q_0 = P_Q/(ρ·c·Δt) or Δt_0 = P_Q/(ρ·c·Q)",
+          "latex": "Q_0 = \\frac{P_Q}{\\rho c \\, \\Delta t} \\quad \\text{or} \\quad \\Delta t_0 = \\frac{P_Q}{\\rho c Q}"
+        },
+        {
+          "text": "t_2 = t_1 + Δt_0, q = P_Q/P_0",
+          "latex": "t_2 = t_1 + \\Delta t_0, \\quad q = \\frac{P_Q}{P_0}"
+        },
+        {
+          "text": "t_V = V/Q_0, r = P_0/(ρ·c·V)",
+          "latex": "t_V = \\frac{V}{Q_0}, \\quad r = \\frac{P_0}{\\rho c V}"
+        }
+      ],
+      "assumptions": [
+        "The machine runs steadily and the oil mixes well."
+      ],
+      "limitations": [
+        "The oil also has to reach the teeth and the bearings; nozzles and pipes are not sized here.",
+        "The cooler has to give off the same heat, see its own data sheet.",
+        "Gears that dip into oil make extra losses; add them to the power loss."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of circulating oil",
+          "license_status": "own_derivation",
+          "note": "In steady running the heat that the housing does not give off leaves with the oil: P = ρ·c·Q·Δt."
+        }
+      ],
+      "related": [
+        "mechanical/M-4605",
+        "mechanical/M-3302",
+        "mechanical/F-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1421.yaml"
+      },
+      "name_zh": "带走热量所需的润滑油量",
+      "keywords": [
+        "cooling oil flow",
+        "lubricating oil quantity",
+        "circulating lubrication",
+        "oil temperature rise",
+        "gearbox oil flow",
+        "heat removed by oil",
+        "润滑油量",
+        "循环润滑",
+        "油温升",
+        "冷却油流量",
+        "带走热量",
+        "litres of oil per minute to cool a gearbox",
+        "循环油带走热量"
+      ],
+      "group": "contact-lubrication",
+      "slug": "m-1421-oil-cooling-flow",
+      "guidance": "Use this for the pump and the cooler of a gearbox, a bearing or a spindle with circulating oil. A small temperature rise needs a lot of oil. If the tank turns over in a few minutes the oil has little time to give off air and dirt.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1421-V1"
+    },
+    {
       "id": "mechanical/M-1501",
       "name": "Shaft section with keyways or flats",
       "version": "1.0.0",
@@ -249664,6 +250516,349 @@
         }
       ],
       "featured_case": "M-1503-V1"
+    },
+    {
+      "id": "mechanical/M-1505",
+      "name": "Circular plate: stress and deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress, deflection and required thickness of a solid round plate such as a cover, with even pressure, a load on a round area in the middle or both, and a supported or clamped edge.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "support_diameter",
+          "description": "Diameter of the circle on which the plate rests or is clamped.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "edge",
+          "description": "How the edge is held: supported can tilt, clamped cannot.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "supported",
+            "clamped"
+          ],
+          "default": {
+            "value": "supported",
+            "reason": "gives the larger deflection"
+          }
+        },
+        {
+          "name": "pressure",
+          "description": "Even pressure on the whole plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no pressure",
+            "unit": "MPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "central_force",
+          "description": "Force in the middle, in the same direction as the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no single force",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "load_diameter",
+          "description": "Diameter of the round area under the central force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable bending stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_stress",
+          "description": "Largest bending stress of the plate.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "centre_stress",
+          "description": "Bending stress in the middle, the same in all directions.",
+          "unit": "MPa",
+          "symbol": "σ_0",
+          "symbol_latex": "\\sigma_{0}"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Radial bending stress at the clamped edge.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the middle.",
+          "unit": "mm",
+          "symbol": "w_0",
+          "symbol_latex": "w_0"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection over thickness.",
+          "unit": "1",
+          "symbol": "w_t",
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "edge_slope",
+          "description": "Tilt of the plate at the supported edge.",
+          "unit": "deg",
+          "symbol": "θ_a",
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest stress over allowable stress.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Thickness for the allowable stress.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        },
+        {
+          "name": "support_force",
+          "description": "Force on the support.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "support_line_load",
+          "description": "Force on the support per length.",
+          "unit": "N/mm",
+          "symbol": "n_a",
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "plate_stiffness",
+          "description": "Bending stiffness of the plate.",
+          "unit": "N*m",
+          "symbol": "D_p",
+          "symbol_latex": "D_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = d_a/2, c = d_c/2, D_p = E·t³/(12·(1 − ν²)), λ = ln(a/c), ψ = c²/a²",
+          "latex": "a = \\frac{d_a}{2}, \\quad c = \\frac{d_c}{2}, \\quad D_p = \\frac{E t^3}{12 (1 - \\nu^2)}, \\quad \\lambda = \\ln \\frac{a}{c}, \\quad \\psi = \\frac{c^2}{a^2}"
+        },
+        {
+          "text": "supported: M_0 = q·a²·(3 + ν)/16 + F/(4·π)·[(1 + ν)·λ + 1 − (1 − ν)·ψ/4]",
+          "latex": "\\text{supported: } M_0 = \\frac{q a^2 (3 + \\nu)}{16} + \\frac{F}{4 \\pi} \\left[ (1 + \\nu) \\lambda + 1 - \\frac{(1 - \\nu) \\psi}{4} \\right]"
+        },
+        {
+          "text": "supported: w_F = F·[a²·(3 + ν)/(1 + ν) − c²·λ − c²·(7 + 3·ν)/(4·(1 + ν))]/(16·π·D_p)",
+          "latex": "w_F = \\frac{F}{16 \\pi D_p} \\left[ \\frac{3 + \\nu}{1 + \\nu} a^2 - c^2 \\lambda - \\frac{7 + 3 \\nu}{4 (1 + \\nu)} c^2 \\right]"
+        },
+        {
+          "text": "supported: w_0 = q·a⁴·(5 + ν)/(64·D_p·(1 + ν)) + w_F",
+          "latex": "w_0 = \\frac{q a^4 (5 + \\nu)}{64 D_p (1 + \\nu)} + w_F"
+        },
+        {
+          "text": "supported: θ_a = [q·a³/8 + F·a·(1 − ψ/2)/(4·π)]/(D_p·(1 + ν))",
+          "latex": "\\theta_a = \\frac{1}{D_p (1 + \\nu)} \\left[ \\frac{q a^3}{8} + \\frac{F a}{4 \\pi} \\left( 1 - \\frac{\\psi}{2} \\right) \\right]"
+        },
+        {
+          "text": "clamped: M_0 = (1 + ν)·[q·a²/16 + F·(λ + ψ/4)/(4·π)], M_a = q·a²/8 + F·(1 − ψ/2)/(4·π)",
+          "latex": "\\text{clamped: } M_0 = (1 + \\nu) \\left[ \\frac{q a^2}{16} + \\frac{F}{4 \\pi} \\left( \\lambda + \\frac{\\psi}{4} \\right) \\right], \\; M_a = \\frac{q a^2}{8} + \\frac{F}{4 \\pi} \\left( 1 - \\frac{\\psi}{2} \\right)"
+        },
+        {
+          "text": "clamped: w_0 = q·a⁴/(64·D_p) + F·(4·a² − 4·c²·λ − 3·c²)/(64·π·D_p)",
+          "latex": "\\text{clamped: } w_0 = \\frac{q a^4}{64 D_p} + \\frac{F (4 a^2 - 4 c^2 \\lambda - 3 c^2)}{64 \\pi D_p}"
+        },
+        {
+          "text": "σ_0 = 6·M_0/t², σ_a = 6·M_a/t², σ_max = max(σ_0, σ_a), t_req = t·√(σ_max/σ_zul)",
+          "latex": "\\sigma_0 = \\frac{6 M_0}{t^2}, \\quad \\sigma_a = \\frac{6 M_a}{t^2}, \\quad \\sigma_{max} = \\max(\\sigma_0, \\sigma_a), \\quad t_{req} = t \\sqrt{\\frac{\\sigma_{max}}{\\sigma_{zul}}}"
+        }
+      ],
+      "assumptions": [
+        "The plate is thin, flat, of even thickness and without holes.",
+        "Deflections are small against the thickness and the material stays elastic.",
+        "The edge is held evenly all around."
+      ],
+      "limitations": [
+        "Real screwed covers lie between supported and clamped; calculate both.",
+        "The prying of the screws of a cover with a gasket is not included.",
+        "Covers of pressure vessels follow their code, for example mechanical/V-2302."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bending of a thin circular plate (Kirchhoff)",
+          "license_status": "own_derivation",
+          "note": "With axial symmetry the plate equation is D_p·[(1/r)·(r·w')']' = q_r, the shear force per length. It is integrated twice for the part under the load and the ring around it; deflection, slope and radial moment are continuous where they meet."
+        }
+      ],
+      "related": [
+        "mechanical/V-2302",
+        "mechanical/P-218",
+        "mechanical/M-7311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1505.yaml"
+      },
+      "name_zh": "圆板的应力与挠度（均布压力、中心力）",
+      "keywords": [
+        "circular plate",
+        "round plate deflection",
+        "end cover stress",
+        "plate with central load",
+        "simply supported circular plate",
+        "clamped circular plate",
+        "圆板弯曲",
+        "圆形平板应力",
+        "端盖强度",
+        "圆板挠度",
+        "周边固支圆板",
+        "round steel lid bends",
+        "圆形盖板受压弯"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1505-circular-plate",
+      "guidance": "Use this for bearing covers, end plates, pistons and round lids. Screws hold a cover somewhere between supported and clamped, so look at both. Doubling the thickness cuts the stress to a quarter and the deflection to an eighth.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1505-V1"
     },
     {
       "id": "mechanical/M-2001",
@@ -258100,6 +259295,295 @@
       "featured_case": "M-3007-V1"
     },
     {
+      "id": "mechanical/M-3011",
+      "name": "Ball bearing clearance and contact angle",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Free contact angle, radial clearance and axial clearance of a ball bearing from any one of them and the groove radii, before and after the loss by fits and heat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ball_diameter",
+          "description": "Diameter of the balls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "inner_groove_radius",
+          "description": "Radius of the groove of the inner ring, across the running direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "outer_groove_radius",
+          "description": "Radius of the groove of the outer ring, across the running direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "radial_clearance",
+          "description": "Radial clearance, from stop to stop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_r",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "G_{r}"
+        },
+        {
+          "name": "axial_clearance",
+          "description": "Axial clearance, from stop to stop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_a",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "G_{a}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Free contact angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "clearance_loss",
+          "description": "Radial clearance lost by tight fits and by a warmer inner ring; negative for a gain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔG_r",
+          "unit": "um",
+          "default": {
+            "value": 0.0,
+            "reason": "bearing as delivered",
+            "unit": "um"
+          },
+          "symbol_latex": "\\Delta G_r"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Diameter of the circle of ball centres, for the tilt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_pw",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{pw}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "free_angle",
+          "description": "Free contact angle.",
+          "unit": "deg",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_{0}"
+        },
+        {
+          "name": "free_radial_clearance",
+          "description": "Radial clearance.",
+          "unit": "um",
+          "symbol": "G_r0",
+          "symbol_latex": "G_{\\mathrm{r0}}"
+        },
+        {
+          "name": "free_axial_clearance",
+          "description": "Axial clearance.",
+          "unit": "um",
+          "symbol": "G_a0",
+          "symbol_latex": "G_{\\mathrm{a0}}"
+        },
+        {
+          "name": "working_radial_clearance",
+          "description": "Radial clearance after the loss.",
+          "unit": "um",
+          "symbol": "G_r1",
+          "symbol_latex": "G_{\\mathrm{r1}}"
+        },
+        {
+          "name": "working_axial_clearance",
+          "description": "Axial clearance after the loss.",
+          "unit": "um",
+          "symbol": "G_a1",
+          "symbol_latex": "G_{\\mathrm{a1}}"
+        },
+        {
+          "name": "working_angle",
+          "description": "Free contact angle after the loss.",
+          "unit": "deg",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "tilt",
+          "description": "Tilt between the rings for the axial clearance on opposite sides, about.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "groove_centre_distance",
+          "description": "Distance between the centres of the two groove arcs.",
+          "unit": "mm",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "inner_osculation",
+          "description": "Groove radius of the inner ring over ball diameter.",
+          "unit": "1",
+          "symbol": "f_i",
+          "symbol_latex": "f_i"
+        },
+        {
+          "name": "outer_osculation",
+          "description": "Groove radius of the outer ring over ball diameter.",
+          "unit": "1",
+          "symbol": "f_e",
+          "symbol_latex": "f_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = r_i + r_e − D_w, f_i = r_i/D_w, f_e = r_e/D_w",
+          "latex": "A = r_i + r_e - D_w, \\quad f_i = \\frac{r_i}{D_w}, \\quad f_e = \\frac{r_e}{D_w}"
+        },
+        {
+          "text": "cos α_0 = 1 − G_r/(2·A) or sin α_0 = G_a/(2·A)",
+          "latex": "\\cos \\alpha_0 = 1 - \\frac{G_r}{2 A} \\quad \\text{or} \\quad \\sin \\alpha_0 = \\frac{G_a}{2 A}"
+        },
+        {
+          "text": "G_r0 = 2·A·(1 − cos α_0), G_a0 = 2·A·sin α_0",
+          "latex": "G_{r0} = 2 A (1 - \\cos \\alpha_0), \\quad G_{a0} = 2 A \\sin \\alpha_0"
+        },
+        {
+          "text": "G_r1 = G_r0 − ΔG_r, cos α_1 = 1 − G_r1/(2·A), G_a1 = 2·A·sin α_1",
+          "latex": "G_{r1} = G_{r0} - \\Delta G_r, \\quad \\cos \\alpha_1 = 1 - \\frac{G_{r1}}{2 A}, \\quad G_{a1} = 2 A \\sin \\alpha_1"
+        },
+        {
+          "text": "θ = G_a1/D_pw",
+          "latex": "\\theta = \\frac{G_{a1}}{D_{pw}}"
+        }
+      ],
+      "assumptions": [
+        "Both rings are round and the bearing carries no load.",
+        "All balls have the same diameter."
+      ],
+      "limitations": [
+        "Under load the balls and the rings give way and the contact angle grows.",
+        "Groove radii are rarely in catalogues; ask the maker or measure them.",
+        "For the tilt the exact contact points are not followed; it is a first value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Geometry of a ball between two grooves",
+          "license_status": "own_derivation",
+          "note": "The centres of the two groove arcs lie A = r_i + r_e − D_w apart when the ball touches both. Moved apart radially by the clearance they stand A − G_r/2 apart, so cos α_0 = 1 − G_r/(2·A) when the rings are pushed axially until the balls touch."
+        }
+      ],
+      "related": [
+        "mechanical/M-3113",
+        "mechanical/M-3117",
+        "mechanical/M-3214"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-3011.yaml"
+      },
+      "name_zh": "球轴承径向、轴向游隙与接触角",
+      "keywords": [
+        "bearing internal clearance",
+        "axial clearance from radial clearance",
+        "free contact angle",
+        "deep groove ball bearing axial play",
+        "groove curvature",
+        "osculation",
+        "径向游隙",
+        "轴向游隙",
+        "接触角换算",
+        "轴承游隙",
+        "沟曲率",
+        "axial play of a deep groove bearing",
+        "深沟球轴承轴向窜动"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3011-bearing-contact-angle",
+      "guidance": "Use this to see how much a shaft can move along its axis in a deep groove ball bearing, or what contact angle a clearance gives. A few micrometres of radial clearance already allow about ten times as much axial play. Take off what the press fit and a warm shaft cost.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3011-V1"
+    },
+    {
       "id": "mechanical/M-3101",
       "name": "Rolling bearing basic rating life L10",
       "version": "1.0.0",
@@ -259524,6 +261008,683 @@
         }
       ],
       "featured_case": "M-3113-V1"
+    },
+    {
+      "id": "mechanical/M-3117",
+      "name": "Ball bearing contact stress and deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hertz pressure, contact ellipse and approach of the most loaded ball at the inner and the outer ring, with the load-deflection constant for the stiffness of the bearing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ball_load",
+          "description": "Load on the most loaded ball, normal to the contact, for example from mechanical/M-3113.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "ball_diameter",
+          "description": "Diameter of the balls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Diameter of the circle of ball centres.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_pw",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{pw}}"
+        },
+        {
+          "name": "inner_groove_radius",
+          "description": "Radius of the groove of the inner ring, across the running direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "outer_groove_radius",
+          "description": "Radius of the groove of the outer ring, across the running direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Contact angle under load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radial load on a deep groove ball bearing",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "modulus_1",
+          "description": "Modulus of elasticity of body 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "poisson_ratio_1",
+          "description": "Poisson's ratio of body 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "modulus_2",
+          "description": "Modulus of elasticity of body 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{2}"
+        },
+        {
+          "name": "poisson_ratio_2",
+          "description": "Poisson's ratio of body 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_2"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable contact pressure of the weaker body (optional); gives the load the contact may carry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_lim",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inner_pressure",
+          "description": "Largest pressure at the inner ring.",
+          "unit": "MPa",
+          "symbol": "p_i",
+          "symbol_latex": "p_{i}"
+        },
+        {
+          "name": "outer_pressure",
+          "description": "Largest pressure at the outer ring.",
+          "unit": "MPa",
+          "symbol": "p_e",
+          "symbol_latex": "p_e"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger of the two pressures over allowable pressure.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowable_ball_load",
+          "description": "Ball load at the allowable pressure.",
+          "unit": "N",
+          "symbol": "Q_zul",
+          "symbol_latex": "Q_{\\mathrm{zul}}"
+        },
+        {
+          "name": "total_approach",
+          "description": "Approach of the two rings at this ball.",
+          "unit": "um",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "load_deflection_constant",
+          "description": "Constant K_n of Q = K_n·δ^1.5, in N/mm^1.5.",
+          "unit": "1",
+          "symbol": "K_n",
+          "symbol_latex": "K_{n}"
+        },
+        {
+          "name": "contact_stiffness",
+          "description": "Stiffness of ball and both contacts at this load.",
+          "unit": "kN/mm",
+          "symbol": "c_n",
+          "symbol_latex": "c_{n}"
+        },
+        {
+          "name": "inner_half_length",
+          "description": "Half axis of the ellipse across the groove, inner ring.",
+          "unit": "mm",
+          "symbol": "a_i",
+          "symbol_latex": "a_{i}"
+        },
+        {
+          "name": "inner_half_width",
+          "description": "Half axis in the running direction, inner ring.",
+          "unit": "mm",
+          "symbol": "b_i",
+          "symbol_latex": "b_i"
+        },
+        {
+          "name": "inner_approach",
+          "description": "Approach of ball and inner ring.",
+          "unit": "um",
+          "symbol": "δ_i",
+          "symbol_latex": "\\delta_{i}"
+        },
+        {
+          "name": "outer_half_length",
+          "description": "Half axis of the ellipse across the groove, outer ring.",
+          "unit": "mm",
+          "symbol": "a_e",
+          "symbol_latex": "a_{e}"
+        },
+        {
+          "name": "outer_half_width",
+          "description": "Half axis in the running direction, outer ring.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "outer_approach",
+          "description": "Approach of ball and outer ring.",
+          "unit": "um",
+          "symbol": "δ_e",
+          "symbol_latex": "\\delta_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ = D_w·cos α/D_pw",
+          "latex": "\\gamma = \\frac{D_w \\cos \\alpha}{D_{pw}}"
+        },
+        {
+          "text": "inner ring: 1/R_x = 2/D_w·(1 + γ/(1 − γ)), 1/R_y = 2/D_w − 1/r_i",
+          "latex": "\\text{inner: } \\frac{1}{R_x} = \\frac{2}{D_w} \\left( 1 + \\frac{\\gamma}{1 - \\gamma} \\right), \\quad \\frac{1}{R_y} = \\frac{2}{D_w} - \\frac{1}{r_i}"
+        },
+        {
+          "text": "outer ring: 1/R_x = 2/D_w·(1 − γ/(1 + γ)), 1/R_y = 2/D_w − 1/r_e",
+          "latex": "\\text{outer: } \\frac{1}{R_x} = \\frac{2}{D_w} \\left( 1 - \\frac{\\gamma}{1 + \\gamma} \\right), \\quad \\frac{1}{R_y} = \\frac{2}{D_w} - \\frac{1}{r_e}"
+        },
+        {
+          "text": "a, b, δ_i and δ_e from the Hertz theory with the complete elliptic integrals",
+          "latex": "a, \\; b, \\; \\delta_i, \\; \\delta_e \\text{ from the Hertz theory}"
+        },
+        {
+          "text": "p = 3·Q/(2·π·a·b), Q_zul = Q·(p_lim/p_max)³",
+          "latex": "p = \\frac{3 Q}{2 \\pi a b}, \\quad Q_{zul} = Q \\left( \\frac{p_{lim}}{p_{max}} \\right)^3"
+        },
+        {
+          "text": "δ = δ_i + δ_e, K_n = Q/δ^1.5, c_n = 1.5·Q/δ",
+          "latex": "\\delta = \\delta_i + \\delta_e, \\quad K_n = \\frac{Q}{\\delta^{1.5}}, \\quad c_n = \\frac{1.5 Q}{\\delta}"
+        }
+      ],
+      "assumptions": [
+        "Body 1 is the ball and body 2 stands for both rings.",
+        "The surfaces are smooth, dry and elastic; the rings do not bend.",
+        "The centrifugal force of the ball is small against the load."
+      ],
+      "limitations": [
+        "The ellipse must not reach the edge of the groove; compare its length with the groove width.",
+        "At high speed the ball presses harder on the outer ring than on the inner one.",
+        "Life follows from the load rating, not from the pressure; see mechanical/M-3101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hertz theory of elastic contact (theory of elasticity)",
+          "license_status": "public_domain",
+          "note": "Two smooth elastic half-spaces with a parabolic gap touch over an ellipse with an ellipsoidal pressure distribution. Written with E' and R as in NASA RP-1105, section 7; the elliptic integrals are evaluated exactly, not with the curve fits of that report."
+        }
+      ],
+      "related": [
+        "mechanical/M-1403",
+        "mechanical/M-3113",
+        "mechanical/M-3214",
+        "mechanical/M-3011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-3117.yaml"
+      },
+      "name_zh": "钢球与沟道的接触应力和变形",
+      "keywords": [
+        "ball bearing contact stress",
+        "ball raceway Hertz pressure",
+        "bearing contact ellipse",
+        "ball race deflection",
+        "bearing stiffness constant",
+        "滚动体接触应力",
+        "钢球与沟道接触",
+        "轴承接触椭圆",
+        "轴承接触变形",
+        "轴承刚度系数",
+        "steel ball pressure on the race",
+        "钢球压在滚道上"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3117-ball-race-contact",
+      "guidance": "Use this for a slewing ring, a ball screw nut or a special bearing without catalogue data, or to get the stiffness of a bearing. Take the load of the most loaded ball from mechanical/M-3113 and put the constant K_n back in there. The inner ring usually has the higher pressure.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3117-V1"
+    },
+    {
+      "id": "mechanical/M-3214",
+      "name": "Bearing preload: stiffness and lift-off force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial shift, bearing loads, stiffness and lift-off force of a pair of angular contact or tapered roller bearings that are preloaded rigidly or with a spring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "Ball bearings get stiffer with the load; roller bearings are counted as linear.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ball",
+            "roller"
+          ],
+          "default": {
+            "value": "ball",
+            "reason": "angular contact ball bearings"
+          }
+        },
+        {
+          "name": "reference_load",
+          "description": "Axial load of a point on the deflection curve of bearing A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "reference_deflection",
+          "description": "Axial deflection of bearing A at that load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "reference_load_b",
+          "description": "The same for bearing B, if it differs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "reference_deflection_b",
+          "description": "Axial deflection of bearing B at that load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_2",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\delta_2"
+        },
+        {
+          "name": "preload",
+          "description": "Preload of the pair without outside force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Outside axial force on the shaft, towards bearing A.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "preload alone",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "preload_type",
+          "description": "rigid: rings clamped at a fixed distance; spring: a soft spring presses bearing B.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rigid",
+            "spring"
+          ],
+          "default": {
+            "value": "rigid",
+            "reason": "usual for spindles"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shaft_shift",
+          "description": "Axial shift of the shaft by the outside force.",
+          "unit": "um",
+          "symbol": "s_a",
+          "symbol_latex": "s_{a}"
+        },
+        {
+          "name": "bearing_a_load",
+          "description": "Axial load of bearing A.",
+          "unit": "kN",
+          "symbol": "F_A",
+          "symbol_latex": "F_{A}"
+        },
+        {
+          "name": "bearing_b_load",
+          "description": "Axial load of bearing B.",
+          "unit": "kN",
+          "symbol": "F_B",
+          "symbol_latex": "F_{B}"
+        },
+        {
+          "name": "lift_off_force",
+          "description": "Outside force at which bearing B gets free.",
+          "unit": "kN",
+          "symbol": "F_L",
+          "symbol_latex": "F_L"
+        },
+        {
+          "name": "needed_preload",
+          "description": "Smallest preload that keeps bearing B loaded at this force.",
+          "unit": "kN",
+          "symbol": "F_0m",
+          "symbol_latex": "F_{\\mathrm{0m}}"
+        },
+        {
+          "name": "preloaded_stiffness",
+          "description": "Axial stiffness around the preload.",
+          "unit": "N/um",
+          "symbol": "c_a",
+          "symbol_latex": "c_a"
+        },
+        {
+          "name": "shift_without_preload",
+          "description": "Shift of bearing A alone, without preload.",
+          "unit": "um",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "shift_ratio",
+          "description": "Shift with preload over shift without.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "preload_offset",
+          "description": "Deflection of both bearings by the preload, the gap to grind off or to clamp.",
+          "unit": "um",
+          "symbol": "δ_0",
+          "symbol_latex": "\\delta_0"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_A = F_1/δ_1^m, k_B = F_2/δ_2^m, m = 3/2 (ball) or 1 (roller)",
+          "latex": "k_A = \\frac{F_1}{\\delta_1^m}, \\quad k_B = \\frac{F_2}{\\delta_2^m}, \\quad m = \\tfrac{3}{2} \\text{ (ball)}, \\; 1 \\text{ (roller)}"
+        },
+        {
+          "text": "δ_A = (F_0/k_A)^(1/m), δ_B = (F_0/k_B)^(1/m), δ_0 = δ_A + δ_B",
+          "latex": "\\delta_A = \\left( \\frac{F_0}{k_A} \\right)^{1/m}, \\quad \\delta_B = \\left( \\frac{F_0}{k_B} \\right)^{1/m}, \\quad \\delta_0 = \\delta_A + \\delta_B"
+        },
+        {
+          "text": "rigid: F_A = k_A·(δ_A + s_a)^m, F_B = k_B·(δ_B − s_a)^m, F_A − F_B = F_a",
+          "latex": "F_A = k_A (\\delta_A + s_a)^m, \\quad F_B = k_B (\\delta_B - s_a)^m, \\quad F_A - F_B = F_a"
+        },
+        {
+          "text": "rigid: F_L = k_A·δ_0^m, F_0m = F_0·F_a/F_L, c_a = m·F_0·(1/δ_A + 1/δ_B)",
+          "latex": "F_L = k_A \\delta_0^m, \\quad F_{0m} = \\frac{F_0 F_a}{F_L}, \\quad c_a = m F_0 \\left( \\frac{1}{\\delta_A} + \\frac{1}{\\delta_B} \\right)"
+        },
+        {
+          "text": "spring: F_A = F_0 + F_a, F_B = F_0, s_a = (F_A/k_A)^(1/m) − δ_A, c_a = m·F_0/δ_A",
+          "latex": "\\text{spring: } F_A = F_0 + F_a, \\quad F_B = F_0, \\quad s_a = \\left( \\frac{F_A}{k_A} \\right)^{1/m} - \\delta_A, \\quad c_a = \\frac{m F_0}{\\delta_A}"
+        },
+        {
+          "text": "s_0 = (F_a/k_A)^(1/m), r_s = s_a/s_0",
+          "latex": "s_0 = \\left( \\frac{F_a}{k_A} \\right)^{1/m}, \\quad r_s = \\frac{s_a}{s_0}"
+        }
+      ],
+      "assumptions": [
+        "Shaft, housing and spacers are stiff against the bearings.",
+        "The preload is the one in running condition, after fits, heat and speed.",
+        "The spring of a spring preload is much softer than the bearings."
+      ],
+      "limitations": [
+        "Heat of the shaft and centrifugal force can raise a rigid preload several times.",
+        "Radial loads change the axial deflection and are not counted.",
+        "The contact angle grows with the load, so real ball bearings stiffen a little more than shown."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two bearings pressed against each other",
+          "license_status": "own_derivation",
+          "note": "Each bearing follows F = k·δ^m, with m = 3/2 for balls (Hertz point contact) and m = 1 for rollers. Clamped rings keep the sum of the two deflections, so a shaft shift s adds to one bearing and takes from the other. A spring keeps the force of the second bearing instead."
+        }
+      ],
+      "related": [
+        "mechanical/M-3011",
+        "mechanical/M-3117",
+        "mechanical/M-3106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3214.yaml"
+      },
+      "name_zh": "轴承预紧：刚度与卸载力",
+      "keywords": [
+        "bearing preload",
+        "angular contact bearing pair",
+        "spindle bearing stiffness",
+        "lift-off force",
+        "preload diagram",
+        "spring preload",
+        "轴承预紧",
+        "定位预紧",
+        "角接触轴承配对",
+        "预紧力",
+        "轴向刚度",
+        "preload keeps spindle bearings loaded",
+        "主轴轴承加多大预紧"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3214-bearing-preload",
+      "guidance": "Use this for spindles, pinion shafts and wheel hubs. Preload makes the shaft stiffer because both bearings share an outside force until one of them lifts off. Read one point of the axial deflection curve from the catalogue. More preload than needed only makes heat and costs life.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3214-V1"
     },
     {
       "id": "mechanical/M-3301",
@@ -264251,7 +266412,7 @@
           "description": "Transverse contact ratio.",
           "unit": "1",
           "symbol": "ε_α",
-          "symbol_latex": "ε_{\\alpha}"
+          "symbol_latex": "\\varepsilon_{\\alpha}"
         },
         {
           "name": "overlap_ratio",
@@ -265610,7 +267771,7 @@
           "description": "Transverse contact ratio.",
           "unit": "1",
           "symbol": "ε_α",
-          "symbol_latex": "ε_{\\alpha}"
+          "symbol_latex": "\\varepsilon_{\\alpha}"
         },
         {
           "name": "rack_speed",
@@ -267555,6 +269716,903 @@
         }
       ],
       "featured_case": "M-4201-V2"
+    },
+    {
+      "id": "mechanical/M-4202",
+      "name": "Gear tooth bending stress (Lewis)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal bending stress at the root of a spur or helical gear tooth with the Lewis form factor calculated from the real tooth outline, for the load at the tip or at the highest point of single tooth contact.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Normal module of the teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "face_width",
+          "description": "Width of the teeth in mesh.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "torque",
+          "description": "Torque of this gear. Give this or tangential_force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force on the reference circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_t",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor for shocks, speed and uneven load along the tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "static, evenly spread load",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle on the reference cylinder, without a sign. Zero for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gear",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle of the basic rack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_{n}"
+        },
+        {
+          "name": "profile_shift",
+          "description": "Profile shift coefficient of the gear; positive moves the profile away from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "addendum_coefficient",
+          "description": "Addendum of the basic rack over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_a*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "h_a^*"
+        },
+        {
+          "name": "dedendum_coefficient",
+          "description": "Dedendum of the basic rack over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "h_f^*"
+        },
+        {
+          "name": "root_radius_coefficient",
+          "description": "Rounding at the tip of the rack tool over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_f*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.38,
+            "reason": "largest rounding of the standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_{\\mathrm{f*}}"
+        },
+        {
+          "name": "load_position",
+          "description": "tip: the whole load at the tip, for gears of ordinary accuracy; single_contact: at the highest point where one pair of teeth carries alone, for accurate gears.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tip",
+            "single_contact"
+          ],
+          "default": {
+            "value": "tip",
+            "reason": "on the safe side"
+          }
+        },
+        {
+          "name": "contact_ratio",
+          "description": "Transverse contact ratio, for single_contact; from mechanical/M-4007.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_{\\alpha}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable nominal bending stress of the tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_stress",
+          "description": "Nominal bending stress at the weakest section.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress over allowable stress.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowable_torque",
+          "description": "Torque of this gear at the allowable stress.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "required_width",
+          "description": "Face width for the allowable stress.",
+          "unit": "mm",
+          "symbol": "b_req",
+          "symbol_latex": "b_{\\mathrm{req}}"
+        },
+        {
+          "name": "lewis_form_factor",
+          "description": "Lewis form factor.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "form_factor",
+          "description": "Stress over F_t·K/(b·m_n), with the direction of the force.",
+          "unit": "1",
+          "symbol": "Y_F",
+          "symbol_latex": "Y_{F}"
+        },
+        {
+          "name": "root_chord",
+          "description": "Thickness of the tooth at the weakest section.",
+          "unit": "mm",
+          "symbol": "s_F",
+          "symbol_latex": "s_{F}"
+        },
+        {
+          "name": "bending_lever",
+          "description": "Height of the force above the weakest section.",
+          "unit": "mm",
+          "symbol": "h_F",
+          "symbol_latex": "h_{F}"
+        },
+        {
+          "name": "load_direction_angle",
+          "description": "Angle of the force to the normal of the tooth centre line.",
+          "unit": "deg",
+          "symbol": "φ_L",
+          "symbol_latex": "\\varphi_L"
+        },
+        {
+          "name": "tangential_force_result",
+          "description": "Tangential force on the reference circle.",
+          "unit": "N",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "virtual_teeth",
+          "description": "Teeth of the equal spur gear.",
+          "unit": "1",
+          "symbol": "z_v",
+          "symbol_latex": "z_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_0 = 2·T/d, d = z·m_n/cos β, z_v = z/(cos²β_b·cos β)",
+          "latex": "F_0 = \\frac{2 T}{d}, \\quad d = \\frac{z m_n}{\\cos \\beta}, \\quad z_v = \\frac{z}{\\cos^2 \\beta_b \\cos \\beta}"
+        },
+        {
+          "text": "φ_L = tan α_L − s_b/d_b, h_L = d_b/(2·cos φ_L), s_b = tooth thickness on the base circle",
+          "latex": "\\varphi_L = \\tan \\alpha_L - \\frac{s_b}{d_b}, \\quad h_L = \\frac{d_b}{2 \\cos \\varphi_L}"
+        },
+        {
+          "text": "tan α_L = √(d_a² − d_b²)/d_b; single contact: less (ε_α − 1)·2·π/z_v",
+          "latex": "\\tan \\alpha_L = \\frac{\\sqrt{d_a^2 - d_b^2}}{d_b}, \\quad \\text{single contact: less } (\\varepsilon_{\\alpha} - 1) \\frac{2 \\pi}{z_v}"
+        },
+        {
+          "text": "weakest section: smallest s²/h along the tooth outline",
+          "latex": "\\text{weakest section: smallest } \\frac{s^2}{h} \\text{ along the outline}"
+        },
+        {
+          "text": "Y = s_F²/(6·h_F·m_n), Y_F = cos φ_L/(Y·cos α_n)",
+          "latex": "Y = \\frac{s_F^2}{6 h_F m_n}, \\quad Y_F = \\frac{\\cos \\varphi_L}{Y \\cos \\alpha_n}"
+        },
+        {
+          "text": "σ_b = K·F_0·Y_F/(b·m_n), T_zul = T·σ_zul/σ_b, b_req = b·σ_b/σ_zul",
+          "latex": "\\sigma_b = \\frac{K F_0 Y_F}{b m_n}, \\quad T_{zul} = T \\frac{\\sigma_{zul}}{\\sigma_b}, \\quad b_{req} = b \\frac{\\sigma_b}{\\sigma_{zul}}"
+        }
+      ],
+      "assumptions": [
+        "The teeth are cut by a rack-shaped tool or a hob with the given tip rounding.",
+        "One tooth carries the whole force, spread evenly over the face width.",
+        "Helical gears are replaced by a spur gear with z_v teeth and the normal module."
+      ],
+      "limitations": [
+        "The stress peak in the rounding is not included; the allowable stress has to belong to nominal stresses.",
+        "The radial part of the force, which presses the tooth, is left out.",
+        "This is a first check. Gears that matter are rated by ISO 6336 or AGMA 2001.",
+        "Internal gears are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Gear tooth as a cantilever of equal strength (Lewis)",
+          "license_status": "own_derivation",
+          "note": "The normal force at the tooth meets the centre line of the tooth at the load height. A parabola from there touches the tooth outline where the bending stress is largest. The outline is the involute and the root curve that a rack with a rounded tip cuts; the touching point is found numerically and not read from a table."
+        },
+        {
+          "title": "Geometry of involute cylindrical gears",
+          "license_status": "own_derivation",
+          "note": "A point of the involute at the pressure angle α lies on the diameter d_b/cos α, and its polar angle is inv α = tan α − α. Helical gears are treated in the transverse plane with tan α_t = tan α_n/cos β and sin β_b = sin β·cos α_n."
+        }
+      ],
+      "related": [
+        "mechanical/M-4203",
+        "mechanical/M-4201",
+        "mechanical/M-4007",
+        "mechanical/M-4008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-4202.yaml"
+      },
+      "name_zh": "轮齿弯曲应力（Lewis）",
+      "keywords": [
+        "Lewis bending stress",
+        "Lewis form factor",
+        "gear tooth bending",
+        "tooth root stress",
+        "gear face width from bending",
+        "齿根弯曲应力",
+        "刘易斯公式",
+        "齿形系数",
+        "齿轮弯曲强度",
+        "轮齿折断",
+        "gear teeth break off",
+        "齿轮的齿会扭断"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4202-tooth-bending",
+      "guidance": "Use this for a first size of a gear, for hand drives and for plastic or cast gears without a full rating. The form factor comes from the real tooth outline, so profile shift and other racks are covered. Check the flanks with mechanical/M-4203 as well; hardened gears usually fail at the root, soft ones at the flank.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4202-V1"
+    },
+    {
+      "id": "mechanical/M-4203",
+      "name": "Gear tooth contact pressure at the pitch point",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hertz pressure between the flanks of spur and helical gears, external or internal, with the torque and the face width for an allowable pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Normal module of the teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "teeth_1",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "teeth_2",
+          "description": "Number of teeth of the gear or the ring gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "gear_type",
+          "description": "external: two gears with outside teeth; internal: pinion in a ring gear.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "external",
+            "internal"
+          ],
+          "default": {
+            "value": "external",
+            "reason": "usual gear pair"
+          }
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle on the reference cylinder, without a sign. Zero for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gear",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle of the basic rack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_{n}"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Centre distance, if it differs because of profile shift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{w}"
+        },
+        {
+          "name": "face_width",
+          "description": "Width of the teeth in mesh.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "torque",
+          "description": "Torque of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor for shocks, speed and uneven load along the tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "static, evenly spread load",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "modulus_1",
+          "description": "Modulus of elasticity of body 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "poisson_ratio_1",
+          "description": "Poisson's ratio of body 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "modulus_2",
+          "description": "Modulus of elasticity of body 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{2}"
+        },
+        {
+          "name": "poisson_ratio_2",
+          "description": "Poisson's ratio of body 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_2"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable contact pressure of the weaker body (optional); gives the load the contact may carry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_lim",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contact_pressure",
+          "description": "Largest Hertz pressure at the pitch point.",
+          "unit": "MPa",
+          "symbol": "σ_H",
+          "symbol_latex": "\\sigma_{H}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over allowable pressure.",
+          "unit": "1",
+          "symbol": "u_H",
+          "symbol_latex": "u_{H}"
+        },
+        {
+          "name": "allowable_torque",
+          "description": "Torque of the pinion at the allowable pressure.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "required_width",
+          "description": "Face width for the allowable pressure.",
+          "unit": "mm",
+          "symbol": "b_req",
+          "symbol_latex": "b_{\\mathrm{req}}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force on the pitch circle.",
+          "unit": "N",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "line_load",
+          "description": "Load per length of contact, with the load factor.",
+          "unit": "N/mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "relative_radius",
+          "description": "Relative radius of curvature in the normal section.",
+          "unit": "mm",
+          "symbol": "ρ_n",
+          "symbol_latex": "\\rho_n"
+        },
+        {
+          "name": "contact_half_width",
+          "description": "Half width of the contact strip.",
+          "unit": "mm",
+          "symbol": "b_H",
+          "symbol_latex": "b_{H}"
+        },
+        {
+          "name": "gear_ratio",
+          "description": "Teeth of the gear over teeth of the pinion.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "working_pressure_angle",
+          "description": "Transverse working pressure angle.",
+          "unit": "deg",
+          "symbol": "α_wt",
+          "symbol_latex": "\\alpha_{\\mathrm{wt}}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Pitch diameter of the pinion.",
+          "unit": "mm",
+          "symbol": "d_w1",
+          "symbol_latex": "d_{\\mathrm{w1}}"
+        },
+        {
+          "name": "centre_distance_result",
+          "description": "Centre distance.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = m_n·(z_2 ± z_1)/(2·cos β) or a_w, cos α_wt = (d_b2 ± d_b1)/(2·a)",
+          "latex": "a = \\frac{m_n (z_2 \\pm z_1)}{2 \\cos \\beta} \\text{ or } a_w, \\quad \\cos \\alpha_{wt} = \\frac{d_{b2} \\pm d_{b1}}{2 a}"
+        },
+        {
+          "text": "ρ_1 = d_b1·tan α_wt/2, ρ_2 = d_b2·tan α_wt/2, ρ_n = ρ_1·ρ_2/((ρ_2 ± ρ_1)·cos β_b)",
+          "latex": "\\rho_1 = \\frac{d_{b1} \\tan \\alpha_{wt}}{2}, \\quad \\rho_2 = \\frac{d_{b2} \\tan \\alpha_{wt}}{2}, \\quad \\rho_n = \\frac{\\rho_1 \\rho_2}{(\\rho_2 \\pm \\rho_1) \\cos \\beta_b}"
+        },
+        {
+          "text": "w = 2·T_1·K/(d_b1·b), F_t = 2·T_1/d_w1, d_w1 = d_b1/cos α_wt",
+          "latex": "w = \\frac{2 T_1 K}{d_{b1} b}, \\quad F_t = \\frac{2 T_1}{d_{w1}}, \\quad d_{w1} = \\frac{d_{b1}}{\\cos \\alpha_{wt}}"
+        },
+        {
+          "text": "1/E_r = (1 − ν_1²)/E_1 + (1 − ν_2²)/E_2",
+          "latex": "\\frac{1}{E_r} = \\frac{1 - \\nu_1^2}{E_1} + \\frac{1 - \\nu_2^2}{E_2}"
+        },
+        {
+          "text": "σ_H = √(w·E_r/(π·ρ_n)), b_H = 2·√(w·ρ_n/(π·E_r))",
+          "latex": "\\sigma_H = \\sqrt{\\frac{w E_r}{\\pi \\rho_n}}, \\quad b_H = 2 \\sqrt{\\frac{w \\rho_n}{\\pi E_r}}"
+        },
+        {
+          "text": "T_zul = T_1·(p_lim/σ_H)², b_req = b·(σ_H/p_lim)²",
+          "latex": "T_{zul} = T_1 \\left( \\frac{p_{lim}}{\\sigma_H} \\right)^2, \\quad b_{req} = b \\left( \\frac{\\sigma_H}{p_{lim}} \\right)^2"
+        }
+      ],
+      "assumptions": [
+        "The upper sign is for external, the lower one for internal gears.",
+        "One pair of teeth carries the load, evenly over the face width. The overlap of helical gears is left out, on the safe side.",
+        "Body 1 is the pinion and body 2 the gear."
+      ],
+      "limitations": [
+        "The pressure is taken at the pitch point; on a small pinion it is higher below it.",
+        "Lubrication, roughness and hardness enter only through the allowable pressure.",
+        "This is a first check. Gears that matter are rated by ISO 6336 or AGMA 2001."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hertz theory of elastic contact (theory of elasticity)",
+          "license_status": "public_domain",
+          "note": "Two smooth elastic half-spaces with a parabolic gap touch over an ellipse with an ellipsoidal pressure distribution. Written with E' and R as in NASA RP-1105, section 7; the elliptic integrals are evaluated exactly, not with the curve fits of that report."
+        },
+        {
+          "title": "Geometry of involute cylindrical gears",
+          "license_status": "own_derivation",
+          "note": "A point of the involute at the pressure angle α lies on the diameter d_b/cos α, and its polar angle is inv α = tan α − α. Helical gears are treated in the transverse plane with tan α_t = tan α_n/cos β and sin β_b = sin β·cos α_n."
+        }
+      ],
+      "related": [
+        "mechanical/M-4202",
+        "mechanical/M-4201",
+        "mechanical/M-1402",
+        "mechanical/M-1404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-4203.yaml"
+      },
+      "name_zh": "齿面节点接触应力",
+      "keywords": [
+        "gear contact stress",
+        "tooth flank pressure",
+        "Hertz pressure gear",
+        "pitting check",
+        "gear surface strength",
+        "pitch point pressure",
+        "齿面接触应力",
+        "齿轮接触强度",
+        "点蚀",
+        "节点接触应力",
+        "赫兹应力 齿轮",
+        "gear flanks pit",
+        "齿面会不会点蚀"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4203-tooth-contact",
+      "guidance": "Use this for a first size of centre distance and face width. The pressure depends on the diameter of the pinion and hardly on the module, so a finer module does not help against pitting. The pressure grows only with the root of the torque: a tenth less pressure needs a fifth less torque.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4203-V1"
     },
     {
       "id": "mechanical/M-4412",
@@ -271293,6 +274351,372 @@
       "featured_case": "M-4704-V1"
     },
     {
+      "id": "mechanical/M-4706",
+      "name": "Compound planetary gear: two suns or two ring gears",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ratio, speeds, efficiency and torques of planetary sets with stepped planets that mesh with two suns or two ring gears, also with a sun as input (Wolfrom or 3K gear).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "Which gears mesh with the stepped planets. Gear 1 is always held. sun_two_rings: a sun drives planet step 1, the carrier runs free and ring gear 2 is the output.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sun_two_rings",
+            "two_rings",
+            "two_suns"
+          ]
+        },
+        {
+          "name": "gear_1_teeth",
+          "description": "Teeth of the held gear 1, a ring gear or a sun.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "planet_1_teeth",
+          "description": "Teeth of the planet step in gear 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_p1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{\\mathrm{p1}}"
+        },
+        {
+          "name": "planet_2_teeth",
+          "description": "Teeth of the planet step in gear 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_p2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{\\mathrm{p2}}"
+        },
+        {
+          "name": "gear_2_teeth",
+          "description": "Teeth of gear 2, of the same kind as gear 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "sun_teeth",
+          "description": "Teeth of the sun, for sun_two_rings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_s"
+        },
+        {
+          "name": "input_member",
+          "description": "Input of a set with two gears; the output is the other one. Not used for sun_two_rings.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "carrier",
+            "gear_2"
+          ],
+          "default": {
+            "value": "carrier",
+            "reason": "usual for a high reduction"
+          }
+        },
+        {
+          "name": "input_speed",
+          "description": "Speed of the input.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "input_torque",
+          "description": "Torque of the input.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "mesh_efficiency",
+          "description": "Efficiency of one mesh, with the carrier at rest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_z",
+          "unit": "percent",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "without losses",
+            "unit": "percent"
+          },
+          "symbol_latex": "\\eta_z"
+        },
+        {
+          "name": "module_1",
+          "description": "Transverse module of the mesh with gear 1, to compare the centre distances.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "module_2",
+          "description": "Transverse module of the mesh with gear 2, if it differs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ratio",
+          "description": "Input speed over output speed; negative if the direction turns round.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "output_speed",
+          "description": "Speed of the output.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "carrier_speed",
+          "description": "Speed of the carrier.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "planet_bearing_speed",
+          "description": "Speed of the planets on their pins.",
+          "unit": "rpm",
+          "symbol": "n_pc",
+          "symbol_latex": "n_{\\mathrm{pc}}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Output power over input power.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "output_torque",
+          "description": "Torque that the set gives off at the output, positive in the direction of the input.",
+          "unit": "N*m",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "held_torque",
+          "description": "Torque that holds gear 1.",
+          "unit": "N*m",
+          "symbol": "T_h",
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "basic_ratio",
+          "description": "Speed of gear 1 over gear 2 with the carrier at rest.",
+          "unit": "1",
+          "symbol": "i_0",
+          "symbol_latex": "i_0"
+        },
+        {
+          "name": "centre_distance_1",
+          "description": "Centre distance of the mesh with gear 1.",
+          "unit": "mm",
+          "symbol": "a_1",
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "centre_distance_2",
+          "description": "Centre distance of the mesh with gear 2.",
+          "unit": "mm",
+          "symbol": "a_2",
+          "symbol_latex": "a_{2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "i_0 = z_p1·z_2/(z_1·z_p2), gear 1 held: n_2/n_c = 1 − 1/i_0",
+          "latex": "i_0 = \\frac{z_{p1} z_2}{z_1 z_{p2}}, \\quad \\frac{n_2}{n_c} = 1 - \\frac{1}{i_0}"
+        },
+        {
+          "text": "input carrier: i = 1/(1 − 1/i_0); input gear 2: i = 1 − 1/i_0",
+          "latex": "\\text{carrier: } i = \\frac{1}{1 - 1 / i_0}, \\quad \\text{gear 2: } i = 1 - \\frac{1}{i_0}"
+        },
+        {
+          "text": "sun_two_rings: i = (1 + z_1/z_s)/(1 − 1/i_0), n_c = n_1/(1 + z_1/z_s)",
+          "latex": "\\text{sun: } i = \\frac{1 + z_1 / z_s}{1 - 1 / i_0}, \\quad n_c = \\frac{n_1}{1 + z_1 / z_s}"
+        },
+        {
+          "text": "n_pc = n_c·z_1/z_p1",
+          "latex": "n_{pc} = n_c \\frac{z_1}{z_{p1}}"
+        },
+        {
+          "text": "planets: Σ T_j·(n_j − n_c)·η_j = 0, η_j = η_z for power into the planet, else 1/η_z",
+          "latex": "\\sum T_j (n_j - n_c) \\eta_j = 0, \\quad \\eta_j = \\eta_z \\text{ into, } \\frac{1}{\\eta_z} \\text{ out of the planet}"
+        },
+        {
+          "text": "all torques together: Σ T_j = 0; sun_two_rings: no torque on the carrier",
+          "latex": "\\sum T_j = 0"
+        },
+        {
+          "text": "η = T_2/(T_1·i)",
+          "latex": "\\eta = \\frac{T_2}{T_1 i}"
+        },
+        {
+          "text": "a = m·(z − z_p)/2 for a ring gear, m·(z + z_p)/2 for a sun",
+          "latex": "a = \\frac{m (z - z_p)}{2} \\text{ (ring gear)}, \\quad \\frac{m (z + z_p)}{2} \\text{ (sun)}"
+        }
+      ],
+      "assumptions": [
+        "Both steps of a planet are one piece.",
+        "Only the losses in the meshes are counted, all with the same efficiency.",
+        "All planets share the load evenly."
+      ],
+      "limitations": [
+        "Bearings, seals and churning oil take more power, above all at a high ratio.",
+        "Whether several planets can be assembled depends on the position of the two steps to each other; check it with the maker.",
+        "Ravigneaux sets with meshing planet pairs are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Speeds of a planetary gear set (Willis)",
+          "license_status": "own_derivation",
+          "note": "Seen from the carrier the set is an ordinary gear train with the ratio i_0 = −z_r/z_s, so n_s − n_c = i_0·(n_r − n_c). With stepped planets i_0 = −(z_p1/z_s)·(z_r/z_p2)."
+        },
+        {
+          "title": "Torques and losses of stepped planets in the frame of the carrier",
+          "license_status": "own_derivation",
+          "note": "Seen from the carrier the gears run like an ordinary train. Each mesh passes on η_z of the power that flows through it there. The balance of the planet and the balance of all outside torques give the torques of all members, and with their real speeds the efficiency."
+        }
+      ],
+      "related": [
+        "mechanical/M-4701",
+        "mechanical/M-4702",
+        "mechanical/M-4704"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-4706.yaml"
+      },
+      "name_zh": "双联行星轮系（双内啮合、双外啮合、3K）",
+      "keywords": [
+        "compound planetary gear",
+        "stepped planet gear ratio",
+        "Wolfrom gear",
+        "3K planetary gear",
+        "two ring gears",
+        "two suns planetary",
+        "high ratio planetary efficiency",
+        "复合行星传动",
+        "双联行星轮",
+        "3K 行星传动",
+        "双内啮合行星",
+        "双外啮合行星",
+        "planetary with two ring gears",
+        "双联行星轮两个内齿圈"
+      ],
+      "group": "gear-trains",
+      "slug": "m-4706-compound-planetary",
+      "guidance": "Use this for small gear motors, winches and actuators that need a very high ratio in little room. The ratio can be made almost as high as you like by choosing nearly equal steps, but the losses grow with it. Always enter a real mesh efficiency, such as 98 to 99 percent, before you choose such a set. Plain sets are in mechanical/M-4701.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4706-V1"
+    },
+    {
       "id": "mechanical/M-5009",
       "name": "Springs in series and parallel",
       "version": "1.0.0",
@@ -272783,6 +276207,348 @@
         }
       ],
       "featured_case": "M-5104-X1"
+    },
+    {
+      "id": "mechanical/M-5105",
+      "name": "Compression spring fatigue (Goodman)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety of a helical compression spring that moves between two forces, with the Goodman line through an endurance point of the wire, and the highest force it can take.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of the wire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "coil_diameter",
+          "description": "Mean diameter of the coils, from wire centre to wire centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "lowest_force",
+          "description": "Lowest force, the preload.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_1",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "highest_force",
+          "description": "Highest force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_2",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Ultimate strength of the wire in shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{B}"
+        },
+        {
+          "name": "endurance_amplitude",
+          "description": "Shear stress amplitude that the wire endures, from tests or the data of the wire maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_Da",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{Da}}"
+        },
+        {
+          "name": "endurance_mean",
+          "description": "Mean shear stress of these tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_Dm",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fully reversed test",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{Dm}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the wire in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{S}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Wanted safety of the stroke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stroke_safety",
+          "description": "Factor by which the stroke could grow with the same preload.",
+          "unit": "1",
+          "symbol": "S_h",
+          "symbol_latex": "S_{h}"
+        },
+        {
+          "name": "load_safety",
+          "description": "Factor by which both forces could grow together.",
+          "unit": "1",
+          "symbol": "S_v",
+          "symbol_latex": "S_v"
+        },
+        {
+          "name": "allowable_highest_force",
+          "description": "Highest force for the wanted safety, with the same preload.",
+          "unit": "N",
+          "symbol": "F_zul",
+          "symbol_latex": "F_{\\mathrm{zul}}"
+        },
+        {
+          "name": "static_safety",
+          "description": "Yield strength over highest stress.",
+          "unit": "1",
+          "symbol": "S_S",
+          "symbol_latex": "S_{S}"
+        },
+        {
+          "name": "stress_amplitude",
+          "description": "Amplitude of the shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_{a}"
+        },
+        {
+          "name": "allowable_amplitude",
+          "description": "Amplitude that the wire endures at this mean stress.",
+          "unit": "MPa",
+          "symbol": "τ_A",
+          "symbol_latex": "\\tau_{A}"
+        },
+        {
+          "name": "mean_stress",
+          "description": "Mean shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "lowest_stress",
+          "description": "Shear stress at the lowest force.",
+          "unit": "MPa",
+          "symbol": "τ_1",
+          "symbol_latex": "\\tau_{1}"
+        },
+        {
+          "name": "highest_stress",
+          "description": "Shear stress at the highest force.",
+          "unit": "MPa",
+          "symbol": "τ_2",
+          "symbol_latex": "\\tau_{2}"
+        },
+        {
+          "name": "reversed_endurance",
+          "description": "Endurance limit without mean stress.",
+          "unit": "MPa",
+          "symbol": "τ_W",
+          "symbol_latex": "\\tau_{W}"
+        },
+        {
+          "name": "correction_factor",
+          "description": "Factor for the inner side of the coil.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "spring_index",
+          "description": "Coil diameter over wire diameter.",
+          "unit": "1",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = D/d, k = (4·w − 1)/(4·w − 4) + 0.615/w",
+          "latex": "w = \\frac{D}{d}, \\quad k = \\frac{4 w - 1}{4 w - 4} + \\frac{0.615}{w}"
+        },
+        {
+          "text": "τ_1 = k·8·D·F_1/(π·d³), τ_2 = k·8·D·F_2/(π·d³)",
+          "latex": "\\tau_1 = k \\frac{8 D F_1}{\\pi d^3}, \\quad \\tau_2 = k \\frac{8 D F_2}{\\pi d^3}"
+        },
+        {
+          "text": "τ_a = (τ_2 − τ_1)/2, τ_m = (τ_2 + τ_1)/2",
+          "latex": "\\tau_a = \\frac{\\tau_2 - \\tau_1}{2}, \\quad \\tau_m = \\frac{\\tau_2 + \\tau_1}{2}"
+        },
+        {
+          "text": "τ_W = τ_Da/(1 − τ_Dm/τ_B), τ_A = τ_W·(1 − τ_m/τ_B)",
+          "latex": "\\tau_W = \\frac{\\tau_{Da}}{1 - \\tau_{Dm} / \\tau_B}, \\quad \\tau_A = \\tau_W \\left( 1 - \\frac{\\tau_m}{\\tau_B} \\right)"
+        },
+        {
+          "text": "S_h = (1 − τ_1/τ_B)/(τ_a·(1/τ_W + 1/τ_B))",
+          "latex": "S_h = \\frac{1 - \\tau_1 / \\tau_B}{\\tau_a (1 / \\tau_W + 1 / \\tau_B)}"
+        },
+        {
+          "text": "S_v = 1/(τ_a/τ_W + τ_m/τ_B), S_S = τ_S/τ_2",
+          "latex": "S_v = \\frac{1}{\\tau_a / \\tau_W + \\tau_m / \\tau_B}, \\quad S_S = \\frac{\\tau_S}{\\tau_2}"
+        },
+        {
+          "text": "F_zul = F_1 + (F_2 − F_1)·S_h/S",
+          "latex": "F_{zul} = F_1 + (F_2 - F_1) \\frac{S_h}{S}"
+        }
+      ],
+      "assumptions": [
+        "The correction factor counts for the amplitude and the mean stress alike, on the safe side.",
+        "The endurance point belongs to the same wire diameter, surface and shot peening as the spring."
+      ],
+      "limitations": [
+        "Surging of the coils adds stress when the machine runs near the frequency of the spring; see mechanical/M-5107.",
+        "Rust and scratches lower the endurance a lot.",
+        "The endurance data have to be given; none are stored here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 7906 (Part 1):1997, Helical compression springs — Design and calculations for springs made from circular section wire and bar",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 1997",
+          "section": "6.3, 7.1 and 8.1 to 8.15",
+          "url": "https://law.resource.org/pub/in/bis/S13/is.7906.1.1997.pdf",
+          "note": "Based on DIN 2089 Part 1:1984, the forerunner of EN 13906-1. EN 13906-1 itself was not read; compare with it where the spring has to follow the current edition. The strength diagrams are not reproduced."
+        },
+        {
+          "title": "Goodman line of a spring wire in torsion",
+          "license_status": "own_derivation",
+          "note": "The line runs through the endurance point (τ_Dm, τ_Da) of the test and through the shear strength τ_B on the mean axis. In service the low force of a spring is its preload and stays; only the high force grows. The safety that counts keeps τ_1 and stretches the stroke."
+        }
+      ],
+      "related": [
+        "mechanical/M-5101",
+        "mechanical/M-5107",
+        "mechanical/M-1303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-5105.yaml"
+      },
+      "name_zh": "压缩弹簧疲劳强度（Goodman）",
+      "keywords": [
+        "spring fatigue",
+        "compression spring endurance",
+        "Goodman spring",
+        "valve spring life",
+        "dynamic spring load",
+        "Zimmerli",
+        "弹簧疲劳",
+        "压缩弹簧疲劳强度",
+        "弹簧动载荷",
+        "气门弹簧",
+        "弹簧安全系数",
+        "valve spring survives strokes",
+        "弹簧反复压缩会断"
+      ],
+      "group": "springs",
+      "slug": "m-5105-spring-fatigue",
+      "guidance": "Use this for valve springs, clutch springs and all springs that make many strokes. The stroke counts far more than the preload. Take the endurance point from the wire maker for the same diameter and finish; shot peening raises it clearly. The safety S_h, which keeps the preload, is the one to look at.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-5105-V1"
     },
     {
       "id": "mechanical/M-5107",
@@ -276618,6 +280384,346 @@
       "featured_case": "M-5306-X1"
     },
     {
+      "id": "mechanical/M-5307",
+      "name": "Spiral spring and clock spring",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque, turns and bending stress of a flat spiral spring from strip, and the useful turns and the best length of a clock spring in a drum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "strip_width",
+          "description": "Width of the strip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "strip_thickness",
+          "description": "Thickness of the strip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "strip_length",
+          "description": "Length of the strip that can bend.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "torque",
+          "description": "Torque on the arbor. Give this or turns, or none for the drum alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "turns",
+          "description": "Turns of the arbor from the free state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable bending stress of the strip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        },
+        {
+          "name": "arbor_diameter",
+          "description": "Diameter of the arbor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_K",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{K}"
+        },
+        {
+          "name": "drum_diameter",
+          "description": "Inside diameter of the drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{H}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque_result",
+          "description": "Torque on the arbor.",
+          "unit": "N*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "turns_result",
+          "description": "Turns of the arbor from the free state.",
+          "unit": "1",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress of the strip.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Bending stress over allowable stress.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowable_torque",
+          "description": "Torque at the allowable stress.",
+          "unit": "N*m",
+          "symbol": "M_zul",
+          "symbol_latex": "M_{\\mathrm{zul}}"
+        },
+        {
+          "name": "allowable_turns",
+          "description": "Turns at the allowable stress.",
+          "unit": "1",
+          "symbol": "N_zul",
+          "symbol_latex": "N_{\\mathrm{zul}}"
+        },
+        {
+          "name": "torque_per_turn",
+          "description": "Torque for each turn.",
+          "unit": "N*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "stiffness",
+          "description": "Torsional stiffness.",
+          "unit": "N*m/rad",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "energy",
+          "description": "Energy in the spring.",
+          "unit": "J",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "arbor_stress",
+          "description": "Bending stress of a flat strip laid around the arbor.",
+          "unit": "MPa",
+          "symbol": "σ_K",
+          "symbol_latex": "\\sigma_{K}"
+        },
+        {
+          "name": "wound_diameter",
+          "description": "Outside diameter of the coils wound up tightly.",
+          "unit": "mm",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "useful_turns",
+          "description": "Turns between the coils on the drum wall and on the arbor.",
+          "unit": "1",
+          "symbol": "N_H",
+          "symbol_latex": "N_{H}"
+        },
+        {
+          "name": "fill",
+          "description": "Share of the room between arbor and drum that the strip fills.",
+          "unit": "percent",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "best_length",
+          "description": "Length that gives the most turns in this drum.",
+          "unit": "mm",
+          "symbol": "L_opt",
+          "symbol_latex": "L_{\\mathrm{opt}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "I = b·t³/12, c = E·I/L, M_1 = 2·π·c",
+          "latex": "I = \\frac{b t^3}{12}, \\quad c = \\frac{E I}{L}, \\quad M_1 = 2 \\pi c"
+        },
+        {
+          "text": "M_0 = 2·π·c·N, σ_b = 6·M_0/(b·t²), W = M_0²/(2·c)",
+          "latex": "M_0 = 2 \\pi c N, \\quad \\sigma_b = \\frac{6 M_0}{b t^2}, \\quad W = \\frac{M_0^2}{2 c}"
+        },
+        {
+          "text": "M_zul = σ_zul·b·t²/6, N_zul = M_zul/M_1, σ_K = E·t/(d_K + t)",
+          "latex": "M_{zul} = \\frac{\\sigma_{zul} b t^2}{6}, \\quad N_{zul} = \\frac{M_{zul}}{M_1}, \\quad \\sigma_K = \\frac{E t}{d_K + t}"
+        },
+        {
+          "text": "D_1 = √(d_K² + 4·L·t/π), D_2 = √(D_H² − 4·L·t/π)",
+          "latex": "D_1 = \\sqrt{d_K^2 + \\frac{4 L t}{\\pi}}, \\quad D_2 = \\sqrt{D_H^2 - \\frac{4 L t}{\\pi}}"
+        },
+        {
+          "text": "N_H = [(D_1 − d_K) − (D_H − D_2)]/(2·t)",
+          "latex": "N_H = \\frac{(D_1 - d_K) - (D_H - D_2)}{2 t}"
+        },
+        {
+          "text": "f = 4·L·t/(π·(D_H² − d_K²)), L_opt = π·(D_H² − d_K²)/(8·t)",
+          "latex": "f = \\frac{4 L t}{\\pi (D_H^2 - d_K^2)}, \\quad L_{opt} = \\frac{\\pi (D_H^2 - d_K^2)}{8 t}"
+        }
+      ],
+      "assumptions": [
+        "Both ends are held so that they cannot turn against arbor and drum.",
+        "For torque and stress the coils do not touch each other.",
+        "In the drum the coils lie tightly on each other."
+      ],
+      "limitations": [
+        "With a hinged outer end the coils move to one side and the stress is higher.",
+        "In a clock spring coils rub on each other; the torque that comes out is lower than the one put in.",
+        "The torque of a clock spring in a drum does not follow the straight line near both ends."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Strip under pure bending",
+          "license_status": "own_derivation",
+          "note": "With both ends held against turning every section of the strip carries the same moment, so the arbor turns by M·L/(E·I). A strip in a drum keeps its area L·t: it lies against the drum when it is unwound and around the arbor when it is wound up, and the difference of the coils is the number of useful turns."
+        }
+      ],
+      "related": [
+        "mechanical/M-5301",
+        "mechanical/M-5306",
+        "mechanical/M-5009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-5307.yaml"
+      },
+      "name_zh": "平面涡卷弹簧与发条",
+      "keywords": [
+        "spiral spring",
+        "clock spring",
+        "power spring turns",
+        "hairspring",
+        "flat strip spring torque",
+        "mainspring drum",
+        "平面涡卷弹簧",
+        "发条弹簧",
+        "游丝",
+        "发条盒",
+        "涡卷弹簧扭矩",
+        "wind-up spring in a drum",
+        "发条能转多少圈"
+      ],
+      "group": "springs",
+      "slug": "m-5307-spiral-spring",
+      "guidance": "Use this for return springs, measuring instruments, cable reels and wind-up drives. Turns cost length: twice the length gives twice the turns at the same torque and stress. In a drum a strip that fills half of the room gives the most turns.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-5307-V1"
+    },
+    {
       "id": "mechanical/M-5501",
       "name": "Leaf spring: stiffness, deflection and stress",
       "version": "1.0.0",
@@ -276960,6 +281066,364 @@
         }
       ],
       "featured_case": "M-5501-V1"
+    },
+    {
+      "id": "mechanical/M-5503",
+      "name": "Ring spring (friction spring)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Deflection, hoop stresses, return force and absorbed energy of a ring spring of closed inner and outer rings with cone faces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Axial force on the spring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "outer_ring_area",
+          "description": "Cross-section of one outer ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_a",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{a}"
+        },
+        {
+          "name": "inner_ring_area",
+          "description": "Cross-section of one inner ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_i",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "outer_mean_diameter",
+          "description": "Diameter of the centre of area of the outer rings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_a"
+        },
+        {
+          "name": "inner_mean_diameter",
+          "description": "Diameter of the centre of area of the inner rings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "cone_angle",
+          "description": "Angle between cone face and axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the greased faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "face_count",
+          "description": "Number of pairs of cone faces that slide on each other.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_tension",
+          "description": "Allowable stress of the outer rings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_az",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{az}}"
+        },
+        {
+          "name": "allowable_compression",
+          "description": "Allowable stress of the inner rings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_iz",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{iz}}"
+        },
+        {
+          "name": "available_travel",
+          "description": "Travel until the rings meet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{\\max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Deflection under the force.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "outer_stress",
+          "description": "Tension in the outer rings.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "inner_stress",
+          "description": "Compression in the inner rings, as a positive value.",
+          "unit": "MPa",
+          "symbol": "σ_i",
+          "symbol_latex": "\\sigma_i"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger share of an allowable stress.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Force at the allowable stress.",
+          "unit": "kN",
+          "symbol": "F_zul",
+          "symbol_latex": "F_{\\mathrm{zul}}"
+        },
+        {
+          "name": "return_force",
+          "description": "Force that the spring gives back at the same deflection.",
+          "unit": "kN",
+          "symbol": "F_r",
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "absorbed_share",
+          "description": "Share of the energy that friction turns into heat.",
+          "unit": "percent",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "energy",
+          "description": "Energy taken up while the force grows.",
+          "unit": "J",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "stiffness",
+          "description": "Force over deflection while the force grows.",
+          "unit": "kN/mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "frictionless_force",
+          "description": "Force at the same deflection without friction.",
+          "unit": "kN",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "force_at_travel",
+          "description": "Force at which the rings meet.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ρ = arctan μ, N_u = F/(π·tan(β + ρ))",
+          "latex": "\\rho = \\arctan \\mu, \\quad N_u = \\frac{F}{\\pi \\tan(\\beta + \\rho)}"
+        },
+        {
+          "text": "σ_a = N_u/A_a, σ_i = N_u/A_i",
+          "latex": "\\sigma_a = \\frac{N_u}{A_a}, \\quad \\sigma_i = \\frac{N_u}{A_i}"
+        },
+        {
+          "text": "s = n·(σ_a·D_a + σ_i·D_i)/(2·E·tan β), c = F/s, W = F·s/2",
+          "latex": "s = \\frac{n (\\sigma_a D_a + \\sigma_i D_i)}{2 E \\tan \\beta}, \\quad c = \\frac{F}{s}, \\quad W = \\frac{F s}{2}"
+        },
+        {
+          "text": "F_r = F·tan(β − ρ)/tan(β + ρ), F_e = F·tan β/tan(β + ρ), ψ = 1 − F_r/F",
+          "latex": "F_r = F \\frac{\\tan(\\beta - \\rho)}{\\tan(\\beta + \\rho)}, \\quad F_e = F \\frac{\\tan \\beta}{\\tan(\\beta + \\rho)}, \\quad \\psi = 1 - \\frac{F_r}{F}"
+        },
+        {
+          "text": "F_zul = F/max(σ_a/σ_az, σ_i/σ_iz), F_c = F·s_max/s",
+          "latex": "F_{zul} = \\frac{F}{\\max(\\sigma_a / \\sigma_{az}, \\sigma_i / \\sigma_{iz})}, \\quad F_c = F \\frac{s_{max}}{s}"
+        }
+      ],
+      "assumptions": [
+        "All rings are closed and thin against their diameter; end rings have half the cross-section and one face.",
+        "The faces slide evenly and stay elastic."
+      ],
+      "limitations": [
+        "The pressure between the faces and the bending of the rings are not checked.",
+        "Friction changes with grease, wear and heat, and the return force changes with it.",
+        "Repeated strokes heat the rings; check the energy per hour with the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Closed rings pressed into each other on cones",
+          "license_status": "own_derivation",
+          "note": "A cone face that carries the axial force F while it is pressed in pushes outwards with F/tan(β + ρ). Each ring has two faces, so the hoop force is F/(π·tan(β + ρ)). The outer ring grows and the inner one shrinks by σ·r/E, and each face lets the rings slide together by that sum over tan β. When the load goes back friction turns round and β + ρ becomes β − ρ."
+        }
+      ],
+      "related": [
+        "mechanical/M-5606",
+        "mechanical/M-5009",
+        "mechanical/M-2413"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-5503.yaml"
+      },
+      "name_zh": "环形弹簧（摩擦弹簧）",
+      "keywords": [
+        "ring spring",
+        "friction spring",
+        "conical ring spring",
+        "buffer ring spring",
+        "energy absorbing spring",
+        "spring with high damping",
+        "环形弹簧",
+        "摩擦弹簧",
+        "缓冲环簧",
+        "内外圆锥环",
+        "吸能弹簧",
+        "spring of conical steel rings",
+        "锥形钢圈叠成的缓冲弹簧"
+      ],
+      "group": "springs",
+      "slug": "m-5503-ring-spring",
+      "guidance": "Use this for buffers, presses and overload stops, where a short and stiff spring has to swallow a blow. Friction between the cones takes up much of the energy, so the spring hardly kicks back. The cone must be steeper than the friction angle, or the rings stay stuck.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-5503-V1"
     },
     {
       "id": "mechanical/M-5604",
@@ -301289,6 +305753,1119 @@
         }
       ],
       "featured_case": "M-8110-X2"
+    },
+    {
+      "id": "mechanical/M-8204",
+      "name": "O-ring groove fill with swelling and heat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How full an O-ring groove is after assembly and after swelling and heating, with the squeeze and the stretch of the ring and the groove width for a wanted fill.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ring_inside_diameter",
+          "description": "Inside diameter of the free ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "cord_diameter",
+          "description": "Cord diameter of the free ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "seal_type",
+          "description": "piston: groove in the inner part, ring stretched over it; rod: groove in the outer part.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "piston",
+            "rod"
+          ],
+          "default": {
+            "value": "piston",
+            "reason": "groove turned into a shaft or piston"
+          }
+        },
+        {
+          "name": "groove_diameter",
+          "description": "Diameter of the groove bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{3}"
+        },
+        {
+          "name": "gland_depth",
+          "description": "Depth from the groove bottom to the sealed surface, with the gap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "groove_width",
+          "description": "Width of the groove.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "volume_swell",
+          "description": "Growth of the rubber volume in the fluid, from the data of the ring maker; negative for shrinking.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "percent",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fluid does not attack the rubber",
+            "unit": "percent"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "temperature_change",
+          "description": "Working temperature less temperature at assembly.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "default": {
+            "value": 0.0,
+            "reason": "assembly temperature",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "rubber_expansion",
+          "description": "Linear thermal expansion of the rubber, from the data of the ring maker. Needed with temperature_change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_R",
+          "unit": "1/MK",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/MK"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only used with a temperature change",
+            "unit": "1/MK"
+          },
+          "symbol_latex": "\\alpha_{R}"
+        },
+        {
+          "name": "metal_expansion",
+          "description": "Linear thermal expansion of the metal; 12 for steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_M",
+          "unit": "1/MK",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/MK"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "small against the rubber",
+            "unit": "1/MK"
+          },
+          "symbol_latex": "\\alpha_{M}"
+        },
+        {
+          "name": "highest_fill",
+          "description": "Highest fill in service that you want.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_max",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "the groove is just full",
+            "unit": "percent"
+          },
+          "symbol_latex": "f_{\\max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fill_working",
+          "description": "Ring volume over groove volume after swelling and heating.",
+          "unit": "percent",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "fill_assembled",
+          "description": "Ring volume over groove volume after assembly.",
+          "unit": "percent",
+          "symbol": "f_0",
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "squeeze_working",
+          "description": "Squeeze of the cord after swelling and heating.",
+          "unit": "percent",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "squeeze_assembled",
+          "description": "Squeeze of the cord after assembly.",
+          "unit": "percent",
+          "symbol": "C_0",
+          "symbol_latex": "C_{0}"
+        },
+        {
+          "name": "stretch",
+          "description": "Growth of the ring length on the groove; negative if the ring is pressed together.",
+          "unit": "percent",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "fitted_cord",
+          "description": "Cord diameter of the ring laid in the groove, before it is squeezed.",
+          "unit": "mm",
+          "symbol": "d_20",
+          "symbol_latex": "d_{\\mathrm{20}}"
+        },
+        {
+          "name": "swell_to_full",
+          "description": "Swelling at which the groove is full at the working temperature.",
+          "unit": "percent",
+          "symbol": "q_max",
+          "symbol_latex": "q_{max}"
+        },
+        {
+          "name": "width_for_fill",
+          "description": "Groove width for the wanted fill.",
+          "unit": "mm",
+          "symbol": "b_req",
+          "symbol_latex": "b_{\\mathrm{req}}"
+        },
+        {
+          "name": "ring_volume",
+          "description": "Volume of the free ring.",
+          "unit": "mm**3",
+          "symbol": "V_R",
+          "symbol_latex": "V_{R}"
+        },
+        {
+          "name": "groove_volume",
+          "description": "Volume of the groove up to the sealed surface.",
+          "unit": "mm**3",
+          "symbol": "V_N",
+          "symbol_latex": "V_{N}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_R = π²·d_2²·(d_1 + d_2)/4, V_N = π·b·t·(d_3 ± t)",
+          "latex": "V_R = \\frac{\\pi^2 d_2^2 (d_1 + d_2)}{4}, \\quad V_N = \\pi b t (d_3 \\pm t)"
+        },
+        {
+          "text": "d_20²·(d_3 ± d_20) = d_2²·(d_1 + d_2), ε = (d_3 ± d_20)/(d_1 + d_2) − 1",
+          "latex": "d_{20}^2 (d_3 \\pm d_{20}) = d_2^2 (d_1 + d_2), \\quad \\varepsilon = \\frac{d_3 \\pm d_{20}}{d_1 + d_2} - 1"
+        },
+        {
+          "text": "g = (1 + q)·(1 + α_R·Δt)³, m = (1 + α_M·Δt)³",
+          "latex": "g = (1 + q) (1 + \\alpha_R \\Delta t)^3, \\quad m = (1 + \\alpha_M \\Delta t)^3"
+        },
+        {
+          "text": "f_0 = V_R/V_N, f_1 = f_0·g/m, b_req = b·f_1/f_max",
+          "latex": "f_0 = \\frac{V_R}{V_N}, \\quad f_1 = f_0 \\frac{g}{m}, \\quad b_{req} = b \\frac{f_1}{f_{max}}"
+        },
+        {
+          "text": "C_0 = 1 − t/d_20, C_1 = 1 − t·m^(1/3)/(d_20·g^(1/3))",
+          "latex": "C_0 = 1 - \\frac{t}{d_{20}}, \\quad C_1 = 1 - \\frac{t \\, m^{1/3}}{d_{20} \\, g^{1/3}}"
+        },
+        {
+          "text": "q_max = m/(f_0·(1 + α_R·Δt)³) − 1",
+          "latex": "q_{max} = \\frac{m}{f_0 (1 + \\alpha_R \\Delta t)^3} - 1"
+        }
+      ],
+      "assumptions": [
+        "The upper sign is for a piston seal, the lower one for a rod seal.",
+        "The rubber keeps its volume under pressure and swells evenly in all directions.",
+        "The groove has straight walls; its corner radii are left out."
+      ],
+      "limitations": [
+        "Allowable squeeze and stretch depend on ring size and use; take them from ISO 3601-2 or the ring maker.",
+        "Rubber swells slowly, and less when it is squeezed; the test value is an upper limit.",
+        "Tolerances are not counted. Repeat the calculation with the largest cord and the smallest groove."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Volume balance of an O-ring in its groove",
+          "license_status": "own_derivation",
+          "note": "Rubber keeps its volume when it is stretched or pressed. The volume grows only by swelling and by heat. The cord of a stretched ring gets thinner so that cross-section times length stays the same, and the groove grows with the metal."
+        }
+      ],
+      "related": [
+        "mechanical/M-1014",
+        "mechanical/M-8208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8204.yaml"
+      },
+      "name_zh": "O 形圈溶胀与受热后的沟槽填充率",
+      "keywords": [
+        "O-ring groove fill",
+        "gland fill",
+        "O-ring swell",
+        "O-ring thermal expansion",
+        "O-ring squeeze",
+        "O-ring stretch",
+        "O 形圈填充率",
+        "密封圈溶胀",
+        "沟槽填充率",
+        "O 形圈压缩率",
+        "橡胶热膨胀",
+        "o-ring swells in its groove",
+        "泡油胀大后沟槽"
+      ],
+      "group": "seals",
+      "slug": "m-8204-oring-groove-fill",
+      "guidance": "Use this when an O-ring works in a fluid that makes it swell, or far above room temperature. Rubber grows about ten times as much as steel when it gets hot. A groove that ends up full bursts the ring or pushes the parts apart, so keep some room. Repeat it with the largest cord and the smallest groove.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8204-V1"
+    },
+    {
+      "id": "mechanical/M-8208",
+      "name": "Mechanical seal: balance ratio, face pressure and pv",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Balance ratio, face pressure, pv value, friction power and flush flow of a mechanical seal, for pressure from outside or inside.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "face_outer_diameter",
+          "description": "Outside diameter of the narrow face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "face_inner_diameter",
+          "description": "Inside diameter of the narrow face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "balance_diameter",
+          "description": "Diameter on which the secondary seal of the sliding ring sits.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "pressure",
+          "description": "Sealed pressure above the pressure on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "spring_force",
+          "description": "Force of all springs at working length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_s",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the faces, from the seal maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "pressure_side",
+          "description": "Side of the face on which the sealed fluid stands.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "outside",
+            "inside"
+          ],
+          "default": {
+            "value": "outside",
+            "reason": "usual for pumps"
+          }
+        },
+        {
+          "name": "film_factor",
+          "description": "Mean pressure in the gap over sealed pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "straight pressure drop across a parallel gap with a liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "allowable_pv",
+          "description": "Allowable pv value of the pair of faces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "pv_zul",
+          "unit": "MPa*m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa*m/s"
+          },
+          "symbol_latex": "\\mathrm{pv}_{\\mathrm{zul}}"
+        },
+        {
+          "name": "flush_temperature_rise",
+          "description": "Allowed temperature rise of the flush.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "flush_density",
+          "description": "Density of the flush.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "water",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "flush_heat_capacity",
+          "description": "Specific heat of the flush.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4190.0,
+            "reason": "water",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "balance_ratio",
+          "description": "Share of the face area on which the fluid closes; below 1 the seal is balanced.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "face_pressure",
+          "description": "Pressure that the solid faces carry.",
+          "unit": "MPa",
+          "symbol": "p_f",
+          "symbol_latex": "p_f"
+        },
+        {
+          "name": "face_pv",
+          "description": "Face pressure times sliding speed.",
+          "unit": "MPa*m/s",
+          "symbol": "pv",
+          "symbol_latex": "\\mathrm{pv}"
+        },
+        {
+          "name": "utilization",
+          "description": "pv value over allowable value.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "friction_power",
+          "description": "Heat made by the faces.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "friction_torque",
+          "description": "Friction torque of the faces.",
+          "unit": "N*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "flush_flow",
+          "description": "Flush that carries the heat away.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "sliding_speed",
+          "description": "Speed on the mean diameter.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "spring_pressure",
+          "description": "Spring force over face area.",
+          "unit": "MPa",
+          "symbol": "p_s",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "sealed_pv",
+          "description": "Sealed pressure times sliding speed.",
+          "unit": "MPa*m/s",
+          "symbol": "pv_0",
+          "symbol_latex": "\\mathrm{pv}_{0}"
+        },
+        {
+          "name": "closing_force",
+          "description": "Force of fluid and springs on the ring.",
+          "unit": "N",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "face_area",
+          "description": "Area of the face.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = π·(d_a² − d_i²)/4, p_s = F_s/A",
+          "latex": "A = \\frac{\\pi (d_a^2 - d_i^2)}{4}, \\quad p_s = \\frac{F_s}{A}"
+        },
+        {
+          "text": "outside: k = (d_a² − d_h²)/(d_a² − d_i²); inside: k = (d_h² − d_i²)/(d_a² − d_i²)",
+          "latex": "\\text{outside: } k = \\frac{d_a^2 - d_h^2}{d_a^2 - d_i^2}, \\quad \\text{inside: } k = \\frac{d_h^2 - d_i^2}{d_a^2 - d_i^2}"
+        },
+        {
+          "text": "p_f = p·(k − λ) + p_s, F_c = (p·k + p_s)·A",
+          "latex": "p_f = p (k - \\lambda) + p_s, \\quad F_c = (p k + p_s) A"
+        },
+        {
+          "text": "d_m = (d_a + d_i)/2, v = π·d_m·n, pv = p_f·v",
+          "latex": "d_m = \\frac{d_a + d_i}{2}, \\quad v = \\pi d_m n, \\quad pv = p_f v"
+        },
+        {
+          "text": "P = μ·p_f·A·v, M = μ·p_f·A·d_m/2, Q = P/(ρ·c·Δt)",
+          "latex": "P = \\mu p_f A v, \\quad M = \\frac{\\mu p_f A d_m}{2}, \\quad Q = \\frac{P}{\\rho c \\, \\Delta t}"
+        }
+      ],
+      "assumptions": [
+        "The faces stay flat and parallel.",
+        "The friction of the secondary seal is small."
+      ],
+      "limitations": [
+        "Faces cone by heat and pressure; that changes the film factor and with it the face pressure.",
+        "Fluids that boil in the gap can open the faces. Keep a distance from the vapour pressure.",
+        "Friction and allowable pv differ much between materials and makers; none are stored here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of forces on the sliding ring of a mechanical seal",
+          "license_status": "own_derivation",
+          "note": "The fluid presses on the back of the ring from the pressurised edge to the balance diameter and the springs press on top of it. In the gap the pressure falls from edge to edge; the film carries the share λ of it. The faces carry the rest."
+        }
+      ],
+      "related": [
+        "mechanical/M-8210",
+        "mechanical/M-3404",
+        "mechanical/M-1418"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8208.yaml"
+      },
+      "name_zh": "机械密封：平衡比、端面比压与 pv 值",
+      "keywords": [
+        "mechanical seal",
+        "balance ratio",
+        "seal face pressure",
+        "seal pv value",
+        "seal friction power",
+        "seal flush flow",
+        "机械密封",
+        "平衡比",
+        "端面比压",
+        "密封 pv 值",
+        "密封摩擦功率",
+        "冲洗量",
+        "pump shaft face seal flush",
+        "机械密封冲洗水"
+      ],
+      "group": "seals",
+      "slug": "m-8208-mechanical-seal",
+      "guidance": "Use this to compare seals for a pump or a mixer and to size the flush. A seal is called balanced when its balance ratio is below 1. A lower ratio means less heat, but too low a ratio lets the faces open. Check the pv value with the numbers of the seal maker.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8208-V1"
+    },
+    {
+      "id": "mechanical/M-8210",
+      "name": "Stuffing box: gland force and packing friction",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gland force that a soft packing needs to seal, how the pressure falls along the rings, and the friction force, torque and power at the shaft or stem.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the shaft, stem or rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "box_diameter",
+          "description": "Bore of the stuffing box.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "packing_length",
+          "description": "Length of all packing rings, compressed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "friction_shaft",
+          "description": "Friction coefficient between packing and shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "friction_box",
+          "description": "Friction coefficient between packing and box. Left out: as at the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{B}"
+        },
+        {
+          "name": "radial_factor",
+          "description": "Radial over axial stress of the packing, from the packing maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "gland_force",
+          "description": "Force of the gland. Left out: the force that is just needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_g",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{g}"
+        },
+        {
+          "name": "gland_stress",
+          "description": "Stress under the gland, instead of gland_force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{g}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Wanted pressure of the last ring on the shaft over the pressure of the fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the packing just seals",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of a turning shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of gland bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gland_force_result",
+          "description": "Force of the gland.",
+          "unit": "kN",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "gland_stress_result",
+          "description": "Stress under the gland.",
+          "unit": "MPa",
+          "symbol": "σ_0",
+          "symbol_latex": "\\sigma_{0}"
+        },
+        {
+          "name": "needed_gland_force",
+          "description": "Gland force for the wanted safety.",
+          "unit": "kN",
+          "symbol": "F_req",
+          "symbol_latex": "F_{\\mathrm{req}}"
+        },
+        {
+          "name": "needed_gland_stress",
+          "description": "Gland stress for the wanted safety.",
+          "unit": "MPa",
+          "symbol": "σ_req",
+          "symbol_latex": "\\sigma_{\\mathrm{req}}"
+        },
+        {
+          "name": "sealing_ratio",
+          "description": "Pressure of the last ring over pressure of the fluid.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "friction_force",
+          "description": "Friction at the shaft, along or around it.",
+          "unit": "kN",
+          "symbol": "F_R",
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "friction_torque",
+          "description": "Friction torque of a turning shaft.",
+          "unit": "N*m",
+          "symbol": "M_R",
+          "symbol_latex": "M_{R}"
+        },
+        {
+          "name": "friction_power",
+          "description": "Heat at the turning shaft.",
+          "unit": "kW",
+          "symbol": "P_R",
+          "symbol_latex": "P_{R}"
+        },
+        {
+          "name": "sliding_speed",
+          "description": "Speed of the shaft surface.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Force of each gland bolt.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "end_pressure",
+          "description": "Pressure of the last ring on the shaft.",
+          "unit": "MPa",
+          "symbol": "p_L",
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Stress at the fluid end over stress under the gland.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "κ = 4·K·(μ·d + μ_B·D)/(D² − d²), ε = e^(−κ·L)",
+          "latex": "\\kappa = \\frac{4 K (\\mu d + \\mu_B D)}{D^2 - d^2}, \\quad \\varepsilon = e^{-\\kappa L}"
+        },
+        {
+          "text": "A = π·(D² − d²)/4, σ_req = S·p/(K·ε), F_req = σ_req·A",
+          "latex": "A = \\frac{\\pi (D^2 - d^2)}{4}, \\quad \\sigma_{req} = \\frac{S p}{K \\varepsilon}, \\quad F_{req} = \\sigma_{req} A"
+        },
+        {
+          "text": "p_L = K·σ_0·ε, s = p_L/p",
+          "latex": "p_L = K \\sigma_0 \\varepsilon, \\quad s = \\frac{p_L}{p}"
+        },
+        {
+          "text": "F_R = μ·K·σ_0·π·d·(1 − ε)/κ, M_R = F_R·d/2",
+          "latex": "F_R = \\mu K \\sigma_0 \\pi d \\frac{1 - \\varepsilon}{\\kappa}, \\quad M_R = \\frac{F_R d}{2}"
+        },
+        {
+          "text": "v = π·d·n, P_R = F_R·v, F_b = F_0/z",
+          "latex": "v = \\pi d n, \\quad P_R = F_R v, \\quad F_b = \\frac{F_0}{z}"
+        }
+      ],
+      "assumptions": [
+        "The packing fills the box and the ratio of radial to axial stress is the same everywhere.",
+        "Friction on both walls works against the pressing of the gland."
+      ],
+      "limitations": [
+        "On a turning shaft the packing has to leak a little to stay cool; a tight gland burns it.",
+        "Packing relaxes with time and heat. Tighten it again after the first hours.",
+        "Emission limits of valves need tests; this only shows the forces."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stress along the packing of a stuffing box",
+          "license_status": "own_derivation",
+          "note": "An axial stress σ in the packing presses with K·σ against shaft and box. Friction on both walls takes it away along the way: dσ/dx = −4·K·(μ·d + μ_B·D)/(D² − d²)·σ, so the stress falls as an exponential from the gland to the fluid. The packing seals if it still presses harder than the fluid at the far end."
+        }
+      ],
+      "related": [
+        "mechanical/M-8208",
+        "mechanical/M-3404",
+        "mechanical/M-6404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8210.yaml"
+      },
+      "name_zh": "填料密封的压盖力与摩擦",
+      "keywords": [
+        "stuffing box",
+        "gland packing",
+        "packing friction",
+        "gland force",
+        "valve stem packing torque",
+        "soft packing seal",
+        "填料密封",
+        "压盖力",
+        "盘根",
+        "填料函",
+        "填料摩擦力",
+        "阀杆填料",
+        "tighten the packing gland",
+        "盘根压盖拧多紧"
+      ],
+      "group": "seals",
+      "slug": "m-8210-gland-packing",
+      "guidance": "Use this for valve stems, pump shafts and plungers with soft packing. Every ring takes some of the gland force away by friction, so the first rings press hard and the last ones hardly at all. More rings need more gland force and turn harder, and often seal no better.",
+      "updated": "2026-12-22T15:14:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 494,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/494"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8210-V1"
     },
     {
       "id": "mechanical/M-8301",

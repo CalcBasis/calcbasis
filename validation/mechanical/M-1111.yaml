@@ -1,0 +1,369 @@
+calculation: mechanical/M-1111
+cases:
+- id: M-1111-V1
+  title: Steel with speeds of sound
+  kind: hand_calculation
+  source: Strains of a cube under a pull, under pressure and under a pull with an equal push.
+  inputs:
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    poisson_ratio: 0.3
+    density:
+      value: 7850
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      young:
+        value: 206000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 79230.7692
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 171666.667
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 118846.154
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 277307.692
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 226373.626
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_wave_speed:
+        value: 5122.69833
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_wave_speed:
+        value: 5943.55287
+        unit: m/s
+        rel_tol: 1.0e-06
+      shear_wave_speed:
+        value: 3176.96264
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-1111-V2
+  title: Aluminium from E and G
+  kind: hand_calculation
+  source: Poisson's ratio searched until the cube has the given shear modulus.
+  inputs:
+    elastic_modulus:
+      value: 70000
+      unit: MPa
+    shear_modulus:
+      value: 26300
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      young:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 26300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 68951.3109
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.330798479
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 51417.9775
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 104017.978
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 78601.1364
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-V3
+  title: Rubber from E and K
+  kind: hand_calculation
+  source: Poisson's ratio searched until the cube has the given bulk modulus.
+  inputs:
+    elastic_modulus:
+      value: 6
+      unit: MPa
+    bulk_modulus:
+      value: 2000
+      unit: MPa
+  expect:
+    warnings:
+    - nearly_incompressible
+    results:
+      young:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 2.00066689
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 2000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.4995
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 1998.66622
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 2002.66756
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 7.99467288
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-V4
+  title: Copper alloy from G and K
+  kind: hand_calculation
+  source: Poisson's ratio searched until the cube has both moduli.
+  inputs:
+    shear_modulus:
+      value: 45000
+      unit: MPa
+    bulk_modulus:
+      value: 120000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      young:
+        value: 120000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 45000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 120000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 90000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 180000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 135000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-V5
+  title: From K and Poisson's ratio
+  kind: hand_calculation
+  source: E searched until the cube has the given bulk modulus.
+  inputs:
+    bulk_modulus:
+      value: 160000
+      unit: MPa
+    poisson_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      young:
+        value: 240000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 96000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 160000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 96000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 288000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 256000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-V6
+  title: From G and Poisson's ratio
+  kind: hand_calculation
+  source: E searched until the cube has the given shear modulus.
+  inputs:
+    shear_modulus:
+      value: 79300
+      unit: MPa
+    poisson_ratio: 0.29
+  expect:
+    no_warnings: true
+    results:
+      young:
+        value: 204594.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 79300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 162376.19
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: 0.29
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 109509.524
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 268109.524
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 223380.282
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-B1
+  title: Poisson's ratio of zero
+  kind: boundary
+  source: Without sideways strain G = E/2 and K = E/3.
+  inputs:
+    elastic_modulus:
+      value: 30
+      unit: MPa
+    poisson_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      constrained_modulus:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-W1
+  title: Lattice with a negative ratio
+  kind: hand_calculation
+  source: E = 10 and G = 8 give ν = −0.375.
+  inputs:
+    elastic_modulus:
+      value: 10
+      unit: MPa
+    shear_modulus:
+      value: 8
+      unit: MPa
+  expect:
+    warnings:
+    - negative_poisson_ratio
+    results:
+      young:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bulk:
+        value: 1.9047619
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson:
+        value: -0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      lame_constant:
+        value: -3.42857143
+        unit: MPa
+        rel_tol: 1.0e-06
+      constrained_modulus:
+        value: 12.5714286
+        unit: MPa
+        rel_tol: 1.0e-06
+      plane_strain_modulus:
+        value: 11.6363636
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1111-R1
+  title: G too small for E
+  kind: reject
+  source: E above 3·G would need a ratio above 0.5.
+  inputs:
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    shear_modulus:
+      value: 60000
+      unit: MPa
+  expect_error: invalid_value
+- id: M-1111-R2
+  title: Only one constant
+  kind: reject
+  source: Two constants are needed.
+  inputs:
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+  expect_error: missing_input
+- id: M-1111-R3
+  title: Three constants
+  kind: reject
+  source: The third one follows from the first two.
+  inputs:
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    shear_modulus:
+      value: 80000
+      unit: MPa
+    poisson_ratio: 0.3
+  expect_error: conflicting_inputs
