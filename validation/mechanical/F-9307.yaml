@@ -1,0 +1,105 @@
+calculation: mechanical/F-9307
+cases:
+- id: F-9307-P1
+  title: 215 bhp for 6800 hours
+  kind: published
+  source: 'U.S. DOE Compressed Air Tip Sheet 1: 85 % at full load, 15 % unloaded at 25 %, $0.05/kWh. Printed: $48,792 +
+    $2,272 = $51,064.'
+  inputs:
+    full_load_power: 215 hp
+    hours_per_year: 6800 h
+    load_states:
+    - &id001
+      time_share: 0.85
+      power_share: 1
+      motor_efficiency: 0.95
+    - time_share: 0.15
+      power_share: 0.25
+      motor_efficiency: 0.9
+    energy_price: 0.05
+  expect:
+    no_warnings: true
+    results:
+      annual_cost:
+        value: 51064.0
+        unit: '1'
+        rel_tol: 0.001
+      low_load_cost:
+        value: 2272.0
+        unit: '1'
+        rel_tol: 0.001
+- id: F-9307-V1
+  title: 75 kW with 10 m³/min on average
+  kind: hand_calculation
+  source: 75 x 0.7/0.94 + 75 x 0.3 x 0.3/0.88 = 63.5215184 kW; over 4000 h 254086.074 kWh; per m³ 0.10586920 kWh.
+  inputs:
+    full_load_power: 75 kW
+    hours_per_year: 4000 h
+    load_states:
+    - time_share: 0.7
+      power_share: 1
+      motor_efficiency: 0.94
+    - time_share: 0.3
+      power_share: 0.3
+      motor_efficiency: 0.88
+    energy_price: 0.12
+    mean_air_flow: 10 m**3/min
+  expect:
+    no_warnings: true
+    results:
+      annual_energy:
+        value: 254086.074
+        unit: kWh
+        rel_tol: 1.0e-06
+      annual_cost:
+        value: 30490.3288
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_energy:
+        value: 0.105869197
+        unit: kWh/m**3
+        rel_tol: 1.0e-06
+      cost_per_thousand:
+        value: 12.7043037
+        unit: '1'
+        rel_tol: 1.0e-06
+      low_load_share:
+        value: 0.12075364
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9307-B1
+  title: Off for half of the hours
+  kind: boundary
+  source: 'Full load for half of the time: 50 x 0.5/1 = 25 kW; the rest counts as off and is flagged.'
+  inputs:
+    full_load_power: 50 kW
+    hours_per_year: 1000 h
+    load_states:
+    - time_share: 0.5
+      power_share: 1
+      motor_efficiency: 1
+  expect:
+    warnings:
+    - time_not_full
+    results:
+      annual_energy:
+        value: 25000.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      low_load_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-9307-R1
+  title: More than all of the time
+  kind: reject
+  source: 0.85 and 0.25 add up to 1.1.
+  inputs:
+    full_load_power: 50 kW
+    hours_per_year: 1000 h
+    load_states:
+    - *id001
+    - time_share: 0.25
+      power_share: 0.25
+      motor_efficiency: 0.9
+  expect_error: invalid_value

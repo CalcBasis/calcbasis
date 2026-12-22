@@ -1,0 +1,97 @@
+calculation: mechanical/F-9209
+cases:
+- id: F-9209-V1
+  title: 3 mm nozzle at 5 bar
+  kind: hand_calculation
+  source: Looking for the mouth pressure with the largest mass flow per area gives 10.033135 g/s at 313.3276 m/s; m·v +
+    (p_e - p_atm)·A = 4.672904 N.
+  inputs:
+    pressure: 5 bar
+    nozzle_diameter: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 4.67290418
+        unit: N
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 0.010033135
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mouth_velocity:
+        value: 313.327619
+        unit: m/s
+        rel_tol: 1.0e-05
+      air_consumption:
+        value: 506.568822
+        unit: L/min
+        rel_tol: 1.0e-06
+      choked:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9209-V2
+  title: Four slow jets
+  kind: hand_calculation
+  source: 'At 0.5 bar the air expands fully: 261.01919 m/s; four holes of 2 mm with 0.8 filled give 0.8658008 N, enough
+    for 0.294190 kg at a friction of 0.3.'
+  inputs:
+    pressure: 0.5 bar
+    nozzle_diameter: 2 mm
+    nozzle_count: 4
+    discharge_coefficient: 0.8
+    air_temperature: 40 degC
+    friction_coefficient: 0.3
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 0.865800843
+        unit: N
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 0.00331700073
+        unit: kg/s
+        rel_tol: 1.0e-06
+      mouth_velocity:
+        value: 261.01919
+        unit: m/s
+        rel_tol: 1.0e-06
+      movable_mass:
+        value: 0.294189889
+        unit: kg
+        rel_tol: 1.0e-06
+      choked:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-9209-B1
+  title: No pressure
+  kind: boundary
+  source: Nothing blows.
+  inputs:
+    pressure: 0 bar
+    nozzle_diameter: 2 mm
+  expect:
+    results:
+      thrust:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      air_consumption:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      mouth_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: F-9209-R1
+  title: Hole without a diameter
+  kind: reject
+  source: The hole needs a diameter.
+  inputs:
+    pressure: 5 bar
+    nozzle_diameter: 0 mm
+  expect_error: out_of_scope

@@ -1,0 +1,100 @@
+calculation: mechanical/F-3012
+cases:
+- id: F-3012-V1
+  title: Two pistons 50/20 mm at 6 bar
+  kind: hand_calculation
+  source: Push 6e5 x (A_K + A_R) = 2167.69893 N, pull 6e5 x 2·A_R = 1979.20337 N; one bore of 67.823300 mm would push as
+    hard.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    pressure: 6 bar
+  expect:
+    no_warnings: true
+    results:
+      extend_force:
+        value: 2167.69893
+        unit: N
+        rel_tol: 1.0e-06
+      retract_force:
+        value: 1979.20337
+        unit: N
+        rel_tol: 1.0e-06
+      force_gain:
+        value: 1.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_cylinder_bore:
+        value: 0.0678232998
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-3012-V2
+  title: Three pistons with oil
+  kind: hand_calculation
+  source: Areas 118.987822 and 103.083509 cm²; 160 bar x 0.92.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    piston_count: 3
+    pressure: 160 bar
+    cylinder_efficiency: 0.92
+    flow: 50 L/min
+  expect:
+    no_warnings: true
+    results:
+      extend_force:
+        value: 175150.074
+        unit: N
+        rel_tol: 1.0e-06
+      retract_force:
+        value: 151738.925
+        unit: N
+        rel_tol: 1.0e-06
+      extend_speed:
+        value: 0.0700351785
+        unit: m/s
+        rel_tol: 1.0e-06
+      retract_speed:
+        value: 0.080840606
+        unit: m/s
+        rel_tol: 1.0e-06
+      extend_area:
+        value: 0.0118987822
+        unit: m**2
+        rel_tol: 1.0e-06
+      retract_area:
+        value: 0.0103083509
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: F-3012-B1
+  title: One piston
+  kind: boundary
+  source: With one piston it is a plain cylinder.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    piston_count: 1
+    pressure: 6 bar
+  expect:
+    results:
+      extend_force:
+        value: 1178.09725
+        unit: N
+        rel_tol: 1.0e-06
+      force_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_cylinder_bore:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3012-R1
+  title: Rod thicker than the bore
+  kind: reject
+  source: Bore and rod swapped.
+  inputs:
+    bore_diameter: 20 mm
+    rod_diameter: 50 mm
+    pressure: 6 bar
+  expect_error: out_of_scope

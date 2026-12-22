@@ -1,0 +1,93 @@
+calculation: mechanical/F-8306
+cases:
+- id: F-8306-P1
+  title: 10 Hz with a margin of 2.5
+  kind: published
+  source: 'Power & Motion: K_v = 2·δ·ω/2.5 = 0.16·ω with δ = 0.2; at 10 Hz 10.05 1/s.'
+  inputs:
+    natural_frequency: 10 Hz
+  expect:
+    no_warnings: true
+    results:
+      allowed_gain:
+        value: 10.05
+        unit: 1/s
+        rel_tol: 0.001
+- id: F-8306-P2
+  title: Limit from the valve
+  kind: published
+  source: 'Power & Motion: 2.39 x the valve frequency in Hz; with a stiff drive of 100 Hz a valve of 10 Hz allows 23.9 1/s.'
+  inputs:
+    natural_frequency: 100 Hz
+    valve_frequency: 10 Hz
+  expect:
+    no_warnings: true
+    results:
+      allowed_gain:
+        value: 23.9
+        unit: 1/s
+        rel_tol: 0.001
+- id: F-8306-V1
+  title: 15 Hz drive at 0.5 m/s
+  kind: hand_calculation
+  source: The roots of s³/ω² + 2·δ·s²/ω + s + K = 0 reach the imaginary axis at K = 37.699112 1/s; over 2.5 that is 15.079645
+    1/s. Lag 500/K, error 0.06 x 1000/K.
+  inputs:
+    natural_frequency: 15 Hz
+    speed: 0.5 m/s
+    maximum_speed: 1 m/s
+  expect:
+    no_warnings: true
+    results:
+      stability_limit:
+        value: 37.6991118
+        unit: 1/s
+        rel_tol: 1.0e-06
+      allowed_gain:
+        value: 15.0796447
+        unit: 1/s
+        rel_tol: 1.0e-06
+      following_error:
+        value: 33.1572798
+        unit: mm
+        rel_tol: 1.0e-06
+      position_error:
+        value: 3.97887358
+        unit: mm
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 66.3145596
+        unit: ms
+        rel_tol: 1.0e-06
+      remaining_margin:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8306-B1
+  title: Gain above the allowed one
+  kind: boundary
+  source: '25 1/s lies between the allowed 15.08 and the limit of 37.70 1/s: flagged.'
+  inputs:
+    natural_frequency: 15 Hz
+    loop_gain: 25 1/s
+    speed: 0.5 m/s
+  expect:
+    warnings:
+    - gain_high
+    results:
+      following_error:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining_margin:
+        value: 1.50796447
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8306-R1
+  title: Unstable gain
+  kind: reject
+  source: 40 1/s is above the stability limit.
+  inputs:
+    natural_frequency: 15 Hz
+    loop_gain: 40 1/s
+  expect_error: out_of_scope

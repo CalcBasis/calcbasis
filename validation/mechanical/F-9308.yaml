@@ -1,0 +1,101 @@
+calculation: mechanical/F-9308
+cases:
+- id: F-9308-P1
+  title: 100 ft³ from 100 to 50 psi in 5 minutes
+  kind: published
+  source: 'Fluke, compressed air leak detection: V·(P_1 - P_2)/(T·14.7)·1.25. With 100 ft³, 100 and 50 psig and 5 min: 85.0340
+    ft³/min.'
+  inputs:
+    system_volume: 100 ft**3
+    start_pressure: 100 psi
+    end_pressure: 50 psi
+    test_time: 5 min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      rule_leakage:
+        value: 85.0340136
+        unit: ft**3/min
+        rel_tol: 1.0e-06
+- id: F-9308-V1
+  title: 2 m³ from 7 to 3.5 bar in 12 minutes
+  kind: hand_calculation
+  source: The absolute pressure falls as e^(-k·t) with k = 0.04783991 per minute; at the start V·k·p/p_atm = 756.680286
+    L/min, against a mean of 575.705239 L/min.
+  inputs:
+    system_volume: 2000 L
+    start_pressure: 7 bar
+    end_pressure: 3.5 bar
+    test_time: 12 min
+    compressor_flow: 10 m**3/min
+    atmospheric_pressure: 1.01325 bar
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 756.680286
+        unit: L/min
+        rel_tol: 1.0e-06
+      mean_leakage:
+        value: 575.705239
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_share:
+        value: 0.0756680286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9308-B1
+  title: A small drop
+  kind: boundary
+  source: From 7 to 6.99 bar the mean and the start value are the same to 0.1 %.
+  inputs:
+    system_volume: 2000 L
+    start_pressure: 7 bar
+    end_pressure: 6.99 bar
+    test_time: 1 min
+    atmospheric_pressure: 1.01325 bar
+  expect:
+    results:
+      leakage:
+        value: 19.7384653
+        unit: L/min
+        rel_tol: 0.001
+      mean_leakage:
+        value: 19.7384653
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9308-B2
+  title: Leaky network, test run too long
+  kind: boundary
+  source: The test ends at 0.5 bar, and a third of the delivery is lost; both are flagged.
+  inputs:
+    system_volume: 2000 L
+    start_pressure: 7 bar
+    end_pressure: 0.5 bar
+    test_time: 4 min
+    compressor_flow: 20 m**3/min
+    atmospheric_pressure: 1.01325 bar
+  expect:
+    warnings:
+    - low_end_pressure
+    - leakage_high
+    results:
+      leakage:
+        value: 6591.05833
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_share:
+        value: 0.329552917
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9308-R1
+  title: Pressure rises
+  kind: reject
+  source: The compressor was still running.
+  inputs:
+    system_volume: 2000 L
+    start_pressure: 5 bar
+    end_pressure: 7 bar
+    test_time: 4 min
+  expect_error: out_of_scope
