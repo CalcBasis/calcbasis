@@ -1181,6 +1181,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-9409": "g-9409-scaffold-upright",
         "mechanical/G-4606": "g-4606-is-800-member-design",
         "mechanical/G-1001": "g-1001-asce-lrfd-combinations",
         "mechanical/G-1002": "g-1002-asce-asd-combinations",

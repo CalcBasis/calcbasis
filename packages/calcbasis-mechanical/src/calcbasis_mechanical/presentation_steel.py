@@ -97,6 +97,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "t": r"t",
+    "p_y": r"p_y",
+    "e_o": r"e_o",
+    "v": r"v",
     "f_u": r"f_u",
     "KL_z": r"KL_z",
     "KL_y": r"KL_y",
@@ -8106,6 +8110,22 @@ STEEL = {
             r"\left( \frac{M_y}{M_{ndy}} \right)^{\alpha_1} + \left( \frac{M_z}{M_{ndz}} \right)^2 \le 1",
             r"\frac{P}{P_{dy}} + K_y C_{my} \frac{M_y}{M_{dy}} + K_{LT} \frac{M_z}{M_{dz}} \le 1",
             r"\frac{P}{P_{dz}} + 0.6 K_y C_{my} \frac{M_y}{M_{dy}} + K_z C_{mz} \frac{M_z}{M_{dz}} \le 1",
+        ],
+    },
+    "mechanical/G-9409": {
+        "group": "steel-systems",
+        "slug": "g-9409-scaffold-upright",
+        "featured_case": "G-9409-V1",
+        "guidance": (
+            "Use this to check one tubular upright of a scaffold, falsework or shoring tower between two ledger levels that are held by bracing or ties. Enter the tube, the lift height and the factored axial load, with wind if it acts on the tube. It returns the utilization, the largest axial load, the horizontal force for the bracing and the site tolerances."
+        ),
+        "formulas_latex": [
+            r"\frac{F_c}{A p_y} + \frac{M}{M_c} \le 1",
+            r"M = \frac{F_c \delta}{1 - F_c / N_{cr}} + F_c e_o \sec u + \frac{w E I}{F_c} (\sec u - 1)",
+            r"u = \frac{\pi}{2} \sqrt{\frac{F_c}{N_{cr}}}",
+            r"\delta = \frac{L}{500 \sqrt{n}}",
+            r"\phi = \begin{cases} 0.01 & H \le 10\ \text{m} \\ 0.1 / H & H > 10\ \text{m} \end{cases}",
+            r"F_h = \phi F_c",
         ],
     },
 }

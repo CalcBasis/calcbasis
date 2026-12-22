@@ -404,6 +404,7 @@ from . import (  # noqa: F401
     g9405_equipment_support_legs,
     g9407_sign_post,
     g9408_gb_solar_mounting,
+    g9409_scaffold_upright,
     g9501_en_cable_resistance,
     g9502_cable_sag_tension,
     g9503_en_cable_effective_modulus,

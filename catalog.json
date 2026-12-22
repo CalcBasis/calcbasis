@@ -489,7 +489,7 @@
     }
   },
   "counts": {
-    "available": 1630,
+    "available": 1631,
     "hosted": 129,
     "planned": 0
   },
@@ -42928,7 +42928,7 @@
           "description": "Pressure at which the weakest part yields.",
           "unit": "bar",
           "symbol": "p_y",
-          "symbol_latex": "p_{y}"
+          "symbol_latex": "p_y"
         },
         {
           "name": "pressure_force",
@@ -56350,7 +56350,7 @@
           "description": "Error from the overlap.",
           "unit": "mm",
           "symbol": "e_o",
-          "symbol_latex": "e_{o}"
+          "symbol_latex": "e_o"
         },
         {
           "name": "largest_error",
@@ -147010,7 +147010,7 @@
       "group": "steel-combined",
       "slug": "g-4606-is-800-member-design",
       "guidance": "Use this to check a rolled or welded I-section as a tie, column, beam or beam-column by the Indian standard IS 800:2007. Enter the section, the effective lengths and the factored forces, and it returns each design strength and the largest utilization. Slender sections and very deep webs are refused.",
-      "updated": "2026-12-22T18:50:29+00:00",
+      "updated": "2026-12-22T18:52:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -147063,7 +147063,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{y}"
+          "symbol_latex": "p_y"
         },
         {
           "name": "elastic_modulus",
@@ -216788,6 +216788,348 @@
         }
       ],
       "featured_case": "G-9408-V1"
+    },
+    {
+      "id": "mechanical/G-9409",
+      "name": "Scaffold and falsework upright check (Hong Kong steel code)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Second-order check of a tubular scaffold standard or falsework prop between two ties: initial bow L/500, load eccentricity and wind on the tube, by the Code of Practice for the Structural Use of Steel 2011. It also returns the largest axial load, the notional horizontal force for the bracing and the erection tolerances.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness, less any corrosion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel (yield strength over its material factor).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 460.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_y"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length between the points held by ledgers with bracing or ties.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axial_force",
+          "description": "Factored axial compression in one upright.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "structure_height",
+          "description": "Height of the whole temporary structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "end_eccentricity",
+          "description": "Eccentricity of the load at both ends, on the side of the bow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "The largest eccentricity that the code tolerates for a beam (13.4.8).",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_o"
+        },
+        {
+          "name": "lateral_load",
+          "description": "Factored uniform lateral load on the upright, such as wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No wind on the upright.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "parallel_uprights",
+          "description": "Number of parallel uprights with the same supports, which reduces the design bow. Use 1 when a common cause can bend them all the same way.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "No reduction.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Axial force and second-order moment over the section capacity.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_capacity",
+          "description": "Largest axial force with the same eccentricity and lateral load.",
+          "unit": "kN",
+          "symbol": "F_max",
+          "symbol_latex": "F_{max}"
+        },
+        {
+          "name": "notional_horizontal_force",
+          "description": "Horizontal force per upright at the load level, for the bracing and ties.",
+          "unit": "kN",
+          "symbol": "F_h",
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "allowed_inclination",
+          "description": "Largest inclination of the upright on site.",
+          "unit": "mm",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "allowed_bow",
+          "description": "Largest out-of-straightness of the upright on site.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "second_order_moment",
+          "description": "Moment at mid-height.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "Moment capacity of the tube.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "critical_load",
+          "description": "Elastic critical load.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "design_bow",
+          "description": "Initial bow used in the check.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "out_of_plumb",
+          "description": "Inclination of the whole structure.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "section_class",
+          "description": "1 plastic, 2 compact, 3 semi-compact.",
+          "unit": "1",
+          "symbol": "class",
+          "symbol_latex": "\\text{class}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_c/(A·p_y) + M/M_c ≤ 1",
+          "latex": "\\frac{F_c}{A p_y} + \\frac{M}{M_c} \\le 1"
+        },
+        {
+          "text": "M = F_c·δ/(1 − F_c/N_cr) + F_c·e_o·sec(u) + (w·EI/F_c)·(sec(u) − 1)",
+          "latex": "M = \\frac{F_c \\delta}{1 - F_c / N_{cr}} + F_c e_o \\sec u + \\frac{w E I}{F_c} (\\sec u - 1)"
+        },
+        {
+          "text": "u = (π/2)·√(F_c/N_cr)",
+          "latex": "u = \\frac{\\pi}{2} \\sqrt{\\frac{F_c}{N_{cr}}}"
+        },
+        {
+          "text": "δ = L/(500·√n)",
+          "latex": "\\delta = \\frac{L}{500 \\sqrt{n}}"
+        },
+        {
+          "text": "φ = 0.01 for H ≤ 10 m, else 0.1/H",
+          "latex": "\\phi = \\begin{cases} 0.01 & H \\le 10\\ \\text{m} \\\\ 0.1 / H & H > 10\\ \\text{m} \\end{cases}"
+        },
+        {
+          "text": "F_h = φ·F_c",
+          "latex": "F_h = \\phi F_c"
+        }
+      ],
+      "assumptions": [
+        "The upright is pinned at both ends of the effective length, and bow, eccentricity and wind act to one side.",
+        "Bracing and ties hold the ends of the lift. They carry the notional horizontal force and the wind.",
+        "Plastic and compact tubes use the plastic modulus, up to 1.2 times the elastic one."
+      ],
+      "limitations": [
+        "Sway of an unbraced frame needs a second-order analysis of the whole scaffold; so does a structure with an elastic critical load factor below 5.",
+        "Joint looseness, couplers, base jacks, ledgers, foundations and overturning (safety factor 2.0) are not covered.",
+        "Other countries have their own scaffold rules, such as JGJ 130 and EN 12811-1; they were not used here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011 (with later amendments)",
+          "license_status": "method_cited",
+          "publisher": "Buildings Department, Hong Kong",
+          "section": "6.8.3 (6.12); table 7.2; 8.2.2.1 (8.2), (8.3); 13.4.1 to 13.4.8 (13.5) to (13.8)",
+          "note": "Imperfections and tolerances of temporary works, section check of the second-order direct analysis and tube class limits. Read from the page images of the public PDF on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "Beam-column with an initial sine bow, end eccentricity and uniform lateral load (strength of materials)",
+          "license_status": "own_derivation",
+          "note": "Exact mid-height moment of a pin-ended strut: the bow grows by 1/(1 − F/N_cr), the end eccentricity by sec u and the lateral load gives (w·EI/F)·(sec u − 1), with u = (π/2)·√(F/N_cr)."
+        }
+      ],
+      "related": [
+        "mechanical/G-1203",
+        "mechanical/G-4606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 7,
+          "hand_calculation": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9409.yaml"
+      },
+      "name_zh": "脚手架与模板支撑立杆稳定验算（香港钢结构规范）",
+      "keywords": [
+        "scaffold standard buckling",
+        "falsework prop capacity",
+        "scaffold tube axial capacity",
+        "shoring post design",
+        "temporary works out-of-plumb notional force",
+        "脚手架 立杆 稳定",
+        "模板支撑 立杆 承载力",
+        "满堂架 钢管 稳定验算",
+        "脚手架钢管 48.3 承载力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9409-scaffold-upright",
+      "guidance": "Use this to check one tubular upright of a scaffold, falsework or shoring tower between two ledger levels that are held by bracing or ties. Enter the tube, the lift height and the factored axial load, with wind if it acts on the tube. It returns the utilization, the largest axial load, the horizontal force for the bracing and the site tolerances.",
+      "updated": "2026-12-22T18:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9409-V1"
     },
     {
       "id": "mechanical/G-9411",
@@ -334021,7 +334363,7 @@
           "description": "External pressure at first yield of the out-of-round tube.",
           "unit": "kPa",
           "symbol": "p_y",
-          "symbol_latex": "p_{y}"
+          "symbol_latex": "p_y"
         },
         {
           "name": "allowable_external_pressure",
@@ -413979,7 +414321,7 @@
           "description": "Pressure at first yield at the bore, von Mises.",
           "unit": "MPa",
           "symbol": "p_y",
-          "symbol_latex": "p_{y}"
+          "symbol_latex": "p_y"
         },
         {
           "name": "full_plastic_pressure",
