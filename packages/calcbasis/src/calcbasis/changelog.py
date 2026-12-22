@@ -126,11 +126,11 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
     {
         "date": "2026-12-22",
         "summary": "A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and "
-        "rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345 and V-9605 so far); speeds given in rpm "
+        "rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm "
         "or rad/s were always right.",
         "reason": "The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an "
         "error.",
-        "pr": 450,
+        "pr": 451,
     },
 ]
 
