@@ -1,0 +1,265 @@
+calculation: mechanical/G-7106
+cases:
+- id: G-7106-V1
+  title: Schafer's 9CS2.5x059, fully braced, LRFD
+  kind: published
+  source: 'Schafer 2006 and AISI design guide 8.1.1: M_nl = 94, M_nd = 93, M_n = 93 kip·in, φM_n = 84 kip·in.'
+  inputs:
+    section_modulus: 2.30090909 in^3
+    yield_strength: 55 ksi
+    local_buckling_moment: 9.579814 kN*m
+    distortional_buckling_moment: 12.153496 kN*m
+    design_basis: LRFD
+    prequalified: 'yes'
+  expect:
+    warnings:
+    - global_not_checked
+    results:
+      available_strength:
+        value: 9.45769
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10.5085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 14.2982
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 10.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 10.5085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 14.2982
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.22169
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.08465
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7106-V2
+  title: The same beam, ASD
+  kind: published
+  source: M_n/Ω = 56 kip·in.
+  inputs:
+    section_modulus: 2.30090909 in^3
+    yield_strength: 55 ksi
+    local_buckling_moment: 9.579814 kN*m
+    distortional_buckling_moment: 12.153496 kN*m
+    design_basis: ASD
+    prequalified: 'yes'
+  expect:
+    warnings:
+    - global_not_checked
+    results:
+      available_strength:
+        value: 6.29254
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10.5085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 14.2982
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 10.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 10.5085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 14.2982
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.22169
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.08465
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7106-V3
+  title: Unbraced beam, all three modes
+  kind: hand_calculation
+  source: 'M_y = 13.8 kN·m, M_cre = 15 kN·m: λ_e = 0.959, inelastic branch.'
+  inputs:
+    section_modulus: 40000 mm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 12 kN*m
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_moment: 14 kN*m
+    global_buckling_moment: 15 kN*m
+    moment: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 8.87696
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 9.86329
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 11.4148
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 9.86329
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 10.8196
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.901209
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 13.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.959166
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.975313
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.992831
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7106-V4
+  title: Long beam
+  kind: hand_calculation
+  source: 'M_cre = 5 kN·m: λ_e = 1.66, M_ne = M_cre. Local moment 20 kN·m: no reduction.'
+  inputs:
+    section_modulus: 40000 mm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 20 kN*m
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_moment: 20 kN*m
+    global_buckling_moment: 5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 12.2132
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 13.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 1.66132
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.830662
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7106-V5
+  title: End of the plateau
+  kind: boundary
+  source: 'M_y = 12, M_cre = 12/0.36 kN·m: λ_e = 0.60 and M_ne = M_y.'
+  inputs:
+    section_modulus: 40000 mm^3
+    yield_strength: 300 MPa
+    local_buckling_moment: 30 kN*m
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_moment: 30 kN*m
+    global_buckling_moment: 33.3333334 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 10.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.632456
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.632456
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7106-V6
+  title: No yield stress of steel
+  kind: reject
+  source: F_y below 150 MPa.
+  inputs:
+    section_modulus: 40000 mm^3
+    yield_strength: 100 MPa
+    local_buckling_moment: 12 kN*m
+    design_basis: LRFD
+    prequalified: 'yes'
+  expect_error: out_of_scope

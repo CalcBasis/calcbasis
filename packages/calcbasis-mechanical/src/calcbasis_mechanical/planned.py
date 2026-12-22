@@ -1887,6 +1887,18 @@ _PLANNED = (
         keywords=('lightest W shape beam selection', 'select W beam by required moment', 'beam design AISC unbraced length', 'Zx table beam selection', 'available flexural strength W shape', '美标 选梁 最轻 W 型钢', '按弯矩选钢梁', '按 Zx 选梁', '无支撑长度 受弯承载力'),
         related=('mechanical/G-3001', 'mechanical/G-3013', 'mechanical/G-1318', 'mechanical/G-2107'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1108',
+        name='Comparable structural steel grades: Q355, S355, A572 Gr. 50, A992, SN490',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the steel grades of the European, Chinese, American and Japanese standards whose yield strength is nearest to a given grade at the same thickness.'
+        ),
+        methods=('Least yield strengths of EN, GB, ASTM and JIS grades',),
+        keywords=('equivalent steel grade', 'Q355 equivalent S355', 'A572 grade 50 equivalent', 'S275 equivalent ASTM', 'steel grade comparison chart', 'SN490 equivalent', '钢材牌号 对照', 'Q355 对应 国外 牌号', 'S355 相当于 国标', '各国钢材 近似牌号'),
+        related=('mechanical/G-1101', 'mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -227,7 +227,7 @@ register(
         formulas=(
             "M_c = p_y·S ≤ 1.2·p_y·Z (class 1, 2)",
             "M_c = p_y·S_eff, S_eff = Z + k·(S − Z) (class 3)",
-            "k = min(((β_3w/(d/t))² − 1)/((β_3w/β_2w)² − 1), (β_3f/(b/T) − 1)/(β_3f/β_2f − 1)) (I, major axis)",
+            "k = min(((β_3w·t/d)² − 1)/((β_3w/β_2w)² − 1), (β_3f·T/b − 1)/(β_3f/β_2f − 1)) (I)",
             "k = min((β_3w/(d/t) − 1)/(β_3w/β_2w − 1), (β_3f/(b/t) − 1)/(β_3f/β_2f − 1)) (rectangular tube)",
             "k = 1.45·(ε·√(140/(D/t)) − 1) (circular tube)",
             "M_c = (β_3/β)²·p_y·Z (class 4)",

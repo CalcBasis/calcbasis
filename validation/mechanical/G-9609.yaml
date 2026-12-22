@@ -1,0 +1,173 @@
+calculation: mechanical/G-9609
+cases:
+- id: G-9609-V1
+  title: Office building in welded S355
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC2
+    loading: static
+    fabrication: welded
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      class_annex_c:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V2
+  title: Office building with ductile seismic design
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC2
+    loading: fatigue_or_seismic
+    fabrication: welded
+    yield_strength: 275 MPa
+  expect:
+    no_warnings: true
+    results:
+      class_annex_c:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V3
+  title: Farm building, welded S355
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC1
+    loading: static
+    fabrication: welded
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - annexes_differ
+    - class_1_national_rules
+    results:
+      class_annex_c:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V4
+  title: Stadium under fatigue loading, site welded
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC3
+    loading: fatigue_or_seismic
+    fabrication: site_welded_or_hot_formed
+  expect:
+    warnings:
+    - annexes_differ
+    - consider_class_4
+    results:
+      class_annex_c:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V5
+  title: Bolted farm building
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC1
+    loading: static
+    fabrication: not_welded
+  expect:
+    warnings:
+    - class_1_national_rules
+    results:
+      class_annex_c:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V6
+  title: Annex C only
+  kind: published
+  source: Matrix of EN 1090-2 annex B on the pages of voestalpine Metsec and BOC; annex C on Designing Buildings.
+  inputs:
+    consequence_class: CC1
+    loading: fatigue_or_seismic
+  expect:
+    no_warnings: true
+    results:
+      class_annex_c:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V7
+  title: Welded S355 is the first grade in PC2
+  kind: boundary
+  source: 354 MPa stays in PC1.
+  inputs:
+    consequence_class: CC1
+    loading: static
+    fabrication: welded
+    yield_strength: 354 MPa
+  expect:
+    warnings:
+    - class_1_national_rules
+    results:
+      class_annex_c:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_annex_b:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      production_category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9609-V8
+  title: Welded without a grade
+  kind: reject
+  source: Input missing.
+  inputs:
+    consequence_class: CC2
+    loading: static
+    fabrication: welded
+  expect_error: missing_input

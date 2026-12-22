@@ -97,6 +97,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "EXC_C": r"\mathrm{EXC}_C",
+    "EXC_B": r"\mathrm{EXC}_B",
     "F_EXX": r"F_{EXX}",
     "p_0": r"p_0",
     "w_a": r"w_a",
@@ -8605,6 +8607,69 @@ STEEL = {
         "formulas_latex": [
             r"\delta_{lim} = \min\left(\frac{L}{n}, \delta_{max}\right)",
             r"U = \frac{\delta - \delta_0}{\delta_{lim}}",
+        ],
+    },
+    "mechanical/G-7105": {
+        "group": "steel-cold-formed",
+        "slug": "g-7105-dsm-column-strength",
+        "featured_case": "G-7105-V1",
+        "guidance": (
+            "Use this when a finite strip program gave you the elastic buckling loads of a cold-formed column. No effective widths are needed. For bending use mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"P_y = A_g F_y",
+            r"\lambda_c = \sqrt{\frac{P_y}{P_{cre}}}, \quad \lambda_l = \sqrt{\frac{P_{ne}}{P_{crl}}}, \quad \lambda_d = \sqrt{\frac{P_y}{P_{crd}}}",
+            r"P_{ne} = \begin{cases} 0.658^{\lambda_c^2} P_y & \lambda_c \le 1.5 \\ \dfrac{0.877}{\lambda_c^2} P_y & \lambda_c > 1.5 \end{cases}",
+            r"P_{nl} = \left[1 - 0.15 \left(\frac{P_{crl}}{P_{ne}}\right)^{0.4}\right] \left(\frac{P_{crl}}{P_{ne}}\right)^{0.4} P_{ne} \quad (\lambda_l > 0.776)",
+            r"P_{nd} = \left[1 - 0.25 \left(\frac{P_{crd}}{P_y}\right)^{0.6}\right] \left(\frac{P_{crd}}{P_y}\right)^{0.6} P_y \quad (\lambda_d > 0.561)",
+            r"P_n = \min(P_{ne}, P_{nl}, P_{nd})",
+        ],
+    },
+    "mechanical/G-7106": {
+        "group": "steel-cold-formed",
+        "slug": "g-7106-dsm-beam-strength",
+        "featured_case": "G-7106-V1",
+        "guidance": (
+            "Use this when a finite strip program gave you the elastic buckling moments of a cold-formed beam, purlin or joist. No effective widths are needed. For compression use mechanical/G-7105."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y",
+            r"\lambda_e = \sqrt{\frac{M_y}{M_{cre}}}, \quad \lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}, \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}}",
+            r"M_{ne} = \frac{10}{9} M_y \left(1 - \frac{10 M_y}{36 M_{cre}}\right) \quad (0.60 < \lambda_e \le 1.336)",
+            r"M_{ne} = M_{cre} \quad (\lambda_e > 1.336)",
+            r"M_{nl} = \left[1 - 0.15 \left(\frac{M_{crl}}{M_{ne}}\right)^{0.4}\right] \left(\frac{M_{crl}}{M_{ne}}\right)^{0.4} M_{ne} \quad (\lambda_l > 0.776)",
+            r"M_{nd} = \left[1 - 0.22 \left(\frac{M_{crd}}{M_y}\right)^{0.5}\right] \left(\frac{M_{crd}}{M_y}\right)^{0.5} M_y \quad (\lambda_d > 0.673)",
+            r"M_n = \min(M_{ne}, M_{nl}, M_{nd})",
+        ],
+    },
+    "mechanical/G-8503": {
+        "group": "steel-systems",
+        "slug": "g-8503-expected-brace-strength",
+        "featured_case": "G-8503-V1",
+        "guidance": (
+            "Use this for the forces that a yielding and buckling brace puts on beams, columns and connections. Take R_y from AISC 341 for the brace material. The result is a demand, not the design strength of the brace; that is in mechanical/G-2101."
+        ),
+        "formulas_latex": [
+            r"F_{ye} = R_y F_y",
+            r"F_e = \frac{\pi^2 E}{(KL/r)^2}",
+            r"F_{cre} = \begin{cases} 0.658^{F_{ye}/F_e} F_{ye} & F_{ye}/F_e \le 2.25 \\ 0.877 F_e & F_{ye}/F_e > 2.25 \end{cases}",
+            r"P_{ut} = F_{ye} A_g",
+            r"P_{uc} = \min(F_{ye} A_g, 1.14 F_{cre} A_g)",
+            r"P_{pb} = 0.3 P_{uc}",
+            r"Q_v = (P_{ut} - P_{pb}) \sin\theta",
+            r"V_1 = (P_{ut} + P_{uc}) \cos\theta, \quad V_2 = (P_{ut} + P_{pb}) \cos\theta",
+        ],
+    },
+    "mechanical/G-9609": {
+        "group": "steel-systems",
+        "slug": "g-9609-execution-class",
+        "featured_case": "G-9609-V1",
+        "guidance": (
+            "Use this to choose the execution class that goes on drawings and in the specification. The consequence class comes from EN 1990. Annex C of EN 1993-1-1 is the normative choice; the older matrix of EN 1090-2 is shown when you enter how the structure is made."
+        ),
+        "formulas_latex": [
+            r"\mathrm{EXC}_C = f(CC, \text{loading})",
+            r"\mathrm{EXC}_B = f(CC, SC, PC)",
         ],
     },
 }

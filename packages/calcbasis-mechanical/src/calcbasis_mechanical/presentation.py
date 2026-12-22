@@ -2870,6 +2870,13 @@ PIPING = {
             "Use this to pick the lightest W beam for a moment when you know the distance between lateral braces, or to check one named shape. You can add the shear, the least inertia for deflection and the greatest depth. The note names the shape and the next three. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1108": {
+        "group": "steel-sections",
+        "slug": "g-1108-steel-grade-comparison",
+        "guidance": (
+            "Use this to find which steel of another standard is nearest to yours, for example which American grade compares with S355 or Q355. Give the thickness, because the yield strength falls with it. The note names the grades. It compares strength only, so check toughness and weldability before you replace a steel. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

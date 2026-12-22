@@ -302,6 +302,8 @@ from . import (  # noqa: F401
     g7102_is_element_stiffeners,
     g7103_is_axial_compression,
     g7104_is_lateral_buckling,
+    g7105_aisi_dsm_column,
+    g7106_aisi_dsm_beam,
     g7109_is_web_crippling,
     g7110_is_web_shear_bending,
     g7112_is_combined_stress,
@@ -385,6 +387,7 @@ from . import (  # noqa: F401
     g8414_gb_fire_protection_thickness,
     g8416_en_equivalent_fire_time,
     g8502_gb_strong_column_weak_beam,
+    g8503_aisc_expected_brace_strength,
     g8504_gb_brace_limits,
     g8505_gb_chevron_brace,
     g8506_gb_eccentric_brace_link,
@@ -435,5 +438,6 @@ from . import (  # noqa: F401
     g9601_member_weight_summary,
     g9607_erection_column,
     g9608_transport_envelope,
+    g9609_execution_class,
     g9610_aisc_load_test_rating,
 )

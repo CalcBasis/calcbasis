@@ -1,0 +1,272 @@
+calculation: mechanical/G-7105
+cases:
+- id: G-7105-V1
+  title: Chen's lipped channel stud in 55 ksi steel
+  kind: published
+  source: 'Chen, STRUCTURE magazine, August 2007: P_y = 51.32 kip, P_nl = 0.54 P_y = 27.7 kip, P_nd = 0.44 P_y =
+    22.6 kip, φP_n = 18.1 kip.'
+  inputs:
+    area: 0.933 in^2
+    yield_strength: 55 ksi
+    local_buckling_load: 13.855050 kip
+    distortional_buckling_load: 16.420800 kip
+    design_basis: LRFD
+    prequalified: 'no'
+  expect:
+    warnings:
+    - global_not_checked
+    results:
+      available_strength:
+        value: 80.5429
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 100.679
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 228.26
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 123.188
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 100.679
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 228.26
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.9245
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.76777
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7105-V2
+  title: Unbraced column, all three modes
+  kind: hand_calculation
+  source: P_y = 207 kN, λ_c = √(207/300) = 0.831; the three curves by hand.
+  inputs:
+    area: 600 mm^2
+    yield_strength: 345 MPa
+    local_buckling_load: 90 kN
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_load: 140 kN
+    global_buckling_load: 300 kN
+    axial_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 93.2394
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 109.693
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 155.077
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 109.693
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 131.339
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.643505
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 207.0
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.830662
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.31266
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.21597
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7105-V3
+  title: Slender column, ASD
+  kind: hand_calculation
+  source: 'P_cre = 60 kN: λ_c = 1.857, P_ne = 0.877·60 = 52.62 kN. Local load 400 kN: no reduction.'
+  inputs:
+    area: 600 mm^2
+    yield_strength: 345 MPa
+    local_buckling_load: 400 kN
+    design_basis: ASD
+    prequalified: 'yes'
+    distortional_buckling_load: 400 kN
+    global_buckling_load: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 29.2333
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 52.62
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 52.62
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 52.62
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 193.261
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 207.0
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 1.85742
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.362698
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.719375
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7105-V4
+  title: Squash load at the limits
+  kind: boundary
+  source: 'λ_l = 0.7746 and λ_d = 0.5599, just inside both limits: P_n = P_y.'
+  inputs:
+    area: 500 mm^2
+    yield_strength: 300 MPa
+    local_buckling_load: 250 kN
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_load: 478.5 kN
+  expect:
+    warnings:
+    - global_not_checked
+    results:
+      available_strength:
+        value: 127.5
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.774597
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.559893
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7105-V5
+  title: Load above the strength
+  kind: hand_calculation
+  source: P_u = 200 kN against 0.85·P_n.
+  inputs:
+    area: 600 mm^2
+    yield_strength: 345 MPa
+    local_buckling_load: 90 kN
+    design_basis: LRFD
+    prequalified: 'yes'
+    distortional_buckling_load: 140 kN
+    global_buckling_load: 300 kN
+    axial_force: 200 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 93.2394
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 109.693
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 155.077
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 109.693
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 131.339
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 2.14502
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 207.0
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.830662
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.31266
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.21597
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7105-V6
+  title: Yield stress below the range
+  kind: reject
+  source: F_y below 150 MPa.
+  inputs:
+    area: 600 mm^2
+    yield_strength: 100 MPa
+    local_buckling_load: 90 kN
+    design_basis: LRFD
+    prequalified: 'yes'
+  expect_error: out_of_scope
