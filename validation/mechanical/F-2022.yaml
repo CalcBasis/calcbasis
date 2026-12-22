@@ -1,0 +1,147 @@
+calculation: mechanical/F-2022
+cases:
+- id: F-2022-V1
+  title: 20 L/min at 160 bar
+  kind: hand_calculation
+  source: The leakage of 6 % at 200 bar falls to 2.01600 L/min at 160 bar. The pump turns at 786.2857 rpm with 77.50154
+    N·m and takes 6.381449 kW instead of 12.17391.
+  inputs:
+    displacement: 28 cm**3/rev
+    volumetric_efficiency: 0.94
+    reference_speed: 1500 rpm
+    reference_pressure: 200 bar
+    mechanical_efficiency: 0.92
+    flow: 20 L/min
+    pressure: 160 bar
+  expect:
+    no_warnings: true
+    results:
+      speed:
+        value: 786.285714
+        unit: rpm
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 2.016
+        unit: L/min
+        rel_tol: 1.0e-06
+      holding_speed:
+        value: 72.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      excess_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      torque:
+        value: 77.5015375
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 6.38144928
+        unit: kW
+        rel_tol: 1.0e-06
+      fixed_speed_power:
+        value: 12.173913
+        unit: kW
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.475809524
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.835755814
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2022-V2
+  title: Holding the pressure at the lowest speed
+  kind: hand_calculation
+  source: 'Only the leakage must be made up, 72.000 rpm, but the pump may not turn slower than 300 rpm: 6.38400 L/min go
+    over the relief valve.'
+  inputs:
+    displacement: 28 cm**3/rev
+    volumetric_efficiency: 0.94
+    reference_speed: 1500 rpm
+    reference_pressure: 200 bar
+    mechanical_efficiency: 0.92
+    flow: 0 L/min
+    pressure: 160 bar
+    minimum_speed: 300 rpm
+  expect:
+    warnings:
+    - at_minimum_speed
+    results:
+      speed:
+        value: 300.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      excess_flow:
+        value: 6.384
+        unit: L/min
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-2022-B1
+  title: Rated point
+  kind: boundary
+  source: At the rated flow and pressure the pump turns at its rated speed and saves nothing.
+  inputs:
+    displacement: 28 cm**3/rev
+    volumetric_efficiency: 0.94
+    reference_speed: 1500 rpm
+    reference_pressure: 200 bar
+    mechanical_efficiency: 0.92
+    flow: 39.48 L/min
+    pressure: 200 bar
+  expect:
+    results:
+      speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      efficiency:
+        value: 0.8648
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2022-V3
+  title: More than the pump gives at its rated speed
+  kind: hand_calculation
+  source: 45 L/min need 1679.143 rpm.
+  inputs:
+    displacement: 28 cm**3/rev
+    volumetric_efficiency: 0.94
+    reference_speed: 1500 rpm
+    reference_pressure: 200 bar
+    mechanical_efficiency: 0.92
+    flow: 45 L/min
+    pressure: 160 bar
+  expect:
+    warnings:
+    - above_reference_speed
+    results:
+      speed:
+        value: 1679.14286
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: F-2022-R1
+  title: Efficiency of 110 %
+  kind: reject
+  source: No pump delivers more than its displacement.
+  inputs:
+    displacement: 28 cm**3/rev
+    volumetric_efficiency: 1.1
+    reference_speed: 1500 rpm
+    reference_pressure: 200 bar
+    mechanical_efficiency: 0.92
+    flow: 20 L/min
+    pressure: 160 bar
+  expect_error: out_of_scope

@@ -1,0 +1,146 @@
+calculation: mechanical/F-3112
+cases:
+- id: F-3112-V1
+  title: 80 mm bore with 5 mm wire
+  kind: hand_calculation
+  source: '80.4248 kN shear the wire over 80π x 5 mm with 64.000 MPa, press on the groove from 80 to 85 mm with 124.1212
+    MPa, pull the ring from 85 to 95 mm with 56.8889 MPa and shear the land with 32.000 MPa. The contact is the weakest:
+    2.86011.'
+  inputs:
+    pressure: 160 bar
+    bore_diameter: 80 mm
+    barrel_outer_diameter: 95 mm
+    wire_diameter: 5 mm
+    land_width: 10 mm
+    wire_yield: 900 MPa
+    barrel_yield: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 80.4247719
+        unit: kN
+        rel_tol: 1.0e-06
+      wire_shear:
+        value: 64.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      groove_bearing:
+        value: 124.121212
+        unit: MPa
+        rel_tol: 1.0e-06
+      barrel_stress:
+        value: 56.8888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      land_shear:
+        value: 32.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      wire_safety:
+        value: 8.11898816
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_safety:
+        value: 2.86010742
+        unit: '1'
+        rel_tol: 1.0e-06
+      barrel_safety:
+        value: 6.24023438
+        unit: '1'
+        rel_tol: 1.0e-06
+      land_safety:
+        value: 6.40497955
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_safety:
+        value: 2.86010742
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_pressure:
+        value: 457.617187
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3112-V2
+  title: Shallow groove at 320 bar
+  kind: hand_calculation
+  source: A groove of 1.5 mm cuts the wire in a chord of 4.582576 mm. The contact pressure is 418.814 MPa, above the yield
+    strength.
+  inputs:
+    pressure: 320 bar
+    bore_diameter: 80 mm
+    barrel_outer_diameter: 95 mm
+    wire_diameter: 5 mm
+    land_width: 10 mm
+    wire_yield: 900 MPa
+    barrel_yield: 355 MPa
+    groove_depth: 1.5 mm
+  expect:
+    warnings:
+    - yields
+    results:
+      wire_shear:
+        value: 139.65945
+        unit: MPa
+        rel_tol: 1.0e-06
+      groove_bearing:
+        value: 418.813906
+        unit: MPa
+        rel_tol: 1.0e-06
+      barrel_stress:
+        value: 95.8801498
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_safety:
+        value: 0.847631836
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3112-B1
+  title: At the yield pressure
+  kind: boundary
+  source: At the pressure the first case gives, the lowest safety is 1.
+  inputs:
+    pressure: 457.6171875 bar
+    bore_diameter: 80 mm
+    barrel_outer_diameter: 95 mm
+    wire_diameter: 5 mm
+    land_width: 10 mm
+    wire_yield: 900 MPa
+    barrel_yield: 355 MPa
+  expect:
+    results:
+      lowest_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_pressure:
+        value: 457.617187
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3112-R1
+  title: Groove deeper than half the wire
+  kind: reject
+  source: The wire would lie mostly in the barrel.
+  inputs:
+    pressure: 160 bar
+    bore_diameter: 80 mm
+    barrel_outer_diameter: 95 mm
+    wire_diameter: 5 mm
+    land_width: 10 mm
+    wire_yield: 900 MPa
+    barrel_yield: 355 MPa
+    groove_depth: 3 mm
+  expect_error: out_of_scope
+- id: F-3112-R2
+  title: Groove through the barrel
+  kind: reject
+  source: 85 mm of groove in a barrel of 84 mm.
+  inputs:
+    pressure: 160 bar
+    bore_diameter: 80 mm
+    barrel_outer_diameter: 84 mm
+    wire_diameter: 5 mm
+    land_width: 10 mm
+    wire_yield: 900 MPa
+    barrel_yield: 355 MPa
+  expect_error: out_of_scope

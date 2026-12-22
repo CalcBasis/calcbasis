@@ -1,0 +1,140 @@
+calculation: mechanical/F-9116
+cases:
+- id: F-9116-V1
+  title: 20 mm muscle shortened by 15 %
+  kind: hand_calculation
+  source: A small turn of the threads changes volume and length; pressure times the change of volume over that of the length
+    gives 823.5800 N at 170 mm and 1545.2526 N at 200 mm. The force is gone at 0.362964, where the threads stand at 54.7356°.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    contraction: 0.15
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 0.823579952
+        unit: kN
+        rel_tol: 1.0e-05
+      stroke:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      contraction_result:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      braid_angle_result:
+        value: 39.613627
+        unit: deg
+        rel_tol: 1.0e-06
+      outer_diameter:
+        value: 30.1741446
+        unit: mm
+        rel_tol: 1.0e-06
+      force_at_full_length:
+        value: 1.54525264
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_contraction:
+        value: 0.362964461
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_over_cylinder:
+        value: 4.36922734
+        unit: '1'
+        rel_tol: 1.0e-05
+      air_volume:
+        value: 0.121565051
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9116-V2
+  title: Same with a wall of 1.5 mm, lifting 300 N
+  kind: hand_calculation
+  source: With the air inside the wall the force falls to 300 N at a contraction of 0.284410; the largest one is 0.379891.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    wall_thickness: 1.5 mm
+    load: 0.3 kN
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 0.3
+        unit: kN
+        rel_tol: 1.0e-05
+      contraction_result:
+        value: 0.284409653
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_contraction:
+        value: 0.379890504
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_at_full_length:
+        value: 1.33749793
+        unit: kN
+        rel_tol: 1.0e-05
+- id: F-9116-B1
+  title: Lock angle of a thin wall
+  kind: boundary
+  source: With a thin wall the force ends where the threads stand at 54.7356°, cos²θ = 1/3.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    load: 0 kN
+  expect:
+    results:
+      force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      braid_angle_result:
+        value: 54.7356103
+        unit: deg
+        rel_tol: 1.0e-06
+      contraction_result:
+        value: 0.362964461
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9116-R1
+  title: Load too heavy
+  kind: reject
+  source: The muscle pulls less than 5 kN.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    load: 5 kN
+  expect_error: out_of_scope
+- id: F-9116-R2
+  title: Shortened by half
+  kind: reject
+  source: The braid locks before.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    contraction: 0.5
+  expect_error: out_of_scope
+- id: F-9116-R3
+  title: Force and contraction
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    pressure: 6 bar
+    diameter: 20 mm
+    length: 200 mm
+    braid_angle: 25 deg
+    contraction: 0.1
+    load: 0.1 kN
+  expect_error: invalid_value
