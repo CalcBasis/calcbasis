@@ -1,0 +1,182 @@
+calculation: mechanical/M-4003
+cases:
+- id: M-4003-V1
+  title: Standard spur gear, m = 2 mm, z = 20
+  kind: hand_calculation
+  source: d = 40, d_a = 44, d_f = 40 − 2.5·2 = 35, d_b = 40·cos 20° = 37.587705 mm, h = 2.25·2 = 4.5 mm. At the
+    tip cos α_a = d_b/44, α_a = 31.32126°, s_a = 44·(π/40 + inv 20° − inv α_a) = 1.389760 mm. x_min = 1 − 10·sin²20°
+    = -0.169778.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+  expect:
+    no_warnings: true
+    results:
+      reference_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 44.0
+        unit: mm
+        rel_tol: 1.0e-06
+      root_diameter:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 37.5877048
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_depth:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_thickness:
+        value: 3.14159265
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_thickness:
+        value: 1.38975997
+        unit: mm
+        rel_tol: 1.0e-06
+      least_profile_shift:
+        value: -0.169777784
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_pitch:
+        value: 6.28318531
+        unit: mm
+        rel_tol: 1.0e-06
+      virtual_teeth:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4003-X1
+  title: Helical gear with profile shift, tip cut by a rolling rack
+  kind: cross_check
+  source: 'm_n = 3 mm, z = 25, β = 15°, x = 0.4: d = 75/cos 15° = 77.645714 mm, d_a = d + 2·3·1.4, d_f = d − 2·3·0.85.
+    A straight-sided rack rolled numerically on the gear leaves a tooth that covers 2.505891° at d_a, so s_an =
+    1.803807 mm.'
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 25
+    helix_angle:
+      value: 15
+      unit: deg
+    profile_shift: 0.4
+  expect:
+    no_warnings: true
+    results:
+      reference_diameter:
+        value: 77.6457135
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 86.0457135
+        unit: mm
+        rel_tol: 1.0e-06
+      root_diameter:
+        value: 72.5457135
+        unit: mm
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 72.6586257
+        unit: mm
+        rel_tol: 1.0e-06
+      transverse_pressure_angle:
+        value: 20.6468965
+        unit: deg
+        rel_tol: 1.0e-06
+      base_helix_angle:
+        value: 14.0760954
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_thickness:
+        value: 1.80380708
+        unit: mm
+        rel_tol: 2.0e-06
+      virtual_teeth:
+        value: 27.509103
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4003-P1
+  title: Tip thickness 0.2·m_n from the standard
+  kind: published
+  source: 'IS 3756:2002, table 1: a gear with 12 virtual teeth has a tip thickness of 0.2·m_n at x = 0.602 with
+    a full addendum.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 12
+    profile_shift: 0.602
+  expect:
+    results:
+      tip_thickness:
+        value: 0.2
+        unit: mm
+        rel_tol: 0.003
+- id: M-4003-B1
+  title: Just at the undercut limit
+  kind: boundary
+  source: 'z = 14: x_min = 1 − 7·sin²20° = 0.181155551. At this shift there is no warning.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 14
+    profile_shift: 0.181155550916
+  expect:
+    no_warnings: true
+    results:
+      least_profile_shift:
+        value: 0.181155551
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4003-B2
+  title: Undercut
+  kind: boundary
+  source: The same gear without profile shift is undercut.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 14
+  expect:
+    warnings:
+    - undercut
+    results:
+      least_profile_shift:
+        value: 0.181155551
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4003-R1
+  title: Pointed tooth
+  kind: reject
+  source: 'z = 10 with x = 0.9: the flanks meet below the tip circle.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 10
+    profile_shift: 0.9
+  expect_error: invalid_value
+- id: M-4003-R2
+  title: Fraction of a tooth
+  kind: reject
+  source: The number of teeth has to be whole.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20.5
+  expect_error: invalid_value

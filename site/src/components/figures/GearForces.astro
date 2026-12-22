@@ -1,0 +1,28 @@
+---
+/** Forces of a mating gear on a tooth: seen along the axis and from above. Slots: Ft, Fr, Fa, Fn (forces), beta (helix angle), T (torque), d (working diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 10, z = 16, g = gear(z, m), cx = 112, cy = 154, B = Math.PI / 9;
+const x0 = 270, x1 = 390, top = cy - g.ra, bot = cy + g.ra, px = 330;
+const lines = [-3, -2, -1, 0, 1, 2, 3].map((i) => cy + i * 26);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Forces on a gear: tangential and radial force seen along the axis, tangential and axial force seen from above.">
+  <Defs />
+  <clipPath id="gear-face"><rect x={x0} y={top} width={x1 - x0} height={bot - top} /></clipPath>
+  <path d={outline(cx, cy, z, m, 0, -Math.PI / 2 - Math.PI / (2 * z))} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx={cx} cy={cy} r="15" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <rect x={x0} y={top} width={x1 - x0} height={bot - top} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g clip-path="url(#gear-face)" stroke="#9aa7ac" stroke-width="2">{lines.map((y) => <line x1={px - 80} y1={y - 80 * Math.tan(B)} x2={px + 80} y2={y + 80 * Math.tan(B)} />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={g.r} stroke-dasharray="12 4 2 4" /><line x1={x0 - 18} y1={cy} x2={x1 + 30} y2={cy} stroke-dasharray="12 4 2 4" />
+    <path d={`M${px - 52} ${cy} A52 52 0 0 1 ${px - 52 * Math.cos(B)} ${cy - 52 * Math.sin(B)}`} /></g>
+  <g stroke="#b93a0a" stroke-width="2.6" fill="none"><line x1={cx} y1={cy - g.r} x2={cx + 78} y2={cy - g.r} marker-end="url(#af)" /><line x1={cx} y1={cy - g.r} x2={cx} y2={cy - g.r + 42} marker-end="url(#af)" />
+    <line x1={px} y1={cy} x2={px} y2={cy - 74} marker-end="url(#af)" /><line x1={px} y1={cy} x2={px + 74 * Math.tan(B)} y2={cy} marker-end="url(#af)" />
+    <path d={`M${cx - 30} ${cy + 34} A46 46 0 0 0 ${cx + 38} ${cy + 26}`} marker-end="url(#af)" /></g>
+  <line x1={px} y1={cy} x2={px + 74 * Math.tan(B)} y2={cy - 74} stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#af)" />
+  <circle cx={cx} cy={cy - g.r} r="3.5" fill="#14232b" /><circle cx={px} cy={cy} r="3.5" fill="#14232b" />
+  <g class="sym halo"><Sym s={l.beta} x={px - 56} y={cy - 6} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.Ft} x={cx + 84} y={cy - g.r + 2} /><Sym s={l.Fr} x={cx + 8} y={cy - g.r + 38} /><Sym s={l.Ft} x={px - 8} y={cy - 56} anchor="end" /><Sym s={l.Fa} x={px + 32} y={cy + 6} /><Sym s={l.Fn} x={px + 32} y={cy - 66} /><Sym s={l.T} x={cx + 4} y={cy + 66} anchor="middle" /></g>
+</svg>

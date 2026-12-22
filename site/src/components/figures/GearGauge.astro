@@ -1,0 +1,38 @@
+---
+/** Measuring a gear. Slots: W, k, dM (span over k teeth between two flat jaws) or M, D, dK (dimension over two pins, pin diameter, circle of the pin centres). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline, point } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const span = Boolean(l.W), up = -Math.PI / 2, A = Math.PI / 9, inv = Math.tan(A) - A;
+const z = span ? 18 : 12, m = span ? 17 : 15, g = gear(z, m), cx = 220, cy = span ? 236 : 134;
+const w = m * Math.cos(A) * (2.5 * Math.PI + z * inv), yc = cy - g.rb, xl = cx - w / 2, xr = cx + w / 2, tip = cy - g.ra;
+const pin = 1.728 * m, want = inv + pin / (z * m * Math.cos(A)) - Math.PI / (2 * z);
+let lo = 0, hi = 1.4; for (let i = 0; i < 50; i += 1) { const q = (lo + hi) / 2; if (Math.tan(q) - q < want) lo = q; else hi = q; }
+const rk = g.rb / Math.cos(lo);
+const reach = Math.asin(w / 2 / (g.ra + 9)), e0 = point(cx, cy, g.ra + 9, up - reach), e1 = point(cx, cy, g.ra + 9, up + reach);
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label={span ? "Two flat jaws of a micrometer touching the flanks of a gear over three teeth." : "Two pins in opposite tooth spaces of a gear, measured over the outside."}>
+  <Defs />
+  {span && <g>
+    <path d={`${outline(cx, cy, z, m, 0, up, -4, 4)} L${cx + 116} 290 L${cx - 116} 290 z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+    <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={Math.hypot(g.rb, w / 2)} stroke-dasharray="5 4" />
+      <line x1={xl} y1={yc} x2={xr} y2={yc} stroke-dasharray="12 4 2 4" />
+      <line x1={xl} y1="42" x2={xl} y2="12" /><line x1={xr} y1="42" x2={xr} y2="12" /><line x1={xl} y1="20" x2={xr} y2="20" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+    <g fill="#fff" stroke="#1f6f8b" stroke-width="2"><path d={`M${xl} 44 V${yc + 7} H${xl - 7} L${xl - 16} ${tip - 6} H${xl - 40} V44 z`} /><path d={`M${xr} 44 V${yc + 7} H${xr + 7} L${xr + 16} ${tip - 6} H${xr + 40} V44 z`} /></g>
+    <circle cx={xl} cy={yc} r="4" fill="#b93a0a" /><circle cx={xr} cy={yc} r="4" fill="#b93a0a" />
+  </g>}
+  {!span && <g>
+    <path d={outline(cx, cy, z, m, 0, up + Math.PI / z)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+    <circle cx={cx} cy={cy} r="16" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+    <g fill="#fff" stroke="#1f6f8b" stroke-width="2"><circle cx={cx} cy={cy - rk} r={pin / 2} /><circle cx={cx} cy={cy + rk} r={pin / 2} /></g>
+    <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={rk} stroke-dasharray="12 4 2 4" />
+      <line x1={cx} y1={cy - rk - pin / 2} x2="386" y2={cy - rk - pin / 2} /><line x1={cx} y1={cy + rk + pin / 2} x2="386" y2={cy + rk + pin / 2} /><line x1="380" y1={cy - rk - pin / 2} x2="380" y2={cy + rk + pin / 2} marker-start="url(#ah)" marker-end="url(#ah)" />
+      <line x1={cx} y1={cy - rk} x2="64" y2={cy - rk} /><line x1={cx} y1={cy + rk} x2="64" y2={cy + rk} /><line x1="70" y1={cy - rk} x2="70" y2={cy + rk} marker-start="url(#ah)" marker-end="url(#ah)" />
+      <path d={`M${cx - pin / 2 * 0.7} ${cy - rk - pin / 2 * 0.7} L172 12 L156 12`} marker-start="url(#ah)" /></g>
+  </g>}
+  <g class="sym halo"><Sym s={l.W} x={cx} y="14" anchor="middle" /><Sym s={l.k} x={cx} y={tip - 14} anchor="middle" /><Sym s={l.dM} x="386" y="258" />
+    <Sym s={l.M} x="386" y={cy + 5} /><Sym s={l.dK} x="64" y={cy + 5} anchor="end" /><Sym s={l.D} x="152" y="17" anchor="end" /></g>
+  {span && <path d={`M${e0[0]} ${e0[1]} A${g.ra + 9} ${g.ra + 9} 0 0 1 ${e1[0]} ${e1[1]}`} fill="none" stroke="#3a4a52" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)" />}
+</svg>

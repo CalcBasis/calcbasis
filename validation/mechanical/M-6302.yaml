@@ -1,0 +1,175 @@
+calculation: mechanical/M-6302
+cases:
+- id: M-6302-P1
+  title: Pitch diameters of the annex, 17 teeth
+  kind: published
+  source: 'ISO 606:1982 (IS 2403:1991), annex: 17 teeth of unit pitch have a pitch diameter of 5.4422. Here for
+    a pitch of 100 mm: 544.22 mm.'
+  inputs:
+    pitch:
+      value: 100
+      unit: mm
+    teeth: 17
+    roller_diameter:
+      value: 50
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 544.22
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-6302-P2
+  title: Pitch diameters of the annex, 76 teeth
+  kind: published
+  source: 'ISO 606:1982 (IS 2403:1991), annex: 24.1985 for 76 teeth and unit pitch. Here for a pitch of 10 mm.'
+  inputs:
+    pitch:
+      value: 10
+      unit: mm
+    teeth: 76
+    roller_diameter:
+      value: 5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 241.985
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-6302-V1
+  title: Six teeth
+  kind: hand_calculation
+  source: sin 30° = 0.5, so d = 2·p = 40 mm. d_f = 28, d_a,max = 40 + 25 − 12 = 53, d_a,min = 40 + 20·(1 − 1.6/6)
+    − 12 = 42.6667, M_R = 52 mm. r_i,min = 6.06, r_i,max = 6.06 + 0.069·∛12 = 6.217972, flank radius 0.12·12·8 =
+    11.52 mm for the minimum form and 0.008·12·216 = 20.736 mm for the maximum form. Angles 125° and 105°.
+  inputs:
+    pitch:
+      value: 20
+      unit: mm
+    teeth: 6
+    roller_diameter:
+      value: 12
+      unit: mm
+  expect:
+    warnings:
+    - teeth_outside_table
+    results:
+      pitch_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      root_diameter:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_max:
+        value: 53.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_min:
+        value: 42.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      measurement_over_pins:
+        value: 52.0
+        unit: mm
+        rel_tol: 1.0e-06
+      seating_radius_min:
+        value: 6.06
+        unit: mm
+        rel_tol: 1.0e-06
+      seating_radius_max:
+        value: 6.21797057
+        unit: mm
+        rel_tol: 1.0e-06
+      flank_radius_minimum_form:
+        value: 11.52
+        unit: mm
+        rel_tol: 1.0e-06
+      flank_radius_maximum_form:
+        value: 20.736
+        unit: mm
+        rel_tol: 1.0e-06
+      seating_angle_max:
+        value: 125.0
+        unit: deg
+        rel_tol: 1.0e-06
+      seating_angle_min:
+        value: 105.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6302-V2
+  title: Odd number of teeth, pins from coordinates
+  kind: hand_calculation
+  source: 19 teeth, pitch 12.7 mm, roller 8.51 mm. Two pins nine gaps apart on the pitch circle of 77.15928 mm lie
+    |1 − e^(i·2π·9/19)|·d/2 = 76.89574 mm apart, so M_R = 85.40574 mm.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    teeth: 19
+    roller_diameter:
+      value: 8.51
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      measurement_over_pins:
+        value: 85.4057415
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 77.1592795
+        unit: mm
+        rel_tol: 1.0e-06
+      root_diameter:
+        value: 68.6492795
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_max:
+        value: 84.5242795
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6302-B1
+  title: Nine teeth, first row of the annex
+  kind: boundary
+  source: 'ISO 606:1982 (IS 2403:1991), annex: 2.9238 for 9 teeth and unit pitch. The limit of the table gives no
+    warning.'
+  inputs:
+    pitch:
+      value: 10
+      unit: mm
+    teeth: 9
+    roller_diameter:
+      value: 5
+      unit: mm
+    pin_diameter:
+      value: 6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 29.238
+        unit: mm
+        rel_tol: 1.0e-05
+      measurement_over_pins:
+        value: 34.7938524
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6302-R1
+  title: Roller larger than the pitch
+  kind: reject
+  source: Pitch and roller diameter are swapped.
+  inputs:
+    pitch:
+      value: 8.51
+      unit: mm
+    teeth: 19
+    roller_diameter:
+      value: 12.7
+      unit: mm
+  expect_error: invalid_value
