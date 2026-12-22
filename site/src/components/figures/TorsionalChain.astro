@@ -1,0 +1,16 @@
+---
+/** Three rotors in a row joined by thin shafts. Slots: J1, J2, J3 (inertias), k1, k2 (torsional stiffnesses). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="Three rotors in a row, joined by two thin elastic shafts, swinging against each other.">
+  <Defs />
+  <line x1="24" y1="108" x2="416" y2="108" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><rect x="92" y="101" width="112" height="14" /><rect x="232" y="101" width="112" height="14" /></g>
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5"><rect x="58" y="58" width="34" height="100" /><rect x="204" y="70" width="28" height="76" /><rect x="344" y="48" width="38" height="120" /></g>
+  <g stroke="#1f6f8b" stroke-width="1.5" fill="none"><path d="M96 113 L126 103 M126 113 L156 103 M156 113 L186 103" /><path d="M236 113 L266 103 M266 113 L296 103 M296 113 L326 103" /></g>
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><path d="M44 142 C30 128 30 88 44 74" marker-end="url(#af)" /><path d="M396 74 C410 88 410 128 396 142" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.J1} x={75} y={46} anchor="middle" /><Sym s={l.J2} x={218} y={58} anchor="middle" /><Sym s={l.J3} x={363} y={36} anchor="middle" /><Sym s={l.k1} x={148} y={90} anchor="middle" /><Sym s={l.k2} x={288} y={90} anchor="middle" /></g>
+</svg>
