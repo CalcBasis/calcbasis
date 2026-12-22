@@ -474,6 +474,91 @@ DEAERATOR = Source(
     note="Read for the vent of 0.5 to 2 kg per 1000 kg of capacity, the storage of 10 to 20 minutes and the "
     "example with 334 kg/h of steam.",
 )
+RETENTION = Source(
+    title="Fundamentals of separation of gases, liquids, and solids",
+    publisher="Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+    year=2018,
+    license_status="method_cited",
+    section="Table 5, typical retention times",
+    url="https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+    note="Read for the usual retention times by service. The table names no source of its own.",
+)
+VERTICAL_HEIGHTS = Source(
+    title="Fundamentals of separation of gases, liquids, and solids",
+    publisher="Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+    year=2018,
+    license_status="method_cited",
+    section="Separator sizing methods, equations 22 to 35 and example 1",
+    url="https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+    note="Read for the height rules that it attributes to the GPSA data book and to Svrcek and Monnery, and "
+    "for the example with 68.09 in, 7.4 ft and 6.6 ft. The data book and the article were not read.",
+)
+VERTICAL_CLEARANCES = Source(
+    title="Computer program enhances guidelines for gas-liquid separator designs",
+    publisher="Oil & Gas Journal",
+    license_status="method_cited",
+    section="Rules for vertical separators",
+    url="https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+    note="Read for the clearances above and below the feed nozzle and for the range of 3 to 5 for the height "
+    "over the diameter.",
+)
+RATIO_LINES = Source(
+    title="BioSTEAM 2.56.2, source code of the flash unit",
+    publisher="BioSTEAM Development Group",
+    year=2023,
+    license_status="method_cited",
+    section="Flash, horizontal and vertical vessel design",
+    url="https://pypi.org/project/biosteam/2.56.2/",
+    note="Read for the ratio of length to diameter as a function of the pressure and for the heights with and "
+    "without a mist eliminator. The code names Chemical Engineering Progress, October 1993, as its "
+    "source, which was not read.",
+)
+RATIO_BANDS = Source(
+    title="Vertical vapor-liquid separator",
+    publisher="SlideShare",
+    license_status="method_cited",
+    section="Length to diameter ratio by vessel pressure",
+    url="https://www.slideshare.net/slideshow/vertical-vapor-liquid-separator/230186692",
+    note="Read for 2.5 below 17 barg, 3 to 4 up to 35 barg and 4 to 6 above, which agrees with the ranges used here.",
+)
+INLET_DEVICES = Source(
+    title="NeqSim documentation: enhanced separator entrainment modeling",
+    publisher="Equinor",
+    license_status="method_cited",
+    section="Stage 3, inlet devices",
+    url="https://equinor.github.io/neqsim/process/equipment/separator-entrainment-modeling",
+    note="Read for the greatest momentum of each device. It refers to Bothamley, Gas/liquid separators: "
+    "quantifying separation performance (2013), whose table could not be read.",
+)
+PLATE_HEIGHT = Source(
+    title="Determining packing height with accuracy",
+    publisher="Chemical Engineering",
+    license_status="method_cited",
+    section="Equations 14 to 20, table 1 and example 1",
+    url="https://www.chemengonline.com/determining-packing-height-with-accuracy/",
+    note="Read for the relation of transfer units and ideal stages, table 1 and the example with a slope ratio "
+    "of 0.2 and a bed of 90 in.",
+)
+DROP_SIZE = Source(
+    title="Analysis of immiscible liquid-liquid mixing in stirred tanks by electrical resistance tomography (preprint)",
+    publisher="Maluta, Montante and Paglianti, University of Bologna",
+    year=2020,
+    license_status="method_cited",
+    section="Equation 9 and the test at 500 rpm",
+    url="https://cris.unibo.it/bitstream/11585/776754.2/2/11585-776754_maluta_preprint.pdf",
+    note="Read for the formula with 0.053, which it takes from Leng and Calabrese, the scatter of a factor of "
+    "2, and the 72 micrometres calculated and 47.6 micrometres measured.",
+)
+AGITATOR_CODE = Source(
+    title="IS 9522: Code of practice for agitator equipment",
+    publisher="Bureau of Indian Standards; copy at Public.Resource.Org",
+    year=1980,
+    license_status="method_cited",
+    section="Clauses 8.2 and 10.2",
+    url="https://law.resource.org/pub/in/bis/S08/is.9522.1980.pdf",
+    note="Read for the losses of gland and drive, the starting torque of 2.5 times the rated one and the "
+    "jammed impeller at 75 per cent of the blade.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",

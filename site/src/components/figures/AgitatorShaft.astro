@@ -1,0 +1,21 @@
+---
+/** An agitator with motor, gearbox and shaft whose blade is jammed. Slots: P (motor), T (torque), d (shaft), l (overhang), D (impeller), F (force on the blade). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 360" role="img" aria-label="Side view of an agitator: a motor on a gearbox turns a long shaft with an impeller below, and a force holds one blade.">
+  <Defs />
+  <rect x="172" y="14" width="56" height="48" rx="4" fill="#dfe5e8" stroke="#14232b" stroke-width="2" /><rect x="162" y="62" width="76" height="34" fill="#c9d3d8" stroke="#14232b" stroke-width="2" />
+  <path d="M120 120 H188 M212 120 H280" stroke="#14232b" stroke-width="2.5" fill="none" /><rect x="182" y="104" width="10" height="24" fill="#8a9ca5" /><rect x="208" y="104" width="10" height="24" fill="#8a9ca5" />
+  <rect x="194" y="96" width="12" height="206" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="110" y="282" width="180" height="16" fill="#dfe5e8" stroke="#14232b" stroke-width="2" /><rect x="188" y="276" width="24" height="28" fill="#c9d3d8" stroke="#14232b" stroke-width="2" />
+  <line x1="318" y1="326" x2="272" y2="299" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M168 150 A34 10 0 1 0 230 146" stroke="#b93a0a" stroke-width="2" fill="none" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.l && <><line x1="218" y1="116" x2="356" y2="116" /><line x1="290" y1="290" x2="356" y2="290" /><line x1="348" y1="118" x2="348" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <><line x1="110" y1="298" x2="110" y2="342" /><line x1="290" y1="298" x2="290" y2="342" /><line x1="112" y1="335" x2="288" y2="335" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="160" y1="220" x2="192" y2="220" marker-end="url(#ah)" /><line x1="240" y1="220" x2="208" y2="220" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.P} x={200} y={44} anchor="middle" /><Sym s={l.T} x={158} y={160} anchor="end" /><Sym s={l.d} x={152} y={225} anchor="end" /><Sym s={l.l} x={356} y={208} /><Sym s={l.D} x={200} y={354} anchor="middle" /><Sym s={l.F} x={326} y={334} /></g>
+</svg>

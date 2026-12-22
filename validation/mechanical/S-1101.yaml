@@ -1,0 +1,123 @@
+calculation: mechanical/S-1101
+cases:
+- id: S-1101-V1
+  title: 30 m³/h of medium oil
+  kind: hand_calculation
+  source: 0.5 m³/min for 1 to 2 minutes; half full doubles the vessel.
+  inputs:
+    service: medium_oil
+    liquid_flow: 30 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      least_time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+      greatest_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 0.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      greatest_volume:
+        value: 1.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 2.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-1101-V2
+  title: Existing vessel for water from light oil
+  kind: hand_calculation
+  source: 2 m³ at 1 m³/min give 2 minutes, less than the usual 3 to 5. 5 m³ in 40 per cent of the vessel need 12.5 m³.
+  inputs:
+    service: water_from_light_oil
+    liquid_flow: 60 m**3/h
+    filled_share: 0.4
+    liquid_volume: 2 m**3
+  expect:
+    warnings:
+    - short_time
+    results:
+      least_time:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+      greatest_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      actual_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 12.5
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-1101-P1
+  title: Foaming amine in the table
+  kind: published
+  source: 'Printed: 30 minutes for gas from strongly foaming amine.'
+  inputs:
+    service: foaming_amine
+    liquid_flow: 6 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      least_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      greatest_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      greatest_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-1101-P2
+  title: Water from cold heavy oil in the table
+  kind: published
+  source: 'Printed: 20 to 30 minutes above 60 °F.'
+  inputs:
+    service: water_from_heavy_oil_16_to_27C
+    liquid_flow: 6 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      least_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      greatest_time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-1101-B1
+  title: Volume just right
+  kind: boundary
+  source: 1 m³ at 1 m³/min stays for exactly the usual minute.
+  inputs:
+    service: light_oil
+    liquid_flow: 60 m**3/h
+    liquid_volume: 1 m**3
+  expect:
+    results:
+      actual_time:
+        value: 1.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-1101-R1
+  title: No flow
+  kind: reject
+  source: The time has no meaning.
+  inputs:
+    service: light_oil
+    liquid_flow: 0 m**3/h
+  expect_error: out_of_scope

@@ -192,6 +192,39 @@ PROCESS = {
             r"\rho_m = C\, \rho_p + (1 - C)\, \rho",
         ],
     },
+    "mechanical/S-1101": {
+        "group": "separation-basics",
+        "slug": "s-1101-liquid-retention-time",
+        "featured_case": "S-1101-V1",
+        "guidance": (
+            "Use this for a first volume when no tests are at hand. Take the upper end for foam, cold oil "
+            "or a feed that changes, then go on with mechanical/S-1103 for the size of the vessel."
+        ),
+        "formulas_latex": [
+            r"t_1,\ t_2 = 1 \ldots 60\ \mathrm{min} \quad \text{(by service)}",
+            r"V_1 = Q_l t_1, \quad V_2 = Q_l t_2",
+            r"V = \frac{V_2}{x_f}",
+            r"t_a = \frac{V_a}{Q_l}",
+        ],
+    },
+    "mechanical/S-1102": {
+        "group": "separation-basics",
+        "slug": "s-1102-liquid-level-settings",
+        "featured_case": "S-1102-V1",
+        "guidance": (
+            "Use this to place the level switches and alarms of a separator, drum or column sump. Compare "
+            "the times with the rule of your plant for the action of an operator."
+        ),
+        "formulas_latex": [
+            r"V(h) = \frac{\pi D^2 h}{4} \ \text{(vertical)}, \quad S(h)\, L \ \text{(horizontal)}",
+            r"h_2 = \max\left( h_1 + s_g,\ h[V(h_1) + Q_l t_r] \right)",
+            r"h_3 = \max\left( h_2 + s_g,\ h[V(h_2) + Q_l t_c] \right)",
+            r"h_4 = \max\left( h_3 + s_g,\ h[V(h_3) + Q_l t_r] \right)",
+            r"h_n = \frac{h_2 + h_3}{2}, \quad V_n = V(h_n)",
+            r"\begin{gathered} t_2 = \frac{V(h_2) - V(h_1)}{Q_l}, \quad t_3 = \frac{V(h_3) - V(h_2)}{Q_l} \\ t_4 = \frac{V(h_4) - V(h_3)}{Q_l} \end{gathered}",
+            r"x_h = \frac{h_4}{D}",
+        ],
+    },
     "mechanical/S-1103": {
         "group": "gas-liquid-separators",
         "slug": "s-1103-residence-time-vessel",
@@ -206,6 +239,22 @@ PROCESS = {
             r"D = \left( \frac{4\, V_s}{\pi\, \lambda} \right)^{1/3} \ \text{or} \ D = D_g",
             r"L = \frac{4\, V_s}{\pi D^2}, \quad x_L = \frac{L}{D}",
             r"h_1 = \frac{4\, Q_l \cdot 1\ \mathrm{min}}{\pi D^2}",
+        ],
+    },
+    "mechanical/S-1104": {
+        "group": "separation-basics",
+        "slug": "s-1104-length-diameter-ratio",
+        "featured_case": "S-1104-V1",
+        "guidance": (
+            "Use this for the first sketch of a drum or separator when only volume and pressure are "
+            "known. For the ratio that saves the most steel use mechanical/S-1105."
+        ),
+        "formulas_latex": [
+            r"x_u = 1.5 + 1.5\, \frac{p}{250\ \mathrm{psi}}, \quad 1.5 \ldots 3 \quad (p \le 250\ \mathrm{psi})",
+            r"x_u = 2 + \frac{p}{250\ \mathrm{psi}}, \quad 3 \ldots 4 \quad (p \le 500\ \mathrm{psi})",
+            r"x_u = 5, \quad 4 \ldots 6 \quad (p > 500\ \mathrm{psi})",
+            r"V = \frac{\pi D^2 L}{4} + \frac{\pi D^3}{12}, \quad x = \frac{L}{D}",
+            r"D = \left[ \frac{4 V}{\pi (x + 1/3)} \right]^{1/3}, \quad D_1 = D(x_1), \quad D_2 = D(x_2)",
         ],
     },
     "mechanical/S-1105": {
@@ -260,6 +309,21 @@ PROCESS = {
             r"v = \frac{4 (Q_g + Q_l)}{\pi\, d_n^2}, \quad J = \rho_m\, v^2, \quad x_v = \frac{v}{v_{max}}",
         ],
     },
+    "mechanical/S-1202": {
+        "group": "gas-liquid-separators",
+        "slug": "s-1202-separator-inlet-device",
+        "featured_case": "S-1202-V1",
+        "guidance": (
+            "Use this once the nozzle is roughly known, or to see how far a better inlet device lets the "
+            "nozzle shrink. For your own limit and a check of the velocity use mechanical/S-1201."
+        ),
+        "formulas_latex": [
+            r"\rho_m = \frac{Q_g \rho_g + Q_l \rho_l}{Q_g + Q_l}",
+            r"v = \frac{4\, (Q_g + Q_l)}{\pi d_n^2}, \quad J = \rho_m v^2",
+            r"J_i = 1500,\ 3000,\ 5000,\ 8000\ \mathrm{Pa}",
+            r"x_i = \frac{J}{J_i}, \quad d_i = \sqrt{\frac{4\, (Q_g + Q_l)}{\pi \sqrt{J_i / \rho_m}}}",
+        ],
+    },
     "mechanical/S-1206": {
         "group": "liquid-liquid-separators",
         "slug": "s-1206-water-boot",
@@ -291,6 +355,25 @@ PROCESS = {
             r"A_{min} = \frac{Q_g}{x_A\, v_{max}}, \quad D_{min} = \sqrt{\frac{4\, A_{min}}{\pi}}",
             r"v = \frac{4\, Q_g}{\pi\, x_A D^2}, \quad K_a = v \sqrt{\frac{\rho_g}{\rho_l - \rho_g}}",
             r"x_v = \frac{v}{v_{max}}, \quad Q_{max} = \frac{\pi}{4}\, x_A D^2\, v_{max}",
+        ],
+    },
+    "mechanical/S-2002": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2002-vertical-separator-height",
+        "featured_case": "S-2002-V1",
+        "guidance": (
+            "Use this after mechanical/S-2001 has given the diameter. If the height comes out above five "
+            "diameters, take a wider vessel. If it is below three, a horizontal drum is often cheaper."
+        ),
+        "formulas_latex": [
+            r"d_n = \sqrt{\frac{4\, (Q_g + Q_l)}{\pi v_n}}, \quad v_n = \frac{60}{\sqrt{\rho_m}} \quad (\mathrm{ft/s},\ \mathrm{lb/ft^3})",
+            r"\begin{gathered} H_h = \max\left( \frac{4\, Q_l t_h}{\pi D^2},\ 12\ \mathrm{in} \right) \\ H_s = \max\left( \frac{4\, Q_l t_s}{\pi D^2},\ 6\ \mathrm{in}\ (\text{gpsa: } 12\ \mathrm{in}) \right) \end{gathered}",
+            r"H_i = 12\ \mathrm{in} + d_n \quad (\text{gpsa: } 2\, d_n)",
+            r"\begin{gathered} H_d = 36\ \mathrm{in} + \frac{d_n}{2}, \quad 24\ \mathrm{in} + \frac{d_n}{2} \ \text{if} \ s_p > 0 \\ (\text{gpsa: } \max(D,\ 24\ \mathrm{in})) \end{gathered}",
+            r"H_m = s_p + 12\ \mathrm{in} \quad (0 \ \text{if} \ s_p = 0)",
+            r"H = h_1 + H_h + H_s + H_i + H_d + H_m, \quad x_D = \frac{H}{D}",
+            r"h_n = h_1 + H_h, \quad h_h = h_n + H_s",
+            r"t_n = \frac{\pi D^2 H_h}{4\, Q_l}, \quad t_u = \frac{\pi D^2 H_s}{4\, Q_l}",
         ],
     },
     "mechanical/S-2101": {
@@ -731,6 +814,24 @@ PROCESS = {
             r"\Delta p = G_w\, H",
         ],
     },
+    "mechanical/S-4105": {
+        "group": "packed-columns",
+        "slug": "s-4105-hetp-plate-height",
+        "featured_case": "S-4105-V1",
+        "guidance": (
+            "Use this to turn data of the packing maker into the height of an ideal stage, or a measured "
+            "plate height into transfer units for other flows. For absorbers with a given purity use "
+            "mechanical/S-4107."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{m\, G}{L}",
+            r"n_1 = \frac{\ln \lambda}{\lambda - 1}, \quad n_1 = 1 \ \text{if} \ \lambda = 1",
+            r"H_{OG} = H_G + \lambda H_L \quad \text{or} \ H_O \ \text{or} \ \frac{H_P}{n_1}",
+            r"H_{OL} = \frac{H_{OG}}{\lambda}",
+            r"H_E = H_{OG}\, n_1",
+            r"N_{OG} = N\, n_1, \quad H_b = f_h\, N\, H_E",
+        ],
+    },
     "mechanical/S-4106": {
         "group": "packed-columns",
         "slug": "s-4106-packing-minimum-wetting",
@@ -884,6 +985,24 @@ PROCESS = {
             r"r_o = k_La\, (c_s - c_l), \quad W_o = r_o V, \quad e_o = \frac{W_o}{P_g}",
         ],
     },
+    "mechanical/S-5009": {
+        "group": "mixing-agitators",
+        "slug": "s-5009-liquid-dispersion-drop-size",
+        "featured_case": "S-5009-V1",
+        "guidance": (
+            "Use this for extraction, washing and suspension reactors to estimate the drops and their "
+            "surface. For another scale keep the drop size by keeping the power per volume, see "
+            "mechanical/S-5011."
+        ),
+        "formulas_latex": [
+            r"We = \frac{\rho_c N^2 D^3}{\sigma}",
+            r"d_{32} = 0.053\, D\, We^{-3/5}",
+            r"d_1 = \frac{d_{32}}{2}, \quad d_2 = 2\, d_{32}",
+            r"Re = \frac{\rho_c N D^2}{\mu_c}, \quad u_t = \pi N D",
+            r"a = \frac{6\, \varphi}{d_{32}}",
+            r"N_w = N \left( \frac{d_{32}}{d_w} \right)^{5/6}",
+        ],
+    },
     "mechanical/S-5010": {
         "group": "mixing-agitators",
         "slug": "s-5010-helical-ribbon-mixer",
@@ -951,6 +1070,26 @@ PROCESS = {
             r"w_b = \frac{T_k}{12}, \quad s_b = \frac{w_b}{6}",
             r"N_p = 1.62 \ \text{(pitched)}, \quad 3.60 \ \text{(flat)}, \quad 4.75 \ \text{(disc)}",
             r"V = \frac{\pi T_k^2 H}{4}",
+        ],
+    },
+    "mechanical/S-5014": {
+        "group": "mixing-agitators",
+        "slug": "s-5014-agitator-motor-shaft",
+        "featured_case": "S-5014-V1",
+        "guidance": (
+            "Use this when the impeller power is known and you order the drive. Take the next larger "
+            "standard motor and enter it as motor_power, because the torque of the motor and not that of "
+            "the liquid sets the shaft."
+        ),
+        "formulas_latex": [
+            r"P_v = P_k \ \text{or} \ \max(0.1\, P,\ 0.3\ \mathrm{kW})",
+            r"P_n = \frac{P + P_v}{0.8} \ \text{(gearbox)}, \quad 1.05\, P + P_v \ \text{(direct)}",
+            r"P_d = P_n - P - P_v, \quad P_m = f_s P_n",
+            r"T = \frac{P}{2 \pi N}, \quad T_m = \frac{P_g}{2 \pi N}, \quad P_g = P_m \ \text{if not given}",
+            r"T_s = 2.5\, T_m, \quad T_b = 1.5\, T_m \ \text{(light)}, \quad 2.5\, T_m \ \text{(heavy)}",
+            r"d_s = \left( \frac{16\, T_s}{\pi \tau_s} \right)^{1/3}",
+            r"F_b = \frac{T_b}{0.75\, D / 2}, \quad M_b = F_b\, l",
+            r"d_b = \left( \frac{32 \sqrt{M_b^2 + T_b^2}}{\pi R_e} \right)^{1/3}, \quad d = \max(d_s,\, d_b)",
         ],
     },
     "mechanical/S-5101": {
