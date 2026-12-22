@@ -44,6 +44,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_a', qin: 'Q', loop: 'Q_a', F: 'F_d' },
     caption: 'The oil leaving the rod side joins the pump flow and enters the piston side. Only the volume of the rod has to be filled by the pump, so the rod area sets the speed and the force.',
   },
+  'mechanical/F-3006': {
+    figure: 'cylinder-section', title: 'Bore and rod for a load',
+    labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F' },
+    caption: 'Drawn while pushing: the pressure on the piston side carries the load and the back pressure on the ring around the rod. When pulling, the two pressures change sides and the ring has to be large enough.',
+  },
   'mechanical/F-3009': {
     figure: 'cylinder-section', title: 'Pressure and force while accelerating',
     labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F', v: 'v' },
@@ -53,6 +58,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'column-buckling', title: 'Extended cylinder with pivots at both ends',
     labels: { L: 'L', N: 'F' },
     caption: 'Drawn for pivots at both ends (k = 1), where the whole length between the pivots bows out. A rod end without a guide doubles the buckling length; clamping shortens it.',
+  },
+  'mechanical/F-4110': {
+    figure: 'cylinder-section', title: 'Pressure on both sides of the piston',
+    labels: { D: 'D', d: 'd', cap: 'p_1', rod: 'p_2' },
+    caption: 'When the oil cannot leave the rod side freely, the smaller ring area has to balance the full piston, so the pressure there rises above the pressure on the piston side. A load that pulls the rod out adds to it.',
   },
   'mechanical/F-9101': {
     figure: 'cylinder-section', title: 'Pressure and force on a pneumatic cylinder',

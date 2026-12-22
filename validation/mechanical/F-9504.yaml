@@ -1,0 +1,94 @@
+calculation: mechanical/F-9504
+cases:
+- id: F-9504-P1
+  title: 'Schmalz example: 564 cm³ to 400 mbar'
+  kind: published
+  source: 'Schmalz, calculation of evacuation times: 0.000564 m³, 1013 to 400 mbar, 6.95 m³/h. Printed: 0.35 s.'
+  inputs:
+    volume: 0.564 L
+    vacuum: 613 mbar
+    suction_rate: 6.95 m**3/h
+    atmospheric_pressure: 1013 mbar
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 0.3528
+        unit: s
+        rel_tol: 0.002
+      final_pressure:
+        value: 400.0
+        unit: mbar
+        rel_tol: 1.0e-06
+- id: F-9504-V1
+  title: Suction rate for 2 L in 0.5 s to 0.8 bar vacuum
+  kind: hand_calculation
+  source: S = 1.3 x 2 x ln(1.01325/0.21325)/0.5 s = 486.23736 L/min; free air 2 x 0.8/1.01325 = 1.579077 L.
+  inputs:
+    volume: 2 L
+    vacuum: 0.8 bar
+    evacuation_time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      required_suction_rate:
+        value: 486.237361
+        unit: L/min
+        rel_tol: 1.0e-06
+      free_air:
+        value: 1.57907723
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9504-V2
+  title: Ideal pump without the factor
+  kind: hand_calculation
+  source: t = 60 x ln(1.01325/0.41325)/50 = 1.076239 s.
+  inputs:
+    volume: 1 L
+    vacuum: 0.6 bar
+    suction_rate: 50 L/min
+    correction_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 1.07623863
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9504-B1
+  title: No vacuum
+  kind: boundary
+  source: Nothing has to be drawn off.
+  inputs:
+    volume: 1 L
+    vacuum: 0 bar
+    suction_rate: 50 L/min
+  expect:
+    results:
+      time:
+        value: 0.0
+        unit: s
+        abs_tol: 1.0e-09
+      free_air:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+- id: F-9504-R1
+  title: Vacuum of more than one atmosphere
+  kind: reject
+  source: The pressure cannot fall below zero.
+  inputs:
+    volume: 1 L
+    vacuum: 1.1 bar
+    suction_rate: 50 L/min
+  expect_error: out_of_scope
+- id: F-9504-R2
+  title: Rate and time together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    volume: 1 L
+    vacuum: 0.6 bar
+    suction_rate: 50 L/min
+    evacuation_time: 1 s
+  expect_error: invalid_value

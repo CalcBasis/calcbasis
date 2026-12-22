@@ -135,3 +135,95 @@ def test_effective_modulus_matches_the_compression_of_the_mixture():
         "effective_bulk_modulus"
     ]
     assert got == pytest.approx(-volume(p) / slope, rel=1e-2)
+
+
+EFF = {
+    "pump_volumetric_efficiency": 0.95,
+    "motor_volumetric_efficiency": 0.93,
+    "pump_hydromechanical_efficiency": 0.92,
+    "motor_hydromechanical_efficiency": 0.9,
+}
+
+
+def test_hydrostatic_drive_agrees_with_pump_and_motor_alone():
+    drive = _run(
+        "F-2301",
+        pump_displacement="45 cm**3/rev",
+        motor_displacement="80 cm**3/rev",
+        speed="1800 rpm",
+        pressure_difference="250 bar",
+        **EFF,
+    )
+    assert drive["output_power"] / drive["input_power"] == pytest.approx(drive["overall_efficiency"])
+    motor = _run(
+        "F-2203",
+        displacement="80 cm**3/rev",
+        speed=f"{drive['motor_speed']} rpm",
+        pressure_difference="250 bar",
+        actual_flow=f"{45 * 1.8 * 0.95} L/min",
+        output_torque=f"{drive['output_torque']} N*m",
+    )
+    assert motor["volumetric_efficiency"] == pytest.approx(0.93)
+    assert motor["hydromechanical_efficiency"] == pytest.approx(0.9)
+
+
+@pytest.mark.parametrize("direction", ["extend", "retract"])
+def test_chosen_bore_equal_to_the_smallest_needs_the_given_pressure(direction):
+    load = {"load": "90 kN", "working_pressure": "180 bar", "area_ratio": 1.6, "back_pressure": "8 bar"}
+    size = _run("F-3006", direction=direction, cylinder_efficiency=0.92, **load)
+    again = _run("F-3006", direction=direction, cylinder_efficiency=0.92, chosen_bore=f"{size['bore']} mm", **load)
+    assert again["pressure_with_chosen_bore"] == pytest.approx(180.0)
+    force = _run(
+        "F-3002",
+        bore_diameter=f"{size['bore']} mm",
+        rod_diameter=f"{size['rod']} mm",
+        working_pressure="180 bar",
+        back_pressure="8 bar",
+        cylinder_efficiency=0.92,
+    )
+    assert force["push_force" if direction == "extend" else "pull_force"] == pytest.approx(90.0)
+
+
+@pytest.mark.parametrize("held", ["piston_side", "rod_side"])
+def test_pilot_check_valve_opens_at_the_balance_of_forces(held):
+    got = _run("F-4109", load_pressure="90 bar", pilot_ratio=4, area_ratio=1.6, held_side=held, back_pressure="6 bar")
+    pilot, locked = got["pilot_pressure"], got["locked_pressure"]
+    # Pilot piston (4 seat areas) against the locked pressure on the seat, the back pressure on both, and the spring.
+    assert 4 * (pilot - 6.0) == pytest.approx(locked - 6.0 + 0.3)
+
+
+def test_oil_temperature_with_the_required_cooler_is_the_limit():
+    tank = {"heat": "5 kW", "tank_area": "2.5 m**2", "ambient_temperature": "30 degC"}
+    need = _run("F-7105", maximum_temperature="60 degC", **tank)["required_cooling"]
+    assert _run("F-7105", cooler_power=f"{need} kW", **tank)["steady_temperature"] == pytest.approx(60.0)
+
+
+def test_heater_time_and_power_are_inverse():
+    oil = {"oil_volume": "250 L", "start_temperature": "0 degC", "target_temperature": "30 degC", "heat_loss": "0.4 kW"}
+    power = _run("F-7207", heating_time="75 min", **oil)["required_power"]
+    assert _run("F-7207", heater_power=f"{power} kW", **oil)["warm_up_time"] == pytest.approx(75.0)
+
+
+@pytest.mark.parametrize("case", ["lift_horizontal_face", "move_horizontal_face", "vertical_face"])
+def test_suction_cup_of_the_required_size_has_the_required_safety(case):
+    grip = {
+        "load_case": case,
+        "mass": "35 kg",
+        "acceleration": "3 m/s**2",
+        "cup_count": 4,
+        "vacuum": "0.6 bar",
+        "friction_coefficient": 0.4,
+    }
+    d = _run("F-9503", safety_factor=2.5, **grip)["cup_diameter"]
+    assert _run("F-9502", cup_diameter=f"{d} mm", **grip)["safety_factor"] == pytest.approx(2.5)
+
+
+def test_precharge_correction_is_reversible():
+    cold = _run("F-6005", precharge_pressure="110 bar", known_temperature="55 degC", target_temperature="-10 degC")
+    back = _run(
+        "F-6005",
+        precharge_pressure=f"{cold['corrected_precharge']} bar",
+        known_temperature="-10 degC",
+        target_temperature="55 degC",
+    )
+    assert back["corrected_precharge"] == pytest.approx(110.0)
