@@ -1,0 +1,112 @@
+calculation: mechanical/F-3011
+cases:
+- id: F-3011-P1
+  title: Hydraulic elevator with 5000 kg
+  kind: published
+  source: 'Firgelli Automations, telescopic hydraulic elevator: 5000 kg on 134 mm need 34.8 bar, on 60 mm 173.5 bar, 5.0
+    times as much. The strokes are free values.'
+  inputs:
+    stages:
+    - &id002
+      diameter: 134 mm
+      stroke: 1000 mm
+    - &id001
+      diameter: 60 mm
+      stroke: 1000 mm
+    load_force: 49.03325 kN
+  expect:
+    no_warnings: true
+    results:
+      first_stage_pressure:
+        value: 34.8
+        unit: bar
+        rel_tol: 0.002
+      last_stage_pressure:
+        value: 173.5
+        unit: bar
+        rel_tol: 0.001
+      area_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 0.005
+- id: F-3011-V1
+  title: Tipper cylinder with three stages
+  kind: hand_calculation
+  source: Volume 28.132962 L; at 80 L/min 21.099722 s; at 180 bar the stages push 203.5752 and 90.4779 kN.
+  inputs:
+    stages:
+    - diameter: 120 mm
+      stroke: 1200 mm
+    - diameter: 100 mm
+      stroke: 1150 mm
+    - diameter: 80 mm
+      stroke: 1100 mm
+    pressure: 180 bar
+    flow: 80 L/min
+  expect:
+    no_warnings: true
+    results:
+      total_stroke:
+        value: 3450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 0.0281329622
+        unit: m**3
+        rel_tol: 1.0e-06
+      extension_time:
+        value: 21.0997217
+        unit: s
+        rel_tol: 1.0e-06
+      first_stage_force:
+        value: 203575.204
+        unit: N
+        rel_tol: 1.0e-06
+      last_stage_force:
+        value: 90477.8684
+        unit: N
+        rel_tol: 1.0e-06
+      first_stage_speed:
+        value: 0.11789255
+        unit: m/s
+        rel_tol: 1.0e-06
+      last_stage_speed:
+        value: 0.265258238
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3011-B1
+  title: The last stage cannot lift the load
+  kind: boundary
+  source: '120 kN at 180 bar: 120 and 100 mm lift it (203.6 and 141.4 kN), 80 mm (90.5 kN) does not; flagged.'
+  inputs:
+    stages:
+    - diameter: 120 mm
+      stroke: 1200 mm
+    - diameter: 100 mm
+      stroke: 1150 mm
+    - diameter: 80 mm
+      stroke: 1100 mm
+    pressure: 180 bar
+    load_force: 120 kN
+  expect:
+    warnings:
+    - load_not_lifted
+    results:
+      last_stage_pressure:
+        value: 23873241.5
+        unit: Pa
+        rel_tol: 1.0e-06
+      last_stage_force:
+        value: 90477.8684
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-3011-R1
+  title: Stages in the wrong order
+  kind: reject
+  source: The thickest stage comes first.
+  inputs:
+    stages:
+    - *id001
+    - *id002
+    load_force: 49 kN
+  expect_error: out_of_scope

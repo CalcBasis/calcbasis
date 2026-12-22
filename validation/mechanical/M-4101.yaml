@@ -1,0 +1,164 @@
+calculation: mechanical/M-4101
+cases:
+- id: M-4101-P1
+  title: 50 teeth, α = 14.5°
+  kind: published
+  source: 'IS 7504:1995, table 3: for m = 1 mm, z = 50 and α = 14.5° the span over k = 5 teeth is 13.9553 mm.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 50
+    pressure_angle:
+      value: 14.5
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 13.9553
+        unit: mm
+        rel_tol: 5.0e-06
+      teeth_spanned_result:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4101-P2
+  title: 100 teeth, α = 15°
+  kind: published
+  source: 'IS 7504:1995, table 4: for m = 1 mm, z = 100 and α = 15° the span over k = 9 teeth is 26.3877 mm.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 100
+    pressure_angle:
+      value: 15
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 26.3877
+        unit: mm
+        rel_tol: 5.0e-06
+      teeth_spanned_result:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4101-P3
+  title: 250 teeth, α = 14.5°
+  kind: published
+  source: 'IS 7504:1995, table 3: for m = 1 mm, z = 250 and α = 14.5° the span over k = 21 teeth is 63.6933 mm.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 250
+    pressure_angle:
+      value: 14.5
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 63.6933
+        unit: mm
+        rel_tol: 5.0e-06
+      teeth_spanned_result:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4101-X1
+  title: Helical gear, span from the arc on the base circle
+  kind: cross_check
+  source: 'm_n = 3 mm, z = 37, β = 20°, x = 0.3 over 6 teeth. The common normal of two involutes is as long as the
+    arc between their feet on the base circle: with the half tooth angle 2.770605° of a numerically cut tooth this
+    is 54.049314 mm in the transverse plane, times cos β_b = 51.181761 mm.'
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth: 37
+    helix_angle:
+      value: 20
+      unit: deg
+    profile_shift: 0.3
+    teeth_spanned: 6
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 51.1817611
+        unit: mm
+        rel_tol: 3.0e-06
+      contact_diameter:
+        value: 120.341045
+        unit: mm
+        rel_tol: 3.0e-06
+      least_face_width:
+        value: 16.4495009
+        unit: mm
+        rel_tol: 3.0e-06
+- id: M-4101-V1
+  title: Profile shift from a measured span
+  kind: hand_calculation
+  source: 'm = 2 mm, z = 25 over 3 teeth: W = 2·cos 20°·(2.5·π + 25·inv 20°) = 15.460934 mm. A span larger by 2·0.25·2·sin
+    20° = 0.342020 mm means x = 0.25, and the tooth is sin 20°/cos 20° = 0.363970 mm thicker.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 25
+    teeth_spanned: 3
+    measured_span:
+      value: 15.8029542907
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 15.4609341
+        unit: mm
+        rel_tol: 1.0e-06
+      shift_from_measurement:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deviation:
+        value: 0.342020143
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_deviation:
+        value: 0.363970234
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4101-B1
+  title: Too many teeth between the jaws
+  kind: boundary
+  source: 'm = 2 mm, z = 25 over 6 teeth: the jaws would touch outside the tip circle of 54 mm.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 25
+    teeth_spanned: 6
+  expect:
+    warnings:
+    - contact_off_flank
+    results:
+      span:
+        value: 33.1737228
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4101-R1
+  title: More teeth than the gear has
+  kind: reject
+  source: A span over 25 teeth of a gear with 25 teeth is impossible.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 25
+    teeth_spanned: 25
+  expect_error: invalid_value

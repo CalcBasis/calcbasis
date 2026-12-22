@@ -1,0 +1,134 @@
+calculation: mechanical/M-4012
+cases:
+- id: M-4012-V1
+  title: Spur gear, m = 4 mm, z = 18, at 75 mm
+  kind: hand_calculation
+  source: cos α_y = 72·cos 20°/75, α_y = 25.563857°; s_y = 75·(π/36 + inv 20° − inv α_y) = 5.249999 mm, e_y = π·75/18
+    − s_y = 7.839970 mm.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 18
+    diameter:
+      value: 75
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      thickness_transverse:
+        value: 5.2499991
+        unit: mm
+        rel_tol: 1.0e-06
+      space_transverse:
+        value: 7.83997029
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_normal:
+        value: 5.2499991
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle_at_diameter:
+        value: 25.5638566
+        unit: deg
+        rel_tol: 1.0e-06
+      chord_transverse:
+        value: 5.24571265
+        unit: mm
+        rel_tol: 1.0e-06
+      half_angle:
+        value: 4.01070388
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4012-X1
+  title: Helical gear with negative shift, cut numerically
+  kind: cross_check
+  source: 'm_n = 3 mm, z = 31, β = 18°, x = −0.25: a straight-sided rack rolled numerically on the gear leaves a
+    tooth of 2·2.283548° at 99 mm.'
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 31
+    helix_angle:
+      value: 18
+      unit: deg
+    profile_shift: -0.25
+    diameter:
+      value: 99
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      half_angle:
+        value: 2.28354841
+        unit: deg
+        rel_tol: 3.0e-06
+      thickness_transverse:
+        value: 3.94568841
+        unit: mm
+        rel_tol: 3.0e-06
+      thickness_normal:
+        value: 3.74810427
+        unit: mm
+        rel_tol: 3.0e-06
+      helix_angle_at_diameter:
+        value: 18.2088053
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4012-B1
+  title: On the reference circle, with a thickness reduction
+  kind: boundary
+  source: On the reference circle s = π·m/2 − 0.1 = 6.183185 mm and the space is 0.2 mm wider.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 18
+    diameter:
+      value: 72
+      unit: mm
+    thickness_reduction:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      thickness_transverse:
+        value: 6.18318531
+        unit: mm
+        rel_tol: 1.0e-06
+      space_transverse:
+        value: 6.38318531
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle_at_diameter:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4012-R1
+  title: Inside the base circle
+  kind: reject
+  source: The base circle is 67.658 mm.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 18
+    diameter:
+      value: 67
+      unit: mm
+  expect_error: invalid_value
+- id: M-4012-R2
+  title: Beyond the point of the tooth
+  kind: reject
+  source: At 90 mm the two flanks have crossed.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 18
+    diameter:
+      value: 90
+      unit: mm
+  expect_error: invalid_value

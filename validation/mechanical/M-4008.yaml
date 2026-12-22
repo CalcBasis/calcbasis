@@ -1,0 +1,114 @@
+calculation: mechanical/M-4008
+cases:
+- id: M-4008-V1
+  title: Least number of teeth of the standard rack
+  kind: hand_calculation
+  source: z_min = 2/sin²20° = 17.09726, so 18 teeth (17 with a trace of undercut); for z = 12, x_min = 1 − 6·sin²20°
+    = 0.298133.
+  inputs:
+    teeth: 12
+  expect:
+    warnings:
+    - undercut
+    results:
+      least_teeth:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_teeth_exact:
+        value: 17.0972643
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_profile_shift:
+        value: 0.298133329
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4008-P1
+  title: 12 teeth, tip thickness 0.2·m_n
+  kind: published
+  source: 'IS 3756:2002, table 1: x = 0.602 for z_v = 12 and s_an = 0.2·m_n, full addendum.'
+  inputs:
+    teeth: 12
+    min_tip_thickness: 0.2
+    profile_shift: 0.4
+  expect:
+    no_warnings: true
+    results:
+      largest_profile_shift:
+        value: 0.602
+        unit: '1'
+        rel_tol: 0.0015
+- id: M-4008-P2
+  title: 17 teeth, tip thickness 0.3·m_n
+  kind: published
+  source: 'IS 3756:2002, table 1: x = 0.687 for z_v = 17 and s_an = 0.3·m_n, full addendum.'
+  inputs:
+    teeth: 17
+    min_tip_thickness: 0.3
+    profile_shift: 0.4
+  expect:
+    no_warnings: true
+    results:
+      largest_profile_shift:
+        value: 0.687
+        unit: '1'
+        rel_tol: 0.0015
+- id: M-4008-P3
+  title: 24 teeth, tip thickness 0.4·m_n
+  kind: published
+  source: 'IS 3756:2002, table 1: x = 0.751 for z_v = 24 and s_an = 0.4·m_n, full addendum.'
+  inputs:
+    teeth: 24
+    min_tip_thickness: 0.4
+    profile_shift: 0.4
+  expect:
+    no_warnings: true
+    results:
+      largest_profile_shift:
+        value: 0.751
+        unit: '1'
+        rel_tol: 0.0015
+- id: M-4008-X1
+  title: Helical gear against a tooth cut numerically
+  kind: cross_check
+  source: 'z = 16, β = 20°: a rack rolled numerically on the gear leaves a tip of 0.25·m_n at x = 0.863547.'
+  inputs:
+    teeth: 16
+    helix_angle:
+      value: 20
+      unit: deg
+    min_tip_thickness: 0.25
+    profile_shift: 0.3
+  expect:
+    no_warnings: true
+    results:
+      largest_profile_shift:
+        value: 0.863547366
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_thickness:
+        value: 0.567339026
+        unit: '1'
+        rel_tol: 3.0e-06
+- id: M-4008-B1
+  title: No room between undercut and thin tip
+  kind: boundary
+  source: 'z = 7: x_min = 1 − 3.5·sin²20° = 0.59058 is above the shift that leaves 0.2·m_n at the tip.'
+  inputs:
+    teeth: 7
+    profile_shift: 0.45
+  expect:
+    warnings:
+    - no_room
+    results:
+      least_profile_shift:
+        value: 0.590577775
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4008-R1
+  title: No teeth
+  kind: reject
+  source: Zero teeth is outside the range.
+  inputs:
+    teeth: 0
+  expect_error: out_of_scope

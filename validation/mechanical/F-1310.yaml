@@ -1,0 +1,109 @@
+calculation: mechanical/F-1310
+cases:
+- id: F-1310-P1
+  title: Rule of seven, 50 gal at 5 gpm
+  kind: published
+  source: 'Power & Motion, the filter cart rule of seven: 50 gal at 5 gpm take 70 minutes for seven tank volumes.'
+  inputs:
+    tank_volume: 50 gal
+    filter_flow: 5 gpm
+    beta_ratio: 200
+    start_count: 10000 1/mL
+    filter_time: 70 min
+  expect:
+    no_warnings: true
+    results:
+      turnover_time:
+        value: 10.0
+        unit: min
+        rel_tol: 1.0e-06
+      seven_passes_time:
+        value: 70.0
+        unit: min
+        rel_tol: 1.0e-06
+      count_after_time:
+        value: 9.44362936
+        unit: 1/mL
+        rel_tol: 1.0e-06
+- id: F-1310-V1
+  title: 200 L from 20,000 to 640 particles
+  kind: hand_calculation
+  source: η = 1 - 1/100 = 0.99; τ = 200/(25 x 0.99) = 8.080808 min; τ·ln(20000/640) = 27.814298 min.
+  inputs:
+    tank_volume: 200 L
+    filter_flow: 25 L/min
+    beta_ratio: 100
+    start_count: 20000 1/mL
+    target_count: 640 1/mL
+  expect:
+    no_warnings: true
+    results:
+      cleaning_time:
+        value: 27.814298
+        unit: min
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 8.08080808
+        unit: min
+        rel_tol: 1.0e-06
+- id: F-1310-V2
+  title: With dirt coming in
+  kind: hand_calculation
+  source: Stepping dN/dt = R/V - Q·η·N/V through 60 minutes gives 52.9687 per mL; the balance lies at 2,000,000/(0.98 x
+    40,000) = 51.02041 per mL.
+  inputs:
+    tank_volume: 300 L
+    filter_flow: 40 L/min
+    beta_ratio: 50
+    start_count: 5000 1/mL
+    filter_time: 60 min
+    ingression_rate: 2000000 1/min
+  expect:
+    no_warnings: true
+    results:
+      count_after_time:
+        value: 52.9686683
+        unit: 1/mL
+        rel_tol: 1.0e-06
+      steady_count:
+        value: 51.0204082
+        unit: 1/mL
+        rel_tol: 1.0e-06
+- id: F-1310-B1
+  title: Already clean enough
+  kind: boundary
+  source: 'The wanted count lies above the start: no filtering is needed.'
+  inputs:
+    tank_volume: 200 L
+    filter_flow: 25 L/min
+    beta_ratio: 100
+    start_count: 500 1/mL
+    target_count: 640 1/mL
+  expect:
+    results:
+      cleaning_time:
+        value: 0.0
+        unit: min
+        abs_tol: 1.0e-09
+- id: F-1310-R1
+  title: Dirt comes in too fast
+  kind: reject
+  source: 2,000,000 particles a minute settle at 51 per mL; 40 per mL is never reached.
+  inputs:
+    tank_volume: 300 L
+    filter_flow: 40 L/min
+    beta_ratio: 50
+    start_count: 5000 1/mL
+    target_count: 40 1/mL
+    ingression_rate: 2000000 1/min
+  expect_error: out_of_scope
+- id: F-1310-R2
+  title: No target
+  kind: reject
+  source: Neither a wanted count nor a time.
+  inputs:
+    tank_volume: 300 L
+    filter_flow: 40 L/min
+    beta_ratio: 50
+    start_count: 5000 1/mL
+  expect_error: missing_input

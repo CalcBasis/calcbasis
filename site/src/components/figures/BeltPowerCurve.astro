@@ -1,0 +1,18 @@
+---
+/** Power of a belt over its speed. Slots: best (best speed), power (largest power), end (speed without power). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const pts = Array.from({ length: 61 }, (_, i) => { const u = i / 60; return `${(70 + 320 * u).toFixed(1)} ${(218 - 150 * u * (1 - u * u) * 1.5 * Math.sqrt(3)).toFixed(1)}`; });
+const best = 70 + 320 / Math.sqrt(3);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Power a belt can transmit over its speed: it rises to a maximum and falls to zero where the centrifugal force uses up the whole tension.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="218" x2="426" y2="218" marker-end="url(#ah)" /><line x1="70" y1="218" x2="70" y2="24" marker-end="url(#ah)" /><line x1="70" y1="68" x2={best} y2="68" stroke-dasharray="3 3" /><line x1={best} y1="68" x2={best} y2="218" stroke-dasharray="3 3" /></g>
+  <path d={`M${pts.join(' L')}`} fill="none" stroke="#14232b" stroke-width="2.5" />
+  <circle cx={best} cy="68" r="4.5" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.best} x={best} y="236" anchor="middle" /><Sym s={l.end} x="390" y="236" anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.power} x="62" y="73" anchor="end" /></g>
+  <g class="note"><text x="78" y="24">power</text><text x="350" y="256">belt speed</text></g>
+</svg>

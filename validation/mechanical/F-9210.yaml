@@ -1,0 +1,151 @@
+calculation: mechanical/F-9210
+cases:
+- id: F-9210-V1
+  title: 50 L tank to 5.5 bar from a 6 bar supply
+  kind: hand_calculation
+  source: Adding up V·dp/(C·p_1·ψ) from 1 to 6.5 bar absolute gives 23.442996 s; 50 x 5.5 = 275 L of free air.
+  inputs:
+    process: fill
+    tank_volume: 50 L
+    start_pressure: 0 bar
+    end_pressure: 5.5 bar
+    outside_pressure: 6 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 23.4429957
+        unit: s
+        rel_tol: 1.0e-06
+      time_without_heat:
+        value: 16.7449969
+        unit: s
+        rel_tol: 1.0e-06
+      free_air:
+        value: 275.0
+        unit: L
+        rel_tol: 1.0e-06
+      critical_tank_pressure:
+        value: 1.1
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-9210-V2
+  title: Emptying from 6 bar to 0.2 bar
+  kind: hand_calculation
+  source: Adding up V·dp/(C·p·ψ) from 7 to 1.2 bar absolute gives 46.698294 s.
+  inputs:
+    process: empty
+    tank_volume: 50 L
+    start_pressure: 6 bar
+    end_pressure: 0.2 bar
+    outside_pressure: 0 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 46.6982944
+        unit: s
+        rel_tol: 1.0e-06
+      free_air:
+        value: 290.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9210-V3
+  title: Choked all the way at 40 °C
+  kind: hand_calculation
+  source: 100/(5·√(313.15/293.15))·ln(9/5) = 11.3741373 s; 5 bar absolute is still above 1/0.4 = 2.5 bar.
+  inputs:
+    process: empty
+    tank_volume: 100 L
+    start_pressure: 8 bar
+    end_pressure: 4 bar
+    outside_pressure: 0 bar
+    sonic_conductance: 5 L/(s*bar)
+    critical_pressure_ratio: 0.4
+    air_temperature: 40 degC
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 11.3741373
+        unit: s
+        rel_tol: 1.0e-06
+      free_air:
+        value: 374.453137
+        unit: L
+        rel_tol: 1.0e-06
+      critical_tank_pressure:
+        value: 1.5
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-9210-B1
+  title: Filled up to the supply pressure
+  kind: boundary
+  source: 'The arcsine runs to 90°: 25·[(0.3·7 - 1)/7 + 0.7·π/2] s, a finite time.'
+  inputs:
+    process: fill
+    tank_volume: 50 L
+    start_pressure: 0 bar
+    end_pressure: 6 bar
+    outside_pressure: 6 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    atmospheric_pressure: 1 bar
+  expect:
+    results:
+      time:
+        value: 31.4175071
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9210-B2
+  title: Critical ratio of zero
+  kind: boundary
+  source: 'With b = 0 the flow is never choked: t = τ·∫dθ/sin θ = τ·ln[cot(½·arcsin 0.2)].'
+  inputs:
+    process: empty
+    tank_volume: 50 L
+    start_pressure: 4 bar
+    end_pressure: 0 bar
+    outside_pressure: 0 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0
+    atmospheric_pressure: 1 bar
+  expect:
+    results:
+      time:
+        value: 57.3107917
+        unit: s
+        rel_tol: 1.0e-05
+- id: F-9210-R1
+  title: More than the supply
+  kind: reject
+  source: A 6 bar supply cannot fill a tank to 7 bar.
+  inputs:
+    process: fill
+    tank_volume: 50 L
+    start_pressure: 0 bar
+    end_pressure: 7 bar
+    outside_pressure: 6 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect_error: out_of_scope
+- id: F-9210-R2
+  title: Filling to a lower pressure
+  kind: reject
+  source: The end lies below the start.
+  inputs:
+    process: fill
+    tank_volume: 50 L
+    start_pressure: 5 bar
+    end_pressure: 2 bar
+    outside_pressure: 6 bar
+    sonic_conductance: 2 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect_error: out_of_scope

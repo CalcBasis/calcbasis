@@ -90,37 +90,40 @@ def _add_symbol_latex(items: list[dict[str, Any]], table: dict[str, str]) -> Non
 
 
 class _GitDates:
-    """Last-modified time of files, from git. Returns None outside a git checkout."""
+    """Last-modified time of files, from git. Returns None outside a git checkout.
+
+    One pass over the status and the history covers every file, instead of two git calls per file.
+    """
 
     def __init__(self, root: Path | None) -> None:
-        self.root = root
         self.now = datetime.datetime.now(datetime.UTC).replace(microsecond=0).isoformat()
-        self.cache: dict[Path, str | None] = {}
+        self.stamps: dict[Path, str] = {}
+        if root is None:
+            return
+        top = self._git(root, "rev-parse", "--show-toplevel")
+        history = self._git(root, "log", "-z", "--format=%x01%cI", "--name-only")
+        status = self._git(root, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all")
+        if top is None or history is None or status is None:
+            return
+        base = Path(top.strip())
+        for commit in history.split("\x01")[1:]:
+            when, *names = (part.strip("\n") for part in commit.split("\0"))
+            stamp = datetime.datetime.fromisoformat(when).astimezone(datetime.UTC).isoformat()
+            for name in filter(None, names):
+                self.stamps.setdefault(base / name, stamp)
+        for entry in filter(None, status.split("\0")):
+            self.stamps[base / entry[3:]] = self.now
 
-    def _git(self, *args: str) -> str | None:
+    @staticmethod
+    def _git(root: Path, *args: str) -> str | None:
         try:
-            done = subprocess.run(
-                ["git", *args], cwd=self.root, capture_output=True, text=True, timeout=20, check=False
-            )
+            done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=60, check=False)
         except (OSError, subprocess.SubprocessError):
             return None
-        return done.stdout.strip() if done.returncode == 0 else None
+        return done.stdout if done.returncode == 0 else None
 
     def of(self, path: Path) -> str | None:
-        if self.root is None or not path.is_file():
-            return None
-        if path not in self.cache:
-            dirty = self._git("status", "--porcelain", "--", str(path))
-            if dirty is None:
-                self.cache[path] = None
-            elif dirty:
-                self.cache[path] = self.now
-            else:
-                stamp = self._git("log", "-1", "--format=%cI", "--", str(path))
-                self.cache[path] = (
-                    datetime.datetime.fromisoformat(stamp).astimezone(datetime.UTC).isoformat() if stamp else None
-                )
-        return self.cache[path]
+        return self.stamps.get(path.resolve()) if path.is_file() else None
 
     def latest(self, paths: list[Path]) -> str | None:
         stamps = [stamp for stamp in (self.of(path) for path in paths) if stamp]

@@ -1,0 +1,135 @@
+calculation: mechanical/F-2208
+cases:
+- id: F-2208-V1
+  title: In series
+  kind: hand_calculation
+  source: 2π x 150/100e-6 = 94.247780 bar and 2π x 90/80e-6 = 70.685835 bar add up; 600 and 750 rpm. Power in, Q·Δp, equals
+    the shaft power.
+  inputs:
+    flow: 60 L/min
+    displacement_1: 100 cm**3/rev
+    displacement_2: 80 cm**3/rev
+    torque_1: 150 N*m
+    torque_2: 90 N*m
+    connection: series
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: 16493361.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      middle_pressure:
+        value: 7068583.47
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_1:
+        value: 600.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_2:
+        value: 750.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      drop_1:
+        value: 9424777.96
+        unit: Pa
+        rel_tol: 1.0e-06
+      drop_2:
+        value: 7068583.47
+        unit: Pa
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 16493.3614
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2208-V2
+  title: Coupled side by side with losses
+  kind: hand_calculation
+  source: '2π x 240/(180e-6 x 0.9) + 5 bar = 98.084227 bar; 60 x 0.96/0.18 = 320.000000 rpm; the flow divides 100 : 80.'
+  inputs:
+    flow: 60 L/min
+    displacement_1: 100 cm**3/rev
+    displacement_2: 80 cm**3/rev
+    torque_1: 150 N*m
+    torque_2: 90 N*m
+    connection: parallel_coupled
+    return_pressure: 5 bar
+    mechanical_efficiency: 0.9
+    volumetric_efficiency: 0.96
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: 9808422.68
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_1:
+        value: 320.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_2:
+        value: 320.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      flow_1:
+        value: 33.3333333
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_2:
+        value: 26.6666667
+        unit: L/min
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 8042.47719
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2208-B1
+  title: Second motor without load
+  kind: boundary
+  source: In series an idle second motor takes no pressure.
+  inputs:
+    flow: 60 L/min
+    displacement_1: 100 cm**3/rev
+    displacement_2: 80 cm**3/rev
+    torque_1: 150 N*m
+    torque_2: 0 N*m
+    connection: series
+  expect:
+    results:
+      inlet_pressure:
+        value: 9424777.96
+        unit: Pa
+        rel_tol: 1.0e-06
+      middle_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      drop_2:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-2208-R1
+  title: Negative torque
+  kind: reject
+  source: A driving load is not covered.
+  inputs:
+    flow: 60 L/min
+    displacement_1: 100 cm**3/rev
+    displacement_2: 80 cm**3/rev
+    torque_1: 150 N*m
+    torque_2: -10 N*m
+    connection: series
+  expect_error: out_of_scope
+- id: F-2208-R2
+  title: Uncoupled motors
+  kind: reject
+  source: Motors side by side without a coupling are not one of the two connections.
+  inputs:
+    flow: 60 L/min
+    displacement_1: 100 cm**3/rev
+    displacement_2: 80 cm**3/rev
+    torque_1: 150 N*m
+    torque_2: 90 N*m
+    connection: parallel
+  expect_error: invalid_value

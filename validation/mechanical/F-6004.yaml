@@ -1,0 +1,128 @@
+calculation: mechanical/F-6004
+cases:
+- id: F-6004-P1
+  title: Energy storage
+  kind: published
+  source: 'HYDAC accumulator application guide: p_0 = 0.9·p_1; bladder accumulators stand a ratio of 4:1.'
+  inputs:
+    task: energy_storage
+    working_pressure: 100 bar
+    maximum_pressure: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      precharge:
+        value: 90.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 2.22222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      precharge_for_ratio:
+        value: 50.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6004-P2
+  title: Pulsation damping with a diaphragm
+  kind: published
+  source: 'HYDAC accumulator application guide: p_0 = 0.6 to 0.8 times the mean pressure; diaphragm accumulators stand 8:1.'
+  inputs:
+    task: pulsation_damping
+    working_pressure: 150 bar
+    maximum_pressure: 160 bar
+    accumulator_type: diaphragm
+  expect:
+    no_warnings: true
+    results:
+      lowest_precharge:
+        value: 90.0
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_precharge:
+        value: 120.0
+        unit: bar
+        rel_tol: 1.0e-06
+      precharge:
+        value: 120.0
+        unit: bar
+        rel_tol: 1.0e-06
+      precharge_for_ratio:
+        value: 20.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6004-V1
+  title: Checking a precharge for shocks
+  kind: hand_calculation
+  source: 110 bar lies between 0.6 x 160 = 96 and 0.9 x 160 = 144 bar; 330/110 = 3.
+  inputs:
+    task: shock_absorption
+    working_pressure: 160 bar
+    maximum_pressure: 330 bar
+    chosen_precharge: 110 bar
+  expect:
+    no_warnings: true
+    results:
+      precharge:
+        value: 110.0
+        unit: bar
+        rel_tol: 1.0e-06
+      lowest_precharge:
+        value: 96.0
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_precharge:
+        value: 144.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6004-B1
+  title: Bladder squeezed too far
+  kind: boundary
+  source: 300 bar over 45 bar is 6.67 to 1, more than 4 to 1; flagged.
+  inputs:
+    task: energy_storage
+    working_pressure: 50 bar
+    maximum_pressure: 300 bar
+  expect:
+    warnings:
+    - pressure_ratio_too_large
+    results:
+      pressure_ratio:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      precharge_for_ratio:
+        value: 75.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6004-B2
+  title: Piston type has no ratio limit
+  kind: boundary
+  source: The same pressures with a piston accumulator pass; the chosen 30 bar lies below the rule.
+  inputs:
+    task: energy_storage
+    working_pressure: 50 bar
+    maximum_pressure: 300 bar
+    accumulator_type: piston
+    chosen_precharge: 30 bar
+  expect:
+    warnings:
+    - precharge_outside_rule
+    results:
+      pressure_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6004-R1
+  title: Pressures swapped
+  kind: reject
+  source: The highest pressure is below the working pressure.
+  inputs:
+    task: energy_storage
+    working_pressure: 200 bar
+    maximum_pressure: 100 bar
+  expect_error: out_of_scope

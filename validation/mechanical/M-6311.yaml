@@ -1,0 +1,146 @@
+calculation: mechanical/M-6311
+cases:
+- id: M-6311-V1
+  title: Length and sag from the tension
+  kind: hand_calculation
+  source: 'q = 2 kg/m and H = 2·9.80665·1.5 = 29.41995 N give c = 1.5 m. For l = 2 m: f = 1.5·(cosh(2/3) − 1) =
+    0.3458634 m, s = 3·sinh(2/3) = 2.1514754 m, T = q·g·(c + f) = 36.20347 N.'
+  inputs:
+    span_length:
+      value: 2000
+      unit: mm
+    mass_per_length:
+      value: 2
+      unit: kg/m
+    horizontal_tension:
+      value: 29.41995
+      unit: N
+  expect:
+    warnings:
+    - deep_sag
+    results:
+      sag_result:
+        value: 345.86337
+        unit: mm
+        rel_tol: 1.0e-06
+      strand_length_result:
+        value: 2151.47538
+        unit: mm
+        rel_tol: 1.0e-06
+      end_tension:
+        value: 36.203472
+        unit: N
+        rel_tol: 1.0e-06
+      excess_length:
+        value: 151.475383
+        unit: mm
+        rel_tol: 1.0e-06
+      sag_ratio:
+        value: 17.2931685
+        unit: percent
+        rel_tol: 1.0e-06
+      end_angle:
+        value: 35.6465192
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6311-X1
+  title: Slack span with 2 % sag, arc length integrated
+  kind: cross_check
+  source: c = 5.0026644 m is found by bisection for a sag of 16 mm on 800 mm; the arc length integrated with Gauss
+    quadrature is 800.852697 mm. H = 2.6·9.80665·c = 127.55438 N. The parabola would give 8·f²/(3·l) = 0.8533 mm
+    of excess length.
+  inputs:
+    span_length:
+      value: 800
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    sag:
+      value: 16
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension_result:
+        value: 127.554385
+        unit: N
+        rel_tol: 1.0e-06
+      strand_length_result:
+        value: 800.852697
+        unit: mm
+        rel_tol: 1.0e-06
+      excess_length:
+        value: 0.85269714
+        unit: mm
+        rel_tol: 1.0e-05
+      end_tension:
+        value: 127.962341
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6311-V2
+  title: Sag from the length
+  kind: hand_calculation
+  source: The strand length of V1 has to return its sag and tension.
+  inputs:
+    span_length:
+      value: 2000
+      unit: mm
+    mass_per_length:
+      value: 2
+      unit: kg/m
+    strand_length:
+      value: 2151.47538303
+      unit: mm
+  expect:
+    warnings:
+    - deep_sag
+    results:
+      sag_result:
+        value: 345.86337
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_tension_result:
+        value: 29.41995
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6311-B1
+  title: Sag of a tenth of the span
+  kind: boundary
+  source: At f = l/10 no warning is given yet.
+  inputs:
+    span_length:
+      value: 1000
+      unit: mm
+    mass_per_length:
+      value: 1
+      unit: kg/m
+    sag:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      sag_ratio:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_tension_result:
+        value: 12.4183998
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6311-R1
+  title: Strand shorter than the span
+  kind: reject
+  source: A chain of 990 mm cannot hang between points 1000 mm apart.
+  inputs:
+    span_length:
+      value: 1000
+      unit: mm
+    mass_per_length:
+      value: 1
+      unit: kg/m
+    strand_length:
+      value: 990
+      unit: mm
+  expect_error: invalid_value

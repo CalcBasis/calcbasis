@@ -1,0 +1,154 @@
+calculation: mechanical/M-6004
+cases:
+- id: M-6004-V1
+  title: Best speed of 40 m/s
+  kind: hand_calculation
+  source: 'v_0 = √(1200/0.25) = 69.2820 m/s, v_opt = √(1200/0.75) = 40 m/s. With m = 5: P_opt = (1200 − 400)·0.8·40
+    = 25.6 kW. At 30 m/s: (1200 − 225)·0.8·30 = 23.4 kW.'
+  inputs:
+    allowable_tension:
+      value: 1200.0
+      unit: N
+    mass_per_length:
+      value: 0.25
+      unit: kg/m
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 307.379999236
+      unit: deg
+    belt_speed:
+      value: 30
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 40.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 25.6
+        unit: kW
+        rel_tol: 1.0e-06
+      limiting_speed:
+        value: 69.2820323
+        unit: m/s
+        rel_tol: 1.0e-06
+      power_at_speed:
+        value: 23.4
+        unit: kW
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 225.0
+        unit: N
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6004-X1
+  title: V-belt against a search over the speed
+  kind: cross_check
+  source: The power (T_zul − q·v²)·(1 − 1/m)·v, evaluated at 1.5 million speeds, has its maximum 15.035268 kW at
+    27.6725 m/s.
+  inputs:
+    allowable_tension:
+      value: 850.0
+      unit: N
+    mass_per_length:
+      value: 0.37
+      unit: kg/m
+    friction_coefficient: 0.35
+    wrap_angle:
+      value: 170
+      unit: deg
+    groove_angle:
+      value: 38
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      best_speed:
+        value: 27.67247
+        unit: m/s
+        rel_tol: 1.0e-05
+      largest_power:
+        value: 15.0352677
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-6004-V2
+  title: Faster than the best speed
+  kind: hand_calculation
+  source: 'At 50 m/s: (1200 − 625)·0.8·50 = 23 kW, less than at 40 m/s.'
+  inputs:
+    allowable_tension:
+      value: 1200.0
+      unit: N
+    mass_per_length:
+      value: 0.25
+      unit: kg/m
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 307.379999236
+      unit: deg
+    belt_speed:
+      value: 50
+      unit: m/s
+  expect:
+    warnings:
+    - above_best_speed
+    results:
+      power_at_speed:
+        value: 23.0
+        unit: kW
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 625.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6004-B1
+  title: Beyond the limiting speed
+  kind: boundary
+  source: 'At 70 m/s the centrifugal tension of 1225 N is above 1200 N: no power is left.'
+  inputs:
+    allowable_tension:
+      value: 1200.0
+      unit: N
+    mass_per_length:
+      value: 0.25
+      unit: kg/m
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 307.379999236
+      unit: deg
+    belt_speed:
+      value: 70
+      unit: m/s
+  expect:
+    warnings:
+    - above_best_speed
+    results:
+      power_at_speed:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      centrifugal_tension:
+        value: 1225.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6004-R1
+  title: Belt without mass
+  kind: reject
+  source: Without mass there is no best speed.
+  inputs:
+    allowable_tension:
+      value: 1200.0
+      unit: N
+    mass_per_length:
+      value: 0
+      unit: kg/m
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 180
+      unit: deg
+  expect_error: out_of_scope

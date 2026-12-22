@@ -1,0 +1,107 @@
+calculation: mechanical/F-2206
+cases:
+- id: F-2206-V1
+  title: 100 cm³ motor from 1500 rpm
+  kind: hand_calculation
+  source: T = 100e-6 x 160e5/(2π) = 254.647909 N·m; ω = 157.079633 rad/s; t = 2 x ω/T = 1.233701 s; 15.421257 turns; energy
+    24674.011 J, all of it into the oil.
+  inputs:
+    inertia: 2 kg*m**2
+    motor_speed: 1500 rpm
+    displacement: 100 cm**3/rev
+    brake_pressure: 160 bar
+  expect:
+    no_warnings: true
+    results:
+      motor_brake_torque:
+        value: 254.647909
+        unit: N*m
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 1.23370055
+        unit: s
+        rel_tol: 1.0e-06
+      motor_turns:
+        value: 15.4212569
+        unit: '1'
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 24674.011
+        unit: J
+        rel_tol: 1.0e-06
+      oil_heat:
+        value: 24674.011
+        unit: J
+        rel_tol: 1.0e-06
+      peak_heat_power:
+        value: 40000.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2206-V2
+  title: Driving load, friction and gearbox
+  kind: hand_calculation
+  source: 'T_b = 254.6479/0.9 + 20 - 60 = 242.942121 N·m; t = 1.293144 s; 16.164306 turns of the motor, over 25: 232.766008°
+    at the load.'
+  inputs:
+    inertia: 2 kg*m**2
+    motor_speed: 1500 rpm
+    displacement: 100 cm**3/rev
+    brake_pressure: 160 bar
+    motor_mechanical_efficiency: 0.9
+    friction_torque: 20 N*m
+    driving_torque: 60 N*m
+    gear_ratio: 25
+  expect:
+    no_warnings: true
+    results:
+      braking_torque:
+        value: 242.942121
+        unit: N*m
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 1.29314449
+        unit: s
+        rel_tol: 1.0e-06
+      load_angle:
+        value: 232.766008
+        unit: deg
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 121.471061
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: F-2206-B1
+  title: Friction alone
+  kind: boundary
+  source: 'With 0 bar at the brake valve only friction stops the load: 2 x 157.08/50 s.'
+  inputs:
+    inertia: 2 kg*m**2
+    motor_speed: 1500 rpm
+    displacement: 100 cm**3/rev
+    brake_pressure: 0 bar
+    friction_torque: 50 N*m
+  expect:
+    results:
+      motor_brake_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      stopping_time:
+        value: 6.28318531
+        unit: s
+        rel_tol: 1.0e-06
+      oil_heat:
+        value: 0.0
+        unit: kJ
+        abs_tol: 1.0e-09
+- id: F-2206-R1
+  title: Load drives harder than the brake
+  kind: reject
+  source: '300 N·m against 255 N·m: the load runs away.'
+  inputs:
+    inertia: 2 kg*m**2
+    motor_speed: 1500 rpm
+    displacement: 100 cm**3/rev
+    brake_pressure: 160 bar
+    driving_torque: 300 N*m
+  expect_error: out_of_scope
