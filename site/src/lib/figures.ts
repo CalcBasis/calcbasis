@@ -44,6 +44,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_a', qin: 'Q', loop: 'Q_a', F: 'F_d' },
     caption: 'The oil leaving the rod side joins the pump flow and enters the piston side. Only the volume of the rod has to be filled by the pump, so the rod area sets the speed and the force.',
   },
+  'mechanical/F-3009': {
+    figure: 'cylinder-section', title: 'Pressure and force while accelerating',
+    labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F', v: 'v' },
+    caption: 'Drawn while extending: the pressure on the piston has to carry the steady load, the back pressure on the ring around the rod, and the force that brings the mass up to speed. When retracting, the two sides change places.',
+  },
+  'mechanical/F-3202': {
+    figure: 'column-buckling', title: 'Extended cylinder with pivots at both ends',
+    labels: { L: 'L', N: 'F' },
+    caption: 'Drawn for pivots at both ends (k = 1), where the whole length between the pivots bows out. A rod end without a guide doubles the buckling length; clamping shortens it.',
+  },
   'mechanical/F-9101': {
     figure: 'cylinder-section', title: 'Pressure and force on a pneumatic cylinder',
     labels: { D: 'D', d: 'd', cap: 'p', F: 'F_1' },

@@ -1,0 +1,103 @@
+calculation: mechanical/F-1406
+cases:
+- id: F-1406-V1
+  title: 20 mm spool, 10 µm radial clearance, 200 bar
+  kind: hand_calculation
+  source: 'Centred: π x 0.02 x 1e-15 x 2e7/(12 x 0.035 x 0.01) = 2.991993e-07 m³/s = 0.01795196 L/min; half-way out
+    of centre the factor is 1 + 1.5 x 0.25 = 1.375.'
+  inputs:
+    diameter: 20 mm
+    radial_clearance: 0.01 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+    eccentricity_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      concentric_leakage:
+        value: 0.017951958
+        unit: L/min
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 1.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage:
+        value: 0.0246839423
+        unit: L/min
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.00822798076
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-1406-P1
+  title: 'Touching the bore: 2.5 times the centred leakage'
+  kind: published
+  source: 'NASA TN D-8345: the leakage of a fully eccentric plain piston is 2.5 times that of the concentric one.
+    Without an eccentricity the calculation takes this case.'
+  inputs:
+    diameter: 20 mm
+    radial_clearance: 0.01 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage:
+        value: 0.0448798951
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_leakage:
+        value: 0.0448798951
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1406-B1
+  title: Centred spool
+  kind: boundary
+  source: At ε = 0 the factor is 1.
+  inputs:
+    diameter: 20 mm
+    radial_clearance: 0.01 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+    eccentricity_ratio: 0
+  expect:
+    results:
+      leakage:
+        value: 0.017951958
+        unit: L/min
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1406-R1
+  title: Clearance as wide as a tenth of the diameter
+  kind: reject
+  source: The thin-gap formula does not hold.
+  inputs:
+    diameter: 20 mm
+    radial_clearance: 2 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+  expect_error: out_of_scope
+- id: F-1406-R2
+  title: Eccentricity above 1
+  kind: reject
+  source: The spool cannot move further than the clearance.
+  inputs:
+    diameter: 20 mm
+    radial_clearance: 0.01 mm
+    length: 10 mm
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+    eccentricity_ratio: 1.2
+  expect_error: out_of_scope

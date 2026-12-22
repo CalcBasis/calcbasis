@@ -2,6 +2,13 @@
 
 from . import (  # noqa: F401
     f1003_hydraulic_power,
+    f1203_compression_volume,
+    f1204_bulk_modulus_air,
+    f1205_bulk_modulus_container,
+    f1401_orifice_flow,
+    f1403_capillary_flow,
+    f1405_slot_leakage,
+    f1406_annular_leakage,
     f2001_pump_flow,
     f2002_pump_efficiency,
     f2003_pump_torque_power,
@@ -12,6 +19,12 @@ from . import (  # noqa: F401
     f3003_cylinder_speed,
     f3004_return_flow,
     f3005_regenerative_circuit,
+    f3009_acceleration_pressure,
+    f3202_rod_buckling,
+    f4002_valve_rated_point,
+    f6101_accumulator_usable_volume,
+    f6102_accumulator_size,
+    f7103_throttling_temperature_rise,
     f9101_pneumatic_cylinder_force,
     f9103_pneumatic_air_consumption,
 )

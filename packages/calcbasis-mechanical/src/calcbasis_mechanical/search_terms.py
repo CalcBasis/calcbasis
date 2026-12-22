@@ -218,6 +218,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/F-2001": ("pump flow rate", "pump gpm", "齿轮泵流量", "泵排量 转速 流量"),
     "mechanical/F-3002": ("how much force", "bore and pressure", "cylinder tons", "能推多少吨"),
     "mechanical/F-3003": ("how fast", "how fast will a cylinder extend", "gpm to speed"),
+    "mechanical/F-1204": ("air in the oil", "油里有空气", "油液含气"),
+    "mechanical/F-1401": ("size of a throttle hole", "阻尼孔选多大", "节流孔直径"),
+    "mechanical/F-1406": ("how much does a spool leak", "柱塞漏油", "阀芯泄漏"),
+    "mechanical/F-3202": ("will the cylinder rod buckle", "活塞杆会不会弯", "油缸行程太长", "油缸失稳"),
+    "mechanical/F-4002": ("valve flow at another pressure drop", "换向阀压降", "阀的额定流量换算"),
+    "mechanical/F-6102": ("what size accumulator", "蓄能器选多大", "蓄能器选多少升"),
+    "mechanical/F-7103": ("oil getting hot", "油温升多少", "溢流阀发热"),
     "mechanical/F-9101": ("what bore air cylinder", "air cylinder push force", "气缸能推多重"),
     "mechanical/F-9103": ("how much air does a cylinder use", "气缸用多少气", "空压机够不够"),
     # The question a person asks, for the calculation that answers it.
