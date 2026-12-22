@@ -1,0 +1,17 @@
+---
+/** Fluid coupling, upper half of the section. Slots: nP, nT, D, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const yc = 226, ty = 100, cx = 212;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Upper half of the section: the pump wheel on the left throws oil outwards into the turbine wheel on the right, where it flows back to the axis.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><path d="M24 210 H150 V174 H138 V100 A66 66 0 0 1 204 34 V44 A56 56 0 0 0 148 100 A56 56 0 0 0 204 156 V166 A66 66 0 0 1 164 153 V226 H24 Z" fill="#e6b8a5" /><path d="M416 210 H290 V174 H286 V100 A66 66 0 0 0 220 34 V44 A56 56 0 0 1 276 100 A56 56 0 0 1 220 156 V166 A66 66 0 0 0 260 153 V226 H416 Z" fill="#dfe8ec" /></g>
+  <g fill="#eef2f3" stroke="#5b6b73" stroke-width="1.4"><path d="M204 45 A55 55 0 0 0 204 155 V126 A27 27 0 0 1 204 74 Z" /><path d="M220 45 A55 55 0 0 1 220 155 V126 A27 27 0 0 0 220 74 Z" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><path d="M172 122 A44 44 0 0 1 194 62" marker-end="url(#af)" /><path d="M252 78 A44 44 0 0 1 230 138" marker-end="url(#af)" /><path d="M200 58 H226" marker-end="url(#af)" /><path d="M226 142 H200" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="12" y1={yc} x2="430" y2={yc} stroke-dasharray="12 4 2 4" /><path d="M212 44 H352" stroke-dasharray="2 4" /><line x1="344" y1={yc} x2="344" y2="44" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><path d="M52 200 a9 24 0 0 0 0 -30" marker-end="url(#af)" /><path d="M396 200 a9 24 0 0 0 0 -30" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.D} x="350" y="130" /></g><g class="sym load halo"><Sym s={l.nP} x="66" y="190" /><Sym s={l.nT} x="388" y="190" anchor="end" /><Sym s={l.M} x="90" y="160" anchor="middle" /></g>
+</svg>

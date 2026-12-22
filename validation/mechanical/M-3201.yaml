@@ -1,0 +1,397 @@
+calculation: mechanical/M-3201
+cases:
+- id: M-3201-V1
+  title: Deep groove ball bearing in its housing
+  kind: hand_calculation
+  source: Friction force at the bore; the housing is heated in small steps until its temperature stays.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    bore:
+      value: 50
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    bearing_kind: deep_groove_ball
+    cooling_area:
+      value: 0.12
+      unit: m**2
+    heat_transfer:
+      value: 20
+      unit: W/(m**2*K)
+    other_heat:
+      value: 20
+      unit: W
+    ambient_temperature:
+      value: 25
+      unit: degC
+    temperature_limit:
+      value: 80
+      unit: degC
+  expect:
+    warnings:
+    - guide_value
+    results:
+      friction_torque:
+        value: 0.1875
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_torque:
+        value: 0.1875
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 58.9048623
+        unit: W
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.0015
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 32.8770259
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bearing_temperature:
+        value: 57.8770259
+        unit: degC
+        rel_tol: 1.0e-06
+      allowed_power:
+        value: 112.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V2
+  title: Coefficient from the maker and rubbing seals
+  kind: hand_calculation
+  source: The torque of the seals is added.
+  inputs:
+    load:
+      value: 20
+      unit: kN
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+    friction_coefficient: 0.002
+    seal_torque:
+      value: 0.6
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      friction_torque:
+        value: 2.2
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_torque:
+        value: 1.6
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 345.575192
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V3
+  title: Guide value, self aligning ball
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: self_aligning_ball
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.3
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 31.4159265
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V4
+  title: Guide value, cylindrical roller
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: cylindrical_roller
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.0011
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.33
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 34.5575192
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V5
+  title: Guide value, thrust ball
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: thrust_ball
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.0013
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.39
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 40.8407045
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V6
+  title: Guide value, tapered roller
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: tapered_roller
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.0018
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.54
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 56.5486678
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V7
+  title: Guide value, spherical roller
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: spherical_roller
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.0018
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.54
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 56.5486678
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-V8
+  title: Guide value, needle roller
+  kind: hand_calculation
+  source: Coefficient read in NASA RP-1105, page 27.
+  inputs:
+    load:
+      value: 10
+      unit: kN
+    bore:
+      value: 60
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    bearing_kind: needle_roller
+  expect:
+    warnings:
+    - guide_value
+    results:
+      coefficient_used:
+        value: 0.0045
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 1.35
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 141.371669
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-B1
+  title: Heat equal to the allowed heat
+  kind: boundary
+  source: The limit is the steady temperature.
+  inputs:
+    load:
+      value: 20
+      unit: kN
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+    friction_coefficient: 0.002
+    cooling_area:
+      value: 0.2
+      unit: m**2
+    heat_transfer:
+      value: 25
+      unit: W/(m**2*K)
+    temperature_limit:
+      value: 70.2654824574
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      allowed_power:
+        value: 251.327412
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3201-W1
+  title: Too hot
+  kind: hand_calculation
+  source: A small housing in still air.
+  inputs:
+    load:
+      value: 20
+      unit: kN
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    friction_coefficient: 0.002
+    cooling_area:
+      value: 0.05
+      unit: m**2
+    heat_transfer:
+      value: 15
+      unit: W/(m**2*K)
+    temperature_limit:
+      value: 90
+      unit: degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      bearing_temperature:
+        value: 690.206433
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-3201-R1
+  title: Kind and coefficient given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    bore:
+      value: 50
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    bearing_kind: thrust_ball
+    friction_coefficient: 0.002
+  expect_error: conflicting_inputs
+- id: M-3201-R2
+  title: Neither kind nor coefficient
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    bore:
+      value: 50
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+  expect_error: missing_input
+- id: M-3201-R3
+  title: Area without heat transfer
+  kind: reject
+  source: The temperature needs both.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    bore:
+      value: 50
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    friction_coefficient: 0.002
+    cooling_area:
+      value: 0.1
+      unit: m**2
+  expect_error: missing_input

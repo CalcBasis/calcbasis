@@ -1,0 +1,297 @@
+calculation: mechanical/M-6206
+cases:
+- id: M-6206-V1
+  title: Gantry axis of 2 m
+  kind: hand_calculation
+  source: Both spans and the teeth as springs in linear equations.
+  inputs:
+    belt_stiffness:
+      value: 500
+      unit: kN
+    belt_length:
+      value: 4200
+      unit: mm
+    near_span:
+      value: 2000
+      unit: mm
+    carriage_mass:
+      value: 12
+      unit: kg
+    external_force:
+      value: 50
+      unit: N
+    acceleration:
+      value: 10
+      unit: m/s**2
+    pretension:
+      value: 400
+      unit: N
+    pulley_diameter:
+      value: 50.93
+      unit: mm
+    controller_frequency:
+      value: 10
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 477.272727
+        unit: N/mm
+        rel_tol: 1.0e-06
+      span_stiffness:
+        value: 477.272727
+        unit: N/mm
+        rel_tol: 1.0e-06
+      lowest_span_stiffness:
+        value: 476.190476
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 31.7404309
+        unit: Hz
+        rel_tol: 1.0e-06
+      force:
+        value: 170.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.356190476
+        unit: mm
+        rel_tol: 1.0e-06
+      tight_rise:
+        value: 89.047619
+        unit: N
+        rel_tol: 1.0e-06
+      pretension_needed:
+        value: 80.952381
+        unit: N
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 489.047619
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 808.095238
+        unit: N
+        rel_tol: 1.0e-06
+      torque:
+        value: 4.32905
+        unit: N*m
+        rel_tol: 1.0e-06
+      travel_per_turn:
+        value: 160.001314
+        unit: mm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 3.17404309
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6206-V2
+  title: With the give of the teeth
+  kind: hand_calculation
+  source: Both spans and the teeth as springs in linear equations.
+  inputs:
+    belt_stiffness:
+      value: 250
+      unit: kN
+    belt_length:
+      value: 1800
+      unit: mm
+    near_span:
+      value: 300
+      unit: mm
+    carriage_mass:
+      value: 3
+      unit: kg
+    external_force:
+      value: 80
+      unit: N
+    tooth_stiffness:
+      value: 400
+      unit: N/mm
+    teeth_in_mesh: 8
+    smallest_tension:
+      value: 20
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 761.904762
+        unit: N/mm
+        rel_tol: 1.0e-06
+      span_stiffness:
+        value: 1000.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      lowest_span_stiffness:
+        value: 555.555556
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 80.2065523
+        unit: Hz
+        rel_tol: 1.0e-06
+      force:
+        value: 80.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.105
+        unit: mm
+        rel_tol: 1.0e-06
+      tight_rise:
+        value: 66.6666667
+        unit: N
+        rel_tol: 1.0e-06
+      pretension_needed:
+        value: 33.3333333
+        unit: N
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 100.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6206-B1
+  title: Carriage in the middle of the loop
+  kind: boundary
+  source: 'Both spans alike: the softest place.'
+  inputs:
+    belt_stiffness:
+      value: 300
+      unit: kN
+    belt_length:
+      value: 2000
+      unit: mm
+    near_span:
+      value: 1000
+      unit: mm
+    carriage_mass:
+      value: 5
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 600.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      lowest_span_stiffness:
+        value: 600.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-6206-W1
+  title: Slack belt on a fast axis
+  kind: hand_calculation
+  source: Both spans and the teeth as springs in linear equations.
+  inputs:
+    belt_stiffness:
+      value: 100
+      unit: kN
+    belt_length:
+      value: 5000
+      unit: mm
+    near_span:
+      value: 3000
+      unit: mm
+    carriage_mass:
+      value: 20
+      unit: kg
+    acceleration:
+      value: 20
+      unit: m/s**2
+    pretension:
+      value: 100
+      unit: N
+    controller_frequency:
+      value: 10
+      unit: Hz
+  expect:
+    warnings:
+    - belt_slack
+    - may_oscillate
+    results:
+      stiffness:
+        value: 83.3333333
+        unit: N/mm
+        rel_tol: 1.0e-06
+      span_stiffness:
+        value: 83.3333333
+        unit: N/mm
+        rel_tol: 1.0e-06
+      lowest_span_stiffness:
+        value: 80.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 10.2734074
+        unit: Hz
+        rel_tol: 1.0e-06
+      force:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      tight_rise:
+        value: 160.0
+        unit: N
+        rel_tol: 1.0e-06
+      pretension_needed:
+        value: 240.0
+        unit: N
+        rel_tol: 1.0e-06
+      tight_tension:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 120.0
+        unit: N
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 1.02734074
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6206-R1
+  title: Span longer than the belt
+  kind: reject
+  source: The span is a part of the loop.
+  inputs:
+    belt_stiffness:
+      value: 100
+      unit: kN
+    belt_length:
+      value: 2000
+      unit: mm
+    near_span:
+      value: 2500
+      unit: mm
+    carriage_mass:
+      value: 5
+      unit: kg
+  expect_error: invalid_value
+- id: M-6206-R2
+  title: Teeth without their number
+  kind: reject
+  source: One tooth is not all teeth.
+  inputs:
+    belt_stiffness:
+      value: 100
+      unit: kN
+    belt_length:
+      value: 2000
+      unit: mm
+    near_span:
+      value: 500
+      unit: mm
+    carriage_mass:
+      value: 5
+      unit: kg
+    tooth_stiffness:
+      value: 400
+      unit: N/mm
+  expect_error: missing_input

@@ -1,0 +1,16 @@
+---
+/** Toothed belt axis with a carriage between two pulleys. Slots: F, L1, L2, m, d, Fup, k1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A carriage hangs on a toothed belt between two pulleys. The short stretch of belt before it and the long way round behind it act as two springs.">
+  <Defs />
+  <path d="M80 64 H360 M80 144 H360" stroke="#14232b" stroke-width="5" fill="none" /><path d="M80 64 A40 40 0 0 0 80 144 M360 64 A40 40 0 0 1 360 144" stroke="#14232b" stroke-width="5" fill="none" />
+  <path d="M82 64 H190" stroke="#b93a0a" stroke-width="5" fill="none" />
+  <g stroke="#14232b" stroke-width="1.5"><circle cx="80" cy="104" r="37" fill="#dfe8ec" /><circle cx="360" cy="104" r="37" fill="#dfe8ec" /><circle cx="80" cy="104" r="7" fill="#eef2f3" /><circle cx="360" cy="104" r="7" fill="#eef2f3" /><rect x="190" y="42" width="66" height="34" fill="#e6b8a5" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="256" y1="50" x2="312" y2="50" marker-end="url(#af)" /></g><path d="M56 122 A30 30 0 0 1 62 80" stroke="#3a4a52" stroke-width="2" fill="none" marker-start="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 104 V224 M190 76 V200" stroke-dasharray="2 4" /><line x1="80" y1="190" x2="190" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="323" y1="104" x2="397" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.L1} x="135" y="185" anchor="middle" /><Sym s={l.m} x="223" y="65" anchor="middle" /><Sym s={l.d} x="360" y="98" anchor="middle" /></g><g class="sym load halo"><Sym s={l.F} x="284" y="43" anchor="middle" /></g>
+</svg>

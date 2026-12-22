@@ -1,0 +1,16 @@
+---
+/** Labyrinth seal, upper half of the section. Slots: Pu, Pd, W, c, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const teeth = [0, 1, 2, 3, 4].map((i) => 116 + i * 52);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Upper half of the section: gas passes through the narrow gaps between the teeth on the shaft and the housing and loses speed in each chamber.">
+  <Defs />
+  <rect x="60" y="34" width="320" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M20 226 V146 H100 ${teeth.map((x) => `H${x - 10} L${x - 3} 82 H${x + 3} L${x + 10} 146`).join(" ")} H420 V226 Z`} fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.8" fill="none"><line x1="62" y1="92" x2="98" y2="76" marker-end="url(#af)" />{teeth.map((x, i) => <path d={i < 4 ? `M${x - 8} 75 H${x + 12} C${x + 44} 76 ${x + 40} 128 ${x + 24} 126 C${x + 12} 124 ${x + 14} 104 ${x + 26} 98` : `M${x - 8} 75 H${x + 34}`} marker-end="url(#af)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="10" y1="226" x2="430" y2="226" stroke-dasharray="12 4 2 4" /><line x1="40" y1="82" x2="110" y2="82" stroke-dasharray="2 4" /><line x1="44" y1="68" x2="60" y2="68" stroke-dasharray="2 4" /><line x1="50" y1="48" x2="50" y2="67" marker-end="url(#ah)" /><line x1="50" y1="104" x2="50" y2="83" marker-end="url(#ah)" /><path d="M327 82 H412" stroke-dasharray="2 4" /><line x1="404" y1="226" x2="404" y2="82" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.c} x="44" y="62" anchor="end" /><Sym s={l.D} x="398" y="186" anchor="end" /></g><g class="sym load halo"><Sym s={l.Pu} x="30" y="130" /><Sym s={l.Pd} x="352" y="130" /><Sym s={l.W} x="362" y="96" anchor="middle" /></g>
+</svg>

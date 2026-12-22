@@ -1,0 +1,260 @@
+calculation: mechanical/M-5110
+cases:
+- id: M-5110-V1
+  title: Spring pressed to its solid length
+  kind: hand_calculation
+  source: Stress over the wire added up, then let go elastically.
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 750
+      unit: MPa
+    set_deflection:
+      value: 110
+      unit: mm
+    free_length:
+      value: 170
+      unit: mm
+    working_load:
+      value: 800
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      set_load:
+        value: 1133.74043
+        unit: N
+        rel_tol: 1.0e-06
+      length_loss:
+        value: 18.8333583
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_stress:
+        value: -173.854818
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_core:
+        value: 67.2822967
+        unit: percent
+        rel_tol: 1.0e-06
+      virtual_stress:
+        value: 1114.7063
+        unit: MPa
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 12.4359131
+        unit: N/mm
+        rel_tol: 1.0e-06
+      elastic_deflection:
+        value: 91.1666417
+        unit: mm
+        rel_tol: 1.0e-06
+      load_gain:
+        value: 23.1806424
+        unit: percent
+        rel_tol: 1.0e-06
+      preset_length:
+        value: 151.166642
+        unit: mm
+        rel_tol: 1.0e-06
+      working_stress:
+        value: 651.898647
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_stress_preset:
+        value: 478.043829
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 1.41717554
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5110-V2
+  title: Deep yielding
+  kind: hand_calculation
+  source: Little of the wire stays elastic.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    active_coils: 6
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 700
+      unit: MPa
+    set_deflection:
+      value: 150
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      set_load:
+        value: 411.416667
+        unit: N
+        rel_tol: 1.0e-06
+      length_loss:
+        value: 108.646315
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_stress:
+        value: -231.256836
+        unit: MPa
+        rel_tol: 1.0e-06
+      elastic_core:
+        value: 20.7229474
+        unit: percent
+        rel_tol: 1.0e-06
+      virtual_stress:
+        value: 3377.89788
+        unit: MPa
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 9.94873047
+        unit: N/mm
+        rel_tol: 1.0e-06
+      elastic_deflection:
+        value: 41.3536851
+        unit: mm
+        rel_tol: 1.0e-06
+      load_gain:
+        value: 33.0366909
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5110-B1
+  title: Yield just reached at the surface
+  kind: boundary
+  source: The travel gives exactly the shear yield strength.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    active_coils: 6
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 700
+      unit: MPa
+    set_deflection:
+      value: 31.0844210534
+      unit: mm
+  expect:
+    warnings:
+    - no_set
+    results:
+      length_loss:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      residual_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      load_gain:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      virtual_stress:
+        value: 700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5110-W1
+  title: Working load above the presetting
+  kind: hand_calculation
+  source: The spring sets again in service.
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 750
+      unit: MPa
+    set_deflection:
+      value: 110
+      unit: mm
+    working_load:
+      value: 1500
+      unit: N
+  expect:
+    warnings:
+    - above_set_load
+    results:
+      yield_safety:
+        value: 0.755826955
+        unit: '1'
+        rel_tol: 1.0e-06
+      set_load:
+        value: 1133.74043
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5110-R1
+  title: Travel longer than the spring
+  kind: reject
+  source: 170 mm of travel, 150 mm of spring.
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 750
+      unit: MPa
+    set_deflection:
+      value: 170
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+  expect_error: invalid_value
+- id: M-5110-R2
+  title: No travel
+  kind: reject
+  source: The spring has to be pressed.
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    shear_modulus:
+      value: 81500
+      unit: MPa
+    shear_yield_strength:
+      value: 750
+      unit: MPa
+    set_deflection:
+      value: 0
+      unit: mm
+  expect_error: out_of_scope

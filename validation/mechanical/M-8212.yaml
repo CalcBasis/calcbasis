@@ -1,0 +1,372 @@
+calculation: mechanical/M-8212
+cases:
+- id: M-8212-V1
+  title: Air seal of a blower
+  kind: hand_calculation
+  source: Flow of the equation, its peak searched for the choking ratio.
+  inputs:
+    pressure_high:
+      value: 0.2
+      unit: MPa
+    pressure_low:
+      value: 0.1
+      unit: MPa
+    temperature:
+      value: 60
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 200
+      unit: mm
+    clearance:
+      value: 0.3
+      unit: mm
+    tooth_count: 8
+    flow_coefficient: 0.7
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.025067465
+        unit: kg/s
+        rel_tol: 1.0e-06
+      critical_ratio:
+        value: 0.223631915
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 188.495559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      simple_flow:
+        value: 0.0301733346
+        unit: kg/s
+        rel_tol: 1.0e-06
+      single_gap_flow:
+        value: 0.056800424
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow_low:
+        value: 86.2848666
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reduction:
+        value: 55.8674685
+        unit: percent
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 0.118473661
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8212-V2
+  title: Straight seal with carry-over
+  kind: hand_calculation
+  source: The gas shoots through the chambers, γ = 1.6.
+  inputs:
+    pressure_high:
+      value: 0.5
+      unit: MPa
+    pressure_low:
+      value: 0.3
+      unit: MPa
+    temperature:
+      value: 150
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 120
+      unit: mm
+    clearance:
+      value: 0.25
+      unit: mm
+    tooth_count: 5
+    flow_coefficient: 0.7
+    carry_over_factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.0516122374
+        unit: kg/s
+        rel_tol: 1.0e-06
+      critical_ratio:
+        value: 0.271054785
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 94.2477796
+        unit: mm**2
+        rel_tol: 1.0e-06
+      simple_flow:
+        value: 0.0605802449
+        unit: kg/s
+        rel_tol: 1.0e-06
+      single_gap_flow:
+        value: 0.0985720638
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow_low:
+        value: 75.2159896
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reduction:
+        value: 47.6400966
+        unit: percent
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 0.351630934
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8212-V3
+  title: Small pressure difference
+  kind: hand_calculation
+  source: The short form for small differences comes close.
+  inputs:
+    pressure_high:
+      value: 0.105
+      unit: MPa
+    pressure_low:
+      value: 0.1
+      unit: MPa
+    temperature:
+      value: 20
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 150
+      unit: mm
+    clearance:
+      value: 0.4
+      unit: mm
+    tooth_count: 6
+    flow_coefficient: 0.65
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.00549865226
+        unit: kg/s
+        rel_tol: 1.0e-06
+      critical_ratio:
+        value: 0.251917909
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 188.495559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      simple_flow:
+        value: 0.00558788689
+        unit: kg/s
+        rel_tol: 1.0e-06
+      single_gap_flow:
+        value: 0.0132052374
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow_low:
+        value: 16.6544598
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reduction:
+        value: 58.3600649
+        unit: percent
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 0.100850836
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8212-W1
+  title: Choked last gap
+  kind: hand_calculation
+  source: The flow stays at the peak of the curve.
+  inputs:
+    pressure_high:
+      value: 1
+      unit: MPa
+    pressure_low:
+      value: 0.1
+      unit: MPa
+    temperature:
+      value: 20
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 100
+      unit: mm
+    clearance:
+      value: 0.2
+      unit: mm
+    tooth_count: 4
+    flow_coefficient: 0.7
+  expect:
+    warnings:
+    - choked
+    results:
+      mass_flow:
+        value: 0.0634094508
+        unit: kg/s
+        rel_tol: 1.0e-06
+      critical_ratio:
+        value: 0.295697044
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 62.8318531
+        unit: mm**2
+        rel_tol: 1.0e-06
+      simple_flow:
+        value: 0.101718107
+        unit: kg/s
+        rel_tol: 1.0e-06
+      single_gap_flow:
+        value: 0.101029446
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow_low:
+        value: 192.056181
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reduction:
+        value: 37.2366638
+        unit: percent
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 0.627633362
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8212-B1
+  title: One tooth
+  kind: boundary
+  source: 'A single gap: nothing is gained and there is no chamber.'
+  inputs:
+    pressure_high:
+      value: 1
+      unit: MPa
+    pressure_low:
+      value: 0.8
+      unit: MPa
+    temperature:
+      value: 20
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 100
+      unit: mm
+    clearance:
+      value: 0.2
+      unit: mm
+    tooth_count: 1
+    flow_coefficient: 0.7
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 0.0822630005
+        unit: kg/s
+        rel_tol: 1.0e-06
+      critical_ratio:
+        value: 0.47113022
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_area:
+        value: 62.8318531
+        unit: mm**2
+        rel_tol: 1.0e-06
+      simple_flow:
+        value: 0.0959007506
+        unit: kg/s
+        rel_tol: 1.0e-06
+      single_gap_flow:
+        value: 0.0822630005
+        unit: kg/s
+        rel_tol: 1.0e-06
+      volume_flow_low:
+        value: 31.1450373
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-8212-R1
+  title: No pressure difference
+  kind: reject
+  source: Nothing drives the gas.
+  inputs:
+    pressure_high:
+      value: 0.1
+      unit: MPa
+    pressure_low:
+      value: 0.1
+      unit: MPa
+    temperature:
+      value: 20
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 100
+      unit: mm
+    clearance:
+      value: 0.2
+      unit: mm
+    tooth_count: 4
+    flow_coefficient: 0.7
+  expect_error: invalid_value
+- id: M-8212-R2
+  title: Half a tooth
+  kind: reject
+  source: The number of teeth is whole.
+  inputs:
+    pressure_high:
+      value: 0.2
+      unit: MPa
+    pressure_low:
+      value: 0.1
+      unit: MPa
+    temperature:
+      value: 20
+      unit: degC
+    gas_constant:
+      value: 287
+      unit: J/(kg*K)
+    diameter:
+      value: 100
+      unit: mm
+    clearance:
+      value: 0.2
+      unit: mm
+    tooth_count: 4.5
+    flow_coefficient: 0.7
+  expect_error: invalid_value
