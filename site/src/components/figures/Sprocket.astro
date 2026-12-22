@@ -1,0 +1,39 @@
+---
+/** Chain wheel with rollers in its gaps. Slots: p (pitch), d (pitch circle), df (root diameter), da (tip diameter), roller (roller diameter), h (rise of the chain; draws the chain leaving the wheel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const z = 10, cx = l.h ? 180 : 220, cy = l.h ? 160 : 132, r = 84, w = 15, tip = r + 17, st = (2 * Math.PI) / z;
+const at = (R: number, a: number) => `${(cx + R * Math.sin(a)).toFixed(1)} ${(cy - R * Math.cos(a)).toFixed(1)}`;
+const xy = (R: number, a: number) => [cx + R * Math.sin(a), cy - R * Math.cos(a)];
+const teeth = Array.from({ length: z }, (_, i) => {
+  const a = i * st, e = w / r;
+  return `${i ? 'L' : 'M'}${at(r + 2, a - e)} A${w} ${w} 0 0 0 ${at(r + 2, a + e)} Q${at(r + 11, a + e + 0.02)} ${at(tip, a + st / 2 - 0.05)} L${at(tip, a + st / 2 + 0.05)} Q${at(r + 11, a + st - e - 0.02)} ${at(r + 2, a + st - e)}`;
+}).join(' ');
+const pins = l.h ? [-4, -3, -2, -1, 0] : [-1, 0, 1];
+const top = xy(r, 0), side = xy(r, st);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Chain wheel with rollers of the chain sitting in the gaps between its teeth.">
+  <Defs />
+  <path d={`${teeth} z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx={cx} cy={cy} r="16" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx={cx} cy={cy} r={r} fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  {l.h && <g>
+    <path d={`M${pins.map((i) => at(r, i * st)).join(' L')} L${top[0] + 230} ${top[1]}`} fill="none" stroke="#1f6f8b" stroke-width="5" stroke-opacity="0.55" />
+    {[1, 2, 3, 4].map((i) => <circle cx={top[0] + i * 2 * r * Math.sin(st / 2)} cy={top[1]} r={w - 5} fill="#fff" stroke="#1f6f8b" stroke-width="2" />)}
+    <line x1={top[0]} y1={top[1] + r * (1 - Math.cos(st / 2))} x2={top[0] + 230} y2={top[1] + r * (1 - Math.cos(st / 2))} stroke="#1f6f8b" stroke-width="1.5" stroke-dasharray="5 4" />
+    <g stroke="#3a4a52" stroke-width="1"><line x1={top[0] + 214} y1={top[1] - 16} x2={top[0] + 214} y2={top[1]} marker-end="url(#ah)" /><line x1={top[0] + 214} y1={top[1] + 20} x2={top[0] + 214} y2={top[1] + r * (1 - Math.cos(st / 2))} marker-end="url(#ah)" /></g>
+    <path d={`M${at(52, 0.5)} A52 52 0 0 1 ${at(52, 1.5)}`} fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  </g>}
+  {pins.map((i) => { const c = xy(r, i * st); return <circle cx={c[0]} cy={c[1]} r={l.h ? w - 5 : w - 2} fill="#fff" stroke="#1f6f8b" stroke-width="2" />; })}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.p && !l.h && <g><line x1={top[0]} y1={top[1]} x2={side[0]} y2={side[1]} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.p && l.h && <g><line x1={top[0] + 2 * r * Math.sin(st / 2)} y1={top[1] - 12} x2={top[0] + 2 * r * Math.sin(st / 2)} y2={top[1] - 34} /><line x1={top[0] + 4 * r * Math.sin(st / 2)} y1={top[1] - 12} x2={top[0] + 4 * r * Math.sin(st / 2)} y2={top[1] - 34} /><line x1={top[0] + 2 * r * Math.sin(st / 2)} y1={top[1] - 28} x2={top[0] + 4 * r * Math.sin(st / 2)} y2={top[1] - 28} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.da && <g><line x1={cx} y1={cy - tip} x2="54" y2={cy - tip} /><line x1={cx} y1={cy + tip} x2="54" y2={cy + tip} /><line x1="60" y1={cy - tip} x2="60" y2={cy + tip} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d && !l.h && <g><line x1={cx} y1={cy - r} x2="390" y2={cy - r} /><line x1={cx} y1={cy + r} x2="390" y2={cy + r} /><line x1="384" y1={cy - r} x2="384" y2={cy + r} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.df && <g><line x1={cx} y1={cy - r + w - 2} x2="348" y2={cy - r + w - 2} /><line x1={cx} y1={cy + r - w + 2} x2="348" y2={cy + r - w + 2} /><line x1="342" y1={cy - r + w - 2} x2="342" y2={cy + r - w + 2} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.roller && <path d={`M${xy(r, -st)[0] - 9} ${xy(r, -st)[1] - 9} L128 46 L112 46`} marker-start="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.da} x="52" y={cy + 5} anchor="end" /><Sym s={l.d} x={l.h ? cx : 392} y={cy + 5} /><Sym s={l.df} x="350" y={cy + 5} /><Sym s={l.p} x={l.h ? top[0] + 6 * r * Math.sin(st / 2) / 2 : (top[0] + side[0]) / 2 + 2} y={l.h ? top[1] - 34 : (top[1] + side[1]) / 2 + 24} anchor="middle" /><Sym s={l.roller} x="108" y="50" anchor="end" /><Sym s={l.h} x={top[0] + 222} y={top[1] + 24} /></g>
+</svg>

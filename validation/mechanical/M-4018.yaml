@@ -1,0 +1,117 @@
+calculation: mechanical/M-4018
+cases:
+- id: M-4018-V1
+  title: m = 4 mm, z = 18
+  kind: hand_calculation
+  source: s_1 = π·72 = 226.194671 mm; a = 36 mm, a_0 = 36 + 35 = 71 mm. g_α = √(40² − 33.8289²) − 36·sin 20° + 4/sin
+    20° = 20.727356 mm, ε_α = 1.755287. 60 rpm gives 72·π mm/s, 10 N·m give 20 000/72 = 277.778 N, 1000 mm need
+    4.420971 turns.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 18
+    rack_height:
+      value: 35
+      unit: mm
+    pinion_speed:
+      value: 60
+      unit: rpm
+    torque:
+      value: 10
+      unit: N*m
+    travel:
+      value: 1000
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      travel_per_turn:
+        value: 226.194671
+        unit: mm
+        rel_tol: 1.0e-06
+      axis_to_datum_line:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mounting_distance:
+        value: 71.0
+        unit: mm
+        rel_tol: 1.0e-06
+      transverse_contact_ratio:
+        value: 1.75528736
+        unit: '1'
+        rel_tol: 1.0e-06
+      rack_speed:
+        value: 0.226194671
+        unit: m/s
+        rel_tol: 1.0e-06
+      rack_force:
+        value: 277.777778
+        unit: N
+        rel_tol: 1.0e-06
+      pinion_turns:
+        value: 4.42097064
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4018-X1
+  title: Helical rack against a gear with two million teeth
+  kind: cross_check
+  source: 'm_n = 2 mm, z = 20, β = 19.5°, x = 0.2: a gear with 2 000 000 teeth is nearly a rack; its line of action
+    cuts the tip circles over 9.68399 mm, ε_α = 1.557390. s_1 = π·40/cos 19.5° = 133.310179 mm.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+    helix_angle:
+      value: 19.5
+      unit: deg
+    profile_shift: 0.2
+  expect:
+    no_warnings: true
+    results:
+      transverse_contact_ratio:
+        value: 1.55739042
+        unit: '1'
+        rel_tol: 1.0e-05
+      travel_per_turn:
+        value: 133.310179
+        unit: mm
+        rel_tol: 1.0e-06
+      axis_to_datum_line:
+        value: 21.616974
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter:
+        value: 47.233948
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4018-B1
+  title: Pinion with too few teeth
+  kind: boundary
+  source: 'z = 12 without shift: the rack tip needs 4/sin 20° = 11.695 mm, but the base circle is reached after
+    24·sin 20° = 8.208 mm.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 12
+  expect:
+    warnings:
+    - interference
+    results:
+      travel_per_turn:
+        value: 150.796447
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4018-R1
+  title: Module zero
+  kind: reject
+  source: The module has to be positive.
+  inputs:
+    module:
+      value: 0
+      unit: mm
+    teeth: 12
+  expect_error: out_of_scope

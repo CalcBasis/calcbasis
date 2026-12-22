@@ -1,0 +1,16 @@
+---
+/** The same tooth with a small, a larger and the largest profile shift. Slots: min, max, sharp (profile shift coefficients). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const z = 12, m = 36, up = -Math.PI / 2, A = Math.PI / 9;
+const solve = (tip: number) => { let lo = 0.3, hi = 2; for (let i = 0; i < 50; i += 1) { const q = (lo + hi) / 2, g = gear(z, m, q); if (2 * g.ra * g.half(g.ra) > tip * m) lo = q; else hi = q; } return lo; };
+const shifts = [1 - (z / 2) * Math.sin(A) ** 2, solve(0.25), solve(0.004)], at = [82, 220, 358], cy = 150 + (z * m) / 2;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Three teeth with growing profile shift: slender foot, thin tip and pointed tip.">
+  <Defs />
+  {shifts.map((x, i) => { const g = gear(z, m, x); return <g><path d={`${outline(at[i], cy, z, m, x, up, 0, 0)} L${at[i] + 58} ${cy - g.rf + 8} V214 H${at[i] - 58} V${cy - g.rf + 8} z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" /><path d={`M${at[i] - 60} ${(cy - Math.sqrt(g.r ** 2 - 3600)).toFixed(1)} A${g.r} ${g.r} 0 0 1 ${at[i] + 60} ${(cy - Math.sqrt(g.r ** 2 - 3600)).toFixed(1)}`} fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" /></g>; })}
+  <g class="sym"><Sym s={l.min} x={at[0]} y="238" anchor="middle" /><Sym s={l.max} x={at[1]} y="238" anchor="middle" /><Sym s={l.sharp} x={at[2]} y="238" anchor="middle" /></g>
+</svg>

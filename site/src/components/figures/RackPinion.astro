@@ -1,0 +1,25 @@
+---
+/** Pinion on a rack. Slots: a (axis to datum line), a0 (axis to back of the rack), h0 (datum line to back), d (reference diameter), n (speed), T (torque), v (rack speed), F (force on the rack). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 14, z = 14, g = gear(z, m), cx = 210, cy = 118, y = cy + g.r, back = y + 44, p = Math.PI * m, t = Math.tan(Math.PI / 9), b = p / 4;
+const rack = [-3, -2, -1, 0, 1, 2].map((i) => { const c = cx + (i + 0.5) * p; return `L${(c - b - 1.25 * m * t).toFixed(1)} ${y + 1.25 * m} L${(c - b + m * t).toFixed(1)} ${y - m} L${(c + b - m * t).toFixed(1)} ${y - m} L${(c + b + 1.25 * m * t).toFixed(1)} ${y + 1.25 * m}`; }).join(' ');
+const x0 = cx - 3 * p, x1 = cx + 3 * p;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Pinion rolling on a straight toothed rack.">
+  <Defs />
+  <path d={`M${x0} ${y + 1.25 * m} ${rack} L${x1} ${y + 1.25 * m} V${back} H${x0} z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <path d={outline(cx, cy, z, m, 0, Math.PI / 2)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx={cx} cy={cy} r="14" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={g.r} stroke-dasharray="12 4 2 4" /><line x1="42" y1={y} x2="376" y2={y} stroke-dasharray="12 4 2 4" />
+    <line x1={cx - g.r} y1={cy} x2={cx + g.r} y2={cy} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx + g.ra + 4} y1={cy} x2="426" y2={cy} /><line x1="366" y1={cy} x2="366" y2={y} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x1} y1={back} x2="426" y2={back} /><line x1="414" y1={cy} x2="414" y2={back} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x0} y1={back} x2="42" y2={back} /><line x1="50" y1={y} x2="50" y2={back} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><path d={`M${cx - 44} ${cy - 20} A48 48 0 0 1 ${cx + 44} ${cy - 20}`} marker-end="url(#af)" /><line x1={cx - 10} y1={back - 12} x2={cx - 80} y2={back - 12} marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.d} x={cx + 40} y={cy + 20} /><Sym s={l.a} x="358" y={(cy + y) / 2 + 5} anchor="end" /><Sym s={l.a0} x="408" y={(cy + y) / 2 + 5} anchor="end" /><Sym s={l.h0} x="44" y={back - 16} anchor="end" /></g>
+  <g class="sym load"><Sym s={l.T} x={cx} y={cy - 54} anchor="middle" /><Sym s={l.n} x={cx} y={cy - 24} anchor="middle" /><Sym s={l.F} x={cx - 2} y={back - 7} /></g>
+</svg>

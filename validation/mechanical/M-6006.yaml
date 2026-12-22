@@ -1,0 +1,192 @@
+calculation: mechanical/M-6006
+cases:
+- id: M-6006-V1
+  title: Belt with 1 % creep
+  kind: hand_calculation
+  source: 's = 600/(60 000 + 900) = 0.985222 %. v_1 = π·0.2·25 = 15.707963 m/s. n_2 = 1500·(200/400)·(1 − s) = 742.610837
+    rpm. Loss: 600·v_1·s = 92.85496 W.'
+  inputs:
+    driver_speed:
+      value: 1500
+      unit: rpm
+    driver_diameter:
+      value: 200
+      unit: mm
+    driven_diameter:
+      value: 400
+      unit: mm
+    tight_side_tension:
+      value: 900.0
+      unit: N
+    slack_side_tension:
+      value: 300.0
+      unit: N
+    belt_stiffness:
+      value: 60000.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      creep:
+        value: 0.985221675
+        unit: percent
+        rel_tol: 1.0e-06
+      driven_speed:
+        value: 742.610837
+        unit: rpm
+        rel_tol: 1.0e-06
+      real_ratio:
+        value: 2.0199005
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_without_creep:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_speed_tight:
+        value: 15.7079633
+        unit: m/s
+        rel_tol: 1.0e-06
+      belt_speed_slack:
+        value: 15.553205
+        unit: m/s
+        rel_tol: 1.0e-06
+      creep_loss:
+        value: 92.8549553
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-6006-V2
+  title: Flat belt of 4 mm, from the mass flow
+  kind: hand_calculation
+  source: 'The mass of belt that passes per second is the same on both sides, so v_2 = v_1·(1 + 0.005)/(1 + 0.015).
+    With the neutral line at 204 and 404 mm: v_1 = 16.022123 m/s, n_2 = 60·v_2/(π·0.404) = 749.963420 rpm.'
+  inputs:
+    driver_speed:
+      value: 1500
+      unit: rpm
+    driver_diameter:
+      value: 200
+      unit: mm
+    driven_diameter:
+      value: 400
+      unit: mm
+    tight_side_tension:
+      value: 900.0
+      unit: N
+    slack_side_tension:
+      value: 300.0
+      unit: N
+    belt_stiffness:
+      value: 60000.0
+      unit: N
+    belt_thickness:
+      value: 4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      driven_speed:
+        value: 749.96342
+        unit: rpm
+        rel_tol: 1.0e-06
+      belt_speed_slack:
+        value: 15.8642691
+        unit: m/s
+        rel_tol: 1.0e-06
+      ratio_without_creep:
+        value: 1.98039216
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6006-V3
+  title: Very soft belt
+  kind: hand_calculation
+  source: 'T_1/EA = 900/9000 = 10 % stretch: s = 600/9900 = 6.0606 %.'
+  inputs:
+    driver_speed:
+      value: 1500
+      unit: rpm
+    driver_diameter:
+      value: 200
+      unit: mm
+    driven_diameter:
+      value: 400
+      unit: mm
+    tight_side_tension:
+      value: 900.0
+      unit: N
+    slack_side_tension:
+      value: 300.0
+      unit: N
+    belt_stiffness:
+      value: 9000
+      unit: N
+  expect:
+    warnings:
+    - large_strain
+    results:
+      creep:
+        value: 6.06060606
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6006-B1
+  title: Idling belt
+  kind: boundary
+  source: 'Equal tensions: no creep, n_2 = 750 rpm.'
+  inputs:
+    driver_speed:
+      value: 1500
+      unit: rpm
+    driver_diameter:
+      value: 200
+      unit: mm
+    driven_diameter:
+      value: 400
+      unit: mm
+    tight_side_tension:
+      value: 500
+      unit: N
+    slack_side_tension:
+      value: 500
+      unit: N
+    belt_stiffness:
+      value: 60000.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      creep:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      driven_speed:
+        value: 750.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      creep_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: M-6006-R1
+  title: Tensions swapped
+  kind: reject
+  source: The slack side cannot carry more than the tight side.
+  inputs:
+    driver_speed:
+      value: 1500
+      unit: rpm
+    driver_diameter:
+      value: 200
+      unit: mm
+    driven_diameter:
+      value: 400
+      unit: mm
+    tight_side_tension:
+      value: 300.0
+      unit: N
+    slack_side_tension:
+      value: 900.0
+      unit: N
+    belt_stiffness:
+      value: 60000.0
+      unit: N
+  expect_error: invalid_value

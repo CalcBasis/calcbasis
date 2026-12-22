@@ -1,0 +1,176 @@
+calculation: mechanical/M-4005
+cases:
+- id: M-4005-V1
+  title: Centre distance rounded up to 118 mm
+  kind: hand_calculation
+  source: 'm = 4 mm, 18/40 teeth: a_d = 116 mm. cos α_w = 116·cos 20°/118, α_w = 22.517048°. Σx = 58·(inv α_w −
+    inv 20°)/(2·tan 20°) = 0.5307426; y = 2/4 = 0.5; k = 0.0307426; d_w1 = 236·18/58 = 73.241379 mm.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 18
+    teeth_2: 40
+    centre_distance:
+      value: 118
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shift_sum_result:
+        value: 0.530742598
+        unit: '1'
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 22.5170479
+        unit: deg
+        rel_tol: 1.0e-06
+      reference_centre_distance:
+        value: 116.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_modification:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_shortening:
+        value: 0.0307425983
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_diameter_1:
+        value: 73.2413793
+        unit: mm
+        rel_tol: 1.0e-06
+      working_diameter_2:
+        value: 162.758621
+        unit: mm
+        rel_tol: 1.0e-06
+      gear_ratio:
+        value: 2.22222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      virtual_teeth_sum:
+        value: 58.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4005-X1
+  title: Helical pair with Σx = 0.6 against generated teeth
+  kind: cross_check
+  source: Teeth cut numerically by a rolling rack (z = 23 and 57, m_n = 2.5 mm, β = 20°, x = 0.35 and 0.25) fill
+    exactly one pitch on the working circles at a = 107.85566 mm.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth_1: 23
+    teeth_2: 57
+    helix_angle:
+      value: 20
+      unit: deg
+    shift_sum: 0.6
+  expect:
+    no_warnings: true
+    results:
+      centre_distance_result:
+        value: 107.855661
+        unit: mm
+        rel_tol: 2.0e-06
+- id: M-4005-P1
+  title: Loss of bottom clearance from the standard
+  kind: published
+  source: 'IS 3756:2002, table 2: with 40 virtual teeth and Σx = 0.873 the bottom clearance falls from 0.25·m_n
+    to 0.15·m_n, so the shortening that would restore it is k = 0.10.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth_1: 17
+    teeth_2: 23
+    shift_sum: 0.873
+  expect:
+    no_warnings: true
+    results:
+      tip_shortening:
+        value: 0.1
+        unit: '1'
+        rel_tol: 0.005
+- id: M-4005-B1
+  title: No profile shift
+  kind: boundary
+  source: Σx = 0 gives the reference centre distance 3·60/2 = 90 mm and α_w = 20°; for 60 teeth zero is the lower
+    recommended limit.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    shift_sum: 0
+  expect:
+    no_warnings: true
+    results:
+      centre_distance_result:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_shortening:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-4005-B2
+  title: Outside the recommended range
+  kind: boundary
+  source: '60 teeth and Σx = −0.05: the recommended range is 0 to 1.0, the conventional one starts at 0.005·(40
+    − 60) = −0.1.'
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    shift_sum: -0.05
+  expect:
+    warnings:
+    - shift_sum_needs_check
+    results:
+      shift_sum_result:
+        value: -0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4005-B3
+  title: Outside the limits
+  kind: boundary
+  source: '60 teeth and Σx = 1.4: the upper limit is (100 + 60)/120 = 1.333.'
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    shift_sum: 1.4
+  expect:
+    warnings:
+    - shift_sum_out_of_limits
+    results:
+      shift_sum_result:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4005-R1
+  title: Gears too close
+  kind: reject
+  source: At 108 mm the base circles of the first example (a_d·cos 20° = 109.0 mm) overlap.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 18
+    teeth_2: 40
+    centre_distance:
+      value: 108
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,29 @@
+---
+/** Path of contact on the line of action, the driving pinion below. Slots: gf, ga (path before and after the pitch point), da1, da2 (tip circles), start, end (value at the first and the last point of contact), n (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 38, n1 = 15, n2 = 23, x = 214, y = 132, g1 = gear(n1, m), g2 = gear(n2, m), c1 = y + g1.r, c2 = y - g2.r;
+const A = Math.PI / 9, S = Math.sin(A), C = Math.cos(A);
+const ga = Math.sqrt(g1.ra ** 2 - g1.rb ** 2) - g1.r * S, gf = Math.sqrt(g2.ra ** 2 - g2.rb ** 2) - g2.r * S;
+const on = (s: number, o = 0) => [x + s * C + o * S, y - s * S + o * C];
+const P = on(-gf), E = on(ga), L = on(-205), R = on(205);
+const edge = (c: number, r: number, side: number) => c + side * Math.sqrt(r * r - (404 - x) ** 2);
+const dim = (a: number, b: number, o: number) => { const u = on(a, o), v = on(b, o); return { x1: u[0], y1: u[1], x2: v[0], y2: v[1] }; };
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Teeth of a pinion and a gear touching along the line of action, from the tip circle of the gear to the tip circle of the pinion.">
+  <Defs />
+  <path d={`${outline(x, c1, n1, m, 0, -Math.PI / 2 - Math.PI / (2 * n1), -2, 2)} L400 300 L20 300 z`} fill="#eef2f3" stroke="#9aa7ac" stroke-width="1.5" stroke-linejoin="round" />
+  <path d={`${outline(x, c2, n2, m, 0, Math.PI / 2 - Math.PI / (2 * n2), -2, 2)} L0 -30 L440 -30 z`} fill="#eef2f3" stroke="#9aa7ac" stroke-width="1.5" stroke-linejoin="round" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={x} cy={c1} r={g1.ra} stroke-dasharray="5 4" /><circle cx={x} cy={c2} r={g2.ra} stroke-dasharray="5 4" /><line x1={L[0]} y1={L[1]} x2={R[0]} y2={R[1]} /></g>
+  <line x1={P[0]} y1={P[1]} x2={E[0]} y2={E[1]} stroke="#b93a0a" stroke-width="4" />
+  <g fill="#fff" stroke="#b93a0a" stroke-width="2"><circle cx={P[0]} cy={P[1]} r="4.5" /><circle cx={x} cy={y} r="4.5" /><circle cx={E[0]} cy={E[1]} r="4.5" /></g>
+  <g stroke="#3a4a52" stroke-width="1">{l.gf && <g><line {...dim(-gf, 0, 26)} marker-start="url(#ah)" marker-end="url(#ah)" /><line {...dim(0, ga, 26)} marker-start="url(#ah)" marker-end="url(#ah)" />{[-gf, 0, ga].map((s) => { const u = on(s, 7), v = on(s, 31); return <line x1={u[0]} y1={u[1]} x2={v[0]} y2={v[1]} />; })}</g>}
+    {l.start && <g><line x1={P[0] - 2} y1={P[1] + 7} x2={P[0] - 14} y2="222" /><line x1={E[0] + 2} y1={E[1] - 7} x2={E[0] + 14} y2="36" /></g>}</g>
+  {l.n && <path d="M176 238 A300 300 0 0 1 262 238" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />}
+  <g class="sym halo"><Sym s={l.gf} x={on(-gf / 2, 48)[0]} y={on(-gf / 2, 48)[1]} anchor="middle" /><Sym s={l.ga} x={on(ga / 2, 48)[0]} y={on(ga / 2, 48)[1]} anchor="middle" />
+    <Sym s={l.start} x={P[0] - 16} y="238" anchor="middle" /><Sym s={l.end} x={E[0] + 16} y="28" anchor="middle" /><Sym s={l.n} x="219" y="224" anchor="middle" />
+    <Sym s={l.da1} x="406" y={edge(c1, g1.ra, -1) + 14} /><Sym s={l.da2} x="406" y={edge(c2, g2.ra, 1) + 2} /></g>
+</svg>

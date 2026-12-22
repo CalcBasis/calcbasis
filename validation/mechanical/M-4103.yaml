@@ -1,0 +1,150 @@
+calculation: mechanical/M-4103
+cases:
+- id: M-4103-P1
+  title: Constant chord for m = 1 mm
+  kind: published
+  source: 'IS 7504:1995, 6.4.1: for α = 20° and no profile shift the constant chord is 1.387 05·m at a height of
+    0.747 58·m.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 30
+  expect:
+    no_warnings: true
+    results:
+      constant_chord:
+        value: 1.38705
+        unit: mm
+        rel_tol: 4.0e-06
+      constant_chord_height:
+        value: 0.74758
+        unit: mm
+        rel_tol: 6.0e-06
+- id: M-4103-V1
+  title: m = 5 mm, z = 20
+  kind: hand_calculation
+  source: 'ψ = 90°/20 = 4.5°: chord 100·sin 4.5° = 7.845910 mm, height 5 + 50·(1 − cos 4.5°) = 5.154133 mm.'
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth: 20
+  expect:
+    no_warnings: true
+    results:
+      chord:
+        value: 7.84590957
+        unit: mm
+        rel_tol: 1.0e-06
+      chord_height:
+        value: 5.15413331
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_thickness:
+        value: 7.85398163
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4103-V2
+  title: Profile shift, tip shortening and backlash
+  kind: hand_calculation
+  source: 'm = 4 mm, z = 30, x = 0.3, k = 0.05, Δs_n = 0.08 mm: s_n = 4·(π/2 + 0.6·tan 20°) − 0.08 = 7.076714 mm.
+    The normal to the rack flank from the middle of the tooth on the reference line is (s_n/2)·cos 20° long, so
+    the constant chord is 6.248896 mm and lies 1.137206 mm above the reference circle; the tip is 4·1.25 = 5 mm
+    above it.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 30
+    profile_shift: 0.3
+    tip_shortening: 0.05
+    thickness_reduction:
+      value: 0.08
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      arc_thickness:
+        value: 7.07671387
+        unit: mm
+        rel_tol: 1.0e-06
+      constant_chord:
+        value: 6.2488956
+        unit: mm
+        rel_tol: 1.0e-06
+      constant_chord_height:
+        value: 3.862794
+        unit: mm
+        rel_tol: 1.0e-06
+      chord:
+        value: 7.07261272
+        unit: mm
+        rel_tol: 1.0e-06
+      chord_height:
+        value: 5.10430285
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4103-V3
+  title: Helical gear
+  kind: hand_calculation
+  source: 'β = 30°, z = 18: α_t = 22.795877°, z_v = 18·inv α_t/inv 20° = 27.068761; chord 3·z_v·sin(90°/z_v) = 4.709745
+    mm. The constant chord does not depend on z or β: 3·(π/2)·cos²20° = 4.161144 mm.'
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 18
+    helix_angle:
+      value: 30
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      virtual_teeth:
+        value: 27.068761
+        unit: '1'
+        rel_tol: 1.0e-06
+      chord:
+        value: 4.70974463
+        unit: mm
+        rel_tol: 1.0e-06
+      chord_height:
+        value: 3.06834563
+        unit: mm
+        rel_tol: 1.0e-06
+      constant_chord:
+        value: 4.16114419
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4103-B1
+  title: Very many teeth
+  kind: boundary
+  source: 'With 100 000 teeth the gear is nearly a rack: chord equal to the arc π/2·m and height equal to the addendum.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 100000
+  expect:
+    no_warnings: true
+    results:
+      chord:
+        value: 1.57079633
+        unit: mm
+        rel_tol: 1.0e-06
+      chord_height:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-4103-R1
+  title: No tooth above the reference circle
+  kind: reject
+  source: x = −1 puts the tip circle on the reference circle.
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth: 60
+    profile_shift: -1.0
+  expect_error: invalid_value

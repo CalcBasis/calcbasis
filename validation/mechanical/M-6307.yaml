@@ -1,0 +1,204 @@
+calculation: mechanical/M-6307
+cases:
+- id: M-6307-V1
+  title: Level drive
+  kind: hand_calculation
+  source: v = 20·0.025·5 = 2.5 m/s, F_u = 2000 N, F_c = 2.6·2.5² = 16.25 N. Weight of the span 20.39783 N; F_m =
+    weight/(8·0.02) = 127.48645 N, F_f = √(F_m² + (weight/2)²) = 127.89376 N.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    speed:
+      value: 300
+      unit: rpm
+    teeth: 20
+    pitch:
+      value: 25
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    span_length:
+      value: 800
+      unit: mm
+    breaking_load:
+      value: 60
+      unit: kN
+    bearing_area:
+      value: 200
+      unit: mm**2
+    required_safety: 8
+  expect:
+    no_warnings: true
+    results:
+      chain_speed:
+        value: 2.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      working_pull:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 16.25
+        unit: N
+        rel_tol: 1.0e-06
+      sag_tension:
+        value: 127.893756
+        unit: N
+        rel_tol: 1.0e-06
+      tight_side_tension:
+        value: 2144.14376
+        unit: N
+        rel_tol: 1.0e-06
+      slack_side_tension:
+        value: 144.143756
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 2255.78751
+        unit: N
+        rel_tol: 1.0e-06
+      breaking_safety:
+        value: 27.9831983
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_pressure:
+        value: 10.7207188
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-6307-X1
+  title: Sag tension against the exact catenary
+  kind: cross_check
+  source: The catenary with a span of 800 mm and a sag of 16 mm has c = 5.002664 m and a tension of q·g·(c + f)
+    = 127.96234 N at the supports. The parabola of the calculation differs by less than 0.1 %.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    speed:
+      value: 300
+      unit: rpm
+    teeth: 20
+    pitch:
+      value: 25
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    span_length:
+      value: 800
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      sag_tension:
+        value: 127.962341
+        unit: N
+        rel_tol: 0.001
+- id: M-6307-V2
+  title: Drive inclined by 40° with shocks
+  kind: hand_calculation
+  source: 'In horizontal and vertical parts: H = w·l_h²/(8·f_v) = 74.81212 N with w = q·g/cos α, l_h = l·cos α,
+    f_v = f/cos α; the vertical part at the upper end is H·tan α + w·l_h/2 = 72.97374 N, together 104.50847 N. K_A
+    = 1.5 gives 3000 N working pull.'
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    speed:
+      value: 300
+      unit: rpm
+    teeth: 20
+    pitch:
+      value: 25
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    span_length:
+      value: 800
+      unit: mm
+    incline:
+      value: 40
+      unit: deg
+    shock_factor: 1.5
+    breaking_load:
+      value: 20
+      unit: kN
+    required_safety: 7
+  expect:
+    warnings:
+    - safety_too_low
+    results:
+      sag_tension:
+        value: 104.508467
+        unit: N
+        rel_tol: 1.0e-06
+      tight_side_tension:
+        value: 3120.75847
+        unit: N
+        rel_tol: 1.0e-06
+      breaking_safety:
+        value: 6.40869847
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 3209.01693
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6307-B1
+  title: Vertical drive
+  kind: boundary
+  source: 'At 90° the span hangs straight: the upper end carries its whole weight 20.39783 N.'
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    speed:
+      value: 300
+      unit: rpm
+    teeth: 20
+    pitch:
+      value: 25
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    span_length:
+      value: 800
+      unit: mm
+    incline:
+      value: 90
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      sag_tension:
+        value: 20.397832
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6307-R1
+  title: Sag of half the span
+  kind: reject
+  source: Sag above 10 % of the span is outside the range of the formula.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    speed:
+      value: 300
+      unit: rpm
+    teeth: 20
+    pitch:
+      value: 25
+      unit: mm
+    mass_per_length:
+      value: 2.6
+      unit: kg/m
+    span_length:
+      value: 800
+      unit: mm
+    sag_ratio: 0.5
+  expect_error: out_of_scope

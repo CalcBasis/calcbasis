@@ -35,6 +35,30 @@ MACHINE_GROUPS = {
         "description": "Hertz pressure of point, line and elliptical contacts, the stress below the surface, and "
         "the oil film between gear teeth, rollers and balls compared with their roughness.",
     },
+    "cylindrical-gears": {
+        "name": "Cylindrical gears",
+        "name_zh": "圆柱齿轮",
+        "description": "Dimensions, centre distance, profile shift, contact ratio, undercut, sliding and tooth forces of "
+        "spur and helical gears, and rack and pinion drives.",
+    },
+    "gear-measurement": {
+        "name": "Gear measurement",
+        "name_zh": "齿轮测量",
+        "description": "Span over several teeth, dimension over pins or balls and chordal thickness, with the profile "
+        "shift and the tooth thickness that belong to a measured value.",
+    },
+    "belt-drives": {
+        "name": "Belt drives",
+        "name_zh": "带传动",
+        "description": "Length, centre distance and arc of contact of flat belts, V-belts and timing belts, belt "
+        "tensions and shaft load, best speed, creep, tension from the span frequency and the number of V-belts.",
+    },
+    "chain-drives": {
+        "name": "Chain drives",
+        "name_zh": "链传动",
+        "description": "Sprocket dimensions, chain length and centre distance, forces and shaft load, breaking "
+        "safety, polygon effect and the sag of the slack span.",
+    },
     "machine-fatigue": {
         "name": "Strength and fatigue of machine parts",
         "name_zh": "机械零件强度与疲劳",
@@ -93,6 +117,61 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "h_a*": r"h_a^*",
+    "h_f*": r"h_f^*",
+    "h_Ff*": r"h_{Ff}^*",
+    "s_an*": r"s_{an}^*",
+    "inv α": r"\operatorname{inv} \alpha",
+    "d_y/d_b": r"d_y/d_b",
+    "s_an/m_n": r"s_{an}/m_n",
+    "x_1,low": r"x_{1,low}",
+    "x_1,up": r"x_{1,up}",
+    "x_2,low": r"x_{2,low}",
+    "x_2,up": r"x_{2,up}",
+    "Σx": r"\Sigma x",
+    "Σz_v": r"\Sigma z_v",
+    "Δs_n": r"\Delta s_n",
+    "x_min": r"x_{min}",
+    "x_max": r"x_{max}",
+    "b_min": r"b_{min}",
+    "z_min": r"z_{min}",
+    "ζ_max": r"\zeta_{max}",
+    "β_1": r"\beta_1",
+    "β_2": r"\beta_2",
+    "l_f": r"l_f",
+    "x_i": r"x_i",
+    "y_i": r"y_i",
+    "d_i": r"d_i",
+    "o_i": r"o_i",
+    "β_min": r"\beta_{min}",
+    "l_max": r"l_{max}",
+    "l_min": r"l_{min}",
+    "T_zul": r"T_{zul}",
+    "P_max": r"P_{max}",
+    "T_1/T_zul": r"T_1/T_{zul}",
+    "v_opt": r"v_{opt}",
+    "P_opt": r"P_{opt}",
+    "F_0,min": r"F_{0,min}",
+    "F_s0": r"F_{s0}",
+    "EA": r"EA",
+    "EI": r"EI",
+    "N_0/N": r"N_0/N",
+    "d_a,max": r"d_{a,max}",
+    "d_a,min": r"d_{a,min}",
+    "r_i,min": r"r_{i,min}",
+    "r_i,max": r"r_{i,max}",
+    "r_e,max": r"r_{e,max}",
+    "r_e,min": r"r_{e,min}",
+    "α_max": r"\alpha_{max}",
+    "α_min": r"\alpha_{min}",
+    "C/p": r"C/p",
+    "L/p": r"L/p",
+    "v_max": r"v_{max}",
+    "v_min": r"v_{min}",
+    "a_max": r"a_{max}",
+    "f/l": r"f/l",
+    "Δs": r"\Delta s",
+    "μ'": r"\mu'",
     "σ_e1": r"\sigma_{e1}",
     "σ_e2": r"\sigma_{e2}",
     "σ_e3": r"\sigma_{e3}",
@@ -967,6 +1046,495 @@ MACHINE = {
             r"L_{sys} = \left( \sum N_i L_i^{-e} \right)^{-1/e}",
             r"S_t = 100 \exp \left[ -\ln \frac{100}{90} \left( \frac{t}{L_{sys}} \right)^e \right]",
             r"L_1 = L_{req} \left( \sum N_i \right)^{1/e}",
+        ],
+    },
+    "mechanical/M-4002": {
+        "group": "cylindrical-gears",
+        "slug": "m-4002-involute-function",
+        "featured_case": "M-4002-V1",
+        "guidance": (
+            "Use this to solve gear formulas by hand that contain inv α. Give the angle to get the function, "
+            "or the value of the function to get the angle back. For a point on a real flank give its "
+            "diameter together with the base diameter from mechanical/M-4003."
+        ),
+        "formulas_latex": [
+            r"\operatorname{inv} \alpha = \tan \alpha - \alpha",
+            r"\cos \alpha = \frac{d_b}{d_y}",
+            r"\xi = \tan \alpha",
+            r"\rho = \frac{d_b}{2} \tan \alpha",
+        ],
+    },
+    "mechanical/M-4003": {
+        "group": "cylindrical-gears",
+        "slug": "m-4003-cylindrical-gear-dimensions",
+        "featured_case": "M-4003-V1",
+        "guidance": (
+            "Start a gear here. Give the normal module, the number of teeth and, for helical teeth, the helix "
+            "angle. Without other data the standard basic rack of ISO 53 is used. For a pair with profile "
+            "shift, take the coefficients from mechanical/M-4006 and the tip shortening from "
+            "mechanical/M-4005 first."
+        ),
+        "formulas_latex": [
+            r"d = \frac{z m_n}{\cos \beta}, \quad d_b = d \cos \alpha_t, \quad \tan \alpha_t = \frac{\tan \alpha_n}{\cos \beta}",
+            r"d_a = d + 2 m_n (h_a^* + x - k)",
+            r"d_f = d - 2 m_n (h_f^* - x)",
+            r"s_n = m_n \left( \frac{\pi}{2} + 2 x \tan \alpha_n \right)",
+            r"s_{at} = d_a \left( \frac{s_t}{d} + \operatorname{inv} \alpha_t - \operatorname{inv} \alpha_{at} \right), \quad s_{an} = s_{at} \cos \beta_a",
+            r"x_{min} = h_{Ff}^* - \frac{z \sin^2 \alpha_t}{2 \cos \beta}",
+        ],
+    },
+    "mechanical/M-4005": {
+        "group": "cylindrical-gears",
+        "slug": "m-4005-gear-centre-distance",
+        "featured_case": "M-4005-V1",
+        "guidance": (
+            "Use this when two gears have to fit a centre distance that module and numbers of teeth do not "
+            "give by themselves. Give the centre distance to get the sum of the profile shifts, or the sum to "
+            "get the distance. Then divide the sum with mechanical/M-4006 and check the contact ratio with "
+            "mechanical/M-4007."
+        ),
+        "formulas_latex": [
+            r"a_d = \frac{m_n (z_1 + z_2)}{2 \cos \beta}",
+            r"\cos \alpha_{wt} = \frac{a_d \cos \alpha_t}{a}",
+            r"\Sigma x = \frac{(z_1 + z_2)(\operatorname{inv} \alpha_{wt} - \operatorname{inv} \alpha_t)}{2 \tan \alpha_n}",
+            r"y = \frac{a - a_d}{m_n}, \quad k = \Sigma x - y",
+            r"d_{w1} = \frac{2 a z_1}{z_1 + z_2}",
+        ],
+    },
+    "mechanical/M-4006": {
+        "group": "cylindrical-gears",
+        "slug": "m-4006-profile-shift-split",
+        "featured_case": "M-4006-V1",
+        "guidance": (
+            "Use this after mechanical/M-4005 to share the sum of the profile shifts between the two gears. "
+            "The factor λ decides how much goes to the pinion: 0.5 to 0.75 suits speed reducing drives, 0 to "
+            "0.5 speed increasing ones. The limits show whether a gear gets close to undercut or to a pointed "
+            "tooth."
+        ),
+        "formulas_latex": [
+            r"u = \frac{z_2}{z_1} \le 5",
+            r"x_1 = \lambda \frac{u - 1}{u + 1} + \frac{\Sigma x}{u + 1}",
+            r"x_2 = \Sigma x - x_1",
+            r"z_v = \frac{z}{\cos^2 \beta_b \cos \beta}",
+        ],
+    },
+    "mechanical/M-4007": {
+        "group": "cylindrical-gears",
+        "slug": "m-4007-gear-contact-ratio",
+        "featured_case": "M-4007-V1",
+        "guidance": (
+            "Use this to see how many teeth share the load on average. A spur gear pair should stay above "
+            "about 1.2 so that the next tooth takes over in time. Give the profile shifts, and the real tip "
+            "diameters if the gears are already drawn. With a face width the overlap ratio of helical teeth "
+            "is added."
+        ),
+        "formulas_latex": [
+            r"g_\alpha = \frac{\sqrt{d_{a1}^2 - d_{b1}^2} + \sqrt{d_{a2}^2 - d_{b2}^2}}{2} - a \sin \alpha_{wt}",
+            r"p_{bt} = \frac{\pi m_n \cos \alpha_t}{\cos \beta}",
+            r"\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}}",
+            r"\varepsilon_\beta = \frac{b \sin \beta}{\pi m_n}",
+            r"\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta",
+        ],
+    },
+    "mechanical/M-4008": {
+        "group": "cylindrical-gears",
+        "slug": "m-4008-gear-undercut-limits",
+        "featured_case": "M-4008-P1",
+        "guidance": (
+            "Use this for pinions with few teeth. A small profile shift leaves a foot that the cutter "
+            "undercuts, a large one leaves a thin tip. The result gives the room between the two. Hardened "
+            "gears need a thicker tip than soft ones, so set the least tip thickness to suit your heat "
+            "treatment."
+        ),
+        "formulas_latex": [
+            r"x_{min} = h_{Ff}^* - \frac{z \sin^2 \alpha_t}{2 \cos \beta}",
+            r"z_{min} = \left\lceil \frac{2 (h_{Ff}^* - x) \cos \beta}{\sin^2 \alpha_t} \right\rceil",
+            r"s_{an} = d_a \left( \frac{s_t}{d} + \operatorname{inv} \alpha_t - \operatorname{inv} \alpha_{at} \right) \cos \beta_a, \quad d_a = d + 2 m_n (h_a^* + x)",
+            r"s_{an}(x_{max}) = s_{an}^* m_n, \quad s_{an}(x_{sp}) = 0",
+        ],
+    },
+    "mechanical/M-4011": {
+        "group": "cylindrical-gears",
+        "slug": "m-4011-gear-specific-sliding",
+        "featured_case": "M-4011-V1",
+        "guidance": (
+            "Use this to judge wear and scuffing of a gear pair. The flanks only roll at the pitch point; "
+            "towards the ends of the contact they slide. A good choice of the profile shifts makes the "
+            "specific sliding at both ends about equal. Change the shifts with the same sum and compare the "
+            "results."
+        ),
+        "formulas_latex": [
+            r"\rho_{A2} = \frac{\sqrt{d_{a2}^2 - d_{b2}^2}}{2}, \quad \rho_{A1} = a \sin \alpha_{wt} - \rho_{A2}",
+            r"\rho_{E1} = \frac{\sqrt{d_{a1}^2 - d_{b1}^2}}{2}, \quad \rho_{E2} = a \sin \alpha_{wt} - \rho_{E1}",
+            r"\zeta_1 = 1 - \frac{\rho_2}{u \rho_1}, \quad \zeta_2 = 1 - \frac{u \rho_1}{\rho_2}",
+            r"v_g = \omega_1 \left( 1 + \frac{1}{u} \right) g",
+        ],
+    },
+    "mechanical/M-4012": {
+        "group": "cylindrical-gears",
+        "slug": "m-4012-gear-tooth-thickness",
+        "featured_case": "M-4012-V1",
+        "guidance": (
+            "Use this to find how thick a tooth is, or how wide its space, on any circle: at the tip, at the "
+            "start of the root fillet or on the working pitch circle. Enter the reduction of the tooth "
+            "thickness if the gear is made with backlash."
+        ),
+        "formulas_latex": [
+            r"s_t = \frac{m_n \left( \frac{\pi}{2} + 2 x \tan \alpha_n \right) - \Delta s_n}{\cos \beta}",
+            r"\cos \alpha_{yt} = \frac{d_b}{d_y}",
+            r"s_{yt} = d_y \left( \frac{s_t}{d} + \operatorname{inv} \alpha_t - \operatorname{inv} \alpha_{yt} \right)",
+            r"e_{yt} = \frac{\pi d_y}{z} - s_{yt}",
+            r"s_{yn} = s_{yt} \cos \beta_y, \quad \tan \beta_y = \tan \beta \, \frac{d_y}{d}",
+        ],
+    },
+    "mechanical/M-4018": {
+        "group": "cylindrical-gears",
+        "slug": "m-4018-rack-and-pinion",
+        "featured_case": "M-4018-V1",
+        "guidance": (
+            "Use this for linear axes, gates and steering racks. The travel per turn depends on module, teeth "
+            "and helix angle, not on the profile shift. Give the height of the rack from its back to the "
+            "datum line to get the mounting distance of the shaft, and add torque and speed for force and "
+            "speed of the rack."
+        ),
+        "formulas_latex": [
+            r"d = \frac{z m_n}{\cos \beta}, \quad s_1 = \pi d",
+            r"a = \frac{d}{2} + x m_n, \quad a_0 = a + h_0",
+            r"g_\alpha = \frac{\sqrt{d_a^2 - d_b^2}}{2} - \frac{d}{2} \sin \alpha_t + \frac{m_n (h_a^* - x)}{\sin \alpha_t}",
+            r"\varepsilon_\alpha = \frac{g_\alpha z}{\pi d_b}",
+            r"v = \pi d n, \quad F_t = \frac{2 T}{d}",
+        ],
+    },
+    "mechanical/M-4101": {
+        "group": "gear-measurement",
+        "slug": "m-4101-gear-span-measurement",
+        "featured_case": "M-4101-V1",
+        "guidance": (
+            "Use this in the workshop to check a gear with a plate micrometer, or to find the profile shift "
+            "of an unknown gear. The calculation proposes how many teeth to span. Give the measured value to "
+            "get the deviation of the tooth thickness. Take the allowance for backlash from the drawing."
+        ),
+        "formulas_latex": [
+            r"W_k = m_n \cos \alpha_n \left[ (k - 0.5) \pi + z \operatorname{inv} \alpha_t \right] + 2 x m_n \sin \alpha_n",
+            r"k = \frac{z}{\pi} \left[ \frac{\tan \alpha_v}{\cos^2 \beta_b} - \frac{2 x \tan \alpha_n}{z} - \operatorname{inv} \alpha_t \right] + 0.5",
+            r"\cos \alpha_v = \frac{z \cos \alpha_t}{z + 2 x \cos \beta}",
+            r"d_M = \sqrt{d_b^2 + (W_k \cos \beta_b)^2}",
+            r"b_{min} = W_k \sin \beta_b",
+            r"E_s = \frac{E_W}{\cos \alpha_n}, \quad W_k(x_m) = W_m",
+        ],
+    },
+    "mechanical/M-4102": {
+        "group": "gear-measurement",
+        "slug": "m-4102-gear-over-pins",
+        "featured_case": "M-4102-V1",
+        "guidance": (
+            "Use this for gears that are too small, too narrow or internal, where a span cannot be measured. "
+            "Without a pin diameter a common size is proposed; enter the real diameter of the pins you have. "
+            "Give the measured value to get the tooth thickness deviation and the profile shift."
+        ),
+        "formulas_latex": [
+            r"\operatorname{inv} \alpha_{Rt} = \operatorname{inv} \alpha_t + \frac{D_M}{z m_n \cos \alpha_n} - \frac{\pi}{2 z} + \frac{2 x \tan \alpha_n}{z} \quad \text{(external)}",
+            r"\operatorname{inv} \alpha_{Rt} = \operatorname{inv} \alpha_t - \frac{D_M}{z m_n \cos \alpha_n} + \frac{\pi}{2 z} + \frac{2 x \tan \alpha_n}{z} \quad \text{(internal)}",
+            r"d_K = \frac{d_b}{\cos \alpha_{Rt}}",
+            r"M_R = d_K \pm D_M \quad (z \text{ even})",
+            r"M_R = d_K \cos \frac{90^\circ}{z} \pm D_M \quad (z \text{ odd})",
+            r"A_M = \frac{\cos \alpha_t}{\cos \beta \sin \alpha_{Rt}} \; \left( \cdot \cos \frac{90^\circ}{z} \text{ for odd } z \right)",
+        ],
+    },
+    "mechanical/M-4103": {
+        "group": "gear-measurement",
+        "slug": "m-4103-chordal-tooth-thickness",
+        "featured_case": "M-4103-V1",
+        "guidance": (
+            "Use this to set a gear tooth caliper, mostly for large gears that do not fit a micrometer. Set "
+            "the height first, then read the chord. The constant chord is handy because it is the same for "
+            "every number of teeth. Both heights start at the tip circle, so measure the real tip diameter as "
+            "well."
+        ),
+        "formulas_latex": [
+            r"s_n = m_n \left( \frac{\pi}{2} + 2 x \tan \alpha_n \right) - \Delta s_n",
+            r"z_v = z \, \frac{\operatorname{inv} \alpha_t}{\operatorname{inv} \alpha_n}, \quad \psi = \frac{s_n}{m_n z_v}",
+            r"s_c = m_n z_v \sin \psi",
+            r"h_c = m_n (h_a^* + x - k) + \frac{m_n z_v}{2} (1 - \cos \psi)",
+            r"s_{cc} = s_n \cos^2 \alpha_n",
+            r"h_{cc} = m_n (h_a^* + x - k) - \frac{s_{cc}}{2} \tan \alpha_n",
+        ],
+    },
+    "mechanical/M-4201": {
+        "group": "cylindrical-gears",
+        "slug": "m-4201-gear-tooth-forces",
+        "featured_case": "M-4201-V2",
+        "guidance": (
+            "Use this for the loads that a gear puts on its shaft. Give the torque, or power and speed. For "
+            "gears with profile shift, take the working pressure angle from mechanical/M-4005. Carry the "
+            "forces and the tilting moment into the shaft and bearing calculations, for example "
+            "mechanical/M-2001 and mechanical/M-3005."
+        ),
+        "formulas_latex": [
+            r"T = K_A \frac{P}{\omega}, \quad \omega = \frac{2 \pi n}{60}",
+            r"F_{bt} = \frac{2 T}{d_b}, \quad d_b = \frac{z m_n \cos \alpha_t}{\cos \beta}",
+            r"F_t = F_{bt} \cos \alpha_{wt}, \quad F_r = F_{bt} \sin \alpha_{wt}",
+            r"F_a = F_{bt} \tan \beta_b, \quad \sin \beta_b = \sin \beta \cos \alpha_n",
+            r"F_n = \frac{F_{bt}}{\cos \beta_b}",
+            r"d_w = \frac{d_b}{\cos \alpha_{wt}}, \quad M_a = \frac{F_a d_w}{2}",
+        ],
+    },
+    "mechanical/M-6001": {
+        "group": "belt-drives",
+        "slug": "m-6001-belt-length-geometry",
+        "featured_case": "M-6001-V1",
+        "guidance": (
+            "Start a belt drive here. Give the two pitch diameters and either the centre distance you have "
+            "room for or the length of a belt on offer. If you begin with the centre distance, pick the next "
+            "standard length and run it again with that length. The arc of contact on the small pulley goes "
+            "into mechanical/M-6003 and mechanical/M-6005."
+        ),
+        "formulas_latex": [
+            r"\sin \gamma = \frac{D - d}{2 C}, \quad \beta_1 = 180^\circ - 2 \gamma \quad \text{(open)}",
+            r"L = 2 C \cos \gamma + \frac{\pi}{2} (D + d) + \gamma (D - d) \quad \text{(open)}",
+            r"\sin \gamma = \frac{D + d}{2 C}, \quad \beta_1 = \beta_2 = 180^\circ + 2 \gamma \quad \text{(crossed)}",
+            r"L = 2 C \cos \gamma + \left( \frac{\pi}{2} + \gamma \right) (D + d) \quad \text{(crossed)}",
+            r"l_f = C \cos \gamma",
+        ],
+    },
+    "mechanical/M-6002": {
+        "group": "belt-drives",
+        "slug": "m-6002-multi-pulley-belt",
+        "featured_case": "M-6002-V2",
+        "guidance": (
+            "Use this for a belt that drives several machines or runs over idlers and tensioners. List the "
+            "pulleys in the order the belt meets them, with their positions and diameters. Set the column "
+            "outside to 1 for a pulley that presses on the back of the belt. The result names the pulley with "
+            "the smallest arc of contact, which usually slips first."
+        ),
+        "formulas_latex": [
+            r"l_i = \sqrt{a_i^2 - (r_{i+1} - r_i)^2}, \quad r < 0 \text{ outside}",
+            r"\theta_i = \theta_{a,i} - \arcsin \frac{r_{i+1} - r_i}{a_i}",
+            r"\beta_i = |\theta_i - \theta_{i-1}|",
+            r"L = \sum l_i + \sum \beta_i |r_i|",
+        ],
+    },
+    "mechanical/M-6003": {
+        "group": "belt-drives",
+        "slug": "m-6003-belt-tensions",
+        "featured_case": "M-6003-V1",
+        "guidance": (
+            "Use this to find the smallest tensions that carry the load without slipping. Take the arc of "
+            "contact of the small pulley from mechanical/M-6001. For a V-belt give the groove angle; the "
+            "wedge effect then raises the friction. Add the allowable tension to see how much power the belt "
+            "can carry at this speed. A drive is tensioned higher in practice, see mechanical/M-6005."
+        ),
+        "formulas_latex": [
+            r"F_u = \frac{P}{v}, \quad T_c = q v^2",
+            r"\mu' = \frac{\mu}{\sin(\varphi / 2)}, \quad m = e^{\mu' \beta}",
+            r"T_2 = T_c + \frac{F_u}{m - 1}",
+            r"T_1 = T_2 + F_u",
+            r"P_{max} = (T_{zul} - T_c) \left( 1 - \frac{1}{m} \right) v",
+        ],
+    },
+    "mechanical/M-6004": {
+        "group": "belt-drives",
+        "slug": "m-6004-best-belt-speed",
+        "featured_case": "M-6004-V1",
+        "guidance": (
+            "Use this when you can still choose the pulley size. A faster belt carries more power at the same "
+            "pull, until the centrifugal force uses up the tension. The best speed depends only on the "
+            "allowable tension and the mass of the belt. Add the speed you plan to see the power that is left "
+            "there."
+        ),
+        "formulas_latex": [
+            r"P_v = (T_{zul} - q v^2) \left( 1 - \frac{1}{m} \right) v, \quad m = e^{\mu' \beta}",
+            r"\frac{dP}{dv} = 0: \quad v_{opt} = \sqrt{\frac{T_{zul}}{3 q}}",
+            r"P_{opt} = \frac{2}{3}\, T_{zul} \left( 1 - \frac{1}{m} \right) v_{opt}",
+            r"v_0 = \sqrt{\frac{T_{zul}}{q}}",
+            r"T_c = q v^2",
+        ],
+    },
+    "mechanical/M-6005": {
+        "group": "belt-drives",
+        "slug": "m-6005-initial-belt-tension",
+        "featured_case": "M-6005-V2",
+        "guidance": (
+            "Use this for a drive with fixed centres that is tensioned once. Without an initial tension the "
+            "calculation returns the one that is needed; with one it returns the safety against slipping. The "
+            "shaft load goes into the shaft and bearing checks, for example mechanical/M-2006. Set the "
+            "tension on the machine with the span frequency from mechanical/M-6007."
+        ),
+        "formulas_latex": [
+            r"F_u = \frac{P}{v}, \quad T_c = q v^2, \quad m = e^{\mu' \beta}",
+            r"F_{0,min} = T_c + \frac{F_u}{2} \cdot \frac{m + 1}{m - 1}",
+            r"S = \frac{2 (F_0 - T_c)}{F_u} \cdot \frac{m - 1}{m + 1}",
+            r"T_1 = F_0 + \frac{F_u}{2}",
+            r"F_{s0} = 2 F_0 \sin \frac{\beta}{2}",
+            r"F_s = \sqrt{T_1'^2 + T_2'^2 - 2 T_1' T_2' \cos \beta}, \quad T' = T - T_c",
+        ],
+    },
+    "mechanical/M-6006": {
+        "group": "belt-drives",
+        "slug": "m-6006-belt-creep-ratio",
+        "featured_case": "M-6006-V1",
+        "guidance": (
+            "Use this when the speed of the driven pulley matters. A friction belt stretches more on the "
+            "tight side, so the driven pulley always lags a little under load. Take the two tensions from "
+            "mechanical/M-6003 or mechanical/M-6005. If the ratio has to be exact, use a synchronous belt or "
+            "a chain."
+        ),
+        "formulas_latex": [
+            r"v_1 = \frac{\pi (d_1 + t)\, n_1}{60}",
+            r"s = \frac{T_1 - T_2}{EA + T_1}",
+            r"v_2 = v_1 (1 - s)",
+            r"n_2 = \frac{60\, v_2}{\pi (d_2 + t)}",
+            r"i = \frac{n_1}{n_2}, \quad i_0 = \frac{d_2 + t}{d_1 + t}",
+            r"P_s = (T_1 - T_2)(v_1 - v_2)",
+        ],
+    },
+    "mechanical/M-6007": {
+        "group": "belt-drives",
+        "slug": "m-6007-belt-span-frequency",
+        "featured_case": "M-6007-V1",
+        "guidance": (
+            "Use this with a belt tension meter or a phone that shows the pitch of a sound. Tap the free span "
+            "of the belt at rest and read the frequency. To set a tension, give the tension instead and "
+            "tighten the belt until its span sounds at the frequency returned. Short spans of thick belts "
+            "need the bending stiffness as well."
+        ),
+        "formulas_latex": [
+            r"F = \frac{4 q l^2 f^2}{n^2} - \frac{n^2 \pi^2 EI}{l^2}",
+            r"f = \frac{n}{2 l} \sqrt{\frac{F + n^2 \pi^2 EI / l^2}{q}}",
+            r"F_s = \frac{4 q l^2 f^2}{n^2}",
+            r"c = \sqrt{\frac{F}{q}}",
+        ],
+    },
+    "mechanical/M-6103": {
+        "group": "belt-drives",
+        "slug": "m-6103-v-belt-count",
+        "featured_case": "M-6103-V1",
+        "guidance": (
+            "Use this to find how many V-belts a drive needs. Run it once with factors of 1 to get the arc of "
+            "contact, the belt speed and the speed ratio, read the rating and the factors from the standard "
+            "or the belt catalogue, and run it again. The page does not hold the rating tables. Round belt "
+            "lengths to one that is on offer before you start."
+        ),
+        "formulas_latex": [
+            r"P_a = P\, F_a",
+            r"P_1 = (P_r + P_d)\, F_c\, F_d",
+            r"N_0 = \frac{P_a}{P_1}, \quad N = \lceil N_0 \rceil",
+            r"\beta = 2 \arccos \frac{D - d}{2 C}",
+            r"v = \frac{\pi d n}{60}, \quad S = \frac{D}{d}",
+        ],
+    },
+    "mechanical/M-6202": {
+        "group": "belt-drives",
+        "slug": "m-6202-synchronous-belt-length",
+        "featured_case": "M-6202-X1",
+        "guidance": (
+            "Use this for timing belts of any profile, since only the pitch counts. Give the centre distance "
+            "you want to get the next belt, or the teeth of a belt on offer to get the exact centre distance. "
+            "Few teeth in mesh on the small pulley lower the load the belt can carry, so watch that result."
+        ),
+        "formulas_latex": [
+            r"d_1 = \frac{p z_1}{\pi}, \quad d_2 = \frac{p z_2}{\pi}",
+            r"\sin \gamma = \frac{|d_2 - d_1|}{2 C}",
+            r"L = 2 C \cos \gamma + \frac{\pi}{2} (d_1 + d_2) + \gamma |d_2 - d_1|",
+            r"z_b = \frac{L}{p} \quad \text{(whole number)}",
+            r"\beta = 180^\circ - 2 \gamma, \quad z_e = \left\lfloor \frac{z_{min}\, \beta}{360^\circ} \right\rfloor",
+        ],
+    },
+    "mechanical/M-6302": {
+        "group": "chain-drives",
+        "slug": "m-6302-sprocket-dimensions",
+        "featured_case": "M-6302-V2",
+        "guidance": (
+            "Use this to draw or check a chain wheel. Take the pitch and the largest roller diameter from the "
+            "data of the chain. The pitch diameter also gives the lever arm of the chain pull. For an odd "
+            "number of teeth the pins cannot sit opposite each other, which the measurement over pins takes "
+            "into account."
+        ),
+        "formulas_latex": [
+            r"d = \frac{p}{\sin(180^\circ / z)}, \quad d_f = d - d_r",
+            r"d_{a,max} = d + 1.25 p - d_r",
+            r"d_{a,min} = d + p \left( 1 - \frac{1.6}{z} \right) - d_r",
+            r"M_R = d + d_R \quad (z \text{ even})",
+            r"M_R = d \cos \frac{90^\circ}{z} + d_R \quad (z \text{ odd})",
+            r"r_{i,min} = 0.505\, d_r, \quad r_{i,max} = 0.505\, d_r + 0.069 \sqrt[3]{d_r}",
+            r"r_{e,max} = 0.12\, d_r (z + 2), \quad r_{e,min} = 0.008\, d_r (z^2 + 180)",
+            r"\alpha_{max} = 140^\circ - \frac{90^\circ}{z}, \quad \alpha_{min} = 120^\circ - \frac{90^\circ}{z}",
+        ],
+    },
+    "mechanical/M-6303": {
+        "group": "chain-drives",
+        "slug": "m-6303-chain-length-links",
+        "featured_case": "M-6303-X1",
+        "guidance": (
+            "Use this to order a chain. Give the centre distance you want; the calculation rounds the links "
+            "up to an even number, because an odd number needs a weak cranked link, and returns the centre "
+            "distance that belongs to it. Move the wheels a little closer than that so that the slack side "
+            "can sag."
+        ),
+        "formulas_latex": [
+            r"d_1 = \frac{p z_1}{\pi}, \quad d_2 = \frac{p z_2}{\pi}",
+            r"\sin \gamma = \frac{|d_2 - d_1|}{2 C}, \quad \beta = 180^\circ - 2 \gamma",
+            r"X_0 = \frac{1}{p} \left[ 2 C \cos \gamma + \frac{\pi}{2} (d_1 + d_2) + \gamma |d_2 - d_1| \right]",
+            r"X = 2 \left\lceil \frac{X_0}{2} \right\rceil",
+            r"L = X p",
+        ],
+    },
+    "mechanical/M-6306": {
+        "group": "chain-drives",
+        "slug": "m-6306-chain-polygon-effect",
+        "featured_case": "M-6306-X1",
+        "guidance": (
+            "Use this when a chain drive runs roughly or loudly, or when you choose the number of teeth. The "
+            "chain lies on the wheel as a polygon, so its speed changes with every tooth. The variation falls "
+            "with the square of the number of teeth. Give the mass that moves with the chain, such as a "
+            "conveyor load, to get the extra force."
+        ),
+        "formulas_latex": [
+            r"v_m = \frac{z p n}{60}",
+            r"v_{max} = \frac{\pi d n}{60}, \quad d = \frac{p}{\sin(180^\circ / z)}",
+            r"v_{min} = v_{max} \cos \frac{180^\circ}{z}",
+            r"\delta = \frac{v_{max} - v_{min}}{v_m}",
+            r"h = \frac{d}{2} \left( 1 - \cos \frac{180^\circ}{z} \right)",
+            r"a_{max} = \frac{\omega^2 p}{2}, \quad F_d = m\, a_{max}",
+            r"f_z = \frac{z n}{60}",
+        ],
+    },
+    "mechanical/M-6307": {
+        "group": "chain-drives",
+        "slug": "m-6307-chain-drive-forces",
+        "featured_case": "M-6307-V1",
+        "guidance": (
+            "Use this for the load a chain puts on its shafts and for the static check of a slow chain. Take "
+            "the mass per length and the breaking load from the chain data. The safety to ask for comes from "
+            "your rule or the chain maker. Fast chains fail by fatigue and wear long before they break, so "
+            "for them use the power chart of the maker as well."
+        ),
+        "formulas_latex": [
+            r"v = \frac{z p n}{60}, \quad F_u = \frac{P}{v}",
+            r"F_c = q v^2",
+            r"F_m = \max \left( \frac{q g l^2 \cos \alpha}{8 f}, \frac{q g l \sin \alpha}{2} \right)",
+            r"F_f = \sqrt{\left( F_m + \frac{q g l \sin \alpha}{2} \right)^2 + \left( \frac{q g l \cos \alpha}{2} \right)^2}",
+            r"F_1 = K_A F_u + F_c + F_f, \quad F_2 = F_c + F_f",
+            r"F_s = K_A F_u + 2 F_f",
+            r"S = \frac{F_B}{F_1}, \quad p_r = \frac{F_1}{A}",
+        ],
+    },
+    "mechanical/M-6311": {
+        "group": "chain-drives",
+        "slug": "m-6311-chain-sag-catenary",
+        "featured_case": "M-6311-X1",
+        "guidance": (
+            "Use this to see how far a chain, belt, rope or cable sags, or how much longer than the span it "
+            "has to be. Give one of the three: sag, horizontal tension or length of the strand. A small extra "
+            "length already gives a visible sag, which helps to judge the wear of a chain from the sag of its "
+            "slack side."
+        ),
+        "formulas_latex": [
+            r"c = \frac{H}{q g}, \quad u = \frac{l}{2 c}",
+            r"f = c (\cosh u - 1)",
+            r"s = 2 c \sinh u",
+            r"T = H + q g f",
+            r"\tan \theta = \sinh u",
         ],
     },
 }
