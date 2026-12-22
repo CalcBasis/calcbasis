@@ -28,4 +28,11 @@ from . import (  # noqa: F401
     l8006_gb_gravity_representative_value,
     l8101_gb_base_shear_method,
     l8103_gb_minimum_seismic_shear,
+    l8105_gb_edge_frame_torsion_factor,
+    l8106_gb_vertical_seismic_action,
+    l8107_gb_seismic_load_combination,
+    l8108_gb_seismic_adjustment_factor,
+    l8109_gb_elastic_drift_limit,
+    l8114_gb_seismic_joint_width,
+    l8201_gb_nonstructural_lateral_force,
 )
