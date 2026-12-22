@@ -204,6 +204,18 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   if (!images) problems.push('share images: none were built');
 }
 
+// Cloudflare refuses a deploy with more than 2000 static rules in _redirects; the dry run does not notice it.
+// Every calculation page has its short id either as a rule or as a redirect page (short-id-pages.mjs).
+{
+  const rules = read('dist/_redirects').split('\n').filter(Boolean);
+  if (rules.length > 2000) problems.push(`_redirects: ${rules.length} rules, Cloudflare allows 2000`);
+  const short = new Map([...rules.map((r) => r.split(' ')), ...generated.short_id_pages].map(([from, to]) => [from, to]));
+  for (const c of [...open, ...closed]) {
+    const [domain, id] = c.id.toLowerCase().split('/');
+    if (c.slug !== id && short.get(`/calculations/${domain}/${id}/`) !== `/calculations/${domain}/${c.slug}/`) problems.push(`${c.id}: the short address does not lead to its page`);
+  }
+}
+
 // Every hosted calculation in the catalog should have its public description; say so when one is missing.
 for (const c of catalog.calculations) if (c.availability !== 'available' && !closed.some((x) => x.id === c.id)) console.warn(`check-site: note: ${c.id} is hosted but has no entry in closed-catalog.json; it is listed without a page`);
 
