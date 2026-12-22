@@ -27,10 +27,11 @@ PORTS = Source(
     "Focke, in Heat Transfer Equipment Design, Hemisphere, 1988; quoted by Kakaç and Liu, Heat Exchangers: "
     "Selection, Rating and Thermal Design, and by Shah and Sekulić)",
     license_status="method_cited",
-    note="Δp_port = 1.4·N_p·ρ·u_p²/2 with the velocity u_p in the port. The figure 1.4 is quoted from memory; "
-    "none of the books was read. The channel loss is f·(L/d_h)·ρ·u²/2 per pass with Martin's Darcy "
-    "friction factor and L the distance between port centres along the plate (the straight length, not "
-    "the path along the corrugations), as stated in the ht library documentation.",
+    note="Δp_port = 1.4·N_p·ρ·u_p²/2 with the velocity u_p in the port. None of the books was read; the figure 1.4 "
+    "was found on 2026-12-22 in an open-access chapter on plate exchangers (IntechOpen 48647) that cites Shah "
+    "and Sekulić. The channel loss is f·(L/d_h)·ρ·u²/2 per pass with Martin's Darcy friction factor and L the "
+    "distance between port centres along the plate (the straight length, not the path along the corrugations), "
+    "as stated in the ht library documentation.",
 )
 
 

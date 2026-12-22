@@ -26,14 +26,15 @@ METHOD = Source(
     title="Tube-side pressure drop of shell-and-tube exchangers as built up in the design texts (Kern, Process "
     "Heat Transfer, 1950; Coulson and Richardson's Chemical Engineering, volume 6; Serth, Process Heat Transfer)",
     license_status="method_cited",
-    note="Friction in the straight tubes by the Darcy-Weisbach equation over the length of all passes, "
-    "divided by the viscosity correction (μ/μ_w)^0.14 in turbulent and (μ/μ_w)^0.25 in laminar flow; plus a "
-    "number of velocity heads per pass for the turn-round in the headers and the tube entrance and exit; plus "
-    "velocity heads in the nozzles. The texts differ in the header allowance: Kern uses 4 velocity heads per "
-    "pass, Coulson and Richardson 2.5 (both restated from memory); two public design notes read on 2026-12-17 "
-    "(University of Oklahoma S&T HEX design note; powderprocess.net tube-side page) give 0.9 for one pass and "
-    "1.6 per pass for several. The value is therefore an input without a default. The viscosity exponents "
-    "were read on the powderprocess.net page. The books were not read for this entry.",
+    note="Friction in the straight tubes by the Darcy-Weisbach equation over the length of all passes, divided by "
+    "the viscosity correction (μ/μ_w)^0.14 in turbulent and (μ/μ_w)^0.25 in laminar flow; plus a number of "
+    "velocity heads per pass for the turn-round in the headers and the tube entrance and exit; plus velocity "
+    "heads in the nozzles. The texts differ in the header allowance: Kern uses 4 velocity heads per pass "
+    "(found on 2026-12-22 in the shell-and-tube chapter of an IIT Delhi course), Coulson and Richardson 2.5 "
+    "(restated from memory); two public design notes read on 2026-12-17 (University of Oklahoma S&T HEX design "
+    "note; powderprocess.net tube-side page) give 0.9 for one pass and 1.6 per pass for several. The value is "
+    "therefore an input without a default. The viscosity exponents were read on the powderprocess.net page. "
+    "The books were not read for this entry.",
     url="https://powderprocess.net/Tools_html/Thermodynamics/Shell_Tube_Pressure_Drop_Tube_Side.html",
 )
 CHURCHILL = Source(

@@ -10,14 +10,16 @@ PART_5 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 5, 5.2.2 and 5.5.6: elastic stress "
     "analysis, protection against plastic collapse and ratcheting",
     license_status="method_cited",
-    note="Equivalent stresses of the linearized categories are limited to: general primary membrane P_m ≤ S; "
-    "local primary membrane P_L ≤ S_PL; primary membrane plus bending P_L + P_b ≤ S_PL; range of primary plus "
+    note="Equivalent stresses of the linearized categories are limited to: general primary membrane P_m ≤ S; local "
+    "primary membrane P_L ≤ S_PL; primary membrane plus bending P_L + P_b ≤ S_PL; range of primary plus "
     "secondary P_L + P_b + Q ≤ S_PS. S_PL = 1.5·S (the larger of 1.5·S and S_y is allowed when the "
     "yield-to-tensile ratio is at most 0.70 and S is not time dependent). S_PS is the larger of 3·S and 2·S_y, "
     "S and S_y being averages of the values at the highest and lowest temperature of the cycle (3·S only when "
-    "the yield-to-tensile ratio exceeds 0.70 or S is time dependent). The code text was not read; the limits "
-    "are restated from memory. GB/T 4732 (formerly JB 4732) uses the same structure with its design stress "
-    "intensity S_m.",
+    "the yield-to-tensile ratio exceeds 0.70 or S is time dependent). The code text was not read; on "
+    "2026-12-22 the limits S, 1.5·S and the larger of 3·S and 2·S_y (the latter up to a ratio of 0.70) were "
+    "found in a published analysis report to these rules (Pressure Vessel Engineering, PVEfea-9128). The "
+    "alternative of S_y for S_PL is not shown there and is restated from memory. GB/T 4732 (formerly JB 4732) "
+    "uses the same structure with its design stress intensity S_m.",
 )
 
 PL_BASIS = ("one_and_half_s", "larger_of_1_5_s_and_yield")

@@ -10,15 +10,16 @@ UG37 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-37 and UG-40: reinforcement "
     "required for openings in shells and formed heads, and limits of reinforcement",
     license_status="method_cited",
-    note="Area replacement for a nozzle inserted through the vessel wall. The code text was not read. The "
-    "formulas for A, A1 (both alternatives), A2 (with and without a pad), A3, A41, A42, A43 and A5 and the "
-    "strength reduction factors were checked against a published fabricator's calculation (Paget Equipment, "
+    note="Area replacement for a nozzle inserted through the vessel wall. The code text was not read. The formulas "
+    "for A, A1 (both alternatives), A2 (with and without a pad), A3, A41, A42, A43 and A5 and the strength "
+    "reduction factors were checked against a published fabricator's calculation (Paget Equipment, "
     "'Engineering example calculation', a 5 in. nozzle with a reinforcing pad on a 42 in. shell at 200 psi), "
     "which prints each formula with its numbers; that example is reproduced in the verification cases to four "
-    "figures, for internal and for external pressure. The form of A2 without a pad, the smaller of "
-    "5·(t_n − t_rn)·f_r2·t and 5·(t_n − t_rn)·f_r2·t_n, is the same formula with t_e = 0 and is from memory. "
-    "The limit of reinforcement along the wall, the larger of d and R_n + t_n + t on each side of the axis, "
-    "is from memory; the example confirms the value 2·d and the second form of A1 carries the other one.",
+    "figures, for internal and for external pressure. The form of A2 without a pad, the smaller of 5·(t_n − "
+    "t_rn)·f_r2·t and 5·(t_n − t_rn)·f_r2·t_n, is the same formula with t_e = 0. The limit of reinforcement "
+    "along the wall, the larger of d and R_n + t_n + t on each side of the axis, and the form of A2 without a "
+    "pad were found on 2026-12-22 in a public design guide (kezareng.com); the example confirms the value 2·d "
+    "and the second form of A1 carries the other one.",
 )
 
 

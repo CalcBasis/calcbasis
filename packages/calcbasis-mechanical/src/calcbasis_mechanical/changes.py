@@ -850,6 +850,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-9015": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 226},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "correction", "summary": "Kern's caloric temperature is counted from the colder end of the stream, T_low + F_c·(T_high − T_low), for heated streams as well as cooled ones.", "reason": "Version 1.0.0 was written from memory and used T_out + F_c·(T_in − T_out) for every stream, which counts from the hot end when the stream is heated. Found in our own review against published solutions of the examples in Kern's book.", "effect_on_results": "caloric_temperature of a heated stream was wrong unless F_c = 0.5: too high for F_c below 0.5 and too low above, by |1 − 2·F_c| times the temperature change (103 °F instead of 97 °F in Kern's example 5.6). Cooled streams and all other outputs are unchanged.", "erratum": "E-0017", "pr": 487},
     ],
     "mechanical/V-9018": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 226},

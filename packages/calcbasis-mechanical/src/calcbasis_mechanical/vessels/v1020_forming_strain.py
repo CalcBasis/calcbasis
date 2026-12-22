@@ -10,15 +10,17 @@ UCS79 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UCS-79(d) and Table UG-79-1: forming "
     "strain; bending geometry",
     license_status="method_cited",
-    note="Extreme fibre elongation in percent: cylinders formed from plate ε = (50·t/R_f)·(1 - R_f/R_o); "
-    "double curvature (heads) ε = (75·t/R_f)·(1 - R_f/R_o); pipe and tube bends ε = 100·r/R. R_f and R_o are "
-    "the final and original mean radii (R_o infinite for flat plate). The cylinder expression follows from "
-    "bending geometry (strain = half thickness times the change of curvature). For carbon and low-alloy "
-    "steel, heat treatment after cold forming is required above 5 % when one of the listed conditions "
-    "applies (lethal service, impact testing required, thickness over 16 mm before forming, thinning over "
-    "10 %, forming between 120 °C and 480 °C); otherwise up to 40 % is accepted for P-No. 1 Groups 1 and 2. "
-    "The code text was not read; the rule is restated from memory, and the limits for austenitic steels "
-    "(UHA-44) are tabulated by grade and temperature and are not reproduced.",
+    note="Extreme fibre elongation in percent: cylinders formed from plate ε = (50·t/R_f)·(1 - R_f/R_o); double "
+    "curvature (heads) ε = (75·t/R_f)·(1 - R_f/R_o); pipe and tube bends ε = 100·r/R. R_f and R_o are the "
+    "final and original mean radii (R_o infinite for flat plate). The cylinder expression follows from bending "
+    "geometry (strain = half thickness times the change of curvature). For carbon and low-alloy steel, heat "
+    "treatment after cold forming is required above 5 % when one of the listed conditions applies (lethal "
+    "service, impact testing required, thickness over 16 mm before forming, thinning over 10 %, forming "
+    "between 120 °C and 480 °C); otherwise up to 40 % is accepted for P-No. 1 Groups 1 and 2. The code text "
+    "was not read; on 2026-12-22 the formulas, the 5 % and 40 % limits and the conditions were compared with a "
+    "published description of UCS-79 (staticequipmentacademy.com) and with two calculation reports that print "
+    "them, and agree. The limits for austenitic steels (UHA-44) are tabulated by grade and temperature and "
+    "are not reproduced.",
 )
 
 SHAPES = ("cylinder", "double_curvature", "pipe_bend")

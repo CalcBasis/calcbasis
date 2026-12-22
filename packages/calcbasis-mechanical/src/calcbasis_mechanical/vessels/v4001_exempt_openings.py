@@ -12,14 +12,17 @@ UG36 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-36(c)(3): openings not requiring "
     "reinforcement calculations",
     license_status="method_cited",
-    note="In vessels not subject to rapid pressure fluctuations a single opening needs no reinforcement beyond "
-    "that inherent in the construction when: a welded, brazed or flued connection has a finished opening of at "
+    note="In vessels not subject to rapid pressure fluctuations a single opening needs no reinforcement beyond that "
+    "inherent in the construction when: a welded, brazed or flued connection has a finished opening of at "
     "most 89 mm (3.5 in) in a shell or head with a required minimum thickness of 10 mm (3/8 in) or less, or at "
-    "most 60 mm (2 3/8 in) in a thicker shell or head; a threaded, studded or expanded connection has a hole of "
-    "at most 60 mm; two isolated openings have centres no closer than the sum of their diameters; and in a "
-    "cluster of three or more no two centres are closer than (1 + 1.5·cos θ)·(d_1 + d_2) on cylinders and cones "
-    "(θ between the line of centres and the longitudinal axis) or 2.5·(d_1 + d_2) on doubly curved shells and "
-    "heads. The code text was not read; the rule is restated from memory.",
+    "most 60 mm (2 3/8 in) in a thicker shell or head; a threaded, studded or expanded connection has a hole "
+    "of at most 60 mm; two isolated openings have centres no closer than the sum of their diameters; and in a "
+    "cluster of three or more no two centres are closer than (1 + 1.5·cos θ)·(d_1 + d_2) on cylinders and "
+    "cones (θ between the line of centres and the longitudinal axis) or 2.5·(d_1 + d_2) on doubly curved "
+    "shells and heads. The code text was not read. On 2026-12-22 the 3.5 in limit, the condition on pressure "
+    "fluctuations and the three spacing rules were found in a public engineering course (R. W. Whitesides, "
+    "PDHonline M205); the fractions 3/8 in and 2 3/8 in were not legible in that copy and are restated from "
+    "memory.",
 )
 GB150_3 = Source(
     title="GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 8.1.4 (openings without additional reinforcement)",
