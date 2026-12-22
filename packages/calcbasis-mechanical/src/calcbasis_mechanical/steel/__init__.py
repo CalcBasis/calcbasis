@@ -392,6 +392,7 @@ from . import (  # noqa: F401
     g9307_multi_point_lift,
     g9308_beam_lifting_stability,
     g9403_en_vortex_shedding,
+    g9404_gb_pipe_rack_loads,
     g9405_equipment_support_legs,
     g9407_sign_post,
     g9501_en_cable_resistance,

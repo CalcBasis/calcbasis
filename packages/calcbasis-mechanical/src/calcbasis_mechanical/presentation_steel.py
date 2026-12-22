@@ -97,6 +97,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "G_1": r"G_1",
+    "B_s": r"B_s",
+    "F_r": r"F_r",
+    "h_t": r"h_t",
+    "F_fix": r"F_{fix}",
+    "W_t": r"W_t",
+    "F_gk": r"F_{gk}",
+    "k_j": r"k_j",
     "b_0/t": r"b_0/t",
     "N/Af": r"N/(Af)",
     "(b/t_f)_lim": r"(b/t_f)_{\lim}",
@@ -7821,6 +7829,22 @@ STEEL = {
             r"\dfrac{D}{t} \le k\,\dfrac{235}{f_{ay}}",
             r"\dfrac{h_0}{t_w} \le 90\left(1-1.65\dfrac{N}{Af}\right)\sqrt{\dfrac{235}{f_{ay}}}, \quad \dfrac{N}{Af} \le 0.14",
             r"\dfrac{h_0}{t_w} \le 33\left(2.3-\dfrac{N}{Af}\right)\sqrt{\dfrac{235}{f_{ay}}}, \quad \dfrac{N}{Af} > 0.14",
+        ],
+    },
+    "mechanical/G-9404": {
+        "group": "steel-systems",
+        "slug": "g-9404-gb-pipe-rack-loads",
+        "featured_case": "G-9404-V1",
+        "guidance": (
+            "Use this for the loads that pipes put on a pipe rack under the Chinese petrochemical load code GB 51006: enter the pipe weight, the share of the main hot pipe and the sliding surface, and it gives the thrust on a sliding, flexible or fixed rack. With the wind pressure it also gives the wind load of pipes and cable trays on one frame. The results are characteristic loads; combine them and check the frame separately."
+        ),
+        "formulas_latex": [
+            r"\alpha = \dfrac{G_1}{G_k}",
+            r"k_j = \dfrac{13\alpha - 1}{21\alpha + 1} \ge 0.2 \quad (n \ge 4,\ \alpha \le 0.6)",
+            r"F_{gk} = k_j \, \mu \, G",
+            r"F_{uk} = \dfrac{3 B_s k_j \Delta}{H^3}, \quad F = \min(F_{gk}, F_{uk})",
+            r"W_p = 0.7 \, (D + 0.1 L) \, s \, w",
+            r"W_t = 1.3 \, (h_t + 0.1 L) \, s \, w",
         ],
     },
 }

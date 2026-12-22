@@ -1,0 +1,316 @@
+calculation: mechanical/G-9404
+cases:
+- id: G-9404-V1
+  title: Beam with six pipes
+  kind: hand_calculation
+  source: 'α = 18/60 = 0.3; k_j = (3.9 − 1)/(6.3 + 1) = 2.9/7.3 = 0.39726; F = 0.39726·0.3·60 = 7.1507 kN. Pipes:
+    (0.5 + 0.6)·6 = 6.6 m², 0.7·6.6·0.6 = 2.772 kN; trays: 1.3·(0.2 + 0.6)·6·0.6 = 3.744 kN.'
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 18 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: steel
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+    wind_pressure: 0.6 kPa
+    beam_length: 6 m
+    rack_spacing: 6 m
+    largest_pipe_diameter: 500 mm
+    tray_height: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 7.15068
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      pipe_wind_load:
+        value: 2.772
+        unit: kN
+        rel_tol: 1.0e-05
+      tray_wind_load:
+        value: 3.744
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 7.15068
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 0.39726
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      pipe_wind_area:
+        value: 6.6
+        unit: m**2
+        rel_tol: 1.0e-05
+- id: G-9404-V2
+  title: Flexible rack
+  kind: hand_calculation
+  source: 3·4000·0.39726·0.03/6³ = 0.66210 kN, less than the friction thrust 7.1507 kN.
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 18 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: steel
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+    rack_stiffness: 4000 kN*m**2
+    pipe_expansion: 30 mm
+    rack_height: 6 m
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 0.6621
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 7.15068
+        unit: kN
+        rel_tol: 1.0e-05
+      flexible_thrust:
+        value: 0.6621
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 0.39726
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V3
+  title: Vibrating pipes at a crossing, with a fixed rack
+  kind: hand_calculation
+  source: 'G = 1.3·1.5·60 = 117 kN; α = 0.7 between 0.6 (0.5) and 0.8 (1.0): k_j = 0.75; F = 0.75·0.15·117 = 13.1625
+    kN; fixed rack 1.95·20 + 8 = 47 kN.'
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 42 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: stainless_steel
+    vibrating_pipes: 'yes'
+    crossing_rack: 'yes'
+    expansion_joint_force: 20 kN
+    sliding_rack_reaction: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 13.1625
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 117.0
+        unit: kN
+        rel_tol: 1.0e-05
+      fixed_rack_thrust:
+        value: 47.0
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 13.1625
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V4
+  title: Three pipes
+  kind: hand_calculation
+  source: 'α = 0.6 between 0.5 (0.5) and 0.7 (1.0): k_j = 0.75; F = 0.75·0.45·60 = 20.25 kN.'
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 36 kN
+    pipe_count: '3'
+    maximum_temperature: 180 degC
+    support_surface: concrete
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 20.25
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 20.25
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V5
+  title: One pipe on rollers
+  kind: hand_calculation
+  source: k_j = 1; F = 0.1·60 = 6 kN.
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 60 kN
+    pipe_count: '1'
+    maximum_temperature: 180 degC
+    support_surface: roller
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V6
+  title: Smallest hot pipe share that counts
+  kind: boundary
+  source: 'α = 0.15: (1.95 − 1)/(3.15 + 1) = 0.2289; F = 0.2289·0.1·60 kN.'
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 9 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: ptfe
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+  expect:
+    no_warnings: true
+    results:
+      sliding_thrust:
+        value: 1.37349
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      friction_thrust:
+        value: 1.37349
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_factor:
+        value: 0.228916
+        unit: '1'
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V7
+  title: Many pipes below 130 °C
+  kind: boundary
+  source: 'Ten pipes at 129 °C: the thrust may be neglected.'
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 18 kN
+    pipe_count: '10'
+    maximum_temperature: 129 degC
+    support_surface: steel
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+  expect:
+    warnings:
+    - thrust_neglected
+    results:
+      sliding_thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      vertical_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hot_pipe_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9404-V8
+  title: Vibrating pipes on a flexible rack
+  kind: reject
+  source: The standard gives no factor.
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 18 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: steel
+    vibrating_pipes: 'yes'
+    crossing_rack: 'no'
+    rack_stiffness: 4000 kN*m**2
+    pipe_expansion: 30 mm
+    rack_height: 6 m
+  expect_error: out_of_scope
+- id: G-9404-V9
+  title: Hot pipe heavier than all pipes
+  kind: reject
+  source: Not possible.
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 61 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: steel
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+  expect_error: invalid_value
+- id: G-9404-V10
+  title: Rack stiffness without height
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pipe_load: 60 kN
+    hot_pipe_load: 18 kN
+    pipe_count: '6'
+    maximum_temperature: 180 degC
+    support_surface: steel
+    vibrating_pipes: 'no'
+    crossing_rack: 'no'
+    rack_stiffness: 4000 kN*m**2
+    pipe_expansion: 30 mm
+  expect_error: missing_input

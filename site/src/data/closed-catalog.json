@@ -27316,7 +27316,7 @@
           "description": "l_b (5.25) or (5.27).",
           "unit": "mm",
           "symbol": "l_b",
-          "symbol_latex": "l_{b}"
+          "symbol_latex": "l_b"
         },
         {
           "name": "outer_reduction",
@@ -34166,7 +34166,7 @@
       "group": "steel-systems",
       "slug": "g-9401-gb-steel-stack",
       "guidance": "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service.",
-      "updated": "2026-12-22T17:22:15+00:00",
+      "updated": "2026-12-22T17:25:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34295,6 +34295,555 @@
               },
               "modulus_reduction": {
                 "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9402",
+      "name": "Panel of a square lattice tower (GB 50135)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Leg and brace forces in one X-braced panel of a square, straight or tapered steel lattice tower, with the least brace force, stability, strength and slenderness checks of the Chinese standard GB 50135-2019.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_width",
+          "description": "Distance between leg centres at the top of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "bottom_width",
+          "description": "Distance between leg centres at the bottom of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "panel_height",
+          "description": "Vertical height of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "height_above",
+          "description": "Tower height above the top of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the top of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear at the top of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design weight above, with its moment and shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "brace_type",
+          "description": "Rigid braces work in tension and compression; flexible ones in tension only.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rigid",
+            "tension_only"
+          ]
+        },
+        {
+          "name": "leg_area",
+          "description": "Gross area of one leg.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_l",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_l"
+        },
+        {
+          "name": "leg_net_area",
+          "description": "Net area of one leg; the gross area if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_ln",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{ln}"
+        },
+        {
+          "name": "leg_slenderness",
+          "description": "Slenderness of the leg between its nodes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "brace_area",
+          "description": "Gross area of one brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "brace_net_area",
+          "description": "Net area of one brace; the gross area if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_bn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{bn}"
+        },
+        {
+          "name": "brace_slenderness",
+          "description": "Slenderness of the brace, with its support at the crossing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class of legs and braces for the stability factor.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the legs, after any reduction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "brace_design_strength",
+          "description": "Design strength of the braces, for example reduced for an angle joined by one leg; as the legs if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Structural steel to GB 50017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "leg_utilization",
+          "description": "Leg, strength and stability.",
+          "unit": "1",
+          "symbol": "U_l",
+          "symbol_latex": "U_l"
+        },
+        {
+          "name": "brace_utilization",
+          "description": "Brace, strength and stability.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "slenderness_utilization",
+          "description": "Largest slenderness over its limit.",
+          "unit": "1",
+          "symbol": "U_λ",
+          "symbol_latex": "U_\\lambda"
+        },
+        {
+          "name": "leg_compression",
+          "description": "Largest leg compression, diagonal wind.",
+          "unit": "kN",
+          "symbol": "N_l",
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "leg_tension",
+          "description": "Largest leg tension, diagonal wind.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "brace_force",
+          "description": "Design brace force.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "statics_brace_force",
+          "description": "Brace force from statics.",
+          "unit": "kN",
+          "symbol": "N_b0",
+          "symbol_latex": "N_{b0}"
+        },
+        {
+          "name": "least_brace_force",
+          "description": "Least brace force of 5.2.3.",
+          "unit": "kN",
+          "symbol": "N_bm",
+          "symbol_latex": "N_{bm}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Brace shear over leg shear.",
+          "unit": "1",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "brace_length",
+          "description": "Brace length between nodes.",
+          "unit": "mm",
+          "symbol": "l_b",
+          "symbol_latex": "l_b"
+        },
+        {
+          "name": "leg_stability_factor",
+          "description": "Stability factor of the leg.",
+          "unit": "1",
+          "symbol": "φ_l",
+          "symbol_latex": "\\varphi_l"
+        },
+        {
+          "name": "brace_stability_factor",
+          "description": "Stability factor of the brace.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k = (b_1 − b)/(2·h_p)",
+          "latex": "k = \\frac{b_1 - b}{2 h_p}"
+        },
+        {
+          "text": "N_b = μ·(V/2 − M·k/b)/(2·(cos β + k·sin β))",
+          "latex": "N_b = \\mu \\, \\frac{V/2 - M k / b}{2 \\left( \\cos\\beta + k \\sin\\beta \\right)}"
+        },
+        {
+          "text": "N_l = [√2·|M/(2b) + N_b·sin β| + G/4]·√(1 + 2k²)",
+          "latex": "N_l = \\left[ \\sqrt{2} \\left| \\frac{M}{2 b} + N_b \\sin\\beta \\right| + \\frac{G}{4} \\right] \\sqrt{1 + 2 k^2}"
+        },
+        {
+          "text": "Δ = |V·b/(2·M·k) − 1| ≤ 0.4: N_b ≥ μ·(0.228 + 0.649·Δ)·b/h·N_l",
+          "latex": "\\Delta = \\left| \\frac{V b}{2 M k} - 1 \\right| \\le 0.4: \\quad N_b \\ge \\mu \\left( 0.228 + 0.649 \\Delta \\right) \\frac{b}{h} N_l"
+        },
+        {
+          "text": "N/(φ·A) ≤ f,  N/A_n ≤ f",
+          "latex": "\\frac{N}{\\varphi A} \\le f, \\quad \\frac{N}{A_n} \\le f"
+        }
+      ],
+      "assumptions": [
+        "Square tower with the same X-bracing on its four faces; brace forces from wind along a face, leg forces from wind along the diagonal, both with the same moment and shear.",
+        "Both braces of a face share the shear equally when they are rigid.",
+        "The weight goes into the legs only, and the same weight is used for the leg tension.",
+        "The least brace force is a share of the largest leg compression, weight included."
+      ],
+      "limitations": [
+        "Triangular towers, K-bracing, pretensioned braces and guyed masts are not covered.",
+        "Wind loads, gust response, horizontals, joints, foundations and deflections are not checked.",
+        "The slenderness follows from the bracing pattern and is entered, not worked out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50135-2019, Standard for design of high-rising structures (高耸结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.2.3; 5.5.1, 5.5.2; 5.5.4 with table 5.5.4; appendix B",
+          "note": "Least brace force where the braces carry little shear, strength and stability of legs and braces, and slenderness limits. Read from a public online copy with the formula images on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "Method of sections for a tapered, X-braced tower panel",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "One face carries half of the shear and moment for wind along a face. Equilibrium below the panel top gives the brace force and the leg force; wind along the diagonal raises the wind part of the leg force by √2. The weight is shared by the four legs."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "lattice tower leg force",
+        "square lattice tower bracing",
+        "telecom tower panel check",
+        "Eiffel effect least brace force",
+        "GB 50135 high-rising structures",
+        "格构塔",
+        "钢塔架 塔柱",
+        "斜杆最小内力",
+        "通信塔 电视塔 高耸结构设计标准"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9402-gb-lattice-tower-panel",
+      "guidance": "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service.",
+      "updated": "2026-12-22T17:36:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "cc31546a22310482",
+      "featured_case": "G-9402-V1",
+      "featured_cases": [
+        {
+          "id": "G-9402-V1",
+          "title": "Tapered tower panel with rigid braces",
+          "kind": "hand_calculation",
+          "source": "k = 0.1, l_b = √(4.5² + 5²·1.01) = 6.74537 m; N_b = (200 − 100)/(2·(cos β + 0.1·sin β)) = 67.4537 kN; N_l = [√2·(500 + N_b·sin β) + 75]·√1.02 = 861.303 kN; Δ = 1.00 > 0.4, so 5.2.3 sets no least force.",
+          "inputs": {
+            "top_width": "4 m",
+            "bottom_width": "5 m",
+            "panel_height": "5 m",
+            "height_above": "40 m",
+            "moment": "4000 kN*m",
+            "shear": "400 kN",
+            "axial_force": "300 kN",
+            "brace_type": "rigid",
+            "leg_area": "9100 mm**2",
+            "leg_slenderness": "100",
+            "brace_area": "2400 mm**2",
+            "brace_slenderness": "120",
+            "section_class": "b",
+            "design_strength": "215 MPa",
+            "yield_strength": "235 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.793257,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "leg_utilization": {
+                "value": 0.793257,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "brace_utilization": {
+                "value": 0.299289,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_utilization": {
+                "value": 0.666667,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "leg_compression": {
+                "value": 861.303,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "leg_tension": {
+                "value": 709.811,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "brace_force": {
+                "value": 67.4537,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "statics_brace_force": {
+                "value": 67.4537,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "shear_ratio": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "brace_length": {
+                "value": 6745.37,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "leg_stability_factor": {
+                "value": 0.554961,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "brace_stability_factor": {
+                "value": 0.436783,
                 "unit": "1",
                 "rel_tol": 1e-05
               }
@@ -35509,7 +36058,7 @@
       "group": "steel-systems",
       "slug": "g-9506-gb-suspension-cable",
       "guidance": "Use this for a shallow single cable or tie rod of a roof to the Chinese specification JGJ 257-2012. Give the initial load and tension, then the design and service loads, with an extra load on one half if needed, support movement and temperature: it finds the new tension, checks strength and deflection, and gives the node design force and the natural frequencies. It is part of the hosted service.",
-      "updated": "2026-12-22T17:23:20+00:00",
+      "updated": "2026-12-22T17:31:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35721,7 +36270,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{b}"
+          "symbol_latex": "f_b"
         },
         {
           "name": "pad_width",
@@ -35866,7 +36415,7 @@
           "description": "Counted length of branch.",
           "unit": "mm",
           "symbol": "l_b",
-          "symbol_latex": "l_{b}"
+          "symbol_latex": "l_b"
         },
         {
           "name": "plain_pipe_pressure",
@@ -39311,7 +39860,7 @@
           "description": "Beam bending stress of the span.",
           "unit": "MPa",
           "symbol": "f_b",
-          "symbol_latex": "f_{b}"
+          "symbol_latex": "f_b"
         },
         {
           "name": "deflection",

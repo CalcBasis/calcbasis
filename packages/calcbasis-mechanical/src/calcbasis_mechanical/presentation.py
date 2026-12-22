@@ -2666,6 +2666,13 @@ PIPING = {
             "Use this for a shallow single cable or tie rod of a roof to the Chinese specification JGJ 257-2012. Give the initial load and tension, then the design and service loads, with an extra load on one half if needed, support movement and temperature: it finds the new tension, checks strength and deflection, and gives the node design force and the natural frequencies. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9402": {
+        "group": "steel-systems",
+        "slug": "g-9402-gb-lattice-tower-panel",
+        "guidance": (
+            "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

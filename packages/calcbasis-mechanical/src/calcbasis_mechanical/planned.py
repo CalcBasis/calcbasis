@@ -1539,6 +1539,18 @@ _PLANNED = (
         keywords=('suspension cable roof', 'single cable half span load', 'cable tension resistance JGJ 257', 'natural frequency of a suspended cable', '索结构技术规程 JGJ 257', '单索', '悬索屋盖', '拉索抗拉力设计值', '索的自振频率'),
         related=('mechanical/G-9502', 'mechanical/G-9504'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9402',
+        name='Panel of a square lattice tower (GB 50135)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Leg and brace forces in one X-braced panel of a square, straight or tapered steel lattice tower, with the least brace force, stability, strength and slenderness checks of the Chinese standard GB 50135-2019.'
+        ),
+        methods=('GB 50135-2019 clauses 5.2.3, 5.5.1, 5.5.2, 5.5.4 and appendix B',),
+        keywords=('lattice tower leg force', 'square lattice tower bracing', 'telecom tower panel check', 'Eiffel effect least brace force', 'GB 50135 high-rising structures', '格构塔', '钢塔架 塔柱', '斜杆最小内力', '通信塔 电视塔 高耸结构设计标准'),
+        related=('mechanical/G-2302',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
