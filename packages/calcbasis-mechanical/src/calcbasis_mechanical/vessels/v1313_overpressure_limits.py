@@ -16,7 +16,8 @@ UG125 = Source(
     "device; by 16 % or 4 psi with multiple devices; and by 21 % when the excess pressure comes from fire or "
     "another unexpected external heat source. A single device is set no higher than the MAWP; with multiple "
     "devices only one needs to be set at or below the MAWP and the others may be set up to 105 % of it; a "
-    "supplemental device for fire may be set up to 110 %. Restated from memory; the code text was not read.",
+    "supplemental device for fire may be set up to 110 %. First restated from memory; checked on 2026-12-22 "
+    "against UG-125(c), (c)(1), (c)(2) and UG-134(a), (b) in the text of ASME VIII-1, 2010 edition, as incorporated by reference and reproduced in Appendix C of the Wisconsin Administrative Code, chapter SPS 341 (docs.legis.wisconsin.gov), which give the same values.",
 )
 
 LIMITS = {
