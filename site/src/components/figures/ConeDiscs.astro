@@ -1,0 +1,17 @@
+---
+/** Pulley of a variable-speed drive: closed above the axis, open below. Slots: Da, Db, phi, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = 134, k = 0.364; const gap = (r: number, open: number) => open + 2 * k * (r - 22);
+const belt = (r: number, open: number, s: number) => { const mid = 236 - open / 2; const p = [r + 9, r - 9].map((q) => [gap(q, open) / 2, c - s * q]); return `M${mid - p[0][0]} ${p[0][1]} H${mid + p[0][0]} L${mid + p[1][0]} ${p[1][1]} H${mid - p[1][0]} Z`; };
+const right = (s: number) => `M236 ${c - s * 22} L${236 + k * 96} ${c - s * 118} H${236 + k * 96 + 16} L292 ${c - s * 22} Z`;
+const left = (s: number, open: number) => `M${236 - open} ${c - s * 22} L${236 - open - k * 96} ${c - s * 118} H${236 - open - k * 96 - 16} L${180 - open} ${c - s * 22} Z`;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Section of a pulley with two cone discs on a shaft. Above the axis the discs are close and the belt runs outside; below they are apart and it runs close to the shaft.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="60" y={c - 22} width="300" height="44" fill="#eef2f3" /><path d={right(1)} fill="#dfe8ec" /><path d={right(-1)} fill="#dfe8ec" /><path d={left(1, 0)} fill="url(#hatch)" /><path d={left(-1, 44)} fill="url(#hatch)" /><path d={belt(100, 0, 1)} fill="#e6b8a5" /><path d={belt(39.6, 44, -1)} fill="#e6b8a5" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="24" y1={c} x2="430" y2={c} stroke-dasharray="12 4 2 4" /><path d={`M236 ${c - 100} H392 M214 ${c + 39.6} H392`} stroke-dasharray="2 4" /><line x1="384" y1={c} x2="384" y2={c - 100} marker-end="url(#ah)" /><line x1="384" y1={c} x2="384" y2={c + 39.6} marker-end="url(#ah)" /><path d={`M180 ${c - 22} V${c + 8} M136 ${c - 12} V${c + 22}`} stroke-dasharray="2 4" /><line x1="136" y1={c - 6} x2="180" y2={c - 6} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${236 - k * 34} ${c - 56} A36 36 0 0 1 ${236 + k * 34} ${c - 56}`} /></g>
+  <g class="sym halo"><Sym s={l.Db} x="390" y={c - 46} /><Sym s={l.Da} x="390" y={c + 28} /><Sym s={l.phi} x="236" y={c - 64} anchor="middle" /><Sym s={l.x} x="158" y={c + 12} anchor="middle" /></g>
+</svg>

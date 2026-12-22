@@ -1,0 +1,14 @@
+---
+/** Allowed tolerance over the actual size of a hole. Slots: T, Tmax, dM, dL, da, tz. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Diagram of the allowed position tolerance over the size of a hole. It starts with the value on the drawing at the smallest hole and grows one to one with the size.">
+  <Defs />
+  <path d="M110 200 V150 L350 60 V200 Z" fill="#f0d3c6" /><path d="M110 150 L350 60" stroke="#b93a0a" stroke-width="2.8" fill="none" /><path d="M110 150 H350" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="200" x2="424" y2="200" marker-end="url(#ah)" /><line x1="70" y1="212" x2="70" y2="24" marker-end="url(#ah)" /><path d="M110 200 V218 M350 200 V218 M250 200 V218" /><path d="M250 200 V97.5" stroke-dasharray="2 4" /><path d="M110 150 H70 M350 60 H70" stroke-dasharray="2 4" /><line x1="92" y1="200" x2="92" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <circle cx="250" cy="97.5" r="4.5" fill="#b93a0a" />
+  <g class="sym halo"><Sym s={l.dM} x="110" y="236" anchor="middle" /><Sym s={l.dL} x="350" y="236" anchor="middle" /><Sym s={l.da} x="250" y="236" anchor="middle" /><Sym s={l.T} x="98" y="181" /><Sym s={l.Tmax} x="62" y="65" anchor="end" /></g><g class="sym load halo"><Sym s={l.tz} x="243" y="92" anchor="end" /></g>
+</svg>

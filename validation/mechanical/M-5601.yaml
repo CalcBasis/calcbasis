@@ -1,0 +1,416 @@
+calculation: mechanical/M-5601
+cases:
+- id: M-5601-V1
+  title: Round pad, constant volume
+  kind: hand_calculation
+  source: Pressure between the plates by finite differences.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 15
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+    compression_force:
+      value: 10
+      unit: kN
+    shear_force:
+      value: 1
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 15.7333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 8237.95407
+        unit: N/mm
+        rel_tol: 1.0e-06
+      shear_stiffness:
+        value: 418.87902
+        unit: N/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 19.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 7853.98163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.21389363
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_strain:
+        value: 8.09262423
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.27323954
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_deflection:
+        value: 2.38732415
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 15.9154943
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.127323954
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5601-V2
+  title: Laminated round bearing
+  kind: hand_calculation
+  source: Ten thin layers with a compressible rubber.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 5
+      unit: mm
+    shear_modulus:
+      value: 0.9
+      unit: MPa
+    diameter:
+      value: 300
+      unit: mm
+    layer_count: 10
+    bulk_modulus:
+      value: 2000
+      unit: MPa
+    compression_force:
+      value: 400
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 680.592231
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 962164.599
+        unit: N/mm
+        rel_tol: 1.0e-06
+      shear_stiffness:
+        value: 1272.34502
+        unit: N/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 756.21359
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 70685.8347
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.415729284
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_strain:
+        value: 0.831458569
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 5.65884242
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5601-V3
+  title: Rectangular pad
+  kind: hand_calculation
+  source: Double Fourier series of the pressure.
+  inputs:
+    shape: rectangle
+    layer_thickness:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 0.7
+      unit: MPa
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 60
+      unit: mm
+    compression_force:
+      value: 8
+      unit: kN
+    shear_force:
+      value: 1.5
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 19.3883348
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 13959.601
+        unit: N/mm
+        rel_tol: 1.0e-06
+      shear_stiffness:
+        value: 504.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 27.6976211
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 7200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.57308228
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_strain:
+        value: 5.7308228
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.11111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_deflection:
+        value: 2.97619048
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 29.7619048
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.208333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5601-V4
+  title: Rectangular bridge bearing
+  kind: hand_calculation
+  source: Double Fourier series with a compressible rubber.
+  inputs:
+    shape: rectangle
+    layer_thickness:
+      value: 8
+      unit: mm
+    shear_modulus:
+      value: 0.9
+      unit: MPa
+    length:
+      value: 200
+      unit: mm
+    width:
+      value: 300
+      unit: mm
+    layer_count: 5
+    bulk_modulus:
+      value: 2000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 272.598428
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 408897.642
+        unit: N/mm
+        rel_tol: 1.0e-06
+      shear_stiffness:
+        value: 1350.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 302.887142
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 60000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: M-5601-B1
+  title: Round pad with S = 2.5
+  kind: boundary
+  source: E_c = 3·G·(1 + 2·S²) = 40.5·G.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 1
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 40.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5601-W1
+  title: Tall block under heavy load
+  kind: hand_calculation
+  source: Finite differences; the block is taller than wide.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 50
+      unit: mm
+    shear_modulus:
+      value: 0.6
+      unit: MPa
+    diameter:
+      value: 40
+      unit: mm
+    compression_force:
+      value: 1
+      unit: kN
+    shear_force:
+      value: 0.5
+      unit: kN
+  expect:
+    warnings:
+    - large_strain
+    - large_shear
+    - tall_block
+    - thick_layer
+    results:
+      shape_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 1.944
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stiffness:
+        value: 48.8580489
+        unit: N/mm
+        rel_tol: 1.0e-06
+      shear_stiffness:
+        value: 15.0796447
+        unit: N/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 3.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 20.4674567
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_strain:
+        value: 40.9349133
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.795774715
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_deflection:
+        value: 33.1572798
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_strain:
+        value: 66.3145596
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.397887358
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5601-R1
+  title: Round pad without a diameter
+  kind: reject
+  source: The outline is not known.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    length:
+      value: 50
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+  expect_error: missing_input
+- id: M-5601-R2
+  title: Bulk modulus of a foam
+  kind: reject
+  source: 20 MPa is too low for solid rubber.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+    bulk_modulus:
+      value: 20
+      unit: MPa
+  expect_error: invalid_value
+- id: M-5601-R3
+  title: Half a layer
+  kind: reject
+  source: The number of layers is whole.
+  inputs:
+    shape: round
+    layer_thickness:
+      value: 10
+      unit: mm
+    shear_modulus:
+      value: 0.8
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+    layer_count: 1.5
+  expect_error: invalid_value

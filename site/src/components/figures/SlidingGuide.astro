@@ -1,0 +1,15 @@
+---
+/** Slide on a guide, pushed beside its axis. Slots: Q, Fp, e, L, p, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A slide on a guide rail. The drive pushes beside the guide, so the slide tilts and presses with opposite edges on both faces.">
+  <Defs />
+  <rect x="20" y="78" width="400" height="36" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><path d="M120 50 H300 V78 H120 Z M120 114 H300 V204 H120 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" />
+  <path d="M120 114 V136 L210 114 Z M300 78 V56 L210 78 Z" fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="62" y1="182" x2="116" y2="182" marker-end="url(#af)" /><line x1="372" y1="96" x2="304" y2="96" marker-end="url(#af)" /><line x1="210" y1="10" x2="210" y2="46" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="10" y1="96" x2="436" y2="96" stroke-dasharray="12 4 2 4" /><path d="M62 182 H36" stroke-dasharray="2 4" /><line x1="44" y1="96" x2="44" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M120 204 V240 M300 204 V240" stroke-dasharray="2 4" /><line x1="120" y1="232" x2="300" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.e} x="50" y="145" /><Sym s={l.L} x="210" y="227" anchor="middle" /></g><g class="sym load halo"><Sym s={l.Q} x="88" y="174" anchor="middle" /><Sym s={l.Fp} x="346" y="90" anchor="middle" /><Sym s={l.p} x="136" y="152" /><Sym s={l.W} x="218" y="28" /></g>
+</svg>

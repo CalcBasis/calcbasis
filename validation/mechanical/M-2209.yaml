@@ -1,0 +1,306 @@
+calculation: mechanical/M-2209
+cases:
+- id: M-2209-V1
+  title: Key driven in with 15 kN
+  kind: hand_calculation
+  source: Balance of the key as linear equations; moment of the triangular pressure summed up over the width.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    key_width:
+      value: 14.0
+      unit: mm
+    key_length:
+      value: 70.0
+      unit: mm
+    friction: 0.12
+    driving_force:
+      value: 15.0
+      unit: kN
+    drive_in:
+      value: 3.0
+      unit: mm
+    yield_strength:
+      value: 275.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      key_force:
+        value: 59.9625384
+        unit: kN
+        rel_tol: 1.0e-06
+      driving_force_result:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slipping_torque:
+        value: 499.68782
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 359.775231
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 61.1862637
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 122.372527
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 14.3910092
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: 13.7834783
+        unit: kN
+        rel_tol: 1.0e-06
+      height_change:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_share:
+        value: 44.4991009
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2209-V2
+  title: Driving force for a torque with safety
+  kind: hand_calculation
+  source: Balance of the key as linear equations; moment of the triangular pressure summed up over the width.
+  inputs:
+    shaft_diameter:
+      value: 80.0
+      unit: mm
+    key_width:
+      value: 22.0
+      unit: mm
+    key_length:
+      value: 110.0
+      unit: mm
+    friction: 0.1
+    torque:
+      value: 900.0
+      unit: N*m
+    safety: 1.5
+  expect:
+    no_warnings: true
+    results:
+      key_force:
+        value: 115.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      driving_force_result:
+        value: 24.3127413
+        unit: kN
+        rel_tol: 1.0e-06
+      slipping_torque:
+        value: 1350.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 925.714286
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 47.8158205
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 95.6316411
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 23.1428571
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: 21.9753104
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2209-V3
+  title: Torque at the allowable pressure
+  kind: hand_calculation
+  source: Balance of the key as linear equations; moment of the triangular pressure summed up over the width.
+  inputs:
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    key_width:
+      value: 12.0
+      unit: mm
+    key_length:
+      value: 50.0
+      unit: mm
+    friction: 0.15
+    allowable_pressure:
+      value: 150.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      key_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      driving_force_result:
+        value: 13.9608162
+        unit: kN
+        rel_tol: 1.0e-06
+      slipping_torque:
+        value: 360.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 270.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 13.5
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: 13.0405642
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2209-B1
+  title: Taper as steep as twice the friction angle
+  kind: boundary
+  source: '1:x = tan(2·arctan μ): the key just stays in, so no force is needed to loosen it.'
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    key_width:
+      value: 14.0
+      unit: mm
+    key_length:
+      value: 70.0
+      unit: mm
+    friction: 0.05
+    taper: 9.975000001004169
+    driving_force:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      release_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: M-2209-W1
+  title: Steep key slides back, face yields
+  kind: hand_calculation
+  source: Balance of the key as linear equations; moment of the triangular pressure summed up over the width.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    key_width:
+      value: 14.0
+      unit: mm
+    key_length:
+      value: 40.0
+      unit: mm
+    friction: 0.08
+    taper: 5.0
+    driving_force:
+      value: 60.0
+      unit: kN
+    yield_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - not_self_locking
+    - key_yields
+    results:
+      key_force:
+        value: 164.585192
+        unit: kN
+        rel_tol: 1.0e-06
+      driving_force_result:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slipping_torque:
+        value: 1042.37288
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 658.340767
+        unit: N*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 293.902128
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 587.804256
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 26.3336307
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      pressure_share:
+        value: 293.902128
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2209-R1
+  title: Key wider than the shaft
+  kind: reject
+  source: 40 mm on a 30 mm shaft.
+  inputs:
+    shaft_diameter:
+      value: 30.0
+      unit: mm
+    key_width:
+      value: 40.0
+      unit: mm
+    key_length:
+      value: 70.0
+      unit: mm
+    friction: 0.12
+    driving_force:
+      value: 15.0
+      unit: kN
+  expect_error: invalid_value
+- id: M-2209-R2
+  title: Force and torque together
+  kind: reject
+  source: Only one of them can be given.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    key_width:
+      value: 14.0
+      unit: mm
+    key_length:
+      value: 70.0
+      unit: mm
+    friction: 0.12
+    driving_force:
+      value: 15.0
+      unit: kN
+    torque:
+      value: 200.0
+      unit: N*m
+  expect_error: conflicting_inputs

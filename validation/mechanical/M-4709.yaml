@@ -1,0 +1,359 @@
+calculation: mechanical/M-4709
+cases:
+- id: M-4709-V1
+  title: Reducer 1:11 with two discs
+  kind: hand_calculation
+  source: Disc outline as a set of points, normals and curvature by differences; pin forces from a small turn of
+    the disc.
+  inputs:
+    pins: 12
+    pin_circle_diameter:
+      value: 120.0
+      unit: mm
+    pin_diameter:
+      value: 12.0
+      unit: mm
+    eccentricity:
+      value: 3.0
+      unit: mm
+    output_torque:
+      value: 250.0
+      unit: N*m
+    disc_width:
+      value: 10.0
+      unit: mm
+    allowable_pressure:
+      value: 1200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: -11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_teeth:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_width:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_tip_diameter:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      disc_root_diameter:
+        value: 102.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_disc_radius:
+        value: 11.648363
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_pin_diameter:
+        value: 35.2967261
+        unit: mm
+        rel_tol: 1.0e-05
+      pin_gap:
+        value: 19.0582854
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_pin_force:
+        value: 1261.52309
+        unit: N
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 1016.4074
+        unit: MPa
+        rel_tol: 1.0e-05
+      loaded_pins:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_share:
+        value: 84.7006164
+        unit: percent
+        rel_tol: 1.0e-05
+- id: M-4709-V2
+  title: Forty pins, fixed disc, uneven load
+  kind: hand_calculation
+  source: Disc outline as a set of points, normals and curvature by differences; pin forces from a small turn of
+    the disc.
+  inputs:
+    pins: 40
+    pin_circle_diameter:
+      value: 180.0
+      unit: mm
+    pin_diameter:
+      value: 6.0
+      unit: mm
+    eccentricity:
+      value: 1.5
+      unit: mm
+    output_torque:
+      value: 900.0
+      unit: N*m
+    disc_width:
+      value: 14.0
+      unit: mm
+    fixed_part: disc
+    load_unevenness: 1.2
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_teeth:
+        value: 39.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_width:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_tip_diameter:
+        value: 177.0
+        unit: mm
+        rel_tol: 1.0e-06
+      disc_root_diameter:
+        value: 171.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_disc_radius:
+        value: 5.29172055
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_pin_diameter:
+        value: 16.5834411
+        unit: mm
+        rel_tol: 1.0e-05
+      pin_gap:
+        value: 8.12263723
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_pin_force:
+        value: 900.254024
+        unit: N
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 1037.57391
+        unit: MPa
+        rel_tol: 1.0e-05
+      loaded_pins:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4709-V3
+  title: Geometry only
+  kind: hand_calculation
+  source: Disc outline as a set of points, normals and curvature by differences; pin forces from a small turn of
+    the disc.
+  inputs:
+    pins: 30
+    pin_circle_diameter:
+      value: 150.0
+      unit: mm
+    pin_diameter:
+      value: 7.0
+      unit: mm
+    eccentricity:
+      value: 1.75
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: -29.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_teeth:
+        value: 29.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_width:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_tip_diameter:
+        value: 146.5
+        unit: mm
+        rel_tol: 1.0e-06
+      disc_root_diameter:
+        value: 139.5
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_disc_radius:
+        value: 5.1832977
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_pin_diameter:
+        value: 17.3665954
+        unit: mm
+        rel_tol: 1.0e-05
+      pin_gap:
+        value: 8.67926949
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4709-B1
+  title: Hardly any eccentricity
+  kind: boundary
+  source: With e → 0 the disc becomes a circle of the radius R − r.
+  inputs:
+    pins: 20
+    pin_circle_diameter:
+      value: 100.0
+      unit: mm
+    pin_diameter:
+      value: 6.0
+      unit: mm
+    eccentricity:
+      value: 1.0e-06
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      disc_tip_diameter:
+        value: 94.0
+        unit: mm
+        rel_tol: 1.0e-06
+      disc_root_diameter:
+        value: 94.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_disc_radius:
+        value: 47.0
+        unit: mm
+        rel_tol: 0.0001
+- id: M-4709-W1
+  title: Overloaded disc
+  kind: hand_calculation
+  source: Disc outline as a set of points, normals and curvature by differences; pin forces from a small turn of
+    the disc.
+  inputs:
+    pins: 12
+    pin_circle_diameter:
+      value: 120.0
+      unit: mm
+    pin_diameter:
+      value: 12.0
+      unit: mm
+    eccentricity:
+      value: 3.0
+      unit: mm
+    output_torque:
+      value: 1500.0
+      unit: N*m
+    discs: 1
+    disc_width:
+      value: 10.0
+      unit: mm
+    allowable_pressure:
+      value: 1200.0
+      unit: MPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      ratio:
+        value: -11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_teeth:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_width:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      disc_tip_diameter:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-06
+      disc_root_diameter:
+        value: 102.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_disc_radius:
+        value: 11.648363
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_pin_diameter:
+        value: 35.2967261
+        unit: mm
+        rel_tol: 1.0e-05
+      pin_gap:
+        value: 19.0582854
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_pin_force:
+        value: 15138.2771
+        unit: N
+        rel_tol: 1.0e-05
+      contact_pressure:
+        value: 3520.93851
+        unit: MPa
+        rel_tol: 1.0e-05
+      loaded_pins:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_share:
+        value: 293.411542
+        unit: percent
+        rel_tol: 1.0e-05
+- id: M-4709-R1
+  title: Eccentricity too large
+  kind: reject
+  source: K = e·z_p/R is above 1, the curve makes loops.
+  inputs:
+    pins: 20
+    pin_circle_diameter:
+      value: 100.0
+      unit: mm
+    pin_diameter:
+      value: 6.0
+      unit: mm
+    eccentricity:
+      value: 3.0
+      unit: mm
+  expect_error: invalid_value
+- id: M-4709-R2
+  title: Undercut disc
+  kind: reject
+  source: The pins are thicker than the sharpest place allows.
+  inputs:
+    pins: 20
+    pin_circle_diameter:
+      value: 100.0
+      unit: mm
+    pin_diameter:
+      value: 14.0
+      unit: mm
+    eccentricity:
+      value: 2.4
+      unit: mm
+  expect_error: invalid_value
+- id: M-4709-R3
+  title: Torque without a disc width
+  kind: reject
+  source: The pressure depends on the width.
+  inputs:
+    pins: 12
+    pin_circle_diameter:
+      value: 120.0
+      unit: mm
+    pin_diameter:
+      value: 12.0
+      unit: mm
+    eccentricity:
+      value: 3.0
+      unit: mm
+    output_torque:
+      value: 250.0
+      unit: N*m
+  expect_error: missing_input

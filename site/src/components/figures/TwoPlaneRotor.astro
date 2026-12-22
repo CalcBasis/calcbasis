@@ -1,0 +1,16 @@
+---
+/** Rotor with two eccentric masses and two correction planes. Slots: mA, mB, zA, zB, F1, F2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A rotor on two bearings. Two discs in the middle carry a heavy spot; one mass in each end disc cancels them.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="24" y="118" width="392" height="24" fill="#eef2f3" /><rect x="87" y="66" width="18" height="128" fill="#dfe8ec" /><rect x="171" y="86" width="18" height="88" fill="#e9eef0" /><rect x="253" y="86" width="18" height="88" fill="#e9eef0" /><rect x="335" y="66" width="18" height="128" fill="#dfe8ec" /><path d="M36 142 l-12 20 h24 z M404 142 l-12 20 h24 z" fill="url(#hatch)" /></g>
+  <g fill="#b93a0a"><circle cx="180" cy="98" r="8" /><circle cx="262" cy="164" r="8" /></g><g fill="#3a4a52"><circle cx="96" cy="182" r="8" /><circle cx="344" cy="80" r="8" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="180" y1="84" x2="180" y2="48" marker-end="url(#af)" /><line x1="262" y1="178" x2="262" y2="214" marker-end="url(#af)" /></g>
+  <g stroke="#14232b" stroke-width="2" fill="none"><line x1="96" y1="196" x2="96" y2="216" marker-end="url(#ah)" /><line x1="344" y1="64" x2="344" y2="40" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="14" y1="130" x2="430" y2="130" stroke-dasharray="12 4 2 4" /><path d="M96 216 V252 M344 194 V252 M36 162 V252" stroke-dasharray="2 4" /><line x1="36" y1="229" x2="96" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="36" y1="246" x2="344" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.mA} x="112" y="188" /><Sym s={l.mB} x="360" y="84" /><Sym s={l.zA} x="66" y="223" anchor="middle" /><Sym s={l.zB} x="222" y="241" anchor="middle" /><Sym s={l.F1} x="36" y="110" anchor="middle" /><Sym s={l.F2} x="404" y="110" anchor="middle" /></g>
+</svg>
