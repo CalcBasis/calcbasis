@@ -2,7 +2,8 @@
 
 For every open-source calculation this lists its verification cases and runs the
 featured case through the engine, so the numbers on a calculation page are the
-engine's own. It also parses ERRATA.md and writes short-id redirects.
+engine's own. It also parses ERRATA.md and writes short-id redirects: rules in _redirects up to
+MAX_RULES, and the rest as a list from which short-id-pages.mjs writes small redirect pages.
 
 Run from the repository root:  uv run python site/scripts/export_site_data.py
 Output (not committed):         site/src/data/generated.json, site/public/_redirects
@@ -21,6 +22,8 @@ from calcbasis.registry import default_registry
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
+# Cloudflare refuses a deploy with more than 2000 static rules in _redirects.
+MAX_RULES = 1900
 
 
 def run_featured(case: validation.Case) -> dict:
@@ -96,13 +99,13 @@ def main() -> int:
     closed_pages = {c["id"] for c in json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]}
 
     out: dict[str, dict] = {}
-    redirects: list[str] = []
+    redirects: list[tuple[str, str]] = []
     for calc in catalog["calculations"]:
         domain, short = calc["id"].split("/")
         short_slug = short.lower()
         has_page = calc["availability"] == "available" or calc["id"] in closed_pages
         if has_page and calc["slug"] != short_slug:
-            redirects.append(f"/calculations/{domain}/{short_slug}/ /calculations/{domain}/{calc['slug']}/ 301")
+            redirects.append((f"/calculations/{domain}/{short_slug}/", f"/calculations/{domain}/{calc['slug']}/"))
         if calc["availability"] != "available":
             continue
         mine = by_calc.get(calc["id"], [])
@@ -127,15 +130,24 @@ def main() -> int:
     (SITE / "src" / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "src" / "data" / "generated.json").write_text(
         json.dumps(
-            {"calculations": out, "errata": errata(), "notes": note_runs(), "keywords": keywords},
+            {
+                "calculations": out,
+                "errata": errata(),
+                "notes": note_runs(),
+                "keywords": keywords,
+                "short_id_pages": redirects[MAX_RULES:],
+            },
             ensure_ascii=False,
             indent=1,
         )
         + "\n",
         encoding="utf-8",
     )
-    (SITE / "public" / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
-    print(f"site data: {len(out)} calculations, {len(redirects)} redirects")
+    rules = [f"{source} {target} 301" for source, target in redirects[:MAX_RULES]]
+    (SITE / "public" / "_redirects").write_text("\n".join(rules) + "\n", encoding="utf-8")
+    print(
+        f"site data: {len(out)} calculations, {len(rules)} redirect rules, {len(redirects) - len(rules)} redirect pages"
+    )
     return 0
 
 
