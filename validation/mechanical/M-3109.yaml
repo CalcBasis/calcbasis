@@ -1,0 +1,148 @@
+calculation: mechanical/M-3109
+cases:
+- id: M-3109-V1
+  title: Four equal bearings
+  kind: hand_calculation
+  source: L_sys = 40000/4^(1/1.5) = 15874.0105 h. For 20000 h every bearing needs 20000·4^(2/3) = 50396.8420 h.
+  inputs:
+    bearings:
+    - basic_life:
+        value: 40000
+        unit: h
+      quantity: 4
+    required_life:
+      value: 20000
+      unit: h
+  expect:
+    warnings:
+    - system_life_too_short
+    results:
+      system_life:
+        value: 15874.0105
+        unit: h
+        rel_tol: 1.0e-06
+      life_over_weakest:
+        value: 0.396850263
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_single_life:
+        value: 50396.842
+        unit: h
+        rel_tol: 1.0e-06
+      life_ratio:
+        value: 0.793700526
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3109-V2
+  title: Gearbox with different bearings
+  kind: hand_calculation
+  source: Σ N·L^(−1.5) = 3.5258911e-07, L_sys = 20036.4480 h. After 15000 h the product of the single reliabilities
+    is 93.402972 %.
+  inputs:
+    bearings:
+    - basic_life:
+        value: 30000
+        unit: h
+    - basic_life:
+        value: 60000
+        unit: h
+      quantity: 2
+    - basic_life:
+        value: 120000
+        unit: h
+    service_time:
+      value: 15000
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      system_life:
+        value: 20036.448
+        unit: h
+        rel_tol: 1.0e-06
+      system_reliability:
+        value: 93.4029723
+        unit: percent
+        rel_tol: 1.0e-06
+      critical_row:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 54.5819714
+        unit: percent
+        rel_tol: 1.0e-06
+      life_over_weakest:
+        value: 0.667881599
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3109-V3
+  title: Two bearings with a slope of 1
+  kind: hand_calculation
+  source: 'With e = 1 the failure rates add up: 1/L_sys = 1/20000 + 1/30000, L_sys = 12000 h.'
+  inputs:
+    bearings:
+    - basic_life:
+        value: 20000
+        unit: h
+    - basic_life:
+        value: 30000
+        unit: h
+    weibull_slope: 1.0
+  expect:
+    no_warnings: true
+    results:
+      system_life:
+        value: 12000.0
+        unit: h
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3109-B1
+  title: A single bearing
+  kind: boundary
+  source: 'One bearing is its own system: 25000 h, exactly the required life.'
+  inputs:
+    bearings:
+    - basic_life:
+        value: 25000
+        unit: h
+    required_life:
+      value: 24999.99999
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      system_life:
+        value: 25000.0
+        unit: h
+        rel_tol: 1.0e-06
+      life_over_weakest:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_single_life:
+        value: 25000.0
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3109-R1
+  title: Half a bearing
+  kind: reject
+  source: The number of bearings must be whole.
+  inputs:
+    bearings:
+    - basic_life:
+        value: 25000
+        unit: h
+      quantity: 1.5
+  expect_error: out_of_scope

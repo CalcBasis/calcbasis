@@ -240,3 +240,57 @@ def test_equivalent_load_is_continuous_at_the_limit_for_double_row_rollers():
 def test_iso_281_factors_meet_at_e(kind, low, x, high):
     # 1 + 1.5·low against x + 1.5·high: the factors of the standard are rounded, the step stays within 0.5 %.
     assert 1 + 1.5 * low == pytest.approx(x + 1.5 * high, rel=5e-3)
+
+
+def test_shaft_deflection_does_not_depend_on_how_the_shaft_is_cut():
+    def run(sections):
+        return api.run_calculation(
+            "mechanical/M-2101",
+            {
+                "sections": sections,
+                "bearing_a_position": {"value": 40, "unit": "mm"},
+                "bearing_b_position": {"value": 560, "unit": "mm"},
+                "loads": [
+                    {"position": {"value": 200, "unit": "mm"}, "force": {"value": 3, "unit": "kN"}},
+                    {"position": {"value": 600, "unit": "mm"}, "force": {"value": -1, "unit": "kN"}},
+                ],
+            },
+        )["results"]
+
+    def step(length):
+        return {"length": {"value": length, "unit": "mm"}, "outer_diameter": {"value": 45, "unit": "mm"}}
+
+    whole, cut = run([step(600)]), run([step(110), step(290), step(200)])
+    for name, entry in whole.items():
+        assert cut[name]["value"] == pytest.approx(entry["value"], rel=1e-6)
+
+
+def test_equal_chain_has_the_frequencies_of_the_closed_formula():
+    count = 12
+    rotors = [
+        {"inertia": {"value": 0.2, "unit": "kg*m**2"}, "stiffness": {"value": 5000, "unit": "N*m/rad"}}
+        for _ in range(count)
+    ]
+    results = api.run_calculation("mechanical/M-2110", {"rotors": rotors})["results"]
+    for order, name in enumerate(("first", "second", "third"), 1):
+        omega = 2.0 * math.sqrt(5000 / 0.2) * math.sin(order * math.pi / (2 * count))
+        assert results[f"{name}_natural_frequency"]["value"] == pytest.approx(omega / (2 * math.pi), rel=1e-9)
+
+
+def test_system_life_agrees_with_the_product_of_the_single_reliabilities():
+    lives, time = (18000.0, 40000.0, 95000.0), 12000.0
+    product = 1.0
+    for life in lives:
+        single = api.run_calculation(
+            "mechanical/M-3108",
+            {"basic_life": {"value": life, "unit": "h"}, "service_time": {"value": time, "unit": "h"}},
+        )["results"]
+        product *= single["reliability_at_time"]["value"] / 100
+    system = api.run_calculation(
+        "mechanical/M-3109",
+        {
+            "bearings": [{"basic_life": {"value": life, "unit": "h"}} for life in lives],
+            "service_time": {"value": time, "unit": "h"},
+        },
+    )["results"]
+    assert system["system_reliability"]["value"] == pytest.approx(product * 100, rel=1e-9)

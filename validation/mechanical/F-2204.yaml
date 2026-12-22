@@ -1,0 +1,97 @@
+calculation: mechanical/F-2204
+cases:
+- id: F-2204-P1
+  title: Esposito Example 7.7, motor side
+  kind: published
+  source: 'Esposito Example 7.7 (FOSSEE companion): a motor that gives 77.5 N·m at 400 rpm and 70 bar with 0.90 and 0.92
+    has 77.3 cm³ and takes 5.60e-4 m³/s.'
+  inputs:
+    load_torque: 77.5 N*m
+    load_speed: 400 rpm
+    pressure_difference: 70 bar
+    hydromechanical_efficiency: 0.9
+    volumetric_efficiency: 0.92
+  expect:
+    no_warnings: true
+    results:
+      required_displacement:
+        value: 77.3
+        unit: cm**3/rev
+        rel_tol: 0.001
+      flow:
+        value: 0.00056
+        unit: m**3/s
+        rel_tol: 0.002
+- id: F-2204-V1
+  title: 'Winch: 2000 N·m at 30 rpm through a 20:1 gearbox'
+  kind: hand_calculation
+  source: 'T = 2000/(20 x 0.95) = 105.263158 N·m, n = 600 rpm; V_g = 2π·T/(180 bar x 0.92) = 39.938884 cm³; with 45 cm³:
+    159.75554 bar and 45 x 0.6/0.94 = 28.723404 L/min.'
+  inputs:
+    load_torque: 2000 N*m
+    load_speed: 30 rpm
+    pressure_difference: 180 bar
+    hydromechanical_efficiency: 0.92
+    volumetric_efficiency: 0.94
+    gear_ratio: 20
+    gear_efficiency: 0.95
+    chosen_displacement: 45 cm**3/rev
+  expect:
+    no_warnings: true
+    results:
+      required_displacement:
+        value: 39.9388845
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 105.263158
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 600.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      working_pressure:
+        value: 159.755538
+        unit: bar
+        rel_tol: 1.0e-06
+      flow:
+        value: 28.7234043
+        unit: L/min
+        rel_tol: 1.0e-06
+      output_power:
+        value: 6.61387927
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2204-B1
+  title: Chosen motor too small
+  kind: boundary
+  source: 32 cm³ would need 224.6562 bar; flagged.
+  inputs:
+    load_torque: 2000 N*m
+    load_speed: 30 rpm
+    pressure_difference: 180 bar
+    hydromechanical_efficiency: 0.92
+    volumetric_efficiency: 0.94
+    gear_ratio: 20
+    gear_efficiency: 0.95
+    chosen_displacement: 32 cm**3/rev
+  expect:
+    warnings:
+    - motor_too_small
+    results:
+      working_pressure:
+        value: 224.656225
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2204-R1
+  title: Efficiency above 1
+  kind: reject
+  source: An efficiency cannot be above 1.
+  inputs:
+    load_torque: 200 N*m
+    load_speed: 30 rpm
+    pressure_difference: 180 bar
+    hydromechanical_efficiency: 1.2
+    volumetric_efficiency: 0.94
+  expect_error: out_of_scope

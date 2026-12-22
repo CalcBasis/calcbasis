@@ -1,0 +1,152 @@
+calculation: mechanical/F-2301
+cases:
+- id: F-2301-P1
+  title: Esposito Example 7.7
+  kind: published
+  source: 'Esposito Example 7.7 (FOSSEE companion): pump 82 cm³ at 500 rpm, motor 77.3 cm³, 70 bar. Printed: 400 rpm, 77.5
+    N·m, 5.60e-4 m³/s and 3248 W.'
+  inputs:
+    pump_displacement: 82 cm**3/rev
+    motor_displacement: 77.3 cm**3/rev
+    speed: 500 rpm
+    pressure_difference: 70 bar
+    pump_volumetric_efficiency: 0.82
+    motor_volumetric_efficiency: 0.92
+    pump_hydromechanical_efficiency: 0.88
+    motor_hydromechanical_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      motor_speed:
+        value: 400.0
+        unit: rpm
+        rel_tol: 0.001
+      output_torque:
+        value: 77.5
+        unit: N*m
+        rel_tol: 0.001
+      output_power:
+        value: 3.248
+        unit: kW
+        rel_tol: 0.0015
+      flow:
+        value: 0.00056
+        unit: m**3/s
+        rel_tol: 0.002
+- id: F-2301-P2
+  title: University of Florida example
+  kind: published
+  source: 'ABE 5152 chapter 6: pump and motor of 1.925 in³/rev, 2400 rpm, 0.90 volumetric efficiency each. Printed: 18 gpm,
+    1944 rpm and 0.81. The hydromechanical efficiencies are set to 1 here.'
+  inputs:
+    pump_displacement: 1.925 in**3/rev
+    motor_displacement: 1.925 in**3/rev
+    speed: 2400 rpm
+    pump_volumetric_efficiency: 0.9
+    motor_volumetric_efficiency: 0.9
+    pump_hydromechanical_efficiency: 1
+    motor_hydromechanical_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      motor_speed:
+        value: 1944.0
+        unit: rpm
+        rel_tol: 0.0001
+      speed_ratio:
+        value: 0.81
+        unit: '1'
+        rel_tol: 0.0001
+      flow:
+        value: 18.0
+        unit: gpm
+        rel_tol: 0.0001
+      overall_efficiency:
+        value: 0.81
+        unit: '1'
+        rel_tol: 0.0001
+- id: F-2301-V1
+  title: Wheel drive 45/80 cm³ at 300 bar
+  kind: hand_calculation
+  source: n_m = 45 x 2000 x 0.95 x 0.94/80 = 1004.6250 rpm; T_m = 80e-6 x 3e7 x 0.93/2π = 355.23383 N·m; T_p = 45e-6 x 3e7/(2π
+    x 0.94) = 228.57359 N·m; η = 0.78066060.
+  inputs:
+    pump_displacement: 45 cm**3/rev
+    motor_displacement: 80 cm**3/rev
+    speed: 2000 rpm
+    pump_volumetric_efficiency: 0.95
+    motor_volumetric_efficiency: 0.94
+    pump_hydromechanical_efficiency: 0.94
+    motor_hydromechanical_efficiency: 0.93
+    pressure_difference: 300 bar
+  expect:
+    no_warnings: true
+    results:
+      motor_speed:
+        value: 1004.625
+        unit: rpm
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 355.233833
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 228.573588
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_power:
+        value: 37.37205
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 47.8723404
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.7806606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2301-B1
+  title: No losses, equal displacements
+  kind: boundary
+  source: The motor turns as fast as the pump with the same torque.
+  inputs:
+    pump_displacement: 50 cm**3/rev
+    motor_displacement: 50 cm**3/rev
+    speed: 1500 rpm
+    pump_volumetric_efficiency: 1
+    motor_volumetric_efficiency: 1
+    pump_hydromechanical_efficiency: 1
+    motor_hydromechanical_efficiency: 1
+    pressure_difference: 100 bar
+  expect:
+    results:
+      motor_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 79.5774715
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 79.5774715
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2301-R1
+  title: Motor displacement zero
+  kind: reject
+  source: A motor swivelled to zero would run away.
+  inputs:
+    pump_displacement: 50 cm**3/rev
+    motor_displacement: 0 cm**3/rev
+    speed: 1500 rpm
+    pump_volumetric_efficiency: 0.82
+    motor_volumetric_efficiency: 0.92
+    pump_hydromechanical_efficiency: 0.88
+    motor_hydromechanical_efficiency: 0.9
+  expect_error: out_of_scope

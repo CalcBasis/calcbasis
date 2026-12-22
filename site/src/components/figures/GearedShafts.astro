@@ -1,0 +1,16 @@
+---
+/** Two shafts joined by a gear pair, a rotor on each. Slots: J1, J2 (inertias), k1, k2 (torsional stiffnesses), n1, n2 (speeds). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Two shafts joined by a small and a large gear, with a rotor at the far end of each shaft.">
+  <Defs />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><rect x="84" y="61" width="122" height="14" /><rect x="238" y="149" width="112" height="14" /></g>
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5"><rect x="50" y="28" width="34" height="80" /><rect x="206" y="42" width="32" height="52" fill="url(#hatch)" /><rect x="206" y="94" width="32" height="124" fill="url(#hatch)" /><rect x="350" y="98" width="38" height="116" /></g>
+  <g stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4"><line x1="20" y1="68" x2="258" y2="68" /><line x1="186" y1="156" x2="424" y2="156" /></g>
+  <g stroke="#1f6f8b" stroke-width="1.5" fill="none"><path d="M92 73 L124 63 M126 73 L158 63 M160 73 L192 63" /><path d="M246 161 L276 151 M278 161 L308 151 M310 161 L340 151" /></g>
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><path d="M36 94 C24 80 24 56 36 42" marker-end="url(#af)" /><path d="M402 128 C414 142 414 170 402 184" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.J1} x={67} y={128} anchor="middle" /><Sym s={l.J2} x={369} y={90} anchor="middle" /><Sym s={l.k1} x={144} y={52} anchor="middle" /><Sym s={l.k2} x={294} y={182} anchor="middle" /><Sym s={l.n1} x={26} y={34} anchor="middle" /><Sym s={l.n2} x={416} y={204} anchor="middle" /></g>
+</svg>

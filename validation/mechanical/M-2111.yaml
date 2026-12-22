@@ -1,0 +1,151 @@
+calculation: mechanical/M-2111
+cases:
+- id: M-2111-V1
+  title: 'Motor, reducer 4 : 1 and machine'
+  kind: hand_calculation
+  source: 'The slow shaft turns at a quarter of the motor speed: factor 1/16. J_ref = 0.05 + 2/16 = 0.175 kg·m².
+    k'' of the slow shaft = 80000/16 = 5000 N·m/rad; in series with 6000: 2727.272727 N·m/rad. W = ½·0.175·(2π·1500/60)²
+    = 2158.9760 J.'
+  inputs:
+    elements:
+    - speed:
+        value: 1500
+        unit: rpm
+      inertia:
+        value: 0.05
+        unit: kg*m**2
+      stiffness:
+        value: 6000
+        unit: N*m/rad
+    - speed:
+        value: 375
+        unit: rpm
+      inertia:
+        value: 2
+        unit: kg*m**2
+      stiffness:
+        value: 80000
+        unit: N*m/rad
+    reference_speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      total_inertia:
+        value: 0.175
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      series_stiffness:
+        value: 2727.27273
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 2.15897596
+        unit: kJ
+        rel_tol: 1.0e-06
+      largest_inertia_share:
+        value: 71.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_inertia_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_twist_share:
+        value: 54.5454545
+        unit: percent
+        rel_tol: 1.0e-06
+      softest_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2111-V2
+  title: The same train referred to the slow shaft
+  kind: hand_calculation
+  source: 'Seen from the slow shaft everything is 16 times as large: J_ref = 0.05·16 + 2 = 2.8 kg·m², k_ref = 16
+    x 2727.2727 = 43636.3636 N·m/rad. The stored energy does not change.'
+  inputs:
+    elements:
+    - speed:
+        value: 1500
+        unit: rpm
+      inertia:
+        value: 0.05
+        unit: kg*m**2
+      stiffness:
+        value: 6000
+        unit: N*m/rad
+    - speed:
+        value: 375
+        unit: rpm
+      inertia:
+        value: 2
+        unit: kg*m**2
+      stiffness:
+        value: 80000
+        unit: N*m/rad
+    reference_speed:
+      value: 375
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      total_inertia:
+        value: 2.8
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      series_stiffness:
+        value: 43636.3636
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 2.15897596
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-2111-B1
+  title: A part that stands still
+  kind: boundary
+  source: 'A part at 0 rpm stores no energy: only the 0.3 kg·m² of the running part count. No stiffness is given,
+    so none is returned.'
+  inputs:
+    elements:
+    - speed:
+        value: 1000
+        unit: rpm
+      inertia:
+        value: 0.3
+        unit: kg*m**2
+    - speed:
+        value: 0
+        unit: rpm
+      inertia:
+        value: 5
+        unit: kg*m**2
+    reference_speed:
+      value: 1000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      total_inertia:
+        value: 0.3
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      largest_inertia_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2111-R1
+  title: Rows without inertia or stiffness
+  kind: reject
+  source: There is nothing to refer.
+  inputs:
+    elements:
+    - speed:
+        value: 1000
+        unit: rpm
+    reference_speed:
+      value: 1000
+      unit: rpm
+  expect_error: invalid_value

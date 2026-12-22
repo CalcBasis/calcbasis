@@ -1,0 +1,93 @@
+calculation: mechanical/F-4110
+cases:
+- id: F-4110-P1
+  title: 'Power & Motion: half the area, twice the pressure'
+  kind: published
+  source: 'Power & Motion, Pressure intensification in hydraulic cylinders: 3000 psi on the piston side need 6000 psi on
+    a rod side of half the area. Rod = 100 mm/sqrt(2).'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter:
+      value: 70.7106781
+      unit: mm
+    piston_side_pressure: 3000 psi
+  expect:
+    no_warnings: true
+    results:
+      rod_side_pressure:
+        value: 6000.0
+        unit: psi
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4110-P2
+  title: 'NPTEL Example 1.20: tool of 5 kN on the rod side'
+  kind: published
+  source: 'NPTEL Module 3, Lecture 26, Example 1.20: 80 mm bore, 60 mm rod, a hanging tool of 5 kN. Printed: about 22.7
+    bar on the rod side.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 60 mm
+    piston_side_pressure: 0 bar
+    load: -5 kN
+  expect:
+    no_warnings: true
+    results:
+      rod_side_pressure:
+        value: 22.7
+        unit: bar
+        rel_tol: 0.003
+- id: F-4110-V1
+  title: Load that pulls the rod out
+  kind: hand_calculation
+  source: p_2 = (150 bar x 50.2655 cm² + 20 kN)/21.9911 cm² = 433.802825 bar.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 60 mm
+    piston_side_pressure: 150 bar
+    load: -20 kN
+    rated_pressure: 500 bar
+  expect:
+    no_warnings: true
+    results:
+      rod_side_pressure:
+        value: 433.802825
+        unit: bar
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 2.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4110-B1
+  title: Above the rated pressure
+  kind: boundary
+  source: 150 bar x 2.285714 = 342.857 bar, above 250 bar; flagged.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 60 mm
+    piston_side_pressure: 150 bar
+    rated_pressure: 250 bar
+  expect:
+    warnings:
+    - rod_side_overpressure
+    results:
+      rod_side_pressure:
+        value: 342.857143
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4110-R1
+  title: Load holds the piston back
+  kind: reject
+  source: 10 bar on 50.27 cm² give 5 kN against 20 kN.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 60 mm
+    piston_side_pressure: 10 bar
+    load: 20 kN
+  expect_error: out_of_scope
