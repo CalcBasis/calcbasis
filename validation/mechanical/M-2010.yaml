@@ -1,0 +1,359 @@
+calculation: mechanical/M-2010
+cases:
+- id: M-2010-V1
+  title: Shaft with turning bending and steady torque
+  kind: hand_calculation
+  source: Highest stress from 3601 points of one cycle; crossing of the two lines from two equations.
+  inputs:
+    normal_amplitude:
+      value: 90.0
+      unit: MPa
+    normal_mean:
+      value: 20.0
+      unit: MPa
+    shear_mean:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_stress:
+        value: 151.32746
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 2.34590603
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_mean:
+        value: 105.830052
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_safety:
+        value: 1.81279633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2010-V2
+  title: With the Goodman line
+  kind: hand_calculation
+  source: Highest stress from 3601 points of one cycle; crossing of the two lines from two equations.
+  inputs:
+    tensile_strength:
+      value: 560.0
+      unit: MPa
+    fatigue_limit:
+      value: 200.0
+      unit: MPa
+    normal_amplitude:
+      value: 90.0
+      unit: MPa
+    normal_mean:
+      value: 20.0
+      unit: MPa
+    shear_mean:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_stress:
+        value: 151.32746
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 2.34590603
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_mean:
+        value: 105.830052
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_safety:
+        value: 1.81279633
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 1.56498873
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 1.56498873
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing_mean:
+        value: 241.111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      crossing_amplitude:
+        value: 113.888889
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2010-V3
+  title: Changing torque too
+  kind: hand_calculation
+  source: Highest stress from 3601 points of one cycle; crossing of the two lines from two equations.
+  inputs:
+    normal_amplitude:
+      value: 40.0
+      unit: MPa
+    normal_mean:
+      value: 30.0
+      unit: MPa
+    shear_amplitude:
+      value: 35.0
+      unit: MPa
+    shear_mean:
+      value: 70.0
+      unit: MPa
+    yield_strength:
+      value: 600.0
+      unit: MPa
+    tensile_strength:
+      value: 800.0
+      unit: MPa
+    fatigue_limit:
+      value: 260.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_stress:
+        value: 194.871753
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 3.07894803
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 72.6291952
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_mean:
+        value: 124.89996
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_safety:
+        value: 3.03752628
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 2.29637994
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 2.29637994
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing_mean:
+        value: 503.703704
+        unit: MPa
+        rel_tol: 1.0e-06
+      crossing_amplitude:
+        value: 96.2962963
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2010-B1
+  title: At the crossing of both lines
+  kind: boundary
+  source: Both safeties are 1.
+  inputs:
+    normal_amplitude:
+      value: 75.0
+      unit: MPa
+    normal_mean:
+      value: 280.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 560.0
+      unit: MPa
+    fatigue_limit:
+      value: 150.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing_mean:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      crossing_amplitude:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2010-W1
+  title: 'High mean stress: yield sets the limit'
+  kind: hand_calculation
+  source: Highest stress from 3601 points of one cycle; crossing of the two lines from two equations.
+  inputs:
+    normal_amplitude:
+      value: 20.0
+      unit: MPa
+    normal_mean:
+      value: 340.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 800.0
+      unit: MPa
+    fatigue_limit:
+      value: 250.0
+      unit: MPa
+  expect:
+    warnings:
+    - yield_governs
+    - yields
+    results:
+      peak_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 0.986111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_mean:
+        value: 340.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_safety:
+        value: 0.986111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 1.98019802
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 0.986111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing_mean:
+        value: 152.727273
+        unit: MPa
+        rel_tol: 1.0e-06
+      crossing_amplitude:
+        value: 202.272727
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2010-W2
+  title: 'High amplitude: fatigue sets the limit'
+  kind: hand_calculation
+  source: Highest stress from 3601 points of one cycle; crossing of the two lines from two equations.
+  inputs:
+    normal_amplitude:
+      value: 180.0
+      unit: MPa
+    normal_mean:
+      value: 50.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 560.0
+      unit: MPa
+    fatigue_limit:
+      value: 150.0
+      unit: MPa
+  expect:
+    warnings:
+    - fatigue_short
+    results:
+      peak_stress:
+        value: 230.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 1.54347826
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_amplitude:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_mean:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_safety:
+        value: 1.54347826
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 0.775623269
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 0.775623269
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossing_mean:
+        value: 280.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      crossing_amplitude:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2010-R1
+  title: Fatigue limit without tensile strength
+  kind: reject
+  source: The Goodman line needs both.
+  inputs:
+    fatigue_limit:
+      value: 150.0
+      unit: MPa
+    normal_amplitude:
+      value: 90.0
+      unit: MPa
+    normal_mean:
+      value: 20.0
+      unit: MPa
+    shear_mean:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect_error: missing_input
+- id: M-2010-R2
+  title: No stress
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect_error: missing_input

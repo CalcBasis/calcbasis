@@ -1,0 +1,260 @@
+calculation: mechanical/M-1208
+cases:
+- id: M-1208-P1
+  title: SAE 1035, radius 0.040 in
+  kind: published
+  source: NACA TN 2805, table I, column K_N.
+  inputs:
+    stress_factor: 2.0
+    notch_radius:
+      value: 1.016
+      unit: mm
+    neuber_constant:
+      value: 0.13716
+      unit: mm
+    flank_angle:
+      value: 0
+      unit: deg
+  expect:
+    results:
+      notch_factor:
+        value: 1.73
+        unit: '1'
+        rel_tol: 0.01
+- id: M-1208-P2
+  title: SAE 1035, radius 0.080 in
+  kind: published
+  source: NACA TN 2805, table I, column K_N.
+  inputs:
+    stress_factor: 2.0
+    notch_radius:
+      value: 2.032
+      unit: mm
+    neuber_constant:
+      value: 0.13716
+      unit: mm
+    flank_angle:
+      value: 0
+      unit: deg
+  expect:
+    results:
+      notch_factor:
+        value: 1.79
+        unit: '1'
+        rel_tol: 0.01
+- id: M-1208-P3
+  title: SAE 1035, radius 0.010 in
+  kind: published
+  source: NACA TN 2805, table I, column K_N.
+  inputs:
+    stress_factor: 2.0
+    notch_radius:
+      value: 0.254
+      unit: mm
+    neuber_constant:
+      value: 0.13716
+      unit: mm
+    flank_angle:
+      value: 0
+      unit: deg
+  expect:
+    results:
+      notch_factor:
+        value: 1.59
+        unit: '1'
+        rel_tol: 0.01
+- id: M-1208-P4
+  title: SAE 1045, 60° V-groove
+  kind: published
+  source: NACA TN 2805, table I, column K_N.
+  inputs:
+    stress_factor: 2.9
+    notch_radius:
+      value: 0.254
+      unit: mm
+    neuber_constant:
+      value: 0.09144
+      unit: mm
+    flank_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    results:
+      notch_factor:
+        value: 1.99
+        unit: '1'
+        rel_tol: 0.01
+- id: M-1208-V1
+  title: Shaft fillet, steel with 600 MPa
+  kind: hand_calculation
+  source: √A between the points 80 and 90 ksi of figure 3.
+  inputs:
+    stress_factor: 2.2
+    notch_radius:
+      value: 1.5
+      unit: mm
+    tensile_strength:
+      value: 600.0
+      unit: MPa
+    smooth_limit:
+      value: 280.0
+      unit: MPa
+    stress_amplitude:
+      value: 110.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      constant_used:
+        value: 0.141882961
+        unit: mm
+        rel_tol: 1.0e-06
+      notch_factor:
+        value: 1.91774506
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_sensitivity:
+        value: 0.764787552
+        unit: '1'
+        rel_tol: 1.0e-06
+      notched_limit:
+        value: 146.004808
+        unit: MPa
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 1.32731644
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1208-V2
+  title: Hard steel, 45° notch
+  kind: hand_calculation
+  source: √A between the points 170 and 190 ksi of figure 3.
+  inputs:
+    stress_factor: 3.0
+    notch_radius:
+      value: 0.5
+      unit: mm
+    tensile_strength:
+      value: 1200.0
+      unit: MPa
+    flank_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      constant_used:
+        value: 0.0164943589
+        unit: mm
+        rel_tol: 1.0e-06
+      notch_factor:
+        value: 2.61008477
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_sensitivity:
+        value: 0.805042386
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1208-B1
+  title: No notch
+  kind: boundary
+  source: K_t = 1 gives K_f = 1.
+  inputs:
+    stress_factor: 1.0
+    notch_radius:
+      value: 5.0
+      unit: mm
+    neuber_constant:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      notch_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1208-B2
+  title: Radius equal to A
+  kind: boundary
+  source: q = 1/2 for parallel flanks.
+  inputs:
+    stress_factor: 3.0
+    notch_radius:
+      value: 0.3
+      unit: mm
+    neuber_constant:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      notch_sensitivity:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1208-W1
+  title: Sharp notch, high stress
+  kind: hand_calculation
+  source: Written out by hand.
+  inputs:
+    stress_factor: 5.0
+    notch_radius:
+      value: 0.1
+      unit: mm
+    neuber_constant:
+      value: 0.1
+      unit: mm
+    smooth_limit:
+      value: 300.0
+      unit: MPa
+    stress_amplitude:
+      value: 150.0
+      unit: MPa
+  expect:
+    warnings:
+    - above_limit
+    - very_sharp
+    results:
+      notch_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      notched_limit:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fatigue_safety:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1208-R1
+  title: Neither strength nor constant
+  kind: reject
+  source: The material is missing.
+  inputs:
+    stress_factor: 2.0
+    notch_radius:
+      value: 1.0
+      unit: mm
+  expect_error: missing_input
+- id: M-1208-R2
+  title: Stress without the fatigue limit
+  kind: reject
+  source: Nothing to compare with.
+  inputs:
+    stress_factor: 2.0
+    notch_radius:
+      value: 1.0
+      unit: mm
+    tensile_strength:
+      value: 600.0
+      unit: MPa
+    stress_amplitude:
+      value: 100.0
+      unit: MPa
+  expect_error: missing_input

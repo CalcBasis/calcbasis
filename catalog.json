@@ -499,7 +499,7 @@
     }
   },
   "counts": {
-    "available": 1766,
+    "available": 1779,
     "hosted": 127,
     "planned": 0
   },
@@ -271430,6 +271430,571 @@
       "featured_case": "M-1115-V1"
     },
     {
+      "id": "mechanical/M-1204",
+      "name": "Stress concentration at a hole in a plate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress concentration factor and edge stress at a round hole in a strip of any width and at an elliptical hole or slot in a wide plate, under stress in one or two directions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hole_across",
+          "description": "Size of the hole across the stress; the diameter of a round hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hole_along",
+          "description": "Size of the hole along the stress. Leave out for a round hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "tip_radius",
+          "description": "Radius at the ends of a slot, instead of hole_along.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the strip, with the hole in the middle. Leave out for a wide plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "cross_stress",
+          "description": "Second stress in the plate, at right angles to the first, over the first.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1",
+            "reason": "the first stress is the larger one"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "stress in one direction",
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the plate far from the hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "force",
+          "description": "Pull on the strip, instead of the stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gross_factor",
+          "description": "Largest edge stress over the stress far from the hole.",
+          "unit": "1",
+          "symbol": "K_tg",
+          "symbol_latex": "K_{\\mathrm{tg}}"
+        },
+        {
+          "name": "net_factor",
+          "description": "Largest edge stress over the mean stress beside the hole.",
+          "unit": "1",
+          "symbol": "K_tn",
+          "symbol_latex": "K_{\\mathrm{tn}}"
+        },
+        {
+          "name": "side_factor",
+          "description": "Stress at the other two ends of the hole over the stress far away.",
+          "unit": "1",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "width_ratio",
+          "description": "Hole over width of the strip.",
+          "unit": "1",
+          "symbol": "d/w",
+          "symbol_latex": "\\mathrm{d/w}"
+        },
+        {
+          "name": "end_radius",
+          "description": "Radius of the ellipse at the end where the stress is highest.",
+          "unit": "mm",
+          "symbol": "r_e",
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "nominal_stress",
+          "description": "Stress far from the hole.",
+          "unit": "MPa",
+          "symbol": "σ_g",
+          "symbol_latex": "\\sigma_{g}"
+        },
+        {
+          "name": "net_stress",
+          "description": "Mean stress beside the hole.",
+          "unit": "MPa",
+          "symbol": "σ_n",
+          "symbol_latex": "\\sigma_n"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Largest stress at the edge of the hole.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "side_stress",
+          "description": "Stress at the other two ends of the hole.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "yield_safety",
+          "description": "Yield strength over largest edge stress.",
+          "unit": "1",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "wide plate: K_tg = 1 + 2·d/l − λ, K_s = λ·(1 + 2·l/d) − 1",
+          "latex": "K_{tg} = 1 + \\frac{2 d}{l} - \\lambda, \\quad K_s = \\lambda \\left( 1 + \\frac{2 l}{d} \\right) - 1"
+        },
+        {
+          "text": "slot with end radius r: l = √(2·r·d), r_e = l²/(2·d)",
+          "latex": "l = \\sqrt{2 r d}, \\quad r_e = \\frac{l^2}{2 d}"
+        },
+        {
+          "text": "strip, x = d/w: K_tn = 3 − 3.0008·x + 3.5974·x² − 4.0878·x³ + K_4",
+          "latex": "K_{tn} = 3 - 3.0008 x + 3.5974 x^2 - 4.0878 x^3 + K_4, \\quad x = \\frac{d}{w}"
+        },
+        {
+          "text": "K_4 = 8.9564·x⁴ − 11.1325·x⁵ + 4.7364·x⁶",
+          "latex": "K_4 = 8.9564 x^4 - 11.1325 x^5 + 4.7364 x^6"
+        },
+        {
+          "text": "K_tg = K_tn/(1 − x), σ_n = σ_g/(1 − x), σ_g = F/(w·t)",
+          "latex": "K_{tg} = \\frac{K_{tn}}{1 - x}, \\quad \\sigma_n = \\frac{\\sigma_g}{1 - x}, \\quad \\sigma_g = \\frac{F}{w t}"
+        },
+        {
+          "text": "σ_max = K_tg·σ_g, σ_s = K_s·σ_g, S_F = R_e/max(|σ_max|, |σ_s|)",
+          "latex": "\\sigma_{max} = K_{tg} \\sigma_g, \\quad \\sigma_s = K_s \\sigma_g, \\quad S_F = \\frac{R_e}{\\max(|\\sigma_{max}|, |\\sigma_s|)}"
+        }
+      ],
+      "assumptions": [
+        "Elastic material, thin plate, hole far from other holes and from the ends.",
+        "The hole sits in the middle of the strip and is not loaded by a pin.",
+        "A slot with round ends is treated as the ellipse with the same length and end radius."
+      ],
+      "limitations": [
+        "Strips are covered up to d/w = 0.7 for round holes; ellipses only in plates at least ten times wider.",
+        "In thick plates the stress in the middle of the thickness is up to 7 % higher (NASA TP-3192: 3.22 instead of 3).",
+        "Under changing load use the fatigue notch factor, mechanical/M-1208."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elliptical hole in a wide elastic plate (Inglis; theory of elasticity)",
+          "license_status": "public_domain",
+          "note": "With the axis 2a across the stress σ and 2b along it, the edge stress at the ends of 2a is σ·(1 + 2a/b) and at the ends of 2b −σ. A second stress along the plate is added in the same way."
+        },
+        {
+          "title": "Round hole in the middle of a strip in tension",
+          "license_status": "own_derivation",
+          "note": "Plane elasticity solution with a series of stress functions that keep the hole free of load; the straight edges and the ends are met by least squares, with a remaining error below 0.6 % of the stress. A polynomial through 35 widths with 0.02 ≤ d/w ≤ 0.7 meets the solution within 0.06 %."
+        },
+        {
+          "title": "Shivakumar, K. N.; Newman, J. C.: Stress Concentrations for Straight-Shank and Countersunk Holes in Plates Subjected to Tension, Bending, and Pin Loading (NASA TP-3192)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1992",
+          "section": "Straight-shank hole, tension",
+          "url": "https://ntrs.nasa.gov/api/citations/19920016754/downloads/19920016754.pdf",
+          "note": "Read for the change of the factor over the thickness: up to 3.22 in the middle of a plate whose thickness equals the hole diameter."
+        }
+      ],
+      "related": [
+        "mechanical/M-1208",
+        "mechanical/M-1212",
+        "mechanical/M-1213"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1204.yaml"
+      },
+      "name_zh": "平板孔边的应力集中",
+      "keywords": [
+        "stress concentration factor hole",
+        "Kt plate with hole",
+        "circular hole in plate",
+        "elliptical hole",
+        "finite width plate hole",
+        "Inglis",
+        "孔边应力集中",
+        "带孔平板",
+        "应力集中系数",
+        "椭圆孔",
+        "圆孔平板 Kt",
+        "stress at the edge of a hole in a flat bar",
+        "扁钢钻孔后孔边应力"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1204-plate-hole",
+      "guidance": "Use this for bolt holes, oil holes and slots in flat parts under pull. The stress at the edge of a round hole in a wide plate is three times the stress around it. In a narrow bar the metal beside the hole carries more, so the stress rises again. A slot that lies along the pull does little harm; one across it does much.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1204-V1"
+    },
+    {
+      "id": "mechanical/M-1208",
+      "name": "Fatigue notch factor and notch sensitivity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue notch factor Kf and notch sensitivity q of steel parts from the elastic stress concentration factor, the notch radius and the tensile strength, after Neuber.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_factor",
+          "description": "Elastic stress concentration factor of the notch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{t}"
+        },
+        {
+          "name": "notch_radius",
+          "description": "Radius at the bottom of the notch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 345.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1720.0,
+            "unit": "MPa",
+            "reason": "range of the curve for steel, 50 to 250 ksi"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "neuber_constant",
+          "description": "Constant A of the material, instead of the tensile strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "flank_angle",
+          "description": "Angle between the two flanks of a V-notch. Zero for grooves with parallel flanks, fillets and holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "hole, fillet or U-groove",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "smooth_limit",
+          "description": "Fatigue limit of a smooth part of the same size and surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_e"
+        },
+        {
+          "name": "stress_amplitude",
+          "description": "Nominal stress amplitude in the notched section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "notch_factor",
+          "description": "Fatigue notch factor.",
+          "unit": "1",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "notch_sensitivity",
+          "description": "Notch sensitivity.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "constant_used",
+          "description": "Neuber's constant of the material.",
+          "unit": "mm",
+          "symbol": "A_u",
+          "symbol_latex": "A_{u}"
+        },
+        {
+          "name": "notched_limit",
+          "description": "Fatigue limit as nominal stress in the notched section.",
+          "unit": "MPa",
+          "symbol": "σ_e,n",
+          "symbol_latex": "\\sigma_{e,n}"
+        },
+        {
+          "name": "fatigue_safety",
+          "description": "Notched fatigue limit over stress amplitude.",
+          "unit": "1",
+          "symbol": "S_D",
+          "symbol_latex": "S_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_f = 1 + (K_t − 1)/[1 + π/(π − ω)·√(A/r)]",
+          "latex": "K_f = 1 + \\frac{K_t - 1}{1 + \\frac{\\pi}{\\pi - \\omega} \\sqrt{A / r}}"
+        },
+        {
+          "text": "q = (K_f − 1)/(K_t − 1)",
+          "latex": "q = \\frac{K_f - 1}{K_t - 1}"
+        },
+        {
+          "text": "A from R_m by the curve of figure 3 (steel)",
+          "latex": "A = A(R_m) \\text{ from the curve for steel}"
+        },
+        {
+          "text": "σ_e,n = σ_e/K_f, S_D = σ_e,n/σ_a",
+          "latex": "\\sigma_{e,n} = \\frac{\\sigma_e}{K_f}, \\quad S_D = \\frac{\\sigma_{e,n}}{\\sigma_a}"
+        }
+      ],
+      "assumptions": [
+        "Steel at room temperature, fully reversed stress, long lives near the fatigue limit.",
+        "K_t and the stress amplitude go with the same nominal stress, that of the net section."
+      ],
+      "limitations": [
+        "The authors expect about 20 % scatter between formula and tests.",
+        "For aluminium and cast iron enter the constant A of the material; the curve holds for steel only.",
+        "Surface finish, size and mean stress have to be covered in the fatigue limit of the smooth part."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Kuhn, P.; Hardrath, H. F.: An Engineering Method for Estimating Notch-Size Effect in Fatigue Tests on Steel (NACA TN 2805)",
+          "license_status": "public_domain",
+          "publisher": "National Advisory Committee for Aeronautics, 1952",
+          "section": "equation 1, figure 3, table I",
+          "url": "https://ntrs.nasa.gov/api/citations/19930083528/downloads/19930083528.pdf",
+          "note": "Neuber's technical factor with the constant A of the steel over its tensile strength. The curve of figure 3 (√A in in^½ over ksi) was read off at 17 points, to about ±0.002 in^½."
+        }
+      ],
+      "related": [
+        "mechanical/M-1204",
+        "mechanical/M-2007",
+        "mechanical/M-1212"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1208.yaml"
+      },
+      "name_zh": "疲劳缺口系数与缺口敏感系数",
+      "keywords": [
+        "notch sensitivity",
+        "fatigue notch factor",
+        "Kf",
+        "Neuber constant",
+        "fatigue stress concentration",
+        "notch radius fatigue",
+        "疲劳缺口系数",
+        "缺口敏感系数",
+        "缺口敏感度",
+        "有效应力集中系数",
+        "Neuber 常数",
+        "notch radius hurts hard steel in fatigue",
+        "硬钢更怕小圆角缺口"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1208-fatigue-notch-factor",
+      "guidance": "Use this to turn an elastic stress concentration factor into the factor that counts for fatigue. A sharp notch hurts less than its elastic factor says, because the high stress reaches only a thin layer. Soft steel forgives small radii, hard steel hardly does. So a harder steel needs a larger radius, or its strength is lost at the notch.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1208-V1"
+    },
+    {
       "id": "mechanical/M-1212",
       "name": "Notch stress and strain after yielding (Neuber's rule)",
       "version": "1.0.0",
@@ -282109,6 +282674,288 @@
         }
       ],
       "featured_case": "M-2009-V1"
+    },
+    {
+      "id": "mechanical/M-2010",
+      "name": "First-cycle yield under steady and changing stress",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety against yield in the first load cycle (Langer line) of a shaft or other part under steady and changing bending, tension and torsion, compared with the safety against fatigue (Goodman).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "normal_amplitude",
+          "description": "Amplitude of the normal stress from bending and tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "normal_mean",
+          "description": "Mean normal stress, without its sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_m"
+        },
+        {
+          "name": "shear_amplitude",
+          "description": "Amplitude of the shear stress from torsion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{a}"
+        },
+        {
+          "name": "shear_mean",
+          "description": "Mean shear stress, without its sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such stress",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength, for the comparison with fatigue.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue limit of the part with its notch, size and surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_D",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{D}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_safety",
+          "description": "Yield strength over highest equivalent stress.",
+          "unit": "1",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        },
+        {
+          "name": "peak_stress",
+          "description": "Highest equivalent stress in the cycle.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "simple_safety",
+          "description": "Safety when both equivalent stresses are simply added.",
+          "unit": "1",
+          "symbol": "S_F,s",
+          "symbol_latex": "S_{F,s}"
+        },
+        {
+          "name": "equivalent_amplitude",
+          "description": "Equivalent stress amplitude.",
+          "unit": "MPa",
+          "symbol": "σ_va",
+          "symbol_latex": "\\sigma_{\\mathrm{va}}"
+        },
+        {
+          "name": "equivalent_mean",
+          "description": "Equivalent mean stress.",
+          "unit": "MPa",
+          "symbol": "σ_vm",
+          "symbol_latex": "\\sigma_{\\mathrm{vm}}"
+        },
+        {
+          "name": "fatigue_safety",
+          "description": "Safety against fatigue (Goodman).",
+          "unit": "1",
+          "symbol": "S_D",
+          "symbol_latex": "S_{D}"
+        },
+        {
+          "name": "governing_safety",
+          "description": "The smaller of the two.",
+          "unit": "1",
+          "symbol": "S_min",
+          "symbol_latex": "S_{min}"
+        },
+        {
+          "name": "crossing_mean",
+          "description": "Mean stress where yield line and Goodman line cross.",
+          "unit": "MPa",
+          "symbol": "σ_m,x",
+          "symbol_latex": "\\sigma_{m,x}"
+        },
+        {
+          "name": "crossing_amplitude",
+          "description": "Amplitude at this point.",
+          "unit": "MPa",
+          "symbol": "σ_a,x",
+          "symbol_latex": "\\sigma_{a,x}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_max = √[(σ_a + σ_m)² + 3·(τ_a + τ_m)²], S_F = R_e/σ_max",
+          "latex": "\\sigma_{max} = \\sqrt{(\\sigma_a + \\sigma_m)^2 + 3 (\\tau_a + \\tau_m)^2}, \\quad S_F = \\frac{R_e}{\\sigma_{max}}"
+        },
+        {
+          "text": "σ_va = √(σ_a² + 3·τ_a²), σ_vm = √(σ_m² + 3·τ_m²), S_F,s = R_e/(σ_va + σ_vm)",
+          "latex": "\\sigma_{va} = \\sqrt{\\sigma_a^2 + 3 \\tau_a^2}, \\quad \\sigma_{vm} = \\sqrt{\\sigma_m^2 + 3 \\tau_m^2}, \\quad S_{F,s} = \\frac{R_e}{\\sigma_{va} + \\sigma_{vm}}"
+        },
+        {
+          "text": "1/S_D = σ_va/σ_D + σ_vm/R_m",
+          "latex": "\\frac{1}{S_D} = \\frac{\\sigma_{va}}{\\sigma_D} + \\frac{\\sigma_{vm}}{R_m}"
+        },
+        {
+          "text": "σ_m,x = (R_e − σ_D)·R_m/(R_m − σ_D), σ_a,x = R_e − σ_m,x",
+          "latex": "\\sigma_{m,x} = \\frac{(R_e - \\sigma_D) R_m}{R_m - \\sigma_D}, \\quad \\sigma_{a,x} = R_e - \\sigma_{m,x}"
+        }
+      ],
+      "assumptions": [
+        "Bending and torsion reach their highest values at the same time and place.",
+        "Load starts from zero stress; amplitude and mean stress grow together.",
+        "Tough material with the same yield strength in tension and compression."
+      ],
+      "limitations": [
+        "Tough steel evens out the notch stress in the first cycle. Use nominal stresses for the yield check of such parts and notch stresses for brittle or hardened ones.",
+        "For the fatigue side put the fatigue notch factor on the amplitude or in the fatigue limit, not in both."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Yield line in the diagram of mean stress and stress amplitude",
+          "license_status": "own_derivation",
+          "note": "The highest stress of a cycle is the mean stress plus the amplitude. It stays elastic as long as σ_m + σ_a is below the yield strength, which is a straight line through R_e on both axes (Langer). It crosses the Goodman line σ_a/σ_D + σ_m/R_m = 1 at one ratio of the two stresses."
+        }
+      ],
+      "related": [
+        "mechanical/M-2006",
+        "mechanical/M-2007",
+        "mechanical/M-2009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2010.yaml"
+      },
+      "name_zh": "首次循环屈服校核",
+      "keywords": [
+        "first cycle yield",
+        "Langer line",
+        "static yield check shaft",
+        "yield or fatigue governs",
+        "mean stress amplitude yield",
+        "首周屈服",
+        "首次循环屈服",
+        "Langer 线",
+        "屈服还是疲劳控制",
+        "静强度校核 交变应力",
+        "shaft yields in the first cycle",
+        "第一次加载就屈服"
+      ],
+      "group": "shafts",
+      "slug": "m-2010-first-cycle-yield",
+      "guidance": "Use this next to every fatigue check. A part can be safe for millions of cycles and still bend for good in the first one, above all under a high steady stress and a small changing one. The smaller of the two safeties counts. The crossing point tells on which side of the diagram your part lies.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2010-V2"
     },
     {
       "id": "mechanical/M-2101",
@@ -294224,6 +295071,661 @@
       "featured_case": "M-2511-V1"
     },
     {
+      "id": "mechanical/M-3003",
+      "name": "Dynamic load rating of a rolling bearing from its geometry",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic dynamic load rating C of ball and roller bearings from number, size and contact angle of the rolling elements, with the geometry factor f_cm worked out or entered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "radial_ball: deep groove and angular contact. radial_roller: cylindrical, tapered and needle. thrust_ball and thrust_roller: 45° to 90°.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "radial_ball",
+            "radial_roller",
+            "thrust_ball",
+            "thrust_roller"
+          ]
+        },
+        {
+          "name": "element_diameter",
+          "description": "Diameter of the balls, or the mean diameter of the rollers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Diameter of the circle through the middles of the rolling elements.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "elements",
+          "description": "Number of rolling elements in one row; for a thrust bearing those that carry in one direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single-row bearing",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Nominal contact angle: 0° for deep groove ball and cylindrical roller bearings, 90° for flat thrust bearings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radial contact",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "roller_length",
+          "description": "Length of the roller that touches the raceway, without the chamfers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_we",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{we}}"
+        },
+        {
+          "name": "inner_groove",
+          "description": "Groove radius of the inner ring over the ball diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.505,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1",
+            "reason": "the groove has to be a little wider than the ball"
+          },
+          "default": {
+            "value": 0.52,
+            "reason": "ISO 281",
+            "unit": "1"
+          },
+          "symbol_latex": "f_i"
+        },
+        {
+          "name": "outer_groove",
+          "description": "Groove radius of the outer ring over the ball diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.505,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1",
+            "reason": "the groove has to be a little wider than the ball"
+          },
+          "default": {
+            "value": 0.52,
+            "reason": "NASA table I",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "geometry_factor",
+          "description": "Factor f_cm = b_m·f_c for newtons and millimetres from a table. Leave out to have it worked out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_cm",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "f_{\\mathrm{cm}}"
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load, for the life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_rating",
+          "description": "Basic dynamic load rating; radial, or axial for thrust bearings.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "geometry_factor_result",
+          "description": "Geometry and material factor that was used.",
+          "unit": "1",
+          "symbol": "f_cm,u",
+          "symbol_latex": "f_{\\mathrm{cm},u}"
+        },
+        {
+          "name": "gamma",
+          "description": "Size of the rolling elements over the pitch circle, D_w·cos α/d_m.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "life",
+          "description": "Basic rating life in million turns.",
+          "unit": "1",
+          "symbol": "L_10",
+          "symbol_latex": "L_{10}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ = D_w·cos α/d_m (α = 90°: D_w/d_m)",
+          "latex": "\\gamma = \\frac{D_w \\cos \\alpha}{d_m} \\quad (\\alpha = 90^\\circ: \\; D_w / d_m)"
+        },
+        {
+          "text": "ball: C = f_cm·(i·cos α)^0.7·Z^(2/3)·D_w^1.8, above 25.4 mm 3.647·D_w^1.4",
+          "latex": "\\text{ball: } C = f_{cm} (i \\cos \\alpha)^{0.7} Z^{2/3} D_w^{1.8}, \\quad \\text{above 25.4 mm: } 3.647 D_w^{1.4}"
+        },
+        {
+          "text": "roller: C = f_cm·(i·L_we·cos α)^(7/9)·Z^(3/4)·D_w^(29/27)",
+          "latex": "\\text{roller: } C = f_{cm} (i L_{we} \\cos \\alpha)^{7/9} Z^{3/4} D_w^{29/27}"
+        },
+        {
+          "text": "thrust bearings with α < 90°: times tan α; α = 90°: cos α and tan α left out",
+          "latex": "\\text{thrust, } \\alpha < 90^\\circ: \\; C \\tan \\alpha; \\quad \\alpha = 90^\\circ: \\text{ without } \\cos \\alpha \\text{ and } \\tan \\alpha"
+        },
+        {
+          "text": "f_cm = K·γ^0.3·(1 − γ)^1.39/(1 + γ)^(1/3)·[2·f_i/(2·f_i − 1)]^0.41·[1 + q^(10/3)]^(−0.3)",
+          "latex": "f_{cm} = K \\frac{\\gamma^{0.3} (1 - \\gamma)^{1.39}}{(1 + \\gamma)^{1/3}} \\left( \\frac{2 f_i}{2 f_i - 1} \\right)^{0.41} \\left[ 1 + q^{10/3} \\right]^{-0.3}"
+        },
+        {
+          "text": "q = k·[(1 − γ)/(1 + γ)]^1.72·{f_i·(2·f_o − 1)/[f_o·(2·f_i − 1)]}^0.41",
+          "latex": "q = k \\left( \\frac{1 - \\gamma}{1 + \\gamma} \\right)^{1.72} \\left[ \\frac{f_i (2 f_o - 1)}{f_o (2 f_i - 1)} \\right]^{0.41}"
+        },
+        {
+          "text": "radial ball: K = 49.66, k = 1.04; thrust ball: K = 92.3·(1 − sin α/3), k = 1",
+          "latex": "\\text{radial: } K = 49.66, \\; k = 1.04; \\quad \\text{thrust: } K = 92.3 \\left( 1 - \\tfrac{1}{3} \\sin \\alpha \\right), \\; k = 1"
+        },
+        {
+          "text": "radial roller: f_cm = 189.8·γ^(2/9)·(1 − γ)^(29/27)/(1 + γ)^(1/4)·[1 + q_r^4.5]^(−2/9)",
+          "latex": "\\text{radial roller: } f_{cm} = 189.8 \\frac{\\gamma^{2/9} (1 - \\gamma)^{29/27}}{(1 + \\gamma)^{1/4}} \\left[ 1 + q_r^{4.5} \\right]^{-2/9}"
+        },
+        {
+          "text": "q_r = 1.04·[(1 − γ)/(1 + γ)]^(143/108)",
+          "latex": "q_r = 1.04 \\left( \\frac{1 - \\gamma}{1 + \\gamma} \\right)^{143/108}"
+        },
+        {
+          "text": "L_10 = (C/P)^3 for balls, (C/P)^(10/3) for rollers",
+          "latex": "L_{10} = \\left( \\frac{C}{P} \\right)^3 \\text{ for balls}, \\quad \\left( \\frac{C}{P} \\right)^{10/3} \\text{ for rollers}"
+        }
+      ],
+      "assumptions": [
+        "Rings and rolling elements of good through-hardened bearing steel, at least 58 HRC, made to usual accuracy.",
+        "The load spreads over about half of the circle in radial bearings and over all elements in thrust bearings.",
+        "Rollers have crowned ends, so that no edge stress arises."
+      ],
+      "limitations": [
+        "Use the rating of the maker where there is one. This is for bearings without a catalogue and for special designs.",
+        "Self-aligning ball and spherical roller bearings have other factors; enter f_cm for them.",
+        "In thrust bearings with several rows the rows are taken as equal."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Zaretsky, E. V.: Rolling Bearing Life Prediction, Theory, and Application (NASA/TP-2013-215305/REV1)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 2016",
+          "section": "equations 53a to 53i, tables I and II",
+          "url": "https://ntrs.nasa.gov/api/citations/20160013905/downloads/20160013905.pdf",
+          "note": "Read for the formulas of the dynamic load rating and for the values of f_cm in the standards of 1990."
+        },
+        {
+          "title": "Hamrock, B. J.: Fundamentals of Fluid Film Lubrication (NASA RP-1255)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1991",
+          "section": "table 24-10",
+          "url": "https://ntrs.nasa.gov/api/citations/19910021217/downloads/19910021217.pdf",
+          "note": "Shape of f_c over γ and the groove radii."
+        },
+        {
+          "title": "Harris, T.; Rumbarger, J. H.; Butterfield, C. P.: Wind Turbine Design Guideline DG03 (NREL/TP-500-42362)",
+          "license_status": "public_domain",
+          "publisher": "National Renewable Energy Laboratory, 2009",
+          "section": "4.3, table 1",
+          "url": "https://digital.library.unt.edu/ark:/67531/metadc929141/",
+          "note": "Values of f_cm for thrust ball bearings with 45° and 60°, used to find their constant."
+        },
+        {
+          "title": "Constants of f_cm found from the published tables",
+          "license_status": "own_derivation",
+          "note": "RP-1255 gives the shape of f_c over γ. With the constants 49.66 (radial ball), 189.8 (radial roller) and 92.3·(1 − sin α/3) (thrust ball) it meets all values of the tables of NASA/TP-2013-215305 and DG03 within 0.5 %. For rollers the exponents 143/108 and 1/4 and the factor 1.04 fit the table within 0.05 %; those printed in RP-1255 do not."
+        }
+      ],
+      "related": [
+        "mechanical/M-3004",
+        "mechanical/M-3101",
+        "mechanical/M-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 8,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-3003.yaml"
+      },
+      "name_zh": "由内部几何计算额定动载荷",
+      "keywords": [
+        "dynamic load rating from geometry",
+        "basic dynamic capacity calculation",
+        "bearing capacity from ball size",
+        "lundberg palmgren capacity",
+        "fcm factor",
+        "unknown bearing rating",
+        "额定动载荷计算",
+        "由几何算额定动载荷",
+        "钢球直径算动载荷",
+        "轴承内部几何",
+        "load rating of a bearing without a part number",
+        "没有型号的轴承额定动载荷"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3003-dynamic-load-rating",
+      "guidance": "Use this for a bearing without a catalogue: an old one, a special one, or a raceway cut into your own part. Measure the balls or rollers, count them and take the pitch circle. Size counts most: larger balls gain more than extra ones. For common bearings the result lies within about one percent of the listed rating.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3003-P5"
+    },
+    {
+      "id": "mechanical/M-3004",
+      "name": "Static load rating of a rolling bearing from its geometry",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic static load rating C0 of ball and roller bearings from number, size and contact angle of the rolling elements after ISO 76, with the factor f0 from the Hertz contact.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "radial_ball: deep groove and angular contact. self_aligning_ball: spherical outer raceway. radial_roller, thrust_ball and thrust_roller (45° to 90°).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "radial_ball",
+            "self_aligning_ball",
+            "radial_roller",
+            "thrust_ball",
+            "thrust_roller"
+          ]
+        },
+        {
+          "name": "element_diameter",
+          "description": "Diameter of the balls, or the mean diameter of the rollers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Diameter of the circle through the middles of the rolling elements.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "elements",
+          "description": "Number of rolling elements in one row; for a thrust bearing those that carry in one direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single-row bearing",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Nominal contact angle: 0° for deep groove ball and cylindrical roller bearings, 90° for flat thrust bearings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radial contact",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "roller_length",
+          "description": "Length of the roller that touches the raceway, without the chamfers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_we",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{we}}"
+        },
+        {
+          "name": "static_load",
+          "description": "Static equivalent load, for the static safety.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "static_rating",
+          "description": "Basic static load rating; radial, or axial for thrust bearings.",
+          "unit": "kN",
+          "symbol": "C_0",
+          "symbol_latex": "C_{0}"
+        },
+        {
+          "name": "static_factor",
+          "description": "Factor f_0 of ISO 76 (ball bearings).",
+          "unit": "1",
+          "symbol": "f_0",
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "gamma",
+          "description": "Size of the rolling elements over the pitch circle.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "element_load",
+          "description": "Load on the most loaded rolling element at C_0.",
+          "unit": "kN",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Contact pressure behind the rating.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "static_safety",
+          "description": "Static rating over load.",
+          "unit": "1",
+          "symbol": "S_0",
+          "symbol_latex": "S_{0}"
+        },
+        {
+          "name": "pressure_at_load",
+          "description": "Largest contact pressure at the given load.",
+          "unit": "MPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ = D_w·cos α/d_m",
+          "latex": "\\gamma = \\frac{D_w \\cos \\alpha}{d_m}"
+        },
+        {
+          "text": "radial ball: C_0 = f_0·i·Z·D_w²·cos α; thrust ball: C_0 = f_0·Z·D_w²·sin α",
+          "latex": "\\text{radial ball: } C_0 = f_0 i Z D_w^2 \\cos \\alpha, \\quad \\text{thrust ball: } C_0 = f_0 Z D_w^2 \\sin \\alpha"
+        },
+        {
+          "text": "f_0 = Q(p_0)/(5·D_w²), thrust Q(p_0)/D_w²; Q(p_0) = smaller Hertz load of both raceways",
+          "latex": "f_0 = \\frac{Q(p_0)}{5 D_w^2}, \\text{ thrust: } \\frac{Q(p_0)}{D_w^2}, \\quad Q(p_0) = \\text{smaller Hertz load of both races}"
+        },
+        {
+          "text": "Σρ_i = [4 − 1/f_i + 2·γ/(1 − γ)]/D_w, Σρ_o = [4 − 1/f_o − 2·γ/(1 + γ)]/D_w",
+          "latex": "\\Sigma \\rho_{i} = \\frac{1}{D_w} \\left[ 4 - \\frac{1}{f_i} + \\frac{2 \\gamma}{1 - \\gamma} \\right], \\quad \\Sigma \\rho_{o} = \\frac{1}{D_w} \\left[ 4 - \\frac{1}{f_o} - \\frac{2 \\gamma}{1 + \\gamma} \\right]"
+        },
+        {
+          "text": "radial roller: C_0 = 44·(1 − γ)·i·Z·L_we·D_w·cos α",
+          "latex": "\\text{radial roller: } C_0 = 44 (1 - \\gamma) i Z L_{we} D_w \\cos \\alpha"
+        },
+        {
+          "text": "thrust roller: C_0 = 220·(1 − γ)·Z·L_we·D_w·sin α",
+          "latex": "\\text{thrust roller: } C_0 = 220 (1 - \\gamma) Z L_{we} D_w \\sin \\alpha"
+        },
+        {
+          "text": "S_0 = C_0/P_0, p_max = p_0·(P_0/C_0)^(1/3) for balls, p_0·(P_0/C_0)^(1/2) for rollers",
+          "latex": "S_0 = \\frac{C_0}{P_0}, \\quad p_{max} = p_0 \\left( \\frac{P_0}{C_0} \\right)^{1/3} \\text{ (balls)}, \\; p_0 \\left( \\frac{P_0}{C_0} \\right)^{1/2} \\text{ (rollers)}"
+        }
+      ],
+      "assumptions": [
+        "Groove radii of 0.52·D_w and 0.53·D_w at the inner and outer ring, 0.54·D_w in thrust ball bearings, 0.53·D_w at the inner ring of self-aligning bearings.",
+        "The most loaded element of a radial bearing takes 5/(Z·cos α) of the load; in thrust bearings all carry alike.",
+        "The rings stay round."
+      ],
+      "limitations": [
+        "Use the rating of the maker where there is one. Wider grooves lower the rating.",
+        "At C_0 the raceway keeps a dent of about 0.0001·D_w, which quiet bearings do not allow; there S_0 has to be larger.",
+        "In thrust ball bearings with several rows each row has to carry its share."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 76:1987, Rolling bearings - Static load ratings",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3823:1988",
+          "section": "3.2, 4.1, 5.1, 6.1, 7.1 and the footnote of table 1",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3823.1988.pdf",
+          "note": "Contact pressures of 4600, 4200 and 4000 MPa, load sharing 5/(Z·cos α) and 1/(Z·sin α), roller formulas with 44 and 220. ISO 76:2006 replaced this edition and was not read."
+        },
+        {
+          "title": "Factor f_0 worked out from the contact of ball and groove",
+          "license_status": "own_derivation",
+          "note": "The load at which ball and groove reach the pressure follows from the exact Hertz solution with E = 2.07·10⁵ MPa and ν = 0.3, the values of the standard. It meets the f_0 of table 1 of ISO 76 within 1 % (γ = 0 to 0.4)."
+        }
+      ],
+      "related": [
+        "mechanical/M-3003",
+        "mechanical/M-3007",
+        "mechanical/M-1403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3004.yaml"
+      },
+      "name_zh": "由内部几何计算额定静载荷",
+      "keywords": [
+        "static load rating from geometry",
+        "static capacity ball bearing",
+        "f0 factor",
+        "ISO 76 calculation",
+        "4200 MPa contact stress",
+        "额定静载荷计算",
+        "由几何算额定静载荷",
+        "钢球直径算静载荷",
+        "接触应力4200",
+        "balls dent the raceway of a bearing",
+        "钢球在滚道上压出坑"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3004-static-load-rating",
+      "guidance": "Use this for bearings that stand still, swing slowly or take shocks, when no catalogue lists them. The rating is the load that leaves a dent of one ten-thousandth of the ball in the raceway. That is too small to feel in most machines, but quiet bearings need a safety of two or more.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3004-P1"
+    },
+    {
       "id": "mechanical/M-3005",
       "name": "Rolling bearing: dynamic equivalent load from radial and axial load",
       "version": "1.0.0",
@@ -294516,6 +296018,271 @@
         }
       ],
       "featured_case": "M-3005-V1"
+    },
+    {
+      "id": "mechanical/M-3006",
+      "name": "Axial loads in a pair of angular contact bearings",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Induced axial forces and resulting axial loads of two angular contact ball or tapered roller bearings, back to back or face to face, from the radial loads and the outer axial force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radial_load_a",
+          "description": "Radial load of bearing A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_rA",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{rA}}"
+        },
+        {
+          "name": "thrust_factor_a",
+          "description": "Factor Y of bearing A for F_a/F_r > e, from the catalogue; about 0.4·cot α.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Y_{A}"
+        },
+        {
+          "name": "induced_ratio_a",
+          "description": "Induced axial force over radial load of bearing A, if the maker states it. Instead of Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "s_{A}"
+        },
+        {
+          "name": "radial_load_b",
+          "description": "Radial load of bearing B.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_rB",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{rB}}"
+        },
+        {
+          "name": "thrust_factor_b",
+          "description": "Factor Y of bearing B for F_a/F_r > e, from the catalogue; about 0.4·cot α.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Y_{B}"
+        },
+        {
+          "name": "induced_ratio_b",
+          "description": "Induced axial force over radial load of bearing B, if the maker states it. Instead of Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "s_{B}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Outer axial force on the shaft. Positive if it presses bearing A together, negative for bearing B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_a",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "no outer axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "K_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_load_a",
+          "description": "Axial load of bearing A.",
+          "unit": "kN",
+          "symbol": "F_aA",
+          "symbol_latex": "F_{\\mathrm{aA}}"
+        },
+        {
+          "name": "axial_load_b",
+          "description": "Axial load of bearing B.",
+          "unit": "kN",
+          "symbol": "F_aB",
+          "symbol_latex": "F_{\\mathrm{aB}}"
+        },
+        {
+          "name": "induced_force_a",
+          "description": "Axial force that the radial load induces in bearing A.",
+          "unit": "kN",
+          "symbol": "S_A",
+          "symbol_latex": "S_{A}"
+        },
+        {
+          "name": "induced_force_b",
+          "description": "The same in bearing B.",
+          "unit": "kN",
+          "symbol": "S_B",
+          "symbol_latex": "S_{B}"
+        },
+        {
+          "name": "load_ratio_a",
+          "description": "Axial over radial load, to compare with e (bearing A).",
+          "unit": "1",
+          "symbol": "F_aA/F_rA",
+          "symbol_latex": "F_{\\mathrm{aA/F_rA}}"
+        },
+        {
+          "name": "load_ratio_b",
+          "description": "The same for bearing B.",
+          "unit": "1",
+          "symbol": "F_aB/F_rB",
+          "symbol_latex": "F_{\\mathrm{aB/F_rB}}"
+        },
+        {
+          "name": "equivalent_load_a",
+          "description": "Dynamic equivalent load of bearing A, single-row tapered.",
+          "unit": "kN",
+          "symbol": "P_A",
+          "symbol_latex": "P_{A}"
+        },
+        {
+          "name": "equivalent_load_b",
+          "description": "Dynamic equivalent load of bearing B, single-row tapered.",
+          "unit": "kN",
+          "symbol": "P_B",
+          "symbol_latex": "P_{B}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_A = 0.5·F_rA/Y_A, S_B = 0.5·F_rB/Y_B, or S = s·F_r",
+          "latex": "S_A = \\frac{0.5 F_{rA}}{Y_A}, \\quad S_B = \\frac{0.5 F_{rB}}{Y_B}, \\quad \\text{or } S = s F_r"
+        },
+        {
+          "text": "F_aA = max(S_A, S_B + K_a)",
+          "latex": "F_{aA} = \\max(S_A, S_B + K_a)"
+        },
+        {
+          "text": "F_aB = max(S_B, S_A − K_a)",
+          "latex": "F_{aB} = \\max(S_B, S_A - K_a)"
+        },
+        {
+          "text": "P = 0.4·F_r + Y·F_a if F_a/F_r > e = 0.6/Y, else P = F_r (tapered roller bearings)",
+          "latex": "P = 0.4 F_r + Y F_a \\text{ if } \\frac{F_a}{F_r} > e = \\frac{0.6}{Y}, \\text{ else } P = F_r"
+        }
+      ],
+      "assumptions": [
+        "Two single bearings with contact angles in opposite directions, set without play and without preload.",
+        "Stiff shaft and housing.",
+        "Half of the rolling elements of each bearing are loaded."
+      ],
+      "limitations": [
+        "The equivalent loads hold for single-row tapered roller bearings only. For ball bearings use mechanical/M-3106 with the axial loads found here.",
+        "For ball bearings with 40° makers state an induced force of about 1.1 times the radial load; enter it as the ratio.",
+        "With preload the loads change with the stiffness of both bearings."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NTN: Ball and Roller Bearings, catalogue 2203/E",
+          "license_status": "cite_only",
+          "publisher": "NTN Corporation",
+          "section": "4.3, equation 4.33 and table 4.7 (page A-42)",
+          "url": "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf",
+          "note": "Read for the axial force 0.5·F_r/Y that a radial load induces in a bearing without preload."
+        },
+        {
+          "title": "Balance of the shaft between two inclined bearings",
+          "license_status": "own_derivation",
+          "note": "Each bearing can only push the shaft away from its cup and needs at least its induced force to keep half of the rolling elements loaded. The bearing that the outer force presses together takes the sum, unless its own induced force is larger."
+        }
+      ],
+      "related": [
+        "mechanical/M-3106",
+        "mechanical/M-3101",
+        "mechanical/M-2003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3006.yaml"
+      },
+      "name_zh": "成对角接触轴承的轴向载荷",
+      "keywords": [
+        "induced thrust tapered roller bearing",
+        "angular contact bearing pair",
+        "axial load of tapered bearings",
+        "back-to-back face-to-face",
+        "internal axial force bearing",
+        "derived axial force",
+        "派生轴向力",
+        "圆锥滚子轴承轴向力",
+        "角接触轴承成对安装",
+        "背对背 面对面",
+        "内部轴向力",
+        "tapered bearings push the shaft sideways",
+        "圆锥轴承受径向力产生轴向力"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3006-bearing-pair-axial",
+      "guidance": "Use this for wheel hubs, gear shafts and spindles on two tapered or angular contact bearings. Such a bearing turns part of a radial load into an axial push, and the other bearing has to hold it. So a bearing can carry a high axial load although nothing pulls on the shaft. Take care which bearing the outer force presses together.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3006-V1"
     },
     {
       "id": "mechanical/M-3007",
@@ -295784,6 +297551,1188 @@
         }
       ],
       "featured_case": "M-3101-V1"
+    },
+    {
+      "id": "mechanical/M-3102",
+      "name": "Modified rating life of a rolling bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Modified life L_nm of radial ball and roller bearings with the reliability factor a_1 and the factor a_ISO for oil film, cleanliness and fatigue load limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "ball: ball bearings (exponent 3). roller: cylindrical, tapered, spherical and needle roller bearings (exponent 10/3).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ball",
+            "roller"
+          ]
+        },
+        {
+          "name": "dynamic_rating",
+          "description": "Basic dynamic load rating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load of the bearing, P = X·F_r + Y·F_a (the radial load itself when there is no axial load).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue load limit from the catalogue or mechanical/M-3105.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C_{u}"
+        },
+        {
+          "name": "viscosity_ratio",
+          "description": "Viscosity ratio from mechanical/M-3103.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "contamination_factor",
+          "description": "Contamination factor from mechanical/M-3104; 1 for very clean oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "e_{C}"
+        },
+        {
+          "name": "reliability",
+          "description": "Share of bearings that reach the life, in percent.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "90",
+            "95",
+            "96",
+            "97",
+            "98",
+            "99",
+            "99.2",
+            "99.4",
+            "99.6",
+            "99.8",
+            "99.9",
+            "99.92",
+            "99.94",
+            "99.95"
+          ],
+          "default": {
+            "value": "90",
+            "reason": "usual rating life"
+          }
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "wanted_life",
+          "description": "Wanted life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_w",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "L_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "modified_life_hours",
+          "description": "Modified life in hours.",
+          "unit": "h",
+          "symbol": "L_nmh",
+          "symbol_latex": "L_{\\mathrm{nmh}}"
+        },
+        {
+          "name": "modified_life",
+          "description": "Modified life in million turns.",
+          "unit": "1",
+          "symbol": "L_nm",
+          "symbol_latex": "L_{\\mathrm{nm}}"
+        },
+        {
+          "name": "life_factor",
+          "description": "Life modification factor.",
+          "unit": "1",
+          "symbol": "a_ISO",
+          "symbol_latex": "a_{\\mathrm{ISO}}"
+        },
+        {
+          "name": "reliability_factor",
+          "description": "Factor for the reliability.",
+          "unit": "1",
+          "symbol": "a_1",
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "clean_ratio",
+          "description": "Fatigue load limit over load, times the contamination factor.",
+          "unit": "1",
+          "symbol": "x_C",
+          "symbol_latex": "x_{C}"
+        },
+        {
+          "name": "basic_life",
+          "description": "Basic rating life in million turns.",
+          "unit": "1",
+          "symbol": "L_10",
+          "symbol_latex": "L_{10}"
+        },
+        {
+          "name": "basic_life_hours",
+          "description": "Basic rating life in hours.",
+          "unit": "h",
+          "symbol": "L_10h",
+          "symbol_latex": "L_{10h}"
+        },
+        {
+          "name": "needed_rating",
+          "description": "Dynamic rating for the wanted life with the same factor a_ISO.",
+          "unit": "kN",
+          "symbol": "C_req",
+          "symbol_latex": "C_{\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_nm = a_1·a_ISO·L_10, L_10 = (C/P)^p, p = 3 (ball) or 10/3 (roller), L_h = 10⁶·L/(60·n)",
+          "latex": "L_{nm} = a_1 a_{ISO} L_{10}, \\quad L_{10} = \\left( \\frac{C}{P} \\right)^p, \\; p = 3 \\text{ or } \\tfrac{10}{3}, \\quad L_h = \\frac{10^6 L}{60 n}"
+        },
+        {
+          "text": "x_C = e_C·C_u/P",
+          "latex": "x_C = \\frac{e_C C_u}{P}"
+        },
+        {
+          "text": "ball: a_ISO = 0.1·[1 − (2.5671 − c/κ^x)^0.83·x_C^(1/3)]^(−9.3)",
+          "latex": "\\text{ball: } a_{ISO} = 0.1 \\left[ 1 - \\left( 2.5671 - \\frac{c}{\\kappa^x} \\right)^{0.83} x_C^{1/3} \\right]^{-9.3}"
+        },
+        {
+          "text": "c, x = 2.2649, 0.054381 (κ < 0.4); 1.9987, 0.19087 (κ < 1); 1.9987, 0.071739 (κ ≤ 4)",
+          "latex": "(c, x) = \\begin{cases} (2.2649, \\; 0.054381) & \\kappa < 0.4 \\\\ (1.9987, \\; 0.19087) & 0.4 \\le \\kappa < 1 \\\\ (1.9987, \\; 0.071739) & 1 \\le \\kappa \\le 4 \\end{cases}"
+        },
+        {
+          "text": "roller: a_ISO = 0.1·[1 − (1.5859 − c/κ^x)·x_C^0.4]^(−9.185)",
+          "latex": "\\text{roller: } a_{ISO} = 0.1 \\left[ 1 - \\left( 1.5859 - \\frac{c}{\\kappa^x} \\right) x_C^{0.4} \\right]^{-9.185}"
+        },
+        {
+          "text": "c, x = 1.3993, 0.054381 (κ < 0.4); 1.2348, 0.19087 (κ < 1); 1.2348, 0.071739 (κ ≤ 4)",
+          "latex": "(c, x) = \\begin{cases} (1.3993, \\; 0.054381) & \\kappa < 0.4 \\\\ (1.2348, \\; 0.19087) & 0.4 \\le \\kappa < 1 \\\\ (1.2348, \\; 0.071739) & 1 \\le \\kappa \\le 4 \\end{cases}"
+        },
+        {
+          "text": "a_ISO ≤ 50; κ counts up to 4",
+          "latex": "a_{ISO} \\le 50, \\quad \\kappa \\le 4"
+        },
+        {
+          "text": "C_req = C·(L_w/L_nmh)^(1/p)",
+          "latex": "C_{req} = C \\left( \\frac{L_w}{L_{nmh}} \\right)^{1/p}"
+        }
+      ],
+      "assumptions": [
+        "Radial bearings of good through-hardened steel in the usual quality.",
+        "Load and speed are steady, or P and n are mean values of the duty cycle.",
+        "The bearing is not tilted beyond what its type allows."
+      ],
+      "limitations": [
+        "Thrust bearings have a factor with other constants and are not covered.",
+        "Wear, corrosion, ageing of the grease and stray currents often end the life earlier.",
+        "The needed rating is a first guess: a larger bearing has another fatigue load limit and viscosity ratio."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lazović, T.; Marinković, A.; Atanasovska, I.; Sedak, M.; Stojanović, B.: From Innovation to Standardization - A Century of Rolling Bearing Life Formula, Machines 12 (2024) 444",
+          "license_status": "cite_only",
+          "publisher": "MDPI",
+          "section": "Equation 19 and table 1",
+          "url": "https://scidar.kg.ac.rs/bitstream/123456789/21068/1/machines-12-00444.pdf",
+          "note": "Read for the life modification factor a_ISO of radial ball bearings in the three ranges of κ. ISO 281:2007, where it comes from, was not read."
+        },
+        {
+          "title": "Chen, S.; Zhang, Y.; Ma, C.; Han, Q.: Synchronous Optimization of Structural Parameters and Roller Profiling Parameters for High-Speed and Heavy-Duty Oil-Lubricated Cylindrical Roller Bearings, Machines 14 (2026) 140",
+          "license_status": "cite_only",
+          "publisher": "MDPI",
+          "section": "Equation 6",
+          "url": "https://www.mdpi.com/2075-1702/14/2/140",
+          "note": "Read for the factor a_ISO of radial roller bearings."
+        },
+        {
+          "title": "Harris, T.; Rumbarger, J. H.; Butterfield, C. P.: Wind Turbine Design Guideline DG03 (NREL/TP-500-42362)",
+          "license_status": "public_domain",
+          "publisher": "National Renewable Energy Laboratory, 2009",
+          "section": "4.5.2.1 and 4.5.3, table 3",
+          "url": "https://digital.library.unt.edu/ark:/67531/metadc929141/",
+          "note": "Read for the reliability factor a_1 of ISO 281:2007 and the form L_nm = a_1·a_ISO·(C/P)^p."
+        },
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "Basic rating life",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "Read for L_10 = (C/P)^p. ISO 281:2007 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3101",
+        "mechanical/M-3103",
+        "mechanical/M-3104",
+        "mechanical/M-3105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3102.yaml"
+      },
+      "name_zh": "轴承修正额定寿命",
+      "keywords": [
+        "modified rating life",
+        "aISO factor",
+        "Lnm bearing life",
+        "L10m",
+        "life modification factor",
+        "ISO 281 modified life",
+        "bearing life lubrication contamination",
+        "修正额定寿命",
+        "寿命修正系数",
+        "aISO",
+        "轴承寿命 润滑 污染",
+        "bearing lasts longer with clean oil",
+        "油干净轴承寿命能长多少"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3102-modified-bearing-life",
+      "guidance": "Use this when the basic life says too little about a real machine. A clean bearing with a full oil film lasts many times longer than its basic life; dirt or thin oil can cut it to a tenth. Get the viscosity ratio and the contamination factor first. Below the fatigue load limit a clean bearing hardly tires at all.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3102-V1"
+    },
+    {
+      "id": "mechanical/M-3103",
+      "name": "Viscosity ratio of a rolling bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reference viscosity ν1 that a rolling bearing needs at its speed, the viscosity ratio κ of the chosen oil and the highest temperature at which the oil is thick enough.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "speed",
+          "description": "Speed of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean diameter of the bearing, or bore and outside diameter instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "bore",
+          "description": "Bore of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "viscosity",
+          "description": "Kinematic viscosity of the oil at working temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "viscosity_40",
+          "description": "Kinematic viscosity of the oil at 40 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_40",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{\\mathrm{40}}"
+        },
+        {
+          "name": "viscosity_100",
+          "description": "Kinematic viscosity of the oil at 100 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_100",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{\\mathrm{100}}"
+        },
+        {
+          "name": "temperature",
+          "description": "Working temperature of the bearing, with the values at 40 °C and 100 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "wanted_ratio",
+          "description": "Viscosity ratio that is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "just enough for a separating film",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_viscosity",
+          "description": "Reference viscosity.",
+          "unit": "mm**2/s",
+          "symbol": "ν_1",
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "viscosity_ratio",
+          "description": "Viscosity ratio.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "viscosity_at_work",
+          "description": "Viscosity of the oil at working temperature.",
+          "unit": "mm**2/s",
+          "symbol": "ν_t",
+          "symbol_latex": "\\nu_t"
+        },
+        {
+          "name": "needed_viscosity",
+          "description": "Viscosity at working temperature for the wanted ratio.",
+          "unit": "mm**2/s",
+          "symbol": "ν_req",
+          "symbol_latex": "\\nu_{\\mathrm{req}}"
+        },
+        {
+          "name": "highest_temperature",
+          "description": "Temperature at which the oil just reaches the wanted ratio.",
+          "unit": "degC",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "mean_diameter_result",
+          "description": "Mean diameter that was used.",
+          "unit": "mm",
+          "symbol": "d_m,u",
+          "symbol_latex": "d_{m,u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_m = (d + D)/2",
+          "latex": "d_m = \\frac{d + D}{2}"
+        },
+        {
+          "text": "ν_1 = 45000·n^(−0.83)·d_m^(−0.5) for n < 1000 rpm",
+          "latex": "\\nu_1 = 45000 n^{-0.83} d_m^{-0.5} \\quad (n < 1000 \\text{ rpm})"
+        },
+        {
+          "text": "ν_1 = 4500·n^(−0.5)·d_m^(−0.5) for n ≥ 1000 rpm",
+          "latex": "\\nu_1 = 4500 n^{-0.5} d_m^{-0.5} \\quad (n \\ge 1000 \\text{ rpm})"
+        },
+        {
+          "text": "κ = ν_t/ν_1, ν_req = κ_w·ν_1",
+          "latex": "\\kappa = \\frac{\\nu_t}{\\nu_1}, \\quad \\nu_{req} = \\kappa_w \\nu_1"
+        },
+        {
+          "text": "ν_t from ν_40 and ν_100: log log(ν + 0.7) = A − B·log T",
+          "latex": "\\nu_t: \\; \\log \\log (\\nu + 0.7) = A - B \\log T \\text{ through } \\nu_{40}, \\nu_{100}"
+        }
+      ],
+      "assumptions": [
+        "n in rpm, d_m in mm and ν in mm²/s. Usual surface finish of the raceways.",
+        "Mineral oil, or the base oil of a grease."
+      ],
+      "limitations": [
+        "The two formulas differ by 1 % at 1000 rpm.",
+        "Synthetic oils with another density or pressure behaviour need a correction that is not made here.",
+        "For a grease use the viscosity of its base oil. Additives that work below κ = 1 are not credited."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NTN: Ball and Roller Bearings, catalogue 2203/E",
+          "license_status": "cite_only",
+          "publisher": "NTN Corporation",
+          "section": "3.3, equations 3.9 to 3.11 (page A-25)",
+          "url": "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf",
+          "note": "Reference viscosity of ISO 281:2007; the same formulas stand in the brochure The element that rolls the bearing of Klüber Lubrication. ISO 281:2007 itself was not read."
+        },
+        {
+          "title": "Viscosity-temperature equation of Walther with the constant 0.7",
+          "license_status": "cite_only",
+          "publisher": "as given in Seeton, C. J.: Viscosity-temperature correlation for liquids, Tribology Letters 22 (2006)",
+          "section": "Equation of Walther and MacCoull",
+          "url": "https://doi.org/10.1007/s11249-006-9071-2",
+          "note": "log log(ν + 0.7) = A − B·log T, ν in mm²/s and T in kelvin. This is the line behind the charts of ASTM D341, which itself was not read. The constant 0.7 is good above about 2 mm²/s."
+        }
+      ],
+      "related": [
+        "mechanical/M-3102",
+        "mechanical/M-3104",
+        "mechanical/F-1103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-3103.yaml"
+      },
+      "name_zh": "轴承粘度比与参考粘度",
+      "keywords": [
+        "viscosity ratio kappa",
+        "reference viscosity bearing",
+        "nu1 rated viscosity",
+        "bearing oil viscosity selection",
+        "required viscosity rolling bearing",
+        "粘度比",
+        "参考粘度",
+        "轴承所需粘度",
+        "轴承润滑油粘度",
+        "kappa 值",
+        "oil viscosity a rolling bearing needs",
+        "滚动轴承要用多稠的油"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3103-viscosity-ratio",
+      "guidance": "Use this to choose the oil or grease of a rolling bearing. Fast and large bearings build their film easily and want thin oil; slow and small ones need thick oil. Aim at a ratio between 1 and 4 at working temperature, not at 40 °C. Below 0.4 the metal touches and special additives are needed.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3103-V1"
+    },
+    {
+      "id": "mechanical/M-3104",
+      "name": "Contamination factor of a greased rolling bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Contamination factor e_C of a grease-lubricated rolling bearing from cleanliness, viscosity ratio and size, for the modified rating life.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cleanliness",
+          "description": "high: greased and sealed at the maker, clean mounting. normal: sealed for life with shields. slight_to_typical: usual housing seals, some wear particles. severe: poor seals, dirty place. very_severe: dirt gets in freely.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "high_cleanliness",
+            "normal_cleanliness",
+            "slight_to_typical_contamination",
+            "severe_contamination",
+            "very_severe_contamination"
+          ]
+        },
+        {
+          "name": "viscosity_ratio",
+          "description": "Viscosity ratio with the base oil of the grease, from mechanical/M-3103.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean diameter of the bearing, (d + D)/2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue load limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C_{u}"
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contamination_factor",
+          "description": "Contamination factor.",
+          "unit": "1",
+          "symbol": "e_C",
+          "symbol_latex": "e_{C}"
+        },
+        {
+          "name": "film_part",
+          "description": "Part from film and size, at most 1.",
+          "unit": "1",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "size_part",
+          "description": "Part from the size of the particles.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "clean_ratio",
+          "description": "e_C·C_u/P for the modified life.",
+          "unit": "1",
+          "symbol": "x_C",
+          "symbol_latex": "x_{C}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "e_C = a·b, a = c_1·κ^0.68·d_m^0.55 ≤ 1, b = 1 − c_2/d_m^(1/3)",
+          "latex": "e_C = a b, \\quad a = c_1 \\kappa^{0.68} d_m^{0.55} \\le 1, \\quad b = 1 - \\frac{c_2}{d_m^{1/3}}"
+        },
+        {
+          "text": "high cleanliness: c_1 = 0.0864, c_2 = 0.6796; normal: 0.0432, 1.141",
+          "latex": "\\text{high cleanliness: } c_1 = 0.0864, \\; c_2 = 0.6796; \\quad \\text{normal: } 0.0432, \\; 1.141"
+        },
+        {
+          "text": "slight to typical: c_1 = 0.0177, c_2 = 1.887 (d_m < 500 mm) or 1.677",
+          "latex": "\\text{slight to typical: } c_1 = 0.0177, \\; c_2 = 1.887 \\; (d_m < 500 \\text{ mm}) \\text{ or } 1.677"
+        },
+        {
+          "text": "severe: c_1 = 0.0115, c_2 = 2.662; very severe: c_1 = 0.00617, c_2 = 4.06",
+          "latex": "\\text{severe: } c_1 = 0.0115, \\; c_2 = 2.662; \\quad \\text{very severe: } c_1 = 0.00617, \\; c_2 = 4.06"
+        },
+        {
+          "text": "x_C = e_C·C_u/P",
+          "latex": "x_C = \\frac{e_C C_u}{P}"
+        }
+      ],
+      "assumptions": [
+        "Grease lubrication. The level of dirt stays the same over the whole life.",
+        "d_m in mm. κ counts up to 4."
+      ],
+      "limitations": [
+        "Oil lubrication with filters has other constants and is not covered.",
+        "The choice of the level is a judgement; one step changes the factor by about two.",
+        "Water in the grease shortens the life too and is not contained."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Harris, T.; Rumbarger, J. H.; Butterfield, C. P.: Wind Turbine Design Guideline DG03 (NREL/TP-500-42362)",
+          "license_status": "public_domain",
+          "publisher": "National Renewable Energy Laboratory, 2009",
+          "section": "4.5.3, equation 25 and table 7",
+          "url": "https://digital.library.unt.edu/ark:/67531/metadc929141/",
+          "note": "Formula and constants of ISO 281:2007 for grease, which itself was not read. Equation 25 contains the number 0.173, which is κ^0.68 for the κ = 0.076 of that guide, besides κ^0.68 itself. It is left out here."
+        }
+      ],
+      "related": [
+        "mechanical/M-3102",
+        "mechanical/M-3103",
+        "mechanical/M-3105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3104.yaml"
+      },
+      "name_zh": "脂润滑轴承的污染系数",
+      "keywords": [
+        "contamination factor",
+        "eC bearing",
+        "eta c factor",
+        "grease contamination bearing life",
+        "cleanliness bearing life",
+        "污染系数",
+        "轴承清洁度",
+        "润滑脂污染",
+        "eC 系数",
+        "dirt in the grease shortens bearing life",
+        "润滑脂里有脏东西"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3104-contamination-factor",
+      "guidance": "Use this before the modified life of a greased bearing. Hard particles dent the raceways, and a crack starts at each dent. Small bearings suffer more, because the same particle is larger for them. A thick oil film hides part of the damage. If you are unsure between two levels, take the dirtier one.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3104-V1"
+    },
+    {
+      "id": "mechanical/M-3105",
+      "name": "Fatigue load limit of a rolling bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimate of the fatigue load limit C_u from the size and number of the rolling elements or from the static load rating, for the modified life of a rolling bearing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "Balls or rollers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ball",
+            "roller"
+          ]
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Diameter of the circle through the middles of the rolling elements.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "static_rating",
+          "description": "Static load rating of the bearing, instead of the geometry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C_{0}"
+        },
+        {
+          "name": "element_diameter",
+          "description": "Diameter of the balls, or the mean diameter of the rollers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "elements",
+          "description": "Number of rolling elements in one row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "single-row bearing",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Nominal contact angle: 0° for deep groove ball and cylindrical roller bearings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radial contact",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "roller_length",
+          "description": "Length of the roller that touches the raceway, without the chamfers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_we",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{we}}"
+        },
+        {
+          "name": "inner_groove",
+          "description": "Groove radius of the inner ring over the ball diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.505,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1",
+            "reason": "the groove has to be a little wider than the ball"
+          },
+          "default": {
+            "value": 0.52,
+            "reason": "ISO 76",
+            "unit": "1"
+          },
+          "symbol_latex": "f_i"
+        },
+        {
+          "name": "outer_groove",
+          "description": "Groove radius of the outer ring over the ball diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.505,
+            "hard_min_exclusive": false,
+            "hard_max": 0.7,
+            "unit": "1",
+            "reason": "the groove has to be a little wider than the ball"
+          },
+          "default": {
+            "value": 0.53,
+            "reason": "ISO 76",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "limit_pressure",
+          "description": "Contact pressure at which fatigue just does not start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 1500.0,
+            "reason": "ISO 281 for good through-hardened bearing steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_u"
+        },
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load, for the ratio C_u/P.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue load limit.",
+          "unit": "kN",
+          "symbol": "C_u",
+          "symbol_latex": "C_{u}"
+        },
+        {
+          "name": "size_factor",
+          "description": "Reduction for bearings above 100 mm mean diameter.",
+          "unit": "1",
+          "symbol": "k_d",
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "inner_load",
+          "description": "Load on one element at the limit pressure, inner ring.",
+          "unit": "N",
+          "symbol": "Q_ui",
+          "symbol_latex": "Q_{\\mathrm{ui}}"
+        },
+        {
+          "name": "outer_load",
+          "description": "The same at the outer ring.",
+          "unit": "N",
+          "symbol": "Q_uo",
+          "symbol_latex": "Q_{\\mathrm{uo}}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Fatigue load limit over load.",
+          "unit": "1",
+          "symbol": "C_u/P",
+          "symbol_latex": "C_{\\mathrm{u/P}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_u = min(Q_ui, Q_uo)·i·Z·cos α/5·k_d",
+          "latex": "C_u = \\frac{\\min(Q_{ui}, Q_{uo}) i Z \\cos \\alpha}{5} k_d"
+        },
+        {
+          "text": "rollers: Q_u = 2·π·L_we·p_u²/(E'·Σρ), Σρ = 2/[D_w·(1 ∓ γ)], E' = E/(1 − ν²)",
+          "latex": "\\text{rollers: } Q_u = \\frac{2 \\pi L_{we} p_u^2}{E' \\Sigma \\rho}, \\quad \\Sigma \\rho = \\frac{2}{D_w (1 \\mp \\gamma)}, \\quad E' = \\frac{E}{1 - \\nu^2}"
+        },
+        {
+          "text": "balls: Q_u from the Hertz ellipse at p_u, γ = D_w·cos α/d_m",
+          "latex": "\\text{balls: } Q_u \\text{ from the Hertz ellipse at } p_u, \\quad \\gamma = \\frac{D_w \\cos \\alpha}{d_m}"
+        },
+        {
+          "text": "from the static rating: C_u = C_0·(p_u/4200)³·k_d for balls, C_0·(p_u/4000)²·k_d for rollers",
+          "latex": "C_u = C_0 \\left( \\frac{p_u}{4200} \\right)^3 k_d \\text{ for balls}, \\quad C_0 \\left( \\frac{p_u}{4000} \\right)^2 k_d \\text{ for rollers}"
+        },
+        {
+          "text": "k_d = 1 up to d_m = 100 mm, then (100/d_m)^0.5 for balls and (100/d_m)^0.3 for rollers",
+          "latex": "k_d = 1 \\; (d_m \\le 100 \\text{ mm}), \\text{ else } \\left( \\frac{100}{d_m} \\right)^{0.5} \\text{ or } \\left( \\frac{100}{d_m} \\right)^{0.3} \\text{ for rollers}"
+        }
+      ],
+      "assumptions": [
+        "Good through-hardened bearing steel. The fatigue limit goes with a contact pressure of 1500 MPa.",
+        "The most loaded element takes 5/(Z·cos α) of the radial load.",
+        "Rollers with a profile that leaves no edge stress."
+      ],
+      "limitations": [
+        "Use the value of the maker where there is one. For the bearings 6205, 7308 and NU 408 this gives 0.36, 1.51 and 12.9 kN; the article compared names 0.36, 1.36 and 11.5 kN after ISO 281, so up to 12 % less.",
+        "Radial bearings only. Hoop stress from a tight fit, dents and case-hardened rings change the limit."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Load at which the most loaded contact reaches the fatigue limit pressure",
+          "license_status": "own_derivation",
+          "note": "Hertz contact of the ball or roller with both rings, E = 2.07·10⁵ MPa, ν = 0.3. The most loaded element takes 5/(Z·cos α) of the load, as in ISO 76. From a static rating the limit follows with the pressures alone, since the load goes with the cube (balls) or the square (rollers) of the pressure."
+        },
+        {
+          "title": "Morales-Espejel, G. E.; Gabelli, A.: Rolling Bearings: Ratings (C, C_0 and P_u), Power Transmission Engineering",
+          "license_status": "cite_only",
+          "publisher": "Power Transmission Engineering, December 2020",
+          "section": "Fatigue load limit and table 3",
+          "url": "https://ik.imagekit.io/agmamedia/issues/1220/bearings-rating.pdf",
+          "note": "Gives the factors of ISO 281:2007, annex B, which itself was not read, and the ratings of three bearings that serve as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/M-3102",
+        "mechanical/M-3004",
+        "mechanical/M-1403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3105.yaml"
+      },
+      "name_zh": "轴承疲劳载荷极限",
+      "keywords": [
+        "fatigue load limit",
+        "Cu bearing",
+        "Pu bearing",
+        "fatigue limit load rolling bearing",
+        "1500 MPa contact pressure",
+        "endurance limit bearing",
+        "疲劳载荷极限",
+        "疲劳负荷极限",
+        "轴承Cu",
+        "轴承Pu",
+        "load below which a rolling bearing never tires",
+        "轴承载荷小到不会疲劳"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3105-fatigue-load-limit",
+      "guidance": "Use this when the maker does not state the fatigue load limit that the modified life needs. The quick way starts from the static rating; the other one from the balls or rollers. Large bearings get a lower value, since their steel is less even inside. Treat the result as an estimate: listed values can lie about ten percent lower.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3105-V1"
     },
     {
       "id": "mechanical/M-3106",
@@ -300449,6 +303398,816 @@
         }
       ],
       "featured_case": "M-3303-V1"
+    },
+    {
+      "id": "mechanical/M-3306",
+      "name": "Working temperature of a journal bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Film temperature, viscosity, oil film and friction power of a plain journal bearing when friction heat and cooling by air or by the oil flow agree.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cooling",
+          "description": "air: the heat leaves through the housing, the oil stays inside (ring or bath). oil: fresh oil takes the heat along.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "air",
+            "oil"
+          ]
+        },
+        {
+          "name": "load",
+          "description": "Steady radial load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the shaft in the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing along the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "radial_clearance",
+          "description": "Bore radius minus shaft radius, warm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "viscosity_40",
+          "description": "Kinematic viscosity of the oil at 40 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_40",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_{\\mathrm{40}}"
+        },
+        {
+          "name": "viscosity_100",
+          "description": "Kinematic viscosity of the oil at 100 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_100",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_{\\mathrm{100}}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 2000.0,
+            "reason": "mineral oil",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_p"
+        },
+        {
+          "name": "cooling_area",
+          "description": "Surface of the housing that gives heat to the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Heat transfer coefficient from housing to air; about 15 to 20 in still air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "still air",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the oil that enters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_in",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{in}}"
+        },
+        {
+          "name": "extra_flow",
+          "description": "Oil that the feed pressure pushes through besides the flow that the shaft draws.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_p",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "L/min"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the flow drawn by the shaft",
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Highest allowed oil temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_zul",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{zul}}"
+        },
+        {
+          "name": "allowed_film_thickness",
+          "description": "Smallest film that is allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_zul",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "h_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "film_temperature",
+          "description": "Mean temperature of the oil film.",
+          "unit": "degC",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the oil that leaves (oil cooling).",
+          "unit": "degC",
+          "symbol": "t_out",
+          "symbol_latex": "t_{\\mathrm{out}}"
+        },
+        {
+          "name": "viscosity_result",
+          "description": "Dynamic viscosity in the film.",
+          "unit": "mPa*s",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity in the film.",
+          "unit": "mm**2/s",
+          "symbol": "ν_f",
+          "symbol_latex": "\\nu_{f}"
+        },
+        {
+          "name": "eccentricity_ratio",
+          "description": "Offset of the shaft over the radial clearance.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "film_thickness",
+          "description": "Smallest thickness of the oil film.",
+          "unit": "um",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "power_loss",
+          "description": "Friction power.",
+          "unit": "W",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction force over load.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Oil that leaves at both ends.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "temperature_reserve",
+          "description": "Allowed temperature minus highest oil temperature.",
+          "unit": "delta_degC",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "film_utilization",
+          "description": "Allowed over smallest film thickness.",
+          "unit": "1",
+          "symbol": "u_h",
+          "symbol_latex": "u_{h}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "air: P_f = k·A·(t_f − t_a)",
+          "latex": "\\text{air: } P_f = k A (t_f - t_a)"
+        },
+        {
+          "text": "oil: P_f = ρ·c_p·Q·(t_out − t_in), t_f = (t_in + t_out)/2",
+          "latex": "\\text{oil: } P_f = \\rho c_p Q (t_{out} - t_{in}), \\quad t_f = \\frac{t_{in} + t_{out}}{2}"
+        },
+        {
+          "text": "Q = flow of the film at the sides + Q_p",
+          "latex": "Q = Q_{side} + Q_p"
+        },
+        {
+          "text": "μ = ρ·ν(t_f), log log(ν + 0.7) = A_ν − B_ν·log T",
+          "latex": "\\mu = \\rho \\nu(t_f), \\quad \\log \\log (\\nu + 0.7) = A_{\\nu} - B_{\\nu} \\log T"
+        },
+        {
+          "text": "F = μ·ω·(D/2)·B·(D/(2·c))²·F*(ε, B/D), P_f = f·F·ω·D/2",
+          "latex": "F = \\mu \\omega \\frac{D}{2} B \\left( \\frac{D}{2 c} \\right)^2 F^*\\!\\left( \\varepsilon, \\frac{B}{D} \\right), \\quad P_f = \\frac{f F \\omega D}{2}"
+        },
+        {
+          "text": "h_min = c·(1 − ε)",
+          "latex": "h_{min} = c (1 - \\varepsilon)"
+        }
+      ],
+      "assumptions": [
+        "Steady state. The clearance is that of the warm bearing.",
+        "One viscosity in the whole film, that at the mean oil temperature.",
+        "With air cooling all heat goes through the housing, with oil cooling all of it into the oil.",
+        "Full round bearing; the oil enters at the widest gap."
+      ],
+      "limitations": [
+        "The heat transfer coefficient and the area are estimates; the result is as good as they are.",
+        "Hot oil that is dragged round again raises the entry temperature; add some degrees to the supply temperature.",
+        "Heat from the machine along the shaft is not contained."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a journal bearing",
+          "license_status": "own_derivation",
+          "note": "Air cooling: friction power = k·A·(t_f − t_a). Oil cooling: the oil enters with t_in, leaves with t_out and takes ρ·c_p·Q·(t_out − t_in) along; the film has the mean of both temperatures. The viscosity follows the film temperature, so the eccentricity at which friction heat and cooling agree is searched for."
+        },
+        {
+          "title": "Solution of the Reynolds equation with cosine series over the width",
+          "license_status": "own_derivation",
+          "note": "The pressure is written as a sum of cosines over the width, each zero at the two open ends. For every cosine an ordinary differential equation along the direction of motion is left, which is solved with finite differences. The results were compared with a two-dimensional finite-difference solution."
+        },
+        {
+          "title": "Viscosity-temperature equation of Walther with the constant 0.7",
+          "license_status": "cite_only",
+          "publisher": "as given in Seeton, C. J.: Viscosity-temperature correlation for liquids, Tribology Letters 22 (2006)",
+          "section": "Equation of Walther and MacCoull",
+          "url": "https://doi.org/10.1007/s11249-006-9071-2",
+          "note": "log log(ν + 0.7) = A − B·log T, ν in mm²/s and T in kelvin. This is the line behind the charts of ASTM D341, which itself was not read. The constant 0.7 is good above about 2 mm²/s."
+        },
+        {
+          "title": "Hamrock, B. J.: Fundamentals of Fluid Film Lubrication (NASA RP-1255)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1991",
+          "section": "chapters 10 and 11",
+          "url": "https://ntrs.nasa.gov/api/citations/19910021217/downloads/19910021217.pdf",
+          "note": "Read for the Reynolds equation of the finite bearing."
+        }
+      ],
+      "related": [
+        "mechanical/M-3301",
+        "mechanical/M-3307",
+        "mechanical/F-1103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3306.yaml"
+      },
+      "name_zh": "滑动轴承的工作温度与热平衡",
+      "keywords": [
+        "journal bearing temperature",
+        "heat balance plain bearing",
+        "bearing oil temperature",
+        "self-cooled bearing",
+        "oil cooled journal bearing",
+        "effective film temperature",
+        "滑动轴承热平衡",
+        "滑动轴承温度",
+        "滑动轴承油温",
+        "自然散热轴承",
+        "压力供油冷却",
+        "plain bearing gets hot without oil cooling",
+        "滑动轴承不通油冷却会热到多少度"
+      ],
+      "group": "plain-bearings",
+      "slug": "m-3306-journal-heat-balance",
+      "guidance": "Use this when you do not know how hot a plain bearing will run. Friction heats the oil, the oil gets thinner, and thinner oil rubs less, so the bearing finds its own balance. A slow bearing can give its heat to the air. A fast one needs a flow of cool oil. Check the thinnest film at the temperature found here.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3306-V1"
+    },
+    {
+      "id": "mechanical/M-3307",
+      "name": "Transition speed to mixed friction in a journal bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed below which the oil film of a plain journal bearing is too thin to part shaft and bearing, from load, viscosity, clearance and roughness, with the distance of the working speed from it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Steady radial load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the shaft in the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing along the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "radial_clearance",
+          "description": "Bore radius minus shaft radius, warm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the oil at the mean temperature of the film.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "limit_film",
+          "description": "Film at which the surfaces start to touch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_lim",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "h_{\\mathrm{lim}}"
+        },
+        {
+          "name": "roughness_shaft",
+          "description": "Root mean square roughness of the shaft, instead of the limit film.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_q1",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "R_{\\mathrm{q1}}"
+        },
+        {
+          "name": "roughness_bearing",
+          "description": "Root mean square roughness of the bearing after running in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_q2",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "R_{\\mathrm{q2}}"
+        },
+        {
+          "name": "film_ratio",
+          "description": "Film over combined roughness at the transition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "usual start of full film lubrication",
+            "unit": "1"
+          },
+          "symbol_latex": "Λ"
+        },
+        {
+          "name": "shaft_sag",
+          "description": "Slant of the shaft over half the width of the bearing, added to the roughness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "shaft parallel to the bore",
+            "unit": "um"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "speed",
+          "description": "Working speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transition_speed",
+          "description": "Speed at the transition.",
+          "unit": "rpm",
+          "symbol": "n_tr",
+          "symbol_latex": "n_{\\mathrm{tr}}"
+        },
+        {
+          "name": "limit_film_result",
+          "description": "Film at the transition.",
+          "unit": "um",
+          "symbol": "h_lim,u",
+          "symbol_latex": "h_{\\mathrm{lim},u}"
+        },
+        {
+          "name": "transition_eccentricity",
+          "description": "Eccentricity ratio at the transition.",
+          "unit": "1",
+          "symbol": "ε_tr",
+          "symbol_latex": "\\varepsilon_{tr}"
+        },
+        {
+          "name": "surface_speed",
+          "description": "Sliding speed at the transition.",
+          "unit": "m/s",
+          "symbol": "u_tr",
+          "symbol_latex": "u_{\\mathrm{tr}}"
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Load over projected area.",
+          "unit": "MPa",
+          "symbol": "p_m",
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Working speed over transition speed.",
+          "unit": "1",
+          "symbol": "n/n_tr",
+          "symbol_latex": "\\mathrm{n/n}_{\\mathrm{tr}}"
+        },
+        {
+          "name": "load_at_transition",
+          "description": "Load at which the working speed becomes the transition speed.",
+          "unit": "kN",
+          "symbol": "F_tr",
+          "symbol_latex": "F_{tr}"
+        },
+        {
+          "name": "film_thickness",
+          "description": "Smallest film at the working speed.",
+          "unit": "um",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_lim = Λ·√(R_q1² + R_q2²) + s",
+          "latex": "h_{lim} = \\Lambda \\sqrt{R_{q1}^2 + R_{q2}^2} + s"
+        },
+        {
+          "text": "ε_tr = 1 − h_lim/c",
+          "latex": "\\varepsilon_{tr} = 1 - \\frac{h_{lim}}{c}"
+        },
+        {
+          "text": "ω_tr = F/[μ·(D/2)·B·(D/(2·c))²·F*(ε_tr, B/D)], n_tr = 30·ω_tr/π",
+          "latex": "\\omega_{tr} = \\frac{F}{\\mu \\frac{D}{2} B \\left( \\frac{D}{2 c} \\right)^2 F^*(\\varepsilon_{tr}, B / D)}, \\quad n_{tr} = \\frac{30 \\omega_{tr}}{\\pi}"
+        },
+        {
+          "text": "u_tr = ω_tr·D/2, p_m = F/(B·D), F_tr = F·n/n_tr",
+          "latex": "u_{tr} = \\frac{\\omega_{tr} D}{2}, \\quad p_m = \\frac{F}{B D}, \\quad F_{tr} = \\frac{F n}{n_{tr}}"
+        },
+        {
+          "text": "F* = film force from the Reynolds equation, as in mechanical/M-3301",
+          "latex": "F^*: \\text{ film force from the Reynolds equation}"
+        }
+      ],
+      "assumptions": [
+        "Steady load, full round bearing, one viscosity in the whole film.",
+        "The viscosity is that at the temperature of the bearing at low speed, which is colder than in full service.",
+        "Shaft and bearing stay round; the shaft is parallel to the bore apart from the slant s."
+      ],
+      "limitations": [
+        "At each start and stop the bearing passes through mixed friction. Limit the mean pressure for this, or lift the shaft with pressure oil.",
+        "Running in smooths the surfaces and lowers the transition speed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Speed at which the smallest film equals the limit film",
+          "license_status": "own_derivation",
+          "note": "At the transition the eccentricity is 1 − h_lim/c. The film force at this eccentricity goes with speed times viscosity, so the speed follows directly from the load. With roughness values the limit film is Λ·√(R_q1² + R_q2²)."
+        },
+        {
+          "title": "Solution of the Reynolds equation with cosine series over the width",
+          "license_status": "own_derivation",
+          "note": "The pressure is written as a sum of cosines over the width, each zero at the two open ends. For every cosine an ordinary differential equation along the direction of motion is left, which is solved with finite differences. The results were compared with a two-dimensional finite-difference solution."
+        },
+        {
+          "title": "Hamrock, B. J.: Fundamentals of Fluid Film Lubrication (NASA RP-1255)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1991",
+          "section": "chapters 10 and 11",
+          "url": "https://ntrs.nasa.gov/api/citations/19910021217/downloads/19910021217.pdf",
+          "note": "Read for the Reynolds equation of the finite bearing."
+        }
+      ],
+      "related": [
+        "mechanical/M-3301",
+        "mechanical/M-3306",
+        "mechanical/M-1417"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-3307.yaml"
+      },
+      "name_zh": "滑动轴承的混合摩擦过渡转速",
+      "keywords": [
+        "transition speed journal bearing",
+        "mixed friction speed",
+        "lift-off speed plain bearing",
+        "minimum speed hydrodynamic bearing",
+        "Stribeck transition",
+        "slow running journal bearing",
+        "混合摩擦过渡转速",
+        "滑动轴承最低转速",
+        "离地转速",
+        "起浮转速",
+        "滑动轴承启动磨损",
+        "shaft turns too slowly in a plain bearing",
+        "滑动轴承转速低到干磨"
+      ],
+      "group": "plain-bearings",
+      "slug": "m-3307-mixed-friction-speed",
+      "guidance": "Use this for turbines on turning gear, slow rolls and machines that start and stop often. Below the transition speed the film is thinner than the roughness and the surfaces rub. A working speed of at least one and a half times the transition speed leaves room for hot oil and a shaft that is not quite straight.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3307-V1"
     },
     {
       "id": "mechanical/M-3313",
@@ -306928,6 +310687,451 @@
         }
       ],
       "featured_case": "M-4013-V1"
+    },
+    {
+      "id": "mechanical/M-4016",
+      "name": "Tip shortening of a gear pair to keep the tip clearance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tip diameters of a profile-shifted gear pair that keep the tip clearance to the root of the mating gear, with clearance, contact ratio and tip thickness before and after.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Normal module of the teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "teeth_1",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "teeth_2",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle on the reference cylinder, without a sign. Zero for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gear",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle of the basic rack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_{n}"
+        },
+        {
+          "name": "profile_shift_1",
+          "description": "Profile shift coefficient of the pinion; positive moves the profile away from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "profile_shift_2",
+          "description": "Profile shift coefficient of the gear; positive moves the profile away from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_2",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Centre distance. Leave out to mesh the two gears without backlash.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "addendum_coefficient",
+          "description": "Addendum of the basic rack over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_a*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "h_a^*"
+        },
+        {
+          "name": "dedendum_coefficient",
+          "description": "Dedendum of the basic rack over the module, to the root circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "h_f^*"
+        },
+        {
+          "name": "clearance_coefficient",
+          "description": "Wanted tip clearance over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{c*}"
+        },
+        {
+          "name": "least_shortening",
+          "description": "Shortening over the module that may be left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tip_diameter_1",
+          "description": "Tip diameter of the pinion.",
+          "unit": "mm",
+          "symbol": "d_a1",
+          "symbol_latex": "d_{\\mathrm{a1}}"
+        },
+        {
+          "name": "tip_diameter_2",
+          "description": "Tip diameter of the gear.",
+          "unit": "mm",
+          "symbol": "d_a2",
+          "symbol_latex": "d_{\\mathrm{a2}}"
+        },
+        {
+          "name": "shortening_1",
+          "description": "Shortening of the pinion teeth over the module.",
+          "unit": "1",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "shortening_2",
+          "description": "Shortening of the gear teeth over the module.",
+          "unit": "1",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "full_tip_1",
+          "description": "Tip diameter of the pinion without shortening.",
+          "unit": "mm",
+          "symbol": "d_a1,0",
+          "symbol_latex": "d_{\\mathrm{a1},0}"
+        },
+        {
+          "name": "full_tip_2",
+          "description": "Tip diameter of the gear without shortening.",
+          "unit": "mm",
+          "symbol": "d_a2,0",
+          "symbol_latex": "d_{\\mathrm{a2},0}"
+        },
+        {
+          "name": "clearance_before_1",
+          "description": "Clearance at the tip of the pinion with full teeth.",
+          "unit": "mm",
+          "symbol": "c_1,0",
+          "symbol_latex": "c_{1,0}"
+        },
+        {
+          "name": "clearance_before_2",
+          "description": "Clearance at the tip of the gear with full teeth.",
+          "unit": "mm",
+          "symbol": "c_2,0",
+          "symbol_latex": "c_{2,0}"
+        },
+        {
+          "name": "clearance_after_1",
+          "description": "Clearance at the tip of the pinion.",
+          "unit": "mm",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "clearance_after_2",
+          "description": "Clearance at the tip of the gear.",
+          "unit": "mm",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "contact_ratio_before",
+          "description": "Transverse contact ratio with full teeth.",
+          "unit": "1",
+          "symbol": "ε_α0",
+          "symbol_latex": "\\varepsilon_{\\alpha 0}"
+        },
+        {
+          "name": "contact_ratio_after",
+          "description": "Transverse contact ratio with shortened teeth.",
+          "unit": "1",
+          "symbol": "ε_α",
+          "symbol_latex": "\\varepsilon_{\\alpha}"
+        },
+        {
+          "name": "tip_thickness_1",
+          "description": "Normal tooth thickness at the tip of the pinion.",
+          "unit": "mm",
+          "symbol": "s_an1",
+          "symbol_latex": "s_{\\mathrm{an1}}"
+        },
+        {
+          "name": "tip_thickness_2",
+          "description": "Normal tooth thickness at the tip of the gear.",
+          "unit": "mm",
+          "symbol": "s_an2",
+          "symbol_latex": "s_{\\mathrm{an2}}"
+        },
+        {
+          "name": "centre_distance_result",
+          "description": "Centre distance that was used.",
+          "unit": "mm",
+          "symbol": "a_u",
+          "symbol_latex": "a_{u}"
+        },
+        {
+          "name": "shift_loss",
+          "description": "Sum of the profile shifts minus centre distance modification.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_a,0 = d + 2·m_n·(h_a* + x), d_f = d − 2·m_n·(h_f* − x), d = z·m_n/cos β",
+          "latex": "d_{a,0} = d + 2 m_n (h_a^* + x), \\quad d_f = d - 2 m_n (h_f^* - x), \\quad d = \\frac{z m_n}{\\cos \\beta}"
+        },
+        {
+          "text": "d_a1 = min[d_a1,0; 2·(a − c*·m_n) − d_f2], d_a2 = min[d_a2,0; 2·(a − c*·m_n) − d_f1]",
+          "latex": "d_{a1} = \\min[d_{a1,0}, 2 (a - c^* m_n) - d_{f2}], \\quad d_{a2} = \\min[d_{a2,0}, 2 (a - c^* m_n) - d_{f1}]"
+        },
+        {
+          "text": "k_1 = (d_a1,0 − d_a1)/(2·m_n), c_1 = a − (d_a1 + d_f2)/2",
+          "latex": "k_1 = \\frac{d_{a1,0} - d_{a1}}{2 m_n}, \\quad c_1 = a - \\frac{d_{a1} + d_{f2}}{2}"
+        },
+        {
+          "text": "k = x_1 + x_2 − [a − (d_1 + d_2)/2]/m_n",
+          "latex": "k = x_1 + x_2 - \\frac{a - (d_1 + d_2) / 2}{m_n}"
+        },
+        {
+          "text": "ε_α = [√(d_a1² − d_b1²)/2 + √(d_a2² − d_b2²)/2 − a·sin α_wt]/p_bt",
+          "latex": "\\varepsilon_{\\alpha} = \\frac{1}{p_{bt}} \\left[ \\frac{\\sqrt{d_{a1}^2 - d_{b1}^2} + \\sqrt{d_{a2}^2 - d_{b2}^2}}{2} - a \\sin \\alpha_{wt} \\right]"
+        },
+        {
+          "text": "a·cos α_wt = (d_b1 + d_b2)/2, inv α_wt = inv α_t + 2·(x_1 + x_2)·tan α_n/(z_1 + z_2)",
+          "latex": "\\cos \\alpha_{wt} = \\frac{d_{b1} + d_{b2}}{2 a}, \\quad \\mathrm{inv} \\, \\alpha_{wt} = \\mathrm{inv} \\, \\alpha_t + \\frac{2 (x_1 + x_2) \\tan \\alpha_n}{z_1 + z_2}"
+        }
+      ],
+      "assumptions": [
+        "External spur or helical gears. The root circles are those of a rack-shaped cutter without backlash allowance.",
+        "The profile shift counts as the generating shift."
+      ],
+      "limitations": [
+        "Gears cut with a pinion-shaped cutter have other root circles; correct h_f* for them.",
+        "The deeper cut that gives backlash enlarges the clearance a little; this is on the safe side.",
+        "For an internal gear use mechanical/M-4004."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tip clearance of a gear pair with profile shift",
+          "license_status": "own_derivation",
+          "note": "Without backlash the centre distance grows less than the sum of the profile shifts. The teeth then reach deeper into the gaps, by k·m_n with k = x_1 + x_2 − y. The tip may reach to c*·m_n above the root circle of the mating gear."
+        },
+        {
+          "title": "Geometry of involute cylindrical gears",
+          "license_status": "own_derivation",
+          "note": "A point of the involute at the pressure angle α lies on the diameter d_b/cos α, and its polar angle is inv α = tan α − α. Helical gears are treated in the transverse plane with tan α_t = tan α_n/cos β and sin β_b = sin β·cos α_n."
+        },
+        {
+          "title": "ISO 53:1998, Cylindrical gears for general and heavy engineering — Standard basic rack tooth profile (as IS 2535 (Part 1):2004)",
+          "license_status": "cite_only",
+          "publisher": "ISO, 1998; Bureau of Indian Standards, 2004",
+          "section": "Table 2 and 5.4 to 5.10",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.2535.1.2004.pdf",
+          "note": "Read in the identical Indian Standard: pressure angle 20°, addendum 1·m, dedendum 1.25·m, tooth thickness π·m/2 on the datum line."
+        }
+      ],
+      "related": [
+        "mechanical/M-4005",
+        "mechanical/M-4003",
+        "mechanical/M-4007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-4016.yaml"
+      },
+      "name_zh": "保持顶隙的齿顶高修正",
+      "keywords": [
+        "tip shortening",
+        "addendum shortening",
+        "tip clearance gear",
+        "topping gear",
+        "profile shift tip diameter",
+        "tip relief clearance k factor",
+        "齿顶高修正",
+        "齿顶高变动系数",
+        "削顶",
+        "顶隙",
+        "变位齿轮齿顶圆",
+        "turn down the tips of profile shifted gears",
+        "变位齿轮齿顶车掉一点"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4016-tip-shortening",
+      "guidance": "Use this for gear pairs with profile shift on both gears. Their shafts move apart less than the teeth grow, so the tips come too close to the root of the other gear. Turn a little off both tips to get the clearance back. The price is a shorter contact, so look at the contact ratio. A small shortening can be left out.",
+      "updated": "2026-12-22T19:45:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4016-V1"
     },
     {
       "id": "mechanical/M-4018",

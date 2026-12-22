@@ -204,6 +204,9 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ε_tr": r"\varepsilon_{tr}",
+    "ε_α0": r"\varepsilon_{\alpha 0}",
+    "κ_w": r"\kappa_w",
     "Θ": r"\Theta",
     "λ_2": r"\lambda_2",
     "η_n": r"\eta_n",
@@ -610,6 +613,42 @@ MACHINE = {
             r"a = 1 + \left( \frac{s_S}{S} \right)^2, \quad b = 1 + \left( \frac{s_{\sigma}}{\sigma_m} \right)^2",
             r"R = \Phi(\beta), \quad P_f = 1 - R, \quad n_c = \frac{S}{\sigma_m}",
             r"S_{req} = n_{req} \sigma_m, \quad \beta(n_{req}) = \beta_{req} = \Phi^{-1}(R_{req})",
+        ],
+    },
+    "mechanical/M-1204": {
+        "group": "machine-fatigue",
+        "slug": "m-1204-plate-hole",
+        "featured_case": "M-1204-V1",
+        "guidance": (
+            "Use this for bolt holes, oil holes and slots in flat parts under pull. The stress at the edge of "
+            "a round hole in a wide plate is three times the stress around it. In a narrow bar the metal "
+            "beside the hole carries more, so the stress rises again. A slot that lies along the pull does "
+            "little harm; one across it does much."
+        ),
+        "formulas_latex": [
+            r"K_{tg} = 1 + \frac{2 d}{l} - \lambda, \quad K_s = \lambda \left( 1 + \frac{2 l}{d} \right) - 1",
+            r"l = \sqrt{2 r d}, \quad r_e = \frac{l^2}{2 d}",
+            r"K_{tn} = 3 - 3.0008 x + 3.5974 x^2 - 4.0878 x^3 + K_4, \quad x = \frac{d}{w}",
+            r"K_4 = 8.9564 x^4 - 11.1325 x^5 + 4.7364 x^6",
+            r"K_{tg} = \frac{K_{tn}}{1 - x}, \quad \sigma_n = \frac{\sigma_g}{1 - x}, \quad \sigma_g = \frac{F}{w t}",
+            r"\sigma_{max} = K_{tg} \sigma_g, \quad \sigma_s = K_s \sigma_g, \quad S_F = \frac{R_e}{\max(|\sigma_{max}|, |\sigma_s|)}",
+        ],
+    },
+    "mechanical/M-1208": {
+        "group": "machine-fatigue",
+        "slug": "m-1208-fatigue-notch-factor",
+        "featured_case": "M-1208-V1",
+        "guidance": (
+            "Use this to turn an elastic stress concentration factor into the factor that counts for fatigue. "
+            "A sharp notch hurts less than its elastic factor says, because the high stress reaches only a "
+            "thin layer. Soft steel forgives small radii, hard steel hardly does. So a harder steel needs a "
+            "larger radius, or its strength is lost at the notch."
+        ),
+        "formulas_latex": [
+            r"K_f = 1 + \frac{K_t - 1}{1 + \frac{\pi}{\pi - \omega} \sqrt{A / r}}",
+            r"q = \frac{K_f - 1}{K_t - 1}",
+            r"A = A(R_m) \text{ from the curve for steel}",
+            r"\sigma_{e,n} = \frac{\sigma_e}{K_f}, \quad S_D = \frac{\sigma_{e,n}}{\sigma_a}",
         ],
     },
     "mechanical/M-1212": {
@@ -1260,6 +1299,23 @@ MACHINE = {
             r"n_y = \frac{R_e Z}{\sqrt{(M_a + M_m)^2 + \frac{3}{4} (T_a + T_m)^2}}",
             r"d_G = d \left( \frac{S}{n_G} \right)^{1/3}, \text{ the others in the same way}",
             r"d_{req} = \max(\text{diameter of the chosen line}, d_y)",
+        ],
+    },
+    "mechanical/M-2010": {
+        "group": "shafts",
+        "slug": "m-2010-first-cycle-yield",
+        "featured_case": "M-2010-V2",
+        "guidance": (
+            "Use this next to every fatigue check. A part can be safe for millions of cycles and still bend "
+            "for good in the first one, above all under a high steady stress and a small changing one. The "
+            "smaller of the two safeties counts. The crossing point tells on which side of the diagram your "
+            "part lies."
+        ),
+        "formulas_latex": [
+            r"\sigma_{max} = \sqrt{(\sigma_a + \sigma_m)^2 + 3 (\tau_a + \tau_m)^2}, \quad S_F = \frac{R_e}{\sigma_{max}}",
+            r"\sigma_{va} = \sqrt{\sigma_a^2 + 3 \tau_a^2}, \quad \sigma_{vm} = \sqrt{\sigma_m^2 + 3 \tau_m^2}, \quad S_{F,s} = \frac{R_e}{\sigma_{va} + \sigma_{vm}}",
+            r"\frac{1}{S_D} = \frac{\sigma_{va}}{\sigma_D} + \frac{\sigma_{vm}}{R_m}",
+            r"\sigma_{m,x} = \frac{(R_e - \sigma_D) R_m}{R_m - \sigma_D}, \quad \sigma_{a,x} = R_e - \sigma_{m,x}",
         ],
     },
     "mechanical/M-2101": {
@@ -1954,6 +2010,49 @@ MACHINE = {
             r"S_p = \frac{p_{zul}}{p}, \quad F_{zul} = p_{zul} A, \quad S = \frac{R_e}{\sigma_v}, \quad h_{req}: \; S = 1",
         ],
     },
+    "mechanical/M-3003": {
+        "group": "rolling-bearings",
+        "slug": "m-3003-dynamic-load-rating",
+        "featured_case": "M-3003-P5",
+        "guidance": (
+            "Use this for a bearing without a catalogue: an old one, a special one, or a raceway cut into "
+            "your own part. Measure the balls or rollers, count them and take the pitch circle. Size counts "
+            "most: larger balls gain more than extra ones. For common bearings the result lies within about "
+            "one percent of the listed rating."
+        ),
+        "formulas_latex": [
+            r"\gamma = \frac{D_w \cos \alpha}{d_m} \quad (\alpha = 90^\circ: \; D_w / d_m)",
+            r"\text{ball: } C = f_{cm} (i \cos \alpha)^{0.7} Z^{2/3} D_w^{1.8}, \quad \text{above 25.4 mm: } 3.647 D_w^{1.4}",
+            r"\text{roller: } C = f_{cm} (i L_{we} \cos \alpha)^{7/9} Z^{3/4} D_w^{29/27}",
+            r"\text{thrust, } \alpha < 90^\circ: \; C \tan \alpha; \quad \alpha = 90^\circ: \text{ without } \cos \alpha \text{ and } \tan \alpha",
+            r"f_{cm} = K \frac{\gamma^{0.3} (1 - \gamma)^{1.39}}{(1 + \gamma)^{1/3}} \left( \frac{2 f_i}{2 f_i - 1} \right)^{0.41} \left[ 1 + q^{10/3} \right]^{-0.3}",
+            r"q = k \left( \frac{1 - \gamma}{1 + \gamma} \right)^{1.72} \left[ \frac{f_i (2 f_o - 1)}{f_o (2 f_i - 1)} \right]^{0.41}",
+            r"\text{radial: } K = 49.66, \; k = 1.04; \quad \text{thrust: } K = 92.3 \left( 1 - \tfrac{1}{3} \sin \alpha \right), \; k = 1",
+            r"\text{radial roller: } f_{cm} = 189.8 \frac{\gamma^{2/9} (1 - \gamma)^{29/27}}{(1 + \gamma)^{1/4}} \left[ 1 + q_r^{4.5} \right]^{-2/9}",
+            r"q_r = 1.04 \left( \frac{1 - \gamma}{1 + \gamma} \right)^{143/108}",
+            r"L_{10} = \left( \frac{C}{P} \right)^3 \text{ for balls}, \quad \left( \frac{C}{P} \right)^{10/3} \text{ for rollers}",
+        ],
+    },
+    "mechanical/M-3004": {
+        "group": "rolling-bearings",
+        "slug": "m-3004-static-load-rating",
+        "featured_case": "M-3004-P1",
+        "guidance": (
+            "Use this for bearings that stand still, swing slowly or take shocks, when no catalogue lists "
+            "them. The rating is the load that leaves a dent of one ten-thousandth of the ball in the "
+            "raceway. That is too small to feel in most machines, but quiet bearings need a safety of two or "
+            "more."
+        ),
+        "formulas_latex": [
+            r"\gamma = \frac{D_w \cos \alpha}{d_m}",
+            r"\text{radial ball: } C_0 = f_0 i Z D_w^2 \cos \alpha, \quad \text{thrust ball: } C_0 = f_0 Z D_w^2 \sin \alpha",
+            r"f_0 = \frac{Q(p_0)}{5 D_w^2}, \text{ thrust: } \frac{Q(p_0)}{D_w^2}, \quad Q(p_0) = \text{smaller Hertz load of both races}",
+            r"\Sigma \rho_{i} = \frac{1}{D_w} \left[ 4 - \frac{1}{f_i} + \frac{2 \gamma}{1 - \gamma} \right], \quad \Sigma \rho_{o} = \frac{1}{D_w} \left[ 4 - \frac{1}{f_o} - \frac{2 \gamma}{1 + \gamma} \right]",
+            r"\text{radial roller: } C_0 = 44 (1 - \gamma) i Z L_{we} D_w \cos \alpha",
+            r"\text{thrust roller: } C_0 = 220 (1 - \gamma) Z L_{we} D_w \sin \alpha",
+            r"S_0 = \frac{C_0}{P_0}, \quad p_{max} = p_0 \left( \frac{P_0}{C_0} \right)^{1/3} \text{ (balls)}, \; p_0 \left( \frac{P_0}{C_0} \right)^{1/2} \text{ (rollers)}",
+        ],
+    },
     "mechanical/M-3005": {
         "group": "rolling-bearings",
         "slug": "m-3005-bearing-equivalent-load",
@@ -1971,6 +2070,23 @@ MACHINE = {
             r"X = 1,\ Y = 0 \mid 0.45 \cot \alpha \mid 0.42 \cot \alpha \quad (F_a/F_r \le e)",
             r"X = 0.4 \mid 0.67 \mid 0.65 \quad (F_a/F_r > e)",
             r"Y = 0.4 \cot \alpha \mid 0.67 \cot \alpha \mid 0.65 \cot \alpha \quad (F_a/F_r > e)",
+        ],
+    },
+    "mechanical/M-3006": {
+        "group": "rolling-bearings",
+        "slug": "m-3006-bearing-pair-axial",
+        "featured_case": "M-3006-V1",
+        "guidance": (
+            "Use this for wheel hubs, gear shafts and spindles on two tapered or angular contact bearings. "
+            "Such a bearing turns part of a radial load into an axial push, and the other bearing has to hold "
+            "it. So a bearing can carry a high axial load although nothing pulls on the shaft. Take care "
+            "which bearing the outer force presses together."
+        ),
+        "formulas_latex": [
+            r"S_A = \frac{0.5 F_{rA}}{Y_A}, \quad S_B = \frac{0.5 F_{rB}}{Y_B}, \quad \text{or } S = s F_r",
+            r"F_{aA} = \max(S_A, S_B + K_a)",
+            r"F_{aB} = \max(S_B, S_A - K_a)",
+            r"P = 0.4 F_r + Y F_a \text{ if } \frac{F_a}{F_r} > e = \frac{0.6}{Y}, \text{ else } P = F_r",
         ],
     },
     "mechanical/M-3007": {
@@ -2045,6 +2161,81 @@ MACHINE = {
             r"L_{10} = \left( \frac{C}{P} \right)^{p}, \quad p = 3\ \text{(ball)},\ \frac{10}{3}\ \text{(roller)}",
             r"L_{10h} = \frac{10^6\, L_{10}}{60\, n}",
             r"L_{10s} = 10^6\, L_{10}\, \pi\, D_w",
+        ],
+    },
+    "mechanical/M-3102": {
+        "group": "rolling-bearings",
+        "slug": "m-3102-modified-bearing-life",
+        "featured_case": "M-3102-V1",
+        "guidance": (
+            "Use this when the basic life says too little about a real machine. A clean bearing with a full "
+            "oil film lasts many times longer than its basic life; dirt or thin oil can cut it to a tenth. "
+            "Get the viscosity ratio and the contamination factor first. Below the fatigue load limit a clean "
+            "bearing hardly tires at all."
+        ),
+        "formulas_latex": [
+            r"L_{nm} = a_1 a_{ISO} L_{10}, \quad L_{10} = \left( \frac{C}{P} \right)^p, \; p = 3 \text{ or } \tfrac{10}{3}, \quad L_h = \frac{10^6 L}{60 n}",
+            r"x_C = \frac{e_C C_u}{P}",
+            r"\text{ball: } a_{ISO} = 0.1 \left[ 1 - \left( 2.5671 - \frac{c}{\kappa^x} \right)^{0.83} x_C^{1/3} \right]^{-9.3}",
+            r"(c, x) = \begin{cases} (2.2649, \; 0.054381) & \kappa < 0.4 \\ (1.9987, \; 0.19087) & 0.4 \le \kappa < 1 \\ (1.9987, \; 0.071739) & 1 \le \kappa \le 4 \end{cases}",
+            r"\text{roller: } a_{ISO} = 0.1 \left[ 1 - \left( 1.5859 - \frac{c}{\kappa^x} \right) x_C^{0.4} \right]^{-9.185}",
+            r"(c, x) = \begin{cases} (1.3993, \; 0.054381) & \kappa < 0.4 \\ (1.2348, \; 0.19087) & 0.4 \le \kappa < 1 \\ (1.2348, \; 0.071739) & 1 \le \kappa \le 4 \end{cases}",
+            r"a_{ISO} \le 50, \quad \kappa \le 4",
+            r"C_{req} = C \left( \frac{L_w}{L_{nmh}} \right)^{1/p}",
+        ],
+    },
+    "mechanical/M-3103": {
+        "group": "rolling-bearings",
+        "slug": "m-3103-viscosity-ratio",
+        "featured_case": "M-3103-V1",
+        "guidance": (
+            "Use this to choose the oil or grease of a rolling bearing. Fast and large bearings build their "
+            "film easily and want thin oil; slow and small ones need thick oil. Aim at a ratio between 1 and "
+            "4 at working temperature, not at 40 °C. Below 0.4 the metal touches and special additives are "
+            "needed."
+        ),
+        "formulas_latex": [
+            r"d_m = \frac{d + D}{2}",
+            r"\nu_1 = 45000 n^{-0.83} d_m^{-0.5} \quad (n < 1000 \text{ rpm})",
+            r"\nu_1 = 4500 n^{-0.5} d_m^{-0.5} \quad (n \ge 1000 \text{ rpm})",
+            r"\kappa = \frac{\nu_t}{\nu_1}, \quad \nu_{req} = \kappa_w \nu_1",
+            r"\nu_t: \; \log \log (\nu + 0.7) = A - B \log T \text{ through } \nu_{40}, \nu_{100}",
+        ],
+    },
+    "mechanical/M-3104": {
+        "group": "rolling-bearings",
+        "slug": "m-3104-contamination-factor",
+        "featured_case": "M-3104-V1",
+        "guidance": (
+            "Use this before the modified life of a greased bearing. Hard particles dent the raceways, and a "
+            "crack starts at each dent. Small bearings suffer more, because the same particle is larger for "
+            "them. A thick oil film hides part of the damage. If you are unsure between two levels, take the "
+            "dirtier one."
+        ),
+        "formulas_latex": [
+            r"e_C = a b, \quad a = c_1 \kappa^{0.68} d_m^{0.55} \le 1, \quad b = 1 - \frac{c_2}{d_m^{1/3}}",
+            r"\text{high cleanliness: } c_1 = 0.0864, \; c_2 = 0.6796; \quad \text{normal: } 0.0432, \; 1.141",
+            r"\text{slight to typical: } c_1 = 0.0177, \; c_2 = 1.887 \; (d_m < 500 \text{ mm}) \text{ or } 1.677",
+            r"\text{severe: } c_1 = 0.0115, \; c_2 = 2.662; \quad \text{very severe: } c_1 = 0.00617, \; c_2 = 4.06",
+            r"x_C = \frac{e_C C_u}{P}",
+        ],
+    },
+    "mechanical/M-3105": {
+        "group": "rolling-bearings",
+        "slug": "m-3105-fatigue-load-limit",
+        "featured_case": "M-3105-V1",
+        "guidance": (
+            "Use this when the maker does not state the fatigue load limit that the modified life needs. The "
+            "quick way starts from the static rating; the other one from the balls or rollers. Large bearings "
+            "get a lower value, since their steel is less even inside. Treat the result as an estimate: "
+            "listed values can lie about ten percent lower."
+        ),
+        "formulas_latex": [
+            r"C_u = \frac{\min(Q_{ui}, Q_{uo}) i Z \cos \alpha}{5} k_d",
+            r"\text{rollers: } Q_u = \frac{2 \pi L_{we} p_u^2}{E' \Sigma \rho}, \quad \Sigma \rho = \frac{2}{D_w (1 \mp \gamma)}, \quad E' = \frac{E}{1 - \nu^2}",
+            r"\text{balls: } Q_u \text{ from the Hertz ellipse at } p_u, \quad \gamma = \frac{D_w \cos \alpha}{d_m}",
+            r"C_u = C_0 \left( \frac{p_u}{4200} \right)^3 k_d \text{ for balls}, \quad C_0 \left( \frac{p_u}{4000} \right)^2 k_d \text{ for rollers}",
+            r"k_d = 1 \; (d_m \le 100 \text{ mm}), \text{ else } \left( \frac{100}{d_m} \right)^{0.5} \text{ or } \left( \frac{100}{d_m} \right)^{0.3} \text{ for rollers}",
         ],
     },
     "mechanical/M-3106": {
@@ -2316,6 +2507,43 @@ MACHINE = {
             r"\cos \theta_m = \frac{1 - \sqrt{1 + 24 \varepsilon^2}}{4 \varepsilon}",
             r"T_f = \frac{2 \pi \mu \omega r^3 B}{c \sqrt{1 - \varepsilon^2}}, \quad f = \frac{T_f}{F r}",
             r"Q = \omega r B c \varepsilon, \quad P_f = T_f \omega, \quad \Delta T = \frac{P_f}{\rho c_p Q}",
+        ],
+    },
+    "mechanical/M-3306": {
+        "group": "plain-bearings",
+        "slug": "m-3306-journal-heat-balance",
+        "featured_case": "M-3306-V1",
+        "guidance": (
+            "Use this when you do not know how hot a plain bearing will run. Friction heats the oil, the oil "
+            "gets thinner, and thinner oil rubs less, so the bearing finds its own balance. A slow bearing "
+            "can give its heat to the air. A fast one needs a flow of cool oil. Check the thinnest film at "
+            "the temperature found here."
+        ),
+        "formulas_latex": [
+            r"\text{air: } P_f = k A (t_f - t_a)",
+            r"\text{oil: } P_f = \rho c_p Q (t_{out} - t_{in}), \quad t_f = \frac{t_{in} + t_{out}}{2}",
+            r"Q = Q_{side} + Q_p",
+            r"\mu = \rho \nu(t_f), \quad \log \log (\nu + 0.7) = A_{\nu} - B_{\nu} \log T",
+            r"F = \mu \omega \frac{D}{2} B \left( \frac{D}{2 c} \right)^2 F^*\!\left( \varepsilon, \frac{B}{D} \right), \quad P_f = \frac{f F \omega D}{2}",
+            r"h_{min} = c (1 - \varepsilon)",
+        ],
+    },
+    "mechanical/M-3307": {
+        "group": "plain-bearings",
+        "slug": "m-3307-mixed-friction-speed",
+        "featured_case": "M-3307-V1",
+        "guidance": (
+            "Use this for turbines on turning gear, slow rolls and machines that start and stop often. Below "
+            "the transition speed the film is thinner than the roughness and the surfaces rub. A working "
+            "speed of at least one and a half times the transition speed leaves room for hot oil and a shaft "
+            "that is not quite straight."
+        ),
+        "formulas_latex": [
+            r"h_{lim} = \Lambda \sqrt{R_{q1}^2 + R_{q2}^2} + s",
+            r"\varepsilon_{tr} = 1 - \frac{h_{lim}}{c}",
+            r"\omega_{tr} = \frac{F}{\mu \frac{D}{2} B \left( \frac{D}{2 c} \right)^2 F^*(\varepsilon_{tr}, B / D)}, \quad n_{tr} = \frac{30 \omega_{tr}}{\pi}",
+            r"u_{tr} = \frac{\omega_{tr} D}{2}, \quad p_m = \frac{F}{B D}, \quad F_{tr} = \frac{F n}{n_{tr}}",
+            r"F^*: \text{ film force from the Reynolds equation}",
         ],
     },
     "mechanical/M-3313": {
@@ -2667,6 +2895,25 @@ MACHINE = {
             r"\rho(\psi) = \rho_f + \frac{h^2}{\sin \psi (h + r \sin^2 \psi)}, \quad \rho_0 = \rho_f + \frac{h^2}{h + r}",
             r"s_{Fn}, \rho_F, d_{Fn}: \text{ point of the fillet with a tangent at } 30^\circ",
             r"q_s = \frac{s_{Fn}}{2 \rho_F}, \quad c_F = \frac{d_{Nf} - d_{Ff}}{2}",
+        ],
+    },
+    "mechanical/M-4016": {
+        "group": "cylindrical-gears",
+        "slug": "m-4016-tip-shortening",
+        "featured_case": "M-4016-V1",
+        "guidance": (
+            "Use this for gear pairs with profile shift on both gears. Their shafts move apart less than the "
+            "teeth grow, so the tips come too close to the root of the other gear. Turn a little off both "
+            "tips to get the clearance back. The price is a shorter contact, so look at the contact ratio. A "
+            "small shortening can be left out."
+        ),
+        "formulas_latex": [
+            r"d_{a,0} = d + 2 m_n (h_a^* + x), \quad d_f = d - 2 m_n (h_f^* - x), \quad d = \frac{z m_n}{\cos \beta}",
+            r"d_{a1} = \min[d_{a1,0}, 2 (a - c^* m_n) - d_{f2}], \quad d_{a2} = \min[d_{a2,0}, 2 (a - c^* m_n) - d_{f1}]",
+            r"k_1 = \frac{d_{a1,0} - d_{a1}}{2 m_n}, \quad c_1 = a - \frac{d_{a1} + d_{f2}}{2}",
+            r"k = x_1 + x_2 - \frac{a - (d_1 + d_2) / 2}{m_n}",
+            r"\varepsilon_{\alpha} = \frac{1}{p_{bt}} \left[ \frac{\sqrt{d_{a1}^2 - d_{b1}^2} + \sqrt{d_{a2}^2 - d_{b2}^2}}{2} - a \sin \alpha_{wt} \right]",
+            r"\cos \alpha_{wt} = \frac{d_{b1} + d_{b2}}{2 a}, \quad \mathrm{inv} \, \alpha_{wt} = \mathrm{inv} \, \alpha_t + \frac{2 (x_1 + x_2) \tan \alpha_n}{z_1 + z_2}",
         ],
     },
     "mechanical/M-4018": {
