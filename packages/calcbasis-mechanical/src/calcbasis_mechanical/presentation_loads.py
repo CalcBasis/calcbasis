@@ -37,6 +37,12 @@ LOAD_GROUPS = {
         "description": "Ground acceleration, elastic and design response spectra, base shear, storey forces, drift and "
         "P-Δ checks of buildings to Eurocode 8 with the recommended values as defaults.",
     },
+    "load-dynamics": {
+        "name": "Structural dynamics and impact",
+        "name_zh": "结构动力学基础与冲击",
+        "description": "Natural frequency and damping, amplification under harmonic loads, pulses and falling "
+        "objects, and the conversion and combination of response spectrum results.",
+    },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
         "name_zh": "雪荷载（国标 GB 50009）",
@@ -58,6 +64,46 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "a_low": r"a_{low}",
+    "a_very low": r"a_{very\,low}",
+    "W_Q": r"W_Q",
+    "ψ_E": r"\psi_E",
+    "L_e": r"L_e",
+    "e_ai": r"e_{ai}",
+    "M_ai": r"M_{ai}",
+    "δ E": r"\delta E",
+    "E_Edx": r"E_{Edx}",
+    "E_Edy": r"E_{Edy}",
+    "E_Edz": r"E_{Edz}",
+    "E_SRSS": r"E_{SRSS}",
+    "E_30": r"E_{30}",
+    "E_x+": r"E_{x+}",
+    "E_y+": r"E_{y+}",
+    "E_z+": r"E_{z+}",
+    "d_s2": r"d_{s2}",
+    "w_min": r"w_{min}",
+    "w_min/w": r"w_{min} / w",
+    "δ_st": r"\delta_{st}",
+    "ω_n": r"\omega_n",
+    "c_cr": r"c_{cr}",
+    "ζ_used": r"\zeta_{used}",
+    "λ_n": r"\lambda_n",
+    "m_eq": r"m_{eq}",
+    "m_l": r"m_l",
+    "D F_0": r"D F_0",
+    "D_max": r"D_{max}",
+    "u_st": r"u_{st}",
+    "t_d/T": r"t_d / T",
+    "F_eq": r"F_{eq}",
+    "u_max": r"u_{max}",
+    "S_d,out": r"S_{d,out}",
+    "S_v,out": r"S_{v,out}",
+    "S_a,out": r"S_{a,out}",
+    "S_a/g": r"S_a / g",
+    "E_CQC": r"E_{CQC}",
+    "E_ABS": r"E_{ABS}",
+    "T_j/T_i": r"T_j / T_i",
+    "ρ_max": r"\rho_{max}",
     "a_g/g": r"a_g / g",
     "a_gR": r"a_{gR}",
     "a_vg": r"a_{vg}",
@@ -1207,6 +1253,27 @@ LOADS = {
             r"T_D \le T:\ S_d = \dfrac{2.5\, a_g S}{q} \dfrac{T_C T_D}{T^2} \ge \beta\, a_g",
         ],
     },
+    "mechanical/L-7008": {
+        "group": "seismic-eurocode",
+        "slug": "l-7008-en-low-seismicity",
+        "featured_case": "L-7008-V1",
+        "guidance": ("Use this first to see whether Eurocode 8 must be applied at all for a site."),
+        "formulas_latex": [
+            r"\text{low: } a_g \le 0.08\, g\ \text{or}\ a_g S \le 0.10\, g",
+            r"\text{very low: } a_g \le 0.04\, g\ \text{or}\ a_g S \le 0.05\, g",
+        ],
+    },
+    "mechanical/L-7102": {
+        "group": "seismic-eurocode",
+        "slug": "l-7102-en-seismic-mass",
+        "featured_case": "L-7102-V1",
+        "guidance": ("Use this for the mass of each storey before the period and base shear."),
+        "formulas_latex": [
+            r"W = G + \psi_E Q + \psi_{2,s} S, \quad m = W/g",
+            r"\psi_E = \varphi\, \psi_2",
+            r"\varphi = 1.0,\ 0.8,\ 0.5\ \text{(A to C)}, \quad 1.0\ \text{(D to F and archives)}",
+        ],
+    },
     "mechanical/L-7103": {
         "group": "seismic-eurocode",
         "slug": "l-7103-en-building-period",
@@ -1243,6 +1310,27 @@ LOADS = {
             r"V_i = \sum_{j \ge i} F_j, \quad M_b = \sum F_j z_j",
         ],
     },
+    "mechanical/L-7106": {
+        "group": "seismic-eurocode",
+        "slug": "l-7106-en-accidental-torsion",
+        "featured_case": "L-7106-V1",
+        "guidance": ("Use this after the storey forces, to include accidental torsion in the walls and frames."),
+        "formulas_latex": [
+            r"\delta = 1 + 0.6\, \dfrac{x}{L_e}, \quad 1.2\ \text{for two planar models}",
+            r"e_{ai} = \pm 0.05\, L_i",
+            r"M_{ai} = e_{ai} F_i",
+        ],
+    },
+    "mechanical/L-7108": {
+        "group": "seismic-eurocode",
+        "slug": "l-7108-en-seismic-component-combination",
+        "featured_case": "L-7108-V1",
+        "guidance": ("Use this to combine the results of separate analyses for each direction of the earthquake."),
+        "formulas_latex": [
+            r"E_{SRSS} = \sqrt{E_{Edx}^2 + E_{Edy}^2 + E_{Edz}^2}",
+            r"E_{30} = \max \begin{cases} E_{Edx} + 0.3\, E_{Edy} + 0.3\, E_{Edz} \\ 0.3\, E_{Edx} + E_{Edy} + 0.3\, E_{Edz} \\ 0.3\, E_{Edx} + 0.3\, E_{Edy} + E_{Edz} \end{cases}",
+        ],
+    },
     "mechanical/L-7110": {
         "group": "seismic-eurocode",
         "slug": "l-7110-en-second-order-sensitivity",
@@ -1265,6 +1353,17 @@ LOADS = {
             r"d_r = q_d\, d_e",
             r"\nu = 0.5\ \text{(I, II)}, \quad 0.4\ \text{(III, IV)}",
             r"\nu\, d_r \le 0.005\, h,\ 0.0075\, h,\ 0.010\, h",
+        ],
+    },
+    "mechanical/L-7112": {
+        "group": "seismic-eurocode",
+        "slug": "l-7112-en-seismic-joint-width",
+        "featured_case": "L-7112-V1",
+        "guidance": ("Use this for the gap between two buildings or two parts of one building."),
+        "formulas_latex": [
+            r"d_s = q_d\, d_e",
+            r"w_{min} = \sqrt{d_s^2 + d_{s2}^2}\ \text{(one property)}, \quad d_s\ \text{(property line)}",
+            r"w_{min} \rightarrow 0.7\, w_{min}\ \text{(aligned floors)}",
         ],
     },
     "mechanical/L-7115": {
@@ -1464,6 +1563,106 @@ LOADS = {
         "formulas_latex": [
             r"\Delta_{frame} = 100 + 20\, \frac{H - 15}{s}\ \text{mm}, \quad s = 5,\ 4,\ 3,\ 2\ \text{m}",
             r"\Delta = \max(k\, \Delta_{frame},\ 100\ \text{mm}),\ k = 1.0,\ 0.7,\ 0.5; \quad \times 1.5\ \text{steel}",
+        ],
+    },
+    "mechanical/L-9001": {
+        "group": "load-dynamics",
+        "slug": "l-9001-sdof-period-damping",
+        "featured_case": "L-9001-V1",
+        "guidance": (
+            "Use this for a quick frequency of a structure or machine that moves as one mass, and to convert damping data."
+        ),
+        "formulas_latex": [
+            r"\omega_n = \sqrt{\dfrac{k}{m}} = \sqrt{\dfrac{g}{\delta_{st}}}",
+            r"f_n = \dfrac{\omega_n}{2\pi}, \quad T = \dfrac{1}{f_n}",
+            r"c_{cr} = 2\, m\, \omega_n, \quad \zeta = \dfrac{c}{c_{cr}}",
+            r"f_d = f_n \sqrt{1 - \zeta^2}, \quad \Lambda = \dfrac{2\pi \zeta}{\sqrt{1 - \zeta^2}}",
+        ],
+    },
+    "mechanical/L-9002": {
+        "group": "load-dynamics",
+        "slug": "l-9002-beam-natural-frequency",
+        "featured_case": "L-9002-V1",
+        "guidance": ("Use this for the bending frequency of a beam, column, pole or platform member."),
+        "formulas_latex": [
+            r"\omega_n = \left(\dfrac{\lambda_n}{L}\right)^2 \sqrt{\dfrac{E I}{m_l}}",
+            r"\cos\lambda \cosh\lambda = -1; \quad \sin\lambda = 0; \quad \tan\lambda = \tanh\lambda; \quad \cos\lambda \cosh\lambda = 1",
+            r"\omega_1 = \sqrt{\dfrac{k}{m_{eq}}}, \quad m_{eq} = M + c\, m_l L",
+            r"k = \left\{3,\ 48,\ \tfrac{768}{7},\ 192\right\} \dfrac{E I}{L^3}, \quad c = \tfrac{33}{140},\ \tfrac{17}{35},\ \tfrac{764}{1715},\ \tfrac{13}{35}",
+        ],
+    },
+    "mechanical/L-9003": {
+        "group": "load-dynamics",
+        "slug": "l-9003-rayleigh-dunkerley-period",
+        "featured_case": "L-9003-V1",
+        "guidance": (
+            "Use this for the period of a frame or tower when you have its displacements from a static analysis."
+        ),
+        "formulas_latex": [
+            r"T_1 = 2\pi \sqrt{\dfrac{\sum m_i d_i^2}{\sum F_i d_i}}\ \text{(Rayleigh)}",
+            r"\dfrac{1}{f_1^2} = \sum \dfrac{1}{f_i^2}\ \text{(Dunkerley)}",
+        ],
+    },
+    "mechanical/L-9005": {
+        "group": "load-dynamics",
+        "slug": "l-9005-harmonic-dynamic-amplification",
+        "featured_case": "L-9005-V1",
+        "guidance": ("Use this for a structure under a rotating machine or another steady vibration."),
+        "formulas_latex": [
+            r"r = \dfrac{f}{f_n}",
+            r"D = \dfrac{1}{\sqrt{(1 - r^2)^2 + (2 \zeta r)^2}}",
+            r"TR = D \sqrt{1 + (2 \zeta r)^2}",
+            r"\tan\varphi = \dfrac{2 \zeta r}{1 - r^2}",
+            r"D_{max} = \dfrac{1}{2 \zeta \sqrt{1 - \zeta^2}}, \quad \zeta < \tfrac{1}{\sqrt{2}}",
+        ],
+    },
+    "mechanical/L-9006": {
+        "group": "load-dynamics",
+        "slug": "l-9006-pulse-dynamic-load-factor",
+        "featured_case": "L-9006-V1",
+        "guidance": ("Use this to turn a short or sudden load into an equivalent static load for elastic design."),
+        "formulas_latex": [
+            r"\text{step: } DLF = 2",
+            r"\text{ramp: } DLF = 1 + \dfrac{|\sin(\pi t_d/T)|}{\pi t_d/T}",
+            r"\text{rectangular: } DLF = 2 \sin(\pi t_d/T), \quad 2\ \text{for}\ t_d \ge T/2",
+            r"\text{triangular: } DLF = \max\left[1 - \cos\omega t + \dfrac{\sin\omega t}{\omega t_d} - \dfrac{t}{t_d}\right]",
+            r"\text{half sine: } DLF = \max\left[\dfrac{\sin(\pi t/t_d) - \beta \sin\omega t}{1 - \beta^2}\right], \quad \beta = \dfrac{T}{2 t_d}",
+        ],
+    },
+    "mechanical/L-9008": {
+        "group": "load-dynamics",
+        "slug": "l-9008-pseudo-spectra-conversion",
+        "featured_case": "L-9008-V1",
+        "guidance": (
+            "Use this to convert a spectrum value, for example to get the displacement from the spectral acceleration."
+        ),
+        "formulas_latex": [
+            r"\omega = \dfrac{2\pi}{T}",
+            r"S_a = \omega\, S_v = \omega^2 S_d",
+        ],
+    },
+    "mechanical/L-9010": {
+        "group": "load-dynamics",
+        "slug": "l-9010-modal-combination",
+        "featured_case": "L-9010-V1",
+        "guidance": ("Use this to combine the results of a modal response spectrum analysis for one action effect."),
+        "formulas_latex": [
+            r"E_{SRSS} = \sqrt{\sum E_i^2}",
+            r"E_{CQC} = \sqrt{\sum_j \sum_k \rho_{jk} E_j E_k}",
+            r"\rho_{jk} = \dfrac{8 \sqrt{\zeta_j \zeta_k}\, (\zeta_j + r \zeta_k)\, r^{1.5}}{(1 - r^2)^2 + 4 \zeta_j \zeta_k r (1 + r^2) + 4 (\zeta_j^2 + \zeta_k^2) r^2}, \quad r = \dfrac{T_k}{T_j}",
+            r"E_{ABS} = \sum |E_i|",
+        ],
+    },
+    "mechanical/L-9109": {
+        "group": "load-dynamics",
+        "slug": "l-9109-falling-object-impact",
+        "featured_case": "L-9109-V1",
+        "guidance": ("Use this for a dropped load on a floor, beam, cover or protective roof."),
+        "formulas_latex": [
+            r"v = \sqrt{2 g h}, \quad W_i = m g h\, \dfrac{m}{m + m_e}",
+            r"K = 1 + \sqrt{1 + \dfrac{2 h}{\delta_{st}} \dfrac{m}{m + m_e}}, \quad \delta_{st} = \dfrac{m g}{k}",
+            r"K = 1 + \dfrac{h}{s} \dfrac{m}{m + m_e}\ \text{(stopped over } s)",
+            r"F = K m g, \quad \delta = K \delta_{st}\ \text{or}\ s",
         ],
     },
     "mechanical/L-8201": {

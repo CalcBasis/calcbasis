@@ -490,3 +490,49 @@ def test_en_seismic_spectra():
                 assert abs(left - elastic_spectrum(corner * (1 + 1e-12), 1.0, 2.5, shape)) < 1e-9
             # q = 1 gives the elastic spectrum with 5 % damping beyond T_B
             assert abs(design_spectrum(shape.t_c, 1.0, shape, 1.0, 0.2)[0] - 2.5 * shape.soil) < 1e-12
+
+
+def _pulse_history(pulse: str, ratio: float) -> float:
+    """Largest u/u_st of u'' + ω²u = ω²p(t) with T = 1 by the central difference method."""
+    import math
+
+    shapes = {
+        "ramp_step": lambda x: min(x, 1.0),
+        "rectangular": lambda x: 1.0 if x < 1.0 else 0.0,
+        "triangular": lambda x: max(1.0 - x, 0.0),
+        "half_sine": lambda x: math.sin(math.pi * x) if x < 1.0 else 0.0,
+    }
+    steps, omega = 4000, 2.0 * math.pi
+    dt = 1.0 / steps
+    k = (omega * dt) ** 2
+    load = shapes[pulse]
+    before, now, best = 0.0, 0.5 * k * load(0.0), 0.0
+    for i in range(1, int((ratio + 1.5) * steps)):
+        before, now = now, 2.0 * now - before + k * (load(i * dt / ratio) - now)
+        best = max(best, abs(now))
+    return best
+
+
+def test_pulse_load_factors_match_time_integration():
+    from calcbasis_mechanical.loads.l9006_pulse_dynamic_load_factor import load_factor
+
+    for pulse in ("ramp_step", "rectangular", "triangular", "half_sine"):
+        for ratio in (0.13, 0.4, 0.71, 1.3, 2.6):
+            assert abs(load_factor(pulse, ratio) - _pulse_history(pulse, ratio)) < 3e-3, (pulse, ratio)
+
+
+def test_beam_point_mass_shares():
+    from calcbasis_mechanical.loads.l9002_beam_natural_frequency import POINT, eigenvalue
+
+    n = 2000
+    shapes = {  # deflection over the deflection at the point load
+        "cantilever": lambda x: x * x * (3.0 - x) / 2.0,
+        "simply_supported": lambda x: (lambda s: s * (3.0 - 4.0 * s * s))(min(x, 1.0 - x)),
+        "fixed_pinned": lambda x: 8 / 7 * (x * x * (9 - 11 * x) if x < 0.5 else (1 - x) * (3 - 5 * (1 - x) ** 2)),
+        "fixed_fixed": lambda x: (lambda s: 4.0 * s * s * (3.0 - 4.0 * s))(min(x, 1.0 - x)),
+    }
+    for supports, (stiffness, share) in POINT.items():
+        values = [shapes[supports]((i + 0.5) / n) ** 2 for i in range(n)]
+        assert abs(sum(values) / n - share) < 1e-5, supports
+        exact = eigenvalue(supports, 1) ** 2
+        assert 1.0 < (stiffness / share) ** 0.5 / exact < 1.018, supports

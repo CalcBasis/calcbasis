@@ -1,0 +1,110 @@
+calculation: mechanical/L-7108
+cases:
+- id: L-7108-V1
+  title: Two horizontal components
+  kind: hand_calculation
+  source: SRSS = sqrt(300^2 + 400^2) = 500; 300 + 120 = 420; 90 + 400 = 490.
+  inputs:
+    effect_x:
+      value: 300
+      unit: kN
+    effect_y:
+      value: 400
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      srss_effect:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      percentage_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_x:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_y:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7108-V2
+  title: Three components
+  kind: hand_calculation
+  source: SRSS = sqrt(1 + 4 + 4) x 100 = 300; 100 + 60 + 60 = 220; 30 + 200 + 60 = 290; 290.
+  inputs:
+    effect_x:
+      value: 100
+      unit: kN
+    effect_y:
+      value: 200
+      unit: kN
+    effect_z:
+      value: 200
+      unit: kN
+  expect:
+    results:
+      srss_effect:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      percentage_effect:
+        value: 290.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_x:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_z:
+        value: 290.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7108-V3
+  title: Signs do not matter
+  kind: hand_calculation
+  source: '|-300| and 400 give the same as V1.'
+  inputs:
+    effect_x:
+      value: -300
+      unit: kN
+    effect_y:
+      value: 400
+      unit: kN
+  expect:
+    results:
+      srss_effect:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      percentage_effect:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7108-B1
+  title: Only one component
+  kind: boundary
+  source: 'y = 0: both rules give 250 kN.'
+  inputs:
+    effect_x:
+      value: 250
+      unit: kN
+    effect_y:
+      value: 0
+      unit: kN
+  expect:
+    results:
+      srss_effect:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      percentage_effect:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_y:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
