@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,030** in total: 936 open source, 94 closed source in the hosted service |
-| **Verification cases** | **6,681**: 392 from published literature, 3,108 hand calculations, 157 cross-checks, 1,298 boundary and 1,726 reject cases |
+| **Calculations** | **1,043** in total: 949 open source, 94 closed source in the hosted service |
+| **Verification cases** | **6,746**: 411 from published literature, 3,126 hand calculations, 157 cross-checks, 1,311 boundary and 1,741 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Six areas of mechanical, process-equipment and structural engineering. Each group links to its pages on
+Seven areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -236,6 +236,24 @@ springs and couplings follow.
 
 </details>
 
+<details>
+<summary><b>💧 Hydraulics and pneumatics</b> · 13 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 1 |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 5 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 5 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 2 |
+
+Hydraulic power, flow, torque and efficiency of pumps and motors, force, speed and return flow of cylinders, the
+regenerative circuit, and the force and air consumption of pneumatic cylinders. Valves, accumulators, hoses and
+complete circuits follow.
+
+</details>
+
 The full list, with every input, output, limit, source and verification case, is in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). Closed-source calculations are
 listed there too, with a summary of their methods, and their pages on calcbasis.com show the formulas, sources and a worked case. When run, they return the same audit trail as the open ones.
@@ -367,7 +385,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 936 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 949 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

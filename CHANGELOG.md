@@ -17,6 +17,20 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-22
 
 - **Engine** · A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm or rad/s were always right. Reason: The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an error. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- **Engine** · A displacement can be given per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute, and cm3, in3 and ft3 are accepted. Reason: Makers of hydraulic pumps and motors write displacement and flow this way; these spellings were refused or misread before. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-1003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2001` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2002` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2201` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2202` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3001` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3002` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3004` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3005` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-9101` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-9103` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-5007` 1.0.0 · added · First release.

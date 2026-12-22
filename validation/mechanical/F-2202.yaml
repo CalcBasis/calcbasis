@@ -1,0 +1,89 @@
+calculation: mechanical/F-2202
+cases:
+- id: F-2202-V1
+  title: 100 cm³/rev at 160 bar, 90 %, 475 rpm
+  kind: hand_calculation
+  source: T_th = 100e-6 x 160e5/2π = 254.6479 N·m; T = 229.1831 N·m; P = 2π x 475/60 x T = 11.4 kW.
+  inputs:
+    displacement: 100 cm3/rev
+    pressure_difference: 160 bar
+    hydromechanical_efficiency: 0.9
+    speed: 475 rpm
+  expect:
+    no_warnings: true
+    results:
+      theoretical_torque:
+        value: 254.647909
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 229.183118
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_power:
+        value: 11.4
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2202-P1
+  title: Esposito Example 7.5
+  kind: published
+  source: 'Displacement 0.082 L, 70 bar: printed theoretical torque 91.4 N·m; at 439 rpm the theoretical power is
+    4.2 kW.'
+  inputs:
+    displacement: 0.082 L
+    pressure_difference: 70 bar
+    hydromechanical_efficiency: 1
+    speed: 439 rpm
+  expect:
+    results:
+      theoretical_torque:
+        value: 91.4
+        unit: N*m
+        rel_tol: 0.001
+      output_power:
+        value: 4.2
+        unit: kW
+        rel_tol: 0.002
+- id: F-2202-P2
+  title: Esposito Example 7.6
+  kind: published
+  source: 'Displacement 164 cm³, 70 bar, 2000 rpm, mechanical efficiency 93.0 %: printed actual torque 170 N·m and
+    power 35.6 kW.'
+  inputs:
+    displacement: 164 cm3/rev
+    pressure_difference: 70 bar
+    hydromechanical_efficiency: 0.93
+    speed: 2000 rpm
+  expect:
+    results:
+      output_torque:
+        value: 170.0
+        unit: N*m
+        rel_tol: 0.001
+      output_power:
+        value: 35.6
+        unit: kW
+        rel_tol: 0.001
+- id: F-2202-B1
+  title: Without a speed
+  kind: boundary
+  source: 'Only the torque is returned: 10e-6 x 100e5/2π = 15.9155 N·m.'
+  inputs:
+    displacement: 10 cm3/rev
+    pressure_difference: 100 bar
+    hydromechanical_efficiency: 1
+  expect:
+    results:
+      output_torque:
+        value: 15.9154943
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2202-R1
+  title: Efficiency above 1
+  kind: reject
+  source: An efficiency cannot exceed 1.
+  inputs:
+    displacement: 10 cm3/rev
+    pressure_difference: 100 bar
+    hydromechanical_efficiency: 1.1
+  expect_error: out_of_scope

@@ -132,6 +132,14 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "error.",
         "pr": 451,
     },
+    {
+        "date": "2026-12-22",
+        "summary": "A displacement can be given per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. "
+        "gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute, and cm3, in3 and ft3 are accepted.",
+        "reason": "Makers of hydraulic pumps and motors write displacement and flow this way; these spellings were "
+        "refused or misread before.",
+        "pr": 450,
+    },
 ]
 
 
