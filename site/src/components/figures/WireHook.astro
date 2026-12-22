@@ -1,0 +1,14 @@
+---
+/** Bent wire held at the left end. Slots: l1, r, a, Fx, Fy, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A wire leaves a clamp, runs straight, bends upwards, and bends back to the first direction. Two forces act at its free end.">
+  <Defs />
+  <rect x="28" y="160" width="42" height="72" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><path d="M70 196 H200 A44 44 0 0 0 244 152 V120 A34 34 0 0 1 278 86 H352" stroke="#14232b" stroke-width="13" fill="none" stroke-dasharray="none" /><path d="M70 196 H200 A44 44 0 0 0 244 152 V120 A34 34 0 0 1 278 86 H352" stroke="#e6b8a5" stroke-width="10" fill="none" stroke-dasharray="none" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="352" y1="86" x2="402" y2="86" marker-end="url(#af)" /><line x1="352" y1="86" x2="352" y2="36" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 196 H200 A44 44 0 0 0 244 152 V120 A34 34 0 0 1 278 86 H352" stroke-dasharray="8 3 2 3" /><path d="M70 196 V238 M200 196 V238" stroke-dasharray="2 4" /><line x1="70" y1="230" x2="200" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 196 V152 H244" stroke-dasharray="2 4" /><line x1="200" y1="152" x2="231.1" y2="183.1" marker-end="url(#ah)" /><path d="M200 172 A20 20 0 0 0 220 152" /><path d="M300 98 V80" /><path d="M302 92 L318 118" /></g>
+  <g class="sym halo"><Sym s={l.l1} x="135" y="224" anchor="middle" /><Sym s={l.r} x="246" y="207" /><Sym s={l.a} x="196" y="166" anchor="end" /><Sym s={l.d} x="322" y="130" /></g><g class="sym load halo"><Sym s={l.Fx} x="398" y="76" anchor="middle" /><Sym s={l.Fy} x="342" y="46" anchor="end" /></g>
+</svg>

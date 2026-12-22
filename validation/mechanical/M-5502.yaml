@@ -1,0 +1,480 @@
+calculation: mechanical/M-5502
+cases:
+- id: M-5502-V1
+  title: Truck spring with equal stress
+  kind: hand_calculation
+  source: Both groups of leaves as springs with a gap between them, solved as equations.
+  inputs:
+    length:
+      value: 1200.0
+      unit: mm
+    clamp_length:
+      value: 100.0
+      unit: mm
+    width:
+      value: 75.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    full_leaves: 2
+    graduated_leaves: 8
+    force:
+      value: 20000.0
+      unit: N
+    equal_stress: 'yes'
+    leaf_friction: 0.2
+    allowable_stress:
+      value: 600.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 340.495868
+        unit: N/mm
+        rel_tol: 1.0e-06
+      force_result:
+        value: 20000.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection_result:
+        value: 58.7378641
+        unit: mm
+        rel_tol: 1.0e-06
+      full_stress:
+        value: 440.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_full_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_full_stress:
+        value: -160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 5500.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 3.27272727
+        unit: percent
+        rel_tol: 1.0e-06
+      loading_force:
+        value: 20654.5455
+        unit: N
+        rel_tol: 1.0e-06
+      unloading_force:
+        value: 19345.4545
+        unit: N
+        rel_tol: 1.0e-06
+      lost_work:
+        value: 38.4466019
+        unit: J
+        rel_tol: 1.0e-06
+      natural_length:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      graduated_stress:
+        value: 440.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_graduated_stress:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_graduated_stress:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      equal_stress_nip:
+        value: 21.5372168
+        unit: mm
+        rel_tol: 1.0e-06
+      nip_used:
+        value: 21.5372168
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 1454.54545
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 440.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5502-V2
+  title: Given nip and deflection
+  kind: hand_calculation
+  source: Both groups of leaves as springs with a gap between them, solved as equations.
+  inputs:
+    length:
+      value: 900.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    full_leaves: 1
+    graduated_leaves: 4
+    deflection:
+      value: 70.0
+      unit: mm
+    nip:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 127.318738
+        unit: N/mm
+        rel_tol: 1.0e-06
+      force_result:
+        value: 8912.31166
+        unit: N
+        rel_tol: 1.0e-06
+      deflection_result:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      full_stress:
+        value: 810.127946
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_full_stress:
+        value: 854.518519
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_full_stress:
+        value: -44.3905724
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 2005.27012
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      loading_force:
+        value: 8912.31166
+        unit: N
+        rel_tol: 1.0e-06
+      unloading_force:
+        value: 8912.31166
+        unit: N
+        rel_tol: 1.0e-06
+      lost_work:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-09
+      natural_length:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      graduated_stress:
+        value: 580.776655
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_graduated_stress:
+        value: 569.679012
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_graduated_stress:
+        value: 11.0976431
+        unit: MPa
+        rel_tol: 1.0e-06
+      equal_stress_nip:
+        value: 25.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      nip_used:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 126.266517
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 810.127946
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5502-V3
+  title: Only full leaves
+  kind: hand_calculation
+  source: Both groups of leaves as springs with a gap between them, solved as equations.
+  inputs:
+    length:
+      value: 700.0
+      unit: mm
+    clamp_length:
+      value: 60.0
+      unit: mm
+    width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    full_leaves: 3
+    graduated_leaves: 0
+    force:
+      value: 2500.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 101.843262
+        unit: N/mm
+        rel_tol: 1.0e-06
+      force_result:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection_result:
+        value: 24.5475249
+        unit: mm
+        rel_tol: 1.0e-06
+      full_stress:
+        value: 444.444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_full_stress:
+        value: 444.444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_full_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      end_moment:
+        value: 400.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      loading_force:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      unloading_force:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      lost_work:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-09
+      natural_length:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 444.444444
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5502-B1
+  title: Without nip the ratio of the stresses is 3 to 2
+  kind: boundary
+  source: Full leaves carry one and a half times the stress of the graduated ones.
+  inputs:
+    length:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    full_leaves: 2
+    graduated_leaves: 3
+    force:
+      value: 7680.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      full_stress:
+        value: 750.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      graduated_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: M-5502-W1
+  title: Nip too large, small load
+  kind: hand_calculation
+  source: Both groups of leaves as springs with a gap between them, solved as equations.
+  inputs:
+    length:
+      value: 900.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    full_leaves: 1
+    graduated_leaves: 4
+    force:
+      value: 1000.0
+      unit: N
+    nip:
+      value: 20.0
+      unit: mm
+    allowable_stress:
+      value: 120.0
+      unit: MPa
+  expect:
+    warnings:
+    - nip_too_large
+    - overstressed
+    results:
+      spring_rate:
+        value: 127.318738
+        unit: N/mm
+        rel_tol: 1.0e-06
+      force_result:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      deflection_result:
+        value: 7.85430343
+        unit: mm
+        rel_tol: 1.0e-06
+      full_stress:
+        value: -81.6816077
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_full_stress:
+        value: 95.8806818
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_full_stress:
+        value: -177.56229
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 225.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      loading_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      unloading_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      lost_work:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-09
+      natural_length:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      graduated_stress:
+        value: 108.311027
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_graduated_stress:
+        value: 63.9204545
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamped_graduated_stress:
+        value: 44.3905724
+        unit: MPa
+        rel_tol: 1.0e-06
+      equal_stress_nip:
+        value: 2.87991126
+        unit: mm
+        rel_tol: 1.0e-06
+      nip_used:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 505.066068
+        unit: N
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 177.56229
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.47968575
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5502-R1
+  title: Nip without graduated leaves
+  kind: reject
+  source: There is no gap between leaves of one length.
+  inputs:
+    length:
+      value: 900.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    full_leaves: 3
+    graduated_leaves: 0
+    force:
+      value: 1000.0
+      unit: N
+    nip:
+      value: 5.0
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-5502-R2
+  title: Clamp as long as the spring
+  kind: reject
+  source: Nothing is left to bend.
+  inputs:
+    length:
+      value: 900.0
+      unit: mm
+    clamp_length:
+      value: 900.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    full_leaves: 3
+    graduated_leaves: 1
+    force:
+      value: 1000.0
+      unit: N
+  expect_error: invalid_value

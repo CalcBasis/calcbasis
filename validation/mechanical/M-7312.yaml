@@ -1,0 +1,376 @@
+calculation: mechanical/M-7312
+cases:
+- id: M-7312-V1
+  title: Hoist motor, repeating
+  kind: hand_calculation
+  source: Heat balance stepped through 400 cycles until the temperature repeats.
+  inputs:
+    cycle:
+    - duration:
+        value: 2.0
+        unit: min
+      load: 1.4
+      running: 1
+    - duration:
+        value: 1.0
+        unit: min
+      load: 0.6
+      running: 1
+    - duration:
+        value: 3.0
+        unit: min
+      load: 0.0
+      running: 0
+    time_constant:
+      value: 30.0
+      unit: min
+    standstill_factor: 2.0
+    peak_power:
+      value: 15.0
+      unit: kW
+    rated_rise:
+      value: 80.0
+      unit: delta_degC
+    ambient_temperature:
+      value: 40.0
+      unit: degC
+    pull_out_ratio: 2.5
+  expect:
+    no_warnings: true
+    results:
+      peak_heating:
+        value: 0.879410395
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_heating:
+        value: 0.826976027
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_heating:
+        value: 0.826976027
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 6.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 0.975249256
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_losses:
+        value: 0.642222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.08813282
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_peak_load:
+        value: 1.52338595
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_power:
+        value: 9.84648706
+        unit: kW
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 70.3528316
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      motor_temperature:
+        value: 110.352832
+        unit: degC
+        rel_tol: 1.0e-06
+      overload_safety:
+        value: 1.78571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7312-V2
+  title: Runs once for 25 minutes
+  kind: hand_calculation
+  source: Heat balance stepped through 400 cycles until the temperature repeats.
+  inputs:
+    cycle:
+    - duration:
+        value: 25.0
+        unit: min
+      load: 1.2
+      running: 1
+    time_constant:
+      value: 40.0
+      unit: min
+    use: single
+    wanted_load: 1.5
+    loss_ratio: 0.4
+  expect:
+    no_warnings: true
+    results:
+      peak_heating:
+        value: 0.610799265
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_heating:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      start_heating:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      duty_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 25.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_losses:
+        value: 1.31428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.34692199
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_peak_load:
+        value: 1.61630638
+        unit: '1'
+        rel_tol: 1.0e-06
+      cold_running_time:
+        value: 30.0566435
+        unit: min
+        rel_tol: 1.0e-06
+- id: M-7312-V3
+  title: Changing load without a pause
+  kind: hand_calculation
+  source: Heat balance stepped through 400 cycles until the temperature repeats.
+  inputs:
+    cycle:
+    - duration:
+        value: 1.0
+        unit: min
+      load: 1.5
+      running: 1
+    - duration:
+        value: 4.0
+        unit: min
+      load: 0.3
+      running: 1
+    - duration:
+        value: 2.0
+        unit: min
+      load: 1.1
+      running: 1
+    - duration:
+        value: 5.0
+        unit: min
+      load: 0.0
+      running: 1
+    time_constant:
+      value: 20.0
+      unit: min
+    loss_ratio: 0.8
+  expect:
+    no_warnings: true
+    results:
+      peak_heating:
+        value: 0.704499967
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_heating:
+        value: 0.646975889
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_heating:
+        value: 0.646975889
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 12.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 0.64743082
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_losses:
+        value: 0.677314815
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.46160731
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_peak_load:
+        value: 2.19241097
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7312-B1
+  title: Rated load all the time
+  kind: boundary
+  source: The motor reaches just its rated temperature.
+  inputs:
+    cycle:
+    - duration:
+        value: 10.0
+        unit: min
+      load: 1.0
+      running: 1
+    time_constant:
+      value: 30.0
+      unit: min
+  expect:
+    no_warnings: true
+    results:
+      peak_heating:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_losses:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7312-W1
+  title: Too heavy, long cycle, stalls
+  kind: hand_calculation
+  source: Heat balance stepped through 400 cycles until the temperature repeats.
+  inputs:
+    cycle:
+    - duration:
+        value: 30.0
+        unit: min
+      load: 1.8
+      running: 1
+    - duration:
+        value: 20.0
+        unit: min
+      load: 0.0
+      running: 0
+    time_constant:
+      value: 25.0
+      unit: min
+    standstill_factor: 3.0
+    pull_out_ratio: 1.7
+  expect:
+    warnings:
+    - too_hot
+    - long_cycle
+    - motor_stalls
+    results:
+      peak_heating:
+        value: 2.26483859
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_heating:
+        value: 1.73470405
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_heating:
+        value: 1.73470405
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cycle_time:
+        value: 50.0
+        unit: min
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 1.62816126
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_losses:
+        value: 1.496
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.596111838
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_peak_load:
+        value: 1.07300131
+        unit: '1'
+        rel_tol: 1.0e-06
+      overload_safety:
+        value: 0.944444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7312-R1
+  title: Load at standstill
+  kind: reject
+  source: A motor that stands still gives no power.
+  inputs:
+    cycle:
+    - duration:
+        value: 5.0
+        unit: min
+      load: 1.0
+      running: 1
+    - duration:
+        value: 5.0
+        unit: min
+      load: 0.5
+      running: 0
+    time_constant:
+      value: 25.0
+      unit: min
+  expect_error: conflicting_inputs
+- id: M-7312-R2
+  title: Motor never runs
+  kind: reject
+  source: At least one step has to run.
+  inputs:
+    cycle:
+    - duration:
+        value: 5.0
+        unit: min
+      load: 0.0
+      running: 0
+    time_constant:
+      value: 25.0
+      unit: min
+  expect_error: invalid_value

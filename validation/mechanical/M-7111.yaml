@@ -1,0 +1,441 @@
+calculation: mechanical/M-7111
+cases:
+- id: M-7111-V1
+  title: 24 V clutch, poles rub
+  kind: hand_calculation
+  source: Force from the change of the magnetic resistance with the gap, friction added over the rings, current
+    stepped in time.
+  inputs:
+    coil_turns: 600
+    current:
+      value: 0.8
+      unit: A
+    voltage:
+      value: 24.0
+      unit: V
+    open_gap:
+      value: 0.3
+      unit: mm
+    closed_gap:
+      value: 0.1
+      unit: mm
+    iron_gap:
+      value: 0.15
+      unit: mm
+    spring_force:
+      value: 60.0
+      unit: N
+    closed_spring_force:
+      value: 90.0
+      unit: N
+    required_torque:
+      value: 5.0
+      unit: N*m
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 1566.57632
+        unit: N
+        rel_tol: 1.0e-06
+      starting_pull:
+        value: 483.51121
+        unit: N
+        rel_tol: 1.0e-06
+      ampere_turns:
+        value: 480.0
+        unit: A
+        rel_tol: 1.0e-06
+      flux_density_inner:
+        value: 1.3191977
+        unit: T
+        rel_tol: 1.0e-06
+      flux_density_outer:
+        value: 1.09354546
+        unit: T
+        rel_tol: 1.0e-06
+      start_flux_density:
+        value: 0.73288761
+        unit: T
+        rel_tol: 1.0e-06
+      friction_radius:
+        value: 35.99881
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 7.97324855
+        unit: N*m
+        rel_tol: 1.0e-06
+      pull_reserve:
+        value: 8.05852016
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_safety:
+        value: 1.59464971
+        unit: '1'
+        rel_tol: 1.0e-06
+      coil_power:
+        value: 19.2
+        unit: W
+        rel_tol: 1.0e-06
+      resistance:
+        value: 30.0
+        unit: ohm
+        rel_tol: 1.0e-06
+      inductance:
+        value: 679.937638
+        unit: mH
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 22.6645879
+        unit: ms
+        rel_tol: 1.0e-06
+      response_time:
+        value: 9.84271366
+        unit: ms
+        rel_tol: 1.0e-06
+- id: M-7111-V2
+  title: Brake with its own friction ring on both sides
+  kind: hand_calculation
+  source: Force from the change of the magnetic resistance with the gap, friction added over the rings, current
+    stepped in time.
+  inputs:
+    coil_turns: 400
+    current:
+      value: 1.0
+      unit: A
+    open_gap:
+      value: 0.4
+      unit: mm
+    closed_gap:
+      value: 0.15
+      unit: mm
+    iron_gap:
+      value: 0.08
+      unit: mm
+    spring_force:
+      value: 20.0
+      unit: N
+    friction_coefficient: 0.35
+    friction_faces: 2
+    friction_inside:
+      value: 60.0
+      unit: mm
+    friction_outside:
+      value: 100.0
+      unit: mm
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 1285.32635
+        unit: N
+        rel_tol: 1.0e-06
+      starting_pull:
+        value: 295.111822
+        unit: N
+        rel_tol: 1.0e-06
+      ampere_turns:
+        value: 400.0
+        unit: A
+        rel_tol: 1.0e-06
+      flux_density_inner:
+        value: 1.19492545
+        unit: T
+        rel_tol: 1.0e-06
+      flux_density_outer:
+        value: 0.990530308
+        unit: T
+        rel_tol: 1.0e-06
+      start_flux_density:
+        value: 0.572568445
+        unit: T
+        rel_tol: 1.0e-06
+      friction_radius:
+        value: 40.8333333
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 36.7389115
+        unit: N*m
+        rel_tol: 1.0e-06
+      pull_reserve:
+        value: 14.7555911
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7111-V3
+  title: No spring
+  kind: hand_calculation
+  source: Force from the change of the magnetic resistance with the gap, friction added over the rings, current
+    stepped in time.
+  inputs:
+    coil_turns: 300
+    current:
+      value: 1.0
+      unit: A
+    voltage:
+      value: 12.0
+      unit: V
+    open_gap:
+      value: 0.2
+      unit: mm
+    closed_gap:
+      value: 0.1
+      unit: mm
+    iron_gap:
+      value: 0.1
+      unit: mm
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 956.162304
+        unit: N
+        rel_tol: 1.0e-06
+      starting_pull:
+        value: 424.961024
+        unit: N
+        rel_tol: 1.0e-06
+      ampere_turns:
+        value: 300.0
+        unit: A
+        rel_tol: 1.0e-06
+      flux_density_inner:
+        value: 1.0306232
+        unit: T
+        rel_tol: 1.0e-06
+      flux_density_outer:
+        value: 0.854332391
+        unit: T
+        rel_tol: 1.0e-06
+      start_flux_density:
+        value: 0.687082134
+        unit: T
+        rel_tol: 1.0e-06
+      friction_radius:
+        value: 35.99881
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 5.16310576
+        unit: N*m
+        rel_tol: 1.0e-06
+      coil_power:
+        value: 12.0
+        unit: W
+        rel_tol: 1.0e-06
+      resistance:
+        value: 12.0
+        unit: ohm
+        rel_tol: 1.0e-06
+      inductance:
+        value: 254.976614
+        unit: mH
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 21.2480512
+        unit: ms
+        rel_tol: 1.0e-06
+- id: M-7111-B1
+  title: Iron just saturated
+  kind: boundary
+  source: At this current the smaller pole reaches the flux density of saturation.
+  inputs:
+    coil_turns: 1000
+    current:
+      value: 0.465737623408
+      unit: A
+    open_gap:
+      value: 0.5
+      unit: mm
+    closed_gap:
+      value: 0.15
+      unit: mm
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - saturated
+    results:
+      flux_density_inner:
+        value: 1.6
+        unit: T
+        rel_tol: 1.0e-06
+- id: M-7111-W1
+  title: Gap too wide, clutch slips
+  kind: hand_calculation
+  source: Force from the change of the magnetic resistance with the gap, friction added over the rings, current
+    stepped in time.
+  inputs:
+    coil_turns: 600
+    current:
+      value: 0.8
+      unit: A
+    open_gap:
+      value: 1.5
+      unit: mm
+    spring_force:
+      value: 60.0
+      unit: N
+    closed_spring_force:
+      value: 90.0
+      unit: N
+    required_torque:
+      value: 40.0
+      unit: N*m
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - does_not_pull_in
+    - clutch_slips
+    results:
+      holding_force:
+        value: 2304.47368
+        unit: N
+        rel_tol: 1.0e-06
+      starting_pull:
+        value: 40.7538064
+        unit: N
+        rel_tol: 1.0e-06
+      ampere_turns:
+        value: 480.0
+        unit: A
+        rel_tol: 1.0e-06
+      flux_density_inner:
+        value: 1.6
+        unit: T
+        rel_tol: 1.0e-06
+      flux_density_outer:
+        value: 1.32631579
+        unit: T
+        rel_tol: 1.0e-06
+      start_flux_density:
+        value: 0.212773822
+        unit: T
+        rel_tol: 1.0e-06
+      friction_radius:
+        value: 35.99881
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 11.9577626
+        unit: N*m
+        rel_tol: 1.0e-06
+      pull_reserve:
+        value: 0.679230107
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_safety:
+        value: 0.298944065
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7111-R1
+  title: Poles in the wrong order
+  kind: reject
+  source: The diameters have to grow.
+  inputs:
+    coil_turns: 600
+    current:
+      value: 0.8
+      unit: A
+    open_gap:
+      value: 0.3
+      unit: mm
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 95.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value
+- id: M-7111-R2
+  title: Open gap smaller than the closed one
+  kind: reject
+  source: The open clutch has the larger gap.
+  inputs:
+    coil_turns: 600
+    current:
+      value: 0.8
+      unit: A
+    open_gap:
+      value: 0.05
+      unit: mm
+    closed_gap:
+      value: 0.1
+      unit: mm
+    inner_pole_inside:
+      value: 45.0
+      unit: mm
+    inner_pole_outside:
+      value: 60.0
+      unit: mm
+    outer_pole_inside:
+      value: 90.0
+      unit: mm
+    outer_pole_outside:
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value
