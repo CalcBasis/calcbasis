@@ -1732,7 +1732,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 473, "summary": "First release."},
     ],
     "mechanical/F-1106": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-1201": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
@@ -1750,7 +1750,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 453},
     ],
     "mechanical/F-1213": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-1305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
@@ -1843,7 +1843,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
     ],
     "mechanical/F-2109": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-2201": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
@@ -1873,7 +1873,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 458},
     ],
     "mechanical/F-2303": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-2305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
@@ -1918,7 +1918,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
     ],
     "mechanical/F-3018": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-3102": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 466},
@@ -1927,7 +1927,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
     ],
     "mechanical/F-3107": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-3108": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
@@ -1984,7 +1984,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
     ],
     "mechanical/F-4007": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-4008": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
@@ -1993,7 +1993,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
     ],
     "mechanical/F-4102": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-4106": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
@@ -2203,7 +2203,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
     ],
     "mechanical/F-8401": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-9001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
@@ -2236,7 +2236,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 469, "summary": "First release."},
     ],
     "mechanical/F-9113": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-9117": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
@@ -2284,7 +2284,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
     ],
     "mechanical/F-9408": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/F-9501": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 466, "summary": "First release."},
@@ -2317,7 +2317,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 477, "summary": "First release."},
     ],
     "mechanical/F-9513": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
     ],
     "mechanical/G-1107": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
