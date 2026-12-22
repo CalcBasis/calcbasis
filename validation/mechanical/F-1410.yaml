@@ -1,0 +1,126 @@
+calculation: mechanical/F-1410
+cases:
+- id: F-1410-V1
+  title: Piston of 50 mm at 0.5 m/s and 200 bar
+  kind: hand_calculation
+  source: F = μ·π·d·l·v/h = 10.995574 N, 5.497787 W; leakage 8.414980 W. Searching for the smallest sum of both losses gives
+    a gap of 10.24695 µm.
+  inputs:
+    gap_shape: sliding_piston
+    diameter: 50 mm
+    gap: 15 um
+    length: 60 mm
+    speed: 0.5 m/s
+    dynamic_viscosity: 35 mPa*s
+    pressure_difference: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      friction_force:
+        value: 10.9955743
+        unit: N
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 5.49778714
+        unit: W
+        rel_tol: 1.0e-06
+      leakage_loss:
+        value: 8.41498032
+        unit: W
+        rel_tol: 1.0e-06
+      best_gap:
+        value: 10.2469507
+        unit: um
+        rel_tol: 1.0e-05
+- id: F-1410-V2
+  title: Disc of 100/40 mm at 3000 rpm
+  kind: hand_calculation
+  source: Adding up shear stress times area times radius over thin rings gives 5.2592654 N·m and 1652.24697 W.
+  inputs:
+    gap_shape: rotating_disc
+    diameter: 100 mm
+    inner_diameter: 40 mm
+    gap: 20 um
+    rotational_speed: 3000 rpm
+    dynamic_viscosity: 35 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      friction_torque:
+        value: 5.25926545
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 1652.24697
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-1410-V3
+  title: Shaft of 40 mm at 1500 rpm
+  kind: hand_calculation
+  source: v = 3.1415927 m/s, F = 23.029077 N, T = F x 0.02 = 0.4605815 N·m.
+  inputs:
+    gap_shape: rotating_shaft
+    diameter: 40 mm
+    length: 50 mm
+    gap: 30 um
+    rotational_speed: 1500 rpm
+    dynamic_viscosity: 35 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      friction_force:
+        value: 23.0290769
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.460581539
+        unit: N*m
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 72.3479789
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-1410-B1
+  title: Standing still
+  kind: boundary
+  source: Without speed there is no friction in the film.
+  inputs:
+    gap_shape: sliding_piston
+    diameter: 50 mm
+    gap: 15 um
+    length: 60 mm
+    speed: 0 m/s
+    dynamic_viscosity: 35 mPa*s
+  expect:
+    results:
+      friction_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      power_loss:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: F-1410-R1
+  title: Shaft without a speed
+  kind: reject
+  source: A turning shaft needs its speed in rpm.
+  inputs:
+    gap_shape: rotating_shaft
+    diameter: 40 mm
+    length: 50 mm
+    gap: 30 um
+    dynamic_viscosity: 35 mPa*s
+  expect_error: missing_input
+- id: F-1410-R2
+  title: Disc diameters swapped
+  kind: reject
+  source: The inner diameter is larger than the outer one.
+  inputs:
+    gap_shape: rotating_disc
+    diameter: 40 mm
+    inner_diameter: 100 mm
+    gap: 20 um
+    rotational_speed: 3000 rpm
+    dynamic_viscosity: 35 mPa*s
+  expect_error: out_of_scope

@@ -11201,7 +11201,7 @@
       "group": "steel-beams",
       "slug": "g-3505-open-section-torsion",
       "guidance": "Use this when an I, channel or Z beam carries a torque, for example from an eccentric load: it solves warping torsion exactly for fork, warping-fixed or free ends and gives the twist, the bimoment, the split between warping and St Venant torque, and with ω, S_ω and t the warping and shear stresses. It is part of the hosted service.",
-      "updated": "2026-12-22T10:38:24+00:00",
+      "updated": "2026-12-22T11:00:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12494,6 +12494,1062 @@
               "chi_lt": {
                 "value": 0.662155,
                 "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-4314",
+      "name": "Second-order elastic analysis and α_cr of a plane frame (matrix displacement method)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Linear and second-order elastic analysis of a small rigid-jointed plane frame (up to 6 nodes and 6 members, node loads and downward member loads): the elastic critical load factor α_cr, the first- and second-order largest moments and sway, the moment amplification and the EN 1993-1-1 5.2.1 and 5.2.2 checks (α_cr ≥ 10, amplifier 1/(1 − 1/α_cr)).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "x_1",
+          "description": "x of node 1 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "m",
+          "symbol_latex": "x_{1}"
+        },
+        {
+          "name": "y_1",
+          "description": "y of node 1 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_1",
+          "unit": "m",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "support_1",
+          "description": "Support at node 1: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_1",
+          "description": "Horizontal load at node 1 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,1",
+          "unit": "kN",
+          "symbol_latex": "F_{x,1}"
+        },
+        {
+          "name": "fy_1",
+          "description": "Vertical load at node 1 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,1",
+          "unit": "kN",
+          "symbol_latex": "F_{y,1}"
+        },
+        {
+          "name": "m_1",
+          "description": "Moment at node 1 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "x_2",
+          "description": "x of node 2 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_2",
+          "unit": "m",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "y_2",
+          "description": "y of node 2 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_2",
+          "unit": "m",
+          "symbol_latex": "y_2"
+        },
+        {
+          "name": "support_2",
+          "description": "Support at node 2: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_2",
+          "description": "Horizontal load at node 2 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,2",
+          "unit": "kN",
+          "symbol_latex": "F_{x,2}"
+        },
+        {
+          "name": "fy_2",
+          "description": "Vertical load at node 2 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,2",
+          "unit": "kN",
+          "symbol_latex": "F_{y,2}"
+        },
+        {
+          "name": "m_2",
+          "description": "Moment at node 2 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2",
+          "unit": "kN*m",
+          "symbol_latex": "M_{2}"
+        },
+        {
+          "name": "x_3",
+          "description": "x of node 3 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_3",
+          "unit": "m",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "y_3",
+          "description": "y of node 3 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_3",
+          "unit": "m",
+          "symbol_latex": "y_3"
+        },
+        {
+          "name": "support_3",
+          "description": "Support at node 3: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_3",
+          "description": "Horizontal load at node 3 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,3",
+          "unit": "kN",
+          "symbol_latex": "F_{x,3}"
+        },
+        {
+          "name": "fy_3",
+          "description": "Vertical load at node 3 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,3",
+          "unit": "kN",
+          "symbol_latex": "F_{y,3}"
+        },
+        {
+          "name": "m_3",
+          "description": "Moment at node 3 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_3",
+          "unit": "kN*m",
+          "symbol_latex": "M_{3}"
+        },
+        {
+          "name": "x_4",
+          "description": "x of node 4 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_4",
+          "unit": "m",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "y_4",
+          "description": "y of node 4 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_4",
+          "unit": "m",
+          "symbol_latex": "y_4"
+        },
+        {
+          "name": "support_4",
+          "description": "Support at node 4: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_4",
+          "description": "Horizontal load at node 4 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,4",
+          "unit": "kN",
+          "symbol_latex": "F_{x,4}"
+        },
+        {
+          "name": "fy_4",
+          "description": "Vertical load at node 4 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,4",
+          "unit": "kN",
+          "symbol_latex": "F_{y,4}"
+        },
+        {
+          "name": "m_4",
+          "description": "Moment at node 4 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_4",
+          "unit": "kN*m",
+          "symbol_latex": "M_{4}"
+        },
+        {
+          "name": "x_5",
+          "description": "x of node 5 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_5",
+          "unit": "m",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "y_5",
+          "description": "y of node 5 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_5",
+          "unit": "m",
+          "symbol_latex": "y_5"
+        },
+        {
+          "name": "support_5",
+          "description": "Support at node 5: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_5",
+          "description": "Horizontal load at node 5 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,5",
+          "unit": "kN",
+          "symbol_latex": "F_{x,5}"
+        },
+        {
+          "name": "fy_5",
+          "description": "Vertical load at node 5 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,5",
+          "unit": "kN",
+          "symbol_latex": "F_{y,5}"
+        },
+        {
+          "name": "m_5",
+          "description": "Moment at node 5 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_5",
+          "unit": "kN*m",
+          "symbol_latex": "M_{5}"
+        },
+        {
+          "name": "x_6",
+          "description": "x of node 6 (horizontal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_6",
+          "unit": "m",
+          "symbol_latex": "x_{6}"
+        },
+        {
+          "name": "y_6",
+          "description": "y of node 6 (vertical, up).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_6",
+          "unit": "m",
+          "symbol_latex": "y_6"
+        },
+        {
+          "name": "support_6",
+          "description": "Support at node 6: free, pinned, fixed, slide_horizontal (vertical restrained) or slide_vertical (horizontal restrained).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "pinned",
+            "fixed",
+            "slide_horizontal",
+            "slide_vertical"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "no support"
+          }
+        },
+        {
+          "name": "fx_6",
+          "description": "Horizontal load at node 6 (positive in +x).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x,6",
+          "unit": "kN",
+          "symbol_latex": "F_{x,6}"
+        },
+        {
+          "name": "fy_6",
+          "description": "Vertical load at node 6 (positive downward).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y,6",
+          "unit": "kN",
+          "symbol_latex": "F_{y,6}"
+        },
+        {
+          "name": "m_6",
+          "description": "Moment at node 6 (anticlockwise positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_6",
+          "unit": "kN*m",
+          "symbol_latex": "M_{6}"
+        },
+        {
+          "name": "start_1",
+          "description": "Start node of member 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{1}"
+        },
+        {
+          "name": "end_1",
+          "description": "End node of member 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "area_1",
+          "description": "Area of member 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "inertia_1",
+          "description": "Second moment of area of member 1 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_1",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{1}"
+        },
+        {
+          "name": "udl_1",
+          "description": "Vertical (downward) load per length of member 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_1",
+          "unit": "kN/m",
+          "symbol_latex": "w_{1}"
+        },
+        {
+          "name": "start_2",
+          "description": "Start node of member 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{2}"
+        },
+        {
+          "name": "end_2",
+          "description": "End node of member 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_2"
+        },
+        {
+          "name": "area_2",
+          "description": "Area of member 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_2",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "inertia_2",
+          "description": "Second moment of area of member 2 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_2",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{2}"
+        },
+        {
+          "name": "udl_2",
+          "description": "Vertical (downward) load per length of member 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_2",
+          "unit": "kN/m",
+          "symbol_latex": "w_{2}"
+        },
+        {
+          "name": "start_3",
+          "description": "Start node of member 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{3}"
+        },
+        {
+          "name": "end_3",
+          "description": "End node of member 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{3}"
+        },
+        {
+          "name": "area_3",
+          "description": "Area of member 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_3",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{3}"
+        },
+        {
+          "name": "inertia_3",
+          "description": "Second moment of area of member 3 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_3",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{3}"
+        },
+        {
+          "name": "udl_3",
+          "description": "Vertical (downward) load per length of member 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_3",
+          "unit": "kN/m",
+          "symbol_latex": "w_{3}"
+        },
+        {
+          "name": "start_4",
+          "description": "Start node of member 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{4}"
+        },
+        {
+          "name": "end_4",
+          "description": "End node of member 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{4}"
+        },
+        {
+          "name": "area_4",
+          "description": "Area of member 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_4",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{4}"
+        },
+        {
+          "name": "inertia_4",
+          "description": "Second moment of area of member 4 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_4",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{4}"
+        },
+        {
+          "name": "udl_4",
+          "description": "Vertical (downward) load per length of member 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_4",
+          "unit": "kN/m",
+          "symbol_latex": "w_{4}"
+        },
+        {
+          "name": "start_5",
+          "description": "Start node of member 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{5}"
+        },
+        {
+          "name": "end_5",
+          "description": "End node of member 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{5}"
+        },
+        {
+          "name": "area_5",
+          "description": "Area of member 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_5",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{5}"
+        },
+        {
+          "name": "inertia_5",
+          "description": "Second moment of area of member 5 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_5",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{5}"
+        },
+        {
+          "name": "udl_5",
+          "description": "Vertical (downward) load per length of member 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_5",
+          "unit": "kN/m",
+          "symbol_latex": "w_{5}"
+        },
+        {
+          "name": "start_6",
+          "description": "Start node of member 6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_6",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{6}"
+        },
+        {
+          "name": "end_6",
+          "description": "End node of member 6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_6",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{6}"
+        },
+        {
+          "name": "area_6",
+          "description": "Area of member 6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_6",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{6}"
+        },
+        {
+          "name": "inertia_6",
+          "description": "Second moment of area of member 6 (in-plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_6",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{6}"
+        },
+        {
+          "name": "udl_6",
+          "description": "Vertical (downward) load per length of member 6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_6",
+          "unit": "kN/m",
+          "symbol_latex": "w_{6}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "alpha_cr",
+          "description": "Elastic critical load factor α_cr.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        },
+        {
+          "name": "max_moment_second_order",
+          "description": "Largest |M| by second-order analysis.",
+          "unit": "kN*m",
+          "symbol": "M_II",
+          "symbol_latex": "M_{II}"
+        },
+        {
+          "name": "max_moment_first_order",
+          "description": "Largest |M| by first-order analysis.",
+          "unit": "kN*m",
+          "symbol": "M_I",
+          "symbol_latex": "M_{I}"
+        },
+        {
+          "name": "moment_amplification",
+          "description": "M_II/M_I.",
+          "unit": "1",
+          "symbol": "M_II/M_I",
+          "symbol_latex": "M_{II}/M_{I}"
+        },
+        {
+          "name": "sway_amplifier",
+          "description": "1/(1 − 1/α_cr), EN 1993-1-1 5.2.2(5)B.",
+          "unit": "1",
+          "symbol": "k_amp",
+          "symbol_latex": "k_{amp}"
+        },
+        {
+          "name": "max_sway_second_order",
+          "description": "Largest horizontal displacement, second order.",
+          "unit": "mm",
+          "symbol": "Δ_II",
+          "symbol_latex": "\\Delta_{II}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "max_sway_first_order",
+          "description": "Largest horizontal displacement, first order.",
+          "unit": "mm",
+          "symbol": "Δ_I",
+          "symbol_latex": "\\Delta_{I}"
+        },
+        {
+          "name": "max_axial_compression",
+          "description": "Largest member compression (second order).",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "iterations",
+          "description": "Second-order iterations.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "member_moment_1",
+          "description": "Largest |M| in member 1, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,1",
+          "symbol_latex": "M_{II,1}"
+        },
+        {
+          "name": "member_moment_2",
+          "description": "Largest |M| in member 2, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,2",
+          "symbol_latex": "M_{II,2}"
+        },
+        {
+          "name": "member_moment_3",
+          "description": "Largest |M| in member 3, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,3",
+          "symbol_latex": "M_{II,3}"
+        },
+        {
+          "name": "member_moment_4",
+          "description": "Largest |M| in member 4, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,4",
+          "symbol_latex": "M_{II,4}"
+        },
+        {
+          "name": "member_moment_5",
+          "description": "Largest |M| in member 5, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,5",
+          "symbol_latex": "M_{II,5}"
+        },
+        {
+          "name": "member_moment_6",
+          "description": "Largest |M| in member 6, second order.",
+          "unit": "kN*m",
+          "symbol": "M_II,6",
+          "symbol_latex": "M_{II,6}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "(K_E − K_G(N))·u = F, N updated until it converges",
+          "latex": "(K_E - K_G(N))\\,u = F, \\quad N \\text{ updated until it converges}"
+        },
+        {
+          "text": "K_G = N/L·[6/5, L/10, 2L²/15, −L²/30]",
+          "latex": "K_G = \\frac{N}{L}\\left[\\tfrac{6}{5},\\ \\tfrac{L}{10},\\ \\tfrac{2L^2}{15},\\ -\\tfrac{L^2}{30}\\right]"
+        },
+        {
+          "text": "α_cr: smallest λ with det(K_E − λK_G(N_Ed)) = 0",
+          "latex": "\\alpha_{cr}: \\text{ smallest } \\lambda \\text{ with } \\det(K_E - \\lambda K_G(N_{Ed})) = 0"
+        },
+        {
+          "text": "first order if α_cr ≥ 10; k_amp = 1/(1 − 1/α_cr) if α_cr ≥ 3",
+          "latex": "\\alpha_{cr} \\ge 10: \\text{ first order}; \\quad k_{amp} = \\frac{1}{1 - 1/\\alpha_{cr}} \\ \\ (\\alpha_{cr} \\ge 3)"
+        }
+      ],
+      "assumptions": [
+        "Rigid joints, prismatic members, in-plane behaviour, small displacements with the linearised geometric stiffness; each member is split into four elements.",
+        "Imperfections (EN 1993-1-1 5.3) are not added automatically: give the equivalent horizontal forces φ·N as node loads."
+      ],
+      "limitations": [
+        "Up to 6 nodes and 6 members; no hinges inside members, no semi-rigid joints, no out-of-plane or lateral-torsional buckling, no plasticity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Matrix displacement method for plane frames with the geometric stiffness matrix (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Each member is split into four Euler-Bernoulli elements with the usual elastic stiffness and the consistent geometric stiffness N/L·[6/5, L/10, 2L²/15, −L²/30] on the transverse degrees of freedom, so both P-Δ and P-δ are captured. α_cr is the smallest positive λ for which K_E − λK_G(N_Ed) is singular, found by bisection on the Sturm count (number of negative pivots). The second-order state solves (K_E − K_G(N))u = F with N updated until it converges. Member moments along each element follow from statics, M(x) = −f₂ + f₁x + q⊥x²/2. Checked against the Euler loads of the cantilever and the pin-ended column and against the exact beam-column deflection of a cantilever, H(tan kL − kL)/(Pk)."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.2.1(3) (5.1); 5.2.2(5)B",
+          "note": "First-order analysis may be used if α_cr = F_cr/F_Ed ≥ 10 for elastic analysis (15 for plastic analysis); for single-storey frames sway effects may be allowed for by the factor 1/(1 − 1/α_cr) provided α_cr ≥ 3.0. Checked against the text of the BS EN copy on 2026-12-22."
+        }
+      ],
+      "related": [
+        "mechanical/G-4301",
+        "mechanical/G-4302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 4,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "second order frame analysis",
+        "alpha cr elastic critical load factor",
+        "P-delta frame stiffness matrix",
+        "frame buckling load factor",
+        "二阶弹性分析 框架",
+        "临界荷载系数 αcr"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4314-frame-second-order",
+      "guidance": "Use this when you want to know whether a small rigid-jointed plane frame needs second-order analysis and what the second-order moments are: give up to six nodes with supports and loads and up to six members, and it gives α_cr, the first- and second-order largest moments and sway, the amplification and the EN 1993-1-1 5.2 checks. It is part of the hosted service.",
+      "updated": "2026-12-22T11:07:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0b1ba22af8430861",
+      "featured_case": "G-4314-V1",
+      "featured_cases": [
+        {
+          "id": "G-4314-V1",
+          "title": "Cantilever column with end thrust and lateral load (exact beam-column)",
+          "kind": "hand_calculation",
+          "source": "k = √(P/EI) = 1.067594e-04/mm. First order: δ = HL³/(3EI) = 6.07870 mm, M = HL = 20 kN·m. Second order: δ = H(tan kL − kL)/(Pk) = 6.55745 mm, M = H·tan(kL)/k = 21.31149 kN·m. α_cr ≈ π²EI/(4L²P) = 13.5303 (four elements give it within 0.01 %).",
+          "inputs": {
+            "x_1": "0 m",
+            "y_1": "0 m",
+            "support_1": "fixed",
+            "x_2": "0 m",
+            "y_2": "4 m",
+            "start_1": 1,
+            "end_1": 2,
+            "area_1": "53.8 cm**2",
+            "inertia_1": "8356 cm**4",
+            "fy_2": "200 kN",
+            "fx_2": "5 kN"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "alpha_cr": {
+                "value": 13.5307,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "max_moment_second_order": {
+                "value": 21.3115,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "max_moment_first_order": {
+                "value": 20.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "moment_amplification": {
+                "value": 1.06557,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "sway_amplifier": {
+                "value": 1.0798,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "max_sway_second_order": {
+                "value": 6.55745,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "max_sway_first_order": {
+                "value": 6.0787,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "max_axial_compression": {
+                "value": 200.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "iterations": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "member_moment_1": {
+                "value": 21.3115,
+                "unit": "kN*m",
                 "rel_tol": 1e-05
               }
             }

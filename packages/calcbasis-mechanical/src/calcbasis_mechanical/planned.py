@@ -1275,6 +1275,18 @@ _PLANNED = (
         keywords=('warping torsion bimoment', 'non-uniform torsion open section', 'torsion of I beam twist angle', 'warping normal stress', '约束扭转 双力矩', '翘曲正应力 扭转角'),
         related=('mechanical/G-1216', 'mechanical/G-3309'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4314',
+        name='Second-order elastic analysis and α_cr of a plane frame (matrix displacement method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Linear and second-order elastic analysis of a small rigid-jointed plane frame (up to 6 nodes and 6 members, node loads and downward member loads): the elastic critical load factor α_cr, the first- and second-order largest moments and sway, the moment amplification and the EN 1993-1-1 5.2.1 and 5.2.2 checks (α_cr ≥ 10, amplifier 1/(1 − 1/α_cr)).'
+        ),
+        methods=('Matrix displacement method with geometric stiffness; EN 1993-1-1 5.2',),
+        keywords=('second order frame analysis', 'alpha cr elastic critical load factor', 'P-delta frame stiffness matrix', 'frame buckling load factor', '二阶弹性分析 框架', '临界荷载系数 αcr'),
+        related=('mechanical/G-4301', 'mechanical/G-4302'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
