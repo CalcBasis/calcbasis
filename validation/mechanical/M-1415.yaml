@@ -1,0 +1,139 @@
+calculation: mechanical/M-1415
+cases:
+- id: M-1415-P1
+  title: 'NASA example: gears with 0.3 µm roughness'
+  kind: published
+  source: 'Hamrock, B. J.; Dowson, D.: Applications of Film Thickness Equations, NASA TM-81701, section 13.3.1:
+    h_min = 0.93 µm, both surfaces 0.3 µm: Λ = 0.93/√(0.3² + 0.3²) = 2.2.'
+  inputs:
+    min_film_thickness:
+      value: 0.93
+      unit: um
+    roughness_1:
+      value: 0.3
+      unit: um
+    roughness_2:
+      value: 0.3
+      unit: um
+    contact_shape: line
+  expect:
+    warnings:
+    - mixed_lubrication
+    results:
+      film_parameter:
+        value: 2.2
+        unit: '1'
+        rel_tol: 0.005
+      viscosity_factor:
+        value: 1.56558965
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1415-P2
+  title: 'NASA example: ball on the outer race'
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 14.2: h_min = 0.665
+    µm, races 0.175 µm, balls 0.0625 µm: Λ = 3.58. Combined roughness 0.185826 µm.'
+  inputs:
+    min_film_thickness:
+      value: 0.665
+      unit: um
+    roughness_1:
+      value: 0.175
+      unit: um
+    roughness_2:
+      value: 0.0625
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      film_parameter:
+        value: 3.58
+        unit: '1'
+        rel_tol: 0.001
+      combined_roughness:
+        value: 0.185825859
+        unit: um
+        rel_tol: 1.0e-06
+      required_film_thickness:
+        value: 0.557477578
+        unit: um
+        rel_tol: 1.0e-06
+      allowed_roughness:
+        value: 0.221666667
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1415-V1
+  title: Rough surfaces with a thin film
+  kind: hand_calculation
+  source: 'σ = √(0.4² + 0.3²) = 0.5 µm, λ = 0.25/0.5 = 0.5. For λ = 3 the film has to be six times as thick: viscosity
+    x 6^(1/0.68).'
+  inputs:
+    min_film_thickness:
+      value: 0.25
+      unit: um
+    roughness_1:
+      value: 0.4
+      unit: um
+    roughness_2:
+      value: 0.3
+      unit: um
+  expect:
+    warnings:
+    - boundary_lubrication
+    results:
+      film_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_roughness:
+        value: 0.5
+        unit: um
+        rel_tol: 1.0e-06
+      viscosity_factor:
+        value: 13.9424814
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_film_thickness:
+        value: 1.5
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1415-B1
+  title: Exactly the wanted film
+  kind: boundary
+  source: '1.5 µm over 0.5 µm is exactly 3: no warning, and the viscosity factor is 1.'
+  inputs:
+    min_film_thickness:
+      value: 1.5
+      unit: um
+    roughness_1:
+      value: 0.5
+      unit: um
+    roughness_2:
+      value: 0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      film_parameter:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1415-R1
+  title: Two perfectly smooth surfaces
+  kind: reject
+  source: Without roughness the ratio is not defined.
+  inputs:
+    min_film_thickness:
+      value: 1
+      unit: um
+    roughness_1:
+      value: 0
+      unit: um
+    roughness_2:
+      value: 0
+      unit: um
+  expect_error: invalid_value

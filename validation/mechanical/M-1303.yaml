@@ -1,0 +1,229 @@
+calculation: mechanical/M-1303
+cases:
+- id: M-1303-V1
+  title: Goodman line, load grows in proportion
+  kind: hand_calculation
+  source: '1/S_D = 80/200 + 60/600 = 0.5, S_D = 2: failure at σ_a = 160 and σ_m = 120 MPa. S_F = 400/140 = 2.857.
+    At σ_m = 60 MPa an amplitude of 200·0.9 = 180 MPa is allowed.'
+  inputs:
+    stress_amplitude:
+      value: 80
+      unit: MPa
+    mean_stress:
+      value: 60
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor_fatigue:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor_yield:
+        value: 2.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      amplitude_at_failure:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_at_failure:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1303-V2
+  title: Gerber parabola
+  kind: hand_calculation
+  source: 0.4·S + (0.1·S)² = 1 gives S_D = 2.360680. The allowable amplitude at 60 MPa is 200·(1 − 0.01) = 198 MPa.
+  inputs:
+    stress_amplitude:
+      value: 80
+      unit: MPa
+    mean_stress:
+      value: 60
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+    failure_line: gerber
+    required_safety_factor: 2.5
+  expect:
+    warnings:
+    - safety_factor_too_low
+    results:
+      safety_factor_fatigue:
+        value: 2.36067977
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 198.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 2.36067977
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1303-V3
+  title: 'Preloaded part: constant mean stress, Soderberg line'
+  kind: hand_calculation
+  source: σ_A = 200·(1 − 240/400) = 80 MPa, S_D = 80/40 = 2. Against yielding 400/280 = 1.42857 governs.
+  inputs:
+    stress_amplitude:
+      value: 40
+      unit: MPa
+    mean_stress:
+      value: 240
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+    failure_line: soderberg
+    load_growth: constant_mean
+  expect:
+    warnings:
+    - yield_governs
+    results:
+      safety_factor_fatigue:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor_yield:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_at_failure:
+        value: 240.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1303-V4
+  title: Compressive mean stress is not credited
+  kind: hand_calculation
+  source: 'The fatigue check uses 200 MPa as for zero mean stress: S_D = 200/100 = 2. Yielding in compression: 400/150
+    = 2.66667.'
+  inputs:
+    stress_amplitude:
+      value: 100
+      unit: MPa
+    mean_stress:
+      value: -50
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+  expect:
+    warnings:
+    - compressive_mean
+    results:
+      safety_factor_fatigue:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor_yield:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1303-B1
+  title: Point on the Goodman line
+  kind: boundary
+  source: '100/200 + 300/600 = 1: S_D is exactly 1. With R_e = 500 MPa the yield check gives 1.25, and no warning
+    is given for a required factor of 1 (0.999999999 here for rounding).'
+  inputs:
+    stress_amplitude:
+      value: 100
+      unit: MPa
+    mean_stress:
+      value: 300
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 500
+      unit: MPa
+    required_safety_factor: 0.999999999
+  expect:
+    no_warnings: true
+    results:
+      safety_factor_fatigue:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor_yield:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1303-R1
+  title: Strengths swapped
+  kind: reject
+  source: The yield strength cannot be above the tensile strength.
+  inputs:
+    stress_amplitude:
+      value: 100
+      unit: MPa
+    mean_stress:
+      value: 0
+      unit: MPa
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 400
+      unit: MPa
+    yield_strength:
+      value: 600
+      unit: MPa
+  expect_error: invalid_value

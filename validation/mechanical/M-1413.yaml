@@ -1,0 +1,156 @@
+calculation: mechanical/M-1413
+cases:
+- id: M-1413-P1
+  title: 'NASA example: involute gears'
+  kind: published
+  source: 'Hamrock, B. J.; Dowson, D.: Applications of Film Thickness Equations, NASA TM-81701, section 13.3.1:
+    pitch radii 75 and 50 mm, 20°, 22500 N on 15 mm, 5.387 m/s, 0.075 N·s/m², α = 2.2e-8 m²/N. The report finds
+    H_min = 1.01e-4 with R_x = 0.01026 m, that is 1.036 µm.'
+  inputs:
+    load:
+      value: 22500
+      unit: N
+    dynamic_viscosity:
+      value: 75
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 22
+      unit: 1/GPa
+    mean_speed:
+      value: 5.387
+      unit: m/s
+    modulus_1:
+      value: 207000
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 207000
+      unit: MPa
+    poisson_ratio_2: 0.3
+    contact_length:
+      value: 15
+      unit: mm
+    radius_1:
+      value: 25.65
+      unit: mm
+    radius_2:
+      value: 17.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 1.036
+        unit: um
+        rel_tol: 0.01
+      relative_radius:
+        value: 10.26
+        unit: mm
+        rel_tol: 0.001
+      effective_modulus:
+        value: 227500.0
+        unit: MPa
+        rel_tol: 0.001
+- id: M-1413-V1
+  title: Roller in the outer ring, in SI base units
+  kind: hand_calculation
+  source: 'Roller 8 mm in a ring of 48 mm: R_x = 9.6 mm. With metres, newtons and pascals the two formulas give
+    0.467422 and 0.621835 µm.'
+  inputs:
+    load:
+      value: 4800
+      unit: N
+    contact_length:
+      value: 16
+      unit: mm
+    radius_1:
+      value: 8
+      unit: mm
+    radius_2:
+      value: -48
+      unit: mm
+    dynamic_viscosity:
+      value: 10
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 22
+      unit: 1/GPa
+    mean_speed:
+      value: 10.061
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.467421859
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.621834518
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1413-B1
+  title: Flat second surface
+  kind: boundary
+  source: 'Leaving radius_2 out means a flat surface, so R_x = R_1 = 20 mm: 0.430407 and 0.548738 µm.'
+  inputs:
+    load:
+      value: 1000
+      unit: N
+    contact_length:
+      value: 10
+      unit: mm
+    radius_1:
+      value: 20
+      unit: mm
+    dynamic_viscosity:
+      value: 50
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20
+      unit: 1/GPa
+    mean_speed:
+      value: 1
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.430406873
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.548738018
+        unit: um
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1413-R1
+  title: Ring smaller than the roller
+  kind: reject
+  source: A roller of 8 mm does not fit into a ring of 7 mm radius.
+  inputs:
+    load:
+      value: 1000
+      unit: N
+    contact_length:
+      value: 10
+      unit: mm
+    radius_1:
+      value: 8
+      unit: mm
+    radius_2:
+      value: -7
+      unit: mm
+    dynamic_viscosity:
+      value: 50
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20
+      unit: 1/GPa
+    mean_speed:
+      value: 1
+      unit: m/s
+  expect_error: out_of_scope
