@@ -1287,6 +1287,18 @@ _PLANNED = (
         keywords=('second order frame analysis', 'alpha cr elastic critical load factor', 'P-delta frame stiffness matrix', 'frame buckling load factor', '二阶弹性分析 框架', '临界荷载系数 αcr'),
         related=('mechanical/G-4301', 'mechanical/G-4302'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3611',
+        name='Horizontally curved beam under vertical load (bending and torsion)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Deflection, bending moment and torque in a single-span beam curved in plan (circular arc) under a uniform vertical load and/or a point load, with each end fixed, torsionally restrained (free to rotate in bending), pinned or free: largest values, midspan values, end reactions and end moments.'
+        ),
+        methods=('Curved-element stiffness method (flexibility of the true arc), bending and St Venant torsion',),
+        keywords=('horizontally curved beam', 'curved girder torsion', 'beam curved in plan', '平面曲梁 弯扭', '水平曲梁'),
+        related=('mechanical/G-3505', 'mechanical/G-1216'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

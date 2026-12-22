@@ -2518,6 +2518,13 @@ PIPING = {
             "Use this when you want to know whether a small rigid-jointed plane frame needs second-order analysis and what the second-order moments are: give up to six nodes with supports and loads and up to six members, and it gives α_cr, the first- and second-order largest moments and sway, the amplification and the EN 1993-1-1 5.2 checks. It is part of the hosted service."
         ),
     },
+    "mechanical/G-3611": {
+        "group": "steel-beams",
+        "slug": "g-3611-horizontally-curved-beam",
+        "guidance": (
+            "Use this for a beam curved in plan, such as a curved balcony edge beam, walkway or box girder, under a vertical uniform or point load: it gives the deflection, bending moment and torque along the arc for fixed, torsionally restrained, pinned or free ends, which a straight-beam formula misses. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
