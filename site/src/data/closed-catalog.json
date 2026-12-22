@@ -8108,7 +8108,7 @@
             "soft_max": 250000.0,
             "unit": "MPa"
           },
-          "symbol_latex": "E_{a}"
+          "symbol_latex": "E_a"
         }
       ],
       "outputs": [
@@ -12628,7 +12628,7 @@
       "group": "steel-joints",
       "slug": "g-6503-en-joint-initial-stiffness",
       "guidance": "Use this for the rotational stiffness of a Eurocode 3 beam-to-column joint, welded or with a bolted end-plate of up to three tension rows: it gives the coefficients k1 to k5 and k10 of table 6.11, k_eq and z_eq, S_j,ini and S_j for the moment level. It is part of the hosted service.",
-      "updated": "2026-12-22T02:50:53+00:00",
+      "updated": "2026-12-22T03:11:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -13166,6 +13166,734 @@
                 "value": 133584.763432,
                 "unit": "MPa",
                 "rel_tol": 1e-08
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7604",
+      "name": "Composite column by the simplified method (EN 1994-1-1 6.7.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Encased, partially encased or concrete filled composite column by the simplified method of EN 1994-1-1 6.7.3: N_pl,Rd, δ, (EI)_eff with creep, N_cr, λ̄ and χ from the buckling curve of table 6.5 for the axial check (6.44); with M_pl,Rd also the second-order moment by (6.43) with the member imperfection, μ_d from the polygonal interaction curve and the check (6.45).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Cross-section type of table 6.5.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "encased",
+            "partially_encased",
+            "filled_rectangular",
+            "filled_circular"
+          ]
+        },
+        {
+          "name": "axis",
+          "description": "Buckling axis for encased sections (y-y curve b, z-z curve c); ignored for filled sections.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "y",
+            "z"
+          ],
+          "default": {
+            "value": "y",
+            "reason": "major axis"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y of the steel section (235 to 460).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Concrete f_ck (20 to 50).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ck",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ck}"
+        },
+        {
+          "name": "rebar_strength",
+          "description": "Reinforcement f_sk.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_sk",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 500.0,
+            "reason": "common bar grade",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{sk}"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area A_a of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_a",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "concrete_area",
+          "description": "Area A_c of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Area A_s of the reinforcement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bars",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "I_a of the steel section about the buckling axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_a",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_a"
+        },
+        {
+          "name": "concrete_inertia",
+          "description": "I_c of the uncracked concrete about the axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_c",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_c"
+        },
+        {
+          "name": "rebar_inertia",
+          "description": "I_s of the reinforcement about the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_s",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bars",
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E_a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_a"
+        },
+        {
+          "name": "rebar_modulus",
+          "description": "E_s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "may be taken as E_a, EN 1994-1-1 3.2(2)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Secant modulus E_cm of the concrete (EN 1992-1-1 table 3.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_cm",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{cm}"
+        },
+        {
+          "name": "creep_coefficient",
+          "description": "Creep coefficient φ_t (5.4.2.2(2)).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "short-term loading",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_t"
+        },
+        {
+          "name": "gamma_c",
+          "description": "Partial factor γ_C of the concrete (EN 1992-1-1, national annex).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_C"
+        },
+        {
+          "name": "gamma_s",
+          "description": "Partial factor γ_S of the reinforcement (EN 1992-1-1, national annex).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_S"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "γ_M0 of the steel section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "γ_M1 for the member check (6.44).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1 NOTE 2B",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length L for this axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force N_Ed (compression).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "permanent_axial_force",
+          "description": "Permanent part N_G,Ed of N_Ed, for creep (6.41).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_G,Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{G,Ed}"
+        },
+        {
+          "name": "first_order_moment",
+          "description": "Greatest first-order moment M_Ed about this axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "axial load only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "moment_shape",
+          "description": "end_moments (β = 0.66 + 0.44r) or member (lateral load, β = 1.0), table 6.4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "end_moments",
+            "member"
+          ],
+          "default": {
+            "value": "end_moments",
+            "reason": "column with end moments"
+          }
+        },
+        {
+          "name": "end_moment_ratio",
+          "description": "End moment ratio r (−1 to 1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, β = 1.1",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Optional. M_pl,Rd of the composite section (point B), for (6.45).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pl,Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pl,Rd}"
+        },
+        {
+          "name": "max_moment",
+          "description": "Optional. M_max,Rd (point D of figure 6.19).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_max,Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{max,Rd}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_utilization",
+          "description": "N_Ed/(χN_pl,Rd) (6.44).",
+          "unit": "1",
+          "symbol": "η_N",
+          "symbol_latex": "\\eta_N"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "M_Ed/(μ_d·M_pl,Rd·α_M) (6.45).",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_resistance",
+          "description": "N_pl,Rd with γ_M0 (6.30).",
+          "unit": "kN",
+          "symbol": "N_pl,Rd",
+          "symbol_latex": "N_{pl,Rd}"
+        },
+        {
+          "name": "characteristic_resistance",
+          "description": "N_pl,Rk.",
+          "unit": "kN",
+          "symbol": "N_pl,Rk",
+          "symbol_latex": "N_{pl,Rk}"
+        },
+        {
+          "name": "steel_contribution",
+          "description": "Steel contribution ratio δ (6.38).",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "(EI)_eff (6.40).",
+          "unit": "kN*m**2",
+          "symbol": "(EI)_eff",
+          "symbol_latex": "(EI)_{eff}"
+        },
+        {
+          "name": "critical_force",
+          "description": "N_cr with (EI)_eff.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "slenderness",
+          "description": "λ̄ (6.39).",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "χ for the curve of table 6.5.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "\\chi"
+        },
+        {
+          "name": "imperfection",
+          "description": "Member imperfection e_0 of table 6.5.",
+          "unit": "mm",
+          "symbol": "e_0",
+          "symbol_latex": "e_0"
+        },
+        {
+          "name": "design_moment",
+          "description": "Second-order design moment k·M_Ed + k_imp·N_Ed·e_0.",
+          "unit": "kN*m",
+          "symbol": "M_Ed,II",
+          "symbol_latex": "M_{Ed,II}"
+        },
+        {
+          "name": "moment_factor",
+          "description": "k of (6.43) for M_Ed.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "mu_d",
+          "description": "μ_d from the polygonal curve.",
+          "unit": "1",
+          "symbol": "μ_d",
+          "symbol_latex": "\\mu_d"
+        },
+        {
+          "name": "alpha_m",
+          "description": "α_M (6.45).",
+          "unit": "1",
+          "symbol": "α_M",
+          "symbol_latex": "\\alpha_M"
+        },
+        {
+          "name": "stiffness_ii",
+          "description": "(EI)_eff,II (6.42).",
+          "unit": "kN*m**2",
+          "symbol": "(EI)_eff,II",
+          "symbol_latex": "(EI)_{eff,II}"
+        },
+        {
+          "name": "squash_concrete",
+          "description": "N_pm,Rd (point C).",
+          "unit": "kN",
+          "symbol": "N_pm,Rd",
+          "symbol_latex": "N_{pm,Rd}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_pl,Rd = A_a·f_yd + c·A_c·f_cd + A_s·f_sd, c = 0.85 or 1.0",
+          "latex": "N_{pl,Rd} = A_a f_{yd} + c\\,A_c f_{cd} + A_s f_{sd}, \\quad c = 0.85 \\text{ (filled: 1.0)}"
+        },
+        {
+          "text": "δ = A_a·f_yd/N_pl,Rd, 0.2 ≤ δ ≤ 0.9",
+          "latex": "\\delta = \\frac{A_a f_{yd}}{N_{pl,Rd}}, \\quad 0.2 \\le \\delta \\le 0.9"
+        },
+        {
+          "text": "E_c,eff = E_cm/[1 + (N_G,Ed/N_Ed)·φ_t]",
+          "latex": "E_{c,eff} = \\frac{E_{cm}}{1 + (N_{G,Ed}/N_{Ed})\\varphi_t}"
+        },
+        {
+          "text": "(EI)_eff = E_a·I_a + E_s·I_s + 0.6E_c,eff·I_c",
+          "latex": "(EI)_{eff} = E_a I_a + E_s I_s + 0.6 E_{c,eff} I_c"
+        },
+        {
+          "text": "N_cr = π²(EI)_eff/L²; λ̄ = √(N_pl,Rk/N_cr) ≤ 2",
+          "latex": "N_{cr} = \\frac{\\pi^2 (EI)_{eff}}{L^2}, \\quad \\bar{\\lambda} = \\sqrt{N_{pl,Rk}/N_{cr}} \\le 2"
+        },
+        {
+          "text": "N_Ed/(χ·N_pl,Rd) ≤ 1, χ of table 6.5 curve",
+          "latex": "\\frac{N_{Ed}}{\\chi N_{pl,Rd}} \\le 1"
+        },
+        {
+          "text": "(EI)_eff,II = 0.9(E_a·I_a + E_s·I_s + 0.5E_c,eff·I_c)",
+          "latex": "(EI)_{eff,II} = 0.9\\left(E_a I_a + E_s I_s + 0.5 E_{c,eff} I_c\\right)"
+        },
+        {
+          "text": "k = β/(1 − N_Ed/N_cr,eff) ≥ 1",
+          "latex": "k = \\frac{\\beta}{1 - N_{Ed}/N_{cr,eff}} \\ge 1"
+        },
+        {
+          "text": "M_Ed,II = k·M_Ed + k_imp·N_Ed·e_0",
+          "latex": "M_{Ed,II} = k M_{Ed} + k_{imp} N_{Ed} e_0"
+        },
+        {
+          "text": "M_Ed,II/(μ_d·M_pl,Rd) ≤ α_M",
+          "latex": "\\frac{M_{Ed,II}}{\\mu_d M_{pl,Rd}} \\le \\alpha_M"
+        }
+      ],
+      "assumptions": [
+        "Areas and second moments of area are entered by the user for the chosen axis; M_pl,Rd and M_max,Rd come from the plastic stress blocks of figure 6.19.",
+        "Shear in the steel section is at most half its plastic shear resistance, so f_yd is not reduced (6.7.3.2(3)).",
+        "The second-order moment adds the end or member moment and the imperfection moment, each with its k."
+      ],
+      "limitations": [
+        "Doubly symmetric, uniform sections only (6.7.3.1(1)); biaxial bending (6.7.3.7), the confinement increase of (6.33), local buckling (table 6.3), load introduction and shear connection are not checked.",
+        "Circular hollow sections with an additional I-section and crossed I-sections are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1994-1-1:2004 incl. AC:2009, Eurocode 4: Design of composite steel and concrete structures, Part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2(2); 6.7.1(2), (4) (6.27); 6.7.3.1(1), (3) (6.28); 6.7.3.2(1), (5) (6.30), figure 6.19; 6.7.3.3 (6.38) to (6.41); 6.7.3.4 (6.42), (6.43), tables 6.4 and 6.5; 6.7.3.5 (6.44); 6.7.3.6(1) (6.45)",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 66 to 73). N_pl,Rd = A_a·f_yd + 0.85A_c·f_cd + A_s·f_sd (6.30), 0.85 replaced by 1.0 for concrete filled sections; δ = A_a·f_yd/N_pl,Rd with 0.2 ≤ δ ≤ 0.9 (6.27, 6.38); λ̄ = √(N_pl,Rk/N_cr) ≤ 2.0 (6.39, 6.28); (EI)_eff = E_a·I_a + E_s·I_s + 0.6E_c,eff·I_c (6.40); E_c,eff = E_cm/[1 + (N_G,Ed/N_Ed)φ_t] (6.41); (EI)_eff,II = 0.9(E_a·I_a + E_s·I_s + 0.5E_c,eff·I_c) (6.42); k = β/(1 − N_Ed/N_cr,eff) ≥ 1.0 (6.43), β = 1.0 for moments from imperfection or lateral load, 0.66 + 0.44r ≥ 0.44 for end moments (table 6.4); curves and member imperfections of table 6.5 (encased and partially encased y-y b L/200, z-z c L/150; hollow ρ_s ≤ 3% a L/300, 3% < ρ_s ≤ 6% b L/200); reinforcement at most 6% of A_c (6.7.3.1(3)); N_Ed/(χN_pl,Rd) ≤ 1 with f_yd from γ_M1 (6.44); M_Ed/(μ_d·M_pl,Rd) ≤ α_M, α_M = 0.9 for S235 to S355 and 0.8 for S420 and S460 (6.45); polygonal interaction curve A, C, D, B of figure 6.19 with N_pm,Rd = 0.85f_cd·A_c (encased) or f_cd·A_c (filled); S235 to S460 and C20/25 to C50/60 (6.7.1(2)); E_s may be taken as E_a (3.2(2)). χ from EN 1993-1-1 6.3.1.2, reused from G-4109. Method cited; text not reproduced."
+        },
+        {
+          "title": "CalcBasis note: second-order design moment and steel grades between S355 and S420",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The design moment within the column length is taken as k·M_Ed (first-order moment, β of table 6.4) plus k_imp·N_Ed·e_0 (member imperfection of table 6.5, β = 1.0), each factor from (6.43), as table 6.4 lists both moment kinds. For f_y between 355 and 420 MPa, which 6.7.3.6(1) does not name, α_M = 0.8 is used. Without M_max,Rd the polygon runs straight from C to B (μ_d = 1 below N_pm,Rd), which is on the safe side of figure 6.19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7601",
+        "mechanical/G-7602",
+        "mechanical/G-4109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "composite column simplified method",
+        "EN 1994-1-1 6.7.3",
+        "concrete filled tube column eurocode",
+        "encased composite column",
+        "欧标 组合柱 简化法",
+        "钢管混凝土柱 欧标",
+        "型钢混凝土柱 欧标"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7604-en-composite-column",
+      "guidance": "Use this for a Eurocode 4 composite column (encased, partially encased or concrete filled tube) by the simplified method of 6.7.3: from the areas, second moments of area and materials it gives N_pl,Rd, λ̄, χ and the axial check, and with M_pl,Rd the second-order moment and the N-M check (6.45). It is part of the hosted service.",
+      "updated": "2026-12-22T03:16:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1b2fff052b063ecf",
+      "featured_case": "G-7604-V1",
+      "featured_cases": [
+        {
+          "id": "G-7604-V1",
+          "title": "Concrete filled circular tube, axial load only, curve a",
+          "kind": "hand_calculation",
+          "source": "N_pl,Rd = 8000·355 + 1.0·60000·30/1.5 = 4040.0 kN; (EI)_eff = 210000·9e7 + 0.6·33000·2.9e8; λ̄ = 0.5525; ρ_s = 0: curve a, χ = 0.9071; N_Ed/(χN_pl,Rd) = 0.6822.",
+          "inputs": {
+            "section": "filled_circular",
+            "yield_strength": "355 MPa",
+            "concrete_strength": "30 MPa",
+            "steel_area": "8000 mm**2",
+            "concrete_area": "60000 mm**2",
+            "steel_inertia": "9.0e7 mm**4",
+            "concrete_inertia": "2.9e8 mm**4",
+            "concrete_modulus": "33000 MPa",
+            "gamma_c": 1.5,
+            "gamma_s": 1.15,
+            "buckling_length": "4000 mm",
+            "axial_force": "2500 kN"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "axial_utilization": {
+                "value": 0.682161,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plastic_resistance": {
+                "value": 4040.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "characteristic_resistance": {
+                "value": 4640.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "steel_contribution": {
+                "value": 0.70297,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "effective_stiffness": {
+                "value": 24642.0,
+                "unit": "kN*m**2",
+                "rel_tol": 1e-05
+              },
+              "critical_force": {
+                "value": 15200.4,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 0.552499,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduction_factor": {
+                "value": 0.907135,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "imperfection": {
+                "value": 13.3333,
+                "unit": "mm",
+                "rel_tol": 1e-05
               }
             }
           }
@@ -23731,7 +24459,7 @@
             "hard_min_exclusive": true,
             "unit": "mm^4"
           },
-          "symbol_latex": "I_{s}"
+          "symbol_latex": "I_s"
         },
         {
           "name": "stiffener_centroid_distance",
@@ -26738,7 +27466,7 @@
             "hard_min_exclusive": true,
             "unit": "mm^4"
           },
-          "symbol_latex": "I_{c}"
+          "symbol_latex": "I_c"
         },
         {
           "name": "centroid_distance",
@@ -28000,7 +28728,7 @@
             "hard_max": 1000000000000000.0,
             "unit": "mm^4"
           },
-          "symbol_latex": "I_{s}"
+          "symbol_latex": "I_s"
         }
       ],
       "outputs": [
@@ -34145,7 +34873,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "E_{s}"
+          "symbol_latex": "E_s"
         },
         {
           "name": "channel_thickness",
@@ -35603,7 +36331,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "E_{s}"
+          "symbol_latex": "E_s"
         },
         {
           "name": "shell_allowable_stress",
