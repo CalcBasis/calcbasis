@@ -92,6 +92,14 @@ def allowable_pressure(v, ctx, calc_id: str, t: float, extra: float) -> tuple[fl
                 f"{calc_id}: the knuckle radius cannot be larger than the crown radius.",
                 hint="Check that the two radii are not exchanged.",
             )
+        if crown < 0.5 * d * (1.0 - 1.0e-9) or knuckle >= 0.5 * d:
+            raise CalcError(
+                "invalid_value",
+                f"{calc_id}: a torispherical head with a crown radius of {crown:g} mm and a knuckle radius of "
+                f"{knuckle:g} mm cannot close a {d:g} mm diameter: the crown radius must be at least half the "
+                "inside diameter and the knuckle radius less than half of it. No result is returned.",
+                hint="Check the radii and the diameter, and their units.",
+            )
         factor = (3.0 + math.sqrt(crown / knuckle)) / 4.0
         limit, p = 0.356 * crown, 2.0 * se * t / (crown * factor + 0.2 * t)
         if knuckle < 0.06 * crown * (1 - 1e-9):
@@ -146,7 +154,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="MAWP of a vessel component (ASME VIII-1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Maximum allowable working pressure of one component by ASME VIII-1 UG-98: the pressure a "
             "cylinder, sphere, ellipsoidal or torispherical head or conical shell allows in the corroded "
