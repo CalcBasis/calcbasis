@@ -1,0 +1,248 @@
+calculation: mechanical/M-8301
+cases:
+- id: M-8301-V1
+  title: Aluminium sheets, single lap
+  kind: hand_calculation
+  source: 4 kN over 25 × 12.5 mm; the sheet yields at 200·1.6·25 N.
+  inputs:
+    joint: single_lap
+    force:
+      value: 4
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 12.5
+      unit: mm
+    thickness:
+      value: 1.6
+      unit: mm
+    shear_strength:
+      value: 24
+      unit: MPa
+    safety_factor: 1.5
+    sheet_yield_strength:
+      value: 200
+      unit: MPa
+  expect:
+    warnings:
+    - peel
+    results:
+      shear_stress:
+        value: 12.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_overlap:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      balanced_overlap:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sheet_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_area:
+        value: 312.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: M-8301-V2
+  title: Scarf joint with 10°
+  kind: hand_calculation
+  source: Force split along and across the glue line as vectors.
+  inputs:
+    joint: scarf
+    force:
+      value: 10
+      unit: kN
+    width:
+      value: 30
+      unit: mm
+    thickness:
+      value: 4
+      unit: mm
+    scarf_angle:
+      value: 10
+      unit: deg
+    shear_strength:
+      value: 20
+      unit: MPa
+    tensile_strength:
+      value: 25
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 14.2508393
+        unit: MPa
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: 2.51280747
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_area:
+        value: 691.052458
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sheet_stress:
+        value: 83.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.712541965
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8301-V3
+  title: Tube bonded into a sleeve
+  kind: hand_calculation
+  source: Axial and torsional stress at right angles.
+  inputs:
+    joint: sleeve
+    force:
+      value: 3
+      unit: kN
+    torque:
+      value: 40
+      unit: N*m
+    sleeve_diameter:
+      value: 30
+      unit: mm
+    overlap:
+      value: 25
+      unit: mm
+    shear_strength:
+      value: 15
+      unit: MPa
+    safety_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.70353716
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.227138287
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_overlap:
+        value: 5.67845718
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8301-B1
+  title: Butt joint at 90°
+  kind: boundary
+  source: A scarf of 90° has only tension.
+  inputs:
+    joint: scarf
+    force:
+      value: 3
+      unit: kN
+    width:
+      value: 30
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    scarf_angle:
+      value: 90
+      unit: deg
+    shear_strength:
+      value: 20
+      unit: MPa
+    tensile_strength:
+      value: 25
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      normal_stress:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8301-W1
+  title: Double lap that is overloaded
+  kind: hand_calculation
+  source: 30 kN over two faces of 25 × 20 mm.
+  inputs:
+    joint: double_lap
+    force:
+      value: 30
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 20
+      unit: mm
+    shear_strength:
+      value: 20
+      unit: MPa
+    torque:
+      value: 5
+      unit: N*m
+  expect:
+    warnings:
+    - overloaded
+    - torque_ignored
+    results:
+      shear_stress:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_overlap:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8301-R1
+  title: Width missing
+  kind: reject
+  source: A lap joint needs its width.
+  inputs:
+    joint: single_lap
+    force:
+      value: 4
+      unit: kN
+    overlap:
+      value: 12.5
+      unit: mm
+  expect_error: missing_input
+- id: M-8301-R2
+  title: Angle above 90°
+  kind: reject
+  source: The angle is measured to the force.
+  inputs:
+    joint: scarf
+    force:
+      value: 4
+      unit: kN
+    width:
+      value: 30
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    scarf_angle:
+      value: 120
+      unit: deg
+  expect_error: out_of_scope

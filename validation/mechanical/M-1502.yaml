@@ -1,0 +1,239 @@
+calculation: mechanical/M-1502
+cases:
+- id: M-1502-V1
+  title: Flat bar 40 × 25
+  kind: hand_calculation
+  source: Ritz solution of the stress function with 169 polynomials.
+  inputs:
+    torque:
+      value: 300
+      unit: N*m
+    width:
+      value: 25
+      unit: mm
+    height:
+      value: 40
+      unit: mm
+    length:
+      value: 800
+      unit: mm
+    allowable_shear_stress:
+      value: 80
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 127334.748
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 51.2141537
+        unit: MPa
+        rel_tol: 0.0002
+      short_side_stress:
+        value: 43.1086976
+        unit: MPa
+        rel_tol: 0.0002
+      twist_rate:
+        value: 1.70225166
+        unit: deg/m
+        rel_tol: 1.0e-05
+      twist_angle:
+        value: 1.36180133
+        unit: deg
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.640176921
+        unit: '1'
+        rel_tol: 0.0002
+      allowable_torque:
+        value: 468.620455
+        unit: N*m
+        rel_tol: 0.0002
+- id: M-1502-V2
+  title: Square bar
+  kind: hand_calculation
+  source: Ritz solution; the numbers for a square are 0.1406·a⁴ and 0.208·a³.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    width:
+      value: 20
+      unit: mm
+    height:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 22492.3224
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_modulus:
+        value: 1665.24548
+        unit: mm**3
+        rel_tol: 0.0002
+      stiffness_ratio_round:
+        value: 0.883271435
+        unit: '1'
+        rel_tol: 1.0e-05
+      short_side_stress:
+        value: 60.0512062
+        unit: MPa
+        rel_tol: 0.0002
+- id: M-1502-V3
+  title: Elliptic bar
+  kind: hand_calculation
+  source: Stress function c·(1 − (2x/a)² − (2y/b)²), its volume and its slopes at the axes.
+  inputs:
+    shape: ellipse
+    torque:
+      value: 500
+      unit: N*m
+    width:
+      value: 60
+      unit: mm
+    height:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 254469.005
+        unit: mm**4
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 47.1570202
+        unit: MPa
+        rel_tol: 1.0e-06
+      short_side_stress:
+        value: 23.5785101
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1502-V4
+  title: Triangular bar
+  kind: hand_calculation
+  source: Stress function from the product of the three edge distances, integrated over the triangle.
+  inputs:
+    shape: triangle
+    torque:
+      value: 50
+      unit: N*m
+    width:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 17537.0144
+        unit: mm**4
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 37.037037
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1502-V5
+  title: Hexagonal key
+  kind: hand_calculation
+  source: Conformal map of the circle to the hexagon with 500 000 terms.
+  inputs:
+    shape: hexagon
+    torque:
+      value: 20
+      unit: N*m
+    width:
+      value: 8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 471.248873
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 208.14065
+        unit: MPa
+        rel_tol: 5.0e-05
+- id: M-1502-B1
+  title: Long thin strip
+  kind: boundary
+  source: For a thin strip J → l·s³/3·(1 − 0.6302·s/l) and the stress tends to 3·T/(l·s²) over the same factor.
+  inputs:
+    torque:
+      value: 1
+      unit: N*m
+    width:
+      value: 100
+      unit: mm
+    height:
+      value: 1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 33.1232503
+        unit: mm**4
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 30.1902739
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1502-W1
+  title: Overloaded square bar
+  kind: hand_calculation
+  source: V2 with 40 MPa allowed.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    width:
+      value: 20
+      unit: mm
+    height:
+      value: 20
+      unit: mm
+    allowable_shear_stress:
+      value: 40
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilization:
+        value: 1.50128016
+        unit: '1'
+        rel_tol: 0.0002
+- id: M-1502-R1
+  title: Height missing
+  kind: reject
+  source: A rectangle has two sides.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    width:
+      value: 20
+      unit: mm
+  expect_error: missing_input
+- id: M-1502-R2
+  title: Foil
+  kind: reject
+  source: 2000 times as wide as thick.
+  inputs:
+    torque:
+      value: 1
+      unit: N*m
+    width:
+      value: 200
+      unit: mm
+    height:
+      value: 0.1
+      unit: mm
+  expect_error: out_of_scope

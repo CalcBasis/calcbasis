@@ -1,0 +1,25 @@
+---
+/** Woodruff key: cross section of the shaft and view along it. Slots: d, D, b, h, t, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+// Side view: key disc of radius R, centre at the flat top level; the shaft surface lies below it.
+const R = 62, kx = 316, top = 74, surf = 96, bottom = top + R - 4, cy = top - 4;
+const half = (y: number) => Math.sqrt(R * R - (y - cy) ** 2);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A disc-shaped key sits in a round slot of the shaft and stands out into the slot of the hub, seen from the end and from the side.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><path d="M26 58 H186 V112 A66 66 0 0 0 40 112 H26 Z" fill="url(#hatch)" stroke="none" /><circle cx="106" cy="148" r="70" fill="#eef2f3" /><rect x="94" y="58" width="24" height="70" fill="#e7b9a4" /></g>
+  <g stroke="#14232b" stroke-width="1.5"><rect x="226" y="40" width="192" height="56" fill="url(#hatch)" /><rect x="226" y="96" width="192" height="122" fill="#eef2f3" />
+    <path d={`M${kx - half(top)} ${top} H${kx + half(top)} A${R} ${R} 0 0 1 ${kx - half(top)} ${top} Z`} fill="#e7b9a4" /></g>
+  <line x1={kx - half(surf)} y1={surf} x2={kx + half(surf)} y2={surf} stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="24" y1="148" x2="188" y2="148" stroke-dasharray="12 4 2 4" /><line x1="106" y1="70" x2="106" y2="230" stroke-dasharray="12 4 2 4" />
+    <line x1="57" y1="198" x2="155" y2="98" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="94" y1="56" x2="94" y2="28" /><line x1="118" y1="56" x2="118" y2="28" /><line x1="72" y1="36" x2="94" y2="36" marker-end="url(#ah)" /><line x1="140" y1="36" x2="118" y2="36" marker-end="url(#ah)" />
+    <line x1={kx} y1={bottom} x2="432" y2={bottom} stroke-dasharray="2 4" /><line x1="426" y1={surf} x2="426" y2={bottom} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={kx} y1={top} x2={kx} y2={bottom} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={kx} y1={cy} x2={kx - R * 0.8} y2={cy + R * 0.6} marker-end="url(#ah)" stroke="none" />
+    <line x1={kx - half(surf)} y1={surf} x2={kx - half(surf)} y2="196" stroke-dasharray="2 4" /><line x1={kx + half(surf)} y1={surf} x2={kx + half(surf)} y2="196" stroke-dasharray="2 4" /><line x1={kx - half(surf)} y1="188" x2={kx + half(surf)} y2="188" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${kx - 46} 150 L${kx - 41} ${(cy + Math.sqrt(R * R - 41 * 41) + 2).toFixed(1)}`} marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.b} x="106" y="24" anchor="middle" /><Sym s={l.d} x="80" y="196" anchor="middle" /><Sym s={l.h} x={kx + 7} y="124" /><Sym s={l.t} x="420" y="124" anchor="end" /><Sym s={l.l} x={kx} y="181" anchor="middle" /><Sym s={l.D} x={kx - 50} y="164" anchor="middle" /></g>
+  <g class="note"><text x="366" y="62" text-anchor="middle">hub</text><text x="366" y="210" text-anchor="middle">shaft</text></g>
+</svg>

@@ -1,0 +1,30 @@
+---
+/** Twisted rectangular bar and the shear stress along the edges of its section. Slots: T, a, b, tau, t2, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x = 292, y = 78, w = 72, h = 128;
+const bump = (k: number, n = 40) => Array.from({ length: n + 1 }, (_, i) => [i / n, k * Math.sin(Math.PI * i / n) ** 0.8]);
+const right = bump(34).map(([u, v]) => `${(x + w + v).toFixed(1)} ${(y + h * u).toFixed(1)}`).join(' L');
+const top = bump(22).map(([u, v]) => `${(x + w * u).toFixed(1)} ${(y - v).toFixed(1)}`).join(' L');
+// Corners of a flat bar that turns by 80° from the left to the right end, seen from the side
+const steps = Array.from({ length: 41 }, (_, i) => i / 40);
+const corners = [[46, 15], [46, -15], [-46, -15], [-46, 15]];
+const spot = (k: number, u: number) => { const g = 0.12 + u * 1.4, [p, q] = corners[k]; return { x: 44 + 180 * u, y: 142 - p * Math.cos(g) + q * Math.sin(g), z: p * Math.sin(g) + q * Math.cos(g) }; };
+const edge = (f: (ys: number[]) => number) => steps.map((u) => `${(44 + 180 * u).toFixed(1)} ${f(corners.map((_, k) => spot(k, u).y)).toFixed(1)}`);
+const front = corners.map((_, k) => steps.map((u) => spot(k, u)).filter((e) => e.z > 0).map((e) => `${e.x.toFixed(1)} ${e.y.toFixed(1)}`)).filter((e) => e.length > 1);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A twisted flat bar and its section. The shear stress is largest in the middle of the long sides and zero in the corners.">
+  <Defs />
+  <path d={`M${edge((v) => Math.min(...v)).join(' L')} L${edge((v) => Math.max(...v)).reverse().join(' L')} Z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  {front.map((e) => <path d={`M${e.join(' L')}`} fill="none" stroke="#14232b" stroke-width="1.2" />)}
+  <line x1="20" y1="142" x2="254" y2="142" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g fill="none" stroke="#b93a0a" stroke-width="2.4"><path d="M28 104 A12 38 0 0 0 28 180" marker-end="url(#af)" /><path d="M242 180 A12 38 0 0 0 242 104" marker-end="url(#af)" /></g>
+  <g fill="#f1d3c6" stroke="#b93a0a" stroke-width="1.5"><path d={`M${right} Z`} /><path d={`M${top} Z`} /></g>
+  <rect x={x} y={y} width={w} height={h} fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={x} y1={y + h + 4} x2={x} y2={y + h + 30} /><line x1={x + w} y1={y + h + 4} x2={x + w} y2={y + h + 30} /><line x1={x} y1={y + h + 24} x2={x + w} y2={y + h + 24} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - 4} y1={y} x2={x - 20} y2={y} /><line x1={x - 4} y1={y + h} x2={x - 20} y2={y + h} /><line x1={x - 14} y1={y} x2={x - 14} y2={y + h} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.b} x={x + w / 2} y={y + h + 18} anchor="middle" /><Sym s={l.a} x={x - 20} y={y + h / 2 + 24} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.T} x="24" y="96" anchor="middle" /><Sym s={l.tau} x={x + w + 40} y={y + h / 2 + 5} /><Sym s={l.t2} x={x + w / 2} y={y - 30} anchor="middle" /></g>
+</svg>

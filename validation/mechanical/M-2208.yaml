@@ -1,0 +1,245 @@
+calculation: mechanical/M-2208
+cases:
+- id: M-2208-V1
+  title: Key 6 × 10 on a 25 mm shaft
+  kind: hand_calculation
+  source: Side areas by numerical integration of the width of the disc.
+  inputs:
+    torque:
+      value: 60
+      unit: N*m
+    shaft_diameter:
+      value: 25
+      unit: mm
+    key_width:
+      value: 6
+      unit: mm
+    key_disc_diameter:
+      value: 25
+      unit: mm
+    key_height:
+      value: 10
+      unit: mm
+    shaft_depth:
+      value: 7.5
+      unit: mm
+    allowable_pressure_hub:
+      value: 100
+      unit: MPa
+    allowable_pressure_shaft:
+      value: 120
+      unit: MPa
+    allowable_shear_stress:
+      value: 60
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_hub:
+        value: 80.6710399
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_shaft:
+        value: 38.7549261
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 34.9148624
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 4.8
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_length:
+        value: 22.9128785
+        unit: mm
+        rel_tol: 1.0e-06
+      hub_area:
+        value: 59.5009065
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 123.855223
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.806710399
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 74.3761331
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2208-V2
+  title: Small key within its limits
+  kind: hand_calculation
+  source: The same integration.
+  inputs:
+    torque:
+      value: 18
+      unit: N*m
+    shaft_diameter:
+      value: 16
+      unit: mm
+    key_width:
+      value: 4
+      unit: mm
+    key_disc_diameter:
+      value: 16
+      unit: mm
+    key_height:
+      value: 6.5
+      unit: mm
+    shaft_depth:
+      value: 5
+      unit: mm
+    allowable_pressure_hub:
+      value: 220
+      unit: MPa
+    allowable_shear_stress:
+      value: 70
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_hub:
+        value: 97.8628277
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 37.9237423
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.541767747
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2208-W1
+  title: Key too small for the torque
+  kind: hand_calculation
+  source: The same integration; 60 N·m on an 18 mm shaft.
+  inputs:
+    torque:
+      value: 60
+      unit: N*m
+    shaft_diameter:
+      value: 18
+      unit: mm
+    key_width:
+      value: 5
+      unit: mm
+    key_disc_diameter:
+      value: 16
+      unit: mm
+    key_height:
+      value: 6.5
+      unit: mm
+    shaft_depth:
+      value: 4.5
+      unit: mm
+    allowable_pressure_hub:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      pressure_hub:
+        value: 220.023791
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.20023791
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 27.2697783
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2208-B1
+  title: Half disc cut at its middle
+  kind: boundary
+  source: 'Slot depth R/2 of a half disc: chord √3·R, areas from the circle sector of 120°.'
+  inputs:
+    torque:
+      value: 40
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    key_width:
+      value: 8
+      unit: mm
+    key_disc_diameter:
+      value: 28
+      unit: mm
+    key_height:
+      value: 14
+      unit: mm
+    shaft_depth:
+      value: 7
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      chord_length:
+        value: 24.2487113
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_area:
+        value: 120.38023
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hub_area:
+        value: 187.49585
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: M-2208-R1
+  title: Key does not stand out
+  kind: reject
+  source: The slot is as deep as the key.
+  inputs:
+    torque:
+      value: 40
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    key_width:
+      value: 8
+      unit: mm
+    key_disc_diameter:
+      value: 28
+      unit: mm
+    key_height:
+      value: 11
+      unit: mm
+    shaft_depth:
+      value: 11
+      unit: mm
+  expect_error: invalid_value
+- id: M-2208-R2
+  title: Slot too deep for the shaft
+  kind: reject
+  source: The slot reaches the middle of the shaft.
+  inputs:
+    torque:
+      value: 40
+      unit: N*m
+    shaft_diameter:
+      value: 18
+      unit: mm
+    key_width:
+      value: 8
+      unit: mm
+    key_disc_diameter:
+      value: 28
+      unit: mm
+    key_height:
+      value: 11
+      unit: mm
+    shaft_depth:
+      value: 9.5
+      unit: mm
+  expect_error: out_of_scope

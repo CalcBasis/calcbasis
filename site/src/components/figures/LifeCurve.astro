@@ -1,0 +1,24 @@
+---
+/** Survival curve of a Weibull distribution with test points. Slots: eta, t50, R, tR. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 56, y0 = 216, X = (t: number) => x0 + 168 * t, Y = (r: number) => y0 - 184 * r, beta = 2.4;
+const surv = (t: number) => Math.exp(-(t ** beta)), inv = (r: number) => (-Math.log(r)) ** (1 / beta);
+const curve = Array.from({ length: 73 }, (_, i) => `${X(i / 34).toFixed(1)} ${Y(surv(i / 34)).toFixed(1)}`).join(" L");
+const dots = [0.93, 0.79, 0.64, 0.5, 0.36, 0.21, 0.07].map((r, i) => [X(inv(r) * [1.12, 0.95, 1.04, 0.96, 1.03, 0.97, 1.05][i]), Y(r)]);
+const r9 = 0.9, t9 = inv(0.9), t5 = inv(0.5);
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A falling curve shows the share of parts that still run over the life, with dots for tested parts.">
+  <Defs />
+  <path d={`M${X(0)} ${Y(0)} L${curve} L${X(72 / 34)} ${Y(0)} Z`} fill="#e6eef1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={x0} y1={y0} x2="428" y2={y0} marker-end="url(#ah)" /><line x1={x0} y1={y0} x2={x0} y2="14" marker-end="url(#ah)" />
+    <path d={`M${x0} ${Y(0.5)} H${X(t5)} V${y0} M${x0} ${Y(Math.exp(-1))} H${X(1)} V${y0}`} stroke-dasharray="3 4" /></g>
+  <path d={`M${curve}`} fill="none" stroke="#1f6f8b" stroke-width="2.4" />
+  <path d={`M${x0} ${Y(r9)} H${X(t9)} V${y0}`} fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" />
+  <g fill="#14232b">{dots.map(([x, y]) => <circle cx={x} cy={y} r="3.4" />)}</g>
+  <g class="sym"><Sym s={l.t50} x={X(t5) - 3} y="236" anchor="middle" /><Sym s={l.eta} x={X(1) + 6} y="236" anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.R} x="48" y={Y(r9) + 5} anchor="end" /><Sym s={l.tR} x={X(t9)} y="236" anchor="middle" /></g>
+  <g class="note"><text x="50" y={Y(0.5) + 4} text-anchor="end">50 %</text><text x="50" y={Y(Math.exp(-1)) + 4} text-anchor="end">37 %</text><text x="426" y="254" text-anchor="end">life</text><text x="66" y="20">share that still runs</text></g>
+</svg>
