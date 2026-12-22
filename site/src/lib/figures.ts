@@ -929,8 +929,8 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-4603': {
     figure: 'worm-mesh', title: 'Worm and wheel',
-    labels: { n: 'n_1', T: 'T_2', d1: 'd_1', b: 'b' },
-    caption: 'Left: the worm drives the wheel. Right: section through the worm; the wheel of width b wraps around it.',
+    labels: { n: 'n_1', T: 'T_2', l: 'l_r', b: 'b' },
+    caption: 'Left: the worm drives the wheel. Right: section through the worm; the wheel of width b wraps around it. The teeth can break off along the red arc.',
   },
   'mechanical/M-4604': {
     figure: 'worm-shaft', title: 'Worm shaft between its bearings',
