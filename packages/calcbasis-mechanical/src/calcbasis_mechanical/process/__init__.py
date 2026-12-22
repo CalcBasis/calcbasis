@@ -1,0 +1,25 @@
+"""Process vessel and equipment sizing (IDs S-1xxx to S-7xxx). Importing the package registers them."""
+
+from . import (  # noqa: F401  (import registers the calculations)
+    s1001_terminal_velocity,
+    s1003_souders_brown,
+    s1005_smallest_droplet,
+    s1103_holdup_vessel_size,
+    s1201_nozzle_momentum,
+    s2001_vertical_separator_diameter,
+    s2101_horizontal_gas_space,
+    s2102_horizontal_split,
+    s3001_liquid_droplet_settling,
+    s3002_horizontal_decanter,
+    s3004_interface_leg,
+    s5001_agitator_power,
+    s5004_impeller_flow,
+    s5006_just_suspended_speed,
+    s5011_mixer_scale_up,
+    s6001_cyclone_cut_size,
+    s6002_cyclone_pressure_drop,
+    s6301_fixed_bed,
+    s6302_minimum_fluidization,
+    s7001_surge_volume,
+    s7002_expansion_tank,
+)

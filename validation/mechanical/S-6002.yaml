@@ -1,0 +1,99 @@
+calculation: mechanical/S-6002
+cases:
+- id: S-6002-V1
+  title: Lapple cyclone at 20 m/s
+  kind: hand_calculation
+  source: '16 x 0.5 x 0.25/0.5² = 8 velocity heads of 1.2 x 20²/2 = 240 Pa: 1920 Pa; 2.5 m³/s and 60 % make 8 kW.'
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    gas_density: 1.2 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      velocity_heads:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 1920.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 8.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-6002-V2
+  title: High-efficiency proportions
+  kind: hand_calculation
+  source: 'Inlet 0.5 by 0.2: 6.4 heads and 21.701389 m/s; 1356.3368 Pa.'
+  inputs:
+    gas_flow: 5000 m**3/h
+    body_diameter: 800 mm
+    gas_density: 0.9 kg/m**3
+    inlet_width_ratio: 0.2
+    fan_efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      velocity_heads:
+        value: 6.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 1356.33681
+        unit: Pa
+        rel_tol: 1.0e-06
+      fan_power:
+        value: 2.69114446
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-6002-V3
+  title: Gas too fast
+  kind: hand_calculation
+  source: Twice the flow gives 40 m/s and four times the loss.
+  inputs:
+    gas_flow: 18000 m**3/h
+    body_diameter: 1 m
+    gas_density: 1.2 kg/m**3
+  expect:
+    warnings:
+    - inlet_velocity
+    results:
+      pressure_loss:
+        value: 7680.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: S-6002-B1
+  title: One velocity head
+  kind: boundary
+  source: With a constant of 2 and an outlet as large as given the factor is 1.
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    gas_density: 1.2 kg/m**3
+    inlet_constant: 2
+  expect:
+    results:
+      velocity_heads:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 240.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: S-6002-R1
+  title: No outlet
+  kind: reject
+  source: The gas needs an outlet pipe.
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    gas_density: 1.2 kg/m**3
+    outlet_ratio: 0
+  expect_error: out_of_scope

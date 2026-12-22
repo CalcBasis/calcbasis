@@ -1,0 +1,124 @@
+calculation: mechanical/L-1008
+cases:
+- id: L-1008-V1
+  title: Office floor
+  kind: hand_calculation
+  source: 0.7, 0.5, 0.3 x 3.0 = 2.1, 1.5, 0.9 kN/m2.
+  inputs:
+    action: imposed_b_office
+    characteristic_value:
+      value: 3
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      combination_value:
+        value: 2.1
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      frequent_value:
+        value: 1.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_value:
+        value: 0.9
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      combination_factor_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1008-V2
+  title: Storage floor
+  kind: hand_calculation
+  source: 1.0, 0.9, 0.8 x 7.5 = 7.5, 6.75, 6.0 kN/m2.
+  inputs:
+    action: imposed_e_storage
+    characteristic_value:
+      value: 7.5
+      unit: kN/m^2
+  expect:
+    results:
+      combination_value:
+        value: 7.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      frequent_value:
+        value: 6.75
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_value:
+        value: 6.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1008-V3
+  title: Own factors
+  kind: hand_calculation
+  source: 0.7, 0.6, 0.5 x 2.0 = 1.4, 1.2, 1.0 kN/m2.
+  inputs:
+    action: own_factors
+    characteristic_value:
+      value: 2
+      unit: kN/m^2
+    combination_factor: 0.7
+    frequent_factor: 0.6
+    quasi_permanent_factor: 0.5
+  expect:
+    results:
+      combination_value:
+        value: 1.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      frequent_value:
+        value: 1.2
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_value:
+        value: 1.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1008-B1
+  title: Snow on a low site
+  kind: boundary
+  source: 'Up to 1000 m: 0.5, 0.2, 0 x 1.6 = 0.8, 0.32, 0.'
+  inputs:
+    action: snow_up_to_1000_m
+    characteristic_value:
+      value: 1.6
+      unit: kN/m^2
+  expect:
+    results:
+      combination_value:
+        value: 0.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      frequent_value:
+        value: 0.32
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_value:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-1008-R1
+  title: Own factors missing
+  kind: reject
+  source: own_factors needs three factors.
+  inputs:
+    action: own_factors
+    characteristic_value:
+      value: 2
+      unit: kN/m^2
+    combination_factor: 0.7
+  expect_error: missing_input
+- id: L-1008-R2
+  title: Factor beside a type
+  kind: reject
+  source: The wind factors come from the table.
+  inputs:
+    action: wind
+    characteristic_value:
+      value: 1
+      unit: kN/m^2
+    combination_factor: 0.7
+  expect_error: conflicting_inputs

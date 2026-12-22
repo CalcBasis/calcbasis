@@ -1,0 +1,144 @@
+calculation: mechanical/S-3002
+cases:
+- id: S-3002-P1
+  title: Oil and water, lecture example 2
+  kind: published
+  source: 'Lecture on decanters, Al-Mustaqbal University, example 2: 5000 kg/h of oil and 25000 kg/h of water, L = 4 D.
+    Printed: 5.787 m² of interface, D = 1.2028 m, L = 4.811 m and 100.2 s in the band, all with the velocity rounded to
+    1.2 mm/s.'
+  inputs:
+    continuous_flow: 25 m**3/h
+    dispersed_flow: 5.55555556 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 900 kg/m**3
+    continuous_viscosity: 1 mPa*s
+  expect:
+    warnings:
+    - short_band_time
+    results:
+      interface_area:
+        value: 5.787
+        unit: m**2
+        rel_tol: 0.025
+      diameter:
+        value: 1202.8
+        unit: mm
+        rel_tol: 0.015
+      length:
+        value: 4811.0
+        unit: mm
+        rel_tol: 0.015
+      band_time:
+        value: 1.67
+        unit: min
+        rel_tol: 0.035
+- id: S-3002-V1
+  title: Water droplets in oil, vessel of 1.6 m, interface at 30 %
+  kind: hand_calculation
+  source: Droplets of 200 µm fall at 1.634442 mm/s, so 3.399054 m² are needed. The chord at 0.48 m is 1.466424 m wide, which
+    gives 2.317920 m. Below it lie 0.507311 m² of water.
+  inputs:
+    continuous_flow: 20 m**3/h
+    dispersed_flow: 6 m**3/h
+    continuous_density: 850 kg/m**3
+    dispersed_density: 1000 kg/m**3
+    continuous_viscosity: 2 mPa*s
+    droplet_diameter: 200 um
+    interface_share: 0.3
+    vessel_diameter: 1.6 m
+  expect:
+    warnings:
+    - short_band_time
+    results:
+      settling_velocity:
+        value: 0.00163444167
+        unit: m/s
+        rel_tol: 1.0e-06
+      interface_area:
+        value: 3.39905404
+        unit: m**2
+        rel_tol: 1.0e-06
+      length:
+        value: 2317.92001
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 1.4487
+        unit: '1'
+        rel_tol: 1.0e-06
+      continuous_residence_time:
+        value: 10.4536452
+        unit: min
+        rel_tol: 1.0e-06
+      dispersed_residence_time:
+        value: 11.759063
+        unit: min
+        rel_tol: 1.0e-06
+      band_time:
+        value: 1.63154594
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-3002-V2
+  title: Capped velocity
+  kind: hand_calculation
+  source: Drops of 500 µm would have 13.6203 mm/s; 4 mm/s count, so 25/3600/0.004 = 1.736111 m².
+  inputs:
+    continuous_flow: 25 m**3/h
+    dispersed_flow: 5.55555556 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 900 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    droplet_diameter: 500 um
+  expect:
+    warnings:
+    - velocity_capped
+    - short_band_time
+    results:
+      design_velocity:
+        value: 0.004
+        unit: m/s
+        rel_tol: 1.0e-06
+      interface_area:
+        value: 1.73611111
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-3002-B1
+  title: Cap equal to 1 mm/s, unit shape
+  kind: boundary
+  source: 3.6 m³/h over 1 mm/s need 1 m²; with the interface in the middle and L = D the vessel is 1 m by 1 m.
+  inputs:
+    continuous_flow: 3.6 m**3/h
+    dispersed_flow: 5.55555556 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 900 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    velocity_cap: 1 mm/s
+    length_ratio: 1
+  expect:
+    warnings:
+    - velocity_capped
+    - short_band_time
+    results:
+      interface_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      diameter:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      length:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3002-R1
+  title: Equal densities
+  kind: reject
+  source: Liquids of equal density do not separate.
+  inputs:
+    continuous_flow: 25 m**3/h
+    dispersed_flow: 5.55555556 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+  expect_error: out_of_scope

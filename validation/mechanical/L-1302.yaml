@@ -1,0 +1,183 @@
+calculation: mechanical/L-1302
+cases:
+- id: L-1302-V1
+  title: Uniform traffic load
+  kind: hand_calculation
+  source: 0.5 x 10 = 5 kN/m2; x 4 = 20 kN/m at 2 m; 40 kNm/m.
+  inputs:
+    load: uniform
+    surcharge:
+      value: 10
+      unit: kN/m^2
+    wall_height:
+      value: 4
+      unit: m
+    earth_pressure_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 40.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      force_depth:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1302-V2
+  title: Strip beside a rigid basement wall
+  kind: hand_calculation
+  source: >-
+    P = 2 x 20 x 4/pi x (atan 0.75 - atan 0.25) = 20.29658 kN/m; numerical integration of the pressure gives the
+    same force and a depth of 1.692564 m; M = 46.83306 kNm/m; at 2 m: 5.826442 kN/m2; largest 8.46227 kN/m2 at 0.952
+    m.
+  inputs:
+    load: strip
+    surcharge:
+      value: 20
+      unit: kN/m^2
+    wall_height:
+      value: 4
+      unit: m
+    strip_distance:
+      value: 1
+      unit: m
+    strip_width:
+      value: 2
+      unit: m
+    depth:
+      value: 2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 20.2965815
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force_depth:
+        value: 1.69256415
+        unit: m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 46.8330598
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      pressure_at_depth:
+        value: 5.82644159
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 8.46227176
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1302-V3
+  title: Strip at a flexible wall
+  kind: hand_calculation
+  source: P = 10 x 5/pi x atan 0.6 = 8.601043 kN/m; at 5 m 0.3159004 kN/m2; at the surface q/2 = 5 kN/m2.
+  inputs:
+    load: strip
+    surcharge:
+      value: 10
+      unit: kN/m^2
+    wall_height:
+      value: 5
+      unit: m
+    strip_distance:
+      value: 0
+      unit: m
+    strip_width:
+      value: 3
+      unit: m
+    wall: flexible
+    depth:
+      value: 5
+      unit: m
+  expect:
+    results:
+      wall_force:
+        value: 8.60104348
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force_depth:
+        value: 1.44034013
+        unit: m
+        rel_tol: 1.0e-06
+      pressure_at_depth:
+        value: 0.315900375
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1302-B1
+  title: Pressure at the surface
+  kind: boundary
+  source: At z = 0 a strip that starts 1 m from the wall gives no pressure.
+  inputs:
+    load: strip
+    surcharge:
+      value: 20
+      unit: kN/m^2
+    wall_height:
+      value: 4
+      unit: m
+    strip_distance:
+      value: 1
+      unit: m
+    strip_width:
+      value: 2
+      unit: m
+    depth:
+      value: 0
+      unit: m
+  expect:
+    results:
+      pressure_at_depth:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-1302-R1
+  title: Coefficient missing
+  kind: reject
+  source: The uniform load needs K.
+  inputs:
+    load: uniform
+    surcharge:
+      value: 10
+      unit: kN/m^2
+    wall_height:
+      value: 4
+      unit: m
+  expect_error: missing_input
+- id: L-1302-R2
+  title: Depth below the wall
+  kind: reject
+  source: 5 m is below the foot at 4 m.
+  inputs:
+    load: strip
+    surcharge:
+      value: 20
+      unit: kN/m^2
+    wall_height:
+      value: 4
+      unit: m
+    strip_distance:
+      value: 1
+      unit: m
+    strip_width:
+      value: 2
+      unit: m
+    depth:
+      value: 5
+      unit: m
+  expect_error: invalid_value

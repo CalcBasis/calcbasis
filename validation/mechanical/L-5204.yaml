@@ -1,0 +1,128 @@
+calculation: mechanical/L-5204
+cases:
+- id: L-5204-V1
+  title: Purlin with uneven snow
+  kind: hand_calculation
+  source: 1.25 x 0.5 = 0.625 kN/m2.
+  inputs:
+    member: slab_or_purlin
+    basic_snow_pressure:
+      value: 0.5
+      unit: kN/m^2
+    uniform_coefficient: 1
+    uneven_coefficient: 1.25
+  expect:
+    no_warnings: true
+    results:
+      governing_load:
+        value: 0.625
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_load:
+        value: 0.625
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5204-V2
+  title: Roof truss of 24 m at 6 m
+  kind: hand_calculation
+  source: '0.5 x 6 = 3 kN/m: 36 kN; half span 3 x 3 x 24/8 = 27 kN; midspan shear 9 kN.'
+  inputs:
+    member: truss_or_arch
+    basic_snow_pressure:
+      value: 0.5
+      unit: kN/m^2
+    uniform_coefficient: 1
+    uneven_coefficient: 1.25
+    span:
+      value: 24
+      unit: m
+    spacing:
+      value: 6
+      unit: m
+  expect:
+    warnings:
+    - three_cases
+    results:
+      governing_load:
+        value: 0.625
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      full_span_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      half_span_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      full_span_reaction:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      half_span_reaction:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+      midspan_shear:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5204-V3
+  title: Portal frame
+  kind: hand_calculation
+  source: 0.8 x 0.6 = 0.48 kN/m2; x 6 x 18/2 = 25.92 kN.
+  inputs:
+    member: frame_or_column
+    basic_snow_pressure:
+      value: 0.6
+      unit: kN/m^2
+    uniform_coefficient: 0.8
+    span:
+      value: 18
+      unit: m
+    spacing:
+      value: 6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      governing_load:
+        value: 0.48
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      full_span_reaction:
+        value: 25.92
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5204-B1
+  title: No uneven distribution
+  kind: boundary
+  source: 'Equal coefficients: 0.4 kN/m2 in both.'
+  inputs:
+    member: slab_or_purlin
+    basic_snow_pressure:
+      value: 0.4
+      unit: kN/m^2
+    uniform_coefficient: 1
+    uneven_coefficient: 1
+  expect:
+    results:
+      governing_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5204-R1
+  title: Purlin without uneven coefficient
+  kind: reject
+  source: The clause asks for the uneven distribution.
+  inputs:
+    member: slab_or_purlin
+    basic_snow_pressure:
+      value: 0.4
+      unit: kN/m^2
+    uniform_coefficient: 1
+  expect_error: missing_input

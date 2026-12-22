@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,619** in total: 1,506 open source, 113 closed source in the hosted service |
-| **Verification cases** | **9,969**: 744 from published literature, 4,338 hand calculations, 318 cross-checks, 1,995 boundary and 2,574 reject cases |
+| **Calculations** | **1,647** in total: 1,534 open source, 113 closed source in the hosted service |
+| **Verification cases** | **10,158**: 751 from published literature, 4,434 hand calculations, 319 cross-checks, 2,023 boundary and 2,631 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Seven areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Eight areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -220,7 +220,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 192 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 208 open, more being added</summary>
 
 <br>
 
@@ -230,22 +230,23 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 5 |
 | [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 14 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 7 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 14 |
-| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 7 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 8 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 16 |
+| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 9 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 11 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 1 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 9 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 10 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 12 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 3 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 7 |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 8 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 6 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 9 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 5 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 19 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 22 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 3 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 7 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 4 |
 | [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 2 |
+| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 3 |
 | [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 15 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 12 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 10 |
@@ -255,7 +256,7 @@ Clearance and interference of a fit, also at operating temperature, worst-case a
 press and shrink fits, shafts in torsion and bending, their deflection, fatigue strength and critical speeds, parallel
 keys, splines, taper joints and pins, shaft reactions, curved beams, impact, buckling, torsion of bars that are not round, strength theories,
 mean stress and fatigue life, process capability and reliability, Hertz contact pressure, oil film thickness, the static and
-dynamic load, life, reliability and selection of rolling bearings, linear guides, wire ropes and rope drums, adhesive joints, the geometry, profile shift, contact ratio, forces and
+dynamic load, life, reliability and selection of rolling bearings, linear guides, wire ropes and rope drums, adhesive joints, seals, the geometry, profile shift, contact ratio, forces and
 measurement of spur and helical gears, planetary, bevel and worm gears with their ratios, forces and efficiency, and the
 geometry, tensions and shaft loads of belt and chain drives, springs, couplings, clutches and brakes, flywheels and the
 choice of drives, cams, linkages, vibration mounts, and plain and hydrostatic bearings with their oil film. Gear strength
@@ -318,6 +319,28 @@ leaks and leak tests, receivers and their filling time and temperature, ring mai
 filters, regulators and lubricators, flow coefficients of valves, signal tubes, dew point, condensate, aftercoolers and
 dryers, and vacuum levels, grippers, also without contact, reservoirs, lines, suction rate and release time. Seals and
 complete circuits follow.
+
+</details>
+
+<details>
+<summary><b>🧪 Process vessel sizing</b> · 21 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Settling and gas velocity](https://calcbasis.com/calculations/mechanical/separation-basics/) | 3 |
+| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 5 |
+| [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 3 |
+| [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 4 |
+| [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 2 |
+| [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 2 |
+| [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 2 |
+
+Settling velocity of droplets and particles, the Souders-Brown gas velocity, vertical and horizontal gas-liquid
+separators with their nozzles and residence time, decanters with the interface and overflow leg, power, pumping rate,
+solids suspension and scale-up of agitators, cyclones, pressure loss of fixed beds, minimum fluidization, surge drums
+and expansion tanks.
 
 </details>
 
@@ -452,7 +475,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,506 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,534 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
