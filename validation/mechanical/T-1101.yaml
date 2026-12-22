@@ -1,0 +1,165 @@
+calculation: mechanical/T-1101
+cases:
+- id: T-1101-P1
+  title: A 36M plate
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-2a: Sd = 160 MPa, St = 171 MPa, rounded
+    to 1 MPa.'
+  inputs:
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_stress:
+        value: 160.0
+        unit: MPa
+        rel_tol: 0.004
+      test_stress:
+        value: 171.0
+        unit: MPa
+        rel_tol: 0.004
+- id: T-1101-P2
+  title: A 516M Grade 485 plate
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-2a: Sd = 173 MPa, St = 195 MPa, rounded
+    to 1 MPa.'
+  inputs:
+    yield_strength:
+      value: 260.0
+      unit: MPa
+    tensile_strength:
+      value: 485.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_stress:
+        value: 173.0
+        unit: MPa
+        rel_tol: 0.004
+      test_stress:
+        value: 195.0
+        unit: MPa
+        rel_tol: 0.004
+- id: T-1101-P3
+  title: A 283M Grade C plate
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-2a: Sd = 137 MPa, St = 154 MPa, rounded
+    to 1 MPa.'
+  inputs:
+    yield_strength:
+      value: 205.0
+      unit: MPa
+    tensile_strength:
+      value: 380.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_stress:
+        value: 137.0
+        unit: MPa
+        rel_tol: 0.004
+      test_stress:
+        value: 154.0
+        unit: MPa
+        rel_tol: 0.004
+- id: T-1101-P4
+  title: A 537M Class 2 plate
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-2a: Sd = 220 MPa, St = 236 MPa, rounded
+    to 1 MPa.'
+  inputs:
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    tensile_strength:
+      value: 550.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 0.004
+      test_stress:
+        value: 236.0
+        unit: MPa
+        rel_tol: 0.004
+- id: T-1101-V1
+  title: Stress in service above the allowable
+  kind: hand_calculation
+  source: min(230, 188) and min(258.75, 201.43) MPa.
+  inputs:
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    tensile_strength:
+      value: 470.0
+      unit: MPa
+    applied_stress:
+      value: 195.0
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_stress:
+        value: 188.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      test_stress:
+        value: 201.428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      test_level_factor:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 103.723404
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-1101-B1
+  title: Yield strength is 0.6 times the tensile strength
+  kind: boundary
+  source: 'Both product limits meet at Fy/Fu = 0.6: 240 and 400 MPa give 160 MPa.'
+  inputs:
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    results:
+      design_yield_limit:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_tensile_limit:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-1101-R1
+  title: Strengths swapped
+  kind: reject
+  source: The yield strength is above the tensile strength.
+  inputs:
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    tensile_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

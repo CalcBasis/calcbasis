@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
@@ -1643,6 +1643,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'relief-valve', title: 'Relief valve on a vessel',
     labels: { P1: 'P_1', W: 'W', A: 'A' },
     caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
+  'mechanical/T-1001': {
+    figure: 'tank-level', title: 'Levels in a storage tank',
+    labels: { D: 'D', H: 'H', hn: 'h_n', ho: 'h_o', hmin: 'h_min' },
+    caption: 'The working volume lies between the lowest level and the normal fill level. The height above it is kept free as a guard against overfilling.',
+  },
+  'mechanical/T-1004': {
+    figure: 'tank-shapes', title: 'Cone, dome and single slope',
+    labels: { D: 'D', h: 'h', th: 'θ', R: 'R', V: 'V' },
+    caption: 'The rise h and the edge angle give the same shape; either one is enough. The same shapes count for roofs and for bottoms.',
+  },
+  'mechanical/T-1006': {
+    figure: 'tank-courses', title: 'Parts that make up the mass',
+    labels: { D: 'D', HL: 'H', W: 'W_i', t: 't_i', tb: 't_b', tr: 't_r', th: 'θ' },
+    caption: 'Plate thickness is drawn much too large. Each course has its own height and thickness.',
+  },
+  'mechanical/T-1101': {
+    figure: 'tank-stress', title: 'Allowable stresses on the curve of the steel',
+    labels: { Fy: 'F_y', Fu: 'F_u', Sd: 'S_d', St: 'S_t' },
+    caption: 'The water test may use a little more of the strength than the product.',
+  },
+  'mechanical/T-2001': {
+    figure: 'tank-courses', title: 'One course of the shell',
+    labels: { D: 'D', HL: 'H_L', z: 'z', H: 'H', t: 't_n' },
+    caption: 'Plate thickness is drawn much too large. The liquid above the lower edge of the red course decides its thickness.',
+  },
+  'mechanical/T-2003': {
+    figure: 'tank-courses', title: 'Plates with a smallest thickness',
+    labels: { D: 'D', t1: 't_1', t: 't_s', tb: 't_b', tr: 't_r' },
+    caption: 'Plate thickness is drawn much too large. The upper courses, the bottom course, the bottom and the roof each have a smallest thickness.',
+  },
+  'mechanical/T-2010': {
+    figure: 'tank-courses', title: 'Shell that limits the liquid level',
+    labels: { D: 'D', HL: 'H_max', W: 'W_i', t: 't_i' },
+    caption: 'Plate thickness is drawn much too large. Every course allows a certain level; the lowest of these levels counts.',
+  },
+  'mechanical/T-2107': {
+    figure: 'tank-shell-load', title: 'Pressure and movement of the wall',
+    labels: { D: 'D', H: 'H', z: 'z', p: 'p', w: 'w' },
+    caption: 'The movement of the wall, drawn dashed, is much too large here. Near the bottom the plate holds the wall back.',
+  },
+  'mechanical/T-3001': {
+    figure: 'tank-bottom-edge', title: 'Edge of the tank bottom',
+    labels: { L: 'L', Li: 'L_i', a: 'a', ts: 't_s', tb: 't_b', H: 'H' },
+    caption: 'The ring of thicker plate reaches from the outside edge to under the thin bottom plates. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-4001': {
+    figure: 'tank-roof', title: 'Cone roof under load',
+    labels: { D: 'D', th: 'θ', h: 'h', t: 't_n', T: 'T', U: 'U' },
+    caption: 'T acts on the whole roof. U is the load with snow on one part of the roof only.',
+  },
+  'mechanical/T-4002': {
+    figure: 'tank-roof', title: 'Dome roof under load',
+    labels: { D: 'D', h: 'h', t: 't_n', T: 'T', U: 'U', r: 'r_r' },
+    caption: 'T acts on the whole roof. U is the load with snow on one part of the roof only.',
+  },
+  'mechanical/T-5001': {
+    figure: 'tank-girder', title: 'Ring at the top of an open tank',
+    labels: { D: 'D', H: 'H_2', t: 't', b: 'b', V: 'V' },
+    caption: 'A width b of the shell below and above the ring works with it. The hatched area counts for the section modulus.',
+  },
+  'mechanical/T-5002': {
+    figure: 'tank-courses', title: 'Shell with an intermediate wind girder',
+    labels: { D: 'D', W: 'W_i', t: 't_i', zg: 'z_g', hg: 'h_g' },
+    caption: 'Plate thickness is drawn much too large. The ring divides the shell so that both parts can stand the wind when the tank is empty.',
+  },
+  'mechanical/T-5101': {
+    figure: 'tank-wind', title: 'Forces on a tank in the wind',
+    labels: { D: 'D', Hs: 'H_s', H: 'H', Ws: 'W_s', Wr: 'W_r', wL: 'w_L', Fs: 'F_s', Fu: 'F_u' },
+    caption: 'The forces in red tip the tank about its far edge. The weights and a band of liquid along the shell hold it down.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
