@@ -1,0 +1,155 @@
+calculation: mechanical/S-6205
+cases:
+- id: S-6205-P1
+  title: Fly ash example of the EPA cost manual
+  kind: published
+  source: '50 000 ft³/min at 325 °F, 4 gr/ft³, 7 µm, A = 9, B = 0.8. Printed: 4.69 ft/min and 10 661 ft². The temperature
+    is above the limit, so 275 °F count.'
+  inputs:
+    gas_flow: 84950.53978 m**3/h
+    gas_temperature: 162.7777778 degC
+    dust_load: 9.153407642 g/m**3
+    particle_diameter: 7 um
+    material_factor: 9
+    service: process_gas
+  expect:
+    warnings:
+    - temperature_limit
+    results:
+      ratio_calculated:
+        value: 1.429512
+        unit: m/min
+        rel_tol: 0.001
+      cloth_area:
+        value: 990.439309
+        unit: m**2
+        rel_tol: 0.001
+- id: S-6205-V1
+  title: Cement mill at 20 °C with bags of 160 mm by 3 m
+  kind: hand_calculation
+  source: '68 °F and 2.184979 gr/ft³ give 3.132709 m/min, 31.92125 m²; a bag has 1.507964 m²: 22 bags.'
+  inputs:
+    gas_flow: 6000 m**3/h
+    gas_temperature: 20 degC
+    dust_load: 5 g/m**3
+    particle_diameter: 20 um
+    material_factor: 10
+    service: nuisance_venting
+    bag_diameter: 160 mm
+    bag_length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      ratio_calculated:
+        value: 3.13270921
+        unit: m/min
+        rel_tol: 1.0e-06
+      cloth_area:
+        value: 31.921252
+        unit: m**2
+        rel_tol: 1.0e-06
+      bag_area:
+        value: 1.50796447
+        unit: m**2
+        rel_tol: 1.0e-06
+      bags:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_velocity:
+        value: 3.01429816
+        unit: m/min
+        rel_tol: 1.0e-06
+      dust_flow:
+        value: 30.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: S-6205-V2
+  title: Chosen velocity above the calculated one
+  kind: hand_calculation
+  source: 100 m³/min over 3 m/min.
+  inputs:
+    gas_flow: 6000 m**3/h
+    gas_temperature: 20 degC
+    dust_load: 5 g/m**3
+    particle_diameter: 20 um
+    material_factor: 10
+    service: product_collection
+    filter_velocity: 3 m/min
+  expect:
+    warnings:
+    - fast
+    results:
+      ratio_calculated:
+        value: 2.81943829
+        unit: m/min
+        rel_tol: 1.0e-06
+      cloth_area:
+        value: 33.3333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      ratio_used:
+        value: 3.0
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: S-6205-B1
+  title: Both limits of the equation
+  kind: boundary
+  source: 10 °C are 50 °F; dust below 0.05 gr/ft³ counts as 0.05.
+  inputs:
+    gas_flow: 6000 m**3/h
+    gas_temperature: 10 degC
+    dust_load: 0.01 g/m**3
+    particle_diameter: 100 um
+    material_factor: 6
+    service: product_collection
+  expect:
+    warnings:
+    - load_limit
+    results:
+      ratio_calculated:
+        value: 2.59417813
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: S-6205-B2
+  title: Very fine dust
+  kind: boundary
+  source: Below 3 µm the source uses 0.8 for the size term.
+  inputs:
+    gas_flow: 84950.53978 m**3/h
+    gas_temperature: 135 degC
+    dust_load: 9.153407642 g/m**3
+    particle_diameter: 1 um
+    material_factor: 9
+    service: process_gas
+  expect:
+    results:
+      ratio_calculated:
+        value: 1.25225859
+        unit: m/min
+        rel_tol: 1.0e-06
+- id: S-6205-R1
+  title: Gas far too hot
+  kind: reject
+  source: The input ends at 300 °C, far above the range of the equation.
+  inputs:
+    gas_flow: 84950.53978 m**3/h
+    gas_temperature: 400 degC
+    dust_load: 9.153407642 g/m**3
+    particle_diameter: 7 um
+    material_factor: 9
+    service: process_gas
+  expect_error: out_of_scope
+- id: S-6205-R2
+  title: Bag without a length
+  kind: reject
+  source: The number of bags cannot be found.
+  inputs:
+    gas_flow: 84950.53978 m**3/h
+    gas_temperature: 162.7777778 degC
+    dust_load: 9.153407642 g/m**3
+    particle_diameter: 7 um
+    material_factor: 9
+    service: process_gas
+    bag_diameter: 160 mm
+  expect_error: missing_input

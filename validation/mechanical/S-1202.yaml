@@ -1,0 +1,132 @@
+calculation: mechanical/S-1202
+cases:
+- id: S-1202-V1
+  title: 1 m³/s of gas in a nozzle of 200 mm
+  kind: hand_calculation
+  source: v = 1/(π/4 x 0.04) = 31.83099 m/s; 20 v² = 20264.24 Pa is above all devices.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 200 mm
+  expect:
+    warnings:
+    - nozzle_too_small
+    results:
+      velocity:
+        value: 31.8309886
+        unit: m/s
+        rel_tol: 1.0e-06
+      momentum:
+        value: 20264.2367
+        unit: Pa
+        rel_tol: 1.0e-06
+      half_pipe_diameter:
+        value: 322.427625
+        unit: mm
+        rel_tol: 1.0e-06
+      cyclone_use:
+        value: 2.53302959
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-1202-V2
+  title: With 1 per cent of liquid, 400 mm
+  kind: hand_calculation
+  source: The mixture weighs 27.72277 kg/m³ and flows at 8.03732 m/s.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 36 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      mixture_density:
+        value: 27.7227723
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      momentum:
+        value: 1790.85192
+        unit: Pa
+        rel_tol: 1.0e-06
+      deflector_use:
+        value: 1.19390128
+        unit: '1'
+        rel_tol: 1.0e-06
+      vane_diameter:
+        value: 309.444245
+        unit: mm
+        rel_tol: 1.0e-06
+      deflector_diameter:
+        value: 418.121111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-1202-X1
+  title: Smallest nozzle put back
+  kind: cross_check
+  source: 'With the smallest nozzle for a half pipe the momentum must be 3000 Pa: d² = 4/(π·√150) from V1.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 322.427625209 mm
+  expect:
+    no_warnings: true
+    results:
+      momentum:
+        value: 3000.0
+        unit: Pa
+        rel_tol: 1.0e-08
+      half_pipe_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-08
+      deflector_use:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: S-1202-B1
+  title: Exactly the limit of the cyclones
+  kind: boundary
+  source: No warning at 8000 Pa.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 252.313252202 mm
+  expect:
+    results:
+      momentum:
+        value: 8000.0
+        unit: Pa
+        rel_tol: 1.0e-08
+      cyclone_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: S-1202-R1
+  title: No flow
+  kind: reject
+  source: Nothing enters.
+  inputs:
+    gas_flow: 0 m**3/h
+    gas_density: 20 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 200 mm
+  expect_error: invalid_value
+- id: S-1202-R2
+  title: Densities swapped
+  kind: reject
+  source: The gas would be denser.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 900 kg/m**3
+    liquid_flow: 0 m**3/h
+    liquid_density: 800 kg/m**3
+    nozzle_diameter: 200 mm
+  expect_error: out_of_scope

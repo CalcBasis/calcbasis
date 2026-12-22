@@ -1,0 +1,115 @@
+calculation: mechanical/S-1206
+cases:
+- id: S-1206-V1
+  title: 1 L/s of water, droplets of 0.2 mm
+  kind: hand_calculation
+  source: 9.80665 x 4e-8 x 200/0.018 = 4.358511 mm/s; 0.001 m³/s need 540.4879 mm. 300 L stand 1307.553 mm high.
+  inputs:
+    water_flow: 3.6 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 800 kg/m**3
+    water_viscosity: 1 mPa*s
+    droplet_diameter: 200 um
+    residence_time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      rise_velocity:
+        value: 4.35851111
+        unit: mm/s
+        rel_tol: 1.0e-06
+      minimum_diameter:
+        value: 540.487906
+        unit: mm
+        rel_tol: 1.0e-06
+      water_velocity:
+        value: 4.35851111
+        unit: mm/s
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 300.0
+        unit: L
+        rel_tol: 1.0e-06
+      water_height:
+        value: 1307.55333
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_droplet:
+        value: 200.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-1206-V2
+  title: Boot of 600 mm with half the velocity allowed
+  kind: hand_calculation
+  source: The area is 0.09 π m²; the droplet that just rises goes with the square root of the velocity.
+  inputs:
+    water_flow: 3.6 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 800 kg/m**3
+    water_viscosity: 1 mPa*s
+    droplet_diameter: 200 um
+    residence_time: 5 min
+    velocity_share: 0.5
+    boot_diameter: 600 mm
+    drum_diameter: 2 m
+  expect:
+    warnings:
+    - oil_carried_down
+    results:
+      minimum_diameter:
+        value: 764.365327
+        unit: mm
+        rel_tol: 1.0e-06
+      water_velocity:
+        value: 3.53677651
+        unit: mm/s
+        rel_tol: 1.0e-06
+      smallest_droplet:
+        value: 180.162635
+        unit: um
+        rel_tol: 1.0e-06
+      water_height:
+        value: 1061.03295
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-1206-B1
+  title: Hardly any water
+  kind: boundary
+  source: The diameter goes to zero with the root of the flow.
+  inputs:
+    water_flow: 0.00036 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 800 kg/m**3
+    water_viscosity: 1 mPa*s
+    droplet_diameter: 200 um
+    residence_time: 5 min
+  expect:
+    results:
+      minimum_diameter:
+        value: 5.40487906
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-1206-R1
+  title: Densities swapped
+  kind: reject
+  source: The oil would sink.
+  inputs:
+    water_flow: 3.6 m**3/h
+    water_density: 800 kg/m**3
+    oil_density: 1000 kg/m**3
+    water_viscosity: 1 mPa*s
+    droplet_diameter: 200 um
+    residence_time: 5 min
+  expect_error: out_of_scope
+- id: S-1206-R2
+  title: No water
+  kind: reject
+  source: There is nothing to collect.
+  inputs:
+    water_flow: 0 m**3/h
+    water_density: 1000 kg/m**3
+    oil_density: 800 kg/m**3
+    water_viscosity: 1 mPa*s
+    droplet_diameter: 200 um
+    residence_time: 5 min
+  expect_error: out_of_scope

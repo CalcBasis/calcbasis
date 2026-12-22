@@ -1,0 +1,156 @@
+calculation: mechanical/S-4105
+cases:
+- id: S-4105-P1
+  title: Example of the article
+  kind: published
+  source: 'm = 0.125, L/G = 0.625. Printed: a ratio of 0.20, 2.01 units per stage, 15 in become 30 in, and three stages
+    90 in.'
+  inputs:
+    equilibrium_slope: 0.125
+    gas_flow: 100 kmol/h
+    liquid_flow: 62.5 kmol/h
+    overall_height: 0.381 m
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      slope_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      stage_units:
+        value: 2.01
+        unit: '1'
+        rel_tol: 0.002
+      plate_height:
+        value: 0.762
+        unit: m
+        rel_tol: 0.01
+      bed_height:
+        value: 2.286
+        unit: m
+        rel_tol: 0.01
+      transfer_units:
+        value: 6.0
+        unit: '1'
+        rel_tol: 0.01
+- id: S-4105-P2
+  title: Table 1 of the article, factor 10 per stage
+  kind: published
+  source: 'Printed: 2.56 units per stage.'
+  inputs:
+    equilibrium_slope: 0.125
+    gas_flow: 100 kmol/h
+    liquid_flow: 125 kmol/h
+    overall_height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      stage_units:
+        value: 2.56
+        unit: '1'
+        rel_tol: 0.002
+- id: S-4105-V1
+  title: Two films
+  kind: hand_calculation
+  source: λ = 1.5 x 80/100 = 1.2; H_OG = 0.4 + 1.2 x 0.1 = 0.52 m; ln 1.2/0.2 = 0.911608.
+  inputs:
+    equilibrium_slope: 1.5
+    gas_flow: 80 kmol/h
+    liquid_flow: 100 kmol/h
+    gas_film_height: 0.4 m
+    liquid_film_height: 0.1 m
+    stages: 10
+    height_margin: 1.2
+  expect:
+    no_warnings: true
+    results:
+      slope_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_unit_height:
+        value: 0.52
+        unit: m
+        rel_tol: 1.0e-06
+      liquid_unit_height:
+        value: 0.433333333
+        unit: m
+        rel_tol: 1.0e-06
+      plate_height:
+        value: 0.474036048
+        unit: m
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 5.68843257
+        unit: m
+        rel_tol: 1.0e-06
+      transfer_units:
+        value: 9.11607784
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4105-X1
+  title: Measured plate height
+  kind: cross_check
+  source: 'Stage by stage: with λ = 0.5 a stage halves the driving force of the gas; the log mean of 1 and 0.5 is 0.5/ln
+    2, so a stage is ln 2/0.5 = 1.386294 units.'
+  inputs:
+    equilibrium_slope: 1
+    gas_flow: 50 kmol/h
+    liquid_flow: 100 kmol/h
+    measured_plate_height: 0.6 m
+  expect:
+    no_warnings: true
+    results:
+      stage_units:
+        value: 1.38629436
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_unit_height:
+        value: 0.432808512
+        unit: m
+        rel_tol: 1.0e-06
+      plate_height:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4105-B1
+  title: Parallel lines
+  kind: boundary
+  source: At λ = 1 a stage is one transfer unit.
+  inputs:
+    equilibrium_slope: 1
+    gas_flow: 100 kmol/h
+    liquid_flow: 100 kmol/h
+    overall_height: 0.5 m
+  expect:
+    results:
+      stage_units:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4105-R1
+  title: Two answers given
+  kind: reject
+  source: The heights could contradict each other.
+  inputs:
+    equilibrium_slope: 0.125
+    gas_flow: 100 kmol/h
+    liquid_flow: 62.5 kmol/h
+    overall_height: 0.4 m
+    measured_plate_height: 0.6 m
+  expect_error: invalid_value
+- id: S-4105-R2
+  title: Only one film
+  kind: reject
+  source: The other one is missing.
+  inputs:
+    equilibrium_slope: 0.125
+    gas_flow: 100 kmol/h
+    liquid_flow: 62.5 kmol/h
+    gas_film_height: 0.4 m
+  expect_error: invalid_value

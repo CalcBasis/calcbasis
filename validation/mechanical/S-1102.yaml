@@ -1,0 +1,165 @@
+calculation: mechanical/S-1102
+cases:
+- id: S-1102-V1
+  title: Upright vessel of 1 m
+  kind: hand_calculation
+  source: 0.1 m³/min raise the level by 0.1/(π/4) = 127.324 mm a minute, so 5 minutes need 636.62 mm.
+  inputs:
+    diameter: 1 m
+    liquid_flow: 6 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      low_alarm_level:
+        value: 936.619772
+        unit: mm
+        rel_tol: 1.0e-06
+      high_alarm_level:
+        value: 1573.23954
+        unit: mm
+        rel_tol: 1.0e-06
+      high_trip_level:
+        value: 2209.85932
+        unit: mm
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 1254.92966
+        unit: mm
+        rel_tol: 1.0e-06
+      low_response:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      control_range_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      high_response:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      normal_volume:
+        value: 0.985619449
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-1102-V2
+  title: Small flow, the distance of the instruments governs
+  kind: hand_calculation
+  source: 'All steps are 300 mm high: 0.3 x π/4 x 4 m² = 0.942478 m³, at 0.02 m³/min 47.12 minutes.'
+  inputs:
+    diameter: 2 m
+    liquid_flow: 1.2 m**3/h
+    response_time: 10 min
+    control_time: 20 min
+  expect:
+    no_warnings: true
+    results:
+      low_alarm_level:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      high_alarm_level:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      high_trip_level:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      control_range_time:
+        value: 47.1238898
+        unit: min
+        rel_tol: 1.0e-06
+      high_response:
+        value: 47.1238898
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-1102-X1
+  title: Horizontal vessel of 2 m by 6 m
+  kind: cross_check
+  source: 'Area of the circle below the level integrated in 2000 steps; levels found by bisection: 682.849, 1021.584 and
+    1275.093 mm.'
+  inputs:
+    orientation: horizontal
+    diameter: 2 m
+    length: 6 m
+    liquid_flow: 60 m**3/h
+    low_trip_level: 400 mm
+    response_time: 3 min
+    control_time: 4 min
+    least_gap: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      low_alarm_level:
+        value: 682.849461
+        unit: mm
+        rel_tol: 1.0e-05
+      high_alarm_level:
+        value: 1021.58446
+        unit: mm
+        rel_tol: 1.0e-05
+      high_trip_level:
+        value: 1275.09293
+        unit: mm
+        rel_tol: 1.0e-05
+      high_response:
+        value: 3.0
+        unit: min
+        rel_tol: 1.0e-06
+      highest_filling:
+        value: 0.637546465
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: S-1102-B1
+  title: Step as high as the least distance
+  kind: boundary
+  source: Time chosen so that both rules give 300 mm.
+  inputs:
+    diameter: 1 m
+    liquid_flow: 60 m**3/h
+    response_time: 0.235619449019 min
+    control_time: 0.235619449019 min
+  expect:
+    results:
+      high_trip_level:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      low_response:
+        value: 0.235619449
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-1102-R1
+  title: Horizontal vessel without a length
+  kind: reject
+  source: The volume needs it.
+  inputs:
+    orientation: horizontal
+    diameter: 2 m
+    liquid_flow: 60 m**3/h
+  expect_error: missing_input
+- id: S-1102-R2
+  title: Horizontal vessel too small for the times
+  kind: reject
+  source: 13 minutes at 5 m³/min are more than the vessel holds.
+  inputs:
+    orientation: horizontal
+    diameter: 2 m
+    length: 6 m
+    liquid_flow: 300 m**3/h
+  expect_error: out_of_scope
+- id: S-1102-R3
+  title: Drum too low for the instruments
+  kind: reject
+  source: Four levels 300 mm apart need more than 1.2 m.
+  inputs:
+    orientation: horizontal
+    diameter: 1.2 m
+    length: 6 m
+    liquid_flow: 1 m**3/h
+  expect_error: out_of_scope

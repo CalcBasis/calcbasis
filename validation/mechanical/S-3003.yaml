@@ -1,0 +1,133 @@
+calculation: mechanical/S-3003
+cases:
+- id: S-3003-V1
+  title: Oil and water, the oil sets the size
+  kind: hand_calculation
+  source: 'Rise 1.838747 mm/s, fall a quarter of it. 1386.893 mm for the water, 3922.725 mm for the oil: √8 times as much.'
+  inputs:
+    heavy_flow: 10 m**3/h
+    light_flow: 20 m**3/h
+    heavy_density: 1000 kg/m**3
+    light_density: 850 kg/m**3
+    heavy_viscosity: 1 mPa*s
+    light_viscosity: 4 mPa*s
+    droplet_diameter: 150 um
+    heavy_height: 1 m
+    light_height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      rise_velocity:
+        value: 1.83874687
+        unit: mm/s
+        rel_tol: 1.0e-06
+      fall_velocity:
+        value: 0.459686719
+        unit: mm/s
+        rel_tol: 1.0e-06
+      diameter_heavy:
+        value: 1386.89261
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_light:
+        value: 3922.72469
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_diameter:
+        value: 3922.72469
+        unit: mm
+        rel_tol: 1.0e-06
+      light_velocity:
+        value: 0.459686719
+        unit: mm/s
+        rel_tol: 1.0e-06
+      heavy_velocity:
+        value: 0.229843359
+        unit: mm/s
+        rel_tol: 1.0e-06
+      light_time:
+        value: 36.2565765
+        unit: min
+        rel_tol: 1.0e-06
+      heavy_time:
+        value: 72.5131529
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-3003-V2
+  title: Given vessel, half the velocity
+  kind: hand_calculation
+  source: A margin of 2 asks for √2 times the diameter; 2 m have π m².
+  inputs:
+    heavy_flow: 10 m**3/h
+    light_flow: 20 m**3/h
+    heavy_density: 1000 kg/m**3
+    light_density: 850 kg/m**3
+    heavy_viscosity: 1 mPa*s
+    light_viscosity: 4 mPa*s
+    droplet_diameter: 150 um
+    velocity_share: 0.5
+    vessel_diameter: 2 m
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      minimum_diameter:
+        value: 5547.57045
+        unit: mm
+        rel_tol: 1.0e-06
+      heavy_velocity:
+        value: 0.884194128
+        unit: mm/s
+        rel_tol: 1.0e-06
+      light_velocity:
+        value: 1.76838826
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: S-3003-B1
+  title: Same flow, same viscosity
+  kind: boundary
+  source: Both liquids need the same diameter.
+  inputs:
+    heavy_flow: 10 m**3/h
+    light_flow: 10 m**3/h
+    heavy_density: 1000 kg/m**3
+    light_density: 850 kg/m**3
+    heavy_viscosity: 1 mPa*s
+    light_viscosity: 1 mPa*s
+    droplet_diameter: 150 um
+  expect:
+    results:
+      diameter_heavy:
+        value: 1386.89261
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_light:
+        value: 1386.89261
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3003-R1
+  title: Densities swapped
+  kind: reject
+  source: The names of the liquids were mixed up.
+  inputs:
+    heavy_flow: 10 m**3/h
+    light_flow: 20 m**3/h
+    heavy_density: 800 kg/m**3
+    light_density: 850 kg/m**3
+    heavy_viscosity: 1 mPa*s
+    light_viscosity: 4 mPa*s
+    droplet_diameter: 150 um
+  expect_error: out_of_scope
+- id: S-3003-R2
+  title: Same density
+  kind: reject
+  source: Nothing separates.
+  inputs:
+    heavy_flow: 10 m**3/h
+    light_flow: 20 m**3/h
+    heavy_density: 850 kg/m**3
+    light_density: 850 kg/m**3
+    heavy_viscosity: 1 mPa*s
+    light_viscosity: 4 mPa*s
+    droplet_diameter: 150 um
+  expect_error: out_of_scope
