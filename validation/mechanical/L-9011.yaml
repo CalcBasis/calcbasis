@@ -1,0 +1,170 @@
+calculation: mechanical/L-9011
+cases:
+- id: L-9011-V1
+  title: Fan rotor with a known eccentricity
+  kind: hand_calculation
+  source: w = 157.0796 rad/s; 500 x 0.0001 x 24674.01 = 1233.701 N.
+  inputs:
+    machine: rotating
+    speed:
+      value: 1500
+      unit: rpm
+    rotor_mass:
+      value: 500
+      unit: kg
+    eccentricity:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 1.23370055
+        unit: kN
+        rel_tol: 1.0e-06
+      angular_speed:
+        value: 157.079633
+        unit: rad/s
+        rel_tol: 1.0e-06
+      forcing_frequency:
+        value: 25.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-9011-V2
+  title: Balance grade 6.3 with a service factor
+  kind: hand_calculation
+  source: m G w S_f = 500 x 0.0063 x 157.0796 x 2 = 989.6017 N; e = 6.3/157.0796 = 0.04010705 mm.
+  inputs:
+    machine: rotating
+    speed:
+      value: 1500
+      unit: rpm
+    rotor_mass:
+      value: 500
+      unit: kg
+    balance_grade:
+      value: 6.3
+      unit: mm/s
+    service_factor: 2
+  expect:
+    results:
+      dynamic_force:
+        value: 0.989601686
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 0.0401070457
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-9011-V3
+  title: Single-cylinder compressor
+  kind: hand_calculation
+  source: >-
+    w = 62.83185 rad/s; r w2 = 0.1 x 3947.842 = 394.7842 m/s2; F_1 = 50 x = 19.73921 kN; F_2 = 0.2 x = 3.947842;
+    crank 20 kg: 7.895684; total 31.58273 kN.
+  inputs:
+    machine: reciprocating
+    speed:
+      value: 600
+      unit: rpm
+    reciprocating_mass:
+      value: 50
+      unit: kg
+    rotating_mass:
+      value: 20
+      unit: kg
+    crank_radius:
+      value: 100
+      unit: mm
+    rod_length:
+      value: 500
+      unit: mm
+  expect:
+    results:
+      primary_force:
+        value: 19.7392088
+        unit: kN
+        rel_tol: 1.0e-06
+      secondary_force:
+        value: 3.94784176
+        unit: kN
+        rel_tol: 1.0e-06
+      rotating_force:
+        value: 7.89568352
+        unit: kN
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 31.5827341
+        unit: kN
+        rel_tol: 1.0e-06
+      forcing_frequency:
+        value: 10.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-9011-B1
+  title: Crank ratio of one half
+  kind: boundary
+  source: 'r/l = 0.5: F_2 = 0.5 F_1.'
+  inputs:
+    machine: reciprocating
+    speed:
+      value: 600
+      unit: rpm
+    reciprocating_mass:
+      value: 50
+      unit: kg
+    crank_radius:
+      value: 100
+      unit: mm
+    rod_length:
+      value: 200
+      unit: mm
+  expect:
+    results:
+      secondary_force:
+        value: 9.8696044
+        unit: kN
+        rel_tol: 1.0e-06
+      rotating_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      dynamic_force:
+        value: 29.6088132
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9011-R1
+  title: Eccentricity and grade together
+  kind: reject
+  source: Only one of them may be given.
+  inputs:
+    machine: rotating
+    speed:
+      value: 1500
+      unit: rpm
+    rotor_mass:
+      value: 500
+      unit: kg
+    eccentricity:
+      value: 0.1
+      unit: mm
+    balance_grade:
+      value: 6.3
+      unit: mm/s
+  expect_error: conflicting_inputs
+- id: L-9011-R2
+  title: Rod length missing
+  kind: reject
+  source: The crank drive needs its rod length.
+  inputs:
+    machine: reciprocating
+    speed:
+      value: 600
+      unit: rpm
+    reciprocating_mass:
+      value: 50
+      unit: kg
+    crank_radius:
+      value: 100
+      unit: mm
+  expect_error: missing_input

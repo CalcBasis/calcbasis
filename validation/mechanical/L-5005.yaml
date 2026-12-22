@@ -1,0 +1,202 @@
+calculation: mechanical/L-5005
+cases:
+- id: L-5005-V1
+  title: 'Commentary example 1: 8 on 12 shingle roof'
+  kind: published
+  source: >-
+    ASCE 7-02 commentary C7, example 1: C_s = 0.91, p_s = 0.91 x 21 = 19 lb/ft²; 1 - (33.69 - 30)/40 = 0.90775
+  inputs:
+    flat_roof_load:
+      value: 21.0
+      unit: lbf/ft^2
+    slope:
+      value: 33.69
+      unit: deg
+    thermal: heated
+    surface: other
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      slope_factor:
+        value: 0.90775
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 0.912729407
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5005-V2
+  title: 'Commentary example 2: eaves of a vault at 41°'
+  kind: published
+  source: 'ASCE 7-02 commentary C7, example 2: C_s = 0.72 at 41°, p_s = 12 lb/ft²; 1 - 11/40 = 0.725'
+  inputs:
+    flat_roof_load:
+      value: 17.0
+      unit: lbf/ft^2
+    slope:
+      value: 41.0
+      unit: deg
+    thermal: heated
+    surface: other
+    r_value:
+      value: 3.5
+      unit: m^2*K/W
+  expect:
+    warnings:
+    - ice_dams
+    results:
+      slope_factor:
+        value: 0.725
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 0.590124192
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      ice_dam_load:
+        value: 1.62792881
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5005-V3
+  title: Well insulated metal roof
+  kind: hand_calculation
+  source: 'Slippery line of Figure 7-2a: 1 - (20 - 5)/65'
+  inputs:
+    flat_roof_load:
+      value: 1.5
+      unit: kN/m^2
+    slope:
+      value: 20.0
+      unit: deg
+    thermal: heated
+    surface: slippery
+    r_value:
+      value: 6.0
+      unit: m^2*K/W
+  expect:
+    warnings: *id001
+    results:
+      slope_factor:
+        value: 0.769230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 1.15384615
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      break_angle:
+        value: 5.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: L-5005-V4
+  title: Cold metal roof, C_t = 1.2
+  kind: hand_calculation
+  source: 1 - (35 - 15)/55
+  inputs:
+    flat_roof_load:
+      value: 1.2
+      unit: kN/m^2
+    slope:
+      value: 35.0
+      unit: deg
+    thermal: unheated_or_below_freezing
+    surface: slippery
+  expect:
+    warnings: *id001
+    results:
+      slope_factor:
+        value: 0.636363636
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 0.763636364
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5005-V5
+  title: Cold ventilated shingle roof, C_t = 1.1
+  kind: hand_calculation
+  source: 1 - (50 - 37.5)/32.5
+  inputs:
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    slope:
+      value: 50.0
+      unit: deg
+    thermal: just_above_freezing_or_cold_ventilated
+    surface: other
+  expect:
+    warnings: *id001
+    results:
+      slope_factor:
+        value: 0.615384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 0.615384615
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5005-V6
+  title: 'Slope of 70°: no snow'
+  kind: boundary
+  source: All lines of Figure 7-2 end at zero for 70°
+  inputs:
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    slope:
+      value: 70.0
+      unit: deg
+    thermal: heated
+    surface: other
+  expect:
+    warnings: *id001
+    results:
+      slope_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sloped_roof_load:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-5005-V7
+  title: Sawtooth roof
+  kind: hand_calculation
+  source: C_s = 1 for multiple folded plate, sawtooth and barrel vault roofs
+  inputs:
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    slope:
+      value: 45.0
+      unit: deg
+    thermal: heated
+    surface: other
+    roof_form: folded_sawtooth_barrel
+  expect:
+    warnings: *id001
+    results:
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sloped_roof_load:
+        value: 1.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5005-V8
+  title: Slope above 90°
+  kind: reject
+  source: A roof slope cannot exceed 90°
+  inputs:
+    flat_roof_load:
+      value: 1.0
+      unit: kN/m^2
+    slope:
+      value: 95.0
+      unit: deg
+    thermal: heated
+    surface: other
+  expect_error: out_of_scope

@@ -1,0 +1,156 @@
+calculation: mechanical/L-7001
+cases:
+- id: L-7001-V1
+  title: Three layers
+  kind: hand_calculation
+  source: '30/(5/150 + 10/250 + 15/500) = 30/0.1033333 = 290.3226 m/s: type C.'
+  inputs:
+    layers:
+    - thickness:
+        value: 5
+        unit: m
+      shear_wave_velocity:
+        value: 150
+        unit: m/s
+    - thickness:
+        value: 10
+        unit: m
+      shear_wave_velocity:
+        value: 250
+        unit: m/s
+    - thickness:
+        value: 15
+        unit: m
+      shear_wave_velocity:
+        value: 500
+        unit: m/s
+  expect:
+    warnings:
+    - ground_type
+    results:
+      ground_type_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_velocity:
+        value: 290.322581
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-7001-V2
+  title: Soft cover on rock
+  kind: hand_calculation
+  source: '10 m at 200 m/s on rock at 1000 m/s: v = 30/(0.05 + 0.02) = 428.5714 m/s, but type E.'
+  inputs:
+    layers:
+    - thickness:
+        value: 10
+        unit: m
+      shear_wave_velocity:
+        value: 200
+        unit: m/s
+    - thickness:
+        value: 5
+        unit: m
+      shear_wave_velocity:
+        value: 1000
+        unit: m/s
+  expect:
+    results:
+      ground_type_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      average_velocity:
+        value: 428.571429
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-7001-V3
+  title: Blow count only
+  kind: hand_calculation
+  source: 'N = 30 lies between 15 and 50: type C.'
+  inputs:
+    spt_blow_count: 30
+  expect:
+    results:
+      ground_type_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7001-V4
+  title: Undrained strength only
+  kind: hand_calculation
+  source: 'c_u = 60 kPa is below 70: type D.'
+  inputs:
+    undrained_strength:
+      value: 60
+      unit: kPa
+  expect:
+    results:
+      ground_type_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7001-V5
+  title: Liquefiable soil
+  kind: hand_calculation
+  source: S2 whatever the velocity.
+  inputs:
+    average_velocity:
+      value: 250
+      unit: m/s
+    special_soil: liquefiable_or_sensitive
+  expect:
+    warnings:
+    - special_study
+    results:
+      ground_type_index:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7001-B1
+  title: Velocity of 800 m/s
+  kind: boundary
+  source: 'Type A needs more than 800 m/s: type B.'
+  inputs:
+    average_velocity:
+      value: 800
+      unit: m/s
+  expect:
+    results:
+      ground_type_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7001-B2
+  title: Velocity of 180 m/s
+  kind: boundary
+  source: 180 m/s still belongs to type C.
+  inputs:
+    average_velocity:
+      value: 180
+      unit: m/s
+  expect:
+    results:
+      ground_type_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7001-R1
+  title: Profile too short
+  kind: reject
+  source: 20 m of soil without rock below.
+  inputs:
+    layers:
+    - thickness:
+        value: 20
+        unit: m
+      shear_wave_velocity:
+        value: 250
+        unit: m/s
+  expect_error: missing_input
+- id: L-7001-R2
+  title: No data
+  kind: reject
+  source: At least one property is needed.
+  inputs: {}
+  expect_error: missing_input

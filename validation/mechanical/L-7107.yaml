@@ -1,0 +1,156 @@
+calculation: mechanical/L-7107
+cases:
+- id: L-7107-V1
+  title: Multi-storey concrete frame, DCM
+  kind: hand_calculation
+  source: 3.0 x 1.3 = 3.9.
+  inputs:
+    system: concrete_frame_or_frame_dual
+    ductility_class: DCM
+    overstrength_ratio: 1.3
+  expect:
+    no_warnings: true
+    results:
+      behaviour_factor:
+        value: 3.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_value:
+        value: 3.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overstrength_ratio_used:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-V2
+  title: Irregular concrete frame, DCH
+  kind: hand_calculation
+  source: Ratio (1 + 1.3)/2 = 1.15; 4.5 x 1.15 = 5.175; x 0.8 = 4.14.
+  inputs:
+    system: concrete_frame_or_frame_dual
+    ductility_class: DCH
+    overstrength_ratio: 1.3
+    regular_in_plan: 'no'
+    regular_in_elevation: 'no'
+  expect:
+    results:
+      behaviour_factor:
+        value: 4.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_value:
+        value: 5.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      overstrength_ratio_used:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-V3
+  title: Uncoupled squat walls, DCM
+  kind: hand_calculation
+  source: k_w = (1 + 1.4)/3 = 0.8; 3.0 x 0.8 = 2.4.
+  inputs:
+    system: concrete_uncoupled_wall
+    ductility_class: DCM
+    overstrength_ratio: 1.1
+    wall_aspect_ratio: 1.4
+  expect:
+    results:
+      behaviour_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-V4
+  title: Steel moment frame, DCH
+  kind: hand_calculation
+  source: 5 x 1.3 = 6.5.
+  inputs:
+    system: steel_moment_frame
+    ductility_class: DCH
+    overstrength_ratio: 1.3
+  expect:
+    no_warnings: true
+    results:
+      behaviour_factor:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-V5
+  title: Steel V bracing not regular in elevation
+  kind: hand_calculation
+  source: 2.5 x 0.8 = 2.0.
+  inputs:
+    system: steel_v_bracing
+    ductility_class: DCH
+    regular_in_elevation: 'no'
+  expect:
+    results:
+      behaviour_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_value:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-B1
+  title: Lower limit of 1.5
+  kind: boundary
+  source: 'Torsionally flexible, DCM: 2.0 x 0.8 x 0.5 = 0.8, so 1.5.'
+  inputs:
+    system: concrete_torsionally_flexible
+    ductility_class: DCM
+    regular_in_elevation: 'no'
+    wall_aspect_ratio: 0.4
+  expect:
+    results:
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-B2
+  title: Low ductility
+  kind: boundary
+  source: 'DCL: 1.5.'
+  inputs:
+    system: concrete_frame_or_frame_dual
+    ductility_class: DCL
+  expect:
+    warnings:
+    - low_ductility
+    results:
+      behaviour_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7107-R1
+  title: Ratio above 1.5
+  kind: reject
+  source: Concrete allows at most 1.5.
+  inputs:
+    system: concrete_frame_or_frame_dual
+    ductility_class: DCH
+    overstrength_ratio: 1.55
+  expect_error: out_of_scope
+- id: L-7107-R2
+  title: Aspect ratio missing
+  kind: reject
+  source: Walls need their aspect ratio.
+  inputs:
+    system: concrete_uncoupled_wall
+    ductility_class: DCH
+  expect_error: missing_input

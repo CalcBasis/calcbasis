@@ -1,0 +1,106 @@
+calculation: mechanical/L-2012
+cases:
+- id: L-2012-V1
+  title: Hangar, 500 000 ft³ with 200 ft² of openings
+  kind: hand_calculation
+  source: 0.5 (1 + 1/sqrt(1 + 500000/4560000))
+  inputs:
+    enclosure: partially_enclosed
+    volume:
+      value: 500000.0
+      unit: ft^3
+    openings:
+      value: 200.0
+      unit: ft^2
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      reduction_factor:
+        value: 0.974654024
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_coefficient:
+        value: 0.536059713
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_pressure:
+        value: 0.536059713
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      internal_suction:
+        value: -0.536059713
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-2012-V2
+  title: Enclosed office
+  kind: hand_calculation
+  source: 0.18 x 0.9
+  inputs:
+    enclosure: enclosed
+    velocity_pressure:
+      value: 0.9
+      unit: kN/m^2
+  expect:
+    warnings: *id001
+    results:
+      internal_coefficient:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_pressure:
+        value: 0.162
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-2012-V3
+  title: Open building
+  kind: hand_calculation
+  source: No internal pressure
+  inputs:
+    enclosure: open
+    velocity_pressure:
+      value: 0.9
+      unit: kN/m^2
+  expect:
+    warnings: *id001
+    results:
+      internal_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      internal_pressure:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-2012-V4
+  title: Very large volume with a tiny opening
+  kind: boundary
+  source: R_i tends to 0.5
+  inputs:
+    enclosure: partially_enclosed
+    volume:
+      value: 1000000000000.0
+      unit: ft^3
+    openings:
+      value: 1.0
+      unit: ft^2
+  expect:
+    warnings: *id001
+    results:
+      reduction_factor:
+        value: 0.500075498
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2012-V5
+  title: Volume without openings
+  kind: reject
+  source: Eq. 6-16 needs both
+  inputs:
+    enclosure: partially_enclosed
+    volume:
+      value: 1000.0
+      unit: m^3
+  expect_error: missing_input

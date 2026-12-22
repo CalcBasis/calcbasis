@@ -1,0 +1,253 @@
+calculation: mechanical/L-2404
+cases:
+- id: L-2404-V1
+  title: 180 m tower, top floor
+  kind: hand_calculation
+  source: Eq. C6-10 to C6-12 worked in SI from the values of Eq. 6-5 to 6-14
+  inputs:
+    exposure: B
+    height:
+      value: 180.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    depth:
+      value: 30.0
+      unit: m
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.01
+    wind_speed:
+      value: 30.0
+      unit: m/s
+    mass_per_height:
+      value: 170000.0
+      unit: kg/m
+    mode_exponent: 1.0
+    level:
+      value: 180.0
+      unit: m
+    duration:
+      value: 3600.0
+      unit: s
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      peak_acceleration:
+        value: 0.109765078
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      rms_acceleration:
+        value: 0.0289883084
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      maximum_displacement:
+        value: 161.775303
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_acceleration_g:
+        value: 11.192923
+        unit: '1'
+        rel_tol: 1.0e-06
+      modal_mass:
+        value: 10200.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: L-2404-V2
+  title: The same tower at half height
+  kind: hand_calculation
+  source: >-
+    Eq. C6-10 to C6-12 worked in SI from the values of Eq. 6-5 to 6-14; straight mode: half the top values
+  inputs:
+    exposure: B
+    height:
+      value: 180.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    depth:
+      value: 30.0
+      unit: m
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.01
+    wind_speed:
+      value: 30.0
+      unit: m/s
+    mass_per_height:
+      value: 170000.0
+      unit: kg/m
+    mode_exponent: 1.0
+    level:
+      value: 90.0
+      unit: m
+    duration:
+      value: 3600.0
+      unit: s
+  expect:
+    warnings: *id001
+    results:
+      peak_acceleration:
+        value: 0.0548825391
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      rms_acceleration:
+        value: 0.0144941542
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      maximum_displacement:
+        value: 80.8876514
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_acceleration_g:
+        value: 5.59646149
+        unit: '1'
+        rel_tol: 1.0e-06
+      modal_mass:
+        value: 10200.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: L-2404-V3
+  title: Wide building, curved mode, 10 minutes
+  kind: hand_calculation
+  source: Eq. C6-10 to C6-12 worked in SI from the values of Eq. 6-5 to 6-14
+  inputs:
+    exposure: C
+    height:
+      value: 120.0
+      unit: m
+    width:
+      value: 60.0
+      unit: m
+    depth:
+      value: 30.0
+      unit: m
+    natural_frequency:
+      value: 0.3
+      unit: Hz
+    damping_ratio: 0.02
+    wind_speed:
+      value: 35.0
+      unit: m/s
+    mass_per_height:
+      value: 400000.0
+      unit: kg/m
+    mode_exponent: 1.5
+    level:
+      value: 120.0
+      unit: m
+    duration:
+      value: 600.0
+      unit: s
+  expect:
+    warnings: *id001
+    results:
+      peak_acceleration:
+        value: 0.0559400846
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      rms_acceleration:
+        value: 0.0164444548
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      maximum_displacement:
+        value: 89.3556036
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_acceleration_g:
+        value: 5.70430112
+        unit: '1'
+        rel_tol: 1.0e-06
+      modal_mass:
+        value: 12000.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: L-2404-V4
+  title: At the ground
+  kind: boundary
+  source: The mode shape is zero at the base
+  inputs:
+    exposure: B
+    height:
+      value: 180.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    depth:
+      value: 30.0
+      unit: m
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.01
+    wind_speed:
+      value: 30.0
+      unit: m/s
+    mass_per_height:
+      value: 170000.0
+      unit: kg/m
+    mode_exponent: 1.0
+    level:
+      value: 0.0
+      unit: m
+    duration:
+      value: 3600.0
+      unit: s
+  expect:
+    warnings: *id001
+    results:
+      peak_acceleration:
+        value: 0.0
+        unit: m/s^2
+        abs_tol: 1.0e-09
+      rms_acceleration:
+        value: 0.0
+        unit: m/s^2
+        abs_tol: 1.0e-09
+      maximum_displacement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      peak_acceleration_g:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      modal_mass:
+        value: 10200.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: L-2404-V5
+  title: Level above the roof
+  kind: reject
+  source: The level lies within the building
+  inputs:
+    exposure: B
+    height:
+      value: 180.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    depth:
+      value: 30.0
+      unit: m
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.01
+    wind_speed:
+      value: 30.0
+      unit: m/s
+    mass_per_height:
+      value: 170000.0
+      unit: kg/m
+    level:
+      value: 200.0
+      unit: m
+  expect_error: invalid_value

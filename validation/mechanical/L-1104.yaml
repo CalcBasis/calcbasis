@@ -1,0 +1,179 @@
+calculation: mechanical/L-1104
+cases:
+- id: L-1104-V1
+  title: Horizontal drum
+  kind: hand_calculation
+  source: >-
+    Contents 20 x 0.6 x 800 = 9600 kg; operating 5000 + 500 + 9600 = 15100 kg = 148.0804 kN; test 25500 kg = 250.0696
+    kN; empty 5500 kg.
+  inputs:
+    equipment:
+    - empty_mass:
+        value: 5000
+        unit: kg
+      insulation_mass:
+        value: 500
+        unit: kg
+      volume:
+        value: 20
+        unit: m^3
+      fill_fraction: 0.6
+      operating_density:
+        value: 800
+        unit: kg/m^3
+  expect:
+    no_warnings: true
+    results:
+      operating_weight:
+        value: 148.080415
+        unit: kN
+        rel_tol: 1.0e-06
+      test_weight:
+        value: 250.069575
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_weight:
+        value: 53.936575
+        unit: kN
+        rel_tol: 1.0e-06
+      erection_weight:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      operating_contents:
+        value: 9600.0
+        unit: kg
+        rel_tol: 1.0e-06
+      test_contents:
+        value: 20000.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: L-1104-V2
+  title: Two vessels, insulation after the test
+  kind: hand_calculation
+  source: >-
+    Empty 3000 + 2000, insulation 300 + 200, contents 5 x 900 + 4 x 0.5 x 1000 = 6500: operating 12000 kg; test
+    5000 + 9000 = 14000 kg.
+  inputs:
+    equipment:
+    - empty_mass:
+        value: 3000
+        unit: kg
+      insulation_mass:
+        value: 300
+        unit: kg
+      volume:
+        value: 5
+        unit: m^3
+      fill_fraction: 1
+      operating_density:
+        value: 900
+        unit: kg/m^3
+    - empty_mass:
+        value: 2000
+        unit: kg
+      insulation_mass:
+        value: 200
+        unit: kg
+      volume:
+        value: 4
+        unit: m^3
+      fill_fraction: 0.5
+      operating_density:
+        value: 1000
+        unit: kg/m^3
+    insulation_share_in_test: 0
+  expect:
+    results:
+      operating_weight:
+        value: 117.6798
+        unit: kN
+        rel_tol: 1.0e-06
+      test_weight:
+        value: 137.2931
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1104-V3
+  title: Heavy contents
+  kind: hand_calculation
+  source: '10 m3 of 1840 kg/m3: 2000 + 18400 = 20400 kg against 12000 kg in the test.'
+  inputs:
+    equipment:
+    - empty_mass:
+        value: 2000
+        unit: kg
+      insulation_mass:
+        value: 0
+        unit: kg
+      volume:
+        value: 10
+        unit: m^3
+      fill_fraction: 1
+      operating_density:
+        value: 1840
+        unit: kg/m^3
+  expect:
+    warnings:
+    - operating_governs
+    results:
+      operating_weight:
+        value: 200.05566
+        unit: kN
+        rel_tol: 1.0e-06
+      test_weight:
+        value: 117.6798
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1104-B1
+  title: Empty in operation
+  kind: boundary
+  source: 'Fill 0: operating equals empty weight, 1100 kg.'
+  inputs:
+    equipment:
+    - empty_mass:
+        value: 1000
+        unit: kg
+      insulation_mass:
+        value: 100
+        unit: kg
+      volume:
+        value: 2
+        unit: m^3
+      fill_fraction: 0
+      operating_density:
+        value: 1000
+        unit: kg/m^3
+  expect:
+    results:
+      operating_weight:
+        value: 10.787315
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_weight:
+        value: 10.787315
+        unit: kN
+        rel_tol: 1.0e-06
+      operating_contents:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+- id: L-1104-R1
+  title: Fill above 1
+  kind: reject
+  source: A vessel cannot be more than full.
+  inputs:
+    equipment:
+    - empty_mass:
+        value: 1000
+        unit: kg
+      insulation_mass:
+        value: 100
+        unit: kg
+      volume:
+        value: 2
+        unit: m^3
+      fill_fraction: 1.2
+      operating_density:
+        value: 1000
+        unit: kg/m^3
+  expect_error: out_of_scope

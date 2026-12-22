@@ -1,0 +1,225 @@
+calculation: mechanical/L-2009
+cases:
+- id: L-2009-V1
+  title: 600 ft tower of the commentary in exposure B
+  kind: hand_calculation
+  source: >-
+    Eq. 6-8 to 6-14 worked step by step in ft and mi/h; the commentary example itself uses exposure A of ASCE 7-98,
+    see the unit tests
+  inputs:
+    exposure: B
+    height:
+      value: 600.0
+      unit: ft
+    width:
+      value: 100.0
+      unit: ft
+    depth:
+      value: 100.0
+      unit: ft
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.01
+    wind_speed:
+      value: 90.0
+      unit: mph
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      gust_factor:
+        value: 1.06144789
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_response:
+        value: 0.901520201
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.784571439
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_peak_factor:
+        value: 3.78652926
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 32.9039887
+        unit: m/s
+        rel_tol: 1.0e-06
+      rigid_gust_factor:
+        value: 0.817798359
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2009-V2
+  title: Wide 400 ft building in exposure C
+  kind: hand_calculation
+  source: Eq. 6-8 to 6-14 worked step by step in ft and mi/h
+  inputs:
+    exposure: C
+    height:
+      value: 400.0
+      unit: ft
+    width:
+      value: 200.0
+      unit: ft
+    depth:
+      value: 100.0
+      unit: ft
+    natural_frequency:
+      value: 0.3
+      unit: Hz
+    damping_ratio: 0.02
+    wind_speed:
+      value: 110.0
+      unit: mph
+  expect:
+    warnings: *id001
+    results:
+      gust_factor:
+        value: 0.930225154
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_response:
+        value: 0.538555222
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.803124751
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_peak_factor:
+        value: 3.89194878
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 43.3731777
+        unit: m/s
+        rel_tol: 1.0e-06
+      rigid_gust_factor:
+        value: 0.842376452
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2009-V3
+  title: Slender 300 ft tower on the coast
+  kind: hand_calculation
+  source: Eq. 6-8 to 6-14 worked step by step in ft and mi/h
+  inputs:
+    exposure: D
+    height:
+      value: 300.0
+      unit: ft
+    width:
+      value: 50.0
+      unit: ft
+    depth:
+      value: 50.0
+      unit: ft
+    natural_frequency:
+      value: 0.35
+      unit: Hz
+    damping_ratio: 0.015
+    wind_speed:
+      value: 100.0
+      unit: mph
+  expect:
+    warnings: *id001
+    results:
+      gust_factor:
+        value: 1.04143102
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_response:
+        value: 0.869253599
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.853359842
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_peak_factor:
+        value: 3.9312914
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 43.1815706
+        unit: m/s
+        rel_tol: 1.0e-06
+      rigid_gust_factor:
+        value: 0.871392667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2009-V4
+  title: Frequency of exactly 1 Hz
+  kind: boundary
+  source: Eq. 6-8 to 6-14 worked step by step in ft and mi/h; 1 Hz counts as rigid
+  inputs:
+    exposure: B
+    height:
+      value: 150.0
+      unit: ft
+    width:
+      value: 60.0
+      unit: ft
+    depth:
+      value: 60.0
+      unit: ft
+    natural_frequency:
+      value: 1.0
+      unit: Hz
+    damping_ratio: 0.02
+    wind_speed:
+      value: 90.0
+      unit: mph
+  expect:
+    warnings:
+    - rigid
+    results:
+      gust_factor:
+        value: 0.856965585
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_response:
+        value: 0.180027979
+        unit: '1'
+        rel_tol: 1.0e-06
+      background_response:
+        value: 0.847770234
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonant_peak_factor:
+        value: 4.18947572
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 23.2666336
+        unit: m/s
+        rel_tol: 1.0e-06
+      rigid_gust_factor:
+        value: 0.841266107
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2009-V5
+  title: No damping
+  kind: reject
+  source: The resonant response needs damping
+  inputs:
+    exposure: B
+    height:
+      value: 600.0
+      unit: ft
+    width:
+      value: 100.0
+      unit: ft
+    depth:
+      value: 100.0
+      unit: ft
+    natural_frequency:
+      value: 0.2
+      unit: Hz
+    damping_ratio: 0.0
+    wind_speed:
+      value: 90.0
+      unit: mph
+  expect_error: out_of_scope
