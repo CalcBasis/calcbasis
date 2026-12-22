@@ -1,0 +1,160 @@
+calculation: mechanical/L-7111
+cases:
+- id: L-7111-V1
+  title: Brittle partitions
+  kind: hand_calculation
+  source: d_r = 3.9 x 6 = 23.4; 0.5 x 23.4 = 11.7 mm; limit 0.005 x 3000 = 15; 0.78.
+  inputs:
+    elastic_drift:
+      value: 6
+      unit: mm
+    displacement_behaviour_factor: 3.9
+    storey_height:
+      value: 3
+      unit: m
+    nonstructural_elements: brittle
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_drift:
+        value: 11.7
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_drift:
+        value: 23.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-7111-V2
+  title: Ductile partitions, hospital
+  kind: hand_calculation
+  source: 0.4 x 4 x 10 = 16 mm; limit 0.0075 x 4000 = 30; 0.53333.
+  inputs:
+    elastic_drift:
+      value: 10
+      unit: mm
+    displacement_behaviour_factor: 4
+    storey_height:
+      value: 4
+      unit: m
+    nonstructural_elements: ductile
+    importance_class: IV
+  expect:
+    results:
+      utilization:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_drift:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      reduction_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7111-V3
+  title: Separated partitions
+  kind: hand_calculation
+  source: 0.5 x 3 x 10 = 15; limit 0.010 x 3000 = 30; 0.5.
+  inputs:
+    elastic_drift:
+      value: 10
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+    nonstructural_elements: separated_or_none
+  expect:
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7111-V4
+  title: Too flexible
+  kind: hand_calculation
+  source: 0.5 x 4 x 10 = 20 > 15 mm; 1.33333.
+  inputs:
+    elastic_drift:
+      value: 10
+      unit: mm
+    displacement_behaviour_factor: 4
+    storey_height:
+      value: 3
+      unit: m
+    nonstructural_elements: brittle
+  expect:
+    warnings:
+    - drift_exceeds_limit
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7111-V5
+  title: Own reduction factor
+  kind: hand_calculation
+  source: 0.45 x 20 = 9; 9/15 = 0.6.
+  inputs:
+    elastic_drift:
+      value: 5
+      unit: mm
+    displacement_behaviour_factor: 4
+    storey_height:
+      value: 3
+      unit: m
+    nonstructural_elements: brittle
+    reduction_factor: 0.45
+  expect:
+    results:
+      utilization:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_used:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7111-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 0.5 x 3 x 10 = 15 = 0.005 x 3000.
+  inputs:
+    elastic_drift:
+      value: 10
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+    nonstructural_elements: brittle
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7111-R1
+  title: Zero storey height
+  kind: reject
+  source: The height must be positive.
+  inputs:
+    elastic_drift:
+      value: 10
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 0
+      unit: m
+    nonstructural_elements: brittle
+  expect_error: out_of_scope

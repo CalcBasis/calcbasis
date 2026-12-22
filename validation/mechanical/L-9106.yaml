@@ -1,0 +1,216 @@
+calculation: mechanical/L-9106
+cases:
+- id: L-9106-V1
+  title: Lorry of Table C.2 on a motorway
+  kind: published
+  source: >-
+    Table C.2: 30 000 kg at 90 km/h = 25 m/s with k = 300 kN/m gives F_0 = 2400 kN (rounded): 25 sqrt(300000 x 30000)
+    = 2371.708 kN; E = 9375 kJ; sqrt(0.1) = 0.316228 s.
+  inputs:
+    mass:
+      value: 30000
+      unit: kg
+    speed:
+      value: 25
+      unit: m/s
+    stiffness:
+      value: 300
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 2371.70825
+        unit: kN
+        rel_tol: 1.0e-06
+      design_force:
+        value: 3320.39154
+        unit: kN
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 9375.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      pulse_duration:
+        value: 0.316227766
+        unit: s
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 25.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-9106-V2
+  title: Braking before the impact
+  kind: hand_calculation
+  source: >-
+    d_b = 20^2/(2 x 4) sin 30 = 25 m; d = 16 m: v_r = 20 sqrt(1 - 0.64) = 12 m/s; 12 sqrt(400000 x 10000)/1000 =
+    758.9466 kN; E = 720 kJ.
+  inputs:
+    mass:
+      value: 10000
+      unit: kg
+    speed:
+      value: 20
+      unit: m/s
+    stiffness:
+      value: 400
+      unit: kN/m
+    distance:
+      value: 16
+      unit: m
+    angle:
+      value: 30
+      unit: deg
+    amplification: 1
+  expect:
+    no_warnings: true
+    results:
+      braking_distance:
+        value: 25.0
+        unit: m
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 12.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 758.946638
+        unit: kN
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 720.0
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: L-9106-V3
+  title: Soft impact on a yielding barrier
+  kind: hand_calculation
+  source: E = 0.5 x 1500 x 10^2 = 75 kJ; 75/250 = 300 mm; 300/400 = 0.75.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    speed:
+      value: 10
+      unit: m/s
+    stiffness:
+      value: 300
+      unit: kN/m
+    plastic_resistance:
+      value: 250
+      unit: kN
+    deformation_capacity:
+      value: 400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_deformation:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 75.0
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: L-9106-V4
+  title: Downhill slope, not enough deformation
+  kind: hand_calculation
+  source: >-
+    d_b = 1.6 x 25 = 40 m; d = 30 m: v_r = 20 sqrt(0.25) = 10 m/s; E = 500 kJ; 500/1000 = 500 mm against 400 mm.
+  inputs:
+    mass:
+      value: 10000
+      unit: kg
+    speed:
+      value: 20
+      unit: m/s
+    stiffness:
+      value: 400
+      unit: kN/m
+    distance:
+      value: 30
+      unit: m
+    angle:
+      value: 30
+      unit: deg
+    slope_factor: 1.6
+    plastic_resistance:
+      value: 1000
+      unit: kN
+    deformation_capacity:
+      value: 400
+      unit: mm
+  expect:
+    warnings:
+    - energy_not_absorbed
+    results:
+      braking_distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      impact_speed:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      required_deformation:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9106-B1
+  title: Vehicle stops in time
+  kind: boundary
+  source: 'd = d_b = 25 m: no force.'
+  inputs:
+    mass:
+      value: 10000
+      unit: kg
+    speed:
+      value: 20
+      unit: m/s
+    stiffness:
+      value: 400
+      unit: kN/m
+    distance:
+      value: 25
+      unit: m
+    angle:
+      value: 30
+      unit: deg
+  expect:
+    warnings:
+    - vehicle_stops
+    results:
+      dynamic_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      impact_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: L-9106-R1
+  title: Capacity without resistance
+  kind: reject
+  source: The energy check needs the resistance.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    speed:
+      value: 10
+      unit: m/s
+    stiffness:
+      value: 300
+      unit: kN/m
+    deformation_capacity:
+      value: 400
+      unit: mm
+  expect_error: missing_input

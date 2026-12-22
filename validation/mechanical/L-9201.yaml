@@ -1,0 +1,118 @@
+calculation: mechanical/L-9201
+cases:
+- id: L-9201-V1
+  title: Slab of 200 mm
+  kind: hand_calculation
+  source: 26 x 0.2 = 5.2; 10 % = 0.52, so 0.75; total 5.2 + 0.5 + 0.75 = 6.45 kN/m2 inside and outside.
+  inputs:
+    slab_thickness:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      total_inside:
+        value: 6.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_outside:
+        value: 6.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      working_area_load:
+        value: 0.75
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      fresh_concrete_load:
+        value: 5.2
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      outside_area_load:
+        value: 0.75
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      working_area_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9201-V2
+  title: Slab of 400 mm
+  kind: hand_calculation
+  source: 26 x 0.4 = 10.4; 10 % = 1.04; inside 10.4 + 0.8 + 1.04 = 12.24; outside 11.95.
+  inputs:
+    slab_thickness:
+      value: 400
+      unit: mm
+    formwork_load:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    results:
+      total_inside:
+        value: 12.24
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_outside:
+        value: 11.95
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      working_area_load:
+        value: 1.04
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9201-V3
+  title: Composite deck with a short span
+  kind: hand_calculation
+  source: '25 x 0.12 = 3.0; 0.75; deck 0.1: 3.85 kN/m2; the area is 2.5 m long.'
+  inputs:
+    slab_thickness:
+      value: 120
+      unit: mm
+    fresh_density:
+      value: 25
+      unit: kN/m^3
+    formwork_load:
+      value: 0.1
+      unit: kN/m^2
+    span:
+      value: 2.5
+      unit: m
+  expect:
+    warnings:
+    - light_formwork
+    results:
+      total_inside:
+        value: 3.85
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      working_area_length:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9201-B1
+  title: Thick slab
+  kind: boundary
+  source: 26 x 0.8 = 20.8; 10 % = 2.08, limited to 1.5.
+  inputs:
+    slab_thickness:
+      value: 800
+      unit: mm
+  expect:
+    results:
+      working_area_load:
+        value: 1.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_inside:
+        value: 22.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9201-R1
+  title: No thickness
+  kind: reject
+  source: The thickness must be positive.
+  inputs:
+    slab_thickness:
+      value: 0
+      unit: mm
+  expect_error: out_of_scope

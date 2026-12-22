@@ -1,0 +1,205 @@
+calculation: mechanical/L-7110
+cases:
+- id: L-7110-V1
+  title: Stiff storey
+  kind: hand_calculation
+  source: d_r = 3 x 4 = 12 mm; theta = 10000 x 12/(800 x 3000) = 0.05.
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 4
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sensitivity:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_drift:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-V2
+  title: Amplification needed
+  kind: hand_calculation
+  source: d_r = 36; theta = 0.15; 1/(1 - 0.15) = 1.176471.
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 12
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      sensitivity:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.17647059
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-V3
+  title: Second-order analysis needed
+  kind: hand_calculation
+  source: d_r = 60; theta = 0.25.
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 20
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    warnings:
+    - second_order_analysis_needed
+    results:
+      sensitivity:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-V4
+  title: Not allowed
+  kind: hand_calculation
+  source: d_r = 96; theta = 0.4.
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 32
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    warnings:
+    - sensitivity_too_high
+    results:
+      sensitivity:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-B1
+  title: Exactly 0.1
+  kind: boundary
+  source: 'd_r = 24; theta = 0.1: no amplification.'
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 8
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sensitivity:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-B2
+  title: Exactly 0.2
+  kind: boundary
+  source: 'd_r = 48; theta = 0.2: factor 1.25.'
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 800
+      unit: kN
+    elastic_drift:
+      value: 16
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    results:
+      sensitivity:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7110-R1
+  title: No storey shear
+  kind: reject
+  source: The storey shear must be positive.
+  inputs:
+    gravity_load:
+      value: 10000
+      unit: kN
+    storey_shear:
+      value: 0
+      unit: kN
+    elastic_drift:
+      value: 8
+      unit: mm
+    displacement_behaviour_factor: 3
+    storey_height:
+      value: 3
+      unit: m
+  expect_error: out_of_scope
