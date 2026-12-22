@@ -1,0 +1,114 @@
+calculation: mechanical/M-2105
+cases:
+- id: M-2105-V1
+  title: 'One disk: same result as mechanical/M-2104'
+  kind: hand_calculation
+  source: '20 kg with δ = 0.08081692 mm: ω = √(g/δ) = 348.34468 rad/s = 3326.4467 rpm, the value of M-2104-V1.'
+  inputs:
+    masses:
+    - mass:
+        value: 20
+        unit: kg
+      deflection:
+        value: 0.0808169228568
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 3326.44667
+        unit: rpm
+        rel_tol: 1.0e-06
+      equivalent_deflection:
+        value: 0.0808169229
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2105-V2
+  title: Two disks on a 50 mm shaft
+  kind: hand_calculation
+  source: '30 kg at 300 mm and 40 kg at 700 mm of a 1000 mm span. Deflections from the influence numbers of the
+    hinged beam: 0.144772 and 0.148496 mm. ω = √(9806.65 x 10.283016/1.510815) = 258.3538 rad/s. The exact two-mass
+    frequency, from the 2 x 2 matrix, is 258.3519 rad/s, just below.'
+  inputs:
+    masses:
+    - mass:
+        value: 30
+        unit: kg
+      deflection:
+        value: 0.144772202929
+        unit: mm
+    - mass:
+        value: 40
+        unit: kg
+      deflection:
+        value: 0.148496246734
+        unit: mm
+    operating_speed:
+      value: 1000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 2467.09749
+        unit: rpm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 41.1182915
+        unit: Hz
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.40533461
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_deflection:
+        value: 0.146923348
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2105-B1
+  title: A mass that does not deflect
+  kind: boundary
+  source: 'A body right at the bearing has δ = 0 and drops out: ω = √(9806.65/0.1) = 313.15571 rad/s.'
+  inputs:
+    masses:
+    - mass:
+        value: 20
+        unit: kg
+      deflection:
+        value: 0.1
+        unit: mm
+    - mass:
+        value: 50
+        unit: kg
+      deflection:
+        value: 0
+        unit: mm
+  expect:
+    results:
+      critical_speed:
+        value: 2990.41677
+        unit: rpm
+        rel_tol: 1.0e-06
+      equivalent_deflection:
+        value: 0.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2105-R1
+  title: No deflection at all
+  kind: reject
+  source: Without any deflection there is no frequency.
+  inputs:
+    masses:
+    - mass:
+        value: 20
+        unit: kg
+      deflection:
+        value: 0
+        unit: mm
+    - mass:
+        value: 50
+        unit: kg
+      deflection:
+        value: 0
+        unit: mm
+  expect_error: invalid_value

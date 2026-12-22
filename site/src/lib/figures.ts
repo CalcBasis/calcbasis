@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -1229,6 +1229,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Smax: 'S_max,t', Smin: 'S_min,t' },
     caption: 'Each part grows in proportion to its diameter, its expansion coefficient and its own temperature rise. A hole that grows more than the shaft moves the two zones apart; a shaft that grows more moves them together.',
   },
+  'mechanical/M-1306': {
+    figure: 'sn-curve', title: 'Straight S-N line of a machine part',
+    labels: { stress: 'σ_eq', limit: 'σ_f' },
+    caption: 'Stress amplitude against cycles on logarithmic axes. Below the limit σ_f the line goes on or stops, depending on the choice made. The amplitude σ_eq, held constant, would do the same damage as the whole spectrum.',
+  },
   'mechanical/M-2001': {
     figure: 'shaft-loads', title: 'Torque and speed of a shaft',
     labels: { T: 'T', n: 'n' },
@@ -1244,10 +1249,45 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { T: 'T', M: 'M', F: 'F', d: 'd', di: 'd_i' },
     caption: 'The bending moment M and the axial force F give a normal stress, the torque T a shear stress. All are largest at the surface, where they are combined into one equivalent stress.',
   },
+  'mechanical/M-2007': {
+    figure: 'shaft-loads', title: 'Rotating shaft in bending and torsion',
+    labels: { T: 'T_m', M: 'M_a', d: 'd', di: 'd_i' },
+    caption: 'The bending moment M_a stays fixed in space while the shaft turns, so each point of the surface goes from tension to compression once per revolution. The torque T_m is steady.',
+  },
+  'mechanical/M-2103': {
+    figure: 'shaft-loads', title: 'Shaft in torsion',
+    labels: { T: 'T', th: 'θ' },
+    caption: 'The torque T twists the ends of the shaft by the angle θ. In a stepped shaft the twists of the steps add up, and the thinnest step gives most of it.',
+  },
+  'mechanical/M-2104': {
+    figure: 'rotor-shaft', title: 'Rotor with one disk',
+    labels: { m: 'm', L: 'L', a: 'a', delta: 'δ', d: 'd', n: 'n_c' },
+    caption: 'A disk of mass m between two bearings. Its weight bends the shaft by δ. At the critical speed n_c the smallest unbalance makes the shaft whirl. For an overhung disk, a is measured from the outer bearing; for a cantilever, from the clamped end.',
+  },
+  'mechanical/M-2105': {
+    figure: 'rotor-shaft', title: 'Shaft with bodies on it',
+    labels: { delta: 'δ_e', n: 'n_c' },
+    caption: 'The weights bend the shaft; the more it gives way, the lower its critical speed n_c. δ_e is the deflection of a single mass with the same critical speed. Only one of the bodies is drawn.',
+  },
+  'mechanical/M-2107': {
+    figure: 'rotor-shaft', title: 'Shaft without disks',
+    labels: { L: 'L', d: 'd', n: 'n_1' },
+    caption: 'A shaft whirls under its own mass too. Its critical speeds fall with the square of the length L between the supports.',
+  },
+  'mechanical/M-2109': {
+    figure: 'torsional-chain', title: 'Rotors joined by elastic shafts',
+    labels: { J1: 'J_1', J2: 'J_2', J3: 'J_3', k1: 'k_1', k2: 'k_2' },
+    caption: 'The rotors swing against each other while the shafts between them twist. Leave out J_3 and k_2 for a system of two rotors.',
+  },
   'mechanical/M-2205': {
     figure: 'keyed-joint', title: 'Parallel key between shaft and hub',
     labels: { T: 'T', d: 'd', b: 'b', h: 'h', l: 'l', p: 'p' },
     caption: 'The torque T presses the flanks of the key against the keyways of shaft and hub (pressure p) and shears the key across its width b. Rounded ends do not bear: they shorten the length l that counts.',
+  },
+  'mechanical/M-3005': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under radial load',
+    labels: { P: 'P' },
+    caption: 'P is the radial load that would wear the bearing out as fast as the real radial and axial loads together. A small axial load, up to e times the radial load, does no harm in a single-row bearing.',
   },
   'mechanical/M-3101': {
     figure: 'rolling-bearing', title: 'Rolling bearing under load',

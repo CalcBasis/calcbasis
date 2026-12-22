@@ -1,0 +1,163 @@
+calculation: mechanical/M-2107
+cases:
+- id: M-2107-V1
+  title: Solid shaft between hinged bearings
+  kind: hand_calculation
+  source: '√(E·I/μ) = √(E/ρ)·d/4: √(206 x 10⁹/7850) x 0.0125 = 64.03373 m²/s. ω_1 = π² x that/1² = 631.9876 rad/s
+    = 6035.037 rpm; the second and third are 4 and 9 times as high. L_max for 3000 rpm: 1000·√(n_1/3000) = 1418.337
+    mm.'
+  inputs:
+    supports: hinged_hinged
+    length:
+      value: 1000
+      unit: mm
+    outer_diameter:
+      value: 50
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    operating_speed:
+      value: 3000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 6035.03679
+        unit: rpm
+        rel_tol: 1.0e-06
+      second_critical_speed:
+        value: 24140.1472
+        unit: rpm
+        rel_tol: 1.0e-06
+      third_critical_speed:
+        value: 54315.3311
+        unit: rpm
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 1418.33668
+        unit: mm
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 15.413439
+        unit: kg/m
+        rel_tol: 1.0e-06
+- id: M-2107-X1
+  title: Tube clamped at both ends against a finite element model
+  kind: cross_check
+  source: 70 x 64 mm tube, 1500 mm. Forty beam elements with consistent mass give ω = 1207.844, 3329.471 and 6527.114
+    rad/s.
+  inputs:
+    supports: clamped_clamped
+    length:
+      value: 1500
+      unit: mm
+    outer_diameter:
+      value: 70
+      unit: mm
+    inner_diameter:
+      value: 64
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 11534.0598
+        unit: rpm
+        rel_tol: 1.0e-05
+      second_critical_speed:
+        value: 31794.1086
+        unit: rpm
+        rel_tol: 1.0e-05
+      third_critical_speed:
+        value: 62329.3476
+        unit: rpm
+        rel_tol: 2.0e-05
+      eigenvalue:
+        value: 4.730041
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2107-X2
+  title: Clamped and hinged shaft with a sleeve against a finite element model
+  kind: cross_check
+  source: 40 mm shaft, 1000 mm, 5 kg/m of sleeve. Forty beam elements give ω = 643.422, 2085.100 and 4350.405 rad/s.
+  inputs:
+    supports: clamped_hinged
+    length:
+      value: 1000
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    added_mass:
+      value: 5
+      unit: kg/m
+  expect:
+    results:
+      critical_speed:
+        value: 6144.22571
+        unit: rpm
+        rel_tol: 1.0e-05
+      second_critical_speed:
+        value: 19911.2389
+        unit: rpm
+        rel_tol: 1.0e-05
+      third_critical_speed:
+        value: 41543.3048
+        unit: rpm
+        rel_tol: 2.0e-05
+- id: M-2107-B1
+  title: Cantilever close to its critical speed
+  kind: boundary
+  source: '40 mm, 500 mm free length: forty beam elements give ω_1 = 720.4594 rad/s = 6879.88 rpm. The operating
+    speed is 85 % of it, inside the 20 % band.'
+  inputs:
+    supports: cantilever
+    length:
+      value: 500
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    operating_speed:
+      value: 5847.89861531
+      unit: rpm
+  expect:
+    warnings:
+    - near_critical_speed
+    results:
+      critical_speed:
+        value: 6879.88072
+        unit: rpm
+        rel_tol: 1.0e-05
+      second_critical_speed:
+        value: 43115.4821
+        unit: rpm
+        rel_tol: 1.0e-05
+      speed_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-2107-R1
+  title: Bore as large as the shaft
+  kind: reject
+  source: d_i must be smaller than d.
+  inputs:
+    supports: hinged_hinged
+    length:
+      value: 1000
+      unit: mm
+    outer_diameter:
+      value: 50
+      unit: mm
+    inner_diameter:
+      value: 50
+      unit: mm
+  expect_error: out_of_scope

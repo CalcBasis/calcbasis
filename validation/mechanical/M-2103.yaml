@@ -1,0 +1,165 @@
+calculation: mechanical/M-2103
+cases:
+- id: M-2103-V1
+  title: Shaft with three steps, the last one bored
+  kind: hand_calculation
+  source: 'L/I: 100/79521.56, 200/251327.41, 150/597884.35; sum 0.0023041799 1/mm³, times 1/G: 1/k = 2.90565e-08
+    rad/(N·mm). θ = 500000 x 1/k = 0.832407°. τ in the 30 mm step: 500000 x 15/79521.56 = 94.3140 MPa. L_eq for
+    40 mm: 579.1036 mm.'
+  inputs:
+    sections:
+    - length:
+        value: 100
+        unit: mm
+      outer_diameter:
+        value: 30
+        unit: mm
+      inner_diameter:
+        value: 0
+        unit: mm
+    - length:
+        value: 200
+        unit: mm
+      outer_diameter:
+        value: 40
+        unit: mm
+      inner_diameter:
+        value: 0
+        unit: mm
+    - length:
+        value: 150
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+      inner_diameter:
+        value: 20
+        unit: mm
+    torque:
+      value: 500
+      unit: N*m
+    reference_diameter:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_stiffness:
+        value: 34415.7157
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 0.832407207
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_shear_stress:
+        value: 94.3140404
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_length:
+        value: 579.10357
+        unit: mm
+        rel_tol: 1.0e-06
+      most_flexible_section:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_twist_share:
+        value: 54.5756233
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2103-B1
+  title: Uniform shaft cut into two rows
+  kind: boundary
+  source: 'Two lengths of 250 mm with 50 mm diameter are one shaft of 500 mm: k = G·I/L = 97315.7412 N·m/rad and
+    L_eq = 500 mm for d_ref = 50 mm.'
+  inputs:
+    sections:
+    - length:
+        value: 250
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+      inner_diameter:
+        value: 0
+        unit: mm
+    - length:
+        value: 250
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+      inner_diameter:
+        value: 0
+        unit: mm
+    reference_diameter:
+      value: 50
+      unit: mm
+  expect:
+    results:
+      torsional_stiffness:
+        value: 97315.7412
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      equivalent_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_twist_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2103-V2
+  title: Tube
+  kind: hand_calculation
+  source: '80 x 60 mm, 1 m, 1000 N·m: I = π(80⁴ − 60⁴)/32 = 2748893.57 mm⁴, θ = T·L/(G·I) = 0.00458742 rad = 0.262840°.'
+  inputs:
+    sections:
+    - length:
+        value: 1000
+        unit: mm
+      outer_diameter:
+        value: 80
+        unit: mm
+      inner_diameter:
+        value: 60
+        unit: mm
+    torque:
+      value: 1000
+      unit: N*m
+  expect:
+    results:
+      twist_angle:
+        value: 0.262840037
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_shear_stress:
+        value: 14.5513091
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2103-R1
+  title: Bore larger than the step
+  kind: reject
+  source: The second step has a bore of 45 mm in a diameter of 40 mm.
+  inputs:
+    sections:
+    - length:
+        value: 100
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+      inner_diameter:
+        value: 45
+        unit: mm
+    - length:
+        value: 100
+        unit: mm
+      outer_diameter:
+        value: 40
+        unit: mm
+      inner_diameter:
+        value: 45
+        unit: mm
+  expect_error: out_of_scope

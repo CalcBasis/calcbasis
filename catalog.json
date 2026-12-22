@@ -137,6 +137,16 @@
       "name_zh": "滚动轴承",
       "description": "Rating life of ball and roller bearings to ISO 281, equivalent load of a duty cycle, and the load rating a bearing needs for a required life."
     },
+    "machine-fatigue": {
+      "name": "Fatigue of machine parts",
+      "name_zh": "机械零件疲劳强度",
+      "description": "Fatigue limit of a real part from the value of a test bar, and the damage of a load spectrum by Miner's rule."
+    },
+    "shaft-vibration": {
+      "name": "Critical speeds and shaft vibration",
+      "name_zh": "临界转速与轴系振动",
+      "description": "Bending critical speeds of shafts with and without disks, combined by the Rayleigh and Dunkerley methods, and torsional natural frequencies of drive trains."
+    },
     "steel-sections": {
       "name": "Steel materials and section properties",
       "name_zh": "钢材与截面性质",
@@ -249,7 +259,7 @@
     }
   },
   "counts": {
-    "available": 968,
+    "available": 978,
     "hosted": 94,
     "planned": 0
   },
@@ -147710,6 +147720,652 @@
       "featured_case": "M-1014-V1"
     },
     {
+      "id": "mechanical/M-1301",
+      "name": "Corrected fatigue limit of a steel shaft section",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue limit of a steel shaft section in bending and torsion: the limit of a polished specimen reduced for surface finish, size, reliability, temperature and stress concentration.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Ultimate tensile strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{u}"
+        },
+        {
+          "name": "diameter",
+          "description": "Shaft diameter at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 250.0,
+            "unit": "mm",
+            "reason": "the size factor is given for shafts up to 250 mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "surface_factor",
+          "description": "Surface factor for the finish and the tensile strength, read from a chart (1 = mirror polished; lower for rougher surfaces and stronger steels).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "specimen_fatigue_limit",
+          "description": "Fatigue limit of a polished, unnotched specimen in reversed bending (optional; estimated from the tensile strength when left out).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_f*",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_f^*"
+        },
+        {
+          "name": "reliability",
+          "description": "Share of the shafts that must reach the limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "percent",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 99.99,
+            "unit": "percent",
+            "reason": "the table of the source runs from 50 to 99.99 %"
+          },
+          "default": {
+            "value": 50.0,
+            "reason": "mean value of the test data",
+            "unit": "percent"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "scatter",
+          "description": "Standard deviation of the fatigue limit in percent of its mean.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "NASA RP-1123: 8 % when no test data are available",
+            "unit": "percent"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "stress_concentration_bending",
+          "description": "Theoretical stress concentration factor in bending at the section, 1 without a notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_tb",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no notch",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{tb}"
+        },
+        {
+          "name": "stress_concentration_torsion",
+          "description": "Theoretical stress concentration factor in torsion at the section, 1 without a notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_tt",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no notch",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{tt}"
+        },
+        {
+          "name": "notch_sensitivity",
+          "description": "Notch sensitivity: 0 = the notch has no effect, 1 = full theoretical effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "full effect, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Temperature factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "NASA RP-1123: 1 for carbon and alloy steel from −73 to 316 °C",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "other_factors",
+          "description": "Product of any further factors: press-fitted collar, residual stress, corrosion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "none of these effects",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{x}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fatigue_limit_bending",
+          "description": "Corrected fatigue limit in bending.",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_{f}"
+        },
+        {
+          "name": "fatigue_limit_torsion",
+          "description": "Corrected limit with the notch factor of torsion, still as a normal stress (divide by √3 for shear).",
+          "unit": "MPa",
+          "symbol": "σ_f,t",
+          "symbol_latex": "\\sigma_{f,t}"
+        },
+        {
+          "name": "total_factor_bending",
+          "description": "Corrected limit in bending over the specimen limit.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "size_factor",
+          "description": "Size factor.",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "reliability_factor",
+          "description": "Reliability factor.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "notch_factor_bending",
+          "description": "Fatigue stress concentration factor in bending (≤ 1).",
+          "unit": "1",
+          "symbol": "k_eb",
+          "symbol_latex": "k_{eb}"
+        },
+        {
+          "name": "notch_factor_torsion",
+          "description": "Fatigue stress concentration factor in torsion (≤ 1).",
+          "unit": "1",
+          "symbol": "k_et",
+          "symbol_latex": "k_{et}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "specimen_fatigue_limit_used",
+          "description": "Specimen fatigue limit used.",
+          "unit": "MPa",
+          "symbol": "σ_f*",
+          "symbol_latex": "\\sigma_f^*"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_f = k_a·k_b·k_c·k_d·k_eb·k_x·σ_f*",
+          "latex": "\\sigma_f = k_a\\, k_b\\, k_c\\, k_d\\, k_{eb}\\, k_x\\, \\sigma_f^*"
+        },
+        {
+          "text": "σ_f,t = k_a·k_b·k_c·k_d·k_et·k_x·σ_f*",
+          "latex": "\\sigma_{f,t} = k_a\\, k_b\\, k_c\\, k_d\\, k_{et}\\, k_x\\, \\sigma_f^*"
+        },
+        {
+          "text": "σ_f* = 0.5·σ_u, at most 700 MPa (if not given)",
+          "latex": "\\sigma_f^* = 0.5\\, \\sigma_u \\le 700\\ \\text{MPa} \\quad \\text{(if not given)}"
+        },
+        {
+          "text": "k_b = (d/7.6)^(−0.068) up to 50 mm",
+          "latex": "k_b = \\left( \\frac{d}{7.6} \\right)^{-0.068} \\quad (d \\le 50\\ \\text{mm})"
+        },
+        {
+          "text": "k_b = 1.85·d^(−0.19) from 50 to 250 mm (d in mm)",
+          "latex": "k_b = 1.85\\, d^{-0.19} \\quad (50 < d \\le 250\\ \\text{mm})"
+        },
+        {
+          "text": "k_c = 1 − z(S)·s",
+          "latex": "k_c = 1 - z(S)\\, s"
+        },
+        {
+          "text": "k_e = 1/[1 + q·(K_t − 1)]",
+          "latex": "k_e = \\frac{1}{1 + q\\,(K_t - 1)}"
+        }
+      ],
+      "assumptions": [
+        "The fatigue strength of the specimens is normally distributed; z is the standard normal quantile.",
+        "Below 7.6 mm the size factor is taken as 1; the formula would give a small bonus.",
+        "The specimen limit belongs to about 10⁶ cycles or more."
+      ],
+      "limitations": [
+        "Steel only. Aluminium and other metals, and steel in a corrosive medium, have no distinct limit.",
+        "Few tests exist above 50 mm; the size factor there is an estimate.",
+        "At 99 % reliability and above the factor depends strongly on the assumed distribution.",
+        "A press-fitted collar lowers the limit to 0.3 to 0.5 of its value; enter it in other_factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eqs. (19) to (26), tables III and IV, Fig. 4",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "Product of factors on the specimen limit; 0.5·σ_u up to 1400 MPa and 700 MPa above; size factor in two ranges; reliability factors for 5 and 8 % standard deviation; k_e = 1/[1 + q(K_t − 1)]. Two misprints were found: the metric form of eq. (21) needs d in cm with 0.76 (as in Fig. 4), and k_c for 99.9 % at 5 % should be 0.845, not 0.864, by the statistics the table is based on."
+        }
+      ],
+      "related": [
+        "mechanical/M-2007",
+        "mechanical/M-1306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1301.yaml"
+      },
+      "name_zh": "钢轴截面的修正疲劳极限（表面、尺寸、可靠度、温度、缺口）",
+      "keywords": [
+        "endurance limit",
+        "fatigue limit",
+        "Marin factors",
+        "surface factor",
+        "size factor",
+        "reliability factor",
+        "notch sensitivity",
+        "fatigue stress concentration factor",
+        "疲劳极限",
+        "疲劳极限修正",
+        "表面系数",
+        "尺寸系数",
+        "可靠度系数",
+        "缺口敏感系数",
+        "endurance limit of a shaft",
+        "抗拉强度估算疲劳极限",
+        "表面粗糙度影响疲劳"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1301-shaft-fatigue-limit",
+      "guidance": "Use this to find the fatigue limit a real shaft section has, starting from the limit of a polished test bar or, if none is known, from the tensile strength of the steel. Read the surface factor from a chart for the finish and strength; give the stress concentration factors of the shoulder, groove or keyway with the notch sensitivity. Go on with mechanical/M-2007 for the safety factor, or with mechanical/M-1306 for a load spectrum.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1301-V1"
+    },
+    {
+      "id": "mechanical/M-1306",
+      "name": "Fatigue damage of a stress spectrum (Miner's rule)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Damage sum of a table of stress amplitudes and cycle numbers by Miner's rule, on a straight S-N line in log-log scale between the strength for one cycle and the fatigue limit of the part, with the repeats to failure, the reserve on stress and the equivalent constant amplitude.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spectrum",
+          "description": "Stress spectrum, one row per block of cycles with the same amplitude.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "amplitude",
+              "description": "Nominal stress amplitude.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "σ_a,i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\sigma_{a,i}"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles at this amplitude.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue limit of the part as a stress amplitude, notch, size and mean stress included; from mechanical/M-1301 for a steel shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{f}"
+        },
+        {
+          "name": "strength_coefficient",
+          "description": "Stress amplitude that breaks the part in one cycle; for steel below 500 HB about the tensile strength plus 345 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "limit_cycles",
+          "description": "Number of cycles at which the line reaches the fatigue limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1000000.0,
+            "reason": "NASA RP-1123: 10⁶ cycles for steel (10⁷ if applicable)",
+            "unit": "1"
+          },
+          "symbol_latex": "N_f"
+        },
+        {
+          "name": "below_limit",
+          "description": "extended_line: smaller amplitudes do damage too, on the same line. cut_off: amplitudes up to the fatigue limit do none.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "extended_line",
+            "cut_off"
+          ],
+          "default": {
+            "value": "extended_line",
+            "reason": "as in NASA RP-1123, on the safe side"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "damage",
+          "description": "Damage sum of the spectrum; failure is expected at 1.",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "repeats_to_failure",
+          "description": "How often the spectrum can be repeated until D = 1.",
+          "unit": "1",
+          "symbol": "1/D",
+          "symbol_latex": "1/D"
+        },
+        {
+          "name": "stress_reserve_factor",
+          "description": "Factor on all amplitudes that brings the damage sum to 1 (extended line only).",
+          "unit": "1",
+          "symbol": "FS",
+          "symbol_latex": "\\mathrm{FS}"
+        },
+        {
+          "name": "equivalent_amplitude",
+          "description": "Constant amplitude with the same damage in the same number of cycles, on the extended line.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "largest_damage_share",
+          "description": "Share of the most damaging row in the damage.",
+          "unit": "percent"
+        },
+        {
+          "name": "slope",
+          "description": "Slope b of the S-N line, taken as positive.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "inverse_slope",
+          "description": "Slope exponent 1/b.",
+          "unit": "1",
+          "symbol": "1/b",
+          "symbol_latex": "1/b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b = log(σ_1/σ_f)/log(N_f)",
+          "latex": "b = \\frac{\\log(\\sigma_1/\\sigma_f)}{\\log N_f}"
+        },
+        {
+          "text": "N_i = N_f·(σ_f/σ_a,i)^(1/b)",
+          "latex": "N_i = N_f \\left( \\frac{\\sigma_f}{\\sigma_{a,i}} \\right)^{1/b}"
+        },
+        {
+          "text": "D = Σ n_i/N_i",
+          "latex": "D = \\sum \\frac{n_i}{N_i}"
+        },
+        {
+          "text": "FS = D^(−b)",
+          "latex": "FS = D^{-b}"
+        },
+        {
+          "text": "σ_eq = (Σ n_i·σ_a,i^(1/b)/Σ n_i)^b",
+          "latex": "\\sigma_{eq} = \\left( \\frac{\\sum n_i\\, \\sigma_{a,i}^{1/b}}{\\sum n_i} \\right)^{b}"
+        }
+      ],
+      "assumptions": [
+        "Damage adds up linearly and does not depend on the order of the loads.",
+        "The amplitudes are fully reversed, or the fatigue limit already allows for the mean stress."
+      ],
+      "limitations": [
+        "Test results scatter around D = 1, often between 0.3 and 3; use a margin on stress.",
+        "Counting cycles from a load record (rainflow) has to be done before.",
+        "For welds use the S-N curves of the welding codes instead."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eqs. (27), (29) to (31), Fig. 6, application example",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "Straight line from σ_f' at one cycle to σ_f at N_f = 10⁶ (or 10⁷) cycles, b = log(σ_f'/σ_f)/log N_f, Miner's rule Σ n/N = 1, and σ_f' ≈ σ_u + 345 MPa for steels below 500 BHN."
+        },
+        {
+          "title": "Linear damage accumulation (Palmgren-Miner) with and without a cut-off at the fatigue limit",
+          "license_status": "own_derivation",
+          "note": "With the line extended below the fatigue limit every cycle counts, n/N with N = N_f·(σ_f/σ_a)^(1/b); the reserve factor on stress follows from D ∝ σ^(1/b). With a cut-off, cycles below the fatigue limit do no damage, which holds only while no larger cycle has started a crack."
+        }
+      ],
+      "related": [
+        "mechanical/M-1301",
+        "mechanical/M-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1306.yaml"
+      },
+      "name_zh": "变幅载荷疲劳累积损伤（Miner 法则）与应力储备系数",
+      "keywords": [
+        "Miner rule",
+        "cumulative damage",
+        "damage sum",
+        "S-N curve",
+        "Basquin",
+        "stress spectrum",
+        "variable amplitude",
+        "finite life",
+        "累积损伤",
+        "疲劳累积损伤",
+        "载荷谱",
+        "变幅疲劳",
+        "有限寿命",
+        "疲劳寿命",
+        "load levels",
+        "能用多久"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1306-miner-damage-sum",
+      "guidance": "Use this when the load changes and the part sees only a limited number of large cycles, so that designing for endless life would be wasteful. List each stress amplitude with its number of cycles, for example from a rainflow count, and give the fatigue limit of the part, notch included. It returns the damage sum and by how much all stresses could rise. Keep a margin: real parts fail at damage sums well away from 1. Welded joints have their own curves, see mechanical/W-09.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1306-P1"
+    },
+    {
       "id": "mechanical/M-2001",
       "name": "Power, torque and speed of a shaft",
       "version": "1.0.0",
@@ -148028,7 +148684,7 @@
           "description": "Outside diameter for the given limits, same bore ratio.",
           "unit": "mm",
           "symbol": "d_req",
-          "symbol_latex": "d_{\\mathrm{req}}"
+          "symbol_latex": "d_{req}"
         },
         {
           "name": "stress_utilization",
@@ -148326,7 +148982,7 @@
           "description": "Outside diameter for the allowable stress, same bore ratio.",
           "unit": "mm",
           "symbol": "d_req",
-          "symbol_latex": "d_{\\mathrm{req}}"
+          "symbol_latex": "d_{req}"
         },
         {
           "name": "bending_stress",
@@ -148485,6 +149141,1829 @@
         }
       ],
       "featured_case": "M-2006-V1"
+    },
+    {
+      "id": "mechanical/M-2007",
+      "name": "Shaft fatigue: safety factor and diameter under fluctuating bending and torsion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety factor against fatigue of a solid or hollow shaft whose bending moment and torque each have a steady and an alternating part, by the distortion energy method, with the safety factor against yielding at the peak load and the diameter for a required safety factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment_alternating",
+          "description": "Alternating bending moment (amplitude). In a rotating shaft a moment that is fixed in space is fully alternating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_a",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "moment_mean",
+          "description": "Steady part of the bending moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_m",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "torque_alternating",
+          "description": "Alternating torque (amplitude).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_a",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "torque_mean",
+          "description": "Steady part of the torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_m",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_m"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the shaft at the section checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "fatigue_limit_bending",
+          "description": "Corrected fatigue limit of the section in bending, notch and size included; from mechanical/M-1301.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{f}"
+        },
+        {
+          "name": "fatigue_limit_torsion",
+          "description": "Corrected fatigue limit with the notch factor of torsion, as a normal stress (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_f,t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{f,t}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Ultimate tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{u}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{y}"
+        },
+        {
+          "name": "required_safety_factor",
+          "description": "Safety factor wanted against both fatigue and yielding (optional; gives the diameter).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "FS",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FS}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "safety_factor_fatigue",
+          "description": "Safety factor against fatigue.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "safety_factor_yield",
+          "description": "Safety factor against yielding at the peak load.",
+          "unit": "1",
+          "symbol": "n_y",
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "required_diameter",
+          "description": "Outside diameter for the wanted safety factor.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{req}"
+        },
+        {
+          "name": "largest_stress",
+          "description": "Largest nominal equivalent stress.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "bending_stress_amplitude",
+          "description": "Nominal bending stress amplitude.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "shear_stress_mean",
+          "description": "Nominal mean shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fatigue_limit_torsion_used",
+          "description": "Limit used for the torque.",
+          "unit": "MPa",
+          "symbol": "σ_f,t",
+          "symbol_latex": "\\sigma_{f,t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Z = π·d³·[1 − (d_i/d)⁴]/32",
+          "latex": "Z = \\frac{\\pi d^3}{32} \\left[ 1 - \\left( \\frac{d_i}{d} \\right)^4 \\right]"
+        },
+        {
+          "text": "m = M_m/σ_u + M_a/σ_f",
+          "latex": "m = \\frac{M_m}{\\sigma_u} + \\frac{M_a}{\\sigma_f}"
+        },
+        {
+          "text": "t = T_m/σ_y + T_a/σ_f,t",
+          "latex": "t = \\frac{T_m}{\\sigma_y} + \\frac{T_a}{\\sigma_{f,t}}"
+        },
+        {
+          "text": "n_f = Z/√(m² + ¾·t²)",
+          "latex": "n_f = \\frac{Z}{\\sqrt{m^2 + \\frac{3}{4} t^2}}"
+        },
+        {
+          "text": "σ_max = √[(M_m + M_a)² + ¾·(T_m + T_a)²]/Z",
+          "latex": "\\sigma_{max} = \\frac{\\sqrt{(M_m + M_a)^2 + \\frac{3}{4} (T_m + T_a)^2}}{Z}"
+        },
+        {
+          "text": "n_y = σ_y/σ_max",
+          "latex": "n_y = \\frac{\\sigma_y}{\\sigma_{max}}"
+        },
+        {
+          "text": "d_req = d·[FS/min(n_f, n_y)]^(1/3)",
+          "latex": "d_{req} = d \\left( \\frac{FS}{\\min(n_f,\\, n_y)} \\right)^{1/3}"
+        }
+      ],
+      "assumptions": [
+        "Ductile steel, long life (at least 10⁶ cycles), bending and torsion in phase at their peaks.",
+        "The stress concentration is inside the fatigue limits; for a ductile steel it is left out of the steady parts.",
+        "The fatigue limits do not change with the diameter; repeat with the new size factor after resizing."
+      ],
+      "limitations": [
+        "Axial force and transverse shear are not included.",
+        "Check every critical section: shoulders, keyways, grooves and press fits.",
+        "For fewer than 10⁶ cycles or a load spectrum use mechanical/M-1306."
+      ],
+      "applicability_checks": [
+        {
+          "id": "bore_smaller_than_shaft",
+          "severity": "hard",
+          "description": "The bore must be smaller than the outside diameter (d_i < d)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Eqs. (5), (15), (17) and (18)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "d³ = 32·FS·B/π·{(M_m/σ_u + M_a/σ_f)² + ¾·(T_m/σ_y + T_a/σ_f,t)²}^½. With a purely alternating moment and a steady torque this is eq. (17), the equation the report names as proposed for ASME B106.1M. The yield check uses the static equation with the peak loads."
+        }
+      ],
+      "related": [
+        "mechanical/M-1301",
+        "mechanical/M-2006",
+        "mechanical/M-1306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2007.yaml"
+      },
+      "name_zh": "轴的疲劳强度校核：安全系数与所需轴径",
+      "keywords": [
+        "shaft fatigue",
+        "fatigue safety factor",
+        "rotating shaft",
+        "reversed bending and steady torsion",
+        "ASME B106.1M",
+        "ASME elliptic",
+        "DE-Goodman",
+        "shaft diameter fatigue",
+        "轴的疲劳强度",
+        "疲劳安全系数",
+        "轴疲劳校核",
+        "转轴",
+        "对称循环弯曲",
+        "轴径计算",
+        "rotating shaft fail in fatigue",
+        "转轴疲劳",
+        "弯矩",
+        "扭矩"
+      ],
+      "group": "shafts",
+      "slug": "m-2007-shaft-fatigue-safety",
+      "guidance": "Use this for a shaft that turns under a bending load, the usual case for gear and belt drives: the moment is then fully alternating and the driving torque steady. Take the fatigue limit of the section from mechanical/M-1301, notch included, and check each shoulder and keyway in turn. Give a required safety factor to get the diameter. When the diameter changes much, correct the size factor and run it again.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2007-V1"
+    },
+    {
+      "id": "mechanical/M-2103",
+      "name": "Stepped shaft: torsional stiffness and angle of twist",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torsional stiffness of a shaft made of cylindrical lengths with different diameters and bores, its angle of twist and largest nominal shear stress under a torque, and the equivalent length of a uniform shaft for a torsional vibration model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Lengths of the shaft between the points where the torque enters and leaves, one row each.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the step.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "L_{i}"
+            },
+            {
+              "name": "outer_diameter",
+              "description": "Outside diameter of the step.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "D_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "D_i"
+            },
+            {
+              "name": "inner_diameter",
+              "description": "Bore of the step, 0 if solid.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "b_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "b_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "torque",
+          "description": "Torque in the shaft (optional; gives twist and stress).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the shaft material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 79300.0,
+            "reason": "steel, as used in NASA RP-1123",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Diameter of the equivalent solid shaft (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_ref",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{ref}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torsional_stiffness",
+          "description": "Torsional stiffness over the whole length.",
+          "unit": "N*m/rad",
+          "symbol": "k_t",
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "twist_angle",
+          "description": "Angle of twist between the ends, when the torque is given.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "largest_shear_stress",
+          "description": "Largest nominal shear stress of all steps.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "Length of a solid shaft of diameter d_ref as stiff.",
+          "unit": "mm",
+          "symbol": "L_eq",
+          "symbol_latex": "L_{eq}"
+        },
+        {
+          "name": "largest_twist_share",
+          "description": "Share of the most flexible step in the twist.",
+          "unit": "percent"
+        },
+        {
+          "name": "most_flexible_section",
+          "description": "Row number of the most flexible step.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "I_i = π·(D_i⁴ − b_i⁴)/32",
+          "latex": "I_i = \\frac{\\pi (D_i^4 - b_i^4)}{32}"
+        },
+        {
+          "text": "1/k_t = Σ L_i/(G·I_i)",
+          "latex": "\\frac{1}{k_t} = \\sum \\frac{L_i}{G\\, I_i}"
+        },
+        {
+          "text": "θ = T/k_t",
+          "latex": "\\theta = \\frac{T}{k_t}"
+        },
+        {
+          "text": "τ_max = max[T·D_i/(2·I_i)]",
+          "latex": "\\tau_{max} = \\max \\frac{T\\, D_i}{2\\, I_i}"
+        },
+        {
+          "text": "L_eq = Σ L_i·(π·d_ref⁴/32)/I_i",
+          "latex": "L_{eq} = \\sum L_i\\, \\frac{\\pi d_{ref}^4 / 32}{I_i}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic, round sections, the same torque in every step.",
+        "Each step is fully effective over its whole length."
+      ],
+      "limitations": [
+        "Just behind a shoulder the larger step is not fully stressed, so a real shaft is a little softer.",
+        "Keyways, splines, hubs and couplings are not included; add their flexibility separately.",
+        "Stress concentration at the steps is not in the shear stress."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Torsion of round shafts in series",
+          "license_status": "own_derivation",
+          "note": "Every length carries the same torque, so the twists T·L/(G·I_p) add up and 1/k = Σ L/(G·I_p). The equivalent length of a uniform shaft with the diameter d_ref is L_eq = Σ L_i·I_ref/I_p,i."
+        }
+      ],
+      "related": [
+        "mechanical/M-2005",
+        "mechanical/M-2109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2103.yaml"
+      },
+      "name_zh": "阶梯轴的扭转刚度、扭转角与当量长度",
+      "keywords": [
+        "stepped shaft",
+        "torsional stiffness",
+        "angle of twist",
+        "equivalent length",
+        "shaft stiffness",
+        "阶梯轴",
+        "扭转刚度",
+        "扭转角",
+        "当量长度"
+      ],
+      "group": "shafts",
+      "slug": "m-2103-stepped-shaft-twist",
+      "guidance": "Use this for a shaft with shoulders: list its steps from the point where the torque enters to the point where it leaves. It returns the stiffness that a torsional vibration model needs (mechanical/M-2109), the twist under a torque, and which step gives most of it, which is the one worth making thicker. For a single diameter with allowable values use mechanical/M-2005.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2103-V1"
+    },
+    {
+      "id": "mechanical/M-2104",
+      "name": "Critical speed of a shaft with a single disk",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First bending critical speed of a uniform shaft whose own mass is small, with one disk between two bearings, on an overhang or on a clamped end, rigid or elastic bearings, and how close the operating speed comes to it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "between_hinged: disk between two bearings that let the shaft tilt (single ball or self-aligning bearings). between_clamped: bearings that hold the shaft straight. overhung: disk outside a span of two hinged bearings. cantilever: shaft clamped at one end.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "between_hinged",
+            "between_clamped",
+            "overhung",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "disk_mass",
+          "description": "Mass of the disk.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "disk_position",
+          "description": "Distance of the disk from the nearest bearing on its side: from one bearing for a disk between them, from the outer bearing for an overhung disk, from the clamped end for a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bearing_span",
+          "description": "Distance between the bearings (not for a cantilever).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the shaft at the section checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bearing_stiffness",
+          "description": "Radial stiffness of each of the two bearings with its housing (optional; rigid when left out).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_B",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "k_{B}"
+        },
+        {
+          "name": "operating_speed",
+          "description": "Operating speed, to compare with the critical speed (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_speed",
+          "description": "First critical speed.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Operating speed over critical speed.",
+          "unit": "1",
+          "symbol": "n/n_c",
+          "symbol_latex": "n/n_c"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency in bending.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "shaft_stiffness",
+          "description": "Stiffness at the disk, bearings included.",
+          "unit": "kN/mm",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "static_deflection",
+          "description": "Deflection at the disk under its own weight.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b = L − a, I = π·(d⁴ − d_i⁴)/64",
+          "latex": "b = L - a, \\quad I = \\frac{\\pi (d^4 - d_i^4)}{64}"
+        },
+        {
+          "text": "1/k = a²·b²/(3·E·I·L) (between hinged bearings)",
+          "latex": "\\frac{1}{k} = \\frac{a^2 b^2}{3 E I L} \\quad \\text{(between hinged bearings)}"
+        },
+        {
+          "text": "1/k = a³·b³/(3·E·I·L³) (between clamped bearings)",
+          "latex": "\\frac{1}{k} = \\frac{a^3 b^3}{3 E I L^3} \\quad \\text{(between clamped bearings)}"
+        },
+        {
+          "text": "1/k = a²·(L + a)/(3·E·I) (overhung)",
+          "latex": "\\frac{1}{k} = \\frac{a^2 (L + a)}{3 E I} \\quad \\text{(overhung)}"
+        },
+        {
+          "text": "1/k = a³/(3·E·I) (cantilever)",
+          "latex": "\\frac{1}{k} = \\frac{a^3}{3 E I} \\quad \\text{(cantilever)}"
+        },
+        {
+          "text": "ω = √(k/m), n_c = 60·ω/(2π)",
+          "latex": "\\omega = \\sqrt{\\frac{k}{m}}, \\quad n_c = \\frac{60\\, \\omega}{2 \\pi}"
+        },
+        {
+          "text": "δ = m·g/k",
+          "latex": "\\delta = \\frac{m\\, g}{k}"
+        }
+      ],
+      "assumptions": [
+        "Uniform shaft of negligible mass; the disk is a point mass.",
+        "The two bearings have the same stiffness in all directions; damping is ignored."
+      ],
+      "limitations": [
+        "The mass of the shaft lowers the critical speed; combine with mechanical/M-2107 by mechanical/M-2106.",
+        "The gyroscopic effect of a tilting disk is ignored; it matters for large overhung disks.",
+        "Real bearings lie between hinged and clamped: calculate both to bracket the result."
+      ],
+      "applicability_checks": [
+        {
+          "id": "bore_smaller_than_shaft",
+          "severity": "hard",
+          "description": "The bore must be smaller than the outside diameter (d_i < d)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Deflection of a uniform beam under a point load",
+          "license_status": "own_derivation",
+          "note": "Deflection at the load from the elastic line: a²b²/(3EIL) between two hinged bearings, a³b³/(3EIL³) between two clamped bearings, c²(L + c)/(3EI) on an overhang c beside a hinged span L, c³/(3EI) on a clamped cantilever. Bearings of stiffness k_B add (b² + a²)/(L²·k_B) for hinged bearings on both sides and (c² + (L + c)²)/(L²·k_B) for the overhang."
+        },
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Shaft vibration, eq. (33)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "Critical speed from the static deflection; self-aligning bearings as simple supports, cylindrical and tapered roller bearings as fixed; bearing flexibility adds to the deflection; a detailed analysis is desirable within about 20 % of the critical speed."
+        }
+      ],
+      "related": [
+        "mechanical/M-2105",
+        "mechanical/M-2106",
+        "mechanical/M-2107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2104.yaml"
+      },
+      "name_zh": "单圆盘轴的临界转速（简支、固支、外伸、悬臂）",
+      "keywords": [
+        "critical speed",
+        "whirling speed",
+        "Laval rotor",
+        "Jeffcott rotor",
+        "overhung rotor",
+        "shaft whirling",
+        "natural frequency of a shaft",
+        "临界转速",
+        "单圆盘转子",
+        "悬臂转子",
+        "轴的临界转速",
+        "共振转速",
+        "fan shaft",
+        "风机转子",
+        "轴会不会共振"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2104-single-disk-critical-speed",
+      "guidance": "Use this for a rotor with one dominant mass, such as a fan, pump or grinding wheel, on a shaft that is light by comparison. Choose where the disk sits and how the bearings hold the shaft; when in doubt calculate both the hinged and the clamped case. Add the bearing stiffness if you know it, since soft bearings lower the speed. Keep the operating speed at least 20 % away from the result.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2104-V1"
+    },
+    {
+      "id": "mechanical/M-2105",
+      "name": "Critical speed of a shaft with several masses (Rayleigh method)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First bending critical speed of a shaft that carries gears, pulleys or disks, from the mass of each body and the static deflection of the shaft at that body under all the weights together.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "masses",
+          "description": "Bodies on the shaft, one row each. Divide the shaft itself into a few lengths and list them too if its mass matters.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "mass",
+              "description": "Mass of the body.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_i",
+              "unit": "kg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg"
+              },
+              "symbol_latex": "m_i"
+            },
+            {
+              "name": "deflection",
+              "description": "Static deflection of the shaft at the body, with all weights acting, as a positive value.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "δ_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "\\delta_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "operating_speed",
+          "description": "Operating speed, to compare with the critical speed (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_speed",
+          "description": "First critical speed.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Operating speed over critical speed.",
+          "unit": "1",
+          "symbol": "n/n_c",
+          "symbol_latex": "n/n_c"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "First natural frequency in bending.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "equivalent_deflection",
+          "description": "Deflection of a single mass with the same critical speed.",
+          "unit": "mm",
+          "symbol": "δ_e",
+          "symbol_latex": "\\delta_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ω = √(g·Σ m_i·δ_i/Σ m_i·δ_i²)",
+          "latex": "\\omega = \\sqrt{\\frac{g \\sum m_i\\, \\delta_i}{\\sum m_i\\, \\delta_i^2}}"
+        },
+        {
+          "text": "n_c = 60·ω/(2π)",
+          "latex": "n_c = \\frac{60\\, \\omega}{2 \\pi}"
+        },
+        {
+          "text": "δ_e = Σ m_i·δ_i²/Σ m_i·δ_i",
+          "latex": "\\delta_e = \\frac{\\sum m_i\\, \\delta_i^2}{\\sum m_i\\, \\delta_i}"
+        }
+      ],
+      "assumptions": [
+        "The shaft vibrates in the shape of its static deflection line.",
+        "Only the weights of the bodies cause the deflections, not belt pulls or gear forces."
+      ],
+      "limitations": [
+        "The result is slightly above the true value, because the assumed shape is not the exact one.",
+        "On a shaft with an overhang turn the weights so that all deflections go the way of the vibration: loads on the overhang act opposite to those in the span.",
+        "Gyroscopic effects, damping and higher critical speeds are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H., Design of Power-Transmitting Shafts, NASA Reference Publication 1123",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 1984,
+          "section": "Shaft vibration, eq. (33)",
+          "url": "https://ntrs.nasa.gov/citations/19840018973",
+          "note": "ω_c = (g·Σ W_i·δ_i/Σ W_i·δ_i²)^½. Deflections of the bearings are added to those of the shaft; a detailed analysis is desirable within about 20 % of the critical speed."
+        }
+      ],
+      "related": [
+        "mechanical/M-2104",
+        "mechanical/M-2106",
+        "mechanical/M-2107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2105.yaml"
+      },
+      "name_zh": "多圆盘轴的临界转速（瑞利法）",
+      "keywords": [
+        "critical speed",
+        "Rayleigh method",
+        "Rayleigh-Ritz",
+        "whirling speed",
+        "multiple disks",
+        "static deflection",
+        "临界转速",
+        "瑞利法",
+        "多圆盘轴",
+        "静挠度",
+        "轴的临界转速",
+        "several gears on a shaft",
+        "轴上多个齿轮",
+        "轴上多个圆盘"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2105-rayleigh-critical-speed",
+      "guidance": "Use this when a shaft carries several gears, pulleys or disks and its static deflections under the weights are known, from a beam calculation or a finite element model. Enter mass and deflection of each body, with the shaft divided into a few lengths if it is heavy. The answer is very close, slightly on the high side. If you have critical speeds instead of deflections, use mechanical/M-2106, which errs on the low side.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2105-V2"
+    },
+    {
+      "id": "mechanical/M-2106",
+      "name": "Critical speed from partial critical speeds (Dunkerley method)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimate of the first critical speed of a shaft with several masses from the critical speeds the shaft would have with each mass alone, its own mass being one of them. The estimate is always on the low side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "parts",
+          "description": "Partial critical speeds, one row per mass: the shaft with only that mass (mechanical/M-2104), and the bare shaft with its own mass (mechanical/M-2107).",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "critical_speed",
+              "description": "First critical speed with this mass alone.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "rpm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "rpm"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "operating_speed",
+          "description": "Operating speed, to compare with the critical speed (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_speed",
+          "description": "First critical speed, lower bound.",
+          "unit": "rpm",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Operating speed over critical speed.",
+          "unit": "1",
+          "symbol": "n/n_c",
+          "symbol_latex": "n/n_c"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "First natural frequency in bending.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "largest_share",
+          "description": "Share of the part that lowers the critical speed most.",
+          "unit": "percent"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "1/n_c² = Σ 1/n_i²",
+          "latex": "\\frac{1}{n_c^2} = \\sum \\frac{1}{n_i^2}"
+        },
+        {
+          "text": "f_1 = n_c/60",
+          "latex": "f_1 = \\frac{n_c}{60}"
+        }
+      ],
+      "assumptions": [
+        "All parts use the same shaft and bearings.",
+        "Undamped bending vibration without gyroscopic effect."
+      ],
+      "limitations": [
+        "The true critical speed is higher, by a few percent when one mass dominates and more when several masses count alike.",
+        "It gives no information on the higher critical speeds.",
+        "For a shaft that runs above the first critical speed a lower bound is not on the safe side."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lower bound of the first natural frequency from the trace of the dynamic matrix (Dunkerley)",
+          "license_status": "own_derivation",
+          "note": "For masses m_i on a shaft with influence numbers α_ij, the sum of 1/ω² over all natural frequencies is the trace Σ α_ii·m_i. Each term is 1/ω_i² of the shaft with only that mass. Leaving out the higher frequencies gives 1/ω_1² < Σ 1/ω_i², so the estimate is always on the low side."
+        }
+      ],
+      "related": [
+        "mechanical/M-2104",
+        "mechanical/M-2105",
+        "mechanical/M-2107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2106.yaml"
+      },
+      "name_zh": "多圆盘轴的临界转速（邓克利法）",
+      "keywords": [
+        "critical speed",
+        "Dunkerley",
+        "whirling speed",
+        "lower bound",
+        "multiple disks",
+        "combine critical speeds",
+        "临界转速",
+        "邓克利法",
+        "邓柯莱公式",
+        "多圆盘轴"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2106-dunkerley-critical-speed",
+      "guidance": "Use this to combine critical speeds that were found one mass at a time: each disk alone on the massless shaft from mechanical/M-2104, and the bare shaft from mechanical/M-2107. The result is always below the true value, so it is on the safe side for a machine that runs below its first critical speed. The largest share shows which mass to move or lighten.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2106-V1"
+    },
+    {
+      "id": "mechanical/M-2107",
+      "name": "Critical speeds of a uniform shaft under its own mass",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First three bending critical speeds of a solid or hollow shaft of constant section with evenly distributed mass, for hinged, clamped and cantilever supports, and the longest length whose first critical speed still reaches the operating speed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "supports",
+          "description": "hinged_hinged: bearings or joints that let the shaft tilt at both ends. clamped_hinged and clamped_clamped: one or both ends held straight. cantilever: one end clamped, the other free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hinged_hinged",
+            "clamped_hinged",
+            "clamped_clamped",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Length between the supports, or the free length of a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the shaft at the section checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "density",
+          "description": "Density of the shaft material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "added_mass",
+          "description": "Further mass per length that adds no stiffness, such as a sleeve or a filling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_a",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bare shaft",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "\\mu_a"
+        },
+        {
+          "name": "operating_speed",
+          "description": "Operating speed, to compare with the critical speed (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_speed",
+          "description": "First critical speed.",
+          "unit": "rpm",
+          "symbol": "n_1",
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "second_critical_speed",
+          "description": "Second critical speed.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "third_critical_speed",
+          "description": "Third critical speed.",
+          "unit": "rpm",
+          "symbol": "n_3",
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Operating speed over the first critical speed.",
+          "unit": "1",
+          "symbol": "n/n_1",
+          "symbol_latex": "n/n_1"
+        },
+        {
+          "name": "longest_length",
+          "description": "Length at which the first critical speed equals the operating speed; stay clearly below it.",
+          "unit": "mm",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "First natural frequency in bending.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mass_per_length",
+          "description": "Mass per length.",
+          "unit": "kg/m",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "eigenvalue",
+          "description": "First root of the characteristic equation.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I = π·(d⁴ − d_i⁴)/64, μ = ρ·π·(d² − d_i²)/4 + μ_a",
+          "latex": "I = \\frac{\\pi (d^4 - d_i^4)}{64}, \\quad \\mu = \\rho\\, \\frac{\\pi (d^2 - d_i^2)}{4} + \\mu_a"
+        },
+        {
+          "text": "ω_i = λ_i²·√(E·I/(μ·L⁴)), n_i = 60·ω_i/(2π)",
+          "latex": "\\omega_i = \\lambda_i^2 \\sqrt{\\frac{E I}{\\mu L^4}}, \\quad n_i = \\frac{60\\, \\omega_i}{2 \\pi}"
+        },
+        {
+          "text": "sin λ = 0 (hinged, hinged)",
+          "latex": "\\sin \\lambda = 0 \\quad \\text{(hinged, hinged)}"
+        },
+        {
+          "text": "tan λ = tanh λ (clamped, hinged)",
+          "latex": "\\tan \\lambda = \\tanh \\lambda \\quad \\text{(clamped, hinged)}"
+        },
+        {
+          "text": "cos λ·cosh λ = 1 (clamped, clamped)",
+          "latex": "\\cos \\lambda \\cosh \\lambda = 1 \\quad \\text{(clamped, clamped)}"
+        },
+        {
+          "text": "cos λ·cosh λ = −1 (cantilever)",
+          "latex": "\\cos \\lambda \\cosh \\lambda = -1 \\quad \\text{(cantilever)}"
+        },
+        {
+          "text": "L_max = L·√(n_1/n)",
+          "latex": "L_{max} = L \\sqrt{\\frac{n_1}{n}}"
+        }
+      ],
+      "assumptions": [
+        "Slender shaft: shear deformation, rotary inertia and gyroscopic effect are ignored.",
+        "Rigid supports, no axial force, no damping."
+      ],
+      "limitations": [
+        "Disks, gears and flanges on the shaft lower the critical speed; see mechanical/M-2106.",
+        "Real supports lie between hinged and clamped, and soft bearings lower the result.",
+        "An axial compression, as in a screw drive, lowers the critical speed."
+      ],
+      "applicability_checks": [
+        {
+          "id": "bore_smaller_than_shaft",
+          "severity": "hard",
+          "description": "The bore must be smaller than the outside diameter (d_i < d)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Bending vibration of a uniform Euler-Bernoulli beam",
+          "license_status": "own_derivation",
+          "note": "ω_i = λ_i²·√(E·I/(μ·L⁴)). The end conditions give the characteristic equations: sin λ = 0 (both ends hinged), cos λ·cosh λ = 1 (both clamped), tan λ = tanh λ (clamped and hinged), cos λ·cosh λ = −1 (cantilever). The roots are found numerically."
+        }
+      ],
+      "related": [
+        "mechanical/M-2104",
+        "mechanical/M-2106",
+        "mechanical/M-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2107.yaml"
+      },
+      "name_zh": "均布质量等截面轴的前三阶临界转速",
+      "keywords": [
+        "critical speed",
+        "whirling speed",
+        "drive shaft critical speed",
+        "propeller shaft",
+        "hollow shaft",
+        "ball screw critical speed",
+        "tube shaft",
+        "临界转速",
+        "传动轴临界转速",
+        "均布质量轴",
+        "丝杠临界转速",
+        "空心轴",
+        "how long can a drive shaft be",
+        "传动轴最长多长"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2107-uniform-shaft-critical-speed",
+      "guidance": "Use this for long shafts without heavy parts on them: drive shafts, cardan tubes, line shafts and screws. It returns the first three critical speeds and, for a given operating speed, the longest length between supports. A tube of the same outside diameter reaches a higher speed than a solid bar. For a sleeve or filling add its mass per length; for disks go on with mechanical/M-2106.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2107-V1"
+    },
+    {
+      "id": "mechanical/M-2109",
+      "name": "Torsional natural frequencies of a shaft with two or three inertias",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torsional natural frequencies of a drive train reduced to two or three rotating inertias joined by elastic shafts or couplings, the speeds at which a given excitation order meets them, the mode shape and the node.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inertia_1",
+          "description": "Moment of inertia of the first rotor, for example the motor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J_1",
+          "unit": "kg*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg*m**2"
+          },
+          "symbol_latex": "J_{1}"
+        },
+        {
+          "name": "inertia_2",
+          "description": "Moment of inertia of the second rotor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J_2",
+          "unit": "kg*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg*m**2"
+          },
+          "symbol_latex": "J_{2}"
+        },
+        {
+          "name": "stiffness_1",
+          "description": "Torsional stiffness between rotors 1 and 2; for a stepped shaft from mechanical/M-2103.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_1",
+          "unit": "N*m/rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m/rad"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "inertia_3",
+          "description": "Moment of inertia of a third rotor (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J_3",
+          "unit": "kg*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg*m**2"
+          },
+          "symbol_latex": "J_{3}"
+        },
+        {
+          "name": "stiffness_2",
+          "description": "Torsional stiffness between rotors 2 and 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_2",
+          "unit": "N*m/rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m/rad"
+          },
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "excitation_order",
+          "description": "Excitations per revolution: 1 for unbalance torque, the number of teeth, blades or firings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one excitation per revolution",
+            "unit": "1"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "operating_speed",
+          "description": "Operating speed, to compare with the critical speed (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "first_natural_frequency",
+          "description": "First torsional natural frequency.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "second_natural_frequency",
+          "description": "Second natural frequency (three inertias).",
+          "unit": "Hz",
+          "symbol": "f_2",
+          "symbol_latex": "f_{2}"
+        },
+        {
+          "name": "first_resonance_speed",
+          "description": "Speed at which order h meets f_1.",
+          "unit": "rpm",
+          "symbol": "n_1",
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "second_resonance_speed",
+          "description": "Speed at which order h meets f_2.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Operating speed over the nearest resonance speed.",
+          "unit": "1",
+          "symbol": "n/n_r",
+          "symbol_latex": "n/n_r"
+        },
+        {
+          "name": "amplitude_ratio_2",
+          "description": "Amplitude of rotor 2 over rotor 1 in the first mode.",
+          "unit": "1",
+          "symbol": "φ_2/φ_1",
+          "symbol_latex": "\\varphi_2/\\varphi_1"
+        },
+        {
+          "name": "amplitude_ratio_3",
+          "description": "Amplitude of rotor 3 over rotor 1 in the first mode.",
+          "unit": "1",
+          "symbol": "φ_3/φ_1",
+          "symbol_latex": "\\varphi_3/\\varphi_1"
+        },
+        {
+          "name": "node_position",
+          "description": "Place of the node as a share of the flexibility between the rotors, from rotor 1 (two inertias).",
+          "unit": "1",
+          "symbol": "x_n",
+          "symbol_latex": "x_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ω² = k_1·(J_1 + J_2)/(J_1·J_2) (two inertias)",
+          "latex": "\\omega^2 = \\frac{k_1 (J_1 + J_2)}{J_1 J_2} \\quad \\text{(two inertias)}"
+        },
+        {
+          "text": "ω⁴ − p·ω² + q = 0 (three inertias)",
+          "latex": "\\omega^4 - p\\, \\omega^2 + q = 0 \\quad \\text{(three inertias)}"
+        },
+        {
+          "text": "p = k_1/J_1 + (k_1 + k_2)/J_2 + k_2/J_3",
+          "latex": "p = \\frac{k_1}{J_1} + \\frac{k_1 + k_2}{J_2} + \\frac{k_2}{J_3}"
+        },
+        {
+          "text": "q = k_1·k_2·(J_1 + J_2 + J_3)/(J_1·J_2·J_3)",
+          "latex": "q = \\frac{k_1 k_2 (J_1 + J_2 + J_3)}{J_1 J_2 J_3}"
+        },
+        {
+          "text": "f = ω/(2π), n = 60·f/h",
+          "latex": "f = \\frac{\\omega}{2 \\pi}, \\quad n = \\frac{60 f}{h}"
+        },
+        {
+          "text": "φ_2/φ_1 = 1 − ω_1²·J_1/k_1",
+          "latex": "\\frac{\\varphi_2}{\\varphi_1} = 1 - \\frac{\\omega_1^2 J_1}{k_1}"
+        },
+        {
+          "text": "x_n = J_2/(J_1 + J_2)",
+          "latex": "x_n = \\frac{J_2}{J_1 + J_2}"
+        }
+      ],
+      "assumptions": [
+        "The shafts have no mass and the rotors are rigid; both ends of the train are free to turn.",
+        "Linear stiffness, no damping, no backlash."
+      ],
+      "limitations": [
+        "With a gear between the rotors refer inertia and stiffness to one shaft with the speed ratio squared.",
+        "Rubber couplings stiffen with load and frequency; use their dynamic stiffness.",
+        "Amplitudes and stresses at resonance are not calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Free torsional vibration of two and three inertias in a row",
+          "license_status": "own_derivation",
+          "note": "Equations of motion J_i·φ_i'' = −Σ k·(φ_i − φ_j) for a free chain. Besides the rigid rotation, two inertias have ω² = k_1·(J_1 + J_2)/(J_1·J_2); three have ω⁴ − p·ω² + q = 0 with p = k_1/J_1 + (k_1 + k_2)/J_2 + k_2/J_3 and q = k_1·k_2·(J_1 + J_2 + J_3)/(J_1·J_2·J_3)."
+        }
+      ],
+      "related": [
+        "mechanical/M-2103",
+        "mechanical/M-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2109.yaml"
+      },
+      "name_zh": "两惯量与三惯量轴系的扭振固有频率",
+      "keywords": [
+        "torsional vibration",
+        "torsional natural frequency",
+        "torsional critical speed",
+        "two-mass system",
+        "three-mass system",
+        "drive train",
+        "elastic coupling",
+        "excitation order",
+        "扭振",
+        "扭转振动",
+        "扭振固有频率",
+        "双质量系统",
+        "联轴器扭转刚度",
+        "扭转临界转速",
+        "motor and pump coupling resonance",
+        "扭转共振",
+        "联轴器共振"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2109-torsional-natural-frequency",
+      "guidance": "Use this for a drive train that can be reduced to a motor, a machine and perhaps a coupling half or gearbox between them. Take shaft stiffness from mechanical/M-2103 and coupling stiffness from the catalogue; parts behind a gear are referred to one shaft with the speed ratio squared. Set the excitation order to the pulses per revolution, such as the number of blades or firings, and keep the operating speed clear of the resonance speeds.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2109-V1"
     },
     {
       "id": "mechanical/M-2205",
@@ -148817,6 +151296,300 @@
         }
       ],
       "featured_case": "M-2205-V1"
+    },
+    {
+      "id": "mechanical/M-3005",
+      "name": "Rolling bearing: dynamic equivalent load from radial and axial load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dynamic equivalent radial load P = X·F_r + Y·F_a of a radial rolling bearing, with the factors of ISO 281 for tapered, spherical and other roller bearings and self-aligning ball bearings from the contact angle, or with e, X and Y from the catalogue for deep groove and angular contact ball bearings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "single_row_roller: tapered or other single-row roller bearing. double_row_roller: spherical roller bearing or a pair mounted as a unit. double_row_self_aligning_ball: self-aligning ball bearing. factors_from_catalogue: any type, with your own e, X and Y.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_row_roller",
+            "double_row_roller",
+            "double_row_self_aligning_ball",
+            "factors_from_catalogue"
+          ]
+        },
+        {
+          "name": "radial_load",
+          "description": "Radial load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "axial_load",
+          "description": "Axial load on the bearing, including the axial force that a neighbouring tapered or angular contact bearing induces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "radial load only",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Nominal contact angle (not for factors_from_catalogue).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg",
+            "reason": "radial bearings have contact angles up to 45°"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "limit_e",
+          "description": "Limit e of F_a/F_r from the catalogue.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "factor_x",
+          "description": "Radial factor X for F_a/F_r > e.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "factor_y",
+          "description": "Axial factor Y for F_a/F_r > e.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "factor_y_below",
+          "description": "Axial factor for F_a/F_r ≤ e; above 0 for double-row bearings (Y_1 in catalogues).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "single-row bearing",
+            "unit": "1"
+          },
+          "symbol_latex": "Y_{1}"
+        },
+        {
+          "name": "dynamic_load_rating",
+          "description": "Basic dynamic load rating C (optional; gives C/P).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_load",
+          "description": "Dynamic equivalent load.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial over radial load.",
+          "unit": "1",
+          "symbol": "F_a/F_r",
+          "symbol_latex": "F_a/F_r"
+        },
+        {
+          "name": "limit_e_used",
+          "description": "Limit e that was used.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "factor_x_used",
+          "description": "Radial factor that was used.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "factor_y_used",
+          "description": "Axial factor that was used.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Load rating over equivalent load.",
+          "unit": "1",
+          "symbol": "C/P",
+          "symbol_latex": "C/P"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = X·F_r + Y·F_a",
+          "latex": "P = X F_r + Y F_a"
+        },
+        {
+          "text": "e = 1.5·tan α",
+          "latex": "e = 1.5 \\tan \\alpha"
+        },
+        {
+          "text": "X = 1, Y = 0 | 0.45·cot α | 0.42·cot α (F_a/F_r ≤ e)",
+          "latex": "X = 1,\\ Y = 0 \\mid 0.45 \\cot \\alpha \\mid 0.42 \\cot \\alpha \\quad (F_a/F_r \\le e)"
+        },
+        {
+          "text": "X = 0.4 | 0.67 | 0.65 (F_a/F_r > e)",
+          "latex": "X = 0.4 \\mid 0.67 \\mid 0.65 \\quad (F_a/F_r > e)"
+        },
+        {
+          "text": "Y = 0.4·cot α | 0.67·cot α | 0.65·cot α (F_a/F_r > e)",
+          "latex": "Y = 0.4 \\cot \\alpha \\mid 0.67 \\cot \\alpha \\mid 0.65 \\cot \\alpha \\quad (F_a/F_r > e)"
+        }
+      ],
+      "assumptions": [
+        "Constant loads; for a duty cycle find P for each step and go on with mechanical/M-3106.",
+        "The three values separated by | stand for single-row roller, double-row roller and double-row self-aligning ball bearings."
+      ],
+      "limitations": [
+        "The factors of deep groove and angular contact ball bearings depend on the axial load and the bearing; this calculation does not look them up.",
+        "The axial force that a tapered bearing induces under radial load is not calculated here.",
+        "Thrust bearings are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "5.2, 7.2, table 3 (self-aligning ball bearings) and table 8",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "P_r = X·F_r + Y·F_a with X, Y and e = 1.5·tan α for radial roller bearings with α ≠ 0 and self-aligning ball bearings; P_r = F_r for α = 0 under radial load only. ISO 281:2007 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3101",
+        "mechanical/M-3106",
+        "mechanical/M-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-3005.yaml"
+      },
+      "name_zh": "滚动轴承的当量动载荷 P = X·Fr + Y·Fa（ISO 281）",
+      "keywords": [
+        "equivalent dynamic load",
+        "bearing equivalent load",
+        "X and Y factors",
+        "radial and axial load",
+        "tapered roller bearing",
+        "spherical roller bearing",
+        "ISO 281",
+        "GB/T 6391",
+        "当量动载荷",
+        "轴承径向载荷",
+        "轴承轴向载荷",
+        "圆锥滚子轴承",
+        "调心滚子轴承",
+        "滚动轴承",
+        "径向力和轴向力",
+        "同时受径向和轴向力"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3005-bearing-equivalent-load",
+      "guidance": "Use this before a life calculation when a bearing carries an axial load as well as a radial one. Tapered, spherical and other roller bearings and self-aligning ball bearings need only the contact angle. For deep groove and angular contact ball bearings choose factors_from_catalogue and enter e, X and Y of the bearing. Remember the axial force that a tapered bearing at the other end of the shaft adds. Go on with mechanical/M-3101 for the life.",
+      "updated": "2026-12-22T06:54:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 455,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/455"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3005-V1"
     },
     {
       "id": "mechanical/M-3101",
@@ -170017,7 +172790,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{\\mathrm{ref}}"
+          "symbol_latex": "d_{ref}"
         },
         {
           "name": "reference_pipe_cost",
@@ -171676,7 +174449,7 @@
           "description": "Orifice that just passes the given water rate.",
           "unit": "mm",
           "symbol": "d_req",
-          "symbol_latex": "d_{\\mathrm{req}}"
+          "symbol_latex": "d_{req}"
         },
         {
           "name": "capacity_ratio",
@@ -178166,7 +180939,7 @@
           "description": "Inside diameter that just meets the velocity limit.",
           "unit": "mm",
           "symbol": "d_req",
-          "symbol_latex": "d_{\\mathrm{req}}"
+          "symbol_latex": "d_{req}"
         },
         {
           "name": "mixture_velocity",
@@ -196645,7 +199418,7 @@
           "description": "Length including valves and flanges.",
           "unit": "m",
           "symbol": "L_eq",
-          "symbol_latex": "L_{\\mathrm{eq}}"
+          "symbol_latex": "L_{eq}"
         }
       ],
       "formulas": [

@@ -1,0 +1,212 @@
+calculation: mechanical/M-2104
+cases:
+- id: M-2104-V1
+  title: Disk at mid span between hinged bearings
+  kind: hand_calculation
+  source: E·I = 206000·π·40⁴/64 = 2.58867e+10 N·mm². At mid span k = 48·E·I/L³ = 2426.8803 N/mm; ω = √(k·1000/20)
+    = 348.34468 rad/s = 3326.4467 rpm; δ = m·g/k = 0.080817 mm. A beam finite element model gives the same frequency.
+  inputs:
+    arrangement: between_hinged
+    disk_mass:
+      value: 20
+      unit: kg
+    disk_position:
+      value: 400
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    operating_speed:
+      value: 1500
+      unit: rpm
+    bearing_span:
+      value: 800
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 3326.44667
+        unit: rpm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 55.4407778
+        unit: Hz
+        rel_tol: 1.0e-06
+      shaft_stiffness:
+        value: 2.42688032
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      static_deflection:
+        value: 0.0808169229
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.450931625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2104-V2
+  title: Disk at mid span between clamped bearings
+  kind: hand_calculation
+  source: 'k = 192·E·I/L³ = 9707.5213 N/mm, four times the hinged value, so the speed doubles: 6652.8933 rpm.'
+  inputs:
+    arrangement: between_clamped
+    disk_mass:
+      value: 20
+      unit: kg
+    disk_position:
+      value: 400
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    bearing_span:
+      value: 800
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 6652.89333
+        unit: rpm
+        rel_tol: 1.0e-06
+      shaft_stiffness:
+        value: 9.7075213
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: M-2104-V3
+  title: Overhung disk on elastic bearings
+  kind: hand_calculation
+  source: 'c = 200, L = 800 mm: shaft c²(L + c)/(3EI) = 0.000515065 mm/N, bearings of 50 kN/mm add (200² + 1000²)/800²/50000
+    = 3.25e-05 mm/N. ω = √(1000/(15 x 0.000547565)) = 348.92872 rad/s. A beam finite element model on two springs
+    gives 348.929 rad/s.'
+  inputs:
+    arrangement: overhung
+    disk_mass:
+      value: 15
+      unit: kg
+    disk_position:
+      value: 200
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    bearing_stiffness:
+      value: 50
+      unit: kN/mm
+    bearing_span:
+      value: 800
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 3332.0238
+        unit: rpm
+        rel_tol: 1.0e-06
+      shaft_stiffness:
+        value: 1.82626873
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: M-2104-V4
+  title: Disk on a hollow clamped cantilever, close to the operating speed
+  kind: hand_calculation
+  source: 'k = 3·E·I/a³ with I = π(50⁴ − 30⁴)/64: 6112.1430 N/mm; ω = 781.80196 rad/s = 7465.6588 rpm. 7000 rpm
+    is 93.8 % of it.'
+  inputs:
+    arrangement: cantilever
+    disk_mass:
+      value: 10
+      unit: kg
+    disk_position:
+      value: 300
+      unit: mm
+    outer_diameter:
+      value: 50
+      unit: mm
+    inner_diameter:
+      value: 30
+      unit: mm
+    operating_speed:
+      value: 7000
+      unit: rpm
+  expect:
+    warnings:
+    - near_critical_speed
+    results:
+      critical_speed:
+        value: 7465.65878
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.937626565
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2104-B1
+  title: Operating speed just above the critical speed
+  kind: boundary
+  source: 'Disk at a quarter of the span: k = 3·E·I·L/(a²b²) = 4314.4539 N/mm, n_c = 4435.2622 rpm. At 1.25 times
+    that speed the shaft runs above the critical speed, outside the 20 % band.'
+  inputs:
+    arrangement: between_hinged
+    disk_mass:
+      value: 20
+      unit: kg
+    disk_position:
+      value: 200
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    operating_speed:
+      value: 5544.07777585
+      unit: rpm
+    bearing_span:
+      value: 800
+      unit: mm
+  expect:
+    warnings:
+    - above_critical_speed
+    results:
+      critical_speed:
+        value: 4435.26222
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2104-R1
+  title: Disk position outside the span
+  kind: reject
+  source: A disk between the bearings must lie inside the span.
+  inputs:
+    arrangement: between_hinged
+    disk_mass:
+      value: 20
+      unit: kg
+    disk_position:
+      value: 900
+      unit: mm
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 0
+      unit: mm
+    bearing_span:
+      value: 800
+      unit: mm
+  expect_error: invalid_value
