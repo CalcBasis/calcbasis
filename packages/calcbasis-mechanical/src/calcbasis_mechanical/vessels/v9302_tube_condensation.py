@@ -42,6 +42,14 @@ def _formula(v, ctx):
     method = v["method"]
     d = v["tube_inside_diameter"] / 1e3
     x = v["vapour_quality"]
+    if x >= 1.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID} does not apply to these inputs: at a vapour quality of 1 there is no condensate film, and "
+            "the in-tube condensation correlations do not apply (Shah's gives zero). No result is returned.",
+            hint="For the dry-vapour (desuperheating) zone use a single-phase gas coefficient; for the "
+            "condensing zone give a quality below 1.",
+        )
     mu, k, cp = v["liquid_viscosity"] / 1e3, v["liquid_conductivity"], v["liquid_specific_heat"]
     flux = v["mass_flow"] / (math.pi / 4.0 * d * d)
     re_lo = flux * d / mu
@@ -107,7 +115,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Condensation inside tubes (Shah, Akers, Boyko-Kruzhilin)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Local heat transfer coefficient of a pure vapour condensing inside a tube at a given vapour "
             "quality, by the Shah, Akers-Deans-Crosser or Boyko-Kruzhilin correlation, from the mass flow "
@@ -139,7 +147,7 @@ register(
             Param(
                 "vapour_quality",
                 "Mass fraction of vapour at the point considered. For a mean over a total condenser use "
-                "several qualities and average, or 0.5 as a first estimate.",
+                "several qualities and average, or 0.5 as a first estimate. Below 1: at 1 there is no condensate.",
                 symbol="x",
                 hard_min=0.0,
                 hard_max=1.0,

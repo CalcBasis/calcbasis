@@ -42,6 +42,13 @@ def knockdown(radius_to_thickness: float, load_case: str = "axial_compression") 
 def _formula(v, ctx):
     r, t, nu = v["mean_radius"], v["thickness"], v["poisson_ratio"]
     e = v["elastic_modulus"] * 1e3
+    if t >= 2.0 * r:
+        raise CalcError(
+            "invalid_value",
+            f"The thickness ({t:g} mm) is not less than twice the mean radius ({r:g} mm), so the inside "
+            "radius would be zero or negative. No result is returned.",
+            hint="Check the units, and whether a diameter was given as the radius.",
+        )
     ratio = r / t
     if ratio >= 1500.0:
         raise CalcError(
@@ -111,7 +118,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Axial buckling of a thin cylinder: classical stress and knockdown factor",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Classical elastic buckling stress of a thin unstiffened cylinder under axial compression or "
             "bending, the NASA SP-8007 lower-bound knockdown factor for imperfections, and the resulting "

@@ -97,3 +97,13 @@ cases:
       offset: {value: 1, unit: mm}
       angular_misalignment: {value: 1, unit: deg}
     expect_error: missing_input
+  - id: V-7014-R2
+    title: Offset larger than the plate thickness
+    kind: reject
+    source: >-
+      e = 20 mm on 12 mm plates: the plates no longer overlap (report of 2026-12-22).
+    inputs:
+      thickness: {value: 12, unit: mm}
+      offset: {value: 20, unit: mm}
+      membrane_stress: {value: 100, unit: MPa}
+    expect_error: out_of_scope

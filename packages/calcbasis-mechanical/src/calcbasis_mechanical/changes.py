@@ -583,6 +583,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-2015": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 216},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative.", "reason": "Found while checking the same gap reported for related calculations in the test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-2016": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
@@ -640,12 +641,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-3001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than half the outside diameter is refused (invalid_value): no such cylinder exists.", "reason": "Found while checking the same gap reported for related calculations in the test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3003": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than the outside radius is refused (invalid_value): no such sphere exists.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3010": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 243},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "An effective thickness not less than the outside radius is refused (invalid_value): no such sphere exists.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3013": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
@@ -655,21 +659,25 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-3101": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than the outside (crown or equivalent) radius is refused (invalid_value).", "reason": "Found while checking the same gap reported for related calculations in the test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3105": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 243},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "An effective thickness not less than the outside (crown or equivalent) radius is refused (invalid_value).", "reason": "Found while checking the same gap reported for related calculations in the test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3106": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 244},
     ],
     "mechanical/V-3301": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than the outside radius is refused (invalid_value): no such cylinder exists.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-3304": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 248},
     ],
     "mechanical/V-3305": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 217},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A thickness not less than twice the mean radius is refused (invalid_value): the inside radius would be zero or negative.", "reason": "Found while checking the same gap reported for related calculations in the test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-4001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 230},
@@ -752,6 +760,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-7014": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 232},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "An offset not less than the plate thickness is refused (out_of_scope): the plates no longer overlap and the bending model does not apply.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for inputs inside the method's range; these inputs are refused.", "pr": 478},
     ],
     "mechanical/V-7015": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 216},
@@ -795,6 +804,7 @@ CATALOG_CHANGES = {
     "mechanical/V-8313": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 238},
         {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged.", "pr": 249},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A bend mean radius not more than half the tube outside diameter is refused (invalid_value): the inside of the bend would have zero or negative radius.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for any possible input; impossible inputs are refused.", "pr": 478},
     ],
     "mechanical/V-8315": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 251},
@@ -862,6 +872,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-9302": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
+        {"version": "1.1.0", "date": "2026-12-22", "kind": "change", "summary": "A vapour quality of 1 is refused (out_of_scope): there is no condensate, and Shah's correlation gave a heat transfer coefficient of zero.", "reason": "Impossible inputs were accepted with at most a warning. Found in a test report of 2026-12-22.", "effect_on_results": "No change for inputs inside the method's range; these inputs are refused.", "pr": 478},
     ],
     "mechanical/V-9304": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 217},

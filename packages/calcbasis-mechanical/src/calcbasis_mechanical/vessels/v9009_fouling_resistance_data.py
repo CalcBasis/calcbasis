@@ -14,7 +14,8 @@ SOURCE = Source(
     "The book was not read: the values were taken from the reproduction of the table in a public NPTEL course "
     "(Process Design of Heat Exchangers, module 1, lecture 2), which gives both the coefficient and the "
     "resistance; the two columns were checked against each other as reciprocals, and the one entry that does "
-    "not match (oil-free steam, printed as 0.0025) is taken from the coefficient, 1/4000 = 0.00025 m²·K/W. "
+    "not match (oil-free steam, printed as 0.0025) is taken from the coefficient, 1/4000 = 0.00025 m²·K/W. The printed resistance column is rounded (0.0003 for 3000 W/(m²·K), 0.0001 for "
+    "12 000); here the resistance is the exact reciprocal of the coefficient. "
     "These are typical ranges, not the TEMA RGP-T-2.4 table, which was not found in a readable public source.",
 )
 
