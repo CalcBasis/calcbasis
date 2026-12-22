@@ -1170,3 +1170,60 @@ def test_start_delay_of_an_air_cylinder_scales_with_volume_and_conductance():
     heavy = {**cylinder, "load": "500 N"}
     later = _run("F-9213", **heavy, sonic_conductance="1 L/(s*bar)", drive_volume="0.04 L", brake_volume="0.3 L")
     assert later["pressure_time"] > small["pressure_time"]
+
+
+def test_dissolved_air_is_shared_between_oil_and_bubbles():
+    out = _run("F-1207", oil_volume="3 L", saturation_pressure="4 bar", pressure="-0.2 bar", allowed_share=0.1)
+    assert out["stays_dissolved"] + out["released_volume_normal"] == pytest.approx(out["dissolved_volume"])
+    limit = f"{out['least_pressure']} bar"
+    back = _run("F-1207", oil_volume="3 L", saturation_pressure="4 bar", pressure=limit)
+    assert back["gas_share"] == pytest.approx(0.1)
+
+
+def test_particle_sizes_survive_the_way_there_and_back():
+    last = 0.0
+    for size in (1, 3, 8, 14, 30, 75, 100):
+        new = _run("F-1303", old_size=f"{size} um")["size_new_scale"]
+        assert new > last
+        last = new
+        if size not in (1, 100):
+            assert _run("F-1303", new_size=f"{new} um")["size_old_scale"] == pytest.approx(size)
+
+
+def test_equal_throttle_stages_keep_out_of_cavitation():
+    first = _run("F-1414", inlet_pressure="180 bar", outlet_pressure="3 bar")
+    assert first["stages"] > 1
+    stage = _run("F-1414", inlet_pressure="180 bar", outlet_pressure=f"{first['first_stage_outlet_pressure']} bar")
+    assert stage["reserve"] >= 1.0
+    assert stage["stages"] == 1
+
+
+def test_pneumatic_coefficients_lead_back_to_the_same_valve():
+    valve = _run("F-9202", sonic_conductance="3.7 L/(s*bar)", critical_pressure_ratio=0.27)
+    units = {"effective_area": " mm**2", "kv": "", "cv": "", "nominal_flow": " L/min"}
+    for name, unit in units.items():
+        value = valve[f"{name}_result"]
+        given = {name: f"{value}{unit}" if unit else value}
+        back = _run("F-9202", critical_pressure_ratio=0.27, **given)
+        assert back["sonic_conductance_result"] == pytest.approx(3.7)
+
+
+def test_nominal_flow_agrees_with_the_iso_6358_flow():
+    valve = _run("F-9202", sonic_conductance="2 L/(s*bar)", critical_pressure_ratio=0.35)
+    flow = _run(
+        "F-9201",
+        sonic_conductance="2 L/(s*bar)",
+        critical_pressure_ratio=0.35,
+        inlet_pressure="6 bar",
+        outlet_pressure="5 bar",
+        atmospheric_pressure="1 bar",
+        air_temperature="20 degC",
+    )
+    assert valve["nominal_flow_result"] == pytest.approx(flow["flow_rate"])
+
+
+def test_regulator_spring_holds_the_new_balance():
+    parts = {"seat_diameter": "8 mm", "diaphragm_diameter": "50 mm"}
+    full = _run("F-9407", set_pressure="4 bar", inlet_pressure="150 bar", lowest_inlet_pressure="30 bar", **parts)
+    empty = _run("F-9407", set_pressure=f"{full['outlet_without_flow']} bar", inlet_pressure="30 bar", **parts)
+    assert empty["spring_force"] == pytest.approx(full["spring_force"])

@@ -65,7 +65,7 @@
     "fluid-power-basics": {
       "name": "Fluid power basics",
       "name_zh": "流体动力基础",
-      "description": "Power, viscosity over temperature and pressure, viscosity grades, blends and the temperature window of an oil, density, compressibility, water content, specific heat and thermal conductivity of hydraulic oil, force between pistons, air bubbles under pressure and the gas laws: the relations that pumps, cylinders, valves and accumulators share."
+      "description": "Power, viscosity over temperature and pressure, viscosity grades, blends and the temperature window of an oil, density, compressibility, measured or estimated, dissolved air, water content, specific heat and thermal conductivity of hydraulic oil, force between pistons, air bubbles under pressure and the gas laws: the relations that pumps, cylinders, valves and accumulators share."
     },
     "hydraulic-pumps-motors": {
       "name": "Hydraulic pumps and motors",
@@ -80,12 +80,12 @@
     "hydraulic-valves-leakage": {
       "name": "Hydraulic valves, orifices and leakage",
       "name_zh": "液压阀、孔口与缝隙泄漏",
-      "description": "Flow and pressure drop of orifices, also with thick oil, short holes, narrow bores and valves, speed control by throttling and its drift with the oil temperature, openings of spools, notches and poppets, flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way, cartridge and hose burst valves, flow dividers and priority valves, the signal and ramp of proportional valves, losses at idle, pressure drop curves, leakage, friction and side force in narrow gaps, and the pressures that hold a load."
+      "description": "Flow and pressure drop of orifices, also with thick oil, short holes, narrow bores and valves, speed control by throttling and its drift with the oil temperature, openings of spools, notches and poppets, flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way, cartridge and hose burst valves, flow dividers and priority valves, the signal and ramp of proportional valves, losses at idle, the frequency response a servo valve needs, cavitation, pressure drop curves, leakage, friction and side force in narrow gaps, and the pressures that hold a load."
     },
     "hydraulic-accumulators": {
       "name": "Hydraulic accumulators",
       "name_zh": "蓄能器",
-      "description": "Usable oil volume, size and precharge pressure of gas-charged accumulators, nitrogen as a real gas and its adiabatic exponent, gas bottles, weight and spring accumulators, accumulators against shocks, pulsation and thermal expansion, for emergencies, pressure compensators under water, the time to empty, the switching cycle of the pump, and the hydropneumatic spring."
+      "description": "Usable oil volume, size and precharge pressure of gas-charged accumulators, nitrogen as a real gas and its adiabatic exponent, gas bottles, weight and spring accumulators, accumulators against shocks, pulsation and thermal expansion, for emergencies, pressure compensators under water, the largest flow, the time to empty, the switching cycle of the pump, and the hydropneumatic spring."
     },
     "hydraulic-heat-balance": {
       "name": "Heating and cooling of hydraulic systems",
@@ -95,12 +95,12 @@
     "hydraulic-filters": {
       "name": "Hydraulic filters",
       "name_zh": "液压过滤器",
-      "description": "How well a filter element holds back dirt, the pressure drop of housing and element at your flow and viscosity, the size and the life of the element, the cleanliness code of the oil, its target and the older NAS class, the breather of the tank, and the time an offline filter needs to clean a tank."
+      "description": "How well a filter element holds back dirt, the pressure drop of housing and element at your flow and viscosity, the size and the life of the element, the cleanliness code of the oil, its target and the older NAS class, the old and new scale of particle sizes, the breather of the tank, and the time an offline filter needs to clean a tank."
     },
     "hydraulic-lines": {
       "name": "Hydraulic lines and hoses",
       "name_zh": "液压管路与软管",
-      "description": "Bore and pressure drop of hydraulic pipes and hoses, also with cold oil, the pressure that reaches the pump inlet, the distance between tube clamps, the length of a hose, its change and swelling under pressure, its pressure rating and its reaction when it bursts, and the flow that flushes a pipe clean."
+      "description": "Bore and pressure drop of hydraulic pipes, hoses and quick couplings, also with cold oil, the pressure that reaches the pump inlet, the distance between tube clamps, the length of a hose, its change and swelling under pressure, its pressure rating and its reaction when it bursts, and the flow that flushes a pipe clean."
     },
     "hydraulic-system-sizing": {
       "name": "Loads, pump flow and reservoir of hydraulic systems",
@@ -120,7 +120,7 @@
     "compressed-air": {
       "name": "Compressed air supply and flow",
       "name_zh": "压缩空气供给与流量",
-      "description": "Free and reference air flows, flow and size of pneumatic valves, also from a flow test, pressure boosters, parts in series and in parallel, ring mains, blow nozzles, leaks, leak tests, size, power and yearly cost of the compressor, receiver size, time and temperature of filling and emptying tanks, dew point, condensate, aftercoolers and dryers, heat recovery, and the effect of altitude."
+      "description": "Free and reference air flows, flow and size of pneumatic valves, also from a flow test, their coefficients C, b, S, Cv and Kv, pressure boosters, parts in series and in parallel, pipe fittings, filters, regulators and lubricators, ring mains, blow nozzles, leaks, leak tests, size, power and yearly cost of the compressor, receiver size, time and temperature of filling and emptying tanks, dew point, condensate, aftercoolers and dryers, heat recovery, and the effect of altitude."
     },
     "vacuum-handling": {
       "name": "Vacuum handling",
@@ -394,7 +394,7 @@
     }
   },
   "counts": {
-    "available": 1442,
+    "available": 1453,
     "hosted": 112,
     "planned": 0
   },
@@ -18914,6 +18914,560 @@
       "featured_case": "F-1205-V1"
     },
     {
+      "id": "mechanical/F-1206",
+      "name": "Bulk modulus of a mineral oil estimated from its viscosity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimates the bulk modulus of a mineral hydraulic oil at any pressure and temperature when only its viscosity is known: isothermal secant and tangent values and the isentropic one for fast changes, with the loss of volume under pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the oil at the temperature below, without pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_min": 2.0,
+            "soft_max": 1000.0,
+            "unit": "mm**2/s",
+            "reason": "viscosities of usual oils"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "soft_min": 0.0,
+            "soft_max": 150.0,
+            "unit": "degC",
+            "reason": "the correlation was made for warm oils"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "soft_max": 1400.0,
+            "unit": "bar",
+            "reason": "stated to hold up to 140 MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "without pressure",
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio c_p/c_v of the oil, the isentropic over the isothermal modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.3,
+            "unit": "1",
+            "reason": "hydraulic oils lie near 1.1 to 1.2"
+          },
+          "default": {
+            "value": 1.12,
+            "reason": "typical oil, as in mechanical/F-1202",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "density",
+          "description": "Density at this temperature without pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_0",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "secant_modulus",
+          "description": "Isothermal secant modulus from zero to this pressure.",
+          "unit": "MPa",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "tangent_modulus",
+          "description": "Isothermal tangent modulus at this pressure.",
+          "unit": "MPa",
+          "symbol": "K_T",
+          "symbol_latex": "K_{T}"
+        },
+        {
+          "name": "isentropic_tangent_modulus",
+          "description": "Tangent modulus for fast changes.",
+          "unit": "MPa",
+          "symbol": "K_S",
+          "symbol_latex": "K_S"
+        },
+        {
+          "name": "zero_pressure_modulus",
+          "description": "Modulus without pressure.",
+          "unit": "MPa",
+          "symbol": "B_0",
+          "symbol_latex": "B_{0}"
+        },
+        {
+          "name": "pressure_slope",
+          "description": "Rise of the secant modulus with pressure.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "volume_reduction",
+          "description": "Share of the volume lost under this pressure.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "density_under_pressure",
+          "description": "Density under this pressure.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "log10(B_0/GPa) = 0.3766·(log10 ν)^0.3307 − 0.2766",
+          "latex": "\\log_{10} \\frac{B_0}{\\mathrm{GPa}} = 0.3766\\, (\\log_{10} \\nu)^{0.3307} - 0.2766"
+        },
+        {
+          "text": "m = 5.851 − 0.01382·t",
+          "latex": "m = 5.851 - 0.01382\\, t"
+        },
+        {
+          "text": "B = B_0 + m·p",
+          "latex": "B = B_0 + m\\, p"
+        },
+        {
+          "text": "K_T = B·(B − p)/B_0, K_S = κ·K_T",
+          "latex": "K_T = \\frac{B\\, (B - p)}{B_0}, \\quad K_S = \\kappa\\, K_T"
+        },
+        {
+          "text": "ε = p/B, ρ = ρ_0/(1 − ε)",
+          "latex": "\\varepsilon = \\frac{p}{B}, \\quad \\rho = \\frac{\\rho_0}{1 - \\varepsilon}"
+        }
+      ],
+      "assumptions": [
+        "The oil is a mineral oil without polymer additives and without free air."
+      ],
+      "limitations": [
+        "Free air makes the oil far softer below about 100 bar: go on with mechanical/F-1204.",
+        "The stated error is 3.7 % in one source and 7.3 % in the other. Use a measured value where you have one, with mechanical/F-1202.",
+        "Water-based and synthetic fluids do not follow this correlation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fluid bulk modulus: a literature survey",
+          "license_status": "method_cited",
+          "publisher": "H. Gholizadeh, R. Burton and G. Schoenau, International Journal of Fluid Power 12 (2011)",
+          "year": 2011,
+          "section": "Correlations of Song et al. and of Klaus and O'Brien",
+          "url": "https://journals.riverpublishers.com/index.php/IJFP/article/download/430/211/1087",
+          "note": "Read for the correlation of Song et al. for the isothermal secant modulus of mineral oils (0.3766, 0.3307 and 0.2766; slope 5.851 - 0.01382·t), stated to hold within 3.7 % up to 140 MPa, and for the slope 5.30 of Klaus and O'Brien. The papers of these authors themselves were not read."
+        },
+        {
+          "title": "Modeling and experimental evaluation of the effective bulk modulus for a mixture of hydraulic oil and air",
+          "license_status": "method_cited",
+          "publisher": "H. Gholizadeh, University of Saskatchewan (thesis)",
+          "url": "https://core.ac.uk/download/226156434.pdf",
+          "note": "Read as a second copy of the same correlation, to check its numbers. It prints 7.3 % in place of 3.7 % for the accuracy."
+        }
+      ],
+      "related": [
+        "mechanical/F-1202",
+        "mechanical/F-1204",
+        "mechanical/F-1203",
+        "mechanical/F-1103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-1206.yaml"
+      },
+      "name_zh": "由粘度和温度估算矿物油的体积弹性模量",
+      "keywords": [
+        "estimate bulk modulus mineral oil",
+        "bulk modulus from viscosity",
+        "oil compressibility correlation temperature pressure",
+        "Song correlation bulk modulus",
+        "Klaus O'Brien bulk modulus",
+        "体积弹性模量 估算",
+        "矿物油 弹性模量 经验式",
+        "由粘度求弹性模量",
+        "油液压缩性 经验公式",
+        "液压油 体积模量 温度 压力",
+        "no bulk modulus in the data sheet",
+        "弹性模量没有数据",
+        "油的刚度估算"
+      ],
+      "group": "fluid-power-basics",
+      "slug": "f-1206-oil-bulk-modulus-estimate",
+      "guidance": "Use this when the data sheet of an oil gives no bulk modulus. Go on with the result in mechanical/F-1203 for compressed volumes, or in mechanical/F-1204 when the oil carries free air. The viscosity at another temperature is in mechanical/F-1103.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-1206-V1"
+    },
+    {
+      "id": "mechanical/F-1207",
+      "name": "Air dissolved in hydraulic oil and set free when the pressure falls",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume of air a hydraulic fluid holds in solution at a pressure (Henry's law with the Bunsen coefficient), how much of it comes out when the pressure falls, for example in a suction line, and the lowest pressure for a given share of gas.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fluid",
+          "description": "Fluid; sets the Bunsen coefficient.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mineral_oil",
+            "phosphate_ester",
+            "vegetable_oil",
+            "silicone_oil",
+            "water"
+          ],
+          "default": {
+            "value": "mineral_oil",
+            "reason": "most common fluid"
+          }
+        },
+        {
+          "name": "bunsen_coefficient",
+          "description": "Bunsen coefficient, if you have a better value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.3,
+            "unit": "1",
+            "reason": "silicone oil, the highest value of the source, reaches 0.25"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "oil_volume",
+          "description": "Volume of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "saturation_pressure",
+          "description": "Gauge pressure at which the fluid took up its air; 0 in an open tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "open tank",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "pressure",
+          "description": "Lower gauge pressure, negative in a suction line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the gas that comes out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "temperature of the coefficients",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "allowed_share",
+          "description": "Share of gas in the volume you accept, for the least pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{a}"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bunsen_used",
+          "description": "Bunsen coefficient used.",
+          "unit": "1",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "dissolved_volume",
+          "description": "Air in solution, as volume at 20 °C and 1.013 bar.",
+          "unit": "L",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "released_volume_normal",
+          "description": "Air that can come out, as volume at 20 °C and 1.013 bar.",
+          "unit": "L",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "released_volume",
+          "description": "The same at the low pressure and its temperature.",
+          "unit": "L",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "gas_share",
+          "description": "Share of this gas in the volume of oil and gas.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "stays_dissolved",
+          "description": "Air that stays in solution, at 20 °C and 1.013 bar.",
+          "unit": "L",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "least_pressure",
+          "description": "Gauge pressure at which the accepted share is reached.",
+          "unit": "bar",
+          "symbol": "p_min",
+          "symbol_latex": "p_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_1 = α·V·p_1/p_n",
+          "latex": "V_1 = \\alpha V \\frac{p_1}{p_n}"
+        },
+        {
+          "text": "V_n = α·V·(p_1 − p_2)/p_n, V_s = V_1 − V_n",
+          "latex": "V_n = \\alpha V \\frac{p_1 - p_2}{p_n}, \\quad V_s = V_1 - V_n"
+        },
+        {
+          "text": "V_2 = V_n·p_n/p_2·T/T_n",
+          "latex": "V_2 = V_n \\frac{p_n}{p_2} \\cdot \\frac{T}{T_n}"
+        },
+        {
+          "text": "x = V_2/(V_2 + V)",
+          "latex": "x = \\frac{V_2}{V_2 + V}"
+        },
+        {
+          "text": "p_min = α·p_1·τ/[α·τ + x_a/(1 − x_a)], τ = T/T_n",
+          "latex": "p_{min} = \\frac{\\alpha\\, p_1 \\tau}{\\alpha\\, \\tau + x_a / (1 - x_a)}, \\quad \\tau = \\frac{T}{T_n}"
+        }
+      ],
+      "assumptions": [
+        "The oil is saturated at the first pressure, and all air above the new balance comes out. Pressures in the formulas are absolute; p_n = 1.01325 bar, T_n = 293.15 K."
+      ],
+      "limitations": [
+        "In a real pump there is only a fraction of a second: less air comes out than given here. The result is the upper limit.",
+        "The coefficient hardly changes with the temperature for mineral oil; that change is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Air release of used hydraulic mineral-based oils",
+          "license_status": "method_cited",
+          "publisher": "M. Kambič and D. Lovrec, International Conference Fluid Power 2023, University of Maribor Press",
+          "year": 2023,
+          "section": "Table 1 and equation 1",
+          "url": "https://old.press.um.si/index.php/ump/catalog/view/811/1155/3430",
+          "note": "Read for the law of Henry and Dalton with the Bunsen coefficient and for its values at 20 °C and 1013 mbar: mineral oil 0.07 to 0.09, silicone oil 0.15 to 0.25, phosphate ester and vegetable oil about 0.09, water 0.0187. The upper ends are preset here."
+        },
+        {
+          "title": "Cavitation inception in spool valves",
+          "license_status": "method_cited",
+          "publisher": "C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981)",
+          "year": 1981,
+          "url": "https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf",
+          "note": "Read for a check of the size: 8 to 10 % by volume for lubricating oils, 2 % for water."
+        }
+      ],
+      "related": [
+        "mechanical/F-1204",
+        "mechanical/F-1414",
+        "mechanical/F-1213"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-1207.yaml"
+      },
+      "name_zh": "油液中溶解的空气与降压析出量",
+      "keywords": [
+        "dissolved air in hydraulic oil",
+        "Bunsen coefficient oil",
+        "Henry law air solubility oil",
+        "air release suction line",
+        "gas bubbles low pressure oil",
+        "油中溶解空气",
+        "空气溶解度 液压油",
+        "本生系数",
+        "析气 吸油管",
+        "亨利定律 油",
+        "air comes out of the oil",
+        "油里析出气泡",
+        "溶解空气"
+      ],
+      "group": "fluid-power-basics",
+      "slug": "f-1207-dissolved-air-in-oil",
+      "guidance": "Use this to judge a suction line, or a return line in which the pressure falls suddenly. Air in solution does no harm; it is the bubbles that make the oil soft and the pump loud. How bubbles soften the oil is in mechanical/F-1204.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-1207-V1"
+    },
+    {
       "id": "mechanical/F-1211",
       "name": "Specific heat and thermal conductivity of mineral oil",
       "version": "1.0.0",
@@ -20035,6 +20589,169 @@
         }
       ],
       "featured_case": "F-1302-V1"
+    },
+    {
+      "id": "mechanical/F-1303",
+      "name": "Particle size on the old (ACFTD) and new (ISO MTD) scale",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts a particle size measured with the old calibration by test dust ACFTD (ISO 4402) into the size in µm(c) of the present calibration (ISO 11171), or back, for example to compare the fineness of old and new filter elements.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "old_size",
+          "description": "Size on the old scale (ACFTD, ISO 4402).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "new_size",
+          "description": "Size on the new scale in µm(c) (ISO 11171).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "size_old_scale",
+          "description": "Size on the old scale.",
+          "unit": "um",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "size_new_scale",
+          "description": "Size on the new scale, µm(c).",
+          "unit": "um",
+          "symbol": "d_c1",
+          "symbol_latex": "d_{c,1}"
+        },
+        {
+          "name": "size_ratio",
+          "description": "New size over old size.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_c1 = [4.14^2.25 + (1.24·d^0.875)^2.25]^(1/2.25), sizes in µm",
+          "latex": "d_{c,1} = \\left[ 4.14^{2.25} + \\left( 1.24\\, d^{0.875} \\right)^{2.25} \\right]^{1/2.25}"
+        },
+        {
+          "text": "d_1 = {[(d_c^2.25 − 4.14^2.25)^(1/2.25)]/1.24}^(1/0.875)",
+          "latex": "d_1 = \\left[ \\frac{\\left( d_c^{2.25} - 4.14^{2.25} \\right)^{1/2.25}}{1.24} \\right]^{1/0.875}"
+        },
+        {
+          "text": "k = d_c1/d_1",
+          "latex": "k = \\frac{d_{c,1}}{d_1}"
+        }
+      ],
+      "assumptions": [
+        "The same particle is meant on both scales; only the way of measuring it changed."
+      ],
+      "limitations": [
+        "The curve is a fit within 1.6 % of the pairs in the sources, close enough to compare filters, not to calibrate a counter.",
+        "A beta ratio cannot be carried over exactly: it also depends on the dust of the test."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis fit: one smooth curve through the pairs of sizes of both sources",
+          "license_status": "own_derivation",
+          "note": "It meets all thirteen pairs within 1.6 %."
+        },
+        {
+          "title": "ISO/TR 16386:1999, Impact of changes in ISO fluid power particle counting (free sample)",
+          "license_status": "method_cited",
+          "publisher": "ISO, sample by iTeh",
+          "year": 1999,
+          "section": "Table 1",
+          "url": "https://cdn.standards.iteh.ai/samples/30945/5bce68afe8494f4dabeb62195df3ea79/ISO-TR-16386-1999.pdf",
+          "note": "Read for the eleven pairs of sizes from 1 to 40 µm, to which the curve used here was fitted."
+        },
+        {
+          "title": "What to do now that ACFTD is discontinued",
+          "license_status": "method_cited",
+          "publisher": "Beckman Coulter",
+          "url": "https://media.beckman.com/-/media/pdf-assets/application-notes/particle-counting-hiac-acftd-calibration-discontinue-to-do-201903.pdf",
+          "note": "Read for the pairs 50 µm with 38 µm(c) and 100 µm with 68.8 µm(c)."
+        }
+      ],
+      "related": [
+        "mechanical/F-1301",
+        "mechanical/F-1305",
+        "mechanical/F-1302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-1303.yaml"
+      },
+      "name_zh": "颗粒尺寸新旧标定对照（ACFTD 与 µm(c)）",
+      "keywords": [
+        "ACFTD to ISO MTD",
+        "ISO 4402 to ISO 11171",
+        "micron(c) conversion",
+        "old and new particle size filter",
+        "µm(c) meaning",
+        "颗粒尺寸 新旧标定",
+        "ACFTD 微米 µm(c)",
+        "ISO 11171 标定",
+        "过滤精度 新旧对照",
+        "滤芯精度 µm(c)",
+        "old filter rating",
+        "旧标准微米",
+        "新标准微米"
+      ],
+      "group": "hydraulic-filters",
+      "slug": "f-1303-particle-size-scales",
+      "guidance": "Use this when a machine book from before about 2000 names a filter in plain micrometres and the new element is given in µm(c). The two scales cross near 10 µm: below, the new number is larger; above, it is smaller.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-1303-V1"
     },
     {
       "id": "mechanical/F-1304",
@@ -25131,6 +25848,278 @@
         }
       ],
       "featured_case": "F-1413-V1"
+    },
+    {
+      "id": "mechanical/F-1414",
+      "name": "Cavitation index of a hydraulic orifice or valve and the stages to avoid it",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tells whether the oil jet behind an orifice, throttle or valve edge is likely to cavitate, from the pressures before and behind it, with the outlet pressure that prevents it and the number of throttles in series that share the drop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inlet_pressure",
+          "description": "Gauge pressure before the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Gauge pressure behind the opening; 0 for a free return to the tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "critical_index",
+          "description": "Index below which cavitation begins.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "the source measured 0.23 to 0.64, rising with the Reynolds number"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "just above the highest value measured in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "vapour_pressure",
+          "description": "Absolute vapour pressure of the fluid; nearly 0 for mineral oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_v",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "mineral oil",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cavitation_index",
+          "description": "Cavitation index; the higher, the safer.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "reserve",
+          "description": "Index over the critical one; at least 1.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "least_outlet_pressure",
+          "description": "Outlet pressure (gauge) that prevents cavitation; negative means none is needed.",
+          "unit": "bar",
+          "symbol": "p_2min",
+          "symbol_latex": "p_{2,min}"
+        },
+        {
+          "name": "largest_drop",
+          "description": "Largest drop with your outlet pressure.",
+          "unit": "bar",
+          "symbol": "Δp_max",
+          "symbol_latex": "\\Delta p_{max}"
+        },
+        {
+          "name": "stages",
+          "description": "Equal throttles in series that share the drop without cavitation.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "first_stage_outlet_pressure",
+          "description": "Gauge pressure behind the first of them.",
+          "unit": "bar",
+          "symbol": "p_z1",
+          "symbol_latex": "p_{z,1}"
+        },
+        {
+          "name": "jet_velocity",
+          "description": "Speed of the jet with a single opening.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ = (p_2 − p_v)/(p_1 − p_2)",
+          "latex": "\\sigma = \\frac{p_2 - p_v}{p_1 - p_2}"
+        },
+        {
+          "text": "S = σ/σ_c",
+          "latex": "S = \\frac{\\sigma}{\\sigma_c}"
+        },
+        {
+          "text": "p_2min = (σ_c·p_1 + p_v)/(1 + σ_c)",
+          "latex": "p_{2,min} = \\frac{\\sigma_c\\, p_1 + p_v}{1 + \\sigma_c}"
+        },
+        {
+          "text": "Δp_max = (p_2 − p_v)/σ_c",
+          "latex": "\\Delta p_{max} = \\frac{p_2 - p_v}{\\sigma_c}"
+        },
+        {
+          "text": "z ≥ ln[(p_1 − p_v)/(p_2 − p_v)]/ln[(1 + σ_c)/σ_c]",
+          "latex": "z \\ge \\frac{\\ln \\left[ (p_1 - p_v) / (p_2 - p_v) \\right]}{\\ln \\left[ (1 + \\sigma_c) / \\sigma_c \\right]}"
+        },
+        {
+          "text": "p_z1 = p_v + (p_1 − p_v)·[(p_2 − p_v)/(p_1 − p_v)]^(1/z)",
+          "latex": "p_{z,1} = p_v + (p_1 - p_v) \\left( \\frac{p_2 - p_v}{p_1 - p_v} \\right)^{1/z}"
+        },
+        {
+          "text": "v = √[2·(p_1 − p_2)/ρ]",
+          "latex": "v = \\sqrt{\\frac{2\\, (p_1 - p_2)}{\\rho}}"
+        }
+      ],
+      "assumptions": [
+        "The pressure far behind the opening is the one that counts. All pressures in the formulas are absolute."
+      ],
+      "limitations": [
+        "The preset index comes from two spool valves with sharp edges at Reynolds numbers of about 100 to 700. Long bores and rounded edges behave differently.",
+        "Cavitation at its onset does no harm in most valves. Air that comes out of solution starts earlier, see mechanical/F-1207.",
+        "Every relief valve that opens to the tank runs far below the critical index; there the result shows why it is noisy, not that it is wrong."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cavitation inception in spool valves",
+          "license_status": "method_cited",
+          "publisher": "C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981)",
+          "year": 1981,
+          "url": "https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf",
+          "note": "Read for a check of the size: 8 to 10 % by volume for lubricating oils, 2 % for water."
+        },
+        {
+          "title": "CalcBasis derivation: pressure limits and stages from the cavitation index",
+          "license_status": "own_derivation",
+          "note": "The definition of the index is solved for either pressure; equal stages all run at the same index."
+        }
+      ],
+      "related": [
+        "mechanical/F-1207",
+        "mechanical/F-1401",
+        "mechanical/F-1412"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-1414.yaml"
+      },
+      "name_zh": "节流口与阀口的气穴系数及多级节流级数",
+      "keywords": [
+        "cavitation index orifice oil",
+        "hydraulic valve cavitation check",
+        "throttle noise cavitation back pressure",
+        "multi stage orifice cavitation",
+        "cavitation number spool valve",
+        "气穴 判据",
+        "节流口 气蚀",
+        "阀口 空化 系数",
+        "多级节流 防气穴",
+        "背压 防气蚀",
+        "throttle hisses",
+        "节流阀啸叫",
+        "阀口气穴"
+      ],
+      "group": "hydraulic-valves-leakage",
+      "slug": "f-1414-orifice-cavitation-index",
+      "guidance": "Use this when a throttle or valve hisses or its edges wear away. A higher pressure behind it is the simplest cure; if that is not possible, share the drop between several throttles. Their openings are in mechanical/F-1412.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-1414-V1"
     },
     {
       "id": "mechanical/F-2001",
@@ -54239,6 +55228,253 @@
       "featured_case": "F-4405-V1"
     },
     {
+      "id": "mechanical/F-4407",
+      "name": "Servo valve frequency response against the natural frequency of the axis",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether a servo or proportional valve is fast enough for a hydraulic axis: the frequency at 90° phase lag the valve needs, which of the two limits the axis, and the closed-loop bandwidth that can be reached.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axis_frequency",
+          "description": "Natural frequency of the axis with its load, see mechanical/F-8301.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_n"
+        },
+        {
+          "name": "valve_frequency",
+          "description": "Frequency at which the valve lags by 90°, from its data sheet at the signal you use.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "least_ratio",
+          "description": "Valve frequency over axis frequency, at least.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.0,
+            "unit": "1",
+            "reason": "below 1 the valve limits the axis"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "rule of Moog",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "damping",
+          "description": "Damping ratio of the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "low friction guides, as in the example of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "wanted_bandwidth",
+          "description": "Closed-loop bandwidth you want.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_b",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_valve_frequency",
+          "description": "Frequency at 90° lag the valve should have.",
+          "unit": "Hz",
+          "symbol": "f_vn",
+          "symbol_latex": "f_{v,n}"
+        },
+        {
+          "name": "frequency_ratio",
+          "description": "Valve frequency over axis frequency.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "fastest_axis",
+          "description": "Highest axis frequency this valve is good for.",
+          "unit": "Hz",
+          "symbol": "f_nmax",
+          "symbol_latex": "f_{n,max}"
+        },
+        {
+          "name": "limiting_frequency",
+          "description": "The lower of the two frequencies.",
+          "unit": "Hz",
+          "symbol": "f_l",
+          "symbol_latex": "f_{l}"
+        },
+        {
+          "name": "bandwidth_limit",
+          "description": "Highest closed-loop bandwidth when the axis is the slower one.",
+          "unit": "Hz",
+          "symbol": "f_bmax",
+          "symbol_latex": "f_{b,max}"
+        },
+        {
+          "name": "needed_axis_frequency",
+          "description": "Natural frequency the wanted bandwidth needs.",
+          "unit": "Hz",
+          "symbol": "f_nn",
+          "symbol_latex": "f_{n,n}"
+        },
+        {
+          "name": "bandwidth_use",
+          "description": "Wanted bandwidth over the limit.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_vn = k·f_n, r = f_v/f_n",
+          "latex": "f_{v,n} = k\\, f_n, \\quad r = \\frac{f_v}{f_n}"
+        },
+        {
+          "text": "f_nmax = f_v/k",
+          "latex": "f_{n,max} = \\frac{f_v}{k}"
+        },
+        {
+          "text": "f_l = min(f_v, f_n)",
+          "latex": "f_l = \\min(f_v, f_n)"
+        },
+        {
+          "text": "f_bmax = 2·ζ·f_n for f_v ≥ f_n",
+          "latex": "f_{b,max} = 2\\, \\zeta f_n \\quad (f_v \\ge f_n)"
+        },
+        {
+          "text": "f_nn = f_b/(2·ζ), x = f_b/f_bmax",
+          "latex": "f_{n,n} = \\frac{f_b}{2\\, \\zeta}, \\quad x = \\frac{f_b}{f_{b,max}}"
+        }
+      ],
+      "assumptions": [
+        "A plain position loop with proportional gain. Pressure or acceleration feedback raises the damping and with it the limit."
+      ],
+      "limitations": [
+        "The frequency of a valve falls with the size of the signal and rises with the supply pressure: read the curve for 100 % signal and for small signals.",
+        "The damping is rarely known before the axis runs; 0.03 to 0.2 is a common guess."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Valves introduction",
+          "license_status": "method_cited",
+          "publisher": "Moog",
+          "url": "https://www.moog.com/literature/ICD/Valves-Introduction.pdf",
+          "note": "Read for the rule that the 90° phase point of the valve should exceed the resonant frequency of the load by a factor of three or more."
+        },
+        {
+          "title": "The importance of frequency response",
+          "license_status": "method_cited",
+          "publisher": "Power & Motion",
+          "url": "https://www.powermotiontech.com/hydraulics/hydraulic-valves/article/21885043/the-importance-of-frequency-response",
+          "note": "Read for the rule that the lower of the two frequencies limits the axis, for the bandwidth 2·ζ·f_n when the axis is the slower one, and for the example with 18 Hz, 65 Hz and a damping of 0.05."
+        }
+      ],
+      "related": [
+        "mechanical/F-8301",
+        "mechanical/F-8306",
+        "mechanical/F-4403",
+        "mechanical/F-4411"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-4407.yaml"
+      },
+      "name_zh": "伺服阀频响与液压轴固有频率的匹配",
+      "keywords": [
+        "servo valve bandwidth axis",
+        "valve 90 degree phase lag frequency",
+        "valve frequency response selection",
+        "closed loop bandwidth hydraulic axis",
+        "proportional valve fast enough",
+        "伺服阀 频响 选择",
+        "阀 相位滞后 90度 频率",
+        "比例阀 频宽",
+        "系统带宽 匹配",
+        "伺服阀 固有频率 倍数",
+        "valve fast enough",
+        "伺服阀够不够快",
+        "阀的频宽"
+      ],
+      "group": "hydraulic-valves-leakage",
+      "slug": "f-4407-servo-valve-bandwidth",
+      "guidance": "Use this once the size of the valve is known from mechanical/F-4403 and the frequency of the axis from mechanical/F-8301. If the axis limits, a faster valve does not help: shorten the oil column or take a larger cylinder. The gain of the loop is in mechanical/F-8306.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-4407-V1"
+    },
+    {
       "id": "mechanical/F-4408",
       "name": "Three-way valve with a single-rod cylinder: control pressure, speeds and forces",
       "version": "1.0.0",
@@ -58363,6 +59599,288 @@
         }
       ],
       "featured_case": "F-5112-V1"
+    },
+    {
+      "id": "mechanical/F-5205",
+      "name": "Pressure drop of hydraulic quick couplings",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure and power lost in one or more hydraulic quick couplings at your flow, from one point of the maker's curve, with the largest flow for an allowed drop and the size to look for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Flow through the couplings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "rated_flow",
+          "description": "Flow of one point of the maker's curve, or the rated flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_N",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{N}"
+        },
+        {
+          "name": "rated_drop",
+          "description": "Drop of one connected coupling at this flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_N",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_N"
+        },
+        {
+          "name": "couplings",
+          "description": "Couplings in a row; count the return line too when it carries the same flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one coupling",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "allowed_drop",
+          "description": "Drop you accept for all of them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_a",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_a"
+        },
+        {
+          "name": "bore",
+          "description": "Smallest bore of the coupling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "density",
+          "description": "Density of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "curve_density",
+          "description": "Density for which the curve holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_N",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{N}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_drop",
+          "description": "Drop of all couplings.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "drop_of_one",
+          "description": "Drop of one coupling.",
+          "unit": "bar",
+          "symbol": "Δp_1",
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "power_loss",
+          "description": "Power turned into heat.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "Flow through one coupling at a drop of 1 bar.",
+          "unit": "L/min",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "largest_flow",
+          "description": "Flow at which the accepted drop is reached.",
+          "unit": "L/min",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "needed_rated_flow",
+          "description": "Flow a larger coupling should pass at the drop of the curve point.",
+          "unit": "L/min",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the smallest bore.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp_1 = Δp_N·(Q/Q_N)²·ρ/ρ_N",
+          "latex": "\\Delta p_1 = \\Delta p_N \\left( \\frac{Q}{Q_N} \\right)^2 \\frac{\\rho}{\\rho_N}"
+        },
+        {
+          "text": "Δp = z·Δp_1, P = Δp·Q",
+          "latex": "\\Delta p = z\\, \\Delta p_1, \\quad P = \\Delta p\\, Q"
+        },
+        {
+          "text": "Q_1 = Q_N/√Δp_N, in L/min with Δp_N in bar",
+          "latex": "Q_1 = \\frac{Q_N}{\\sqrt{\\Delta p_N}}"
+        },
+        {
+          "text": "Q_max = Q·√(Δp_a/Δp), Q_n = Q_N·√(Δp/Δp_a)",
+          "latex": "Q_{max} = Q \\sqrt{\\frac{\\Delta p_a}{\\Delta p}}, \\quad Q_n = Q_N \\sqrt{\\frac{\\Delta p}{\\Delta p_a}}"
+        },
+        {
+          "text": "v = 4·Q/(π·d²)",
+          "latex": "v = \\frac{4 Q}{\\pi d^2}"
+        }
+      ],
+      "assumptions": [
+        "The drop grows with the square of the flow, as in a short passage with sharp turns."
+      ],
+      "limitations": [
+        "With thick cold oil the drop is higher: use a point of the curve near your viscosity.",
+        "The two directions of a coupling can differ; take the worse curve.",
+        "A coupling left half open or damaged can shut a line: a relief valve must protect it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/F-4005",
+        "mechanical/F-5003",
+        "mechanical/F-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-5205.yaml"
+      },
+      "name_zh": "液压快换接头的压力损失",
+      "keywords": [
+        "quick coupling pressure drop",
+        "quick disconnect hydraulic flow",
+        "flat face coupler pressure loss",
+        "coupling rated flow",
+        "quick release coupling heat loss",
+        "快换接头 压降",
+        "快速接头 流量",
+        "平面快换接头 损失",
+        "快插接头 压力损失",
+        "快换接头 选型",
+        "quick disconnect",
+        "快速接头",
+        "快插接头"
+      ],
+      "group": "hydraulic-lines",
+      "slug": "f-5205-quick-coupling-loss",
+      "guidance": "Use this for attachments and test hoses: a coupling chosen by the thread of the hose is often the narrowest place of the whole circuit. Hoses and fittings are in mechanical/F-5003.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-5205-V1"
     },
     {
       "id": "mechanical/F-6001",
@@ -63069,6 +64587,360 @@
         }
       ],
       "featured_case": "F-6115-V1"
+    },
+    {
+      "id": "mechanical/F-6116",
+      "name": "Accumulator discharge flow: valve, port and piston speed limits",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether an accumulator can give its oil fast enough: flow from volume and time, share of the largest flow of a bladder accumulator, speed of the piston, velocity and loss in the port, and how many accumulators are needed side by side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Largest flow the system draws from the accumulators.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "volume",
+          "description": "Or: oil given in one stroke.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔV",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "time",
+          "description": "Time in which it is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Largest flow over the mean one; the flow is highest at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "steady flow, held by a valve",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "accumulators",
+          "description": "Accumulators side by side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one accumulator",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "allowed_flow",
+          "description": "Largest flow of one accumulator from its data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_a",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "piston_bore",
+          "description": "Bore of a piston accumulator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowed_piston_speed",
+          "description": "Highest piston speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "3 ft/s of HYDAC; low-friction pistons run up to 3.6 m/s",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_a"
+        },
+        {
+          "name": "port_bore",
+          "description": "Bore of the oil port.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "port_loss_coefficient",
+          "description": "Loss coefficient of the port with its valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "sharp entry and exit, 0.5 + 1",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "density",
+          "description": "Density of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 870.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_flow",
+          "description": "Largest flow of all accumulators.",
+          "unit": "L/min",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "flow_each",
+          "description": "Flow of each accumulator.",
+          "unit": "L/min",
+          "symbol": "Q_z",
+          "symbol_latex": "Q_{z}"
+        },
+        {
+          "name": "use_of_flow",
+          "description": "Flow over the allowed one.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "piston_speed",
+          "description": "Speed of the piston.",
+          "unit": "m/s",
+          "symbol": "v_p",
+          "symbol_latex": "v_{p}"
+        },
+        {
+          "name": "flow_at_piston_limit",
+          "description": "Flow at the highest piston speed.",
+          "unit": "L/min",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "port_velocity",
+          "description": "Velocity in the oil port.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "port_loss",
+          "description": "Pressure lost in the port.",
+          "unit": "bar",
+          "symbol": "Δp_1",
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "accumulators_needed",
+          "description": "Accumulators needed side by side.",
+          "unit": "1",
+          "symbol": "z_n",
+          "symbol_latex": "z_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_1 = Q, or Q_1 = k·ΔV/t",
+          "latex": "Q_1 = Q \\quad \\text{or} \\quad Q_1 = k\\, \\frac{\\Delta V}{t}"
+        },
+        {
+          "text": "Q_z = Q_1/z, x = Q_z/Q_a",
+          "latex": "Q_z = \\frac{Q_1}{z}, \\quad x = \\frac{Q_z}{Q_a}"
+        },
+        {
+          "text": "v_p = 4·Q_z/(π·D²), Q_p = π·D²/4·v_a",
+          "latex": "v_p = \\frac{4 Q_z}{\\pi D^2}, \\quad Q_p = \\frac{\\pi D^2}{4}\\, v_a"
+        },
+        {
+          "text": "v = 4·Q_z/(π·d²), Δp_1 = K·ρ·v²/2",
+          "latex": "v = \\frac{4 Q_z}{\\pi d^2}, \\quad \\Delta p_1 = K \\frac{\\rho v^2}{2}"
+        },
+        {
+          "text": "z_n ≥ max(Q_1/Q_a, Q_1/Q_p)",
+          "latex": "z_n \\ge \\max \\left( \\frac{Q_1}{Q_a},\\ \\frac{Q_1}{Q_p} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The accumulators are alike and share the flow evenly."
+      ],
+      "limitations": [
+        "The largest flow depends on the size and the oil valve: take it from the data sheet. As a guide, large bladder types reach 1820 L/min, diaphragm types 227 L/min and piston types 7570 L/min.",
+        "Whether the gas still pushes hard enough at the end is in mechanical/F-6101 and mechanical/F-6111."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Accumulator application guide",
+          "license_status": "method_cited",
+          "publisher": "HYDAC",
+          "url": "https://betterfit-us.hydac.com/wp-content/uploads/Accumulator-Application-Guide.pdf",
+          "note": "Read for the largest flows of the three types: bladder up to 480 gpm (1820 L/min), diaphragm up to 60 gpm (227 L/min), piston up to 2000 gpm (7570 L/min), and for the upright position preferred for bladder and piston types."
+        },
+        {
+          "title": "Piston accumulators, series SK",
+          "license_status": "method_cited",
+          "publisher": "HYDAC",
+          "url": "https://www.hydac.com/media/local_resources_usa/downloads/catalog/accumulators/accumulators-pdfs/piston-accumulators_sk.pdf",
+          "note": "Read for the highest continuous piston speeds: 3 ft/s for one piston design, 12 ft/s for a low-friction one, and 15 ft/s in short bursts."
+        },
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/F-6101",
+        "mechanical/F-6111",
+        "mechanical/F-5002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-6116.yaml"
+      },
+      "name_zh": "蓄能器最大排油流量与活塞速度校核",
+      "keywords": [
+        "accumulator maximum discharge flow",
+        "most flow a bladder accumulator can deliver",
+        "piston accumulator speed limit",
+        "accumulator port velocity",
+        "number of accumulators for flow",
+        "蓄能器 最大流量",
+        "蓄能器 排油速度",
+        "活塞式蓄能器 速度",
+        "皮囊蓄能器 最大排油流量",
+        "蓄能器 接口流速",
+        "accumulator deliver litres per minute",
+        "蓄能器放油快",
+        "活塞蓄能器速度"
+      ],
+      "group": "hydraulic-accumulators",
+      "slug": "f-6116-accumulator-discharge-flow",
+      "guidance": "Use this after the volume of the accumulator is fixed by mechanical/F-6101: short strokes ask for more flow than one accumulator of that volume may give. Several smaller ones side by side then do better than a large one.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-6116-V1"
     },
     {
       "id": "mechanical/F-6117",
@@ -80152,6 +82024,288 @@
       "featured_case": "F-9201-V1"
     },
     {
+      "id": "mechanical/F-9202",
+      "name": "Pneumatic valve coefficients: C and b, Cv, Kv, effective area S and nominal flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Turns one flow coefficient of a pneumatic valve or fitting into the others: sonic conductance C, effective area S, Cv, Kv and the nominal flow from 6 to 5 bar, with the critical pressure ratio b that the older coefficients leave out.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sonic_conductance",
+          "description": "Sonic conductance C, in L/(s·bar).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "L/(s*bar)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(s*bar)"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area S.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "kv",
+          "description": "Kv: m³/h of water at 1 bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_v"
+        },
+        {
+          "name": "cv",
+          "description": "Cv: US gallons per minute of water at 1 psi.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "nominal_flow",
+          "description": "Nominal flow from 7 to 6 bar absolute (6 to 5 bar gauge), as volume at 1 bar and 20 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Critical pressure ratio b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "soft_max": 0.55,
+            "unit": "1",
+            "reason": "0.528 is the value of an ideal nozzle"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "middle value of pneumatic valves",
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sonic_conductance_result",
+          "description": "Sonic conductance.",
+          "unit": "L/(s*bar)",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "effective_area_result",
+          "description": "Effective area.",
+          "unit": "mm**2",
+          "symbol": "S_1",
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "kv_result",
+          "description": "Kv.",
+          "unit": "1",
+          "symbol": "K_v1",
+          "symbol_latex": "K_{v,1}"
+        },
+        {
+          "name": "cv_result",
+          "description": "Cv.",
+          "unit": "1",
+          "symbol": "C_v1",
+          "symbol_latex": "C_{v,1}"
+        },
+        {
+          "name": "nominal_flow_result",
+          "description": "Nominal flow from 6 to 5 bar.",
+          "unit": "L/min",
+          "symbol": "Q_n1",
+          "symbol_latex": "Q_{n,1}"
+        },
+        {
+          "name": "choked_flow",
+          "description": "Largest flow at 6 bar into the open air.",
+          "unit": "L/min",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "area_over_cv",
+          "description": "S over Cv for this b.",
+          "unit": "1",
+          "symbol": "k_S",
+          "symbol_latex": "k_{S}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S = 5·C, S in mm², C in dm³/(s·bar)",
+          "latex": "S = 5\\, C"
+        },
+        {
+          "text": "K_v = 3.6·C·√[2·ρ_0/(ρ_w·(1 − b))], ρ_0 = 1.185, ρ_w = 1000 kg/m³",
+          "latex": "K_v = 3.6\\, C \\sqrt{\\frac{2 \\rho_0}{\\rho_w (1 - b)}}"
+        },
+        {
+          "text": "C_v = 1.1561·K_v",
+          "latex": "C_v = 1.1561\\, K_v"
+        },
+        {
+          "text": "Q_n = 60·C·7·√{1 − [(6/7 − b)/(1 − b)]²}",
+          "latex": "Q_n = 60\\, C \\cdot 7\\, \\sqrt{1 - \\left( \\frac{6/7 - b}{1 - b} \\right)^2}"
+        },
+        {
+          "text": "Q_max = 60·C·7",
+          "latex": "Q_{max} = 60\\, C \\cdot 7"
+        },
+        {
+          "text": "k_S = S/C_v",
+          "latex": "k_S = \\frac{S}{C_v}"
+        }
+      ],
+      "assumptions": [
+        "The flow follows the ellipse of ISO 6358 with the exponent 0.5, at 20 °C."
+      ],
+      "limitations": [
+        "Cv and Kv say nothing about b. When b is not known, the largest flow is uncertain by about 15 % either way.",
+        "The test standards allow 15 % of scatter, and some makers give Cv = S/18 whatever b is.",
+        "A nominal flow is also given for 0 °C or for 1.013 bar: check the reference of the data sheet, see mechanical/F-9001."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: Kv and Cv of a pneumatic component from C and b",
+          "license_status": "own_derivation",
+          "note": "Kv is defined with water at a small pressure drop. For a drop near zero the ellipse of ISO 6358 has the same form, and setting both equal gives Kv from C and b."
+        },
+        {
+          "title": "Flow-rate characteristics of fluid control equipment (Best Pneumatics)",
+          "license_status": "method_cited",
+          "publisher": "SMC",
+          "url": "https://cdn.smcworld.com/catalog/BEST-Guide-en/pdf/7-p0002-0016-ryutaiseigyo_en.pdf",
+          "note": "Read for the relation S = 5.0·C between the effective area in mm² and the sonic conductance in dm³/(s·bar)."
+        },
+        {
+          "title": "Sorting out the truth about pneumatic standards",
+          "license_status": "method_cited",
+          "publisher": "Machine Design",
+          "url": "https://www.machinedesign.com/archive/sorting-out-truth-about-pneumatic-standards",
+          "note": "Read as a check: S = 5·C, S/Cv = 18 for valves with b from 0.3 to 0.5, and the remark that valves with the same Cv but b = 0.1 and 0.5 differ by more than 30 % in their largest flow."
+        },
+        {
+          "title": "ISO 6358:1989 Pneumatic fluid power - Components using compressible fluids - Determination of flow-rate characteristics (official preview)",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 1989,
+          "section": "3.2, 3.3 and 4.2",
+          "url": "https://cdn.standards.iteh.ai/samples/12666/7293e1c72ee24a5d8b863a2f0f801114/ISO-6358-1989.pdf",
+          "note": "The free preview was read for the definitions of the sonic conductance and the critical pressure ratio and for the reference atmosphere (20 °C, 1 bar, 65 % relative humidity). The rest of the standard was not read."
+        },
+        {
+          "title": "Constant Area Pneumatic Orifice (ISO 6358) block, reference page",
+          "license_status": "method_cited",
+          "publisher": "MathWorks",
+          "url": "https://es.mathworks.com/help/simscape/ref/constantareapneumaticorificeiso6358.html",
+          "note": "Read for the choked and the subsonic equation, the reference temperature 293.15 K and the density 1.185 kg/m³."
+        }
+      ],
+      "related": [
+        "mechanical/F-9201",
+        "mechanical/F-9206",
+        "mechanical/F-9212",
+        "mechanical/F-9205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9202.yaml"
+      },
+      "name_zh": "气动阀流量系数互换（C、b、S、Cv、Kv）",
+      "keywords": [
+        "Cv to C sonic conductance",
+        "Kv to C pneumatic valve",
+        "effective area S mm2 to Cv",
+        "nominal flow rate Qn 6 to 5 bar",
+        "convert pneumatic valve flow coefficients",
+        "Cv值 与 声速流导 C",
+        "有效截面积 S 与 Cv",
+        "标准额定流量 气动阀",
+        "气动阀 Kv C b",
+        "流导 C 值 有效面积",
+        "compare valve catalogues",
+        "有效截面积",
+        "声速流导"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9202-pneumatic-flow-coefficients",
+      "guidance": "Use this to compare valves of makers that print different coefficients. Go on with C and b in mechanical/F-9201, which gives the flow at any pair of pressures. With a small pressure drop two valves of the same Cv behave alike; near the largest flow they do not.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9202-V1"
+    },
+    {
       "id": "mechanical/F-9204",
       "name": "Compressed air leak: flow and yearly cost",
       "version": "1.0.0",
@@ -82311,7 +84465,7 @@
       "group": "pneumatics",
       "slug": "f-9213-air-cylinder-delay",
       "guidance": "Use this when a machine waits for its cylinders: it shows whether the valve, the tube or the emptying of the other chamber takes the time. A larger exhaust or a quick exhaust valve on the cylinder helps most. The travel time itself is in mechanical/F-9215.",
-      "updated": "2026-12-22T15:14:27+00:00",
+      "updated": "2026-12-22T15:14:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84938,6 +87092,593 @@
       "featured_case": "F-9310-V1"
     },
     {
+      "id": "mechanical/F-9403",
+      "name": "Bends, elbows and tees in compressed air: length of straight pipe to add",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Turns the bends, elbows and tees of a compressed air line into a length of straight pipe, and adds it to the pipe for the pressure drop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Inside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pipe_length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "bends",
+          "description": "Long 90° bends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "elbows",
+          "description": "Sharp 90° elbows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "tees_run",
+          "description": "Tees the air passes straight on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "tees_side",
+          "description": "Tees in which the air turns into or out of the branch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{4}"
+        },
+        {
+          "name": "other_ratio",
+          "description": "Other parts: sum of their equivalent lengths over the bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{x}"
+        },
+        {
+          "name": "other_length",
+          "description": "Other parts: sum of their equivalent lengths, for example of a dryer or valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "m"
+          },
+          "symbol_latex": "L_x"
+        },
+        {
+          "name": "drop_per_length",
+          "description": "Pressure drop of one metre of straight pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_L",
+          "unit": "bar/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar/m"
+          },
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "allowed_drop",
+          "description": "Drop you accept for the line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_a",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_length",
+          "description": "Length to use for the pressure drop.",
+          "unit": "m",
+          "symbol": "L_t",
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "fitting_length",
+          "description": "Equivalent length of all fittings.",
+          "unit": "m",
+          "symbol": "L_f",
+          "symbol_latex": "L_{f}"
+        },
+        {
+          "name": "bend_length",
+          "description": "Part of bends and elbows.",
+          "unit": "m",
+          "symbol": "L_b",
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "tee_length",
+          "description": "Part of the tees.",
+          "unit": "m",
+          "symbol": "L_3",
+          "symbol_latex": "L_3"
+        },
+        {
+          "name": "length_factor",
+          "description": "Total length over the straight pipe.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure drop of the line.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "use_of_drop",
+          "description": "Drop over the accepted one.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_b = (12·n_1 + 22·n_2)·d",
+          "latex": "L_b = (12\\, n_1 + 22\\, n_2)\\, d"
+        },
+        {
+          "text": "L_3 = (16·n_3 + 56·n_4)·d",
+          "latex": "L_3 = (16\\, n_3 + 56\\, n_4)\\, d"
+        },
+        {
+          "text": "L_f = L_b + L_3 + k_x·d + L_x",
+          "latex": "L_f = L_b + L_3 + k_x d + L_x"
+        },
+        {
+          "text": "L_t = L + L_f, k = L_t/L",
+          "latex": "L_t = L + L_f, \\quad k = \\frac{L_t}{L}"
+        },
+        {
+          "text": "Δp = p_L·L_t, x = Δp/Δp_a",
+          "latex": "\\Delta p = p_L L_t, \\quad x = \\frac{\\Delta p}{\\Delta p_a}"
+        }
+      ],
+      "assumptions": [
+        "All parts have the bore of the pipe, and the flow is turbulent."
+      ],
+      "limitations": [
+        "The ratios are middle values; the source varies by up to about 15 % around them with the size.",
+        "Filters, dryers and quick couplings often lose more than all bends together: add them with their own drop."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Compressed air pipes: fittings and pressure loss",
+          "license_status": "method_cited",
+          "publisher": "The Engineering ToolBox",
+          "url": "https://engineeringtoolbox.com/compressed-air-pressure-drop-fittings-d_1279.html",
+          "note": "Read for the equivalent lengths at 25, 50, 80 and 100 mm. Divided by the bore they are nearly the same for all sizes: 10 to 12 for a bend, 20 to 24 for an elbow, 16 to 17 for the run and 54 to 58 for the side outlet of a tee."
+        }
+      ],
+      "related": [
+        "mechanical/P-411",
+        "mechanical/F-9406",
+        "mechanical/P-309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9403.yaml"
+      },
+      "name_zh": "压缩空气管件的当量长度",
+      "keywords": [
+        "equivalent length fittings compressed air",
+        "compressed air tee run and branch",
+        "air pipe effective length",
+        "compressed air bends in metres",
+        "fittings of a ring main",
+        "压缩空气管道 当量长度",
+        "压缩空气 三通 支管",
+        "气管 管件 折算长度",
+        "空压管路 弯头 损失",
+        "压缩空气 管件",
+        "elbows as metres of pipe",
+        "弯头相当于直管",
+        "气管弯头"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9403-air-fitting-length",
+      "guidance": "Use this before you size a compressed air pipe: enter the total length in mechanical/P-411. A branch taken off through the side of a tee costs as much as more than two elbows.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9403-V1"
+    },
+    {
+      "id": "mechanical/F-9405",
+      "name": "Filter, regulator and lubricator size: pressure drop at your air flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure lost in a row of compressed air filters, open regulators and lubricators at your flow and pressure, from one point of each maker's curve, with the worst unit and the largest flow for an allowed drop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "Largest air flow, as free air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Pressure in front of the units. Gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "most compressed air networks work below about 10 bar; check the unit"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "units",
+          "description": "One row for each unit in the order of the flow: a point of its curve.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "rated_flow",
+              "description": "Flow of the point, as free air.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_i",
+              "unit": "L/min",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "L/min"
+              },
+              "symbol_latex": "Q_{i}"
+            },
+            {
+              "name": "rated_pressure",
+              "description": "Inlet pressure of the curve, gauge.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "p_i",
+              "unit": "bar",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "bar"
+              },
+              "symbol_latex": "p_{i}"
+            },
+            {
+              "name": "rated_drop",
+              "description": "Pressure drop of the point.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δp_i",
+              "unit": "bar",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "bar"
+              },
+              "symbol_latex": "\\Delta p_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "allowed_drop",
+          "description": "Drop you accept for all units.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_a",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_a"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_drop",
+          "description": "Drop of all units.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Gauge pressure behind the last unit.",
+          "unit": "bar",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "worst_unit",
+          "description": "Row with the largest drop.",
+          "unit": "1",
+          "symbol": "i_w",
+          "symbol_latex": "i_{w}"
+        },
+        {
+          "name": "worst_drop",
+          "description": "Drop of this unit.",
+          "unit": "bar",
+          "symbol": "Δp_w",
+          "symbol_latex": "\\Delta p_w"
+        },
+        {
+          "name": "use_of_drop",
+          "description": "Total drop over the accepted one.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "largest_flow",
+          "description": "Flow at which the accepted drop is reached.",
+          "unit": "L/min",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ_i = Δp_i·(Q/Q_i)²·(p_i + p_atm)/p_ein,i",
+          "latex": "\\delta_i = \\Delta p_i \\left( \\frac{Q}{Q_i} \\right)^2 \\frac{p_i + p_{atm}}{p_{in,i}}"
+        },
+        {
+          "text": "p_ein,1 = p_1 + p_atm, p_ein,i+1 = p_ein,i − δ_i",
+          "latex": "p_{in,1} = p_1 + p_{atm}, \\quad p_{in,i+1} = p_{in,i} - \\delta_i"
+        },
+        {
+          "text": "Δp = Σδ_i, p_2 = p_1 − Δp",
+          "latex": "\\Delta p = \\sum \\delta_i, \\quad p_2 = p_1 - \\Delta p"
+        },
+        {
+          "text": "x = Δp/Δp_a, Q_max ≈ Q·√(Δp_a/Δp)",
+          "latex": "x = \\frac{\\Delta p}{\\Delta p_a}, \\quad Q_{max} \\approx Q \\sqrt{\\frac{\\Delta p_a}{\\Delta p}}"
+        }
+      ],
+      "assumptions": [
+        "Each unit is a plain resistance; its drop is small against the absolute pressure."
+      ],
+      "limitations": [
+        "A regulator that is throttling holds its outlet by itself: here it counts only when it is fully open. Its fall with the flow is in mechanical/F-9407.",
+        "A dirty filter element takes several times the drop of a clean one: leave room for it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: pressure drop of a flow resistance for air at another flow and pressure",
+          "license_status": "own_derivation",
+          "note": "A small drop grows with density and the square of the velocity. Density goes with the absolute pressure and the velocity against it, so the drop goes with the square of the free air flow over the absolute pressure."
+        }
+      ],
+      "related": [
+        "mechanical/F-9407",
+        "mechanical/F-9403",
+        "mechanical/F-9206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9405.yaml"
+      },
+      "name_zh": "气源处理三联件的压力损失与选型",
+      "keywords": [
+        "FRL sizing pressure drop",
+        "air filter regulator lubricator selection",
+        "compressed air filter pressure drop at other pressure",
+        "air preparation unit flow",
+        "service unit size",
+        "气源处理三联件 选型",
+        "过滤减压阀 压降",
+        "油雾器 流量 压降",
+        "空气过滤器 压降 换压力",
+        "三联件 流量",
+        "FRL",
+        "三联件",
+        "二联件"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9405-air-preparation-unit",
+      "guidance": "Use this when the curves of the maker are for another pressure than yours. A set chosen by its thread alone is often too small, and every bar lost here has to be made by the compressor.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9405-V1"
+    },
+    {
       "id": "mechanical/F-9406",
       "name": "Compressed air ring main: flow in both arms and lowest pressure",
       "version": "1.0.0",
@@ -85232,6 +87973,319 @@
         }
       ],
       "featured_case": "F-9406-V1"
+    },
+    {
+      "id": "mechanical/F-9407",
+      "name": "Pressure regulator droop and supply pressure effect",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How far the outlet pressure of a pressure regulator falls when air or gas flows (droop) and how far it rises when the inlet pressure falls, from data sheet values or from its seat, diaphragm and spring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "set_pressure",
+          "description": "Outlet pressure set without flow. Gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Inlet pressure while it was set. Gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "lowest_inlet_pressure",
+          "description": "Lowest inlet pressure later on, for example of an almost empty bottle. Gauge pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1b",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{1b}"
+        },
+        {
+          "name": "supply_effect",
+          "description": "Rise of the outlet for each bar the inlet falls, from the data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "seat_diameter",
+          "description": "Diameter of the seat, for an unbalanced poppet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "diaphragm_diameter",
+          "description": "Effective diameter of the diaphragm or piston.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "droop",
+          "description": "Fall of the outlet at your flow, from the flow curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_Q",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_Q"
+        },
+        {
+          "name": "spring_rate",
+          "description": "Or: rate of the setting spring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "valve_lift",
+          "description": "Lift of the poppet at your flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "allowed_change",
+          "description": "Change of the outlet you accept.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_a",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_with_flow",
+          "description": "Outlet pressure at the lowest inlet with flow.",
+          "unit": "bar",
+          "symbol": "p_2Q",
+          "symbol_latex": "p_{2Q}"
+        },
+        {
+          "name": "outlet_without_flow",
+          "description": "Outlet pressure at the lowest inlet without flow.",
+          "unit": "bar",
+          "symbol": "p_2b",
+          "symbol_latex": "p_{2b}"
+        },
+        {
+          "name": "outlet_rise",
+          "description": "Rise because the inlet falls.",
+          "unit": "bar",
+          "symbol": "Δp_1",
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "droop_used",
+          "description": "Fall because of the flow.",
+          "unit": "bar",
+          "symbol": "Δp_2",
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "supply_effect_used",
+          "description": "Rise per bar of inlet pressure.",
+          "unit": "1",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "spring_force",
+          "description": "Force of the setting spring.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "relative_change",
+          "description": "Change of the outlet against the set pressure.",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "use_of_change",
+          "description": "Larger of both changes over the accepted one.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F = p_2·(A_m − A_s) + p_1·A_s, A = π·d²/4",
+          "latex": "F = p_2 (A_m - A_s) + p_1 A_s, \\quad A = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "k_1 = A_s/(A_m − A_s) = d_s²/(d_m² − d_s²), or k_p",
+          "latex": "k_1 = \\frac{A_s}{A_m - A_s} = \\frac{d_s^2}{d_m^2 - d_s^2} \\quad \\text{or} \\quad k_p"
+        },
+        {
+          "text": "Δp_1 = k_1·(p_1 − p_1b), p_2b = p_2 + Δp_1",
+          "latex": "\\Delta p_1 = k_1 (p_1 - p_{1b}), \\quad p_{2b} = p_2 + \\Delta p_1"
+        },
+        {
+          "text": "Δp_2 = c·h/(A_m − A_s), or Δp_Q",
+          "latex": "\\Delta p_2 = \\frac{c\\, h}{A_m - A_s} \\quad \\text{or} \\quad \\Delta p_Q"
+        },
+        {
+          "text": "p_2Q = p_2b − Δp_2, δ = p_2Q/p_2 − 1",
+          "latex": "p_{2Q} = p_{2b} - \\Delta p_2, \\quad \\delta = \\frac{p_{2Q}}{p_2} - 1"
+        },
+        {
+          "text": "x = max(Δp_1, Δp_2)/Δp_a",
+          "latex": "x = \\frac{\\max(\\Delta p_1, \\Delta p_2)}{\\Delta p_a}"
+        }
+      ],
+      "assumptions": [
+        "The inlet pressure pushes the poppet shut, as in most single-stage regulators. The spring keeps its rate over the lift."
+      ],
+      "limitations": [
+        "A balanced poppet has almost no supply effect, and in some designs the inlet pressure opens the poppet: then the outlet falls with the inlet. Take the value of the data sheet.",
+        "Friction adds a difference between rising and falling flow. At rest the outlet stands a little higher still, because the seat must be pressed shut."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow curves and calculations",
+          "license_status": "method_cited",
+          "publisher": "Emerson (TESCOM)",
+          "url": "https://emerson.com/documents/automation/flow-curves-calculations-bulletin-en-176368.pdf",
+          "note": "Read for the meaning of droop and of the decaying inlet characteristic, and for the examples: 4 psi per 100 psi turn 200 into 320 psi when the inlet falls by 3000 psi, 0.75 psi per 100 psi give 22.5 psi."
+        },
+        {
+          "title": "CalcBasis derivation: forces on the diaphragm and the poppet of a regulator",
+          "license_status": "own_derivation",
+          "note": "The inlet pressure pushes the poppet shut on the area of the seat, the outlet pressure pushes on the diaphragm, and the spring holds against both."
+        }
+      ],
+      "related": [
+        "mechanical/F-9405",
+        "mechanical/F-9201",
+        "mechanical/F-9206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-9407.yaml"
+      },
+      "name_zh": "减压阀出口压力的变化（流量与气源压力影响）",
+      "keywords": [
+        "regulator droop calculation",
+        "supply pressure effect regulator",
+        "decaying inlet characteristic",
+        "pressure regulator outlet rises when bottle empties",
+        "regulator seat diaphragm area",
+        "减压阀 流量特性",
+        "减压阀 压力特性",
+        "减压器 出口压力 升高",
+        "减压阀 出口压力 下降",
+        "气瓶减压器 出口变化",
+        "bottle regulator",
+        "减压器",
+        "出口压力不稳"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9407-pressure-regulator-droop",
+      "guidance": "Use this for a gas bottle that empties while a regulator feeds a process, or for a cylinder whose force must stay the same whether air flows or not. Two regulators in series multiply their supply effects and so almost remove the rise.",
+      "updated": "2026-12-22T15:28:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 491,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/491"
+            }
+          ]
+        }
+      ],
+      "featured_case": "F-9407-V1"
     },
     {
       "id": "mechanical/F-9408",
@@ -121938,7 +124992,7 @@
           "description": "Web shear strength coefficient.",
           "unit": "1",
           "symbol": "C_v1",
-          "symbol_latex": "C_{\\mathrm{v1}}"
+          "symbol_latex": "C_{v,1}"
         },
         {
           "name": "utilization",
