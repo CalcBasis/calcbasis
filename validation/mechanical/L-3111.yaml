@@ -1,0 +1,111 @@
+calculation: mechanical/L-3111
+cases:
+- id: L-3111-V1
+  title: Squat building
+  kind: hand_calculation
+  source: 'h/d = 0.5: 0.85 x 1.3 = 1.105; x 0.9 kN/m² = 0.9945.'
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_depth:
+      value: 20
+      unit: m
+    cpe_windward: 0.8
+    cpe_leeward: -0.5
+    velocity_pressure:
+      value: 0.9
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      correlation_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_coefficient:
+        value: 1.105
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 0.9945
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-3111-V2
+  title: h/d = 3
+  kind: hand_calculation
+  source: 'Midway from 1 to 5: 0.925; x 1.3 = 1.2025.'
+  inputs:
+    building_height:
+      value: 60
+      unit: m
+    building_depth:
+      value: 20
+      unit: m
+    cpe_windward: 0.8
+    cpe_leeward: -0.5
+  expect:
+    results:
+      correlation_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_coefficient:
+        value: 1.2025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3111-V3
+  title: Slender building
+  kind: hand_calculation
+  source: 'h/d = 6 > 5: factor 1.0.'
+  inputs:
+    building_height:
+      value: 120
+      unit: m
+    building_depth:
+      value: 20
+      unit: m
+    cpe_windward: 0.8
+    cpe_leeward: -0.5
+  expect:
+    warnings:
+    - slender
+    results:
+      correlation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3111-B1
+  title: Exactly h/d = 5
+  kind: boundary
+  source: Factor 1.0, no warning.
+  inputs:
+    building_height:
+      value: 100
+      unit: m
+    building_depth:
+      value: 20
+      unit: m
+    cpe_windward: 0.8
+    cpe_leeward: -0.5
+  expect:
+    no_warnings: true
+    results:
+      correlation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3111-R1
+  title: Positive leeward coefficient
+  kind: reject
+  source: Zone E is suction.
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_depth:
+      value: 20
+      unit: m
+    cpe_windward: 0.8
+    cpe_leeward: 0.3
+  expect_error: out_of_scope

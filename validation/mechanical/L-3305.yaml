@@ -1,0 +1,144 @@
+calculation: mechanical/L-3305
+cases:
+- id: L-3305-V1
+  title: Cantilever with an end mass
+  kind: hand_calculation
+  source: '(F.1): √(9.81/0.0981)/(2π) = 10/(2π) = 1.591549 Hz.'
+  inputs:
+    method: tip_displacement
+    self_weight_displacement:
+      value: 0.0981
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 1.59154943
+        unit: Hz
+        rel_tol: 1.0e-06
+      period:
+        value: 0.628318531
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-3305-V2
+  title: 92 m building
+  kind: hand_calculation
+  source: '(F.2): 46/92 = 0.5 Hz, period 2 s.'
+  inputs:
+    method: building
+    height:
+      value: 92
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 0.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      period:
+        value: 2.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-3305-V3
+  title: Steel chimney with lining and flared base
+  kind: hand_calculation
+  source: h_eff = 45 + 15/3 = 50; n = 1000 x 2/2500 x √0.81 = 0.72 Hz.
+  inputs:
+    method: chimney
+    height:
+      value: 45
+      unit: m
+    base_height:
+      value: 15
+      unit: m
+    diameter:
+      value: 2
+      unit: m
+    chimney_material: steel
+    structural_weight_ratio: 0.81
+  expect:
+    results:
+      frequency:
+        value: 0.72
+        unit: Hz
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3305-V4
+  title: Concrete chimney
+  kind: hand_calculation
+  source: n = 700 x 5/100² = 0.35 Hz.
+  inputs:
+    method: chimney
+    height:
+      value: 100
+      unit: m
+    diameter:
+      value: 5
+      unit: m
+    chimney_material: concrete_or_masonry
+  expect:
+    results:
+      frequency:
+        value: 0.35
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-3305-V5
+  title: Ovalling of a steel shell
+  kind: hand_calculation
+  source: 't = 10 mm, b = 4 m, μ_s = 78.5: 0.492 √(1e-6 x 210e9/(78.5 x 0.91 x 256)).'
+  inputs:
+    method: ovalling
+    diameter:
+      value: 4
+      unit: m
+    shell_thickness:
+      value: 10
+      unit: mm
+    elastic_modulus:
+      value: 210
+      unit: GPa
+    shell_mass:
+      value: 78.5
+      unit: kg/m^2
+  expect:
+    results:
+      frequency:
+        value: 1.66724431
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-3305-B1
+  title: Building exactly 50 m
+  kind: boundary
+  source: 46/50 = 0.92 Hz; given for heights over 50 m, so a note.
+  inputs:
+    method: building
+    height:
+      value: 50
+      unit: m
+  expect:
+    warnings:
+    - guidance_only
+    results:
+      frequency:
+        value: 0.92
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-3305-R1
+  title: Structural weight above total
+  kind: reject
+  source: W_s/W_t is at most 1.
+  inputs:
+    method: chimney
+    height:
+      value: 45
+      unit: m
+    diameter:
+      value: 2
+      unit: m
+    chimney_material: steel
+    structural_weight_ratio: 1.2
+  expect_error: out_of_scope

@@ -1,0 +1,128 @@
+calculation: mechanical/L-5102
+cases:
+- id: L-5102-V1
+  title: Flat roof, normal topography
+  kind: published
+  source: 'EN 1991-1-3 (5.1): s = 0.8 x 1.0 x 1.0 x 1.2 = 0.96 kN/m².'
+  inputs:
+    ground_snow_load:
+      value: 1.2
+      unit: kN/m^2
+    shape_coefficient: 0.8
+  expect:
+    no_warnings: true
+    results:
+      roof_snow_load:
+        value: 0.96
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      exposure_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5102-V2
+  title: Windswept site
+  kind: published
+  source: 'Table 5.1: Ce = 0.8; s = 0.8 x 0.8 x 1.2 = 0.768.'
+  inputs:
+    ground_snow_load:
+      value: 1.2
+      unit: kN/m^2
+    shape_coefficient: 0.8
+    topography: windswept
+  expect:
+    results:
+      roof_snow_load:
+        value: 0.768
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      exposure_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5102-V3
+  title: Sheltered site, valley coefficient 1.6
+  kind: published
+  source: Ce = 1.2; s = 1.6 x 1.2 x 1.0 x 2.0 = 3.84.
+  inputs:
+    ground_snow_load:
+      value: 2.0
+      unit: kN/m^2
+    shape_coefficient: 1.6
+    topography: sheltered
+  expect:
+    results:
+      roof_snow_load:
+        value: 3.84
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5102-V4
+  title: Exceptional snow load
+  kind: published
+  source: '(4.1): sAd = 2.0 x 1.2 = 2.4; (5.2): s = 0.8 x 2.4 = 1.92.'
+  inputs:
+    ground_snow_load:
+      value: 1.2
+      unit: kN/m^2
+    shape_coefficient: 0.8
+    situation: exceptional_load
+  expect:
+    warnings:
+    - accidental
+    results:
+      exceptional_ground_load:
+        value: 2.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      roof_snow_load:
+        value: 1.92
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5102-V5
+  title: Exceptional drift with Annex B coefficient
+  kind: published
+  source: '(5.3): s = μi sk = 3.0 x 1.0 = 3.0 (no Ce, Ct).'
+  inputs:
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+    shape_coefficient: 3.0
+    situation: exceptional_drift
+    topography: sheltered
+  expect:
+    warnings:
+    - accidental
+    results:
+      roof_snow_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5102-B1
+  title: Glazed roof with Ct 0.8
+  kind: boundary
+  source: s = 0.8 x 1.0 x 0.8 x 1.5 = 0.96; warning on Ct.
+  inputs:
+    ground_snow_load:
+      value: 1.5
+      unit: kN/m^2
+    shape_coefficient: 0.8
+    thermal_coefficient: 0.8
+  expect:
+    warnings:
+    - thermal
+    results:
+      roof_snow_load:
+        value: 0.96
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5102-R1
+  title: Ct above 1
+  kind: reject
+  source: Ct is at most 1.0.
+  inputs:
+    ground_snow_load:
+      value: 1.5
+      unit: kN/m^2
+    shape_coefficient: 0.8
+    thermal_coefficient: 1.2
+  expect_error: out_of_scope

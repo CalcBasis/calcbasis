@@ -1,0 +1,136 @@
+calculation: mechanical/L-5104
+cases:
+- id: L-5104-V1
+  title: Pitched roof 40° and 20°
+  kind: published
+  source: 'Table 5.2: μ1(40) = 0.8 x 20/30 = 0.533333; μ1(20) = 0.8; case (ii) 0.266667, case (iii) 0.4.'
+  inputs:
+    roof: pitched
+    slope_1:
+      value: 40
+      unit: deg
+    slope_2:
+      value: 20
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      mu1_slope_1:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu1_slope_2:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      case_ii_slope_1:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      case_iii_slope_2:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5104-V2
+  title: Monopitch 45° with ground load
+  kind: published
+  source: μ1 = 0.8 x 15/30 = 0.4; s = 0.4 x 1.5 = 0.6 kN/m².
+  inputs:
+    roof: monopitch
+    slope_1:
+      value: 45
+      unit: deg
+    ground_snow_load:
+      value: 1.5
+      unit: kN/m^2
+  expect:
+    results:
+      mu1_slope_1:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_load_slope_1:
+        value: 0.6
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5104-V3
+  title: Symmetric 15° roof
+  kind: published
+  source: μ1 = 0.8 both slopes; case (ii) 0.4.
+  inputs:
+    roof: pitched
+    slope_1:
+      value: 15
+      unit: deg
+  expect:
+    results:
+      mu1_slope_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu1_slope_2:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      case_ii_slope_1:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5104-V4
+  title: Steep 50° roof with parapet
+  kind: published
+  source: μ1 = 0.8 x 10/30 = 0.267 raised to 0.8 by 5.3.2(2).
+  inputs:
+    roof: monopitch
+    slope_1:
+      value: 50
+      unit: deg
+    sliding_prevented: 'yes'
+  expect:
+    warnings:
+    - not_below_0_8
+    results:
+      mu1_slope_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5104-B1
+  title: 60° roof
+  kind: boundary
+  source: 'α ≥ 60°: μ1 = 0.'
+  inputs:
+    roof: monopitch
+    slope_1:
+      value: 60
+      unit: deg
+  expect:
+    results:
+      mu1_slope_1:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-5104-B2
+  title: Exactly 30°
+  kind: boundary
+  source: 'α = 30°: still 0.8.'
+  inputs:
+    roof: monopitch
+    slope_1:
+      value: 30
+      unit: deg
+  expect:
+    results:
+      mu1_slope_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5104-R1
+  title: Unknown roof type
+  kind: reject
+  source: monopitch or pitched only.
+  inputs:
+    roof: curved
+    slope_1:
+      value: 20
+      unit: deg
+  expect_error: invalid_value

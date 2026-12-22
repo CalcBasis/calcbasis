@@ -1,0 +1,122 @@
+calculation: mechanical/L-3209
+cases:
+- id: L-3209-V1
+  title: Silos at three diameters
+  kind: hand_calculation
+  source: 'a/b = 3: κ = 1.15; c_f = 0.7 x 0.8 x 1.15 = 0.644; f = 0.644 x 4 = 2.576 kN/m.'
+  inputs:
+    diameter:
+      value: 4
+      unit: m
+    spacing:
+      value: 12
+      unit: m
+    basic_coefficient: 0.7
+    end_effect_factor: 0.8
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      row_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.644
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 2.576
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3209-V2
+  title: Stacks at 12 diameters
+  kind: hand_calculation
+  source: κ = (210 - 12)/180 = 1.1.
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 12
+      unit: m
+    basic_coefficient: 0.7
+  expect:
+    results:
+      row_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3209-V3
+  title: Far apart
+  kind: hand_calculation
+  source: 'a/b = 40 > 30: κ = 1.'
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 40
+      unit: m
+    basic_coefficient: 0.7
+  expect:
+    results:
+      row_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3209-B1
+  title: a/b = 30
+  kind: boundary
+  source: (210 - 30)/180 = 1.0.
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 30
+      unit: m
+    basic_coefficient: 0.7
+  expect:
+    results:
+      row_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3209-B2
+  title: a/b = 2.5
+  kind: boundary
+  source: 'First value of the table: 1.15.'
+  inputs:
+    diameter:
+      value: 2
+      unit: m
+    spacing:
+      value: 5
+      unit: m
+    basic_coefficient: 0.7
+  expect:
+    results:
+      row_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3209-R1
+  title: Closer than 2.5 diameters
+  kind: reject
+  source: Left to the National Annex.
+  inputs:
+    diameter:
+      value: 2
+      unit: m
+    spacing:
+      value: 4
+      unit: m
+    basic_coefficient: 0.7
+  expect_error: out_of_scope
