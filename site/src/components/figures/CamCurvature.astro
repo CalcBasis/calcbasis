@@ -1,0 +1,17 @@
+---
+/** Path of the roller centre around a sharp place of a cam. Slots: rp, rc, Dr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 210, cy = 206, R = 118, r = 40, a = Math.PI * 38 / 180; const at = (q: number, k: number) => [cx + k * Math.sin(q), cy - k * Math.cos(q)]; const side = (k: number) => { const [x1, y1] = at(-a, k), [x2, y2] = at(a, k), t = 96; return 'M' + (x1 - t * Math.cos(a)) + ' ' + (y1 + t * Math.sin(a)) + ' L' + x1 + ' ' + y1 + ' A' + k + ' ' + k + ' 0 0 1 ' + x2 + ' ' + y2 + ' L' + (x2 + t * Math.cos(a)) + ' ' + (y2 + t * Math.sin(a)); }; const q0 = -0.42, [rx, ry] = at(q0, R), [px, py] = at(0.36, R), [sx, sy] = at(0.02, R - r);
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="The roller centre runs along the dashed path. The cam lies one roller radius inside it and bends more sharply.">
+  <Defs />
+  <path d={`${side(R - r)} V240 H${cx - (R - r) * Math.sin(a) - 96 * Math.cos(a)} z`} fill="#eef2f3" stroke="none" /><path d={side(R - r)} fill="none" stroke="#14232b" stroke-width="2.2" />
+  <path d={side(R)} fill="none" stroke="#1f5f7a" stroke-width="2" stroke-dasharray="8 4" />
+  <circle cx={rx} cy={ry} r={r} fill="#ffffff" fill-opacity="0.75" stroke="#14232b" stroke-width="1.5" /><circle cx={rx} cy={ry} r="4" fill="#14232b" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx - 6} y1={cy} x2={cx + 6} y2={cy} /><line x1={cx} y1={cy - 6} x2={cx} y2={cy + 6} /><line x1={cx} y1={cy} x2={px} y2={py} marker-end="url(#ah)" /><line x1={cx} y1={cy} x2={sx} y2={sy} marker-end="url(#ah)" />
+    <line x1={rx - 28} y1={ry - 28} x2={rx + 28} y2={ry + 28} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={rx - 28} y1={ry - 28} x2={rx - 46} y2={ry - 46} /></g>
+  <g class="sym halo"><Sym s={l.rp} x={cx + 52} y={cy - 60} /><Sym s={l.rc} x={cx - 6} y={cy - 40} anchor="end" /><Sym s={l.Dr} x={rx - 50} y={ry - 44} anchor="end" /></g>
+</svg>

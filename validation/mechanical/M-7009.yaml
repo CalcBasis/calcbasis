@@ -1,0 +1,214 @@
+calculation: mechanical/M-7009
+cases:
+- id: M-7009-V1
+  title: Engine drive above resonance
+  kind: hand_calculation
+  source: Two equations of motion solved in complex numbers; damping work π·C·χ·Δφ² per cycle.
+  inputs:
+    drive_inertia:
+      value: 1.2
+      unit: kg*m**2
+    load_inertia:
+      value: 3.5
+      unit: kg*m**2
+    dynamic_stiffness:
+      value: 9000
+      unit: N*m/rad
+    relative_damping: 1.2
+    speed:
+      value: 1500
+      unit: rpm
+    exciting_torque:
+      value: 300
+      unit: N*m
+    excitation_order: 2
+    mean_torque:
+      value: 800
+      unit: N*m
+    allowable_vibratory_torque:
+      value: 120
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 15.9722342
+        unit: Hz
+        rel_tol: 1.0e-06
+      resonance_speed:
+        value: 479.167027
+        unit: rpm
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 3.13043243
+        unit: '1'
+        rel_tol: 1.0e-06
+      vibratory_torque:
+        value: 25.8407691
+        unit: N*m
+        rel_tol: 1.0e-06
+      resonance_torque:
+        value: 1190.88441
+        unit: N*m
+        rel_tol: 1.0e-06
+      maximum_torque:
+        value: 825.840769
+        unit: N*m
+        rel_tol: 1.0e-06
+      damping_power:
+        value: 2.1474869
+        unit: W
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.215339743
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 0.115668205
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_amplification:
+        value: 5.33062546
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7009-V2
+  title: Excitation from the load side at low speed
+  kind: hand_calculation
+  source: The same system with the torque on the other inertia at 60 rpm.
+  inputs:
+    drive_inertia:
+      value: 1.2
+      unit: kg*m**2
+    load_inertia:
+      value: 3.5
+      unit: kg*m**2
+    dynamic_stiffness:
+      value: 9000
+      unit: N*m/rad
+    relative_damping: 1.2
+    speed:
+      value: 60
+      unit: rpm
+    exciting_torque:
+      value: 300
+      unit: N*m
+    excitation_order: 2
+    mean_torque:
+      value: 800
+      unit: N*m
+    excited_side: load
+  expect:
+    no_warnings: true
+    results:
+      vibratory_torque:
+        value: 77.7719163
+        unit: N*m
+        rel_tol: 1.0e-06
+      damping_power:
+        value: 0.778081775
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-7009-B1
+  title: Running at resonance
+  kind: boundary
+  source: At resonance the vibratory torque equals the resonance torque and is larger than the mean torque.
+  inputs:
+    drive_inertia:
+      value: 1.2
+      unit: kg*m**2
+    load_inertia:
+      value: 3.5
+      unit: kg*m**2
+    dynamic_stiffness:
+      value: 9000
+      unit: N*m/rad
+    relative_damping: 1.2
+    speed:
+      value: 479.167026579
+      unit: rpm
+    exciting_torque:
+      value: 300
+      unit: N*m
+    excitation_order: 2
+    mean_torque:
+      value: 800
+      unit: N*m
+  expect:
+    warnings:
+    - near_resonance
+    - torque_reversal
+    results:
+      frequency_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vibratory_torque:
+        value: 1190.88441
+        unit: N*m
+        rel_tol: 1.0e-06
+      resonance_torque:
+        value: 1190.88441
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7009-W1
+  title: Vibratory torque too large
+  kind: hand_calculation
+  source: Limit of 40 N·m.
+  inputs:
+    drive_inertia:
+      value: 1.2
+      unit: kg*m**2
+    load_inertia:
+      value: 3.5
+      unit: kg*m**2
+    dynamic_stiffness:
+      value: 9000
+      unit: N*m/rad
+    relative_damping: 1.2
+    speed:
+      value: 1500
+      unit: rpm
+    exciting_torque:
+      value: 300
+      unit: N*m
+    excitation_order: 2
+    mean_torque:
+      value: 800
+      unit: N*m
+    allowable_vibratory_torque:
+      value: 20
+      unit: N*m
+  expect:
+    warnings:
+    - vibratory_torque_exceeded
+    results:
+      utilization:
+        value: 1.29203846
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7009-R1
+  title: No damping
+  kind: reject
+  source: Without damping the resonance torque has no limit.
+  inputs:
+    drive_inertia:
+      value: 1.2
+      unit: kg*m**2
+    load_inertia:
+      value: 3.5
+      unit: kg*m**2
+    dynamic_stiffness:
+      value: 9000
+      unit: N*m/rad
+    relative_damping: 0
+    speed:
+      value: 1500
+      unit: rpm
+    exciting_torque:
+      value: 300
+      unit: N*m
+    excitation_order: 2
+    mean_torque:
+      value: 800
+      unit: N*m
+  expect_error: out_of_scope

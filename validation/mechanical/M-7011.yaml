@@ -1,0 +1,333 @@
+calculation: mechanical/M-7011
+cases:
+- id: M-7011-V1
+  title: Unequal angles
+  kind: hand_calculation
+  source: Speed ratios of both joints multiplied over half a turn at 400 000 positions.
+  inputs:
+    speed:
+      value: 1500
+      unit: rpm
+    first_angle:
+      value: 12
+      unit: deg
+    second_angle:
+      value: 7
+      unit: deg
+    joint_distance:
+      value: 1200
+      unit: mm
+    phase_error:
+      value: 0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      maximum_speed:
+        value: 1522.08033
+        unit: rpm
+        rel_tol: 1.0e-06
+      minimum_speed:
+        value: 1478.23998
+        unit: rpm
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.0292269046
+        unit: '1'
+        rel_tol: 1.0e-05
+      output_acceleration:
+        value: 721.298936
+        unit: rad/s**2
+        rel_tol: 0.0001
+      equivalent_angle:
+        value: 9.7712041
+        unit: deg
+        rel_tol: 1.0e-05
+      shaft_nonuniformity:
+        value: 0.0441929941
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_acceleration:
+        value: 1090.95057
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-7011-V2
+  title: Forks a quarter turn out of phase
+  kind: hand_calculation
+  source: 'The two joints add up instead of cancelling: speed range 1/cos² β against cos² β.'
+  inputs:
+    speed:
+      value: 1000
+      unit: rpm
+    first_angle:
+      value: 10
+      unit: deg
+    second_angle:
+      value: 10
+      unit: deg
+    joint_distance:
+      value: 1200
+      unit: mm
+    phase_error:
+      value: 90
+      unit: deg
+  expect:
+    warnings:
+    - forks_out_of_phase
+    results:
+      maximum_speed:
+        value: 1031.0912
+        unit: rpm
+        rel_tol: 1.0e-06
+      minimum_speed:
+        value: 969.84631
+        unit: rpm
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.0612448937
+        unit: '1'
+        rel_tol: 1.0e-05
+      output_acceleration:
+        value: 672.254631
+        unit: rad/s**2
+        rel_tol: 0.0001
+      equivalent_angle:
+        value: 14.1060443
+        unit: deg
+        rel_tol: 1.0e-05
+      shaft_nonuniformity:
+        value: 0.0306188589
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_acceleration:
+        value: 335.85204
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-7011-V3
+  title: Forks 15° out of phase
+  kind: hand_calculation
+  source: Speed ratios of both joints multiplied with the second joint shifted by 15°.
+  inputs:
+    speed:
+      value: 1500
+      unit: rpm
+    first_angle:
+      value: 14
+      unit: deg
+    second_angle:
+      value: 9
+      unit: deg
+    joint_distance:
+      value: 1200
+      unit: mm
+    phase_error:
+      value: 15
+      unit: deg
+  expect:
+    warnings:
+    - forks_out_of_phase
+    results:
+      maximum_speed:
+        value: 1530.89875
+        unit: rpm
+        rel_tol: 1.0e-06
+      minimum_speed:
+        value: 1469.72489
+        unit: rpm
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.040782573
+        unit: '1'
+        rel_tol: 1.0e-05
+      output_acceleration:
+        value: 1006.68789
+        unit: rad/s**2
+        rel_tol: 0.0001
+      equivalent_angle:
+        value: 11.5310283
+        unit: deg
+        rel_tol: 1.0e-05
+      shaft_nonuniformity:
+        value: 0.0603179031
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_acceleration:
+        value: 1489.63706
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-7011-V4
+  title: Parallel shafts with a tube between them
+  kind: hand_calculation
+  source: Both angles are arcsin(150/1200), so the driven shaft turns evenly. Critical speed (π/L)²·√(E·I/m) of
+    a hinged beam.
+  inputs:
+    speed:
+      value: 1500
+      unit: rpm
+    parallel_offset:
+      value: 150
+      unit: mm
+    joint_distance:
+      value: 1200
+      unit: mm
+    shaft_diameter:
+      value: 70
+      unit: mm
+    shaft_bore:
+      value: 64
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      first_joint_angle:
+        value: 7.18075578
+        unit: deg
+        rel_tol: 1.0e-06
+      second_joint_angle:
+        value: 7.18075578
+        unit: deg
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      equivalent_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      maximum_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      output_acceleration:
+        value: 0.0
+        unit: rad/s**2
+        abs_tol: 1.0e-09
+      critical_speed:
+        value: 7950.0919
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.188677064
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_nonuniformity:
+        value: 0.0157485197
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7011-B1
+  title: Second joint straight
+  kind: boundary
+  source: Only the first joint is left.
+  inputs:
+    speed:
+      value: 800
+      unit: rpm
+    first_angle:
+      value: 20
+      unit: deg
+    second_angle:
+      value: 0
+      unit: deg
+    joint_distance:
+      value: 1200
+      unit: mm
+    phase_error:
+      value: 0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      maximum_speed:
+        value: 851.342218
+        unit: rpm
+        rel_tol: 1.0e-06
+      minimum_speed:
+        value: 751.754097
+        unit: rpm
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.124485152
+        unit: '1'
+        rel_tol: 1.0e-05
+      output_acceleration:
+        value: 877.056578
+        unit: rad/s**2
+        rel_tol: 0.0001
+      equivalent_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      shaft_nonuniformity:
+        value: 0.124485152
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_acceleration:
+        value: 877.056578
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+- id: M-7011-W1
+  title: Long thin shaft
+  kind: hand_calculation
+  source: A solid shaft of 40 mm over 3 m has its critical speed near 536 rpm.
+  inputs:
+    speed:
+      value: 600
+      unit: rpm
+    first_angle:
+      value: 5
+      unit: deg
+    second_angle:
+      value: 5
+      unit: deg
+    joint_distance:
+      value: 3000
+      unit: mm
+    shaft_diameter:
+      value: 40
+      unit: mm
+  expect:
+    warnings:
+    - near_critical_speed
+    results:
+      critical_speed:
+        value: 536.447715
+        unit: rpm
+        rel_tol: 1.0e-06
+      nonuniformity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-7011-R1
+  title: Offset and angle together
+  kind: reject
+  source: The angles follow from the offset.
+  inputs:
+    speed:
+      value: 600
+      unit: rpm
+    first_angle:
+      value: 5
+      unit: deg
+    parallel_offset:
+      value: 100
+      unit: mm
+    joint_distance:
+      value: 1000
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-7011-R2
+  title: Second angle missing
+  kind: reject
+  source: Both angles are needed.
+  inputs:
+    speed:
+      value: 600
+      unit: rpm
+    first_angle:
+      value: 5
+      unit: deg
+    joint_distance:
+      value: 1000
+      unit: mm
+  expect_error: missing_input

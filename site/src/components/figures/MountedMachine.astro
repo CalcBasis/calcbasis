@@ -1,0 +1,19 @@
+---
+/** Machine on spring mounts. Slots: m, k, F0 (exciting force), FT (force on the floor), s (static deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil, straight } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const floor = 218, base = 142, xs = [134, 306];
+---
+<svg class="fig" viewBox="0 0 440 282" role="img" aria-label="A machine on two spring mounts. A force shakes the machine and a smaller force reaches the floor.">
+  <Defs />
+  <rect x="70" y={floor} width="300" height="9" fill="url(#hatch)" /><line x1="70" y1={floor} x2="370" y2={floor} stroke="#14232b" stroke-width="1.5" />
+  {xs.map((x) => <g><Coil {...coil(4, 18, straight(x, floor - 8, x, base + 18))} wire={8} /><rect x={x - 26} y={base + 8} width="52" height="6" fill="#fff" stroke="#14232b" stroke-width="1.5" /></g>)}
+  <g stroke="#14232b" stroke-width="1.5"><rect x="96" y={base - 8} width="248" height="16" fill="#dfe6e8" /><rect x="136" y={base - 74} width="168" height="66" fill="#eef2f3" /><circle cx="220" cy={base - 41} r="22" fill="#ffffff" /><circle cx="228" cy={base - 49} r="5" fill="#b86a4a" stroke-width="1" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1="220" y1={base - 82} x2="220" y2={base - 126} marker-end="url(#af)" /><line x1="220" y1={floor + 12} x2="220" y2={floor + 38} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.m} x="156" y={base - 36} /><Sym s={l.k} x={xs[1] + 32} y={(floor + base) / 2 + 10} /></g>
+  <g class="sym load halo"><Sym s={l.F0} x="229" y={base - 104} /><Sym s={l.FT} x="229" y={floor + 34} /></g>
+</svg>

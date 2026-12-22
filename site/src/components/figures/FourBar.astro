@@ -1,0 +1,24 @@
+---
+/** Four-bar linkage. Slots: a, b, c, d, phi, theta, psi, mu, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const O = [96, 210], Q = [316, 210], q = Math.PI * 62 / 180, la = 84, lb = 214, lc = 168;
+const A = [O[0] + la * Math.cos(q), O[1] - la * Math.sin(q)], f = Math.hypot(Q[0] - A[0], Q[1] - A[1]), base = Math.atan2(A[1] - Q[1], Q[0] - A[0]), side = Math.acos((lb * lb + f * f - lc * lc) / (2 * lb * f)), t = base + side;
+const B = [A[0] + lb * Math.cos(t), A[1] - lb * Math.sin(t)], psi = Math.atan2(Q[1] - B[1], B[0] - Q[0]);
+const arc = (c: number[], r: number, x: number, y: number) => `M${c[0] + r * Math.cos(x)} ${c[1] - r * Math.sin(x)} A${r} ${r} 0 ${Math.abs(y - x) > Math.PI ? 1 : 0} ${y > x ? 0 : 1} ${c[0] + r * Math.cos(y)} ${c[1] - r * Math.sin(y)}`;
+const back = Math.atan2(B[1] - A[1], A[0] - B[0]), down = Math.atan2(B[1] - Q[1], Q[0] - B[0]);
+---
+<svg class="fig" viewBox="0 0 440 286" role="img" aria-label="Four-bar linkage: crank, coupler and output arm between two fixed pivots.">
+  <Defs />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={O[0]} y1={O[1]} x2={Q[0] + 74} y2={Q[1]} stroke-dasharray="12 4 2 4" />{l.theta && <line x1={A[0]} y1={A[1]} x2={A[0] + 96} y2={A[1]} stroke-dasharray="6 3" />}</g>
+  <LinkBar a={A} b={B} /><LinkBar a={O} b={A} ground /><LinkBar a={Q} b={B} ground />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><path d={arc(O, 52, 0, q)} marker-end="url(#ah)" />{l.psi && <path d={arc(Q, 44, 0, psi)} marker-end="url(#ah)" />}{l.theta && <path d={arc(A, 84, 0, t)} marker-end="url(#ah)" />}{l.mu && <path d={arc(B, 40, back, down)} marker-start="url(#ah)" marker-end="url(#ah)" />}
+    <line x1={O[0]} y1={O[1] + 36} x2={O[0]} y2="272" /><line x1={Q[0]} y1={Q[1] + 36} x2={Q[0]} y2="272" /><line x1={O[0]} y1="266" x2={Q[0]} y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  {l.T && <path d={arc(Q, 60, -0.35, 0.9)} fill="none" stroke="#b93a0a" stroke-width="2.6" marker-start="url(#af)" />}
+  <g class="sym halo"><Sym s={l.a} x={(O[0] + A[0]) / 2 - 14} y={(O[1] + A[1]) / 2 - 2} anchor="end" /><Sym s={l.b} x={(A[0] + B[0]) / 2 - 8} y={(A[1] + B[1]) / 2 - 16} anchor="end" /><Sym s={l.c} x={(Q[0] + B[0]) / 2 + 14} y={(Q[1] + B[1]) / 2} /><Sym s={l.d} x={(O[0] + Q[0]) / 2} y="260" anchor="middle" />
+    <Sym s={l.phi} x={O[0] + 58} y={O[1] - 22} /><Sym s={l.theta} x={A[0] + 90} y={A[1] - 14} /><Sym s={l.psi} x={Q[0] + 38} y={Q[1] - 34} /><Sym s={l.mu} x={B[0] - 36} y={B[1] + 46} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={Q[0] + 68} y={Q[1] - 18} /></g>
+</svg>

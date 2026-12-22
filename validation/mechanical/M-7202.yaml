@@ -1,0 +1,278 @@
+calculation: mechanical/M-7202
+cases:
+- id: M-7202-X1
+  title: Leading and trailing shoe inside a drum
+  kind: cross_check
+  source: 'Pressure and friction on the lining as vectors, their moments about the pivot integrated numerically:
+    325.96665 N·m and 141.91633 N·m.'
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 120
+      unit: mm
+    lining_start:
+      value: 10
+      unit: deg
+    lining_end:
+      value: 125
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.32
+    second_shoe: opposite
+    actuating_force:
+      value: 2000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      brake_torque:
+        value: 467.882979
+        unit: N*m
+        rel_tol: 1.0e-06
+      first_shoe_torque:
+        value: 325.966651
+        unit: N*m
+        rel_tol: 1.0e-06
+      second_shoe_torque:
+        value: 141.916329
+        unit: N*m
+        rel_tol: 1.0e-06
+      first_shoe_pressure:
+        value: 0.726283452
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_shoe_pressure:
+        value: 0.316202534
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7202-X2
+  title: Shoe outside the drum, lining ends before 90°
+  kind: cross_check
+  source: Same integration for an outside shoe; outside the drum friction towards the pivot lifts the shoe off.
+    1500 N give 166.513935 N·m.
+  inputs:
+    drum_diameter:
+      value: 400
+      unit: mm
+    lining_width:
+      value: 60
+      unit: mm
+    pivot_distance:
+      value: 250
+      unit: mm
+    lining_start:
+      value: 25
+      unit: deg
+    lining_end:
+      value: 80
+      unit: deg
+    force_arm:
+      value: 480
+      unit: mm
+    friction_coefficient: 0.25
+    shoe_position: outside
+    required_torque:
+      value: 166.513934772
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      force_on_shoe:
+        value: 1500.0
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.373034107
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_angle:
+        value: 80.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7202-X3
+  title: Two leading shoes, needed force
+  kind: cross_check
+  source: Two equal leading shoes at 1000 N give twice 162.983325 N·m.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 120
+      unit: mm
+    lining_start:
+      value: 10
+      unit: deg
+    lining_end:
+      value: 125
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.32
+    second_shoe: same
+    required_torque:
+      value: 325.966650711
+      unit: N*m
+    allowable_pressure:
+      value: 1
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      force_on_shoe:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      second_shoe_torque:
+        value: 162.983325
+        unit: N*m
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 36.3141726
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7202-B1
+  title: Lining over the whole half circle
+  kind: boundary
+  source: 'From 0° to 180° the integrals are π/2 and 2·r: with a = r the shoe needs F·c = p·w·r²·(π/2 − 2·μ).'
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 150
+      unit: mm
+    lining_start:
+      value: 0
+      unit: deg
+    lining_end:
+      value: 180
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.1
+    actuating_force:
+      value: 1000
+      unit: N
+  expect:
+    warnings:
+    - long_lining
+    results:
+      largest_pressure:
+        value: 0.170217361
+        unit: MPa
+        rel_tol: 1.0e-06
+      brake_torque:
+        value: 30.639125
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7202-W1
+  title: Close to grabbing
+  kind: boundary
+  source: The moment of the actuating force vanishes at μ = 0.813487, found by bisection on the integrated moments.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 120
+      unit: mm
+    lining_start:
+      value: 10
+      unit: deg
+    lining_end:
+      value: 125
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.6508
+    actuating_force:
+      value: 100
+      unit: N
+  expect:
+    warnings:
+    - near_grabbing
+    results:
+      grabbing_friction:
+        value: 0.813487049
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7202-R1
+  title: Brake that grabs
+  kind: reject
+  source: A friction coefficient above 0.813 needs no force any more.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 120
+      unit: mm
+    lining_start:
+      value: 10
+      unit: deg
+    lining_end:
+      value: 125
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.8542
+    actuating_force:
+      value: 100
+      unit: N
+  expect_error: out_of_scope
+- id: M-7202-R2
+  title: Angles swapped
+  kind: reject
+  source: The lining has to end after it starts.
+  inputs:
+    drum_diameter:
+      value: 300
+      unit: mm
+    lining_width:
+      value: 40
+      unit: mm
+    pivot_distance:
+      value: 120
+      unit: mm
+    lining_start:
+      value: 125
+      unit: deg
+    lining_end:
+      value: 10
+      unit: deg
+    force_arm:
+      value: 210
+      unit: mm
+    friction_coefficient: 0.32
+    actuating_force:
+      value: 100
+      unit: N
+  expect_error: invalid_value

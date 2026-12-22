@@ -1,0 +1,26 @@
+---
+/** External Geneva drive with four slots. Slots: C, r, R, phi, dp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const C = 168, lam = Math.SQRT1_2, r = C * lam, R = C * lam, K = [130, 142], W = [K[0] + C, K[1]], phi = -0.42, pin = 9;
+const P = [K[0] + r * Math.cos(phi), K[1] - r * Math.sin(phi)], turn = Math.atan2(P[1] - W[1], P[0] - W[0]);
+const lock = r - 26, at = (rad: number, ang: number) => [W[0] + rad * Math.cos(ang), W[1] + rad * Math.sin(ang)];
+const depth = C - r - pin - 3, w = pin + 1; let path = "";
+for (let k = 0; k < 4; k++) { const s = turn + k * Math.PI / 2, dl = Math.asin(w / R), a1 = at(R, s - dl), ux = Math.cos(s), uy = Math.sin(s), nx = -uy, ny = ux, i1 = [W[0] + (depth + w) * ux - w * nx, W[1] + (depth + w) * uy - w * ny], i2 = [W[0] + (depth + w) * ux + w * nx, W[1] + (depth + w) * uy + w * ny], a2 = at(R, s + dl);
+  const m = s + Math.PI / 4, hw = Math.acos((R * R + C * C - lock * lock) / (2 * R * C)), b1 = at(R, m - hw), b2 = at(R, m + hw);
+  path += `${k ? "L" : "M"}${a1[0]} ${a1[1]} L${i1[0]} ${i1[1]} A${w} ${w} 0 0 0 ${i2[0]} ${i2[1]} L${a2[0]} ${a2[1]} A${R} ${R} 0 0 1 ${b1[0]} ${b1[1]} A${lock} ${lock} 0 0 0 ${b2[0]} ${b2[1]} `; if (k < 3) { const n1 = at(R, s + Math.PI / 2 - dl); path += `A${R} ${R} 0 0 1 ${n1[0]} ${n1[1]} `; } }
+const f1 = at(R, turn - Math.asin(w / R)); path += `A${R} ${R} 0 0 1 ${f1[0]} ${f1[1]} z`;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="Geneva drive: a pin on a crank enters the slots of a wheel and turns it step by step.">
+  <Defs />
+  <path d={path} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={W[0]} cy={W[1]} r="8" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx={K[0]} cy={K[1]} r={r} fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 3" />
+  <line x1={K[0]} y1={K[1]} x2={P[0]} y2={P[1]} stroke="#14232b" stroke-width="19" stroke-linecap="round" /><line x1={K[0]} y1={K[1]} x2={P[0]} y2={P[1]} stroke="#dfe6e8" stroke-width="16" stroke-linecap="round" /><circle cx={K[0]} cy={K[1]} r="6" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx={P[0]} cy={P[1]} r={pin} fill="#c9d4d8" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={K[0] - 20} y1={K[1]} x2={W[0] + 20} y2={W[1]} stroke-dasharray="12 4 2 4" /><path d={`M${K[0] + 62} ${K[1]} A62 62 0 0 ${phi > 0 ? 0 : 1} ${K[0] + 62 * Math.cos(phi)} ${K[1] - 62 * Math.sin(phi)}`} marker-end="url(#ah)" />
+    <line x1={K[0]} y1={K[1] + 12} x2={K[0]} y2="294" /><line x1={W[0]} y1={W[1] + 12} x2={W[0]} y2="294" /><line x1={K[0]} y1="288" x2={W[0]} y2="288" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={K[0]} y1={K[1]} x2={K[0] - r * 0.77} y2={K[1] - r * 0.64} marker-end="url(#ah)" /><line x1={W[0]} y1={W[1]} x2={at(R, turn + Math.PI + 0.3)[0]} y2={at(R, turn + Math.PI + 0.3)[1]} marker-end="url(#ah)" />
+    <path d={`M${K[0] - 34} ${K[1] + 34} A48 48 0 0 1 ${K[0] - 48} ${K[1] - 4}`} marker-start="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.C} x={(K[0] + W[0]) / 2} y="282" anchor="middle" /><Sym s={l.r} x={K[0] - 44} y={K[1] - 44} /><Sym s={l.R} x={W[0] + 56} y={W[1] - 34} /><Sym s={l.phi} x={K[0] + 68} y={K[1] + 18} /></g>
+</svg>

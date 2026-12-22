@@ -1,0 +1,23 @@
+---
+/** Section through a sleeve coupling with one cross pin in each shaft end. Slots: d, D, dp, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y = 126, r = 30, R = 50, p = 7;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Section through a sleeve that joins two shaft ends. A pin goes through sleeve and shaft on each side.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="58" y={y - r} width="160" height={2 * r} fill="#eef2f3" /><rect x="222" y={y - r} width="160" height={2 * r} fill="#eef2f3" />
+    <rect x="124" y={y - R} width="192" height={R - r} fill="url(#hatch)" /><rect x="124" y={y + r} width="192" height={R - r} fill="url(#hatch)" />
+    {[172, 268].map((x) => <rect x={x - p} y={y - R} width={2 * p} height={2 * R} fill="#e7b9a4" />)}
+  </g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="26" y1={y} x2="414" y2={y} stroke-dasharray="12 4 2 4" />
+    <line x1="78" y1={y - r} x2="78" y2={y + r} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="320" y1={y - R} x2="360" y2={y - R} /><line x1="320" y1={y + R} x2="360" y2={y + R} /><line x1="354" y1={y - R} x2="354" y2={y + R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={268 - p} y1={y - R - 2} x2={268 - p} y2={y - R - 26} /><line x1={268 + p} y1={y - R - 2} x2={268 + p} y2={y - R - 26} /><line x1="238" y1={y - R - 20} x2={268 - p} y2={y - R - 20} marker-end="url(#ah)" /><line x1="298" y1={y - R - 20} x2={268 + p} y2={y - R - 20} marker-end="url(#ah)" /></g>
+  <g fill="none" stroke="#b93a0a" stroke-width="2.6"><path d={`M44 ${y - 34} A15 34 0 0 1 44 ${y + 34}`} marker-end="url(#af)" /><path d={`M406 ${y + 34} A15 34 0 0 1 406 ${y - 34}`} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="86" y={y - 10} /><Sym s={l.D} x="361" y={y - 14} /><Sym s={l.dp} x="302" y={y - R - 15} /></g>
+  <g class="sym load halo"><Sym s={l.T} x="40" y={y - 42} anchor="middle" /></g>
+</svg>

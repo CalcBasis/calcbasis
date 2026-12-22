@@ -1,0 +1,263 @@
+calculation: mechanical/M-5501
+cases:
+- id: M-5501-V1
+  title: Rectangular leaf clamped at one end
+  kind: hand_calculation
+  source: F·L³/(3·E·I) and M·(t/2)/I.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    allowable_stress:
+      value: 700
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection_reached:
+        value: 8.38834951
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 4.76851852
+        unit: N/mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy:
+        value: 0.16776699
+        unit: J
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.514285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_force:
+        value: 77.7777778
+        unit: N
+        rel_tol: 1.0e-06
+      maximum_deflection:
+        value: 16.3106796
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 1.43427433
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5501-V2
+  title: Trapezoidal leaf
+  kind: hand_calculation
+  source: Integral of F·x²/(E·I(x)) with the width from 8 to 20 mm by Gauss quadrature.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    end_width:
+      value: 8
+      unit: mm
+  expect:
+    results:
+      deflection_reached:
+        value: 10.0900797
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.20286829
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5501-V3
+  title: Vehicle spring with six leaves
+  kind: hand_calculation
+  source: Six leaves of 60 mm laid side by side give a strip from 60 to 360 mm; each half of 500 mm carries half
+    of the force.
+  inputs:
+    support: centre
+    length:
+      value: 1000
+      unit: mm
+    width:
+      value: 60
+      unit: mm
+    thickness:
+      value: 7
+      unit: mm
+    leaves: 6
+    force:
+      value: 5000
+      unit: N
+  expect:
+    warnings:
+    - large_deflection
+    results:
+      spring_rate:
+        value: 76.0437248
+        unit: N/mm
+        rel_tol: 1.0e-06
+      deflection_reached:
+        value: 65.751645
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 425.170068
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5501-V4
+  title: Nearly constant width
+  kind: hand_calculation
+  source: Taper of 1 %, where the closed formula loses digits.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    deflection:
+      value: 5
+      unit: mm
+    end_width:
+      value: 19.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.00251005
+        unit: '1'
+        rel_tol: 1.0e-09
+      force_reached:
+        value: 23.7828963
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5501-B1
+  title: Triangular leaf
+  kind: boundary
+  source: 'The strip bends to a circle with the radius E·t/(2·σ): the deflection is 1.5 times that of the rectangle.'
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 20
+      unit: N
+    end_width:
+      value: 0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection_reached:
+        value: 6.29126214
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5501-W1
+  title: Overstressed leaf
+  kind: hand_calculation
+  source: 360 MPa against 300 MPa.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    allowable_stress:
+      value: 300
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5501-R1
+  title: More full leaves than leaves
+  kind: reject
+  source: A stack of 3 cannot have 4 full leaves.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    leaves: 3
+    full_leaves: 4
+  expect_error: invalid_value
+- id: M-5501-R2
+  title: End width for a stack
+  kind: reject
+  source: The shape of a stack follows from its leaves.
+  inputs:
+    length:
+      value: 120
+      unit: mm
+    width:
+      value: 20
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    leaves: 3
+    end_width:
+      value: 5
+      unit: mm
+  expect_error: conflicting_inputs

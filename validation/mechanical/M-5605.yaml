@@ -1,0 +1,522 @@
+calculation: mechanical/M-5605
+cases:
+- id: M-5605-V1
+  title: Four equal mounts, weight off centre
+  kind: hand_calculation
+  source: Three equations of balance and the eigenvalues of M⁻¹·K solved with a numerical library.
+  inputs:
+    mass:
+      value: 600
+      unit: kg
+    mounts:
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    centre_x:
+      value: 80
+      unit: mm
+    centre_y:
+      value: 30
+      unit: mm
+    inertia_x:
+      value: 45
+      unit: kg*m**2
+    inertia_y:
+      value: 110
+      unit: kg*m**2
+  expect:
+    warnings:
+    - uneven_deflection
+    results:
+      largest_load:
+        value: 1853.45685
+        unit: N
+        rel_tol: 1.0e-06
+      largest_load_mount:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_load:
+        value: 1088.53815
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_load_mount:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 6.1781895
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_deflection:
+        value: 3.6284605
+        unit: mm
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.129814382
+        unit: deg
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 85.4400375
+        unit: mm
+        rel_tol: 1.0e-06
+      uncoupled_frequency:
+        value: 7.11762543
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_natural_frequency:
+        value: 6.74212127
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_natural_frequency:
+        value: 7.88486866
+        unit: Hz
+        rel_tol: 1.0e-06
+      third_natural_frequency:
+        value: 8.67669387
+        unit: Hz
+        rel_tol: 1.0e-06
+      stiffness_centre_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stiffness_centre_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-5605-V2
+  title: Six mounts matched to the weight
+  kind: hand_calculation
+  source: The centre of stiffness lies under the centre of gravity, so all mounts sink alike.
+  inputs:
+    mass:
+      value: 900
+      unit: kg
+    mounts:
+    - x:
+        value: -600
+        unit: mm
+      y:
+        value: -250
+        unit: mm
+      stiffness:
+        value: 200
+        unit: N/mm
+    - x:
+        value: 0
+        unit: mm
+      y:
+        value: -250
+        unit: mm
+      stiffness:
+        value: 260
+        unit: N/mm
+    - x:
+        value: 600
+        unit: mm
+      y:
+        value: -250
+        unit: mm
+      stiffness:
+        value: 340
+        unit: N/mm
+    - x:
+        value: 600
+        unit: mm
+      y:
+        value: 250
+        unit: mm
+      stiffness:
+        value: 360
+        unit: N/mm
+    - x:
+        value: 0
+        unit: mm
+      y:
+        value: 250
+        unit: mm
+      stiffness:
+        value: 240
+        unit: N/mm
+    - x:
+        value: -600
+        unit: mm
+      y:
+        value: 250
+        unit: mm
+      stiffness:
+        value: 220
+        unit: N/mm
+    centre_x:
+      value: 103.703703704
+      unit: mm
+    centre_y:
+      value: 3.08641975309
+      unit: mm
+    inertia_x:
+      value: 60
+      unit: kg*m**2
+    inertia_y:
+      value: 210
+      unit: kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 1961.33
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_load:
+        value: 1089.62778
+        unit: N
+        rel_tol: 1.0e-06
+      largest_load_mount:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_load_mount:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 5.44813889
+        unit: mm
+        rel_tol: 1.0e-06
+      uncoupled_frequency:
+        value: 6.75237237
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_natural_frequency:
+        value: 6.53718246
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_natural_frequency:
+        value: 6.75237237
+        unit: Hz
+        rel_tol: 1.0e-06
+      third_natural_frequency:
+        value: 6.82175173
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: M-5605-V3
+  title: Three mounts
+  kind: hand_calculation
+  source: Three loads follow from balance alone.
+  inputs:
+    mass:
+      value: 250
+      unit: kg
+    mounts:
+    - x:
+        value: 0
+        unit: mm
+      y:
+        value: 0
+        unit: mm
+      stiffness:
+        value: 150
+        unit: N/mm
+    - x:
+        value: 800
+        unit: mm
+      y:
+        value: 0
+        unit: mm
+      stiffness:
+        value: 150
+        unit: N/mm
+    - x:
+        value: 300
+        unit: mm
+      y:
+        value: 500
+        unit: mm
+      stiffness:
+        value: 200
+        unit: N/mm
+    centre_x:
+      value: 350
+      unit: mm
+    centre_y:
+      value: 180
+      unit: mm
+  expect:
+    warnings:
+    - uneven_deflection
+    results:
+      largest_load:
+        value: 882.5985
+        unit: N
+        rel_tol: 1.0e-06
+      largest_load_mount:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_load:
+        value: 741.627906
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_load_mount:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.109772807
+        unit: deg
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 22.3606798
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 5.51624063
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_deflection:
+        value: 4.4129925
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5605-B1
+  title: Weight in the middle
+  kind: boundary
+  source: 'Every mount carries a quarter: 600·9.80665/4.'
+  inputs:
+    mass:
+      value: 600
+      unit: kg
+    mounts:
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 1470.9975
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_load:
+        value: 1470.9975
+        unit: N
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-5605-W1
+  title: Weight outside the mounts
+  kind: hand_calculation
+  source: Two mounts would have to pull.
+  inputs:
+    mass:
+      value: 600
+      unit: kg
+    mounts:
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    centre_x:
+      value: 520
+      unit: mm
+  expect:
+    warnings:
+    - mount_lifts
+    - uneven_deflection
+    results:
+      smallest_load:
+        value: -58.8399
+        unit: N
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 3000.8349
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5605-R1
+  title: Mounts on one line
+  kind: reject
+  source: The machine would tip over.
+  inputs:
+    mass:
+      value: 600
+      unit: kg
+    mounts:
+    - x:
+        value: 0
+        unit: mm
+      y:
+        value: 0
+        unit: mm
+      stiffness:
+        value: 100
+        unit: N/mm
+    - x:
+        value: 100
+        unit: mm
+      y:
+        value: 50
+        unit: mm
+      stiffness:
+        value: 100
+        unit: N/mm
+    - x:
+        value: 200
+        unit: mm
+      y:
+        value: 100
+        unit: mm
+      stiffness:
+        value: 100
+        unit: N/mm
+  expect_error: invalid_value
+- id: M-5605-R2
+  title: One inertia only
+  kind: reject
+  source: Rocking needs both.
+  inputs:
+    mass:
+      value: 600
+      unit: kg
+    mounts:
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: -300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: 500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    - x:
+        value: -500
+        unit: mm
+      y:
+        value: 300
+        unit: mm
+      stiffness:
+        value: 300
+        unit: N/mm
+    inertia_x:
+      value: 45
+      unit: kg*m**2
+  expect_error: missing_input

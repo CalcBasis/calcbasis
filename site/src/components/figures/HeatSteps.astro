@@ -1,0 +1,18 @@
+---
+/** Temperature over many stops. Slots: Ta, Tmax, Tmin, dT, tc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 72, y0 = 224, ya = 196, st = 52, q = 0.62, dx = 40, N = 8, ym = ya - st / (1 - q), yn = ya - (q * st) / (1 - q);
+let T = 0; let d = `M${x0} ${ya}`; const peaks: number[] = [];
+for (let i = 0; i < N; i++) { const x = x0 + 8 + i * dx; d += ` L${x} ${(ya - T).toFixed(1)}`; T += st; peaks.push(ya - T); d += ` L${x} ${(ya - T).toFixed(1)}`; for (let j = 1; j <= 8; j++) d += ` L${(x + (dx * j) / 8).toFixed(1)} ${(ya - T * q ** (j / 8)).toFixed(1)}`; T *= q; }
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Temperature over time: every stop heats the brake at once, between the stops it cools; after many stops the peaks stay level.">
+  <Defs />
+  <g fill="none" stroke="#14232b" stroke-width="1.3"><line x1={x0} y1={y0} x2="418" y2={y0} marker-end="url(#ah)" /><line x1={x0} y1={y0} x2={x0} y2="22" marker-end="url(#ah)" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3"><line x1={x0} y1={ya} x2="410" y2={ya} /><line x1={x0} y1={ym} x2="410" y2={ym} /><line x1={x0} y1={yn} x2="410" y2={yn} /></g>
+  <path d={d} fill="none" stroke="#b93a0a" stroke-width="2.4" stroke-linejoin="round" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1">{[4, 5].map((i) => <line x1={x0 + 8 + i * dx} y1={peaks[i] + st} x2={x0 + 8 + i * dx} y2={y0 + 22} />)}<line x1={x0 + 8 + 4 * dx} y1={y0 + 17} x2={x0 + 8 + 5 * dx} y2={y0 + 17} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.Ta} x={x0 - 8} y={ya + 5} anchor="end" /><Sym s={l.Tmax} x={x0 - 8} y={ym + 5} anchor="end" /><Sym s={l.Tmin} x={x0 - 8} y={yn + 5} anchor="end" /><Sym s={l.dT} x={x0 + 14} y={ya - st - 8} /><Sym s={l.tc} x={x0 + 8 + 4.5 * dx} y={y0 + 38} anchor="middle" /></g>
+</svg>

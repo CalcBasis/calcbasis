@@ -1,0 +1,212 @@
+calculation: mechanical/M-8105
+cases:
+- id: M-8105-X1
+  title: Piston, rod and counterweight
+  kind: cross_check
+  source: Acceleration by numerical derivative of the slider position; second harmonic from a Fourier integral of
+    the position.
+  inputs:
+    crank_radius:
+      value: 40
+      unit: mm
+    rod_length:
+      value: 140
+      unit: mm
+    crank_angle:
+      value: 50
+      unit: deg
+    speed:
+      value: 3000
+      unit: rpm
+    slider_mass:
+      value: 0.5
+      unit: kg
+    rod_mass:
+      value: 0.6
+      unit: kg
+    rod_centre:
+      value: 45
+      unit: mm
+    crank_mass:
+      value: 0.3
+      unit: kg
+    balanced_share: 0.6
+    counterweight_radius:
+      value: 35
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      oscillating_mass:
+        value: 0.692857143
+        unit: kg
+        rel_tol: 1.0e-06
+      rotating_mass:
+        value: 0.707142857
+        unit: kg
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 1635.78084
+        unit: N
+        rel_tol: 1.0e-05
+      inertia_torque:
+        value: -59.5572824
+        unit: N*m
+        rel_tol: 1.0e-05
+      first_order_force:
+        value: 2735.29036
+        unit: N
+        rel_tol: 1.0e-06
+      second_order_force:
+        value: 798.101763
+        unit: N
+        rel_tol: 1.0e-06
+      rotating_force:
+        value: 2791.6881
+        unit: N
+        rel_tol: 1.0e-06
+      counterweight_moment:
+        value: 0.0449142857
+        unit: kg*m
+        rel_tol: 1.0e-06
+      counterweight:
+        value: 1.28326531
+        unit: kg
+        rel_tol: 1.0e-06
+      remaining_along:
+        value: 580.854383
+        unit: N
+        rel_tol: 1.0e-05
+      remaining_across:
+        value: -1257.21239
+        unit: N
+        rel_tol: 1.0e-06
+      first_order_along:
+        value: 1094.11615
+        unit: N
+        rel_tol: 1.0e-06
+      first_order_across:
+        value: 1641.17422
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8105-V1
+  title: Slider only at the dead centre
+  kind: hand_calculation
+  source: m·r·ω²·(1 + r/l) = 1·0.05·(100π/3)²·1.25 = 685.389 N; half of the first order, 274.156 N, is balanced.
+  inputs:
+    crank_radius:
+      value: 50
+      unit: mm
+    rod_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 0
+      unit: deg
+    speed:
+      value: 1000
+      unit: rpm
+    slider_mass:
+      value: 1
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      inertia_force:
+        value: 685.389195
+        unit: N
+        rel_tol: 1.0e-06
+      inertia_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      counterweight_moment:
+        value: 0.025
+        unit: kg*m
+        rel_tol: 1.0e-06
+      remaining_along:
+        value: 411.233517
+        unit: N
+        rel_tol: 1.0e-06
+      remaining_across:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: M-8105-B1
+  title: Whole oscillating mass balanced
+  kind: boundary
+  source: 'k = 1: the first order moves from along to across; at 90° it is all across.'
+  inputs:
+    crank_radius:
+      value: 50
+      unit: mm
+    rod_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 90
+      unit: deg
+    speed:
+      value: 1000
+      unit: rpm
+    slider_mass:
+      value: 1
+      unit: kg
+    balanced_share: 1
+  expect:
+    no_warnings: true
+    results:
+      first_order_along:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      first_order_across:
+        value: 548.311356
+        unit: N
+        rel_tol: 1.0e-06
+      remaining_across:
+        value: -548.311356
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8105-R1
+  title: No slider mass
+  kind: reject
+  source: The slider needs a mass.
+  inputs:
+    crank_radius:
+      value: 50
+      unit: mm
+    rod_length:
+      value: 200
+      unit: mm
+    crank_angle:
+      value: 0
+      unit: deg
+    speed:
+      value: 1000
+      unit: rpm
+    slider_mass:
+      value: 0
+      unit: kg
+  expect_error: out_of_scope
+- id: M-8105-R2
+  title: Rod shorter than the crank
+  kind: reject
+  source: The crank cannot turn round.
+  inputs:
+    crank_radius:
+      value: 50
+      unit: mm
+    rod_length:
+      value: 40
+      unit: mm
+    crank_angle:
+      value: 0
+      unit: deg
+    speed:
+      value: 1000
+      unit: rpm
+    slider_mass:
+      value: 1
+      unit: kg
+  expect_error: invalid_value

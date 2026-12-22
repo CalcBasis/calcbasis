@@ -1,0 +1,27 @@
+---
+/** Slider crank. Slots: r, l, e, phi, beta, F, H, T, mK, mG, rG. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const O = [104, 150], r = 62, rod = 206, e = l.e ? 24 : 0, q = Math.PI * 58 / 180, y0 = O[1] - e;
+const A = [O[0] + r * Math.cos(q), O[1] - r * Math.sin(q)], b = Math.asin((y0 - A[1]) / rod), B = [A[0] + rod * Math.cos(b), y0];
+const outer = O[0] + Math.sqrt((rod + r) ** 2 - e * e), inner = O[0] + Math.sqrt((rod - r) ** 2 - e * e), G = [O[0] - 46 * Math.cos(q), O[1] + 46 * Math.sin(q)];
+---
+<svg class="fig" viewBox="0 0 460 276" role="img" aria-label="Crank and connecting rod that move a slider along a line.">
+  <Defs />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={O[0]} cy={O[1]} r={r} stroke-dasharray="5 3" /><line x1={l.rG ? O[0] - 12 : O[0] - 84} y1={O[1]} x2={l.e ? O[0] + 96 : 424} y2={O[1]} stroke-dasharray="12 4 2 4" />{l.e && <line x1={O[0] - 84} y1={y0} x2="424" y2={y0} stroke-dasharray="12 4 2 4" />}</g>
+  <rect x={inner - 34} y={y0 + 20} width={outer - inner + 68} height="9" fill="url(#hatch)" /><line x1={inner - 34} y1={y0 + 20} x2={outer + 34} y2={y0 + 20} stroke="#14232b" stroke-width="1.5" />
+  <rect x={B[0] - 26} y={y0 - 18} width="52" height="38" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  {l.mG && <Fragment><line x1={O[0]} y1={O[1]} x2={G[0]} y2={G[1]} stroke="#14232b" stroke-width="9" /><circle cx={G[0]} cy={G[1]} r="17" fill="#c9d4d8" stroke="#14232b" stroke-width="1.5" /></Fragment>}
+  <LinkBar a={A} b={B} w={9} /><LinkBar a={O} b={A} ground w={12} />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><path d={`M${O[0] + 40} ${O[1]} A40 40 0 0 0 ${O[0] + 40 * Math.cos(q)} ${O[1] - 40 * Math.sin(q)}`} marker-end="url(#ah)" />
+    {l.beta && <path d={`M${B[0] - 130} ${y0} A130 130 0 0 1 ${B[0] - 130 * Math.cos(b)} ${y0 - 130 * Math.abs(Math.sin(b))}`} marker-end="url(#ah)" />}
+    {l.e && <Fragment><line x1={O[0] - 76} y1={y0 - 22} x2={O[0] - 76} y2={y0} marker-end="url(#ah)" /><line x1={O[0] - 76} y1={O[1] + 22} x2={O[0] - 76} y2={O[1]} marker-end="url(#ah)" /></Fragment>}
+    {l.H && <Fragment><line x1={inner} y1={y0 + 34} x2={inner} y2="232" /><line x1={outer} y1={y0 + 34} x2={outer} y2="232" /><line x1={inner} y1="226" x2={outer} y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></Fragment>}
+    {l.rG && <Fragment><line x1={O[0]} y1={O[1]} x2={O[0] - 44 * Math.sin(q)} y2={O[1] - 44 * Math.cos(q)} /><line x1={G[0]} y1={G[1]} x2={G[0] - 44 * Math.sin(q)} y2={G[1] - 44 * Math.cos(q)} /><line x1={O[0] - 38 * Math.sin(q)} y1={O[1] - 38 * Math.cos(q)} x2={G[0] - 38 * Math.sin(q)} y2={G[1] - 38 * Math.cos(q)} marker-start="url(#ah)" marker-end="url(#ah)" /></Fragment>}</g>
+  {l.F && <line x1={B[0] + 82} y1={y0} x2={B[0] + 28} y2={y0} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />}
+  <g class="sym halo"><Sym s={l.r} x={(O[0] + A[0]) / 2 - 12} y={(O[1] + A[1]) / 2 - 4} anchor="end" /><Sym s={l.l} x={(A[0] + B[0]) / 2 + 4} y={(A[1] + B[1]) / 2 - 12} /><Sym s={l.phi} x={O[0] + 42} y={O[1] - 20} /><Sym s={l.beta} x={B[0] - 134} y={y0 + 18} anchor="middle" /><Sym s={l.e} x={O[0] - 82} y={O[1] - e / 2 + 6} anchor="end" /><Sym s={l.H} x={(inner + outer) / 2} y="220" anchor="middle" /><Sym s={l.mK} x={B[0]} y={y0 - 26} anchor="middle" /><Sym s={l.mG} x={G[0] + 22} y={G[1] + 16} /><Sym s={l.rG} x={(O[0] + G[0]) / 2 - 46 * Math.sin(q)} y={(O[1] + G[1]) / 2 - 40 * Math.cos(q) + 4} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={B[0] + 56} y={y0 - 10} anchor="middle" /></g>
+</svg>

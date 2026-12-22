@@ -1,0 +1,405 @@
+calculation: mechanical/M-8001
+cases:
+- id: M-8001-V1
+  title: Cycloidal rise, a quarter of the way
+  kind: hand_calculation
+  source: 'x = 0.25: s = 20·(0.25 − 1/(2π)) = 1.816901 mm, s'''' is largest: a = 2π·20·(ω/β)² with ω/β = 10π/(π/2)
+    = 20 1/s.'
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 20
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 22.5
+      unit: deg
+    speed:
+      value: 300
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 1.81690114
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.4
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 50.2654825
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 6.28318531
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: 0.0
+        unit: m/s**3
+        abs_tol: 1.0e-09
+      jerk_factor:
+        value: 39.4784176
+        unit: '1'
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 0.05
+        unit: s
+        rel_tol: 1.0e-06
+- id: M-8001-X1
+  title: Modified trapezoid
+  kind: cross_check
+  source: Shape of the acceleration integrated twice by Gauss quadrature and scaled to the lift; the jerk from differences
+    of the acceleration.
+  inputs:
+    motion_law: modified_trapezoid
+    lift:
+      value: 25
+      unit: mm
+    cam_angle:
+      value: 80
+      unit: deg
+    position:
+      value: 34
+      unit: deg
+    speed:
+      value: 450
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 8.85327999
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.55220877
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 112.612708
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 1.6875
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 139.196962
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 4.88812376
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: -34700.2079
+        unit: m/s**3
+        rel_tol: 1.0e-05
+- id: M-8001-X2
+  title: Modified sine, return
+  kind: cross_check
+  source: Shape of the acceleration integrated twice by Gauss quadrature and scaled to the lift; the jerk from differences
+    of the acceleration.
+  inputs:
+    motion_law: modified_sine
+    lift:
+      value: 12
+      unit: mm
+    cam_angle:
+      value: 110
+      unit: deg
+    position:
+      value: 71
+      unit: deg
+    speed:
+      value: 600
+      unit: rpm
+    direction: return
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 3.06858678
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: -0.597784926
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 40.6603459
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 0.691044239
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 71.0502383
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 1.75960339
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 5.52795707
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: 7987.48706
+        unit: m/s**3
+        rel_tol: 1.0e-05
+- id: M-8001-X3
+  title: 3-4-5 polynomial
+  kind: cross_check
+  source: Acceleration x·(1 − x)·(1 − 2x) integrated twice and scaled to the lift.
+  inputs:
+    motion_law: polynomial_345
+    lift:
+      value: 30
+      unit: mm
+    cam_angle:
+      value: 120
+      unit: deg
+    position:
+      value: 50
+      unit: deg
+    speed:
+      value: 200
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 10.3985822
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.531684028
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 7.29166667
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 0.5625
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 17.3205081
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 5.77350269
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: -825.0
+        unit: m/s**3
+        rel_tol: 1.0e-05
+- id: M-8001-X4
+  title: 4-5-6-7 polynomial
+  kind: cross_check
+  source: Acceleration x²·(1 − x)²·(1 − 2x) integrated twice and scaled to the lift; the largest jerk is 52.5 in
+    the middle.
+  inputs:
+    motion_law: polynomial_4567
+    lift:
+      value: 30
+      unit: mm
+    cam_angle:
+      value: 120
+      unit: deg
+    position:
+      value: 85
+      unit: deg
+    speed:
+      value: 200
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 26.5353142
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.370358848
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: -22.4082664
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 0.65625
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 22.5395652
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 2.1875
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 7.5131884
+        unit: '1'
+        rel_tol: 1.0e-06
+      jerk:
+        value: -171.733939
+        unit: m/s**3
+        rel_tol: 1.0e-05
+      jerk_factor:
+        value: 52.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8001-B1
+  title: Harmonic motion at the start
+  kind: boundary
+  source: At φ = 0 the acceleration is already π²/2·h·ω²/β²; it jumps there.
+  inputs:
+    motion_law: harmonic
+    lift:
+      value: 10
+      unit: mm
+    cam_angle:
+      value: 180
+      unit: deg
+    position:
+      value: 0
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    warnings:
+    - acceleration_step
+    results:
+      displacement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      acceleration:
+        value: 0.197392088
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8001-B2
+  title: Constant speed at the end of the stroke
+  kind: boundary
+  source: The full lift is reached with the speed h·ω/β = 10·2π/(π/2)·1 = 40 mm/s.
+  inputs:
+    motion_law: constant_velocity
+    lift:
+      value: 10
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 90
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    warnings:
+    - shock
+    results:
+      displacement:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 0.04
+        unit: m/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.0
+        unit: m/s**2
+        abs_tol: 1.0e-09
+- id: M-8001-B3
+  title: Parabolic motion
+  kind: boundary
+  source: 'Constant acceleration: 4·h·(ω/β)² with the largest speed twice the mean.'
+  inputs:
+    motion_law: parabolic
+    lift:
+      value: 10
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 45
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    warnings:
+    - acceleration_step
+    results:
+      displacement:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 0.64
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-8001-R1
+  title: Position behind the stroke
+  kind: reject
+  source: 100° lies behind the end of a stroke over 90°.
+  inputs:
+    motion_law: cycloidal
+    lift:
+      value: 10
+      unit: mm
+    cam_angle:
+      value: 90
+      unit: deg
+    position:
+      value: 100
+      unit: deg
+    speed:
+      value: 60
+      unit: rpm
+  expect_error: invalid_value

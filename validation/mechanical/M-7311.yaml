@@ -1,0 +1,172 @@
+calculation: mechanical/M-7311
+cases:
+- id: M-7311-X1
+  title: Disc with a bore
+  kind: cross_check
+  source: 'Equilibrium and compatibility solved as a boundary value problem: 103.136577 MPa at the bore, 32.726029
+    MPa radial at 178.886 mm.'
+  inputs:
+    outer_diameter:
+      value: 400
+      unit: mm
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 6000
+      unit: rpm
+    position:
+      value: 240
+      unit: mm
+    tensile_strength:
+      value: 600
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      largest_hoop_stress:
+        value: 103.136577
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_radial_stress:
+        value: 32.7260289
+        unit: MPa
+        rel_tol: 1.0e-06
+      radial_stress_diameter:
+        value: 178.886
+        unit: mm
+        rel_tol: 0.0001
+      rim_hoop_stress:
+        value: 25.7841441
+        unit: MPa
+        rel_tol: 1.0e-06
+      radial_stress:
+        value: 29.0898036
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 48.2626287
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_hoop_stress:
+        value: 51.2377223
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 40.0530394
+        unit: um
+        rel_tol: 1.0e-06
+      outer_growth:
+        value: 50.0662992
+        unit: um
+        rel_tol: 1.0e-06
+      bursting_speed:
+        value: 20532.0337
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7311-V1
+  title: Solid disc
+  kind: hand_calculation
+  source: In the centre both stresses are (3 + ν)/8·ρ·ω²·R² = 3.3/8·7850·628.319²·0.2² = 51.134420 MPa.
+  inputs:
+    outer_diameter:
+      value: 400
+      unit: mm
+    speed:
+      value: 6000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      largest_hoop_stress:
+        value: 51.1344204
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_radial_stress:
+        value: 51.1344204
+        unit: MPa
+        rel_tol: 1.0e-06
+      rim_speed:
+        value: 125.663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      mean_hoop_stress:
+        value: 41.3207438
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7311-B1
+  title: Very thin ring
+  kind: boundary
+  source: With a bore almost as large as the disc the stress is that of a free ring, ρ·v² = 123.96 MPa.
+  inputs:
+    outer_diameter:
+      value: 400
+      unit: mm
+    bore:
+      value: 399.99
+      unit: mm
+    speed:
+      value: 6000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      largest_hoop_stress:
+        value: 123.962231
+        unit: MPa
+        rel_tol: 0.0001
+      mean_hoop_stress:
+        value: 123.962231
+        unit: MPa
+        rel_tol: 0.0001
+- id: M-7311-W1
+  title: Stress above the allowable value
+  kind: boundary
+  source: The disc of case X1 against 80 MPa.
+  inputs:
+    outer_diameter:
+      value: 400
+      unit: mm
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 6000
+      unit: rpm
+    allowable_stress:
+      value: 80
+      unit: MPa
+    thickness:
+      value: 60
+      unit: mm
+  expect:
+    warnings:
+    - stress_too_high
+    - thick_disc
+    results:
+      utilization:
+        value: 128.920721
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 5284.32948
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7311-R1
+  title: Point beside the disc
+  kind: reject
+  source: A diameter of 60 mm lies in the bore of 80 mm.
+  inputs:
+    outer_diameter:
+      value: 400
+      unit: mm
+    bore:
+      value: 80
+      unit: mm
+    speed:
+      value: 6000
+      unit: rpm
+    position:
+      value: 60
+      unit: mm
+  expect_error: invalid_value
