@@ -1640,6 +1640,9 @@ CATALOG_CHANGES = {
     'mechanical/G-7604': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/G-5007': [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/V-6602': [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release."},
     ],
@@ -1657,43 +1660,43 @@ CATALOG_CHANGES = {
         },
     ],
     "mechanical/F-1003": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-2001": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-2002": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-2003": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-2201": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-2202": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-3001": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-3002": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-3003": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-3004": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-3005": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-9101": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/F-9103": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 450},
     ],
     "mechanical/G-1107": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
@@ -2010,6 +2013,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6308": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 389},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": "anchor_area is now the tensile stress area of one anchor bolt, not of all bolts in the row.",
+            "reason": "EN 1993-1-8 1.5 defines A_s as the tensile stress area of the bolt or anchor bolt, and table 6.11 gives k16 = 1.6A_s/L_b (2.0A_s/L_b) as the coefficient of a bolt row. Version 1.0.0 asked for the total area of the row, which for a row of two bolts doubled k16 and the prying limit L_b*.",
+            "effect_on_results": "The formulas are unchanged. Users who entered the total area of a two-bolt row should now enter half of it: k16 and L_b* halve, k_T and S_j fall, and the prying check may change.",
+            "pr": 447,
+        },
     ],
     "mechanical/G-6501": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 389},

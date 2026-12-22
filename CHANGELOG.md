@@ -16,23 +16,25 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-22
 
-- **Engine** · Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute. Reason: Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were always right. The other spellings were refused or misread. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-1003` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-2001` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-2002` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-2003` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-2201` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-2202` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-3001` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-3002` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-3003` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-3004` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-3005` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-9101` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
-- `mechanical/F-9103` 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- **Engine** · Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute. Reason: Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were always right. The other spellings were refused or misread. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-1003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2001` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2002` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2201` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-2202` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3001` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3002` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3004` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-3005` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-9101` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- `mechanical/F-9103` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
+- `mechanical/G-5007` 1.0.0 · added · First release.
 - `mechanical/G-5009` 1.0.0 · added · First release.
+- `mechanical/G-6308` 1.1.0 · change · anchor_area is now the tensile stress area of one anchor bolt, not of all bolts in the row. Reason: EN 1993-1-8 1.5 defines A_s as the tensile stress area of the bolt or anchor bolt, and table 6.11 gives k16 = 1.6A_s/L_b (2.0A_s/L_b) as the coefficient of a bolt row. Version 1.0.0 asked for the total area of the row, which for a row of two bolts doubled k16 and the prying limit L_b*. Effect on results: The formulas are unchanged. Users who entered the total area of a two-bolt row should now enter half of it: k16 and L_b* halve, k_T and S_j fall, and the prying check may change. ([#447](https://github.com/CalcBasis/calcbasis/pull/447))
 - `mechanical/G-6503` 1.0.0 · added · First release.
 - `mechanical/G-7604` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.

@@ -17,7 +17,8 @@ EN_1993 = Source(
     section="6.3.1(4) to (6), table 6.8, table 6.10, table 6.11 (k13, k15, k16), 6.3.4 and table 6.12",
     note="k13 = E_c·√(b_eff·l_eff)/(1.275E); k15 = 0.85·l_eff·t_p³/m³ with prying, 0.425·l_eff·t_p³/m³ without; "
     "k16 = 1.6A_s/L_b with prying, 2.0A_s/L_b without; prying forces may develop if L_b ≤ 8.8m³A_s/(l_eff·t_p³); "
-    "L_b = 8d + grout + plate + washer + half the nut height. Table 6.12: S_j = E·z²/(μ·Σ1/k)·e/(e + e_k), "
+    "L_b = 8d + grout + plate + washer + half the nut height; A_s is the tensile stress area of the bolt or of the "
+    "anchor bolt (1.5). Table 6.12: S_j = E·z²/(μ·Σ1/k)·e/(e + e_k), "
     "e = M_Ed/N_Ed, with the lever arm and e_k for each of the four patterns of tension and compression. "
     "μ = 1 for M_j,Ed ≤ 2/3·M_j,Rd, else (1.5M_j,Ed/M_j,Rd)^ψ with ψ = 2.7 for base plates. Method cited; text not "
     "reproduced. Checked against the text of EN 1993-1-8:2005 (BS EN copy with the corrigenda) on 2026-12-20.",
@@ -37,9 +38,7 @@ OWN = Source(
     license_status="own_derivation",
     note="Both sides of the base are taken as equal (one z_T, z_C, k_T and k_C), so the four rows of table 6.12 "
     "reduce to: tension with |e| > z_T or compression with |e| > z_C (one side in tension, the other in "
-    "compression), and the two cases with both sides in tension or both in compression, where e_k = 0. A_s is "
-    "taken as the total tensile stress area of the anchor bolts in the tension row, in line with the bolt-row "
-    "basis of table 6.10.",
+    "compression), and the two cases with both sides in tension or both in compression, where e_k = 0.",
 )
 
 
@@ -119,7 +118,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rotational stiffness of an exposed column base plate (EN 1993-1-8 6.3.4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Rotational stiffness of an exposed steel column base under axial force and bending by the component "
             "method of EN 1993-1-8 6.3.4 and table 6.12. The stiffness coefficients of the concrete in compression "
@@ -183,7 +182,8 @@ register(
             ),
             Param(
                 "anchor_area",
-                "Tensile stress area A_s of the anchor bolts in the tension row (all bolts of the row).",
+                "Tensile stress area A_s of one anchor bolt (EN 1993-1-8 1.5); k16 of table 6.11 is the coefficient of "
+                "the bolt row.",
                 unit="mm**2",
                 symbol="A_s",
                 **_POS,

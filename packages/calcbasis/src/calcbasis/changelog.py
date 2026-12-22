@@ -132,6 +132,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected "
         "mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were "
         "always right. The other spellings were refused or misread.",
+        "pr": 450,
     },
 ]
 
