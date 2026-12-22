@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,125** in total: 1026 open source, 99 closed source in the hosted service |
-| **Verification cases** | **7,176**: 490 from published literature, 3,268 hand calculations, 165 cross-checks, 1,407 boundary and 1,846 reject cases |
+| **Calculations** | **1,142** in total: 1,043 open source, 99 closed source in the hosted service |
+| **Verification cases** | **7,272**: 515 from published literature, 3,294 hand calculations, 165 cross-checks, 1,428 boundary and 1,870 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -239,31 +239,34 @@ and selection of rolling bearings. Gears, belts, chains, springs and couplings f
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 74 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 91 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 5 |
-| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 11 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 13 |
-| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 11 |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 8 |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 13 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 14 |
+| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 14 |
+| [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 2 |
 | [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 4 |
 | [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 3 |
 | [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 4 |
-| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 3 |
+| [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 5 |
 | [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 6 |
-| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 4 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 7 |
-| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 3 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 5 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 9 |
+| [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 4 |
 
-Hydraulic power, size, flow, torque and efficiency of pumps and motors, hydrostatic drives, load force, bore, wall,
-force, speed, cushioning, tilting and rod buckling of cylinders, the regenerative circuit, orifices, throttles, servo
-and counterbalance valves, leakage gaps, line bore and pressure drop, pump inlet pressure, hose length, viscosity and
-compressibility of the oil, accumulators, work cycles, reservoirs, pressure build-up, surges and natural frequency,
-the heat balance with cooler and heater, pneumatic cylinders, grippers and valves, compressors, leaks, receivers, dew
-point and condensate, and vacuum grippers. Filters, seals and complete circuits follow.
+Hydraulic power, size, flow, torque and efficiency of pumps and motors, hydrostatic drives, hand pumps, winches and
+rotating loads, load force, pump pressure, bore, wall, force, speed, cushioning, tilting and rod buckling of
+cylinders, the regenerative circuit, pressure boosters, orifices, throttles, spool openings, relief, servo and
+counterbalance valves, leakage gaps, line bore and pressure drop, pump inlet pressure, hose length, filters, density,
+viscosity and compressibility of the oil, gas laws, accumulators, work cycles, reservoirs, pressure build-up, surges
+and natural frequency, the heat balance with cooler and heater, pneumatic cylinders, grippers and valves, compressors
+and their power, free air, leaks, receivers, dew point and condensate, and vacuum levels and grippers. Seals and
+complete circuits follow.
 
 </details>
 
@@ -398,7 +401,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1026 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,043 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

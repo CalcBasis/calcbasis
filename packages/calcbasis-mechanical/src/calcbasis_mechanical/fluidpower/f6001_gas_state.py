@@ -169,6 +169,7 @@ register(
             "p_1·V_1/T_1 = p_2·V_2/T_2 (absolute pressures, T in kelvin)",
             "p_2 = p_1·(V_1/V_2)^n, T_2 = T_1·(V_1/V_2)^(n − 1)",
             "W = (p_1·V_1 − p_2·V_2)/(n − 1), for n = 1: W = p_1·V_1·ln(V_2/V_1)",
+            "r = V_1/V_2",
         ),
         assumptions=("Ideal gas, no gas is added or lost.",),
         limitations=(

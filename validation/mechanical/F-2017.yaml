@@ -1,0 +1,89 @@
+calculation: mechanical/F-2017
+cases:
+- id: F-2017-P1
+  title: Esposito Example 3.5
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 3.5: 25 lb on an 8 in arm against 2 in, 1 in pump piston with 2 in stroke,
+    3.25 in load piston, 10 in lift. Printed: 1053 lb and 52.8 strokes (2 strokes a second for 26.4 s).'
+  inputs:
+    hand_force: 25 lbf
+    lever_ratio: 4
+    pump_diameter: 1 in
+    pump_stroke: 2 in
+    cylinder_diameter: 3.25 in
+    load_stroke: 10 in
+  expect:
+    no_warnings: true
+    results:
+      load_force:
+        value: 1053.0
+        unit: lbf
+        rel_tol: 0.005
+      strokes:
+        value: 52.8
+        unit: '1'
+        rel_tol: 0.001
+- id: F-2017-V1
+  title: Hand pump with 85 % efficiency
+  kind: hand_calculation
+  source: '300 x 12 x 0.85 = 3060 N on a 16 mm piston: 152.191914 bar; an 80 mm cylinder pushes with 3060 x 25 = 76,500
+    N and rises 25/25 = 1 mm per stroke of 25 mm; 60 strokes for 60 mm.'
+  inputs:
+    hand_force: 300 N
+    lever_ratio: 12
+    pump_diameter: 16 mm
+    pump_stroke: 25 mm
+    efficiency: 0.85
+    cylinder_diameter: 80 mm
+    load_stroke: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 15219191.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      load_force:
+        value: 76.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lift_per_stroke:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strokes:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_per_stroke:
+        value: 5.02654825
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: F-2017-B1
+  title: Force on the limit of comfort
+  kind: boundary
+  source: 500 N is hard to keep up; flagged.
+  inputs:
+    hand_force: 500 N
+    lever_ratio: 10
+    pump_diameter: 20 mm
+    pump_stroke: 25 mm
+  expect:
+    warnings:
+    - hand_force_high
+    results:
+      pressure:
+        value: 15915494.3
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-2017-R1
+  title: Strokes without a cylinder
+  kind: reject
+  source: The number of strokes needs the load cylinder.
+  inputs:
+    hand_force: 200 N
+    lever_ratio: 10
+    pump_diameter: 20 mm
+    pump_stroke: 25 mm
+    load_stroke: 50 mm
+  expect_error: missing_input

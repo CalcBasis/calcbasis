@@ -1,0 +1,133 @@
+calculation: mechanical/F-1412
+cases:
+- id: F-1412-P1
+  title: Lee restrictors in series
+  kind: published
+  source: 'Lee Company, engineering reference, restrictors of 2000, 3000 and 5000 Lohms. A Lohm rate goes with 1/area, so
+    the holes are given areas of 1/2, 1/3 and 1/5 of a 1 mm hole, which stands for 1000 Lohms. Printed: 6160 Lohms in series.'
+  inputs:
+    arrangement: series
+    stages: &id001
+    - diameter:
+        value: 0.707106781
+        unit: mm
+      count: 1
+    - diameter:
+        value: 0.577350269
+        unit: mm
+      count: 1
+    - diameter:
+        value: 0.447213595
+        unit: mm
+      count: 1
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 0.402911482
+        unit: mm
+        rel_tol: 0.001
+- id: F-1412-P2
+  title: Lee restrictors in parallel
+  kind: published
+  source: 'Lee Company, engineering reference, restrictors of 2000, 3000 and 5000 Lohms. A Lohm rate goes with 1/area, so
+    the holes are given areas of 1/2, 1/3 and 1/5 of a 1 mm hole, which stands for 1000 Lohms. Printed: 970 Lohms in parallel.'
+  inputs:
+    arrangement: parallel
+    stages: *id001
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 1.01534617
+        unit: mm
+        rel_tol: 0.002
+- id: F-1412-V1
+  title: One hole of 1.5 mm, then two of 1 mm
+  kind: hand_calculation
+  source: The pressure between the stages, found by trial so that both pass the same flow, is 111.724138 bar; the flow is
+    9.0625675 L/min with C_d = 0.6.
+  inputs:
+    arrangement: series
+    stages:
+    - diameter: 1.5 mm
+      count: 1
+    - diameter: 1 mm
+      count: 2
+    pressure_difference: 200 bar
+    discharge_coefficient: 0.6
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 0.000151042792
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      largest_stage_drop:
+        value: 11172413.8
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-1412-V2
+  title: Two branches side by side
+  kind: hand_calculation
+  source: 12.125307 + 9.093980 L/min at 50 bar.
+  inputs:
+    arrangement: parallel
+    stages:
+    - diameter: 2 mm
+      count: 1
+    - diameter: 1 mm
+      count: 3
+    pressure_difference: 50 bar
+    discharge_coefficient: 0.6
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 0.000353654791
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.571428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1412-B1
+  title: Two equal stages
+  kind: boundary
+  source: Each takes half of the pressure, and the area is 1/√2 of one hole.
+  inputs:
+    arrangement: series
+    stages:
+    - diameter: 1 mm
+      count: 1
+    - diameter: 1 mm
+      count: 1
+    pressure_difference: 100 bar
+  expect:
+    results:
+      equivalent_area:
+        value: 0.555360367
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_stage_drop:
+        value: 50.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1412-R1
+  title: No hole
+  kind: reject
+  source: A diameter must be positive.
+  inputs:
+    arrangement: series
+    stages:
+    - diameter: 0 mm
+      count: 1
+    - diameter: 1 mm
+      count: 1
+  expect_error: out_of_scope

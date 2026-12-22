@@ -40,7 +40,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Hydraulic filter pressure drop (housing and element, with viscosity)",
+        name="Hydraulic filter sizing: loss of housing and element with viscosity",
         version="1.0.0",
         summary=(
             "Pressure drop of a clean hydraulic filter at your flow and oil: the catalogue factor of the element "

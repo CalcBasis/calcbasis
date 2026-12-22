@@ -364,3 +364,62 @@ def test_cycle_powers_are_ordered():
     ]
     got = _run("F-8003", phases=phases, pump_efficiency=0.85)
     assert got["mean_power"] < got["rms_power"] < got["peak_power"]
+
+
+def test_bulk_modulus_and_density_agree_on_the_compression():
+    secant = _run("F-1202", known_secant_modulus="1600 MPa", pressure="300 bar")
+    state = {"reference_density": "870 kg/m**3", "temperature": "15 degC", "pressure": "300 bar"}
+    ratio = _run("F-1201", bulk_modulus=f"{secant['secant_modulus']} MPa", **state)["volume_ratio"]
+    assert 1.0 - ratio == pytest.approx(secant["volume_reduction"])
+
+
+def test_combined_orifice_acts_like_one_orifice_of_the_equivalent_size():
+    fluid = {"pressure_difference": "80 bar", "density": "870 kg/m**3", "discharge_coefficient": 0.62}
+    stages = [{"diameter": "1.2 mm", "count": 1}, {"diameter": "0.8 mm", "count": 2}, {"diameter": "1 mm", "count": 1}]
+    got = _run("F-1412", arrangement="series", stages=stages, **fluid)
+    size = {"diameter": f"{got['equivalent_diameter']} mm", "count": 1}
+    twice = _run("F-1412", arrangement="parallel", stages=[size, size], **fluid)
+    assert twice["flow"] == pytest.approx(2 * got["flow"])
+
+
+def test_round_ports_open_to_half_at_half_their_diameter():
+    holes = {"port_shape": "round_holes", "hole_diameter": "5 mm", "count": 6}
+    half = _run("F-4006", spool_travel="2.5 mm", **holes)
+    assert half["open_share"] == pytest.approx(0.5)
+    step = _run("F-4006", spool_travel="2.501 mm", **holes)["flow_area"] - half["flow_area"]
+    assert step / 0.001 == pytest.approx(half["area_gradient"], rel=1e-4)
+
+
+@pytest.mark.parametrize("exponent", [0.0, 1.0, 1.2, 1.4])
+def test_polytropic_state_obeys_the_general_gas_law(exponent):
+    start = {"pressure_1": "50 bar", "volume_1": "10 L", "temperature_1": "20 degC", "volume_2": "6 L"}
+    poly = _run("F-6001", polytropic_exponent=exponent, **start)
+    gas = _run("F-6001", temperature_2=f"{poly['final_temperature']} degC", **start)
+    assert gas["final_absolute_pressure"] == pytest.approx(poly["final_absolute_pressure"])
+
+
+def test_pump_pressure_matches_the_cylinder_force():
+    cylinder = {"bore_diameter": "80 mm", "rod_diameter": "45 mm"}
+    pump = _run("F-8004", motion="extend", load_force="100 kN", **cylinder)["pump_pressure"]
+    area = math.pi * 80.0**2 / 4.0
+    assert pump * area / 1e4 == pytest.approx(100.0)
+
+
+def test_free_air_and_gas_conversion_agree():
+    line = {"line_pressure": "7 bar", "line_temperature": "35 degC"}
+    there = _run("F-9001", flow="900 L/min", given_state="anr", **line)["compressed_flow"]
+    assert _run("F-9001", flow=f"{there} L/min", given_state="compressed", **line)["anr_flow"] == pytest.approx(900.0)
+
+
+def test_more_stages_bring_the_power_closer_to_the_isothermal_limit():
+    unit = {"free_air_flow": "10 m**3/min", "discharge_pressure": "15 bar", "compressor_efficiency": 1}
+    powers = [_run("F-9304", stages=n, **unit) for n in (1, 2, 3, 6)]
+    values = [p["isentropic_power"] for p in powers]
+    assert values == sorted(values, reverse=True)
+    assert values[-1] > powers[0]["isothermal_power"]
+
+
+def test_vacuum_forms_are_consistent():
+    got = _run("F-9501", vacuum="0.6 bar", ambient_pressure="0.9 bar")
+    back = _run("F-9501", absolute_pressure=f"{got['absolute']} mbar", ambient_pressure="0.9 bar")
+    assert back["vacuum_share"] == pytest.approx(2.0 / 3.0) == got["vacuum_share"]

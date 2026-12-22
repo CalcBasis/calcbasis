@@ -1,0 +1,135 @@
+calculation: mechanical/F-4006
+cases:
+- id: F-4006-V1
+  title: Four holes of 4 mm opened by 1.2 mm
+  kind: hand_calculation
+  source: Adding up the chords of a circle of 4 mm over 1.2 mm gives 3.1706937 mm² for one hole; the chord at the edge is
+    2 x √(1.2 x 2.8) = 3.6660606 mm.
+  inputs:
+    port_shape: round_holes
+    spool_travel: 1.7 mm
+    overlap: 0.5 mm
+    hole_diameter: 4 mm
+    count: 4
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 12.6827748
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_gradient:
+        value: 14.6642422
+        unit: mm
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.252315788
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening:
+        value: 1.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4006-V2
+  title: Port around the whole spool
+  kind: hand_calculation
+  source: π x 16 x 0.5 = 8π mm²; the same area as a hole of √32 mm.
+  inputs:
+    port_shape: full_ring
+    spool_travel: 0.5 mm
+    spool_diameter: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 25.1327412
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_gradient:
+        value: 50.2654825
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 5.65685425
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4006-V3
+  title: Slots with an open middle position
+  kind: hand_calculation
+  source: '4 slots of 3 mm, 1 mm travel and 0.2 mm underlap: 4 x 3 x 1.2 = 14.4 mm².'
+  inputs:
+    port_shape: rectangular_slots
+    spool_travel: 1 mm
+    overlap: -0.2 mm
+    slot_width: 3 mm
+    count: 4
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 14.4
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_gradient:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4006-B1
+  title: Holes fully open
+  kind: boundary
+  source: Beyond 4 mm the area of the holes stays 4 x π x 2² = 16π mm².
+  inputs:
+    port_shape: round_holes
+    spool_travel: 5 mm
+    hole_diameter: 4 mm
+    count: 4
+  expect:
+    results:
+      flow_area:
+        value: 50.2654825
+        unit: mm**2
+        rel_tol: 1.0e-06
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_gradient:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-4006-B2
+  title: Still inside the overlap
+  kind: boundary
+  source: '0.4 mm travel with 0.5 mm overlap: closed; flagged.'
+  inputs:
+    port_shape: full_ring
+    spool_travel: 0.4 mm
+    overlap: 0.5 mm
+    spool_diameter: 16 mm
+  expect:
+    warnings:
+    - port_closed
+    results:
+      flow_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: F-4006-R1
+  title: Holes wider than the spool
+  kind: reject
+  source: 12 holes of 5 mm need 60 mm; the circumference of a 16 mm spool is 50.3 mm.
+  inputs:
+    port_shape: round_holes
+    spool_travel: 1 mm
+    hole_diameter: 5 mm
+    count: 12
+    spool_diameter: 16 mm
+  expect_error: out_of_scope
+- id: F-4006-R2
+  title: Spool diameter missing
+  kind: reject
+  source: A port around the spool needs its diameter.
+  inputs:
+    port_shape: full_ring
+    spool_travel: 1 mm
+  expect_error: missing_input
