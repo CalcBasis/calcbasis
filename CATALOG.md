@@ -6413,7 +6413,7 @@ When to use: Use this to judge a suction line, or a return line in which the pre
 **Methods and sources**
 
 - Air release of used hydraulic mineral-based oils (M. Kambič and D. Lovrec, International Conference Fluid Power 2023, University of Maribor Press, 2023). Status: method_cited. Read for the law of Henry and Dalton with the Bunsen coefficient and for its values at 20 °C and 1013 mbar: mineral oil 0.07 to 0.09, silicone oil 0.15 to 0.25, phosphate ester and vegetable oil about 0.09, water 0.0187. The upper ends are preset here. <https://old.press.um.si/index.php/ump/catalog/view/811/1155/3430>
-- Cavitation inception in spool valves (C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981), 1981). Status: method_cited. Read for a check of the size: 8 to 10 % by volume for lubricating oils, 2 % for water. <https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf>
+- Cavitation inception in spool valves (C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981), 1981). Status: method_cited. Read for the cavitation index and its values at the onset of cavitation in two model spool valves (0.23 to 0.64, equation 6 and figure 22), and for the air dissolved at one atmosphere: 8 to 10 % by volume in lubricating oils, 2 % in water. <https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf>
 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/F-1207.yaml`](validation/mechanical/F-1207.yaml).
 
@@ -8015,7 +8015,7 @@ When to use: Use this when a throttle or valve hisses or its edges wear away. A 
 
 **Methods and sources**
 
-- Cavitation inception in spool valves (C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981), 1981). Status: method_cited. Read for a check of the size: 8 to 10 % by volume for lubricating oils, 2 % for water. <https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf>
+- Cavitation inception in spool valves (C. S. Martin, H. Medlarz, D. C. Wiggert and C. Brennen, Journal of Fluids Engineering 103 (1981), 1981). Status: method_cited. Read for the cavitation index and its values at the onset of cavitation in two model spool valves (0.23 to 0.64, equation 6 and figure 22), and for the air dissolved at one atmosphere: 8 to 10 % by volume in lubricating oils, 2 % in water. <https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf>
 - CalcBasis derivation: pressure limits and stages from the cavitation index. Status: own_derivation. The definition of the index is solved for either pressure; equal stages all run at the same index.
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/F-1414.yaml`](validation/mechanical/F-1414.yaml).

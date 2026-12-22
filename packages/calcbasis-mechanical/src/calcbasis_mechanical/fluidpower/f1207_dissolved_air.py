@@ -24,7 +24,9 @@ MARTIN_SPOOL = Source(
     license_status="method_cited",
     year=1981,
     url="https://authors.library.caltech.edu/records/ew69k-wtr23/files/MAR047.pdf",
-    note="Read for a check of the size: 8 to 10 % by volume for lubricating oils, 2 % for water.",
+    note="Read for the cavitation index and its values at the onset of cavitation in two model spool valves (0.23 to 0.64, "
+    "equation 6 and figure 22), and for the air dissolved at one atmosphere: 8 to 10 % by volume in lubricating oils, 2 % in "
+    "water.",
 )
 FLUIDS = {
     "mineral_oil": 0.09,
