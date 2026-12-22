@@ -1,0 +1,199 @@
+calculation: mechanical/M-5101
+cases:
+- id: M-5101-P1
+  title: Cold coiled spring of annex A-1
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-1: d = 8 mm, D = 60 mm, n = 9.5, 90 mm deflection. The standard prints
+    F_n = 1830 N, τ_n = 547 MPa; at the solid length (104 mm) F_c = 2115 N and τ_c = 631 MPa.'
+  inputs:
+    wire_diameter:
+      value: 8
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    active_coils: 9.5
+    deflection:
+      value: 90
+      unit: mm
+    free_length:
+      value: 196.7
+      unit: mm
+    solid_length:
+      value: 92.7
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spring_force:
+        value: 1830.0
+        unit: N
+        rel_tol: 0.002
+      shear_stress:
+        value: 547.0
+        unit: MPa
+        rel_tol: 0.002
+      solid_force:
+        value: 2115.0
+        unit: N
+        rel_tol: 0.002
+      solid_stress:
+        value: 631.0
+        unit: MPa
+        rel_tol: 0.002
+      spring_index:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5101-P2
+  title: Valve type spring of annex B-1, stress range
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex B-1: d = 4.5 mm, D = 31 mm, n = 6, 300 N and 650 N. The standard prints
+    k·τ = 676 MPa and a range of 364 MPa (with the factor 1.04, where the exact value is 1.05).'
+  inputs:
+    wire_diameter:
+      value: 4.5
+      unit: mm
+    coil_diameter:
+      value: 31
+      unit: mm
+    active_coils: 6
+    force:
+      value: 650
+      unit: N
+    preload_force:
+      value: 300
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      corrected_stress:
+        value: 676.0
+        unit: MPa
+        rel_tol: 0.015
+      stress_range:
+        value: 364.0
+        unit: MPa
+        rel_tol: 0.015
+- id: M-5101-X1
+  title: Rate from the strain energy
+  kind: cross_check
+  source: 'Strain energy of the twisted wire with the polar moment integrated over the section: R = 12.1307373 N/mm;
+    τ = M_t·r/J_p = 244.46199 MPa for 300 N.'
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    force:
+      value: 300
+      unit: N
+    shear_modulus:
+      value: 79500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 12.1307373
+        unit: N/mm
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 24.730566
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 244.461993
+        unit: MPa
+        rel_tol: 1.0e-06
+      energy:
+        value: 3.70958491
+        unit: J
+        rel_tol: 1.0e-06
+- id: M-5101-B1
+  title: Exactly at the allowable stress
+  kind: boundary
+  source: F = π·d³·τ_zul/(8·D) = 760.85447 N for 620 MPa gives 100 %.
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    force:
+      value: 760.854470791
+      unit: N
+    allowable_stress:
+      value: 620
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 620.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5101-B2
+  title: Spring index of 4
+  kind: boundary
+  source: 'D/d = 4 is the smallest usual index: k = 15/12 + 0.615/4 = 1.40375.'
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 20
+      unit: mm
+    active_coils: 8
+    force:
+      value: 300
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      spring_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.40375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5101-R1
+  title: Coil smaller than the wire
+  kind: reject
+  source: A coil of 5 mm cannot be wound from 6 mm wire.
+  inputs:
+    wire_diameter:
+      value: 6
+      unit: mm
+    coil_diameter:
+      value: 5
+      unit: mm
+    active_coils: 8
+    force:
+      value: 300
+      unit: N
+  expect_error: invalid_value
+- id: M-5101-R2
+  title: No load
+  kind: reject
+  source: Force or deflection is needed.
+  inputs:
+    wire_diameter:
+      value: 6
+      unit: mm
+    coil_diameter:
+      value: 50
+      unit: mm
+    active_coils: 8
+  expect_error: missing_input

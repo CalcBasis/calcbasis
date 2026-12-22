@@ -1,0 +1,32 @@
+---
+/** Extension spring with a full loop at each end, lying down. Slots: F, d, D, LK (coils), LH (hook), L0 (free length), or rh, rt (radii of loop and bend), A, B (stresses there). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil, straight } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cy = 116, R = 40, t = 11, n = 14, x1 = 132, x2 = x1 + n * t, r = R - 2, hook = Boolean(l.rh);
+const body = coil(n, R, straight(x1, cy, x2, cy));
+const e = 10, cl = x1 - 40, cr = x2 + 40, tr = cr + R, il = cl - R + t / 2, ir = tr - t / 2, end = (55 * Math.PI) / 180, ex = R * Math.cos(end), ey = R * Math.sin(end);
+// the last coil bends out of its plane and runs on as a ring around the axis
+const left = `M${x1} ${cy - R + e + 4} Q${x1 - 2} ${cy - R} ${x1 - e - 4} ${cy - R} H${cl} A${R} ${R} 0 1 0 ${cl + ex} ${cy + ey}`;
+const right = `M${x2} ${cy + R - e - 4} Q${x2 + 2} ${cy + R} ${x2 + e + 4} ${cy + R} H${cr} A${R} ${R} 0 1 0 ${cr - ex} ${cy - ey}`;
+---
+<svg class="fig" viewBox={`0 0 440 ${l.L0 ? 252 : l.LK ? 222 : 204}`} role="img" aria-label="Extension spring with touching coils and a loop at each end, pulled by a force along its axis.">
+  <Defs />
+  {[left, right].map((p) => <g fill="none" stroke-linecap="round"><path d={p} stroke="#14232b" stroke-width={t} /><path d={p} stroke="#eef2f3" stroke-width={t - 3} /></g>)}
+  <Coil {...body} wire={t} />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="16" y1={cy} x2="424" y2={cy} stroke-dasharray="12 4 2 4" />
+    {l.LK && <g><line x1={x1 - 6} y1={cy + R + 6} x2={x1 - 6} y2="212" /><line x1={x2 + 6} y1={cy + R + 6} x2={x2 + 6} y2="212" /><line x1={x1 - 6} y1="206" x2={x2 + 6} y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.L0 && <g><line x1={il} y1={cy + 6} x2={il} y2="242" /><line x1={ir} y1={cy + 6} x2={ir} y2="242" /><line x1={il} y1="236" x2={ir} y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.LH && <line x1={x2 + 6} y1="206" x2={ir} y2="206" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.D && <g><line x1={x1 + 60} y1={cy - R} x2={x1 + 60} y2={cy + R} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d && <path d={`M${x1 + 5 * t} ${cy - R - 5} L${x1 + 6 * t + 10} ${cy - R - 28}`} marker-start="url(#ah)" />}
+    {hook && <g><path d={`M${cr} ${cy} L${cr + R * 0.6} ${cy - R * 0.8}`} marker-end="url(#ah)" /><path d={`M${x1 - 14} ${cy - R - 34} L${x1 - 5} ${cy - R - 5}`} marker-end="url(#ah)" /></g>}</g>
+  {hook && <g fill="#b93a0a"><circle cx={ir} cy={cy} r="4.5" /><circle cx={x2 + 5} cy={cy + R - 3} r="4.5" /></g>}
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={il} y1={cy} x2="22" y2={cy} marker-end="url(#af)" /><line x1={ir} y1={cy} x2="418" y2={cy} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.LK} x={(x1 + x2) / 2} y="201" anchor="middle" /><Sym s={l.L0} x={(x1 + x2) / 2} y="231" anchor="middle" /><Sym s={l.LH} x={(x2 + 6 + ir) / 2} y="201" anchor="middle" /><Sym s={l.D} x={x1 + 66} y={cy + 5} /><Sym s={l.d} x={x1 + 6 * t + 14} y={cy - R - 28} />
+    <Sym s={l.rh} x={cr + 4} y={cy - 14} anchor="end" /><Sym s={l.rt} x={x1 - 22} y={cy - R - 38} /></g>
+  <g class="sym load halo"><Sym s={l.F} x="24" y={cy - 12} /><Sym s={l.F} x="416" y={cy - 12} anchor="end" /><Sym s={l.A} x={tr + 12} y={cy + 24} /><Sym s={l.B} x={x2 + 2} y={cy + R + 26} /></g>
+</svg>

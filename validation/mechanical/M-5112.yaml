@@ -1,0 +1,176 @@
+calculation: mechanical/M-5112
+cases:
+- id: M-5112-P1
+  title: Coils of example B
+  kind: published
+  source: 'IS 7906 (Part 6):1978, example B: b = 5 mm, h = 3.5 mm, D = 20 mm, G = 81370 MPa. The standard finds
+    10 coils for 53 N/mm and a solid length of 42 mm.'
+  inputs:
+    radial_side:
+      value: 5
+      unit: mm
+    axial_side:
+      value: 3.5
+      unit: mm
+    coil_diameter:
+      value: 20
+      unit: mm
+    active_coils: 10
+    force:
+      value: 1060
+      unit: N
+    shear_modulus:
+      value: 81370
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 53.0
+        unit: N/mm
+        rel_tol: 0.01
+      solid_length:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_coefficient:
+        value: 5.9
+        unit: '1'
+        rel_tol: 0.005
+- id: M-5112-P2
+  title: Stress of example B
+  kind: published
+  source: 'IS 7906 (Part 6):1978, example B: ψ = 3.15, b = 5 mm, h = 3.45 mm, 1325 N. The standard prints 1166 MPa.'
+  inputs:
+    radial_side:
+      value: 5
+      unit: mm
+    axial_side:
+      value: 3.45
+      unit: mm
+    coil_diameter:
+      value: 20
+      unit: mm
+    active_coils: 9.6
+    force:
+      value: 1325
+      unit: N
+    shear_modulus:
+      value: 81370
+      unit: MPa
+    stress_coefficient: 3.15
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1166.0
+        unit: MPa
+        rel_tol: 0.002
+- id: M-5112-P3
+  title: Square wire of the table
+  kind: published
+  source: 'IS 7906 (Part 6):1978, clause 5.3: ε = 5.59 for square wire.'
+  inputs:
+    radial_side:
+      value: 4
+      unit: mm
+    axial_side:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+    force:
+      value: 500
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      deflection_coefficient:
+        value: 5.59
+        unit: '1'
+        rel_tol: 0.001
+- id: M-5112-X1
+  title: Flat wire, series along the other side
+  kind: cross_check
+  source: 'The Saint-Venant series along the other side of the 6 × 3 mm section: J = 37.0464317 mm⁴, W_t = 13.2774305
+    mm³.'
+  inputs:
+    radial_side:
+      value: 6
+      unit: mm
+    axial_side:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 36
+      unit: mm
+    active_coils: 7
+    deflection:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 11.7708701
+        unit: N/mm
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 235.417403
+        unit: N
+        rel_tol: 1.0e-06
+      straight_bar_stress:
+        value: 319.151605
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5112-B1
+  title: Coil ratio of 4
+  kind: boundary
+  source: D/b = 4 is the least ratio of the standard.
+  inputs:
+    radial_side:
+      value: 5
+      unit: mm
+    axial_side:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 20
+      unit: mm
+    active_coils: 8
+    force:
+      value: 500
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      coil_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_length:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5112-R1
+  title: ψ below the straight bar
+  kind: reject
+  source: A curved bar never has less stress than a straight one (2.40 for square wire).
+  inputs:
+    radial_side:
+      value: 5
+      unit: mm
+    axial_side:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 8
+    force:
+      value: 500
+      unit: N
+    stress_coefficient: 2.0
+  expect_error: invalid_value

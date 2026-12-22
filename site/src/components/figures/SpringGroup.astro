@@ -1,0 +1,23 @@
+---
+/** Springs side by side and in a row. Slots: F (force on all), s (deflection of all), Fi (force of one spring), si (deflection of one spring). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil, straight } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const top = 82, floor = 216, row = [70, 134, 198], c = 338, mid = 150;
+const beside = row.map((x) => coil(6, 18, straight(x, floor - 8, x, top + 16)));
+const lower = coil(4, 20, straight(c, floor - 8, c, mid + 14)), upper = coil(3, 20, straight(c, mid - 7, c, top + 15));
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Three springs side by side under one plate, and two springs in a row.">
+  <Defs />
+  <rect x="34" y={floor} width="200" height="9" fill="url(#hatch)" /><line x1="34" y1={floor} x2="234" y2={floor} stroke="#14232b" stroke-width="1.5" /><rect x="290" y={floor} width="96" height="9" fill="url(#hatch)" /><line x1="290" y1={floor} x2="386" y2={floor} stroke="#14232b" stroke-width="1.5" />
+  {beside.map((x) => <Coil {...x} wire={8} />)}<Coil {...lower} wire={8} /><Coil {...upper} wire={8} />
+  <g fill="#fff" stroke="#14232b" stroke-width="1.5"><rect x="40" y={top} width="188" height="9" /><rect x={c - 32} y={top} width="64" height="9" /><rect x={c - 32} y={mid} width="64" height="7" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={c + 36} y1={top} x2="398" y2={top} stroke-dasharray="4 3" /><line x1={c + 36} y1="54" x2="398" y2="54" stroke-dasharray="4 3" /><line x1="392" y1="54" x2="392" y2={top} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1="134" y1="32" x2="134" y2={top - 2} marker-end="url(#af)" /><line x1={c} y1="32" x2={c} y2={top - 2} marker-end="url(#af)" />{l.Fi && <line x1="36" y1={top + 16} x2="36" y2={top + 54} stroke-width="2" marker-end="url(#af)" />}</g>
+  <g class="sym load halo"><Sym s={l.F} x="143" y="46" /><Sym s={l.F} x={c - 9} y="46" anchor="end" /><Sym s={l.Fi} x="6" y="124" /></g>
+  <g class="sym halo"><Sym s={l.s} x="398" y={(54 + top) / 2 + 5} /></g>
+  <g class="note" text-anchor="middle"><text x="134" y="243">side by side</text><text x={c} y="243">in a row</text></g>
+</svg>

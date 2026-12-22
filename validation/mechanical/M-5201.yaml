@@ -1,0 +1,133 @@
+calculation: mechanical/M-5201
+cases:
+- id: M-5201-P1
+  title: Shear stress of the example
+  kind: published
+  source: 'IS 7907 (Part 1):2004, annex A-1: d = 4.25 mm, D = 32 mm, 550 N. The standard prints τ = 583 MPa, 134.5
+    MPa for the initial tension of 128.8 N and w = 7.53.'
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    active_coils: 24
+    initial_tension:
+      value: 128.8
+      unit: N
+    force:
+      value: 550
+      unit: N
+    shear_modulus:
+      value: 81370
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 583.0
+        unit: MPa
+        rel_tol: 0.002
+      spring_index:
+        value: 7.53
+        unit: '1'
+        rel_tol: 0.001
+      body_length:
+        value: 106.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5201-X1
+  title: Rate from the strain energy
+  kind: cross_check
+  source: 'Strain energy of the twisted wire: R = 2.9846191 N/mm, F = 30 + 25·R = 104.615479 N, k = 34/29.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    active_coils: 20
+    initial_tension:
+      value: 30
+      unit: N
+    deflection:
+      value: 25
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 2.98461914
+        unit: N/mm
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 104.615479
+        unit: N
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 236.801003
+        unit: MPa
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 277.628762
+        unit: MPa
+        rel_tol: 1.0e-06
+      initial_stress:
+        value: 67.9061091
+        unit: MPa
+        rel_tol: 1.0e-06
+      energy:
+        value: 1.68269348
+        unit: J
+        rel_tol: 1.0e-06
+- id: M-5201-B1
+  title: Force equal to the initial tension
+  kind: boundary
+  source: The coils just start to open.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    active_coils: 20
+    initial_tension:
+      value: 30
+      unit: N
+    force:
+      value: 30
+      unit: N
+  expect:
+    warnings:
+    - coils_closed
+    results:
+      spring_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      energy:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-09
+- id: M-5201-R1
+  title: Force and deflection both given
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    active_coils: 20
+    deflection:
+      value: 5
+      unit: mm
+    force:
+      value: 30
+      unit: N
+  expect_error: conflicting_inputs
