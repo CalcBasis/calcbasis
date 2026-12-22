@@ -494,7 +494,7 @@
     }
   },
   "counts": {
-    "available": 1678,
+    "available": 1679,
     "hosted": 129,
     "planned": 0
   },
@@ -96156,7 +96156,7 @@
           "description": "Centroid height above the outer face of the bottom flange or leg.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "moment_of_inertia_x",
@@ -96478,7 +96478,7 @@
           "description": "Centroid distance from the outer face of the flange or outstanding legs.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "moment_of_inertia_x",
@@ -96733,7 +96733,7 @@
           "description": "Height of the centroid, from the same datum as the plates.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "centroid_x",
@@ -96964,7 +96964,7 @@
           "description": "Vertical coordinate of the centroid.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "moment_of_inertia_x",
@@ -98251,7 +98251,7 @@
           "description": "Vertical coordinate of the centroid.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "moment_of_inertia_x",
@@ -98539,7 +98539,7 @@
           "description": "Centroid height above the bottom face.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "shear_centre_height",
@@ -124049,7 +124049,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "arrangement",
@@ -141931,7 +141931,7 @@
             "reason": "risk category I or II",
             "unit": "1"
           },
-          "symbol_latex": "I_{e}"
+          "symbol_latex": "I_e"
         },
         {
           "name": "shear_ratio",
@@ -169285,7 +169285,7 @@
           "description": "Vertical rib weld bending (5.9.2-6).",
           "unit": "MPa",
           "symbol": "σ_f",
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "rib_combined_stress",
@@ -195738,6 +195738,496 @@
       "featured_case": "G-8206-V1"
     },
     {
+      "id": "mechanical/G-8207",
+      "name": "Surge girder or surge truss of a crane runway",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stresses and lateral deflection of the horizontal structure that takes crane side thrust: a plate between the top flange of the runway girder and an edge member, or a horizontal truss. The top flange stress adds the vertical bending of the girder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system",
+          "description": "Plate that joins the flange and the edge member, or truss with diagonals.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plate",
+            "truss"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span of the runway girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the top flange of the runway girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "edge_member_offset",
+          "description": "Distance from the axis of the runway girder to the centroid of the edge member, such as a channel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "edge_member_area",
+          "description": "Area of the edge member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_e",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "vertical_moment",
+          "description": "Vertical moment of the runway girder at the same section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "girder_top_modulus",
+          "description": "Section modulus of the runway girder at its top flange, with bolt holes taken off.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "lateral_moment",
+          "description": "Lateral moment from the crane side thrust.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the surge plate. Plate system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the surge plate. Plate system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plate_offset",
+          "description": "Distance from the girder axis to the plate centre. Plate system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_p"
+        },
+        {
+          "name": "edge_member_inertia",
+          "description": "Second moment of area of the edge member about its own vertical axis. Plate system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_e",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_e"
+        },
+        {
+          "name": "edge_member_outer",
+          "description": "Distance from the centroid of the edge member to its outer face. Plate system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_e"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle between the diagonal and the chords. Truss system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "lateral_shear",
+          "description": "Lateral shear in the panel. Truss system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_y",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No shear given.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_y"
+        },
+        {
+          "name": "chord_local_moment",
+          "description": "Lateral moment of the top flange between the truss joints from a wheel thrust. Truss system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_loc",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Wheel thrust acts at the joints.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{loc}"
+        },
+        {
+          "name": "lateral_load_factor",
+          "description": "Load factor contained in the lateral moment. The deflection is found without it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The deflection is found with the moment as given.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength or allowable stress of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value for steel in GB 50017-2017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_stress",
+          "description": "Largest top flange stress, vertical and lateral bending.",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_f"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Stress in the edge member.",
+          "unit": "MPa",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_e"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger stress over the design strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "lateral_deflection",
+          "description": "Lateral deflection at midspan.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "Span over the lateral deflection.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "chord_force",
+          "description": "Chord force of the truss.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "diagonal_force",
+          "description": "Force in the diagonal.",
+          "unit": "kN",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "vertical_stress",
+          "description": "Top flange stress from vertical bending.",
+          "unit": "MPa",
+          "symbol": "σ_x",
+          "symbol_latex": "\\sigma_x"
+        },
+        {
+          "name": "lateral_flange_stress",
+          "description": "Flange stress from lateral bending.",
+          "unit": "MPa",
+          "symbol": "σ_y",
+          "symbol_latex": "\\sigma_y"
+        },
+        {
+          "name": "second_moment",
+          "description": "Lateral second moment of area.",
+          "unit": "mm^4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "centroid",
+          "description": "Centroid of the plate system from the girder axis.",
+          "unit": "mm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_f = M_x/W_x + σ_y",
+          "latex": "\\sigma_f = \\frac{M_x}{W_x} + \\sigma_y"
+        },
+        {
+          "text": "Plate: σ_y = M_y·(y_c + b_f/2)/I",
+          "latex": "\\text{Plate: } \\sigma_y = \\frac{M_y (y_c + b_f / 2)}{I}"
+        },
+        {
+          "text": "Plate: σ_e = M_y·(s + c_e − y_c)/I",
+          "latex": "\\text{Plate: } \\sigma_e = \\frac{M_y (s + c_e - y_c)}{I}"
+        },
+        {
+          "text": "Truss: N = M_y/s, σ_y = N/(b_f·t_f) + 6·M_loc/(t_f·b_f²)",
+          "latex": "\\text{Truss: } N = \\frac{M_y}{s}, \\quad \\sigma_y = \\frac{N}{b_f t_f} + \\frac{6 M_{loc}}{t_f b_f^2}"
+        },
+        {
+          "text": "Truss: σ_e = N/A_e, D = V_y/sin α",
+          "latex": "\\text{Truss: } \\sigma_e = \\frac{N}{A_e}, \\quad D = \\frac{V_y}{\\sin\\alpha}"
+        },
+        {
+          "text": "δ = 5·(M_y/γ)·L²/(48·E·I)",
+          "latex": "\\delta = \\frac{5 (M_y / \\gamma) L^2}{48 E I}"
+        }
+      ],
+      "assumptions": [
+        "Flange, plate and edge member act together over the whole span; their connections carry the shear flow.",
+        "The runway girder is a simple span. Its web and bottom flange give no lateral stiffness.",
+        "The deflection uses a parabolic moment diagram and, for a truss, only the chords."
+      ],
+      "limitations": [
+        "Vertical load on the walkway plate and edge member, local wheel stress in the web and fatigue are not included.",
+        "Buckling of the compressed flange, edge member and diagonals, and connection forces, need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Composite section of flange, plate and edge member in lateral bending; pin-jointed truss with parallel chords (strength of materials)",
+          "license_status": "own_derivation",
+          "note": "Area, centroid and second moment by summing parts with the parallel axis theorem. Chord force = lateral moment over the chord distance, diagonal force = lateral shear over the sine of its angle. Deflection of a simple span with a parabolic moment diagram, 5·M·L²/(48·E·I)."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development, China",
+          "section": "B.1.2; commentary 11.1.3",
+          "note": "Lateral deflection limit of 1/2200 of the span for the surge structure of class A7 and A8 cranes, from one largest crane. The limit is only named in a warning; it is not applied to other cranes."
+        }
+      ],
+      "related": [
+        "mechanical/G-8205",
+        "mechanical/G-8202",
+        "mechanical/G-8203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8207.yaml"
+      },
+      "name_zh": "吊车梁的制动梁与制动桁架",
+      "keywords": [
+        "surge girder",
+        "surge plate crane runway",
+        "crane girder lateral thrust plate",
+        "horizontal truss crane girder",
+        "crane walkway plate lateral bending",
+        "制动梁",
+        "制动桁架",
+        "制动板 吊车梁",
+        "吊车横向水平力 上翼缘"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8207-surge-girder",
+      "guidance": "Use this for the horizontal structure beside a crane runway girder that takes the side thrust of the crane. Choose a surge plate with an edge member or a horizontal truss, enter the vertical and lateral moments, and it returns the combined stress in the top flange, the stress in the edge member and the lateral deflection. Find the moments first with the crane girder calculation.",
+      "updated": "2026-12-22T19:08:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8207-V1"
+    },
+    {
       "id": "mechanical/G-8208",
       "name": "Local web stresses under crane wheel loads (EN 1993-6)",
       "version": "1.0.0",
@@ -214674,7 +215164,7 @@
       "group": "steel-systems",
       "slug": "g-9208-masonry-lintel",
       "guidance": "Use this for a loose steel angle, channel or small beam that carries masonry over a door or window. Say whether the wall can arch over the opening, enter the wall, the opening and the section properties, and it returns the bending stress, the deflection and the pressure on the bearings. Take the load angle and the limits from your masonry code.",
-      "updated": "2026-12-22T19:00:51+00:00",
+      "updated": "2026-12-22T19:00:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -271560,7 +272050,7 @@
             "reason": "no such stress",
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "stress_z",
@@ -272652,7 +273142,7 @@
           "description": "Corrected fatigue limit in bending.",
           "unit": "MPa",
           "symbol": "σ_f",
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "fatigue_limit_torsion",
@@ -273766,7 +274256,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "strength_exponent",
@@ -274118,7 +274608,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "strength_coefficient",
@@ -276408,7 +276898,7 @@
           "description": "Stress along the strip at the given depth.",
           "unit": "MPa",
           "symbol": "σ_y",
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "stress_down",
@@ -280631,7 +281121,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "fatigue_limit_torsion",
@@ -280673,7 +281163,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "required_safety_factor",
@@ -281031,7 +281521,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "tensile_strength",
@@ -281538,7 +282028,7 @@
           "description": "Deflection at the check position.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "slope_at_check",
@@ -328213,7 +328703,7 @@
           "description": "Point on the cam, along the follower at the start.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "profile_radius",
@@ -328622,7 +329112,7 @@
           "description": "Point on the cam, square to it on the side of the roller.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "profile_radius",
@@ -343764,7 +344254,7 @@
           "description": "Factor I at the extrados.",
           "unit": "1",
           "symbol": "I_e",
-          "symbol_latex": "I_{e}"
+          "symbol_latex": "I_e"
         }
       ],
       "intermediates": [
@@ -345808,7 +346298,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "ovality",
@@ -388352,7 +388842,7 @@
             "hard_min_exclusive": false,
             "unit": "m"
           },
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "distance",
@@ -425766,7 +426256,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "tensile_strength",
@@ -426959,7 +427449,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         }
       ],
       "outputs": [
@@ -435575,7 +436065,7 @@
             "hard_max": 1.5,
             "unit": "1"
           },
-          "symbol_latex": "I_{e}"
+          "symbol_latex": "I_e"
         },
         {
           "name": "period",
@@ -438931,7 +439421,7 @@
           "required": true,
           "symbol": "σ_y",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{y}"
+          "symbol_latex": "\\sigma_y"
         },
         {
           "name": "stress_z",
@@ -467087,7 +467577,7 @@
           "description": "σ_f, from the force across the weld.",
           "unit": "MPa",
           "symbol": "σ_f",
-          "symbol_latex": "\\sigma_{f}"
+          "symbol_latex": "\\sigma_f"
         },
         {
           "name": "shear_stress",

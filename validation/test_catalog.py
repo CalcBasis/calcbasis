@@ -1182,6 +1182,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-8207": "g-8207-surge-girder",
         "mechanical/G-9208": "g-9208-masonry-lintel",
         "mechanical/G-8512": "g-8512-en-capacity-design-forces",
         "mechanical/G-9409": "g-9409-scaffold-upright",

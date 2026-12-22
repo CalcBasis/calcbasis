@@ -342,6 +342,7 @@ from . import (  # noqa: F401
     g8203_gb_crane_sway_force,
     g8205_crane_girder_forces,
     g8206_en_crane_beam_ltb,
+    g8207_surge_girder,
     g8208_en_crane_web_stresses,
     g8209_en_bottom_flange_bending,
     g8210_gb_crane_girder_deflection,
