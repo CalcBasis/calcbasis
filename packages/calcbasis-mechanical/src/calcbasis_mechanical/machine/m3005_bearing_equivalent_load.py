@@ -21,7 +21,7 @@ FACTORS = {
 def _formula(v, ctx):
     radial, axial = v["radial_load"], v["axial_load"]
     if radial == 0.0 and axial == 0.0:
-        raise CalcError("invalid_value", f"{CALC_ID}: both loads are zero.")
+        raise CalcError("invalid_value", f"{CALC_ID}: both loads are zero.", hint="Give a radial or an axial load.")
     kind = v["bearing_type"]
     if kind == "factors_from_catalogue":
         missing = [name for name in ("limit_e", "factor_x", "factor_y") if v[name] is None]
@@ -35,7 +35,11 @@ def _formula(v, ctx):
     else:
         angle = v["contact_angle"]
         if angle is None:
-            raise CalcError("missing_input", f"{CALC_ID}: {kind} needs contact_angle.")
+            raise CalcError(
+                "missing_input",
+                f"{CALC_ID}: {kind} needs contact_angle.",
+                hint="Give the nominal contact angle from the catalogue, or use factors_from_catalogue with e, X and Y.",
+            )
         if any(v[name] is not None for name in ("limit_e", "factor_x", "factor_y")):
             ctx.warn(
                 "factors_ignored", "e, X and Y are calculated from the contact angle; the given ones are not used."

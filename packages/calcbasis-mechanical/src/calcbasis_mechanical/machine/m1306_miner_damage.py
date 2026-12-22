@@ -32,7 +32,11 @@ def _formula(v, ctx):
     spectrum = v["spectrum"]
     total = sum(row["cycles"] for row in spectrum)
     if total <= 0.0 or max(row["amplitude"] for row in spectrum) <= 0.0:
-        raise CalcError("invalid_value", f"{CALC_ID}: the spectrum has no loaded cycles.")
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: the spectrum has no loaded cycles.",
+            hint="Give at least one row with an amplitude and a number of cycles above zero.",
+        )
     largest = max(row["amplitude"] for row in spectrum if row["cycles"] > 0.0)
     if largest >= coefficient:
         raise CalcError(

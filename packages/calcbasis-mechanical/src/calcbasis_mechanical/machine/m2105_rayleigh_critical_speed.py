@@ -17,7 +17,11 @@ def _formula(v, ctx):
     first = sum(row["mass"] * row["deflection"] for row in rows)  # kg·mm
     second = sum(row["mass"] * row["deflection"] ** 2 for row in rows)
     if second <= 0.0:
-        raise CalcError("invalid_value", f"{CALC_ID}: no mass has a deflection above zero.")
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: no mass has a deflection above zero.",
+            hint="Give the static deflection of the shaft at each body under all the weights.",
+        )
     omega = math.sqrt(GRAVITY * 1e3 * first / second)
     out = {
         "critical_speed": rpm(omega),

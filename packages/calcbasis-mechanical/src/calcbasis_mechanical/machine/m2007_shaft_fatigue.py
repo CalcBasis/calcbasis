@@ -17,7 +17,11 @@ def _formula(v, ctx):
         raise CalcError("invalid_value", f"{CALC_ID}: all loads are zero.", hint="Give a moment or a torque.")
     tensile, yielding = v["tensile_strength"], v["yield_strength"]
     if yielding > tensile:
-        raise CalcError("invalid_value", f"{CALC_ID}: yield_strength is above tensile_strength.")
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: yield_strength is above tensile_strength.",
+            hint="Check whether the two strengths are swapped.",
+        )
     limit = v["fatigue_limit_bending"]
     limit_t = v["fatigue_limit_torsion"]
     if limit_t is None:

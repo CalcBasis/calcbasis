@@ -25,7 +25,11 @@ def _formula(v, ctx):
     largest = 0.0
     for number, row in enumerate(v["sections"], 1):
         if row["inner_diameter"] >= row["outer_diameter"]:
-            raise CalcError("out_of_scope", f"{CALC_ID}: in row {number} the bore is not smaller than the diameter.")
+            raise CalcError(
+                "out_of_scope",
+                f"{CALC_ID}: in row {number} the bore is not smaller than the diameter.",
+                hint="Give inner_diameter below outer_diameter, or 0 for a solid step.",
+            )
         polar, modulus = section(row["outer_diameter"], row["inner_diameter"] / row["outer_diameter"])
         parts.append(row["length"] / (shear * polar))
         flexibility += parts[-1]

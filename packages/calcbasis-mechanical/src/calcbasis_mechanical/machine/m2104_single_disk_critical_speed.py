@@ -26,7 +26,11 @@ def _formula(v, ctx):
     ei = v["elastic_modulus"] * 0.5 * section(v["outer_diameter"], v["inner_diameter"] / v["outer_diameter"])[0]
     bearing = v["bearing_stiffness"]
     if kind != "cantilever" and span is None:
-        raise CalcError("missing_input", f"{CALC_ID}: arrangement {kind} needs bearing_span.")
+        raise CalcError(
+            "missing_input",
+            f"{CALC_ID}: arrangement {kind} needs bearing_span.",
+            hint="Only a cantilever does without it.",
+        )
     if kind.startswith("between") and position >= span:
         raise CalcError(
             "invalid_value",
