@@ -1,0 +1,24 @@
+---
+/** A tubular centrifuge bowl with its ring of liquid. Slots: r1 (liquid surface), r2 (bowl), L (length), w (speed), Q (flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Section through a turning tubular bowl: the liquid forms a ring at the wall and flows upwards while the particles move outwards.">
+  <Defs />
+  <rect x="140" y="60" width="42" height="180" fill="#cfe3ee" /><rect x="258" y="60" width="42" height="180" fill="#cfe3ee" />
+  <path d="M176 60 H140 V240 H200 V262 M264 60 H300 V240 H240 V262" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M182 62 V238 M258 62 V238" stroke="#2f6f8f" stroke-width="1.5" />
+  <line x1="220" y1="30" x2="220" y2="276" stroke="#56666e" stroke-width="1" stroke-dasharray="12 4 3 4" />
+  <path d="M202 26 A22 7 0 1 0 238 26" stroke="#3a4a52" stroke-width="1.5" fill="none" marker-end="url(#ah)" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M264 222 Q272 150 293 104" stroke-dasharray="5 4" marker-end="url(#af)" /><path d="M176 222 Q168 150 147 104" stroke-dasharray="5 4" marker-end="url(#af)" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="212" y1="288" x2="212" y2="248" marker-end="url(#ah)" /><path d="M260 66 Q262 46 318 46" marker-end="url(#ah)" /><path d="M180 66 Q178 46 122 46" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.r1 && <line x1="222" y1="130" x2="256" y2="130" marker-end="url(#ah)" />}
+    {l.r2 && <line x1="222" y1="206" x2="298" y2="206" marker-end="url(#ah)" />}
+    {l.L && <><line x1="300" y1="60" x2="352" y2="60" /><line x1="300" y1="240" x2="352" y2="240" /><line x1="344" y1="62" x2="344" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.w} x={248} y={24} /><Sym s={l.r1} x={230} y={122} /><Sym s={l.r2} x={230} y={198} /><Sym s={l.L} x={350} y={154} /><Sym s={l.Q} x={204} y={290} anchor="end" /></g>
+  <g class="note"><text x="116" y="50" text-anchor="end">clear liquid</text><text x="132" y="150" text-anchor="end">liquid ring</text></g>
+</svg>

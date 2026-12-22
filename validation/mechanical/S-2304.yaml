@@ -1,0 +1,115 @@
+calculation: mechanical/S-2304
+cases:
+- id: S-2304-P1
+  title: Blowdown of a boiler at 10 bar
+  kind: published
+  source: 'Steam tables at 1000 and 100 kPa: 762.683, 417.436, 2674.95 kJ/kg and 1.69402 m³/kg. Share 0.152932; 0.071964
+    m³/s at 3.048 and 18.288 m/s.'
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      steam_share:
+        value: 0.152932385
+        unit: '1'
+        rel_tol: 0.0001
+      steam_flow:
+        value: 152.932385
+        unit: kg/h
+        rel_tol: 0.0001
+      steam_volume_flow:
+        value: 259.070519
+        unit: m**3/h
+        rel_tol: 0.0002
+      tank_temperature:
+        value: 99.606
+        unit: degC
+        rel_tol: 0.0001
+      tank_diameter:
+        value: 173.382526
+        unit: mm
+        rel_tol: 0.0001
+      vent_diameter:
+        value: 70.7831197
+        unit: mm
+        rel_tol: 0.0001
+- id: S-2304-V1
+  title: Drain cooled to 60 °C
+  kind: hand_calculation
+  source: 'Water tables: 251.2 kJ/kg at 60 °C and 62.98 kJ/kg at 15 °C. 847.0676 x (417.436 - 251.2)/(251.2 - 62.98) = 748.131
+    kg/h.'
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 100 kPa
+    drain_limit: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      drain_flow:
+        value: 847.067615
+        unit: kg/h
+        rel_tol: 0.0001
+      cooling_water:
+        value: 748.13055
+        unit: kg/h
+        rel_tol: 0.001
+- id: S-2304-V2
+  title: Own velocities
+  kind: hand_calculation
+  source: With 1 m/s in the tank and 25 m/s in the vent the diameters are to each other as 5 to 1.
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 100 kPa
+    tank_velocity: 1 m/s
+    vent_velocity: 25 m/s
+  expect:
+    no_warnings: true
+    results:
+      tank_diameter:
+        value: 302.700269
+        unit: mm
+        rel_tol: 0.0001
+      vent_diameter:
+        value: 60.5400537
+        unit: mm
+        rel_tol: 0.0001
+- id: S-2304-B1
+  title: Drain limit above the temperature of the tank
+  kind: boundary
+  source: The water is cool enough already; no cooling water is needed.
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 50 kPa
+    drain_limit: 90 degC
+  expect:
+    results:
+      cooling_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+- id: S-2304-R1
+  title: Tank above the inlet pressure
+  kind: reject
+  source: Nothing flashes when the pressure rises.
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 1100 kPa
+  expect_error: out_of_scope
+- id: S-2304-R2
+  title: Cooling water warmer than the limit
+  kind: reject
+  source: It cannot cool the drain.
+  inputs:
+    water_flow: 1000 kg/h
+    inlet_pressure: 1000 kPa
+    tank_pressure: 100 kPa
+    drain_limit: 30 degC
+    cooling_temperature: 35 degC
+  expect_error: invalid_value

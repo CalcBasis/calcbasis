@@ -1,0 +1,24 @@
+---
+/** A cyclone with its dimensions. Slots: D (body), De (outlet pipe), a (inlet height), S (depth of the outlet pipe), Lb (body length), Lc (cone length), Dd (dust outlet), Q (feed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 380" role="img" aria-label="Section through a cyclone with a cylindrical body, an inlet at the side near the top, a pipe in the middle of the top and a cone below.">
+  <Defs />
+  <path d="M150 70 H270 V180 L225 320 V336 H195 V320 L150 180 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <rect x="96" y="72" width="54" height="56" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <path d="M182 30 V136 M238 30 V136" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="100" x2="142" y2="100" marker-end="url(#ah)" /><line x1="210" y1="120" x2="210" y2="22" marker-end="url(#ah)" /><path d="M160 150 C190 166 232 166 260 154 M168 206 C194 222 228 222 250 210 M182 256 C200 268 222 268 236 260" marker-end="url(#ah)" /><line x1="210" y1="322" x2="210" y2="366" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <><line x1="150" y1="180" x2="270" y2="180" stroke-dasharray="4 3" /><line x1="152" y1="188" x2="268" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.De && <line x1="184" y1="48" x2="236" y2="48" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.a && <><line x1="96" y1="72" x2="40" y2="72" /><line x1="96" y1="128" x2="40" y2="128" /><line x1="48" y1="74" x2="48" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Lb && <><line x1="270" y1="70" x2="346" y2="70" /><line x1="270" y1="180" x2="346" y2="180" /><line x1="338" y1="72" x2="338" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Lc && <><line x1="225" y1="320" x2="346" y2="320" /><line x1="338" y1="182" x2="338" y2="318" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.S && <><line x1="238" y1="136" x2="306" y2="136" /><line x1="298" y1="72" x2="298" y2="134" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Dd && <><line x1="168" y1="330" x2="193" y2="330" marker-end="url(#ah)" /><line x1="252" y1="330" x2="227" y2="330" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.D} x={240} y={204} anchor="middle" /><Sym s={l.De} x={246} y={44} /><Sym s={l.a} x={40} y={105} anchor="end" /><Sym s={l.Lb} x={346} y={130} /><Sym s={l.Lc} x={346} y={255} /><Sym s={l.S} x={304} y={110} /><Sym s={l.Dd} x={162} y={336} anchor="end" /><Sym s={l.Q} x={66} y={92} /></g>
+</svg>

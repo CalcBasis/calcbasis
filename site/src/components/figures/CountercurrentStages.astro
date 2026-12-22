@@ -1,0 +1,15 @@
+---
+/** Ideal stages with gas and liquid in counterflow. Slots: Z1, Z2 (stream that gives off solute, in and out), Zo, Zo2 (other stream, in and out), N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 210" role="img" aria-label="A row of ideal stages; one stream flows from left to right, the other from right to left.">
+  <Defs />
+  <g fill="#eef4f7" stroke="#14232b" stroke-width="2">{[110, 180, 290].map((x) => <rect x={x} y="60" width="50" height="80" />)}</g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="50" y1="80" x2="106" y2="80" marker-end="url(#af)" /><line x1="160" y1="80" x2="176" y2="80" marker-end="url(#af)" /><line x1="230" y1="80" x2="286" y2="80" stroke-dasharray="6 4" marker-end="url(#af)" /><line x1="340" y1="80" x2="396" y2="80" marker-end="url(#af)" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="396" y1="120" x2="344" y2="120" marker-end="url(#ah)" /><line x1="290" y1="120" x2="234" y2="120" stroke-dasharray="6 4" marker-end="url(#ah)" /><line x1="180" y1="120" x2="164" y2="120" marker-end="url(#ah)" /><line x1="110" y1="120" x2="54" y2="120" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Z1} x={64} y={70} /><Sym s={l.Z2} x={362} y={70} /><Sym s={l.Zo2} x={64} y={140} /><Sym s={l.Zo} x={362} y={140} /><Sym s={l.N} x={315} y={106} anchor="middle" /></g>
+  <g class="note"><text x="135" y="105" text-anchor="middle">1</text><text x="205" y="105" text-anchor="middle">2</text><text x="50" y="40">gives off solute</text><text x="396" y="176" text-anchor="end">takes up solute</text></g>
+</svg>

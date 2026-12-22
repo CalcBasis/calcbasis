@@ -1,0 +1,159 @@
+calculation: mechanical/S-6202
+cases:
+- id: S-6202-V1
+  title: Readings made with known resistances
+  kind: hand_calculation
+  source: The times were calculated from α = 3e11 m/kg and R_m = 2e10 1/m with t = μ α c V²/(2 A² Δp) + μ R_m V/(A Δp).
+  inputs:
+    readings: &id001
+    - &id002
+      time: 0.158333333333 min
+      filtrate: 0.5 L
+    - &id003
+      time: 0.566666666667 min
+      filtrate: 1 L
+    - time: 2.13333333333 min
+      filtrate: 2 L
+    - time: 4.7 min
+      filtrate: 3 L
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cake_resistance:
+        value: 300000000000.0
+        unit: m/kg
+        rel_tol: 1.0e-06
+      medium_resistance:
+        value: 20000000000.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+      slope:
+        value: 30000000.0
+        unit: s/m**6
+        rel_tol: 1.0e-06
+      intercept:
+        value: 4000.0
+        unit: s/m**3
+        rel_tol: 1.0e-06
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6202-V2
+  title: Second test at four times the pressure
+  kind: hand_calculation
+  source: 'The resistance doubles when the pressure is four times as high: n = ln 2/ln 4 = 0.5.'
+  inputs:
+    readings: *id001
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+    other_resistance: 6e11 m/kg
+    other_pressure: 4 bar
+  expect:
+    no_warnings: true
+    results:
+      compressibility:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6202-V3
+  title: Rough readings
+  kind: hand_calculation
+  source: 't/V = 60, 100 and 200 s/L at 1, 2 and 3 L: slope 70 s/L², line at zero -20 s/L, r² = 1 - 600/10400.'
+  inputs:
+    readings:
+    - time: 1 min
+      filtrate: 1 L
+    - time: 3.33333333333 min
+      filtrate: 2 L
+    - time: 10 min
+      filtrate: 3 L
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+  expect:
+    warnings:
+    - negative_cloth
+    - poor_line
+    results:
+      slope:
+        value: 70000000.0
+        unit: s/m**6
+        rel_tol: 1.0e-06
+      intercept:
+        value: -20000.0
+        unit: s/m**3
+        rel_tol: 1.0e-06
+      fit:
+        value: 0.942307692
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6202-B1
+  title: Two readings
+  kind: boundary
+  source: Two points always lie on the line.
+  inputs:
+    readings:
+    - *id002
+    - *id003
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+  expect:
+    results:
+      cake_resistance:
+        value: 300000000000.0
+        unit: m/kg
+        rel_tol: 1.0e-06
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6202-R1
+  title: Steps instead of totals
+  kind: reject
+  source: If t/V falls no cake builds up.
+  inputs:
+    readings:
+    - time: 2 min
+      filtrate: 1 L
+    - time: 3 min
+      filtrate: 2 L
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+  expect_error: out_of_scope
+- id: S-6202-R2
+  title: Second resistance without its pressure
+  kind: reject
+  source: The exponent needs both.
+  inputs:
+    readings: *id001
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+    other_resistance: 6e11 m/kg
+  expect_error: missing_input
+- id: S-6202-R3
+  title: Same volume twice
+  kind: reject
+  source: No line can be drawn.
+  inputs:
+    readings:
+    - *id003
+    - *id003
+    filter_area: 0.05 m**2
+    pressure_drop: 1 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 50 kg/m**3
+  expect_error: invalid_value

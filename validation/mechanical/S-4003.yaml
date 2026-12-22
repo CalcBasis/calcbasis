@@ -1,0 +1,150 @@
+calculation: mechanical/S-4003
+cases:
+- id: S-4003-P1
+  title: Bottom tray of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), bottom section. Printed: 0.0525 m², 2.9
+    mm, about 184 mm and about 12 s.'
+  inputs:
+    liquid_flow: 24.77026178 m**3/h
+    downcomer_area: 0.452 m**2
+    weir_length: 1.752 m
+    weir_height: 40 mm
+    apron_clearance: 30 mm
+    tray_head: 122 mm
+    tray_spacing: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      apron_area:
+        value: 0.0525
+        unit: m**2
+        rel_tol: 0.002
+      downcomer_loss:
+        value: 2.9
+        unit: mm
+        rel_tol: 0.025
+      backup:
+        value: 184.0
+        unit: mm
+        rel_tol: 0.005
+      residence_time:
+        value: 12.0
+        unit: s
+        rel_tol: 0.01
+      backup_limit:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4003-P2
+  title: Top tray of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), top section. Printed: 8.8 mm and about
+    198 mm. The printed time of about 12 s does not follow from the printed numbers (0.452 x 0.1975 x 744/9.02 = 7.4 s)
+    and is not used.'
+  inputs:
+    liquid_flow: 43.64516129 m**3/h
+    downcomer_area: 0.452 m**2
+    weir_length: 1.752 m
+    weir_height: 40 mm
+    apron_clearance: 30 mm
+    tray_head: 121.5 mm
+    tray_spacing: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      downcomer_loss:
+        value: 8.8
+        unit: mm
+        rel_tol: 0.01
+      backup:
+        value: 198.0
+        unit: mm
+        rel_tol: 0.005
+- id: S-4003-V1
+  title: Tight downcomer
+  kind: hand_calculation
+  source: Apron 40 mm x 1.25 m = 0.05 m²; loss 166 x 0.2² = 6.6400 mm; crest 30 mm; backup 186.6400 mm against (300 + 50)/2
+    = 175 mm; time 0.1 x 0.1866400/0.01 s.
+  inputs:
+    liquid_flow: 36 m**3/h
+    downcomer_area: 0.1 m**2
+    weir_length: 1.25 m
+    weir_height: 50 mm
+    apron_clearance: 40 mm
+    tray_head: 100 mm
+    tray_spacing: 300 mm
+  expect:
+    warnings:
+    - downcomer_flooding
+    - short_residence
+    results:
+      apron_area:
+        value: 0.05
+        unit: m**2
+        rel_tol: 1.0e-06
+      downcomer_loss:
+        value: 6.64
+        unit: mm
+        rel_tol: 1.0e-06
+      weir_crest:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      backup:
+        value: 186.64
+        unit: mm
+        rel_tol: 1.0e-06
+      backup_limit:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.06651429
+        unit: '1'
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 1.8664
+        unit: s
+        rel_tol: 1.0e-06
+      liquid_velocity:
+        value: 0.1
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-4003-B1
+  title: Downcomer narrower than the gap under the apron
+  kind: boundary
+  source: 'The smaller area, 0.04 m² of the downcomer, sets the loss: 166 x 0.25² = 10.375 mm.'
+  inputs:
+    liquid_flow: 36 m**3/h
+    downcomer_area: 0.04 m**2
+    weir_length: 1.25 m
+    weir_height: 50 mm
+    apron_clearance: 40 mm
+    tray_head: 100 mm
+    tray_spacing: 600 mm
+  expect:
+    warnings:
+    - short_residence
+    results:
+      downcomer_loss:
+        value: 10.375
+        unit: mm
+        rel_tol: 1.0e-06
+      backup:
+        value: 190.375
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4003-R1
+  title: No gap under the apron
+  kind: reject
+  source: Without a gap the liquid cannot leave.
+  inputs:
+    liquid_flow: 36 m**3/h
+    downcomer_area: 0.1 m**2
+    weir_length: 1.25 m
+    weir_height: 50 mm
+    apron_clearance: 0 mm
+    tray_head: 100 mm
+    tray_spacing: 300 mm
+  expect_error: out_of_scope
