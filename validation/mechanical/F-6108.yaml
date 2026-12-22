@@ -1,0 +1,121 @@
+calculation: mechanical/F-6108
+cases:
+- id: F-6108-X1
+  title: Suction line of a three-cylinder pump at 4 bar
+  kind: cross_check
+  source: 'HYDAC brochure 3.701: piston 70 mm, stroke 100 mm, single-acting, three cylinders, suction pressure 4 bar, residual
+    pulsation ±2.5 %: 0.54 L. The brochure does not print the gas data of the example; it is met with 4 bar absolute, a
+    precharge ratio of 0.6 and the exponent 1.4, which are chosen here.'
+  inputs:
+    stroke_volume: 384.8451 cm**3
+    piston_count: 3
+    pump_action: single_acting
+    mean_pressure: 2.98675 bar
+    residual_pulsation: 0.025
+    precharge_ratio: 0.6
+  expect:
+    no_warnings: true
+    results:
+      damper_volume:
+        value: 0.54
+        unit: L
+        rel_tol: 0.015
+- id: F-6108-V1
+  title: Double-acting pump with three cylinders at 150 bar
+  kind: hand_calculation
+  source: ΔV = 0.018 x 200 = 3.6 cm³. Trying sizes until the gas volume changes by that between 98 and 102 % of the mean
+    pressure gives 0.1625100 L.
+  inputs:
+    stroke_volume: 200 cm**3
+    piston_count: 3
+    pump_action: double_acting
+    mean_pressure: 150 bar
+    residual_pulsation: 0.02
+  expect:
+    no_warnings: true
+    results:
+      damper_volume:
+        value: 0.162509987
+        unit: L
+        rel_tol: 1.0e-06
+      fluctuating_volume:
+        value: 3.6
+        unit: cm**3
+        rel_tol: 1.0e-06
+      precharge_pressure:
+        value: 104.696025
+        unit: bar
+        rel_tol: 1.0e-06
+      lowest_pressure:
+        value: 146.979735
+        unit: bar
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 153.020265
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6108-V2
+  title: One litre at a single-cylinder pump
+  kind: hand_calculation
+  source: ΔV = 0.548 x 50 = 27.4 cm³; one litre leaves ±2.760929 %.
+  inputs:
+    stroke_volume: 50 cm**3
+    piston_count: 1
+    pump_action: single_acting
+    mean_pressure: 60 bar
+    gas_volume: 1 L
+    precharge_ratio: 0.6
+  expect:
+    no_warnings: true
+    results:
+      pulsation:
+        value: 0.0276092854
+        unit: '1'
+        rel_tol: 1.0e-06
+      damper_volume:
+        value: 1.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6108-B1
+  title: Own amplitude factor for nine pistons
+  kind: boundary
+  source: No factor is stored for nine cylinders, but one can be given.
+  inputs:
+    stroke_volume: 200 cm**3
+    piston_count: 9
+    pump_action: single_acting
+    mean_pressure: 150 bar
+    residual_pulsation: 0.02
+    amplitude_factor: 0.02
+  expect:
+    results:
+      damper_volume:
+        value: 0.180566652
+        unit: L
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6108-R1
+  title: Nine cylinders without a factor
+  kind: reject
+  source: The table ends at six.
+  inputs:
+    stroke_volume: 200 cm**3
+    piston_count: 9
+    pump_action: single_acting
+    mean_pressure: 150 bar
+    residual_pulsation: 0.02
+  expect_error: out_of_scope
+- id: F-6108-R2
+  title: Damper far too small
+  kind: reject
+  source: 10 mL cannot take up 27 cm³.
+  inputs:
+    stroke_volume: 50 cm**3
+    piston_count: 1
+    pump_action: single_acting
+    mean_pressure: 60 bar
+    gas_volume: 0.01 L
+  expect_error: out_of_scope

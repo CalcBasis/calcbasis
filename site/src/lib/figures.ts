@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -689,6 +689,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { a: 'a', a0: 'a_0', h0: 'h_0', d: 'd', n: 'n', T: 'T', F: 'F_t' },
     caption: 'The reference circle rolls on the rack. With profile shift the shaft moves away from the datum line, but the travel per turn stays π·d.',
   },
+  'mechanical/M-4019': {
+    figure: 'gear-mesh', title: 'Gear pair',
+    labels: { z1: 'z_1', z2: 'z_2' },
+    caption: 'The driving gear with z_1 teeth turns z_2/z_1 times as fast as the driven gear.',
+  },
+  'mechanical/M-4020': {
+    figure: 'gear-blank', title: 'Gear with rim, web and hub',
+    labels: { D: 'D', Di: 'D_i', dh: 'd_h', d: 'd', b: 'b', s: 's', bh: 'b_h', Do: 'D_o', do: 'd_o' },
+    caption: 'The dashed line D stands for the teeth: a smooth cylinder on the reference circle. The rim counts most, because J grows with the square of the distance from the axis.',
+  },
   'mechanical/M-4101': {
     figure: 'gear-gauge', title: 'Span over three teeth',
     labels: { W: 'W_k', k: 'k', dM: 'd_M' },
@@ -708,6 +718,61 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'gear-forces', title: 'Forces on the driven gear',
     labels: { Ft: 'F_t', Fr: 'F_r', Fa: 'F_a', beta: 'β', T: 'T' },
     caption: 'Left along the axis, right from above. The force stands at right angles to the flank, so slanted teeth add an axial part F_a.',
+  },
+  'mechanical/M-4412': {
+    figure: 'gear-mesh', title: 'Two gears, one mesh frequency',
+    labels: { z1: 'z_1', z2: 'z_2' },
+    caption: 'Each tooth that passes the pitch point gives one beat. Both gears have the same mesh frequency f_z, but turn at different speeds.',
+  },
+  'mechanical/M-4501': {
+    figure: 'bevel-pair', title: 'Pitch cones of a bevel gear pair',
+    labels: { d1: 'δ_1', d2: 'δ_2', Re: 'R_e', b: 'b', de1: 'd_e1', de2: 'd_e2', dae1: 'd_ae1' },
+    caption: 'Both pitch cones have their apex where the shaft axes cross. All tooth sizes shrink towards that point, so the module is given at the large end.',
+  },
+  'mechanical/M-4504': {
+    figure: 'bevel-forces', title: 'Forces on the pinion',
+    labels: { Fa1: 'F_a1', Fr1: 'F_r1', Ft: 'F_t', dm1: 'd_m1', lA: 'l_A', lB: 'l_B', RA: 'R_A', RB: 'R_B' },
+    caption: 'The force acts in the middle of the face width. F_t points into the page here. An overhung pinion has both bearings behind the teeth, so bearing A carries more than the tooth force itself.',
+  },
+  'mechanical/M-4601': {
+    figure: 'worm-gear', title: 'Worm and wheel',
+    labels: { a: 'a', d1: 'd_1', d2: 'd_2', px: 'p_x', gamma: 'γ' },
+    caption: 'The worm is a screw. One turn moves the wheel on by z_1 teeth, one lead of the thread.',
+  },
+  'mechanical/M-4602': {
+    figure: 'worm-gear', title: 'Forces on the worm',
+    labels: { Ft: 'F_t1', Fx: 'F_x1', Fr: 'F_r', n: 'n_1' },
+    caption: 'The large force lies along the worm: F_x1 turns the wheel. F_t1 brakes the worm and points across the page. F_r pushes the two apart.',
+  },
+  'mechanical/M-4604': {
+    figure: 'worm-shaft', title: 'Worm shaft between its bearings',
+    labels: { l: 'l', la: 'l_a', Fr: 'F_r', Fx: 'F_x1', f: 'f', df: 'd_f1' },
+    caption: 'The red line shows the bent axis, drawn much too large. Seen from the side; the tangential force bends the shaft at right angles to the page as well.',
+  },
+  'mechanical/M-4605': {
+    figure: 'gearbox-heat', title: 'Heat balance of a gearbox',
+    labels: { P1: 'P_1', P2: 'P_2', Pv: 'P_v', A: 'A', T: 'θ', T0: 'θ_0', Pc: 'P_c' },
+    caption: 'What goes in and does not come out turns into heat. The oil gets warmer until the housing gives off as much as the gears lose.',
+  },
+  'mechanical/M-4701': {
+    figure: 'planetary-set', title: 'Planetary gear set',
+    labels: { zs: 'z_s', zr: 'z_r', zp: 'z_p', ns: 'n_s', nr: 'n_r', nc: 'n_c' },
+    caption: 'The planets roll between sun and ring gear and take the carrier along. With the ring gear held, the carrier turns the same way as the sun, but more slowly.',
+  },
+  'mechanical/M-4702': {
+    figure: 'planetary-set', title: 'Room between the planets',
+    labels: { zs: 'z_s', zr: 'z_r', zp: 'z_p', a: 'a_sp', sp: 's_p' },
+    caption: 'Every planet has to find a tooth space in the sun and in the ring gear at the same time, and the tip circles of neighbours must not touch.',
+  },
+  'mechanical/M-4703': {
+    figure: 'planetary-set', title: 'Forces on a planet',
+    labels: { Ts: 'T_s', Tc: 'T_c', Ft: 'F_t', Fp: 'F_p', a: 'a' },
+    caption: 'Sun and ring gear push the planet with the same force F_t on both sides. The pin holds both, so it carries twice that force.',
+  },
+  'mechanical/M-4704': {
+    figure: 'planetary-set', title: 'Members of the set',
+    labels: { ns: 'n_s', nr: 'n_r', nc: 'n_c', zs: 'z_s', zr: 'z_r' },
+    caption: 'Power is only lost where teeth roll on each other, which is the motion seen from the carrier. If the whole set turns as a block, there is no loss.',
   },
   'mechanical/M-6001': {
     figure: 'belt-drive', title: 'Open belt drive',

@@ -1,0 +1,147 @@
+calculation: mechanical/F-4405
+cases:
+- id: F-4405-V1
+  title: Cylinder 100/70 on a symmetric valve
+  kind: hand_calculation
+  source: 'Halving the interval until flows and forces fit: extending 47.076726/42.376344 bar, retracting 117.039398/179.558053
+    bar.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: 20 kN
+    rated_flow: 100 L/min
+  expect:
+    no_warnings: true
+    results:
+      piston_pressure_extending:
+        value: 4707672.61
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure_extending:
+        value: 4237634.35
+        unit: Pa
+        rel_tol: 1.0e-06
+      piston_pressure_retracting:
+        value: 11703939.8
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure_retracting:
+        value: 17955805.3
+        unit: Pa
+        rel_tol: 1.0e-06
+      piston_pressure_jump:
+        value: 6996267.16
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure_jump:
+        value: 13718170.9
+        unit: Pa
+        rel_tol: 1.0e-06
+      extending_speed:
+        value: 0.457842823
+        unit: m/s
+        rel_tol: 1.0e-06
+      retracting_speed:
+        value: 0.388052857
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.84756785
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4405-V2
+  title: Matched spool, pulling load, 5 bar in the return
+  kind: hand_calculation
+  source: 'Opening ratio 0.51 = area ratio: extending 64.183844/150.816156 bar, retracting 64.183844/150.816156 bar.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: -10 kN
+    tank_pressure: 5 bar
+    rod_side_opening: 0.51
+  expect:
+    no_warnings: true
+    results:
+      piston_pressure_extending:
+        value: 6418384.41
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure_extending:
+        value: 15081615.6
+        unit: Pa
+        rel_tol: 1.0e-06
+      piston_pressure_retracting:
+        value: 6418384.41
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure_retracting:
+        value: 15081615.6
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-4405-B1
+  title: Matched spool without load
+  kind: boundary
+  source: 'With equal ratios and no load the pressures do not jump: A2·p_S/(A1 + A2) and its complement in both directions.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: 0 kN
+    rod_side_opening: 0.51
+  expect:
+    results:
+      piston_pressure_extending:
+        value: 70.9271523
+        unit: bar
+        rel_tol: 1.0e-06
+      piston_pressure_jump:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      rod_pressure_jump:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      speed_ratio:
+        value: 0.714142843
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4405-B2
+  title: Strong pulling load
+  kind: boundary
+  source: 50 kN pulls the rod out faster than the valve fills the piston side; flagged.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: -50 kN
+  expect:
+    warnings:
+    - chamber_empties
+    results:
+      piston_pressure_extending:
+        value: -3161191.51
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-4405-R1
+  title: Load too heavy
+  kind: reject
+  source: 200 kN need 255 bar on the piston side.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: 200 kN
+  expect_error: out_of_scope
+- id: F-4405-R2
+  title: Rod thicker than the bore
+  kind: reject
+  source: Bore and rod swapped.
+  inputs:
+    bore_diameter: 60 mm
+    rod_diameter: 70 mm
+    supply_pressure: 210 bar
+    load_force: 20 kN
+  expect_error: out_of_scope
