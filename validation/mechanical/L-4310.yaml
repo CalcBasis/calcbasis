@@ -1,0 +1,215 @@
+calculation: mechanical/L-4310
+cases:
+- id: L-4310-V1
+  title: Building 20 m high, three codes
+  kind: hand_calculation
+  source: >-
+    Kz = 2.01 (65.6/900)^(2/9.5); cr = 0.19 ln 400, Iv = 1/ln 400; μz = 2^0.3; coefficient 1.3 in all three codes
+  inputs:
+    height: &id003
+      value: 20.0
+      unit: m
+    breadth: &id004
+      value: 30.0
+      unit: m
+    depth: &id005
+      value: 20.0
+      unit: m
+    asce_wind_speed: &id001
+      value: 40.0
+      unit: m/s
+    asce_exposure: C
+    en_wind_velocity: &id002
+      value: 26.0
+      unit: m/s
+    en_terrain: II
+    gb_wind_pressure: &id006
+      value: 0.45
+      unit: kN/m^2
+    gb_roughness: B
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_pressure:
+        value: 1.06694346
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      en_pressure:
+        value: 1.31185942
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      gb_pressure:
+        value: 0.864263378
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      asce_factored:
+        value: 1.70710954
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      en_factored:
+        value: 1.96778914
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      gb_factored:
+        value: 1.29639507
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.51789311
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4310-V2
+  title: Low deep building, two codes
+  kind: hand_calculation
+  source: 'd/b = 2: leeward 0.3; h/d = 0.25: 0.7 + 0.3 = 1.0'
+  inputs:
+    height:
+      value: 10.0
+      unit: m
+    breadth:
+      value: 20.0
+      unit: m
+    depth:
+      value: 40.0
+      unit: m
+    asce_wind_speed: *id001
+    asce_exposure: C
+    en_wind_velocity: *id002
+    en_terrain: II
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_pressure:
+        value: 0.78021807
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      en_pressure:
+        value: 0.844766155
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.01506015
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4310-V3
+  title: Slender tower in a suburb
+  kind: hand_calculation
+  source: 'h/d = 3: suction 0.6, correlation 0.925; μz = 0.544 x 6^0.44; h/b = 6 is above 4'
+  inputs:
+    height:
+      value: 60.0
+      unit: m
+    breadth:
+      value: 10.0
+      unit: m
+    depth:
+      value: 20.0
+      unit: m
+    en_wind_velocity:
+      value: 24.0
+      unit: m/s
+    en_terrain: III
+    en_structural_factor: 1.1
+    gb_wind_pressure:
+      value: 0.5
+      unit: kN/m^2
+    gb_roughness: C
+    gb_wind_factor: 1.6
+  expect:
+    warnings:
+    - gb_slender
+    results:
+      en_pressure:
+        value: 1.55023307
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      gb_pressure:
+        value: 1.24456846
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4310-V4
+  title: Weak wind in China
+  kind: hand_calculation
+  source: '0.2 is raised to 0.3 kN/m²: 1.2 x 1.3 x 2^0.3 x 0.3'
+  inputs:
+    height: *id003
+    breadth: *id004
+    depth: *id005
+    en_wind_velocity: *id002
+    en_terrain: II
+    gb_wind_pressure:
+      value: 0.2
+      unit: kN/m^2
+    gb_roughness: B
+  expect:
+    no_warnings: true
+    results:
+      gb_pressure:
+        value: 0.576175585
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      en_pressure:
+        value: 1.31185942
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4310-V5
+  title: Height at the limit of EN 1991-1-4
+  kind: boundary
+  source: 'h = 200 m, h/d = 5: factor 1.0, coefficient 1.5'
+  inputs:
+    height:
+      value: 200.0
+      unit: m
+    breadth:
+      value: 50.0
+      unit: m
+    depth:
+      value: 40.0
+      unit: m
+    en_wind_velocity: *id002
+    en_terrain: II
+    gb_wind_pressure: *id006
+    gb_roughness: B
+  expect:
+    no_warnings: true
+    results:
+      en_pressure:
+        value: 2.90211288
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      gb_pressure:
+        value: 1.72443215
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4310-V6
+  title: Only one code
+  kind: reject
+  source: A comparison needs two codes
+  inputs:
+    height: *id003
+    breadth: *id004
+    depth: *id005
+    en_wind_velocity: *id002
+    en_terrain: II
+  expect_error: missing_input
+- id: L-4310-V7
+  title: Building above 200 m in Europe
+  kind: reject
+  source: EN 1991-1-4 ends at 200 m
+  inputs:
+    height:
+      value: 210.0
+      unit: m
+    breadth:
+      value: 60.0
+      unit: m
+    depth:
+      value: 60.0
+      unit: m
+    en_wind_velocity: *id002
+    en_terrain: II
+    gb_wind_pressure: *id006
+    gb_roughness: B
+  expect_error: out_of_scope

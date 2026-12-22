@@ -1,0 +1,176 @@
+calculation: mechanical/L-8206
+cases:
+- id: L-8206-V1
+  title: Rigid cabinet on a low support
+  kind: hand_calculation
+  source: 1.2 x 0.2 x 10 = 2.4 kN; x 1.5 m
+  inputs:
+    weight: &id002
+      value: 10.0
+      unit: kN
+    mass_height: &id003
+      value: 1.5
+      unit: m
+    frequency: &id004
+      value: 40.0
+      unit: Hz
+    design_acceleration: 0.2
+  expect:
+    warnings:
+    - static_method
+    results:
+      shear:
+        value: 2.4
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 3.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8206-V2
+  title: Bushing on a transformer
+  kind: hand_calculation
+  source: 'T = 0.2 s on the plateau with 2 % damping: η2 = 1 + 0.03/0.112; doubled on the transformer'
+  inputs:
+    weight:
+      value: 4.0
+      unit: kN
+    mass_height:
+      value: 1.2
+      unit: m
+    frequency:
+      value: 5.0
+      unit: Hz
+    mounting: on_transformer
+    alpha_max: 0.4
+    characteristic_period: &id001
+      value: 0.35
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      seismic_coefficient:
+        value: 0.507142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 4.05714286
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 4.86857143
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-8206-V3
+  title: Stiff insulator on the rising branch
+  kind: hand_calculation
+  source: 'T = 0.05 s: halfway from 0.40 to η2; section 0.5 m above the base'
+  inputs:
+    weight:
+      value: 2.0
+      unit: kN
+    mass_height:
+      value: 1.0
+      unit: m
+    section_height:
+      value: 0.5
+      unit: m
+    frequency:
+      value: 20.0
+      unit: Hz
+    alpha_max: 0.4
+    characteristic_period: *id001
+  expect:
+    no_warnings: true
+    results:
+      seismic_coefficient:
+        value: 0.333571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 0.800571429
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.400285714
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-8206-V4
+  title: Flexible equipment with a known support
+  kind: hand_calculation
+  source: 'T = 1 s: (0.35)^γ η2, γ = 0.9 + 0.03/0.42; site factor 1.3; support factor 1.5'
+  inputs:
+    weight:
+      value: 8.0
+      unit: kN
+    mass_height:
+      value: 3.0
+      unit: m
+    frequency:
+      value: 1.0
+      unit: Hz
+    site_factor: 1.3
+    amplification: 1.5
+    alpha_max: 0.4
+    characteristic_period: *id001
+  expect:
+    no_warnings: true
+    results:
+      seismic_coefficient:
+        value: 0.237776175
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 2.8533141
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 8.55994231
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-8206-V5
+  title: Exactly 33 Hz
+  kind: boundary
+  source: The static method starts above 33 Hz; T = 1/33 s lies on the rising branch
+  inputs:
+    weight: *id002
+    mass_height: *id003
+    frequency:
+      value: 33.0
+      unit: Hz
+    design_acceleration: 0.2
+    mounting: none
+    alpha_max: 0.4
+    characteristic_period: *id001
+  expect:
+    no_warnings: true
+    results:
+      seismic_coefficient:
+        value: 0.265194805
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8206-V6
+  title: Section above the centre of gravity
+  kind: reject
+  source: h must be below H0
+  inputs:
+    weight: *id002
+    mass_height: *id003
+    frequency: *id004
+    design_acceleration: 0.2
+    section_height:
+      value: 1.5
+      unit: m
+  expect_error: invalid_value

@@ -1,0 +1,176 @@
+calculation: mechanical/L-1004
+cases:
+- id: L-1004-V1
+  title: Hospital, key category at intensity 7
+  kind: hand_calculation
+  source: Measures one degree up, actions as local
+  inputs:
+    category: key
+    intensity: 7
+  expect:
+    no_warnings: true
+    results:
+      measures_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V2
+  title: Key category on rock
+  kind: hand_calculation
+  source: Details may follow the local intensity
+  inputs:
+    category: key
+    intensity: 8
+    site_class: I
+  expect:
+    warnings:
+    - details_only
+    results:
+      measures_intensity:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V3
+  title: Ordinary building on rock
+  kind: hand_calculation
+  source: Details one degree down
+  inputs:
+    category: standard
+    intensity: 8
+    site_class: I
+  expect:
+    no_warnings: true
+    results:
+      measures_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V4
+  title: Special category
+  kind: hand_calculation
+  source: Measures one degree up and a site study
+  inputs:
+    category: special
+    intensity: 7
+  expect:
+    warnings:
+    - site_study
+    results:
+      measures_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V5
+  title: Key bridge at intensity 9
+  kind: boundary
+  source: Stricter than intensity 9; importance factor 1.7
+  inputs:
+    category: key
+    intensity: 9
+    bridge: 'yes'
+  expect:
+    warnings:
+    - above_nine
+    results:
+      measures_intensity:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bridge_importance_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V6
+  title: Ordinary building at intensity 6 on rock
+  kind: boundary
+  source: Not below 6
+  inputs:
+    category: standard
+    intensity: 6
+    site_class: I
+  expect:
+    no_warnings: true
+    results:
+      measures_intensity:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V7
+  title: Moderate category
+  kind: hand_calculation
+  source: Local intensity, measures may be lowered
+  inputs:
+    category: moderate
+    intensity: 7
+  expect:
+    warnings:
+    - may_be_lowered
+    results:
+      measures_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      details_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      action_intensity:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1004-V8
+  title: Intensity 5
+  kind: reject
+  source: Design starts at intensity 6
+  inputs:
+    category: standard
+    intensity: 5
+  expect_error: out_of_scope
