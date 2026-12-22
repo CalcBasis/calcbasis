@@ -1242,6 +1242,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-1311": "g-1311-european-hollow-sections",
+        "mechanical/G-1320": "g-1320-plate-grating-mass",
         "mechanical/G-6304": "g-6304-seated-beam-connection",
         "mechanical/G-6307": "g-6307-base-plate-shear-lug",
         "mechanical/G-4313": "g-4313-portal-frame-sway-stability",

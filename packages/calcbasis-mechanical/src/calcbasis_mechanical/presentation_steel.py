@@ -8533,4 +8533,35 @@ STEEL = {
             r"\alpha_s = \frac{H h}{V \delta}",
         ],
     },
+    "mechanical/G-1311": {
+        "group": "steel-sections",
+        "slug": "g-1311-european-hollow-sections",
+        "featured_case": "G-1311-V1",
+        "guidance": (
+            "Use this for the section properties of a European square, rectangular or circular hollow section. Choose hot finished or cold formed and enter the outside size and the wall. The corner radii are set for you; for other radii use mechanical/G-1202. It returns area, mass, second moments, elastic and plastic moduli, torsion and shear area."
+        ),
+        "formulas_latex": [
+            r"r_o = 1.5 t, \quad r_i = 1.0 t \text{ (hot finished)}",
+            r"r_o = 2.0 t,\ 2.5 t,\ 3.0 t \text{ for } t \le 6,\ t \le 10,\ t > 10 \text{ mm}, \quad r_i = r_o - t \text{ (cold formed)}",
+            r"A = 2 t (b + h - 2 t) - (4 - \pi)(r_o^2 - r_i^2)",
+            r"I_t = \frac{4 A_m^2 t}{p} + \frac{p t^3}{3}",
+            r"W_t = \frac{I_t}{t + 2 A_m / p}",
+            r"A_v = \frac{A h}{b + h} \text{ (square, rectangular)}, \quad A_v = \frac{2 A}{\pi} \text{ (circular)}",
+            r"A = \frac{\pi (d^2 - d_i^2)}{4}, \quad I = \frac{\pi (d^4 - d_i^4)}{64}, \quad W_{pl} = \frac{d^3 - d_i^3}{6} \text{ (circular)}",
+        ],
+    },
+    "mechanical/G-1320": {
+        "group": "steel-sections",
+        "slug": "g-1320-plate-grating-mass",
+        "featured_case": "G-1320-V1",
+        "guidance": (
+            "Use this for the mass of steel plate, chequered plate, perforated plate or bar grating, per square metre and per piece. For a chequered plate, enter the mass of the pattern from the product table. For the strength of a grating use mechanical/G-9201, and for a floor plate mechanical/G-9202."
+        ),
+        "formulas_latex": [
+            r"m_A = \rho t \text{ (flat)}, \quad \rho t + m_p \text{ (ribbed)}, \quad \rho t (1 - \varphi_o) \text{ (perforated)}",
+            r"m_A = \rho \left(\frac{d_b t_b}{s_b} + \frac{A_c}{s_c}\right) \text{ (grating)}",
+            r"m_1 = m_A L B + 2 \rho d_b t_b B \text{ (second term only for a banded grating)}",
+            r"m_n = n m_1",
+        ],
+    },
 }
