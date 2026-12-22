@@ -1,0 +1,179 @@
+calculation: mechanical/M-6005
+cases:
+- id: M-6005-V1
+  title: Tension ratio of 5 on an arc of 180°
+  kind: hand_calculation
+  source: 'μ = ln 5/π gives m = 5 at 180°. F_u = 400 N: F_0,min = 200·6/4 = 300 N, T_1 = 500 N. Shaft load 2·300
+    = 600 N at rest and T_1 + T_2 = 600 N running.'
+  inputs:
+    power:
+      value: 4
+      unit: kW
+    belt_speed:
+      value: 10
+      unit: m/s
+    friction_coefficient: 0.5122999987267761
+    wrap_angle:
+      value: 180
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      required_initial_tension:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      installed_tension:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      tight_side_tension:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load_at_rest:
+        value: 600.0
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load_running:
+        value: 600.0
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 400.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6005-V2
+  title: Smaller arc, centrifugal force and 30 % reserve
+  kind: hand_calculation
+  source: 'm = e^(0.3·150°) = 2.193280, T_c = 0.4·15² = 90 N, F_0 = 1.3·[90 + 200·(m + 1)/(m − 1)] = 812.77365 N.
+    The span forces, 15° above and below the line of centres, are added as vectors: 1400.12422 N.'
+  inputs:
+    power:
+      value: 6
+      unit: kW
+    belt_speed:
+      value: 15
+      unit: m/s
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 150
+      unit: deg
+    mass_per_length:
+      value: 0.4
+      unit: kg/m
+    tension_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      required_initial_tension:
+        value: 625.210498
+        unit: N
+        rel_tol: 1.0e-06
+      installed_tension:
+        value: 812.773647
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load_at_rest:
+        value: 1570.15811
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load_running:
+        value: 1400.12422
+        unit: N
+        rel_tol: 1.0e-06
+      tight_side_tension:
+        value: 1012.77365
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.35044744
+        unit: '1'
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 90.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6005-V3
+  title: Belt too loose
+  kind: hand_calculation
+  source: 'With F_0 = 240 N the belt of V1 can pull 2·240·4/6 = 320 N, less than 400 N: S = 0.8.'
+  inputs:
+    power:
+      value: 4
+      unit: kW
+    belt_speed:
+      value: 10
+      unit: m/s
+    friction_coefficient: 0.5122999987267761
+    wrap_angle:
+      value: 180
+      unit: deg
+    initial_tension:
+      value: 240
+      unit: N
+  expect:
+    warnings:
+    - belt_slips
+    results:
+      slip_safety:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      installed_tension:
+        value: 240.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_initial_tension:
+        value: 300.0
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load_at_rest:
+        value: 480.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6005-B1
+  title: Initial tension exactly as needed
+  kind: boundary
+  source: F_0 = 300 N gives S = 1 without a warning.
+  inputs:
+    power:
+      value: 4
+      unit: kW
+    belt_speed:
+      value: 10
+      unit: m/s
+    friction_coefficient: 0.5122999987267761
+    wrap_angle:
+      value: 180
+      unit: deg
+    initial_tension:
+      value: 300
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      slip_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6005-R1
+  title: Arc above 180°
+  kind: reject
+  source: The shaft load of a crossed belt needs another formula.
+  inputs:
+    power:
+      value: 4
+      unit: kW
+    belt_speed:
+      value: 10
+      unit: m/s
+    friction_coefficient: 0.3
+    wrap_angle:
+      value: 200
+      unit: deg
+  expect_error: out_of_scope

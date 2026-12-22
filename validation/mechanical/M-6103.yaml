@@ -1,0 +1,237 @@
+calculation: mechanical/M-6103
+cases:
+- id: M-6103-V1
+  title: Seven belts
+  kind: hand_calculation
+  source: P_a = 15·1.2 = 18 kW; one belt carries (2.5 + 0.3)·1.02·0.94 = 2.68464 kW; 18/2.68464 = 6.70481, so 7
+    belts. The belt length is that of M-6001-V1, so C = 600 mm. v = π·0.125·24 = 9.42478 m/s. The ratings are made
+    up for this case.
+  inputs:
+    power:
+      value: 15
+      unit: kW
+    service_factor: 1.2
+    small_diameter:
+      value: 125
+      unit: mm
+    large_diameter:
+      value: 375
+      unit: mm
+    belt_length:
+      value: 2011.53527089
+      unit: mm
+    small_pulley_speed:
+      value: 1440
+      unit: rpm
+    rated_power:
+      value: 2.5
+      unit: kW
+    ratio_power:
+      value: 0.3
+      unit: kW
+    length_factor: 1.02
+    arc_factor: 0.94
+  expect:
+    no_warnings: true
+    results:
+      belt_count:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_count_exact:
+        value: 6.70480958
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 18.0
+        unit: kW
+        rel_tol: 1.0e-06
+      power_per_belt:
+        value: 2.68464
+        unit: kW
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.95782994
+        unit: '1'
+        rel_tol: 1.0e-06
+      arc_of_contact:
+        value: 155.950602
+        unit: deg
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 9.42477796
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6103-P1
+  title: Centre distance and arc from the standard
+  kind: published
+  source: 'IS 2494 (Part 1):1994, Annex A: A-6.1 with L = 1610 mm, D = 350 mm, d = 150 mm gives A = 206.25 and C
+    = 206.25 + √(206.25² − 5000) = 400.00 mm (the printed B = (D − d²)/8 is read as (D − d)²/8). Table 8 gives an
+    arc of 151° and F_d = 0.93 for (D − d)/C = 0.50. A-3.1: N = 5·1.2/(2·1·0.93) = 3.226.'
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    service_factor: 1.2
+    small_diameter:
+      value: 150
+      unit: mm
+    large_diameter:
+      value: 350
+      unit: mm
+    belt_length:
+      value: 1610
+      unit: mm
+    small_pulley_speed:
+      value: 1440
+      unit: rpm
+    rated_power:
+      value: 2
+      unit: kW
+    ratio_power:
+      value: 0
+      unit: kW
+    length_factor: 1.0
+    arc_factor: 0.93
+  expect:
+    no_warnings: true
+    results:
+      centre_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 0.003
+      arc_of_contact:
+        value: 151.0
+        unit: deg
+        rel_tol: 0.004
+      arc_argument:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.003
+      belt_count_exact:
+        value: 3.22580645
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6103-B1
+  title: Exactly full belts
+  kind: boundary
+  source: 'P_a = 8·1.0 = 8 kW and 2 kW per belt: exactly 4 belts, not 5.'
+  inputs:
+    power:
+      value: 8
+      unit: kW
+    service_factor: 1.0
+    small_diameter:
+      value: 125
+      unit: mm
+    large_diameter:
+      value: 375
+      unit: mm
+    belt_length:
+      value: 2011.53527089
+      unit: mm
+    small_pulley_speed:
+      value: 1440
+      unit: rpm
+    rated_power:
+      value: 2
+      unit: kW
+    ratio_power:
+      value: 0
+      unit: kW
+    length_factor: 1.0
+    arc_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      belt_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6103-B2
+  title: Arc below the end of the table
+  kind: boundary
+  source: 'Pulleys of 100 and 485 mm with the belt length for C = 350 mm: arc 113.26°.'
+  inputs:
+    power:
+      value: 15
+      unit: kW
+    service_factor: 1.2
+    small_diameter:
+      value: 100
+      unit: mm
+    large_diameter:
+      value: 485
+      unit: mm
+    belt_length:
+      value: 1727.74134085
+      unit: mm
+    small_pulley_speed:
+      value: 1440
+      unit: rpm
+    rated_power:
+      value: 2.5
+      unit: kW
+    ratio_power:
+      value: 0.3
+      unit: kW
+    length_factor: 1.02
+    arc_factor: 0.94
+  expect:
+    warnings:
+    - small_wrap
+    results:
+      arc_of_contact:
+        value: 113.265974
+        unit: deg
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6103-R1
+  title: Pulleys swapped
+  kind: reject
+  source: The small pulley has to be the smaller one.
+  inputs:
+    power:
+      value: 15
+      unit: kW
+    service_factor: 1.2
+    small_diameter:
+      value: 375
+      unit: mm
+    large_diameter:
+      value: 125
+      unit: mm
+    belt_length:
+      value: 2011.53527089
+      unit: mm
+    small_pulley_speed:
+      value: 1440
+      unit: rpm
+    rated_power:
+      value: 2.5
+      unit: kW
+    ratio_power:
+      value: 0.3
+      unit: kW
+    length_factor: 1.02
+    arc_factor: 0.94
+  expect_error: invalid_value

@@ -1,0 +1,94 @@
+calculation: mechanical/F-3105
+cases:
+- id: F-3105-V1
+  title: 100 mm bore, 10 mm wall, 250 bar, tie rods
+  kind: hand_calculation
+  source: 'Displacement of a thick tube, u = r/E·[(1-ν)·K + (1+ν)·K·b²/r² - ν·σ_z] with K = p·a²/(b²-a²): bore 69.588745
+    µm, outside 64.935065 µm.'
+  inputs:
+    bore_diameter: 100 mm
+    wall_thickness: 10 mm
+    pressure: 250 bar
+    diametral_gap: 0.1 mm
+    allowed_gap: 0.3 mm
+  expect:
+    no_warnings: true
+    results:
+      bore_growth:
+        value: 0.0695887446
+        unit: mm
+        rel_tol: 1.0e-06
+      outside_growth:
+        value: 0.0649350649
+        unit: mm
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 138.636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      gap_under_pressure:
+        value: 0.169588745
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3105-V2
+  title: The same with welded ends
+  kind: hand_calculation
+  source: 'Displacement of a thick tube, u = r/E·[(1-ν)·K + (1+ν)·K·b²/r² - ν·σ_z] with K = p·a²/(b²-a²): with σ_z = K the
+    bore grows 61.471861 µm.'
+  inputs:
+    bore_diameter: 100 mm
+    wall_thickness: 10 mm
+    pressure: 250 bar
+    axial_load: in_barrel
+  expect:
+    no_warnings: true
+    results:
+      bore_growth:
+        value: 0.0614718615
+        unit: mm
+        rel_tol: 1.0e-06
+      outside_growth:
+        value: 0.0551948052
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3105-B1
+  title: Very thin wall
+  kind: boundary
+  source: With a wall of 0.5 mm the growth comes close to p·D²/(2·t·E) of a thin tube.
+  inputs:
+    bore_diameter: 100 mm
+    wall_thickness: 0.5 mm
+    pressure: 100 bar
+  expect:
+    results:
+      bore_growth:
+        value: 0.476190476
+        unit: mm
+        rel_tol: 0.01
+- id: F-3105-B2
+  title: Gap too large
+  kind: boundary
+  source: '200 mm bore with 8 mm wall at 350 bar: the gap passes 0.5 mm; flagged.'
+  inputs:
+    bore_diameter: 200 mm
+    wall_thickness: 8 mm
+    pressure: 350 bar
+    diametral_gap: 0.2 mm
+    allowed_gap: 0.5 mm
+  expect:
+    warnings:
+    - gap_too_large
+    results:
+      gap_under_pressure:
+        value: 0.643974359
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3105-R1
+  title: No wall
+  kind: reject
+  source: The wall must be thicker than zero.
+  inputs:
+    bore_diameter: 100 mm
+    wall_thickness: 0 mm
+    pressure: 250 bar
+  expect_error: out_of_scope

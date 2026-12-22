@@ -1,0 +1,190 @@
+calculation: mechanical/M-4201
+cases:
+- id: M-4201-V1
+  title: Spur gear, 100 N·m
+  kind: hand_calculation
+  source: 'd = 25·4 = 100 mm: F_t = 2·100 000/100 = 2000 N, F_r = 2000·tan 20° = 727.940469 N, F_n = 2000/cos 20°
+    = 2128.355545 N, no axial force.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 25
+    torque:
+      value: 100
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 727.940469
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 2128.35554
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      working_diameter:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4201-V2
+  title: Helical pinion, 7.5 kW at 1450 rpm
+  kind: hand_calculation
+  source: T = 30 000·7.5/(π·1450) = 49.392913 N·m, d = 60/cos 15° = 62.116571 mm, F_t = 2·T/d = 1590.3297 N, F_r
+    = F_t·tan 20°/cos 15° = 599.2517 N, F_a = F_t·tan 15° = 426.1276 N, F_n = √(F_t² + F_r² + F_a²).
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 20
+    helix_angle:
+      value: 15
+      unit: deg
+    power:
+      value: 7.5
+      unit: kW
+    speed:
+      value: 1450
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      torque_result:
+        value: 49.3929134
+        unit: N*m
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 1590.32969
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 599.251675
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 426.127556
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 1752.09468
+        unit: N
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: 13.2347913
+        unit: N*m
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 4.71600326
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4201-V3
+  title: Working circle larger than the reference circle
+  kind: hand_calculation
+  source: '80 N·m with K_A = 1.25 at α_wt = 24°: d_w = d_b/cos 24° = 63.627814 mm, F_t = 2·100 000/d_w = 3143.2794
+    N, F_r = F_t·tan 24°, F_a = F_t·tan β_w with tan β_w = tan 15°·d_w/d.'
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth: 20
+    helix_angle:
+      value: 15
+      unit: deg
+    torque:
+      value: 80
+      unit: N*m
+    working_pressure_angle:
+      value: 24
+      unit: deg
+    application_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      torque_result:
+        value: 100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      working_diameter:
+        value: 63.6278141
+        unit: mm
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 3143.27944
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 1399.47817
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 862.73015
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 3547.25924
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4201-B1
+  title: Very light load on a large gear
+  kind: boundary
+  source: A torque of 1 N·m on a gear with d = 2000 mm gives 1 N.
+  inputs:
+    module:
+      value: 20
+      unit: mm
+    teeth: 100
+    torque:
+      value: 1
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 1.0
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 0.363970234
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4201-R1
+  title: Power without speed
+  kind: reject
+  source: Power alone does not give a torque.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 25
+    power:
+      value: 5
+      unit: kW
+  expect_error: missing_input
+- id: M-4201-R2
+  title: Torque and power
+  kind: reject
+  source: Torque and power cannot both be given.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth: 25
+    power:
+      value: 5
+      unit: kW
+    torque:
+      value: 5
+      unit: N*m
+    speed:
+      value: 5
+      unit: rpm
+  expect_error: conflicting_inputs

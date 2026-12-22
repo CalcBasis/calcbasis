@@ -1,0 +1,176 @@
+calculation: mechanical/L-8117
+cases:
+- id: L-8117-V1
+  title: 90 m tower at 8 (0.30g), site III
+  kind: published
+  source: >-
+    Table 5.1.2-1: 8 at III–IV above 80 m: required; Table 5.1.2-2: 110 cm/s²; 7 records need 5 real; ratios 0.70
+    ≥ 0.65 and mean 0.80 ≥ 0.80.
+  inputs:
+    design_acceleration: 0.30g
+    site_class: III
+    building_height:
+      value: 90
+      unit: m
+    record_count: 7
+    record_base_shears: &id001
+    - base_shear:
+        value: 700
+        unit: kN
+    - base_shear:
+        value: 800
+        unit: kN
+    - base_shear:
+        value: 900
+        unit: kN
+    modal_base_shear:
+      value: 1000
+      unit: kN
+  expect:
+    warnings:
+    - result_rule
+    - time_history_required
+    results:
+      peak_acceleration:
+        value: 110.0
+        unit: cm/s^2
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_threshold:
+        value: 80.0
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_real_records:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8117-V2
+  title: Rare earthquake at 0.15g
+  kind: published
+  source: 'Table 5.1.2-2: rare, 7 degrees at 0.15g: 310 cm/s²; 7 degrees: threshold 100 m.'
+  inputs:
+    design_acceleration: 0.15g
+    earthquake_level: rare
+  expect:
+    no_warnings: true
+    results:
+      peak_acceleration:
+        value: 310.0
+        unit: cm/s^2
+        rel_tol: 1.0e-06
+      height_threshold:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+      required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-8117-V3
+  title: 50 m building at 9 with three records
+  kind: published
+  source: '9 degrees: threshold 60 m, 50 m not required; three records need 2 real; 140 cm/s².'
+  inputs:
+    design_acceleration: 0.40g
+    building_height:
+      value: 50
+      unit: m
+    record_count: 3
+  expect:
+    warnings:
+    - result_rule
+    results:
+      peak_acceleration:
+        value: 140.0
+        unit: cm/s^2
+        rel_tol: 1.0e-06
+      required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      minimum_real_records:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8117-B1
+  title: Intensity 8 without the site class, category A
+  kind: boundary
+  source: The threshold needs the site; a category A building needs time history anyway; 70 cm/s².
+  inputs:
+    design_acceleration: 0.20g
+    special_case: 'yes'
+  expect:
+    warnings:
+    - site_needed
+    - time_history_required
+    results:
+      peak_acceleration:
+        value: 70.0
+        unit: cm/s^2
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8117-V4
+  title: One record too weak
+  kind: published
+  source: 'Shears 600, 900, 1000 of 1000: smallest 0.60 < 0.65.'
+  inputs:
+    design_acceleration: 0.10g
+    record_base_shears:
+    - base_shear:
+        value: 600
+        unit: kN
+    - base_shear:
+        value: 900
+        unit: kN
+    - base_shear:
+        value: 1000
+        unit: kN
+    modal_base_shear:
+      value: 1000
+      unit: kN
+  expect:
+    warnings:
+    - record_shear_low
+    results:
+      smallest_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_acceleration:
+        value: 35.0
+        unit: cm/s^2
+        rel_tol: 1.0e-06
+- id: L-8117-R1
+  title: Two records
+  kind: reject
+  source: 5.1.2 needs at least three records.
+  inputs:
+    design_acceleration: 0.10g
+    record_count: 2
+  expect_error: out_of_scope
+- id: L-8117-R2
+  title: Record shears without the modal shear
+  kind: reject
+  source: The ratio needs the modal base shear.
+  inputs:
+    design_acceleration: 0.10g
+    record_base_shears: *id001
+  expect_error: missing_input

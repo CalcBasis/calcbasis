@@ -1,0 +1,109 @@
+calculation: mechanical/F-2011
+cases:
+- id: F-2011-P1
+  title: Nine pistons at 1725 rpm
+  kind: published
+  source: 'Machine Design: nine pistons at 1725 rpm give 15,525 pulses per minute, about 260 Hz.'
+  inputs:
+    piston_count: 9
+    speed: 1725 rpm
+  expect:
+    no_warnings: true
+    results:
+      piston_frequency:
+        value: 15525.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      pulses_per_turn:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2011-V1
+  title: Seven pistons, 45 cm³ at 1500 rpm
+  kind: hand_calculation
+  source: Adding up the sine flows of seven pistons over a turn in small steps gives 1.008442 and 0.983158 of the mean;
+    67.5 L/min on average.
+  inputs:
+    piston_count: 7
+    speed: 1500 rpm
+    displacement: 45 cm**3/rev
+  expect:
+    no_warnings: true
+    results:
+      highest_flow_ratio:
+        value: 1.00844209
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_flow_ratio:
+        value: 0.983158339
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ripple:
+        value: 0.0252837486
+        unit: '1'
+        rel_tol: 1.0e-05
+      pulse_frequency:
+        value: 350.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      piston_frequency:
+        value: 175.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 67.5
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_swing:
+        value: 1.70665303
+        unit: L/min
+        rel_tol: 1.0e-05
+- id: F-2011-V2
+  title: Eight pistons
+  kind: hand_calculation
+  source: 'The same sum for eight pistons gives 1.026172 and 0.948059: five times the ripple of seven.'
+  inputs:
+    piston_count: 8
+  expect:
+    no_warnings: true
+    results:
+      highest_flow_ratio:
+        value: 1.02617215
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_flow_ratio:
+        value: 0.948059449
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ripple:
+        value: 0.078112704
+        unit: '1'
+        rel_tol: 1.0e-05
+      pulses_per_turn:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2011-B1
+  title: Three pistons
+  kind: boundary
+  source: 'The smallest number of pistons: the sum runs between √3/2 and 1 times the top flow of one piston, over a mean
+    of 3/π.'
+  inputs:
+    piston_count: 3
+  expect:
+    results:
+      highest_flow_ratio:
+        value: 1.04719755
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_flow_ratio:
+        value: 0.906899682
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2011-R1
+  title: Two pistons
+  kind: reject
+  source: Below three pistons the pump is not covered.
+  inputs:
+    piston_count: 2
+  expect_error: out_of_scope

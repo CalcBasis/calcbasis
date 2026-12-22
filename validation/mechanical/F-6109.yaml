@@ -1,0 +1,94 @@
+calculation: mechanical/F-6109
+cases:
+- id: F-6109-V1
+  title: 150 L/min stopped in 30 m of line
+  kind: hand_calculation
+  source: 12.811808 kg at 5.092958 m/s carry 166.15776 J. Numerical integration of the gas pressure above the supply pressure
+    gives 0.7603698 L; without the supply 0.0919017 L.
+  inputs:
+    length: 30 m
+    bore: 25 mm
+    flow: 150 L/min
+    working_pressure: 100 bar
+    maximum_pressure: 130 bar
+    precharge_pressure: 90 bar
+  expect:
+    no_warnings: true
+    results:
+      accumulator_volume:
+        value: 0.00076036978
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_without_supply:
+        value: 9.19016919e-05
+        unit: m**3
+        rel_tol: 1.0e-06
+      oil_taken_up:
+        value: 0.000119646351
+        unit: m**3
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 166.157761
+        unit: J
+        rel_tol: 1.0e-06
+      oil_velocity:
+        value: 5.09295818
+        unit: m/s
+        rel_tol: 1.0e-06
+      oil_mass:
+        value: 12.8118075
+        unit: kg
+        rel_tol: 1.0e-06
+- id: F-6109-V2
+  title: Isothermal limit
+  kind: hand_calculation
+  source: With exponent 1 the same integral gives 5.206156 L.
+  inputs:
+    length: 100 m
+    bore: 50 mm
+    flow: 400 L/min
+    working_pressure: 60 bar
+    maximum_pressure: 80 bar
+    precharge_pressure: 50 bar
+    density: 860 kg/m**3
+    polytropic_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      accumulator_volume:
+        value: 0.00520615618
+        unit: m**3
+        rel_tol: 1.0e-06
+      oil_taken_up:
+        value: 0.00107460775
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: F-6109-B1
+  title: Precharge equal to the working pressure
+  kind: boundary
+  source: All of the gas volume counts from the start.
+  inputs:
+    length: 30 m
+    bore: 25 mm
+    flow: 150 L/min
+    working_pressure: 100 bar
+    maximum_pressure: 130 bar
+    precharge_pressure: 100 bar
+  expect:
+    results:
+      accumulator_volume:
+        value: 0.000705807836
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: F-6109-R1
+  title: No room for a pressure rise
+  kind: reject
+  source: The maximum pressure must lie above the working pressure.
+  inputs:
+    length: 30 m
+    bore: 25 mm
+    flow: 150 L/min
+    working_pressure: 100 bar
+    maximum_pressure: 100 bar
+    precharge_pressure: 90 bar
+  expect_error: out_of_scope

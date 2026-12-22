@@ -1,0 +1,137 @@
+calculation: mechanical/M-6303
+cases:
+- id: M-6303-V1
+  title: Equal wheels
+  kind: hand_calculation
+  source: 'z = 20, p = 12.7 mm, C = 508 mm = 40 pitches: X = 2·40 + 20 = 100 links, 1270 mm. 10 teeth are in mesh.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    teeth_1: 20
+    teeth_2: 20
+    centre_distance:
+      value: 508
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      links_result:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 1270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 508.0
+        unit: mm
+        rel_tol: 1.0e-06
+      teeth_in_mesh:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wrap_small:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      centre_distance_in_pitches:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6303-X1
+  title: Reduction 17 to 57, against the convex hull
+  kind: cross_check
+  source: 'Circles with the circumferences 17·p and 57·p at 700 mm have a convex hull of 126.10971 pitches (the
+    catalogue formula with the small-angle series gives 126.1081). Rounded up to an even number: 128 links, for
+    which the hull asks for C = 715.1596 mm.'
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 17
+    teeth_2: 57
+    centre_distance:
+      value: 700
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      links_exact:
+        value: 126.109711
+        unit: '1'
+        rel_tol: 2.0e-06
+      links_result:
+        value: 128.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 715.159615
+        unit: mm
+        rel_tol: 3.0e-06
+      speed_ratio:
+        value: 3.35294118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6303-V2
+  title: Odd number of links
+  kind: hand_calculation
+  source: '101 links with 20 teeth on both wheels: C = 40.5 pitches = 514.35 mm.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    teeth_1: 20
+    teeth_2: 20
+    links: 101
+  expect:
+    warnings:
+    - odd_links
+    results:
+      centre_distance_result:
+        value: 514.35
+        unit: mm
+        rel_tol: 1.0e-06
+      links_result:
+        value: 101.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6303-B1
+  title: Centre distance that needs an even number exactly
+  kind: boundary
+  source: 'C = 41 pitches: exactly 102 links, not 104.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    teeth_1: 20
+    teeth_2: 20
+    centre_distance:
+      value: 520.7
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      links_result:
+        value: 102.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      links_exact:
+        value: 102.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6303-R1
+  title: Wheels overlap
+  kind: reject
+  source: Two wheels with 57 teeth do not fit at a distance of 200 mm.
+  inputs:
+    pitch:
+      value: 15.875
+      unit: mm
+    teeth_1: 57
+    teeth_2: 57
+    centre_distance:
+      value: 200
+      unit: mm
+  expect_error: invalid_value

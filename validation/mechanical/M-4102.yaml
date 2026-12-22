@@ -1,0 +1,154 @@
+calculation: mechanical/M-4102
+cases:
+- id: M-4102-X1
+  title: External gear, pin placed numerically
+  kind: cross_check
+  source: 'm = 2 mm, z = 24, x = 0.2, pins of 3.5 mm. The pin is moved outwards along the middle of the space of
+    a numerically cut gear until its distance to the flank is 1.75 mm: centre at 25.049238 mm, dimension 53.598476
+    mm.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 24
+    profile_shift: 0.2
+    pin_diameter:
+      value: 3.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dimension:
+        value: 53.5984761
+        unit: mm
+        rel_tol: 2.0e-06
+      pin_centre_diameter:
+        value: 50.0984761
+        unit: mm
+        rel_tol: 2.0e-06
+- id: M-4102-X2
+  title: Internal gear with an odd number of teeth, pin placed numerically
+  kind: cross_check
+  source: 'm = 2.5 mm, z = 61, x = 0.15, pins of 4 mm. The space of the ring has the shape of the tooth of an external
+    gear; the pin is moved along its middle until the distance to the flank is 2 mm: centre at 76.171746 mm. With
+    61 teeth the dimension is 2·76.171746·cos(90°/61) − 4 = 148.292986 mm.'
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth: 61
+    profile_shift: 0.15
+    gear_type: internal
+    pin_diameter:
+      value: 4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dimension:
+        value: 148.292986
+        unit: mm
+        rel_tol: 2.0e-06
+      pin_centre_diameter:
+        value: 152.343493
+        unit: mm
+        rel_tol: 2.0e-06
+- id: M-4102-V1
+  title: Pin of 1.728·m on m = 2 mm, z = 20
+  kind: hand_calculation
+  source: inv α_K = inv 20° + 3.456/(40·cos 20°) − π/40 = 0.028309527, α_K = 24.551998°, d_K = 40·cos 20°/cos α_K
+    = 41.324036 mm, dimension 44.780036 mm. A_M = cos 20°/sin α_K = 2.261492.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+  expect:
+    no_warnings: true
+    results:
+      pin_diameter_result:
+        value: 3.456
+        unit: mm
+        rel_tol: 1.0e-06
+      dimension:
+        value: 44.7800364
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_angle_pin:
+        value: 24.5519984
+        unit: deg
+        rel_tol: 1.0e-06
+      thickness_factor:
+        value: 2.26149188
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_diameter:
+        value: 40.01168
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4102-V2
+  title: Profile shift from a measured dimension
+  kind: hand_calculation
+  source: The same gear made with x = 0.05 measures 44.943133 mm; its teeth are 2·0.05·2·tan 20° = 0.072794 mm thicker.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+    measured_dimension:
+      value: 44.9431328699
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shift_from_measurement:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_deviation:
+        value: 0.0727940469
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4102-B1
+  title: Pin too small
+  kind: boundary
+  source: A pin of 2.8 mm on the gear of the first hand calculation sits below the tip circle of 44 mm.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+    pin_diameter:
+      value: 2.8
+      unit: mm
+  expect:
+    warnings:
+    - pin_below_tip
+    results:
+      pin_diameter_result:
+        value: 2.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4102-R1
+  title: Pin falls to the bottom
+  kind: reject
+  source: A pin of 1.5 mm touches below the base circle.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 20
+    pin_diameter:
+      value: 1.5
+      unit: mm
+  expect_error: invalid_value
+- id: M-4102-R2
+  title: Two teeth
+  kind: reject
+  source: A gear needs at least three teeth to be measured.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth: 2
+  expect_error: out_of_scope

@@ -1,0 +1,111 @@
+calculation: mechanical/L-8104
+cases:
+- id: L-8104-V1
+  title: Cast-in-place floor
+  kind: hand_calculation
+  source: 'Rigid: 1000 x 300/400 = 750 kN.'
+  inputs:
+    storey_shear:
+      value: 1000
+      unit: kN
+    floor_type: rigid
+    members: &id001
+    - stiffness:
+        value: 100
+        unit: kN/m
+      tributary_gravity:
+        value: 500
+        unit: kN
+    - stiffness:
+        value: 300
+        unit: kN/m
+      tributary_gravity:
+        value: 500
+        unit: kN
+    member: 2
+  expect:
+    warnings:
+    - member_shears
+    results:
+      member_shear:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_member_shear:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8104-V2
+  title: Timber floor
+  kind: hand_calculation
+  source: 'Flexible: 1000 x 500/1000 = 500 kN.'
+  inputs:
+    storey_shear:
+      value: 1000
+      unit: kN
+    floor_type: flexible
+    members: *id001
+    member: 2
+  expect:
+    results:
+      member_shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8104-V3
+  title: Precast floor
+  kind: hand_calculation
+  source: 'Semi-rigid: (750 + 500)/2 = 625 kN.'
+  inputs:
+    storey_shear:
+      value: 1000
+      unit: kN
+    floor_type: semi_rigid
+    members: *id001
+    member: 2
+  expect:
+    results:
+      member_shear:
+        value: 625.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_share:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8104-B1
+  title: Default member
+  kind: boundary
+  source: 'Member 1 by default; rigid: 1000 x 100/400 = 250 kN; largest 750 kN.'
+  inputs:
+    storey_shear:
+      value: 1000
+      unit: kN
+    floor_type: rigid
+    members: *id001
+  expect:
+    results:
+      member_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_member_shear:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8104-R1
+  title: Member beyond the list
+  kind: reject
+  source: Only two members are listed.
+  inputs:
+    storey_shear:
+      value: 1000
+      unit: kN
+    floor_type: rigid
+    members: *id001
+    member: 3
+  expect_error: invalid_value

@@ -1,0 +1,207 @@
+calculation: mechanical/M-6001
+cases:
+- id: M-6001-V1
+  title: Open belt, length from the centre distance
+  kind: hand_calculation
+  source: sin γ = 250/1200, γ = 12.024699°. L = 2·√(600² − 125²) + 250·π + γ·250 = 2011.53527 mm, β_1 = 180° − 2·γ.
+  inputs:
+    small_diameter:
+      value: 125.0
+      unit: mm
+    large_diameter:
+      value: 375.0
+      unit: mm
+    centre_distance:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      belt_length_result:
+        value: 2011.53527
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_small:
+        value: 155.950602
+        unit: deg
+        rel_tol: 1.0e-06
+      wrap_large:
+        value: 204.049398
+        unit: deg
+        rel_tol: 1.0e-06
+      free_span:
+        value: 586.83473
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_result:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6001-X1
+  title: Centre distance for a belt length, against the hull of two circles
+  kind: cross_check
+  source: The belt line is the convex hull of the two circles; its length, integrated numerically from the support
+    function, is 2011.5353 mm at a centre distance of 600 mm. The calculation has to return 600 mm.
+  inputs:
+    small_diameter:
+      value: 125.0
+      unit: mm
+    large_diameter:
+      value: 375.0
+      unit: mm
+    belt_length:
+      value: 2011.53527563
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      centre_distance_result:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_small:
+        value: 155.950602
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6001-V2
+  title: Crossed belt with γ = 30°
+  kind: hand_calculation
+  source: d + D = 600 mm and C = 600 mm give sin γ = 0.5. Both arcs are 240°. L = 1200·cos 30° + (π/2 + π/6)·600
+    = 2295.86755 mm.
+  inputs:
+    small_diameter:
+      value: 200
+      unit: mm
+    large_diameter:
+      value: 400
+      unit: mm
+    centre_distance:
+      value: 600
+      unit: mm
+    arrangement: crossed
+  expect:
+    no_warnings: true
+    results:
+      belt_length_result:
+        value: 2295.86755
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_small:
+        value: 240.0
+        unit: deg
+        rel_tol: 1.0e-06
+      wrap_large:
+        value: 240.0
+        unit: deg
+        rel_tol: 1.0e-06
+      free_span:
+        value: 519.615242
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6001-P1
+  title: Arc of contact from the standard
+  kind: published
+  source: 'IS 2494 (Part 1):1994, Annex A, table 8: for (D − d)/C = 0.50 the arc of contact on the smaller pulley
+    is 151°, rounded to whole degrees; the formula of A-5.1 gives a pitch length of 2·400 + 1.57·500 + 200²/1600
+    = 1610 mm.'
+  inputs:
+    small_diameter:
+      value: 150
+      unit: mm
+    large_diameter:
+      value: 350
+      unit: mm
+    centre_distance:
+      value: 400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wrap_small:
+        value: 151.0
+        unit: deg
+        rel_tol: 0.004
+      belt_length_result:
+        value: 1610.0
+        unit: mm
+        rel_tol: 0.001
+- id: M-6001-B1
+  title: Arc of exactly 120°
+  kind: boundary
+  source: '(D − d)/C = 1: β_1 = 2·arccos(0.5) = 120°, the last row of table 8 in IS 2494. No warning at the limit.'
+  inputs:
+    small_diameter:
+      value: 100
+      unit: mm
+    large_diameter:
+      value: 400
+      unit: mm
+    centre_distance:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wrap_small:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6001-B2
+  title: Arc below 120°
+  kind: boundary
+  source: '(D − d)/C = 1.1: β_1 = 2·arccos(0.55) = 113.2633°.'
+  inputs:
+    small_diameter:
+      value: 100
+      unit: mm
+    large_diameter:
+      value: 485
+      unit: mm
+    centre_distance:
+      value: 350
+      unit: mm
+  expect:
+    warnings:
+    - small_wrap
+    results:
+      wrap_small:
+        value: 113.265974
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6001-R1
+  title: Belt too short
+  kind: reject
+  source: A belt of 900 mm cannot go around pulleys of 125 and 375 mm that do not touch.
+  inputs:
+    small_diameter:
+      value: 125.0
+      unit: mm
+    large_diameter:
+      value: 375.0
+      unit: mm
+    belt_length:
+      value: 900
+      unit: mm
+  expect_error: invalid_value
+- id: M-6001-R2
+  title: Length and centre distance both given
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    small_diameter:
+      value: 125.0
+      unit: mm
+    large_diameter:
+      value: 375.0
+      unit: mm
+    belt_length:
+      value: 2000
+      unit: mm
+    centre_distance:
+      value: 600
+      unit: mm
+  expect_error: conflicting_inputs
