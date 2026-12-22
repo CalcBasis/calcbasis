@@ -1,0 +1,200 @@
+calculation: mechanical/L-4409
+cases:
+- id: L-4409-V1
+  title: Section of a concrete chimney
+  kind: hand_calculation
+  source: 1.7 x 0.6 x 1.5 x 0.5 = 0.765; ring 0.314 x 1.5 x 0.5 x 16
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.5
+    outside_diameter: &id002
+      value: 8.0
+      unit: m
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 0.765
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 6.12
+        unit: kN/m
+        rel_tol: 1.0e-06
+      inside_ring_moment:
+        value: 3.768
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      outside_ring_moment:
+        value: 3.264
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4409-V2
+  title: Resonance over the upper part
+  kind: hand_calculation
+  source: v_cr = 6/(0.2 x 2) = 15 m/s; v_H = 40√(2 x 0.5) = 40 m/s; Re = 6.21e6
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+    period:
+      value: 2.0
+      unit: s
+    chimney_height: &id003
+      value: 120.0
+      unit: m
+    top_height_factor: 2.0
+    upper_diameter: &id004
+      value: 6.0
+      unit: m
+    roughness_exponent: 0.15
+  expect:
+    warnings:
+    - resonance
+    results:
+      critical_speed:
+        value: 15.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      top_speed:
+        value: 40.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 6210000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_start:
+        value: 0.0514653255
+        unit: m
+        rel_tol: 1.0e-06
+      resonance_end:
+        value: 0.997727738
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-4409-V3
+  title: Slim steel stack in the range without a check
+  kind: hand_calculation
+  source: v_cr = 1/(0.2 x 0.5) = 10 m/s; Re = 690 000
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+    period:
+      value: 0.5
+      unit: s
+    chimney_height:
+      value: 30.0
+      unit: m
+    top_height_factor: 2.0
+    upper_diameter:
+      value: 1.0
+      unit: m
+    roughness_exponent: 0.15
+  expect:
+    warnings:
+    - supercritical
+    results:
+      critical_speed:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 690000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4409-V4
+  title: Safety class 1 in weak wind
+  kind: hand_calculation
+  source: 0.35 x 1.1 = 0.385
+  inputs:
+    basic_wind_pressure:
+      value: 0.3
+      unit: kN/m^2
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+    safety_class: '1'
+  expect:
+    warnings:
+    - minimum_pressure
+    results:
+      design_pressure:
+        value: 0.385
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.58905
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4409-V5
+  title: Stiff chimney, speed not reached
+  kind: hand_calculation
+  source: v_cr = 6/(0.2 x 0.5) = 60 m/s above 1.2 x 40
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+    period:
+      value: 0.5
+      unit: s
+    chimney_height: *id003
+    top_height_factor: 2.0
+    upper_diameter: *id004
+    roughness_exponent: 0.15
+  expect:
+    warnings:
+    - no_resonance
+    results:
+      critical_speed:
+        value: 60.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-4409-V6
+  title: Pressure exactly 0.35 kN/m²
+  kind: boundary
+  source: The least value, not raised
+  inputs:
+    basic_wind_pressure:
+      value: 0.35
+      unit: kN/m^2
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 0.35
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4409-V7
+  title: Period without the height
+  kind: reject
+  source: The resonance check needs all its inputs
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.5
+    outside_diameter: *id002
+    shape_coefficient: 0.6
+    gust_factor: 1.7
+    period:
+      value: 2.0
+      unit: s
+  expect_error: missing_input

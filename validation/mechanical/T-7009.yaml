@@ -1,0 +1,215 @@
+calculation: mechanical/T-7009
+cases:
+- id: T-7009-V1
+  title: NPS 6 on a 10 mm shell
+  kind: hand_calculation
+  source: 'Up to 12.7 mm the table counts: 3/16 in. s = √(15000·10); p = 1.5·0.85·9.80665·6.'
+  inputs:
+    nominal_size: 6.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    liquid_height:
+      value: 6.0
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    weld_distance:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rule_set:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_shell:
+        value: 4.7625
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 387.298335
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 74.9872717
+        unit: MPa
+        rel_tol: 1.0e-06
+      test_pressure:
+        value: 75.0208725
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-7009-V2
+  title: Thick cold steel of unknown toughness
+  kind: hand_calculation
+  source: NPS 6 is above NPS 4 and 8 m of liquid give more than 7,000 lbf/in².
+  inputs:
+    nominal_size: 6.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 18.0
+      unit: mm
+    liquid_height:
+      value: 8.0
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    warnings:
+    - nozzle_too_large
+    - stress_too_high
+    results:
+      acceptable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rule_set:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_liquid:
+        value: 6.95109502
+        unit: m
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 55.5461272
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7009-V3
+  title: NPS 4 with a lower level
+  kind: hand_calculation
+  source: 5 m of liquid pass.
+  inputs:
+    nominal_size: 4.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 18.0
+      unit: mm
+    liquid_height:
+      value: 5.0
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rule_set:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 34.7163295
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7009-V4
+  title: Thin shell, close neighbour, little liquid
+  kind: hand_calculation
+  source: NPS 12 needs 3/8 in; √(15000·8) = 346 mm.
+  inputs:
+    nominal_size: 12.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    liquid_height:
+      value: 0.5
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    weld_distance:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - shell_too_thin
+    - too_close
+    - liquid_too_low
+    results:
+      acceptable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      minimum_shell:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 346.410162
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7009-B1
+  title: NPS 18 on exactly 1/2 in with 3 ft of liquid
+  kind: boundary
+  source: All three limits are just met.
+  inputs:
+    nominal_size: 18.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 12.7
+      unit: mm
+    liquid_height:
+      value: 0.9144
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_shell:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7009-R1
+  title: NPS 20
+  kind: reject
+  source: The table ends at NPS 18.
+  inputs:
+    nominal_size: 20.0
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    liquid_height:
+      value: 6.0
+      unit: m
+    specific_gravity: 0.85
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect_error: out_of_scope

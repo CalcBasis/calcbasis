@@ -2674,6 +2674,104 @@ PIPING = {
             "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9411": {
+        "group": "steel-systems",
+        "slug": "g-9411-cylindrical-shell-buckling",
+        "guidance": (
+            "Use this for the wall of a thin unstiffened steel cylinder, such as a chimney, mast or silo, under any mix of axial force, bending, external or internal pressure and torsion. It gives the critical load of each from NASA SP-8007 and adds the load ratios. It is not a check by EN 1993-1-6, and it warns when buckling is no longer elastic. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8601": {
+        "group": "steel-systems",
+        "slug": "g-8601-jgj-corrosion-class",
+        "guidance": (
+            "Use this to plan the corrosion protection of steel in a building to the Chinese specification JGJ/T 251: from the type of air and its humidity it gives the corrosion class, the corrosion rate of bare steel and the least thickness of paint or sprayed metal for the planned coating life. Carry the rate and the protection efficiency into G-8602 for steel that cannot be painted again. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1104": {
+        "group": "steel-sections",
+        "slug": "g-1104-gb-steel-design-strength",
+        "guidance": (
+            "Use this first in any check to the Chinese steel code: it gives the design strength of the plate or section by grade and thickness, with the shear and end bearing strength, the yield and tensile strength and the grade factor for width limits. Enter the thicker plate for members under axial force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1105": {
+        "group": "steel-sections",
+        "slug": "g-1105-gb-tube-casting-strength",
+        "guidance": (
+            "Use this for seamless structural tubes and for steel castings, such as cast joints, in a design to the Chinese steel code. It gives the design strength by grade and wall thickness, because tubes and castings have their own tables. Plates and rolled sections are in G-1104. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9605": {
+        "group": "steel-cold-formed",
+        "slug": "g-9605-cold-bend-radius",
+        "guidance": (
+            "Use this when a plate or strip is bent cold on a press brake or rolled into a sheet pile. It gives the least inside radius by grade and thickness from the Hong Kong steel code, and the strain that the bend puts into the outer fibre. For products other than sheet piles, compare with the steel standard. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9602": {
+        "group": "steel-systems",
+        "slug": "g-9602-jgt-member-tolerances",
+        "guidance": (
+            "Use this to set or check shop tolerances of the columns and rafters of a light portal frame building made to the Chinese product standard JG/T 144. Enter the member, its length and depth and, if needed, the distance between bolt holes. It returns the allowed deviation of length, twist, sweep, end plate and hole distance. The section itself is checked in G-9603. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9603": {
+        "group": "steel-systems",
+        "slug": "g-9603-welded-h-section-tolerances",
+        "guidance": (
+            "Use this when a welded H-section for a light portal frame is assembled or inspected to the Chinese product standard JG/T 144. Enter the section and say whether the point is at a connection. It returns the allowed flange tilt, web offset, web flatness and size deviation, and compares measured values with them. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8304": {
+        "group": "steel-beams",
+        "slug": "g-8304-fatigue-load-model-3",
+        "guidance": (
+            "Use this at the start of a fatigue check of a steel road bridge girder to the Eurocodes. Enter the span, the share of the vehicle that the girder carries, the traffic category and the design life. It moves the four-axle vehicle of Fatigue Load Model 3 across the span and returns the stress range, the number of vehicles and the equivalent range at 2 million cycles. Compare that range with the detail category of the weld or plate. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7204": {
+        "group": "steel-cold-formed",
+        "slug": "g-7204-gb-cold-formed-sections",
+        "guidance": (
+            "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9206": {
+        "group": "steel-systems",
+        "slug": "g-9206-steel-platform-sizing",
+        "guidance": (
+            "Use this at the start of a platform or mezzanine design, before a model exists. Enter the bay, the loads, the deflection limits and a list of the sections you can buy. It picks the lightest section for beams, girders and columns, and returns the brace force and the steel mass per area. Check the chosen members, connections and vibration afterwards with the detailed calculations. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9604": {
+        "group": "steel-systems",
+        "slug": "g-9604-rolled-section-tolerances",
+        "guidance": (
+            "Use this at goods inwards or when a connection depends on the real size of a rolled section. Enter the nominal sizes of a beam, channel or angle and, if you have them, the measured ones. It returns the allowed deviations of depth, width, squareness, web position, camber and mass by the Indian Standard IS 1852, and how much of them the bar uses. Sections ordered to ASTM, EN or GB standards follow those instead. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1106": {
+        "group": "steel-sections",
+        "slug": "g-1106-high-strength-steel",
+        "guidance": (
+            "Use this when a Eurocode design uses plate or strip above S460, such as S690QL or S700MC. It returns the nominal strengths for the thickness, the tension resistance with the net section rule for these steels, and the strength of a fillet weld when the filler metal is weaker than the plate. Grades up to S460 are in mechanical/G-1102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8415": {
+        "group": "steel-fire",
+        "slug": "g-8415-composite-beam-fire",
+        "guidance": (
+            "Use this to check a simply supported composite beam for R30 to R240 without a table or a finite element model. Enter the steel section, the slab, the protection and, for partial connection, the studs. It heats each flange and the web, reduces the hot layers of the slab, and returns the moment and shear resistance after the fire. The slab itself and hogging moments need their own check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9007": {
+        "group": "steel-systems",
+        "slug": "g-9007-steel-joist-selection",
+        "guidance": (
+            "Use this to pick an open web steel joist (bar joist) for a roof or floor in the US system when the loads are not only uniform, such as rooftop units or snow drift. Enter the loads on the joist, or give a joist name to check it. The table is the KCS table of the 1994 SJI edition, so confirm the choice with the maker's current catalog. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

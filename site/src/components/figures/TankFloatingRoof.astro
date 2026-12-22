@@ -1,0 +1,18 @@
+---
+/** Floating roof. Slots: D, Dr, w, hr, hd (deck level), d (draft), two (weight; draws a double deck). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Section through an open tank with a floating roof. Pontoons at the rim lie partly in the liquid.">
+  <Defs />
+  <rect x="60" y="126" width="320" height="104" fill="#cfe3ee" /><path d="M60 126 H380" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M60 30 V232 H380 V30" fill="none" stroke="#14232b" stroke-width="3" />
+  {l.two ? <><rect x="72" y="86" width="296" height="66" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><path d="M134 86 V152 M190 86 V152 M250 86 V152 M306 86 V152" stroke="#14232b" stroke-width="1.5" /></> : <><path d="M134 132 H306" stroke="#14232b" stroke-width="4" /><rect x="72" y="86" width="62" height="66" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><rect x="306" y="86" width="62" height="66" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /></>}
+  <path d="M61 82 L72 96 L61 110 Z M379 82 L368 96 L379 110 Z" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M72 82 V52 M368 82 V52 M134 82 V68" /><line x1="74" y1="58" x2="366" y2="58" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="74" y1="76" x2="132" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 236 V262 M380 236 V262" /><line x1="62" y1="256" x2="378" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M134 86 H176 M134 152 H226" />{!l.two && <line x1="168" y1="88" x2="168" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.two && <line x1="162" y1="88" x2="162" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />}<line x1="218" y1="128" x2="218" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hd && <line x1="262" y1="134" x2="262" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.hd && <path d="M240 152 H306" stroke-dasharray="4 3" />}</g>
+  {l.two && <line x1="278" y1="96" x2="278" y2="138" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.D} x={214} y={274} /><Sym s={l.Dr} x={212} y={50} /><Sym s={l.w} x={98} y={70} /><Sym s={l.hr} x={174} y={112} /><Sym s={l.hd} x={268} y={145} /><Sym s={l.d} x={226} y={166} /></g><g class="sym load"><Sym s={l.two} x={284} y={116} /></g>
+</svg>

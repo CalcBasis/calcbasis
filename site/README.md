@@ -26,6 +26,8 @@ npm run build    # writes dist/
 
 The site is live at calcbasis.com. `cloudflare.config.ts` names the Worker and attaches the domain; `www` redirects to the apex through a Cloudflare redirect rule. `LAUNCHED` in `src/site.config.ts` controls `noindex`.
 
+Each calculation page also answers at its short id, for example `/calculations/mechanical/w-900/`. Cloudflare allows 2000 static rules in `_redirects`, so the first 1900 are rules and the rest are small redirect pages written by `scripts/short-id-pages.mjs`.
+
 `public/_headers` sets long-lived caching for hashed assets and a few security headers.
 
 ## Content rules

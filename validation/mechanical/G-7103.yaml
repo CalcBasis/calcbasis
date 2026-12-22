@@ -1,0 +1,338 @@
+calculation: mechanical/G-7103
+cases:
+- id: G-7103-V1
+  title: Square tube column, Q below 1
+  kind: published
+  source: 'SP 6(5):1980, design example 5, pages 101 and 102: A = 6.428 cm², Q = 0.801, KL/r = 67.98, F_y = 3000
+    kgf/cm², allowable stress 1080 kgf/cm² read from a curve and load 6942 kgf. The formula gives 1084 kgf/cm² and
+    6967 kgf.'
+  inputs:
+    shape: no_torsion
+    area: 642.8 mm^2
+    thickness: 1.6 mm
+    radius_x: 40.45 mm
+    radius_y: 40.45 mm
+    effective_length_x: 2750 mm
+    effective_length_y: 2750 mm
+    yield_strength: 294.1995 MPa
+    form_factor: 0.801
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 68.3116
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 106.272
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 106.272
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 67.9852
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7103-V2
+  title: Truss diagonal, channel 100 x 40 x 2
+  kind: published
+  source: 'SP 6(5):1980, design example 7, page 114: Q = 0.813, L/r = 108, F_y = 2100 kgf/cm², allowable stress
+    670 kgf/cm² read from a curve. The formula gives 676 kgf/cm².'
+  inputs:
+    shape: no_torsion
+    area: 343.4 mm^2
+    thickness: 2 mm
+    radius_x: 38.5 mm
+    radius_y: 12.3 mm
+    effective_length_x: 1327 mm
+    effective_length_y: 1327 mm
+    yield_strength: 205.93965 MPa
+    form_factor: 0.813
+    axial_force: 14.759008 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 22.717
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 66.1532
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.64969
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 66.1532
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 107.886
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7103-V3
+  title: Elastic range
+  kind: hand_calculation
+  source: 'KL/r = 150 is above C_c/√Q = 130.6: 12π²E/(23·22500) kgf/cm².'
+  inputs:
+    shape: no_torsion
+    area: 500 mm^2
+    thickness: 2 mm
+    radius_x: 40 mm
+    radius_y: 20 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 3000 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 23.2739
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 46.5479
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 46.5479
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7103-V4
+  title: Q = 1 and t of 2.29 mm or more
+  kind: hand_calculation
+  source: Variable safety factor of 6.6.1.1(b) at KL/r = 60.
+  inputs:
+    shape: no_torsion
+    area: 800 mm^2
+    thickness: 2.5 mm
+    radius_x: 40 mm
+    radius_y: 20 mm
+    effective_length_x: 1200 mm
+    effective_length_y: 1200 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 92.1924
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 115.241
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 115.241
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7103-V5
+  title: Lipped channel, torsional-flexural buckling, elastic
+  kind: cross_check
+  source: 'Separate script: smallest root of the quadratic for coupled bending and twisting by bisection.'
+  inputs:
+    shape: singly_symmetric
+    area: 463.5 mm^2
+    thickness: 1.6 mm
+    radius_x: 59.4 mm
+    radius_y: 21.8 mm
+    effective_length_x: 2500 mm
+    effective_length_y: 1250 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 0.85
+    shear_centre_distance: 45.0 mm
+    torsion_constant: 395.5 mm^4
+    warping_constant: 90000000.0 mm^6
+    torsional_effective_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 5.13979
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 11.0891
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 95.8267
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_flexural_stress:
+        value: 11.0891
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 57.3394
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_torsional_flexural_stress:
+        value: 21.2435
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_torsional_stress:
+        value: 21.3798
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7103-V6
+  title: Lipped channel, short length
+  kind: cross_check
+  source: Separate script as in V5; the buckling stress is above half of Q·F_y, so the parabola applies.
+  inputs:
+    shape: singly_symmetric
+    area: 463.5 mm^2
+    thickness: 1.6 mm
+    radius_x: 59.4 mm
+    radius_y: 21.8 mm
+    effective_length_x: 1200 mm
+    effective_length_y: 600 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 0.85
+    shear_centre_distance: 45.0 mm
+    torsion_constant: 395.5 mm^4
+    warping_constant: 90000000.0 mm^6
+    torsional_effective_length: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 35.5465
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 76.6914
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 102.407
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_flexural_stress:
+        value: 76.6914
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 27.5229
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_torsional_flexural_stress:
+        value: 188.121
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_torsional_stress:
+        value: 190.634
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7103-V7
+  title: Secondary member with L/r = 160
+  kind: hand_calculation
+  source: The stress of the elastic range over 1.3 − 160/400 = 0.9.
+  inputs:
+    shape: no_torsion
+    area: 500 mm^2
+    thickness: 2 mm
+    radius_x: 40 mm
+    radius_y: 20 mm
+    effective_length_x: 3200 mm
+    effective_length_y: 3200 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+    member: secondary
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 22.7285
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 45.4569
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 40.9112
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7103-V8
+  title: Singly symmetric section without torsion data
+  kind: reject
+  source: x_0, J, C_w and the twisting length are needed.
+  inputs:
+    shape: singly_symmetric
+    area: 463.5 mm^2
+    thickness: 1.6 mm
+    radius_x: 59.4 mm
+    radius_y: 21.8 mm
+    effective_length_x: 2500 mm
+    effective_length_y: 1250 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 0.85
+  expect_error: missing_input
+- id: G-7103-V9
+  title: Slenderness above 300
+  kind: reject
+  source: Not allowed even during construction.
+  inputs:
+    shape: no_torsion
+    area: 500 mm^2
+    thickness: 2 mm
+    radius_x: 40 mm
+    radius_y: 10 mm
+    effective_length_x: 3200 mm
+    effective_length_y: 3200 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+  expect_error: out_of_scope
+- id: G-7103-V10
+  title: Slenderness of exactly 300
+  kind: boundary
+  source: 'The last accepted value: 12π²E/(23·90000) kgf/cm².'
+  inputs:
+    shape: no_torsion
+    area: 500 mm^2
+    thickness: 2 mm
+    radius_x: 40 mm
+    radius_y: 10 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 3000 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+  expect:
+    warnings:
+    - slenderness_limit
+    results:
+      allowable_load:
+        value: 5.81849
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 11.637
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 11.637
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05

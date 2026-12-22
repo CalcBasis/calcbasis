@@ -1,0 +1,162 @@
+calculation: mechanical/L-4410
+cases:
+- id: L-4410-V1
+  title: Closed scaffold in front of a wall
+  kind: hand_calculation
+  source: φ = 0.8; 1.2 x 0.8 x 0.3 = 0.288; tie 0.288 x 3 x 1.5 x 3.6
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.3
+      unit: kN/m^2
+    height_factor: 1.2
+    surface: net_on_closed_wall
+    upright_spacing:
+      value: 1.5
+      unit: m
+    tie_height:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shape_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.288
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      upright_load:
+        value: 0.432
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 4.6656
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4410-V2
+  title: Same scaffold in front of an open frame
+  kind: hand_calculation
+  source: 1.3 x 0.8 = 1.04, limited to 1.0
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: net_on_open_building
+  expect:
+    warnings:
+    - shape_limited
+    results:
+      shape_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.36
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4410-V3
+  title: Open frame from the areas
+  kind: hand_calculation
+  source: φ = 1.2 x 0.2/2.7; μs = 1.2 φ
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: single_frame
+    blocked_area:
+      value: 0.2
+      unit: m^2
+    gross_area:
+      value: 2.7
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      solidity_used:
+        value: 0.0888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_coefficient:
+        value: 0.106666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.0384
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4410-V4
+  title: Formwork at the edge
+  kind: hand_calculation
+  source: 1.3 x 1.2 x 0.3
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: formwork
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 0.468
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4410-V5
+  title: Guard net
+  kind: hand_calculation
+  source: 1.0 x 1.2 x 0.3
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: guard_net
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 0.36
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4410-V6
+  title: Low solidity raised
+  kind: hand_calculation
+  source: 0.6 is raised to 0.8
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: net_on_closed_wall
+    solidity: 0.6
+  expect:
+    warnings:
+    - minimum_solidity
+    results:
+      solidity_used:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4410-V7
+  title: Solidity exactly 0.8
+  kind: boundary
+  source: The least value for dense net, no warning
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: net_on_closed_wall
+    solidity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      solidity_used:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.288
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4410-V8
+  title: Open frame without solidity
+  kind: reject
+  source: The shape coefficient needs φ
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    surface: single_frame
+  expect_error: missing_input

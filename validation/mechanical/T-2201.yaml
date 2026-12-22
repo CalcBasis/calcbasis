@@ -1,0 +1,246 @@
+calculation: mechanical/T-2201
+cases:
+- id: T-2201-V1
+  title: Plate alone replaces the hole
+  kind: hand_calculation
+  source: 520·12 = 6240 mm²; (1040 − 520)·12 = 6240 mm².
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    plate_width:
+      value: 1040.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_area:
+        value: 6240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_area:
+        value: 6240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      required_plate_thickness:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_weld_size:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2201-V2
+  title: Neck and spare shell help a thinner plate
+  kind: hand_calculation
+  source: Needed 520·10 = 5200; plate (1000 − 530)·8 = 3760; neck 2·10·(40 + 12 + 25)·0.9 = 1386; shell 520·2 =
+    1040.
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    plate_width:
+      value: 1000.0
+      unit: mm
+    required_shell_thickness:
+      value: 10.0
+      unit: mm
+    plate_hole:
+      value: 530.0
+      unit: mm
+    neck_thickness:
+      value: 10.0
+      unit: mm
+    neck_outside:
+      value: 200.0
+      unit: mm
+    neck_inside:
+      value: 25.0
+      unit: mm
+    neck_stress_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      required_area:
+        value: 5200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      plate_area:
+        value: 3760.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      neck_area:
+        value: 1386.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      excess_shell_area:
+        value: 1040.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_area:
+        value: 6186.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.0607824
+        unit: percent
+        rel_tol: 1.0e-06
+      required_plate_thickness:
+        value: 5.90212766
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_weld_size:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2201-V3
+  title: Weak neck and no plate
+  kind: hand_calculation
+  source: 'Only the spare shell counts: 520·3 = 1560 of 4680 mm².'
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 0.0
+      unit: mm
+    plate_width:
+      value: 0.0
+      unit: mm
+    required_shell_thickness:
+      value: 9.0
+      unit: mm
+    neck_thickness:
+      value: 10.0
+      unit: mm
+    neck_outside:
+      value: 100.0
+      unit: mm
+    neck_counts: 'no'
+  expect:
+    warnings:
+    - not_enough
+    results:
+      required_area:
+        value: 4680.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      neck_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      available_area:
+        value: 1560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 300.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-2201-B1
+  title: Plate wider than the limits
+  kind: boundary
+  source: Beyond two hole diameters nothing is gained.
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    plate_width:
+      value: 1500.0
+      unit: mm
+  expect:
+    warnings:
+    - plate_beyond_limit
+    results:
+      plate_area:
+        value: 6240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-2201-B2
+  title: 'Thick shell: weld ends at 40 mm'
+  kind: boundary
+  source: min(42, 45, 40).
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 42.0
+      unit: mm
+    plate_thickness:
+      value: 45.0
+      unit: mm
+    plate_width:
+      value: 1040.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_weld_size:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2201-R1
+  title: Shell already too thin
+  kind: reject
+  source: 13 mm needed, 12 mm there.
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    plate_width:
+      value: 1040.0
+      unit: mm
+    required_shell_thickness:
+      value: 13.0
+      unit: mm
+  expect_error: invalid_value
+- id: T-2201-R2
+  title: Plate not wider than its hole
+  kind: reject
+  source: 500 mm plate on a 520 mm hole.
+  inputs:
+    hole_diameter:
+      value: 520.0
+      unit: mm
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    plate_width:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value

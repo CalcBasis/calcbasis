@@ -35,6 +35,14 @@ TANK_GROUPS = {
             "edge, frangible joints, and the internal pressure that roof and weight allow."
         ),
     },
+    "tank-floating-roofs": {
+        "name": "Floating roofs",
+        "name_zh": "浮顶",
+        "description": (
+            "Buoyancy and draft of pontoon and double-deck roofs with rain or flooded compartments, internal "
+            "floating roofs, roof drains, support legs and circulation vents, by API 650, Appendices C and H."
+        ),
+    },
     "tank-wind": {
         "name": "Wind and anchorage of tanks",
         "name_zh": "储罐抗风与锚固",
@@ -59,6 +67,15 @@ TANK_GROUPS = {
             "Design accelerations, sloshing period, moving and sloshing liquid, base shear and overturning "
             "moment, hoop stress, uplift, shell buckling, anchors, wave height, sliding and pipe movements by "
             "Appendix E of API 650."
+        ),
+    },
+    "tank-inspection": {
+        "name": "Inspection and repair of tanks",
+        "name_zh": "在役储罐检验与修理",
+        "description": (
+            "Smallest shell, bottom and annular plates of tanks in service, corroded areas and pits, safe "
+            "liquid level, inspection intervals, brittle fracture, water test after repairs, hot taps and "
+            "shape tolerances, by API 653."
         ),
     },
 }
@@ -184,6 +201,23 @@ TANKS = {
             r"H_{13} = z + 0.3 + \frac{(13 - CA) \, E \cdot 145}{4.9 D G}, \quad \eta = \frac{t_{req}}{t_n}",
         ],
     },
+    "mechanical/T-2005": {
+        "group": "tank-shells",
+        "slug": "t-2005-shop-built-tank",
+        "featured_case": "T-2005-V1",
+        "guidance": (
+            "Use this for small tanks that travel to the site on a truck. The shell is nearly always at the "
+            "smallest plate, because the liquid needs only a millimetre or two. Give the empty mass to get "
+            "the pull on the lifting lugs. They are designed for twice the weight, since a crane never lifts "
+            "softly."
+        ),
+        "formulas_latex": [
+            r"t = \frac{4.9 D (H - 0.3) G}{E \cdot 145 \text{ MPa}} + CA, \quad D, H \text{ in m}, \; t \text{ in mm}, \; G \ge 1",
+            r"t_{min} = \begin{cases} 4.8 \text{ mm} & D \le 3.2 \text{ m} \\ 6 \text{ mm} & D \le 6 \text{ m} \end{cases}, \quad t_{req} = \max(t, t_{min}), \quad \eta = \frac{t_{req}}{t_n}",
+            r"t_b = 6 \text{ mm} + CA_b",
+            r"P_L = \frac{2 m g}{n}, \quad P_u = 4 P_L",
+        ],
+    },
     "mechanical/T-2006": {
         "group": "tank-shells",
         "slug": "t-2006-shell-with-pressure",
@@ -269,6 +303,42 @@ TANKS = {
             r"w = \frac{r (\sigma_h - \nu \sigma_a)}{E}, \quad \psi = \frac{G \rho_w g r^2}{E t}",
             r"\sigma_v = \sqrt{\sigma_h^2 - \sigma_h \sigma_a + \sigma_a^2}",
             r"l_e = \frac{\sqrt{r t}}{[3 (1 - \nu^2)]^{1/4}}, \quad z_e = 3 l_e",
+        ],
+    },
+    "mechanical/T-2201": {
+        "group": "tank-shells",
+        "slug": "t-2201-shell-opening",
+        "featured_case": "T-2201-V2",
+        "guidance": (
+            "Use this for nozzles and manholes that do not follow the standard tables, or to check an old "
+            "reinforcing plate. The metal cut out of the shell has to be put back close to the hole. A plate "
+            "much wider than two hole diameters is wasted, a thicker one helps. Spare shell thickness is the "
+            "cheapest reinforcement, so give the thickness the course really needs."
+        ),
+        "formulas_latex": [
+            r"A_r = D_h \, t_r \quad (t_r = t \text{ if not given})",
+            r"A_p = \left[ \min(W_p, 2 D_h) - D_p \right] T_p",
+            r"A_n = 2 t_n \left[ \min(l_o, 4 t_n) + t + \min(l_i, 4 t_n) \right] f, \quad f \le 1",
+            r"A_s = D_h (t - t_r), \quad A_a = A_p + A_n + A_s, \quad \eta = \frac{A_r}{A_a}",
+            r"T_{req} = \frac{A_r - A_n - A_s}{\min(W_p, 2 D_h) - D_p}, \quad w = \min(t, T_p, 40 \text{ mm})",
+        ],
+    },
+    "mechanical/T-2203": {
+        "group": "tank-shells",
+        "slug": "t-2203-opening-spacing",
+        "featured_case": "T-2203-V1",
+        "guidance": (
+            "Use this when you place nozzles on the shell drawing, before the plates are cut. Welds that lie "
+            "close together shrink against each other and can crack. If a nozzle does not fit, turn it a few "
+            "degrees around the tank, or move the vertical joint of the course. Heat treatment of the opening "
+            "makes the distances much smaller in thick plates."
+        ),
+        "formulas_latex": [
+            r"t \le 12.5 \text{ mm or heat-treated:} \quad A_{min} = 150 \text{ mm}, \quad B_{min} = C_{min} = E_{min} = \max(75 \text{ mm}, 2.5 t)",
+            r"t > 12.5 \text{ mm, as welded:} \quad A_{min} = B_{min} = C_{min} = \max(250 \text{ mm}, 8 W), \quad E_{min} = \max(150 \text{ mm}, 8 W)",
+            r"C_{min} = 75 \text{ mm without reinforcement}",
+            r"E_g = \max(150 \text{ mm}, 8 W)",
+            r"\eta = \max \left( \frac{A_{min}}{A}, \frac{B_{min}}{B}, \frac{C_{min}}{C}, \frac{E_{min}}{E} \right)",
         ],
     },
     "mechanical/T-3001": {
@@ -398,6 +468,133 @@ TANKS = {
             r"U_2 = 1.25 \cdot 1.25 \, U - W",
             r"U_3 = 1.5 P_f \frac{\pi D^2}{4} - W - W_L",
             r"W_C = \max(U_1, U_2, U_3, 0), \quad V_C = \frac{W_C}{23.5 \text{ kN/m}^3}",
+        ],
+    },
+    "mechanical/T-4101": {
+        "group": "tank-roofs",
+        "slug": "t-4101-rafter-spacing",
+        "featured_case": "T-4101-V1",
+        "guidance": (
+            "Use this for large tanks whose roof lies on rafters, girders and columns. The thin roof plate "
+            "spans from rafter to rafter. Take the load from the load combination that counts, with the "
+            "weight of the plate itself. More rafters are usually cheaper than a thicker roof, as every extra "
+            "millimetre adds almost 8 kg for each square metre."
+        ),
+        "formulas_latex": [
+            r"b_s = t \sqrt{\frac{1.5 F_y}{p}}, \quad t = t_h - CA",
+            r"b_{max} = \min(b_s, 2100 \text{ mm}), \quad \eta = \frac{b}{b_{max}}",
+            r"t_{req} = \max \left( b \sqrt{\frac{p}{1.5 F_y}}, \; 5 \text{ mm} \right) + CA",
+            r"n = \left\lceil \frac{\pi D}{b_{max}} \right\rceil",
+        ],
+    },
+    "mechanical/T-4201": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4201-pontoon-roof",
+        "featured_case": "T-4201-V1",
+        "guidance": (
+            "Use this to size the ring of pontoons of an open floating-roof tank. Two cases decide: a "
+            "cloudburst with closed drains, and a leaking deck with two leaking pontoons. In the second case "
+            "the roof also tilts, and the rim goes under first on the damaged side. More and smaller "
+            "compartments, or a wider ring, help most."
+        ),
+        "formulas_latex": [
+            r"\rho = 1000 \min(G, 0.7) \text{ kg/m}^3, \quad m_w = 1000 \, \frac{\pi}{4} D^2 \cdot 0.25 \text{ m}",
+            r"A_p = \pi (R^2 - R_i^2), \quad A_d = \pi R_i^2, \quad R = \frac{D_r}{2}, \quad R_i = R - w",
+            r"d_{n,w} = \begin{cases} \dfrac{m}{\rho A_p} & \text{if} \le h_d \\[2ex] \dfrac{m / \rho + A_d h_d}{A_p + A_d} & \text{otherwise} \end{cases}, \quad m = m_r \text{ or } m_r + m_w",
+            r"m = m_r - m_d \frac{\rho}{7850}, \quad \varphi = 2 \cdot \frac{2 \pi}{n}",
+            r"A = A_p - \frac{\varphi}{2} (R^2 - R_i^2), \quad e = \frac{2}{3} \sin \frac{\varphi}{2} \cdot \frac{R^3 - R_i^3}{A}",
+            r"I = \left( \frac{\pi}{4} - \frac{\varphi + \sin \varphi}{8} \right) (R^4 - R_i^4) - A e^2",
+            r"d_m = \frac{m}{\rho A}, \quad \tan \theta = \frac{m e}{\rho I}, \quad d_f = d_m + (R + e) \tan \theta",
+            r"\eta = \frac{\max(d_n, d_w, d_f)}{h_r}, \quad f = h_r - \max(d_n, d_w, d_f)",
+        ],
+    },
+    "mechanical/T-4202": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4202-double-deck-roof",
+        "featured_case": "T-4202-V1",
+        "guidance": (
+            "Use this for double-deck roofs, common on large tanks and in places with heavy rain or snow. The "
+            "full area floats, so leaking compartments hardly matter and the rain decides. Emergency drains "
+            "let the water run through the roof into the product before it gets too deep. With them, enter "
+            "the depth that they leave."
+        ),
+        "formulas_latex": [
+            r"\rho = 1000 \min(G, 0.7) \text{ kg/m}^3, \quad m_w = 1000 \, \frac{\pi}{4} D^2 h_w",
+            r"d_n = \frac{m_r}{\rho \pi R^2}, \quad d_w = \frac{m_r + m_w}{\rho \pi R^2}, \quad R = \frac{D_r}{2}, \quad R_i = R - w",
+            r"\varphi = 2 \cdot \frac{2 \pi}{n}",
+            r"A = \pi R^2 - \frac{\varphi}{2} (R^2 - R_i^2), \quad e = \frac{2}{3} \sin \frac{\varphi}{2} \cdot \frac{R^3 - R_i^3}{A}",
+            r"I = \frac{\pi}{4} R^4 - \frac{\varphi + \sin \varphi}{8} (R^4 - R_i^4) - A e^2",
+            r"d_m = \frac{m_r}{\rho A}, \quad \tan \theta = \frac{m_r e}{\rho I}, \quad d_f = d_m + (R + e) \tan \theta",
+            r"\eta = \frac{\max(d_n, d_w, d_f)}{h_r}, \quad f = h_r - \max(d_n, d_w, d_f)",
+        ],
+    },
+    "mechanical/T-4206": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4206-floating-roof-drains",
+        "featured_case": "T-4206-V1",
+        "guidance": (
+            "Use this to choose the number and size of the drain lines that run from the roof through the "
+            "product to the shell. The lowest roof position gives the least head, so check that one. Add up "
+            "the losses of the swing joints or the hose with care, because they are larger than the pipe "
+            "friction."
+        ),
+        "formulas_latex": [
+            r"NPS_{min} = \begin{cases} 3 & D \le 36 \text{ m} \\ 4 & D > 36 \text{ m} \end{cases}",
+            r"Q_r = i_r \frac{\pi}{4} D^2",
+            r"v = \sqrt{\frac{2 g h}{K}}, \quad Q_d = n \frac{\pi}{4} d_i^2 v",
+            r"\eta = \frac{Q_r}{Q_d}, \quad i_d = \frac{Q_d}{\frac{\pi}{4} D^2}",
+            r"h_w = \frac{\max(Q_r - Q_d, 0) \, t_s}{\frac{\pi}{4} D^2}",
+        ],
+    },
+    "mechanical/T-4207": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4207-floating-roof-legs",
+        "featured_case": "T-4207-V1",
+        "guidance": (
+            "Use this for the time when the tank is empty and the roof stands on its legs. Check the high "
+            "position, where people work below the roof and the legs are longest. A bottom that has settled "
+            "leaves some legs in the air, so their neighbours carry more. Raise the uneven factor if you know "
+            "the bottom is not flat."
+        ),
+        "formulas_latex": [
+            r"q = \begin{cases} 1.2 \text{ kPa} & \text{external} \\ \max(P_{fe}, 0.6 \text{ kPa}) & \text{internal} \\ \max(P_{fe}, 0.24 \text{ kPa}) & \text{internal, automatic drains} \end{cases}, \quad P_2 = 2.2 \text{ kN (internal)}",
+            r"W_r = m_r g, \quad P = \frac{k_u W_r}{n} + \max \left( \frac{k_u q \pi D_r^2}{4 n}, P_2 \right)",
+            r"\lambda = \frac{K L}{r}, \quad r = \frac{\sqrt{d_o^2 + d_i^2}}{4}, \quad d_i = d_o - 2 t",
+            r"F_e = \frac{\pi^2 E}{\lambda^2}, \quad F_{cr} = \begin{cases} 0.658^{F_y / F_e} F_y & F_y / F_e \le 2.25 \\ 0.877 F_e & F_y / F_e > 2.25 \end{cases}",
+            r"P_a = \frac{F_{cr}}{1.67} \cdot \frac{\pi}{4} (d_o^2 - d_i^2), \quad \eta = \frac{P}{P_a}",
+        ],
+    },
+    "mechanical/T-4210": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4210-internal-roof-buoyancy",
+        "featured_case": "T-4210-V1",
+        "guidance": (
+            "Use this for light roofs under a fixed roof, such as aluminium decks on tubes or steel pans with "
+            "pontoons. Rain does not reach them, so the rule is simple: the roof has to float with twice its "
+            "weight. The friction of the seals pushes the roof down while the tank fills, so ask the seal "
+            "maker for it."
+        ),
+        "formulas_latex": [
+            r"\rho = 1000 \min(G, 0.7) \text{ kg/m}^3, \quad W_r = m_r g",
+            r"B = \rho g V, \quad B_r = 2 W_r + F_s, \quad V_r = \frac{B_r}{\rho g}",
+            r"B_f = \rho g (V - V_f), \quad R = B_f - W_r",
+            r"\eta = \max \left( \frac{B_r}{B}, \frac{W_r}{B_f} \right)",
+        ],
+    },
+    "mechanical/T-4211": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4211-circulation-vents",
+        "featured_case": "T-4211-V1",
+        "guidance": (
+            "Use this for tanks with a floating roof below a fixed roof. Vapour that passes the seal has to "
+            "be blown away before it can burn, so the space above needs a draught from side to side and out "
+            "at the top. Deduct the wires of the screen from the opening. They often take a third of it."
+        ),
+        "formulas_latex": [
+            r"n_{min} = \max \left( 4, \left\lceil \frac{\pi D}{10 \text{ m}} \right\rceil \right), \quad s = \frac{\pi D}{n}",
+            r"A_t = 0.06 \, D, \quad A_t \text{ in m}^2, \; D \text{ in m}",
+            r"A_{req} = \max \left( \frac{A_t}{n}, \frac{0.2 \text{ m}^2}{k} \right), \quad k = \left\lfloor \frac{10 \text{ m}}{s} \right\rfloor \ge 1",
+            r"A_{c,min} = 0.03 \text{ m}^2, \quad A_o = n A_v, \quad \eta = \frac{A_{req}}{A_v}",
         ],
     },
     "mechanical/T-5001": {
@@ -770,19 +967,197 @@ TANKS = {
             r"y_u = \frac{12.1 F_y L^2}{t_b}, \quad F_y \text{ in MPa}, \; L \text{ in m}, \; t_b, y_u \text{ in mm}",
         ],
     },
+    "mechanical/T-7001": {
+        "group": "tank-inspection",
+        "slug": "t-7001-in-service-shell-thickness",
+        "featured_case": "T-7001-V1",
+        "guidance": (
+            "Use this after a thickness survey to see which courses are still good. The allowable stress for "
+            "an old tank is higher than for a new one, because the plates have already proved themselves. For "
+            "steel without papers keep the default strength. Repeat it for every course and add the loss you "
+            "expect until the next inspection."
+        ),
+        "formulas_latex": [
+            r"S = \begin{cases} \min(0.80 Y, 0.429 T) & \text{two lower courses} \\ \min(0.88 Y, 0.472 T) & \text{upper courses} \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"t_c = \begin{cases} \dfrac{4.90 (H - 0.305) D G}{S E} & \text{course} \\[2ex] \dfrac{4.90 H D G}{S E} & \text{spot} \end{cases} \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"t_{min} = \max(t_c, 2.54 \text{ mm}), \quad t_{req} = t_{min} + CA, \quad t_{2,min} = 0.6 \, t_{min} + CA",
+            r"\eta = \frac{t_{req}}{t_1}, \quad \Delta t = t_1 - t_{req}",
+        ],
+    },
+    "mechanical/T-7002": {
+        "group": "tank-inspection",
+        "slug": "t-7002-corroded-area",
+        "featured_case": "T-7002-V1",
+        "guidance": (
+            "Use this when only a part of a course is corroded. A short thin strip gets help from the thicker "
+            "plate above and below, so the average over the critical length counts. Take the readings with "
+            "the thinnest point first, find the length, then measure at least five points along the worst "
+            "vertical line."
+        ),
+        "formulas_latex": [
+            r"L = 3.7 \sqrt{D t_2} \le 40 \text{ in}, \quad D \text{ in ft}, \; t_2 \text{ in in}",
+            r"t_1 = \frac{1}{n} \sum t_i, \quad n \ge 5",
+            r"t_{min} = \max \left( \frac{4.90 H D G}{S E}, \; 2.54 \text{ mm} \right), \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"S = \begin{cases} \min(0.80 Y, 0.429 T) & \text{two lower courses} \\ \min(0.88 Y, 0.472 T) & \text{upper courses} \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"t_{1,min} = t_{min} + CA, \quad t_{2,min} = 0.6 \, t_{min} + CA, \quad \eta = \max \left( \frac{t_{1,min}}{t_1}, \frac{t_{2,min}}{t_2} \right)",
+            r"t_{p,min} = 0.5 \, t_{min}, \quad d_s \le 51 \text{ mm within } 203 \text{ mm}",
+        ],
+    },
+    "mechanical/T-7003": {
+        "group": "tank-inspection",
+        "slug": "t-7003-in-service-level",
+        "featured_case": "T-7003-V1",
+        "guidance": (
+            "Use this to find how full an old tank may be. Lowering the level is often the quickest way to "
+            "keep a corroded tank in service until the repair. The water test level can be lower than the "
+            "product level for light products, so look at both before you plan a test."
+        ),
+        "formulas_latex": [
+            r"H_S = \min_i \left( z_i + 0.305 + \frac{S_i E (t_i - CA)}{4.90 D G} \right), \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"H_{max} = \min(H_S, H_d), \quad \Delta h = H_d - H_{max}, \quad \eta = \frac{H_d}{H_S}",
+            r"H_t = \min \left[ \min_i \left( z_i + 0.305 + \frac{S_{ti} E t_i}{4.90 D} \right), \sum W_i \right]",
+            r"S_i = \begin{cases} \min(0.80 Y, 0.429 T) & i \le 2 \\ \min(0.88 Y, 0.472 T) & i > 2 \end{cases}, \quad T \le 551.6 \text{ MPa}",
+            r"S_{ti} = \begin{cases} \min(0.88 Y, 0.472 T) & i \le 2 \\ \min(0.90 Y, 0.519 T) & i > 2 \end{cases}",
+        ],
+    },
+    "mechanical/T-7004": {
+        "group": "tank-inspection",
+        "slug": "t-7004-shell-inspection-interval",
+        "featured_case": "T-7004-V1",
+        "guidance": (
+            "Use this to plan the next visit of the inspector. The external inspection may take place after a "
+            "quarter of the remaining life, the thickness measurement after half of it, so there is always a "
+            "second chance to see the plate before it is used up. Compare readings from the same spots only."
+        ),
+        "formulas_latex": [
+            r"N = \frac{t_p - t_m}{a} \quad \text{or the given } N_g",
+            r"RCA = t_m - t_{min}, \quad RL = \frac{RCA}{N}",
+            r"T_v = \min \left( 5 \text{ years}, \frac{RCA}{4 N} \right)",
+            r"T_u = \begin{cases} \min \left( 15 \text{ years}, \dfrac{RCA}{2 N} \right) & N \text{ known} \\ 5 \text{ years} & N \text{ not known} \end{cases}",
+        ],
+    },
+    "mechanical/T-7005": {
+        "group": "tank-inspection",
+        "slug": "t-7005-bottom-inspection-interval",
+        "featured_case": "T-7005-V1",
+        "guidance": (
+            "Use this after a floor scan. Most leaks of storage tanks start in the bottom, and the attack "
+            "from the soil side cannot be seen. Cathodic protection and a lining slow the loss and give the "
+            "longest interval of 20 years. If the result is too short, patch the deepest spots and calculate "
+            "again with the new thickness."
+        ),
+        "formulas_latex": [
+            r"MRT = \min(RT_{bc}, RT_{ip}) - O_r (StP_r + UP_r)",
+            r"UP_r = \frac{t_o - RT_{bc}}{a}, \quad r = StP_r + UP_r",
+            r"MRT_{min} = \begin{cases} 2.54 \text{ mm} & \text{no leak protection} \\ 1.27 \text{ mm} & \text{leak detection with containment, or reinforced lining} \end{cases}",
+            r"O_{max} = \min \left( 20 \text{ years}, \frac{\min(RT_{bc}, RT_{ip}) - MRT_{min}}{r} \right), \quad RT_{req} = MRT_{min} + O_r \, r",
+            r"t_{cz} = \max \left[ \min(0.5 \, t_b, 0.5 \, t_{min}), \; 2.54 \text{ mm} \right]",
+        ],
+    },
+    "mechanical/T-7006": {
+        "group": "tank-inspection",
+        "slug": "t-7006-in-service-annular-plate",
+        "featured_case": "T-7006-V1",
+        "guidance": (
+            "Use this for tanks with a ring of thicker plates under the shell. This ring bends when the tank "
+            "is filled, so it needs more thickness than the rest of the bottom. Run the calculation once with "
+            "any table value to get the row and column, read Table 4-4 of the standard there, and run it "
+            "again."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{2.34 D (H - 1)}{t}, \quad D, H \text{ in ft}, \; t \text{ in in}, \; \sigma \text{ in lbf/in}^2",
+            r"i: t \le 19.05, \; 25.4, \; 31.75, \; 38.1 \text{ mm or more}, \quad j: \sigma < 167.5, \; 186.2, \; 204.8, \; 223.4 \text{ MPa}",
+            r"t_{req} = t_T + CA, \quad \eta = \frac{t_{req}}{t_a}",
+            r"c \ge 9.5 \text{ mm}, \quad t_e \ge 2.54 \text{ mm}",
+        ],
+    },
+    "mechanical/T-7007": {
+        "group": "tank-inspection",
+        "slug": "t-7007-brittle-fracture",
+        "featured_case": "T-7007-V1",
+        "guidance": (
+            "Use this before an old tank gets a colder or a heavier product, or before the first winter after "
+            "a change. Tanks have broken in one instant at the first cold fill. A tank that has already been "
+            "full on the coldest day, or that has passed a water test, is much less at risk than an unproven "
+            "one."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}",
+            r"k = 1 \text{ if one holds: } \text{API 650 (1)}, \; \text{water test (3)}, \; t_o \le 12.7 \text{ mm (4)}, \; T_m \ge 15.6 \, ^\circ\text{C (5)}, \; \sigma < 48.3 \text{ MPa (6)}, \; T_m \ge T_x \text{ (7)}, \; \text{full in the cold (8)}",
+            r"T_x(12.7 \text{ mm}) = -1.1 \, ^\circ\text{C}, \quad T_x(17.8 \text{ mm}) = 9.4 \, ^\circ\text{C}, \quad T_x(t_o \ge 22.4 \text{ mm}) = 15.6 \, ^\circ\text{C}",
+            r"H_7 = \frac{48.3 \, t}{4.90 D G}",
+        ],
+    },
+    "mechanical/T-7008": {
+        "group": "tank-inspection",
+        "slug": "t-7008-hydrotest-after-repair",
+        "featured_case": "T-7008-V2",
+        "guidance": (
+            "Use this when you plan a repair, because a water test costs time and leaves dirty water to "
+            "treat. Small patches and small nozzles need no test. For larger work the steel, the welds and "
+            "the papers decide. If the old steel has no proof of toughness, a repair high up on the shell can "
+            "still pass by its low stress."
+        ),
+        "formulas_latex": [
+            r"m = 1: \text{ rebuilding}; \; a > 305 \text{ mm for openings, plates, welds}; \; a \le 305 \text{ mm from the shell for bottom openings}; \; \text{edge of the bottom}; \; \text{jacking}",
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}",
+            r"c = \begin{cases} 1 & \text{steel to API 650} \\ 2 & t \le 12.7 \text{ mm or } T_m \ge T_x \text{ (Figure 5-2)} \\ 3 & \sigma \le 48.3 \text{ MPa} \\ 0 & \text{otherwise} \end{cases}",
+            r"k = 1 \text{ if } m = 1 \text{ and not (approved, rules met, } c \ge 1 \text{)}, \text{ always after rebuilding}",
+        ],
+    },
+    "mechanical/T-7009": {
+        "group": "tank-inspection",
+        "slug": "t-7009-hot-tap",
+        "featured_case": "T-7009-V1",
+        "guidance": (
+            "Use this before you weld a new nozzle on a tank that stays full. The liquid behind the plate "
+            "carries the welding heat away, so there has to be some of it above the nozzle, but not so much "
+            "that a cold, brittle shell is highly loaded. Measure the plate at four places around the nozzle "
+            "first."
+        ),
+        "formulas_latex": [
+            r"t_{min} = \begin{cases} 4.76 \text{ mm} & NPS \le 6 \\ 6.35 \text{ mm} & NPS \le 8 \\ 9.53 \text{ mm} & NPS \le 14 \\ 12.7 \text{ mm} & NPS \le 18 \end{cases}",
+            r"s_{min} = \sqrt{R t}, \quad R = \frac{D}{2}",
+            r"\sigma = \frac{4.90 H D G}{t}, \quad D, H \text{ in m}, \; t \text{ in mm}, \; \sigma \text{ in MPa}, \quad H \ge 0.914 \text{ m}",
+            r"\text{unknown steel}, \; t > 12.7 \text{ mm}, \; T_m < T_x: \quad NPS \le 4, \quad H < H_7 = \frac{48.3 \, t}{4.90 D G}",
+            r"p_t = 1.5 \, G \rho_w g H, \quad \rho_w = 1000 \text{ kg/m}^3",
+        ],
+    },
+    "mechanical/T-7010": {
+        "group": "tank-inspection",
+        "slug": "t-7010-shell-tolerances",
+        "featured_case": "T-7010-V1",
+        "guidance": (
+            "Use this to judge the survey of a tank that was moved and built up again. A floating roof only "
+            "seals well in a round and upright shell. Peaks and bands at the welds bend at every filling and "
+            "can crack in time. For old tanks in service take the limits as a warning, not as a reason to "
+            "scrap."
+        ),
+        "formulas_latex": [
+            r"e_{p,max} = \min \left( \frac{H_s}{100}, \; 127 \text{ mm} \right)",
+            r"e_{r,max} = \begin{cases} 12.7 \text{ mm} & D < 12.2 \text{ m} \\ 19.05 \text{ mm} & D < 45.7 \text{ m} \\ 25.4 \text{ mm} & D < 76.2 \text{ m} \\ 31.75 \text{ mm} & D \ge 76.2 \text{ m} \end{cases}, \quad \times 3 \text{ for } h_r > 0.305 \text{ m}",
+            r"e_{v,max} = 12.7 \text{ mm}, \quad e_{h,max} = 25.4 \text{ mm}",
+            r"\eta = \max \frac{e}{e_{max}}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
 TANK_SYMBOLS = {
     "A_max": r"A_{max}",
+    "A_min": r"A_{min}",
     "A_req": r"A_{req}",
     "A_s/A": r"A_s / A",
     "A_st": r"A_{st}",
+    "B_min": r"B_{min}",
     "C_max": r"C_{max}",
+    "C_min": r"C_{min}",
     "C_net": r"C_{net}",
     "D_LR": r"D_{LR}",
     "D_LS": r"D_{LS}",
+    "E_min": r"E_{min}",
     "F_by": r"F_{by}",
+    "F_cr": r"F_{cr}",
     "F_ty": r"F_{ty}",
     "F_yT": r"F_{yT}",
     "G_out": r"G_{out}",
@@ -798,15 +1173,22 @@ TANK_SYMBOLS = {
     "H_tr": r"H_{tr}",
     "L_max": r"L_{max}",
     "L_min": r"L_{min}",
+    "MRT_min": r"MRT_{min}",
     "M_DL": r"M_{DL}",
     "M_DLR": r"M_{DLR}",
     "M_Pi": r"M_{Pi}",
     "M_rw": r"M_{rw}",
+    "NPS_min": r"NPS_{min}",
     "N_min": r"N_{min}",
+    "O_max": r"O_{max}",
     "P_AB": r"P_{AB}",
     "P_WR": r"P_{WR}",
     "P_all": r"P_{all}",
+    "P_fe": r"P_{fe}",
     "P_max": r"P_{max}",
+    "RT_bc": r"RT_{bc}",
+    "RT_ip": r"RT_{ip}",
+    "RT_req": r"RT_{req}",
     "R_wi": r"R_{wi}",
     "S_D1": r"S_{D1}",
     "S_DS": r"S_{DS}",
@@ -815,6 +1197,7 @@ TANK_SYMBOLS = {
     "S_ti": r"S_{ti}",
     "S_tu": r"S_{tu}",
     "S_ty": r"S_{ty}",
+    "T_req": r"T_{req}",
     "V_max": r"V_{max}",
     "W_CA": r"W_{CA}",
     "W_c/W_p": r"W_c / W_p",
@@ -825,13 +1208,16 @@ TANK_SYMBOLS = {
     "X_is": r"X_{is}",
     "Z_61": r"Z_{61}",
     "Z_req": r"Z_{req}",
+    "b_max": r"b_{max}",
     "h_min": r"h_{min}",
     "h_rec": r"h_{rec}",
     "h_req": r"h_{req}",
     "n_min": r"n_{min}",
     "r_r/D": r"r_r / D",
+    "s_min": r"s_{min}",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
+    "t_cz": r"t_{cz}",
     "t_max": r"t_{max}",
     "t_min": r"t_{min}",
     "t_req": r"t_{req}",
@@ -842,8 +1228,10 @@ TANK_SYMBOLS = {
     "w_int": r"w_{int}",
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
+    "Δh": r"\Delta h",
     "Δp_F": r"\Delta p_F",
     "Δp_V": r"\Delta p_V",
+    "Δt": r"\Delta t",
     "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",

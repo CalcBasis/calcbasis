@@ -1,0 +1,290 @@
+calculation: mechanical/G-9607
+cases:
+- id: G-9607-V1
+  title: Free-standing H-column
+  kind: cross_check
+  source: Statics written out again; the critical self weight comes from integrating the buckling equation of a
+    cantilever numerically (Runge-Kutta).
+  inputs:
+    system: anchor_bolts
+    height: 9 m
+    face_width: 300 mm
+    column_weight: 8 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    second_moment: 60000000 mm^4
+    bolt_lever_arm: 350 mm
+    tension_bolts: 2
+    bolt_capacity: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.257959
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_tension:
+        value: 15.4776
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 12.2343
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 2.7
+        unit: kN
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tip_deflection:
+        value: 20.6454
+        unit: mm
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.3
+        unit: kN/m
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.00694
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9607-V2
+  title: Slender column with a force at the top
+  kind: cross_check
+  source: Statics written out again; the critical self weight comes from integrating the buckling equation of a
+    cantilever numerically (Runge-Kutta).
+  inputs:
+    system: anchor_bolts
+    height: 12 m
+    face_width: 200 mm
+    column_weight: 6 kN
+    wind_pressure: 0.4 kN/m^2
+    force_coefficient: 2
+    second_moment: 13000000 mm^4
+    bolt_lever_arm: 250 mm
+    tension_bolts: 2
+    tip_force: 0.5 kN
+    bolt_capacity: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.438644
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_tension:
+        value: 35.0915
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 18.2957
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 2.42
+        unit: kN
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tip_deflection:
+        value: 282.244
+        unit: mm
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.16
+        unit: kN/m
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.04428
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9607-V3
+  title: Column held by guys at 9 m
+  kind: hand_calculation
+  source: q = 0.5·2·0.4 = 0.4 kN/m; M₁ = 0.4·144/2 = 28.8 kN·m; 28.8/9 = 3.2 kN; S = 3.2·√2 = 4.525 kN; N = 15 +
+    3.2 = 18.2 kN; V = 4.8 − 3.2 = 1.6 kN.
+  inputs:
+    system: guys
+    height: 12 m
+    face_width: 400 mm
+    column_weight: 15 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    guy_height: 9 m
+    guy_angle: 45 deg
+    guy_capacity: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.226274
+        unit: '1'
+        rel_tol: 1.0e-05
+      guy_force:
+        value: 4.52548
+        unit: kN
+        rel_tol: 1.0e-05
+      guy_uplift:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-05
+      guy_horizontal:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_shear:
+        value: 1.6
+        unit: kN
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 18.2
+        unit: kN
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-9607-V4
+  title: Guys with pretension and a force at the top
+  kind: hand_calculation
+  source: M₁ = 28.8 + 2·12 = 52.8 kN·m; 52.8/9 = 5.8667 kN; S = 5.8667·√2 + 5 = 13.297 kN; V = 6.8 − 5.8667 = 0.9333
+    kN; N = 15 + (S + 5)/√2 = 27.938 kN.
+  inputs:
+    system: guys
+    height: 12 m
+    face_width: 400 mm
+    column_weight: 15 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    guy_height: 9 m
+    guy_angle: 45 deg
+    tip_force: 2 kN
+    guy_pretension: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      guy_force:
+        value: 13.2967
+        unit: kN
+        rel_tol: 1.0e-05
+      guy_uplift:
+        value: 9.4022
+        unit: kN
+        rel_tol: 1.0e-05
+      guy_horizontal:
+        value: 9.4022
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_shear:
+        value: 0.933333
+        unit: kN
+        rel_tol: 1.0e-05
+      base_compression:
+        value: 27.9377
+        unit: kN
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 0.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-9607-V5
+  title: 'No wind: no bolt tension'
+  kind: boundary
+  source: Without wind the weight alone keeps the bolts free of tension.
+  inputs:
+    system: anchor_bolts
+    height: 9 m
+    face_width: 300 mm
+    column_weight: 8 kN
+    wind_pressure: 0 kN/m^2
+    force_coefficient: 2
+    second_moment: 60000000 mm^4
+    bolt_lever_arm: 350 mm
+    tension_bolts: 2
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_compression:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tip_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      wind_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      amplification:
+        value: 1.00694
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9607-V6
+  title: Column that buckles under its own weight
+  kind: reject
+  source: W is above 7.837·E·I/H².
+  inputs:
+    system: anchor_bolts
+    height: 40 m
+    face_width: 100 mm
+    column_weight: 20 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    second_moment: 1000000 mm^4
+    bolt_lever_arm: 250 mm
+    tension_bolts: 2
+  expect_error: out_of_scope
+- id: G-9607-V7
+  title: Free-standing column without its section
+  kind: reject
+  source: The second moment is missing.
+  inputs:
+    system: anchor_bolts
+    height: 9 m
+    face_width: 300 mm
+    column_weight: 8 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    bolt_lever_arm: 350 mm
+    tension_bolts: 2
+  expect_error: missing_input
+- id: G-9607-V8
+  title: Guys above the column top
+  kind: reject
+  source: 14 m is above 12 m.
+  inputs:
+    system: guys
+    height: 12 m
+    face_width: 400 mm
+    column_weight: 15 kN
+    wind_pressure: 0.5 kN/m^2
+    force_coefficient: 2
+    guy_height: 14 m
+    guy_angle: 45 deg
+  expect_error: invalid_input

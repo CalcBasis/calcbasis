@@ -1,0 +1,257 @@
+calculation: mechanical/L-8305
+cases:
+- id: L-8305-V1
+  title: Four storeys with infill in zone IV
+  kind: hand_calculation
+  source: T = 0.09 x 14/4 = 0.315 s; Ah = 0.12 x 0.2 x 2.5 = 0.06; V = 0.06 x 3600
+  inputs:
+    zone: IV
+    soil: medium
+    response_reduction: 5.0
+    floors: &id001
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 3.5
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 7.0
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 10.5
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
+    base_dimension: &id002
+      value: 16.0
+      unit: m
+  expect:
+    warnings:
+    - edition
+    - floor_forces
+    results:
+      period:
+        value: 0.315
+        unit: s
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 216.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 87.8644068
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 87.8644068
+        unit: kN
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V2
+  title: Second floor of the same building
+  kind: hand_calculation
+  source: Q2 = V W h²/ΣWh²; shear of floors 2 to 4
+  inputs:
+    zone: IV
+    soil: medium
+    response_reduction: 5.0
+    floors: *id001
+    base_dimension: *id002
+    floor: 2
+  expect:
+    warnings:
+    - edition
+    results:
+      floor_force:
+        value: 36.6101695
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 206.847458
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8305-V3
+  title: Hospital with concrete frames on soft soil
+  kind: hand_calculation
+  source: T = 0.075 x 40^0.75 = 1.193 s; Sa/g = 1.67/T
+  inputs:
+    zone: V
+    soil: soft
+    response_reduction: 5.0
+    importance_factor: 1.5
+    frame: rc_moment_frame
+    floors:
+    - weight:
+        value: 20000.0
+        unit: kN
+      height:
+        value: 40.0
+        unit: m
+  expect:
+    warnings:
+    - edition
+    results:
+      period:
+        value: 1.19290609
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 1.39994255
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0755968978
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 1511.93796
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 1511.93796
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8305-V4
+  title: Steel frame on rock with 2 % damping
+  kind: hand_calculation
+  source: T = 0.085 x 30^0.75; Sa/g = 1.4/T with the damping factor 1.4 of Table 3
+  inputs:
+    zone: III
+    soil: rock_or_hard
+    response_reduction: 4.0
+    damping_factor: 1.4
+    frame: steel_moment_frame
+    floors:
+    - weight:
+        value: 5000.0
+        unit: kN
+      height:
+        value: 30.0
+        unit: m
+  expect:
+    warnings:
+    - edition
+    results:
+      period:
+        value: 1.08958187
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 1.28489657
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 128.489657
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8305-V5
+  title: Very stiff structure
+  kind: hand_calculation
+  source: 'T = 0.05 s: 0.05 x 0.2 x 1.75 = 0.0175 is raised to Z/2 = 0.05'
+  inputs:
+    zone: II
+    soil: rock_or_hard
+    response_reduction: 5.0
+    period:
+      value: 0.05
+      unit: s
+    floors:
+    - weight:
+        value: 100.0
+        unit: kN
+      height:
+        value: 3.0
+        unit: m
+  expect:
+    warnings:
+    - minimum_coefficient
+    - edition
+    results:
+      horizontal_coefficient:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8305-V6
+  title: Period at the end of the curve
+  kind: boundary
+  source: 'T = 4.0 s on medium soil: 1.36/4 = 0.34'
+  inputs:
+    zone: V
+    soil: medium
+    response_reduction: 3.0
+    period:
+      value: 4.0
+      unit: s
+    floors:
+    - weight:
+        value: 100.0
+        unit: kN
+      height:
+        value: 3.0
+        unit: m
+  expect:
+    warnings:
+    - edition
+    results:
+      spectral_coefficient:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 2.04
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8305-V7
+  title: Building without a plan dimension
+  kind: reject
+  source: 0.09 h/√d needs d
+  inputs:
+    zone: IV
+    soil: medium
+    response_reduction: 5.0
+    floors: *id001
+  expect_error: missing_input
+- id: L-8305-V8
+  title: Period above 4 s
+  kind: reject
+  source: The curve of 6.4.5 ends at 4 s
+  inputs:
+    zone: IV
+    soil: medium
+    response_reduction: 5.0
+    floors: *id001
+    base_dimension: *id002
+    period:
+      value: 4.1
+      unit: s
+  expect_error: out_of_scope

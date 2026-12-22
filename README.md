@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,997** in total: 1,870 open source, 127 closed source in the hosted service |
-| **Verification cases** | **12,551**: 898 from published literature, 5,646 hand calculations, 389 cross-checks, 2,405 boundary and 3,213 reject cases |
+| **Calculations** | **2,098** in total: 1,939 open source, 159 closed source in the hosted service |
+| **Verification cases** | **13,063**: 928 from published literature, 5,873 hand calculations, 451 cross-checks, 2,496 boundary and 3,315 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -176,19 +176,21 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 40 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 60 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Tank capacity, volume and mass](https://calcbasis.com/calculations/mechanical/tank-geometry/) | 3 |
-| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 9 |
+| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 12 |
 | [Tank bottoms](https://calcbasis.com/calculations/mechanical/tank-bottoms/) | 1 |
-| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 6 |
+| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 7 |
+| [Floating roofs](https://calcbasis.com/calculations/mechanical/tank-floating-roofs/) | 6 |
 | [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 6 |
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 11 |
+| [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
 
 Capacity, working volume, diameter and height, volume of cone and dome roofs and bottoms, mass of steel and liquid and
 the pressure on the ground, allowable stresses for product and water test, shell course thickness by the 1-foot method,
@@ -197,7 +199,10 @@ self-supporting cone, dome and umbrella roofs, top and intermediate wind girders
 bolts for eight load cases, and earthquakes: design accelerations, sloshing period, base shear and overturning moment,
 hoop stress, anchorage ratio, shell buckling, anchors, wave height and freeboard, sliding and pipe movements, small internal
 pressures with compression ring and frangible roof, vacuum and flood, hot tanks and the water test, to API 650 (11th
-edition with Addendum 3).
+edition with Addendum 3). Openings in the shell, rafters, shop-built tanks, and floating roofs: buoyancy with rain and
+flooded compartments, drains, legs and vents. For tanks in service: smallest shell, bottom and annular plates,
+corroded areas and pits, safe liquid level, corrosion rate and inspection intervals, brittle fracture, water test
+after repairs, hot taps and shape tolerances, to API 653 (3rd edition with Addendum 1).
 
 </details>
 
@@ -509,7 +514,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,870 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,939 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

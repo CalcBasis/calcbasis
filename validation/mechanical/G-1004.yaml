@@ -1,0 +1,280 @@
+calculation: mechanical/G-1004
+cases:
+- id: G-1004-V1
+  title: Deflection of an office floor beam
+  kind: hand_calculation
+  source: Characteristic 10 + 8 + 0.6·3 = 19.8; frequent 10 + 0.5·8 = 14; quasi-permanent 10 + 0.3·8 = 12.4.
+  inputs:
+    permanent_effect: '10'
+    imposed_effect: '8'
+    imposed_category: imposed_b_office
+    wind_effect: '3'
+  expect:
+    no_warnings: true
+    results:
+      characteristic_maximum:
+        value: 19.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 12.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      frequent_maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1004-V2
+  title: Five variable effects of both signs
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_nordic_or_above_1000_m
+    temperature_effect: '15'
+    temperature_effect_reverse: '-25'
+  expect:
+    no_warnings: true
+    results:
+      characteristic_maximum:
+        value: 207.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum:
+        value: -5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 134.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 82.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 122.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1004-V3
+  title: Roof with maintenance load
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '45'
+    imposed_category: imposed_h_roof
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    second_permanent_effect: '-20'
+  expect:
+    no_warnings: true
+    results:
+      characteristic_maximum:
+        value: 130.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum:
+        value: -10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 88.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 62.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_maximum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1004-V4
+  title: Storage floor, ψ_0 = 1
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_e_storage
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+  expect:
+    no_warnings: true
+    results:
+      characteristic_maximum:
+        value: 210.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 156.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 82.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 148.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_maximum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1004-V5
+  title: Permanent load alone
+  kind: boundary
+  source: All combinations are equal.
+  inputs:
+    permanent_effect: '100'
+  expect:
+    warnings:
+    - permanent_only
+    results:
+      characteristic_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_maximum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      characteristic_minimum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      frequent_maximum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      frequent_minimum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1004-V6
+  title: Snow without its site
+  kind: reject
+  source: The ψ factors are missing.
+  inputs:
+    permanent_effect: '100'
+    snow_effect: '60'
+  expect_error: missing_input

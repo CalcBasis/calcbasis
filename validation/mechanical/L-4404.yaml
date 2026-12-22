@@ -1,0 +1,235 @@
+calculation: mechanical/L-4404
+cases:
+- id: L-4404-V1
+  title: Tower with ladder platforms 5 m apart
+  kind: hand_calculation
+  source: 1.24 x 3.5/5 = 0.868 raised to 1; 0.6 x 1.5 x 0.6 x 2 x 10
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.2
+    vessel: tower
+    outside_diameter: &id004
+      value: 2.0
+      unit: m
+    total_height: &id002
+      value: 30.0
+      unit: m
+    section_height: &id003
+      value: 10.0
+      unit: m
+    gust_factor: 1.5
+    platform_factor: 1.24
+    platform_spacing:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      attachment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 10.8
+        unit: kN
+        rel_tol: 1.0e-06
+      wind_area:
+        value: 20.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      shape_coefficient:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4404-V2
+  title: Narrow insulated tower, platforms 4 m apart
+  kind: hand_calculation
+  source: 1.88 x 3.5/4 = 1.645; diameter 0.8 + 0.2 m
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: tower
+    outside_diameter:
+      value: 0.8
+      unit: m
+    total_height: *id002
+    section_height: *id003
+    insulation:
+      value: 100.0
+      unit: mm
+    platform_factor: 1.88
+    platform_spacing:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      attachment_factor:
+        value: 1.645
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_diameter:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 5.922
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4404-V3
+  title: Tower without platforms
+  kind: hand_calculation
+  source: Diameter 2.45 m; 0.6 x 0.6 x 24.5
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: tower
+    outside_diameter: *id004
+    total_height: *id002
+    section_height: *id003
+  expect:
+    no_warnings: true
+    results:
+      effective_diameter:
+        value: 2.45
+        unit: m
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 8.82
+        unit: kN
+        rel_tol: 1.0e-06
+      attachment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4404-V4
+  title: Regenerator of 9 m
+  kind: hand_calculation
+  source: 'H/D = 4.44: 0.5; inside 8.9 m: 1.2'
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: reactor
+    outside_diameter:
+      value: 9.0
+      unit: m
+    total_height:
+      value: 40.0
+      unit: m
+    section_height: *id003
+    inside_diameter:
+      value: 8.9
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shape_coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      attachment_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 32.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4404-V5
+  title: Small vertical vessel
+  kind: hand_calculation
+  source: 0.7 x 0.6 x (1.5 + 0.45) x 4
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: small
+    outside_diameter:
+      value: 1.5
+      unit: m
+    total_height:
+      value: 4.0
+      unit: m
+    section_height:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shape_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 3.276
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4404-V6
+  title: Reactor at height to diameter 7 and 5.0 m inside
+  kind: boundary
+  source: 'Both limits belong to the lower class: 0.5 and 1.3'
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: reactor
+    outside_diameter:
+      value: 6.0
+      unit: m
+    total_height:
+      value: 42.0
+      unit: m
+    section_height: *id003
+    inside_diameter:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shape_coefficient:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      attachment_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 23.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4404-V7
+  title: Reactor without inside diameter
+  kind: reject
+  source: The factor depends on it
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: reactor
+    outside_diameter: *id004
+    total_height: *id002
+    section_height: *id003
+  expect_error: missing_input
+- id: L-4404-V8
+  title: Close platforms on a tower
+  kind: hand_calculation
+  source: 1.24 stays, with a warning; 1.24 x 0.6 x 0.6 x 20
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    vessel: tower
+    outside_diameter: *id004
+    total_height: *id002
+    section_height: *id003
+    platform_factor: 1.24
+    platform_spacing:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - close_platforms
+    results:
+      wind_force:
+        value: 8.928
+        unit: kN
+        rel_tol: 1.0e-06

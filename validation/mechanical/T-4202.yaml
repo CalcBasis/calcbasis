@@ -1,0 +1,213 @@
+calculation: mechanical/T-4202
+cases:
+- id: T-4202-V1
+  title: 40 m tank, 250 mm of rain
+  kind: hand_calculation
+  source: 'Force and moment balance over the wetted area, integrated numerically in 720,000 strips. Rain governs:
+    (170 + 314.2) t.'
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 4.0
+      unit: m
+    compartments: 16
+    rim_height:
+      value: 800.0
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      normal_draft:
+        value: 197.183526
+        unit: mm
+        rel_tol: 1.0e-06
+      rain_draft:
+        value: 561.57783
+        unit: mm
+        rel_tol: 1.0e-06
+      flooded_draft:
+        value: 246.915079
+        unit: mm
+        rel_tol: 2.0e-05
+      flooded_mean_draft:
+        value: 206.562178
+        unit: mm
+        rel_tol: 2.0e-05
+      tilt:
+        value: 0.112080266
+        unit: deg
+        rel_tol: 2.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.1972287
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4202-V2
+  title: Emergency drains, large compartments
+  kind: hand_calculation
+  source: Force and moment balance over the wetted area, integrated numerically in 720,000 strips.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 8.0
+      unit: m
+    compartments: 8
+    rim_height:
+      value: 800.0
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 0.85
+    rain_depth:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - emergency_drains
+    results:
+      rain_draft:
+        value: 226.33507
+        unit: mm
+        rel_tol: 1.0e-06
+      flooded_draft:
+        value: 455.529553
+        unit: mm
+        rel_tol: 2.0e-05
+      tilt:
+        value: 0.559057532
+        unit: deg
+        rel_tol: 2.0e-05
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      freeboard:
+        value: 344.470447
+        unit: mm
+        rel_tol: 0.0001
+- id: T-4202-B1
+  title: Rim exactly at the liquid
+  kind: boundary
+  source: The rim height equals the draft with rain.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 4.0
+      unit: m
+    compartments: 16
+    rim_height:
+      value: 561.577829709
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4202-B2
+  title: Product of 0.7 and more
+  kind: boundary
+  source: G = 1 gives the same as 0.7.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 4.0
+      unit: m
+    compartments: 16
+    rim_height:
+      value: 800.0
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      liquid_density:
+        value: 700.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      normal_draft:
+        value: 197.183526
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4202-R1
+  title: Three compartments
+  kind: reject
+  source: At least 4.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 4.0
+      unit: m
+    compartments: 3
+    rim_height:
+      value: 800.0
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect_error: invalid_value
+- id: T-4202-R2
+  title: Ring too wide
+  kind: reject
+  source: 20 m ring on a roof of 39.6 m.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    ring_width:
+      value: 20.0
+      unit: m
+    compartments: 16
+    rim_height:
+      value: 800.0
+      unit: mm
+    roof_mass:
+      value: 170000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect_error: invalid_value

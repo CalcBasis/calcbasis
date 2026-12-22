@@ -1,0 +1,180 @@
+calculation: mechanical/T-7006
+cases:
+- id: T-7006-V1
+  title: 60 m tank with a 23 mm shell
+  kind: hand_calculation
+  source: 'σ = 2.34·196.9·44.9/0.9055 = 22,857 lbf/in²: row 2, column 1.'
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.85
+    shell_thickness:
+      value: 23.0
+      unit: mm
+    table_thickness:
+      value: 4.318
+      unit: mm
+    measured_thickness:
+      value: 8.0
+      unit: mm
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shell_stress:
+        value: 157.590642
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_column:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 5.318
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.475
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-7006-V2
+  title: Higher level, thin plate and edge
+  kind: hand_calculation
+  source: 'σ = 27,863 lbf/in²: column 3, 0.31 in.'
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    liquid_height:
+      value: 17.0
+      unit: m
+    specific_gravity: 0.85
+    shell_thickness:
+      value: 23.0
+      unit: mm
+    table_thickness:
+      value: 7.874
+      unit: mm
+    measured_thickness:
+      value: 7.0
+      unit: mm
+    projection:
+      value: 8.0
+      unit: mm
+    edge_thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - annular_too_thin
+    - projection_too_short
+    - edge_too_thin
+    results:
+      shell_stress:
+        value: 192.111637
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_row:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_column:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.485714
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-7006-B1
+  title: Shell of exactly 0.75 in
+  kind: boundary
+  source: Stays in row 1; projection of 3/8 in and edge of 0.1 in just pass.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.85
+    shell_thickness:
+      value: 19.05
+      unit: mm
+    table_thickness:
+      value: 4.318
+      unit: mm
+    measured_thickness:
+      value: 8.0
+      unit: mm
+    projection:
+      value: 9.525
+      unit: mm
+    edge_thickness:
+      value: 2.54
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_row:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      table_column:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7006-R1
+  title: Water
+  kind: reject
+  source: G = 1 belongs to the table of API 650.
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    liquid_height:
+      value: 14.0
+      unit: m
+    specific_gravity: 1.0
+    shell_thickness:
+      value: 23.0
+      unit: mm
+    table_thickness:
+      value: 4.318
+      unit: mm
+    measured_thickness:
+      value: 8.0
+      unit: mm
+  expect_error: out_of_scope
+- id: T-7006-R2
+  title: Stress above the table
+  kind: reject
+  source: 30 m of liquid.
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    liquid_height:
+      value: 30.0
+      unit: m
+    specific_gravity: 0.85
+    shell_thickness:
+      value: 23.0
+      unit: mm
+    table_thickness:
+      value: 4.318
+      unit: mm
+    measured_thickness:
+      value: 8.0
+      unit: mm
+  expect_error: out_of_scope
