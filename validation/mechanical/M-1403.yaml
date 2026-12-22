@@ -1,0 +1,276 @@
+calculation: mechanical/M-1403
+cases:
+- id: M-1403-P1
+  title: 'NASA example: ball on the inner race of a deep groove bearing'
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 14.2: ball 12.7 mm,
+    race 52.291 mm, groove radius 6.604 mm, 4513 N, E = 2e11 N/m². The report finds R_x = 5.11 mm, R_y = 165 mm
+    and a compression of 27.31 µm with its curve fits.'
+  inputs:
+    load:
+      value: 4513
+      unit: N
+    radius_1x:
+      value: 6.35
+      unit: mm
+    radius_1y:
+      value: 6.35
+      unit: mm
+    radius_2x:
+      value: 26.1455
+      unit: mm
+    radius_2y:
+      value: -6.604
+      unit: mm
+    modulus_1:
+      value: 200000
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 200000
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      relative_radius_small:
+        value: 5.11
+        unit: mm
+        rel_tol: 0.001
+      relative_radius_large:
+        value: 165.0
+        unit: mm
+        rel_tol: 0.001
+      approach:
+        value: 27.31
+        unit: um
+        rel_tol: 0.015
+- id: M-1403-X1
+  title: The same contact with elliptic integrals by numerical quadrature
+  kind: cross_check
+  source: 'a/b from the transcendental equation with both integrals by Gauss quadrature: κ = 9.2851258, a = 2.574281
+    mm, b = 0.277248 mm, p_0 = 3019.1357 MPa. The approach by integrating the pressure over the ellipse, δ = 2/(π·E'')·∫∫
+    p/r dA = 27.59186 µm.'
+  inputs:
+    load:
+      value: 4513
+      unit: N
+    radius_1x:
+      value: 6.35
+      unit: mm
+    radius_1y:
+      value: 6.35
+      unit: mm
+    radius_2x:
+      value: 26.1455
+      unit: mm
+    radius_2y:
+      value: -6.604
+      unit: mm
+    modulus_1:
+      value: 200000
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 200000
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 3019.13567
+        unit: MPa
+        rel_tol: 1.0e-06
+      semi_major_axis:
+        value: 2.57428095
+        unit: mm
+        rel_tol: 1.0e-06
+      semi_minor_axis:
+        value: 0.277247825
+        unit: mm
+        rel_tol: 1.0e-06
+      ellipse_ratio:
+        value: 9.28512583
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 27.5918617
+        unit: um
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 2012.75711
+        unit: MPa
+        rel_tol: 1.0e-06
+      contact_stiffness:
+        value: 245.344083
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: M-1403-P2
+  title: Ellipse ratio from the NASA table
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, table 11, numerically determined
+    values: a curvature ratio R_y/R_x = 10 gives an ellipticity parameter of 4.4994 (R_x = 10 mm, R_y = 100 mm).'
+  inputs:
+    load:
+      value: 100
+      unit: N
+    radius_1x:
+      value: 10
+      unit: mm
+    radius_1y:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ellipse_ratio:
+        value: 4.4994
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-1403-V1
+  title: 'Wheel on a rail: two cylinders crossed at a right angle'
+  kind: cross_check
+  source: 'Wheel 460 mm, rail head 300 mm, 100 kN: relative radii 300 and 460 mm. κ = 1.329394, a = 7.20773 mm,
+    b = 5.42182 mm, p_0 = 1221.7935 MPa, δ = 105.4624 µm (elliptic integrals by quadrature). The angle of 90° turns
+    the rail against the wheel.'
+  inputs:
+    load:
+      value: 100000.0
+      unit: N
+    radius_1x:
+      value: 460.0
+      unit: mm
+    radius_2x:
+      value: 300.0
+      unit: mm
+    axis_angle:
+      value: 90
+      unit: deg
+    allowable_pressure:
+      value: 1000
+      unit: MPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      max_pressure:
+        value: 1221.79346
+        unit: MPa
+        rel_tol: 1.0e-06
+      semi_major_axis:
+        value: 7.20773329
+        unit: mm
+        rel_tol: 1.0e-06
+      semi_minor_axis:
+        value: 5.42181736
+        unit: mm
+        rel_tol: 1.0e-06
+      approach:
+        value: 105.46244
+        unit: um
+        rel_tol: 1.0e-06
+      load_capacity:
+        value: 54828.5315
+        unit: N
+        rel_tol: 1.0e-06
+      relative_radius_small:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_large:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1403-X2
+  title: Cylinder on a barrel at 35°
+  kind: cross_check
+  source: The curvatures are added as 2 x 2 matrices, the second turned by 35°; the eigenvalues give relative radii
+    of 12.802444 and 56.423061 mm. κ = 2.663356, p_0 = 2013.4089 MPa.
+  inputs:
+    load:
+      value: 2000
+      unit: N
+    radius_1x:
+      value: 20
+      unit: mm
+    radius_2x:
+      value: 30
+      unit: mm
+    radius_2y:
+      value: 80
+      unit: mm
+    axis_angle:
+      value: 35
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      relative_radius_small:
+        value: 12.8024443
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_large:
+        value: 56.4230615
+        unit: mm
+        rel_tol: 1.0e-06
+      ellipse_ratio:
+        value: 2.66335581
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 2013.40886
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1403-B1
+  title: Equal cylinders crossed at 90° give a round contact
+  kind: boundary
+  source: 'Two cylinders of radius 5 mm at a right angle touch like a ball of 5 mm on a plane: a = b = 0.149077
+    mm, as in M-1401-V1.'
+  inputs:
+    load:
+      value: 100
+      unit: N
+    radius_1x:
+      value: 5
+      unit: mm
+    radius_2x:
+      value: 5
+      unit: mm
+    axis_angle:
+      value: 90
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      semi_major_axis:
+        value: 0.149077401
+        unit: mm
+        rel_tol: 1.0e-06
+      semi_minor_axis:
+        value: 0.149077401
+        unit: mm
+        rel_tol: 1.0e-06
+      ellipse_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach:
+        value: 4.44481428
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1403-R1
+  title: Parallel cylinders
+  kind: reject
+  source: 'The gap does not open along the cylinders: line contact.'
+  inputs:
+    load:
+      value: 100
+      unit: N
+    radius_1x:
+      value: 5
+      unit: mm
+    radius_2x:
+      value: 5
+      unit: mm
+  expect_error: out_of_scope

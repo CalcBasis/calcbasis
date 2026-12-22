@@ -294,3 +294,42 @@ def test_system_life_agrees_with_the_product_of_the_single_reliabilities():
         },
     )["results"]
     assert system["system_reliability"]["value"] == pytest.approx(product * 100, rel=1e-9)
+
+
+STEEL_PAIR = {"modulus_1": "206 GPa", "poisson_ratio_1": 0.3, "modulus_2": "210 GPa", "poisson_ratio_2": 0.28}
+
+
+def test_elliptical_contact_of_almost_equal_radii_is_the_circular_contact():
+    circle = _run("M-1401", load="800 N", radius_1="12 mm", radius_2="30 mm", **STEEL_PAIR)
+    ellipse = _run(
+        "M-1403",
+        load="800 N",
+        radius_1x="12 mm",
+        radius_1y="12.0001 mm",
+        radius_2x="30 mm",
+        radius_2y="30 mm",
+        **STEEL_PAIR,
+    )
+    assert ellipse["max_pressure"] == pytest.approx(circle["max_pressure"], rel=1e-4)
+    assert ellipse["semi_major_axis"] == pytest.approx(circle["contact_radius"], rel=1e-4)
+    assert ellipse["approach"] == pytest.approx(circle["approach"], rel=1e-4)
+
+
+def test_hertz_pressure_carries_the_load():
+    result = _run("M-1402", load="5 kN", contact_length="20 mm", radius_1="15 mm", radius_2="40 mm", **STEEL_PAIR)
+    carried = math.pi / 2 * result["max_pressure"] * result["half_width"] * 20
+    assert carried == pytest.approx(5000, rel=1e-9)
+
+
+@pytest.mark.parametrize("rule", ["goodman", "gerber", "soderberg"])
+def test_part_loaded_up_to_the_failure_line_has_a_safety_factor_of_one(rule):
+    strength = {"fatigue_limit": "220 MPa", "tensile_strength": "700 MPa", "yield_strength": "480 MPa"}
+    first = _run("M-1303", stress_amplitude="60 MPa", mean_stress="110 MPa", failure_line=rule, **strength)
+    second = _run(
+        "M-1303",
+        stress_amplitude=f"{first['amplitude_at_failure']} MPa",
+        mean_stress=f"{first['mean_at_failure']} MPa",
+        failure_line=rule,
+        **strength,
+    )
+    assert second["safety_factor_fatigue"] == pytest.approx(1.0, rel=1e-6)

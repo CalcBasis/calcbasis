@@ -1,0 +1,189 @@
+calculation: mechanical/M-1113
+cases:
+- id: M-1113-V1
+  title: 'Shaft surface: bending 80 MPa and torsion 30 MPa'
+  kind: hand_calculation
+  source: σ_1,3 = 40 ± √(40² + 30²) = 90 and −10 MPa. Tresca 100, von Mises √(80² + 3·30²) = 95.3939, largest strain
+    90 + 0.3·10 = 93 MPa. With R_e = 300 MPa the safety factors are 3 and 3.14485.
+  inputs:
+    stress_x:
+      value: 80
+      unit: MPa
+    shear_xy:
+      value: 30
+      unit: MPa
+    yield_strength:
+      value: 300
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      principal_stress_1:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_stress_2:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      principal_stress_3:
+        value: -10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tresca_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      von_mises_stress:
+        value: 95.3939201
+        unit: MPa
+        rel_tol: 1.0e-06
+      rankine_stress:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_strain_stress:
+        value: 93.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_tresca:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_von_mises:
+        value: 3.14485451
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1113-V2
+  title: Grey cast iron in torsion
+  kind: hand_calculation
+  source: 'Pure shear of 60 MPa: σ_1 = 60, σ_3 = −60 MPa. With R_m = 200 and R_c = 800 MPa the Mohr stress is 60
+    + 60/4 = 75 MPa, safety 2.66667; the largest normal stress alone would give 3.33333.'
+  inputs:
+    shear_xy:
+      value: 60
+      unit: MPa
+    tensile_strength:
+      value: 200
+      unit: MPa
+    compressive_strength:
+      value: 800
+      unit: MPa
+    poisson_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      mohr_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_mohr:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_rankine:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_strain_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1113-X1
+  title: General stress state against a matrix solution
+  kind: cross_check
+  source: 'Eigenvalues of the 3 x 3 stress matrix: 56.766838, 21.396563 and -48.163401 MPa. Von Mises from the deviator,
+    √(3/2·s:s) = 92.466210 MPa.'
+  inputs:
+    stress_x:
+      value: 50
+      unit: MPa
+    stress_y:
+      value: -30
+      unit: MPa
+    stress_z:
+      value: 10
+      unit: MPa
+    shear_xy:
+      value: 20
+      unit: MPa
+    shear_yz:
+      value: 25
+      unit: MPa
+    shear_zx:
+      value: -15
+      unit: MPa
+    yield_strength:
+      value: 90
+      unit: MPa
+  expect:
+    warnings:
+    - yielding
+    results:
+      principal_stress_1:
+        value: 56.766838
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_stress_2:
+        value: 21.3965629
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_stress_3:
+        value: -48.163401
+        unit: MPa
+        rel_tol: 1.0e-06
+      von_mises_stress:
+        value: 92.46621
+        unit: MPa
+        rel_tol: 1.0e-06
+      tresca_stress:
+        value: 104.930239
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_strain_stress:
+        value: 64.7968895
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1113-B1
+  title: Compression only, at the compressive strength
+  kind: boundary
+  source: 'σ_z = −800 MPa in cast iron with R_c = 800 MPa: the Mohr stress equals the tensile strength of 200 MPa
+    and the safety factor is exactly 1.'
+  inputs:
+    stress_z:
+      value: -800
+      unit: MPa
+    tensile_strength:
+      value: 200
+      unit: MPa
+    compressive_strength:
+      value: 800
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      mohr_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_mohr:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rankine_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      von_mises_stress:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1113-R1
+  title: No stress at all
+  kind: reject
+  source: There is nothing to assess.
+  inputs:
+    yield_strength:
+      value: 300
+      unit: MPa
+  expect_error: invalid_value

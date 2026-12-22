@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,102** in total: 1,003 open source, 99 closed source in the hosted service |
-| **Verification cases** | **7,049**: 457 from published literature, 3,239 hand calculations, 166 cross-checks, 1,372 boundary and 1,815 reject cases |
+| **Calculations** | **1,113** in total: 1,014 open source, 99 closed source in the hosted service |
+| **Verification cases** | **7,108**: 467 from published literature, 3,259 hand calculations, 173 cross-checks, 1,383 boundary and 1,826 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,7 +220,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 31 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 42 open, more being added</summary>
 
 <br>
 
@@ -230,12 +230,14 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 3 |
 | [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 8 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 7 |
-| [Fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 2 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 6 |
+| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 7 |
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 7 |
 
 Clearance and interference of a fit, also at operating temperature, worst-case and statistical tolerance chains,
 press and shrink fits, shafts in torsion and bending, their deflection, fatigue strength and critical speeds, parallel
-keys, and the static and dynamic load, life, reliability and selection of rolling bearings. Gears, belts, chains, springs and couplings follow.
+keys, strength theories, mean stress and fatigue life, Hertz contact pressure, oil film thickness, and the static and
+dynamic load, life, reliability and selection of rolling bearings. Gears, belts, chains, springs and couplings follow.
 
 </details>
 
@@ -393,7 +395,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,003 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,014 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

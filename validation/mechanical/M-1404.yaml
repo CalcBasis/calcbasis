@@ -1,0 +1,191 @@
+calculation: mechanical/M-1404
+cases:
+- id: M-1404-X1
+  title: Line contact against a superposition of line loads
+  kind: cross_check
+  source: 'The strip pressure is cut into 1000 line loads (Flamant solution). At z = 0.8·b: σ_x = -0.1803809, σ_z
+    = -0.7808688 times p_0, σ_y = 0.3·(σ_x + σ_z). A search along the axis finds the largest shear stress 0.300283·p_0
+    at 0.7860·b and the largest von Mises stress 0.557516·p_0 at 0.7045·b; a search beside the axis finds the largest
+    shear parallel to the surface, 0.25000·p_0 at x = 0.865·b, z = 0.500·b.'
+  inputs:
+    contact_shape: line
+    max_pressure:
+      value: 1300.0
+      unit: MPa
+    half_width:
+      value: 0.15
+      unit: mm
+    depth:
+      value: 0.12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      max_shear_stress:
+        value: 390.368032
+        unit: MPa
+        rel_tol: 1.0e-05
+      max_shear_depth:
+        value: 0.1179
+        unit: mm
+        rel_tol: 0.001
+      max_equivalent_stress:
+        value: 724.771061
+        unit: MPa
+        rel_tol: 1.0e-05
+      max_equivalent_depth:
+        value: 0.105675
+        unit: mm
+        rel_tol: 0.001
+      orthogonal_shear_stress:
+        value: 324.998975
+        unit: MPa
+        rel_tol: 0.0001
+      orthogonal_shear_depth:
+        value: 0.075
+        unit: mm
+        rel_tol: 0.01
+      stress_across:
+        value: -234.495151
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_along:
+        value: -374.887381
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_down:
+        value: -1015.12945
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_at_depth:
+        value: 390.317151
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_at_depth:
+        value: 720.766883
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1404-X2
+  title: Circular contact against a superposition of point loads
+  kind: cross_check
+  source: 'The pressure is cut into rings of point loads (Boussinesq solution). At z = 1.5·a: σ_r = 0.0004512, σ_z
+    = -0.3076923 times p_0. The largest shear stress is 0.310020·p_0 at 0.4808·a, and the von Mises stress on the
+    axis is twice that.'
+  inputs:
+    contact_shape: circle
+    max_pressure:
+      value: 2000
+      unit: MPa
+    half_width:
+      value: 0.2
+      unit: mm
+    depth:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      max_shear_stress:
+        value: 620.040989
+        unit: MPa
+        rel_tol: 1.0e-05
+      max_shear_depth:
+        value: 0.09615
+        unit: mm
+        rel_tol: 0.001
+      max_equivalent_stress:
+        value: 1240.08198
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_across:
+        value: 0.902461522
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_along:
+        value: 0.902461522
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_down:
+        value: -615.384615
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1404-X3
+  title: Case depth of a hardened gear tooth
+  kind: cross_check
+  source: p_0 = 1500 MPa, b = 0.4 mm, core 400 MPa with S = 1.2. With the line load superposition the von Mises
+    stress falls to 333.3 MPa at z = 3.810944·b.
+  inputs:
+    contact_shape: line
+    max_pressure:
+      value: 1500
+      unit: MPa
+    half_width:
+      value: 0.4
+      unit: mm
+    core_yield_strength:
+      value: 400
+      unit: MPa
+    safety_factor: 1.2
+  expect:
+    warnings:
+    - core_yields
+    results:
+      hardened_depth:
+        value: 1.52437753
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_safety:
+        value: 0.47831196
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-1404-B1
+  title: At the surface
+  kind: boundary
+  source: At z = 0 a line contact has σ_x = σ_z = −p_0 and σ_y = −2·ν·p_0. The core is strong enough everywhere,
+    so no hardened depth is needed.
+  inputs:
+    contact_shape: line
+    max_pressure:
+      value: 1000
+      unit: MPa
+    half_width:
+      value: 0.1
+      unit: mm
+    depth:
+      value: 0
+      unit: mm
+    core_yield_strength:
+      value: 600
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_across:
+        value: -1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_down:
+        value: -1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_along:
+        value: -600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hardened_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-1404-R1
+  title: Half width of zero
+  kind: reject
+  source: Without a contact width there is no depth scale.
+  inputs:
+    contact_shape: line
+    max_pressure:
+      value: 1000
+      unit: MPa
+    half_width:
+      value: 0
+      unit: mm
+  expect_error: out_of_scope

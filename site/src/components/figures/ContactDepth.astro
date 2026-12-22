@@ -1,0 +1,36 @@
+---
+/** Body below a line contact and the shear stress over the depth. Slots: p (largest pressure), b (half width), tau (largest shear stress), z (its depth), core (depth that has to be hardened). The curve is the shear stress on the axis of a line contact. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y = (z: number) => 78 + 52 * z;
+const curve = Array.from({ length: 61 }, (_, i) => {
+  const z = i * 0.05, r = Math.hypot(1, z);
+  const v = [-((r - z) ** 2) / r, -1 / r];
+  v.push(0.3 * (v[0] + v[1]));
+  const tau = (Math.max(...v) - Math.min(...v)) / 2;
+  return `${(262 + tau * 380).toFixed(1)} ${y(z).toFixed(1)}`;
+});
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Pressure on the surface of a body and the shear stress below it, which is largest at a depth of about three quarters of the half width of the contact.">
+  <Defs />
+  <rect x="24" y="78" width="188" height="160" fill="url(#hatch)" stroke="none" />
+  {l.core && <rect x="24" y="78" width="188" height="104" fill="#1f6f8b" fill-opacity="0.18" />}
+  <line x1="24" y1="78" x2="212" y2="78" stroke="#14232b" stroke-width="2" />
+  <path d="M74 76 A52 50 0 0 1 178 76 z" fill="#b93a0a" fill-opacity="0.12" stroke="#b93a0a" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5"><line x1="126" y1="28" x2="126" y2="73" marker-end="url(#af)" /><line x1="100" y1="35" x2="100" y2="73" marker-end="url(#af)" /><line x1="152" y1="35" x2="152" y2="73" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="126" y1="78" x2="126" y2="238" stroke-dasharray="12 4 2 4" />
+    <line x1="126" y1="92" x2="178" y2="92" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="178" y1="78" x2="178" y2="98" />
+    <line x1="262" y1="78" x2="424" y2="78" marker-end="url(#ah)" /><line x1="262" y1="78" x2="262" y2="244" marker-end="url(#ah)" />
+    <line x1="126" y1="118.9" x2="376" y2="118.9" stroke-dasharray="3 3" />
+    <line x1="244" y1="78" x2="244" y2="118.9" marker-start="url(#ah)" marker-end="url(#ah)" />
+    {l.core && <line x1="44" y1="78" x2="44" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <path d={`M${curve.join(' L')}`} fill="none" stroke="#14232b" stroke-width="2.5" />
+  <circle cx="376" cy="118.9" r="4" fill="#b93a0a" />
+  <g class="sym load"><Sym s={l.p} x={126} y={20} anchor="middle" /><Sym s={l.tau} x={386} y={124} /></g>
+  <g class="sym"><Sym s={l.b} x={152} y={110} anchor="middle" /><Sym s={l.z} x={238} y={108} anchor="end" /><Sym s={l.core} x={50} y={150} /></g>
+  <g class="note"><text x="272" y="246">depth</text><text x="338" y="68">shear stress</text></g>
+</svg>
