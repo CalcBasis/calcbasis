@@ -1,0 +1,25 @@
+---
+/** Slender compression spring that bends out sideways. Slots: D, L0 (free length), sK (buckling deflection), LK (length then). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil, straight } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const a = 138, b = 286, R = 17, floor = 232, high = 30, low = 84, bow = 22, y1 = floor - 10, y2 = low + 16, h = y1 - y2;
+const free = coil(13, R, straight(a, floor - 10, a, high + 16));
+const bent = coil(13, R, (u) => ({ x: b + (bow * (1 - Math.cos(2 * Math.PI * u))) / 2, y: y1 - h * u, angle: Math.atan2(-h, bow * Math.PI * Math.sin(2 * Math.PI * u)) }));
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="A slender compression spring standing straight, and the same spring bent out sideways under load.">
+  <Defs />
+  <rect x="84" y={floor} width="290" height="9" fill="url(#hatch)" /><line x1="84" y1={floor} x2="374" y2={floor} stroke="#14232b" stroke-width="1.5" />
+  <Coil {...free} wire={7} /><Coil {...bent} wire={7} />
+  <g fill="#fff" stroke="#14232b" stroke-width="1.5"><rect x={a - 32} y={high} width="64" height="9" /><rect x={b - 32} y={low} width="64" height="9" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={b} y1={low - 4} x2={b} y2={floor} stroke-dasharray="12 4 2 4" />
+    <line x1={a - 36} y1={high} x2="60" y2={high} /><line x1="80" y1={floor} x2="60" y2={floor} /><line x1="66" y1={high} x2="66" y2={floor} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={a + 36} y1={high} x2="220" y2={high} /><line x1={b - 36} y1={low} x2="206" y2={low} /><line x1="214" y1={high} x2="214" y2={low} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={b + 36} y1={low} x2="394" y2={low} /><line x1="378" y1={floor} x2="394" y2={floor} /><line x1="388" y1={low} x2="388" y2={floor} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={a - R} y1={floor - 10} x2={a - R} y2="260" /><line x1={a + R} y1={floor - 18} x2={a + R} y2="260" /><line x1={a - R} y1="254" x2={a + R} y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <line x1={b} y1="26" x2={b} y2={low - 2} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.L0} x="59" y="136" anchor="end" /><Sym s={l.sK} x="220" y={(high + low) / 2 + 4} /><Sym s={l.LK} x="394" y="162" /><Sym s={l.D} x={a} y="271" anchor="middle" /></g>
+</svg>

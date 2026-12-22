@@ -1,0 +1,31 @@
+---
+/** Torsion spring seen along its axis. Slots: phi, M, l1, l2 (arms), d, D, Dd (pin), Dn (diameter when wound up). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 186, cy = 142, R = 62, t = 13, arm = 128, turn = (48 * Math.PI) / 180, pin = Boolean(l.Dd);
+const wound = pin ? 52 : 0;
+// lower arm to the right from the bottom of the coil; upper arm tangential, before and after the turn
+const at = (a: number, len: number) => { const px = cx + R * Math.cos(a), py = cy + R * Math.sin(a), ux = Math.sin(a), uy = -Math.cos(a); return [px, py, px + ux * len, py + uy * len]; };
+const a0 = (-28 * Math.PI) / 180, before = at(a0, 104), after = at(a0 - turn, 104);
+const p = (q: number[]) => `M${q[0].toFixed(1)} ${q[1].toFixed(1)} L${q[2].toFixed(1)} ${q[3].toFixed(1)}`;
+const rr = 118, g1 = Math.atan2(before[3] - cy, before[2] - cx), g2 = Math.atan2(after[3] - cy, after[2] - cx), pt = (a: number, r = rr) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Torsion spring seen along its axis: one arm is held, the other one turns and winds the coils up.">
+  <Defs />
+  <g fill="none" stroke-linecap="round"><path d={p(before)} stroke="#9aa7ac" stroke-width={t} /><path d={p(before)} stroke="#ffffff" stroke-width={t - 2} /></g>
+  <g fill="none" stroke-linecap="round">
+    <path d={p(after)} stroke="#14232b" stroke-width={t} /><path d={p(after)} stroke="#eef2f3" stroke-width={t - 3} />
+    <path d={`M${cx} ${cy + R} H${cx + arm}`} stroke="#14232b" stroke-width={t} /><path d={`M${cx} ${cy + R} H${cx + arm}`} stroke="#eef2f3" stroke-width={t - 3} />
+    <circle cx={cx} cy={cy} r={R} stroke="#14232b" stroke-width={t} /><circle cx={cx} cy={cy} r={R} stroke="#eef2f3" stroke-width={t - 3} /></g>
+  {pin && <g><circle cx={cx} cy={cy} r="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r={wound} fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" /></g>}
+  <rect x={cx + arm - 20} y={cy + R + t / 2} width="34" height="9" fill="url(#hatch)" /><line x1={cx + arm - 20} y1={cy + R + t / 2} x2={cx + arm + 14} y2={cy + R + t / 2} stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1">    <path d={`M${pt(g1)} A${rr} ${rr} 0 0 0 ${pt(g2)}`} marker-end="url(#ah)" />
+    {l.D && <g><line x1={cx - R} y1={cy} x2={cx - R} y2="252" /><line x1={cx + R} y1={cy} x2={cx + R} y2="252" /><line x1={cx - R} y1="246" x2={cx + R} y2="246" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d && <path d={`M${cx - R - t / 2 + 1} ${cy - 18} L${cx - R - 40} ${cy - 34}`} marker-start="url(#ah)" />}
+    {pin && <g><line x1={cx - 34} y1={cy} x2={cx + 34} y2={cy} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${cx - wound * 0.72} ${cy + wound * 0.69} L48 ${cy + 74}`} marker-start="url(#ah)" /></g>}</g>
+  {l.M && <path d={`M${pt(-1.0, 30)} A30 30 0 1 0 ${pt(1.2, 30)}`} fill="none" stroke="#b93a0a" stroke-width="2.4" marker-end="url(#af)" />}
+  <g class="sym halo"><Sym s={l.phi} x={cx + (rr + 10) * Math.cos((g1 + g2) / 2)} y={cy + (rr + 10) * Math.sin((g1 + g2) / 2) + 4} /><Sym s={l.D} x={cx} y="263" anchor="middle" /><Sym s={l.d} x={cx - R - 44} y={cy - 34} anchor="end" /><Sym s={l.l1} x={(after[0] + after[2]) / 2 - 30} y={(after[1] + after[3]) / 2 + 20} anchor="end" /><Sym s={l.l2} x={cx + arm / 2 + 18} y={cy + R - 12} anchor="middle" /><Sym s={l.Dd} x={cx} y={cy - 5} anchor="middle" /><Sym s={l.Dn} x="44" y={cy + 78} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.M} x={cx} y={cy + 6} anchor="middle" /></g>
+</svg>

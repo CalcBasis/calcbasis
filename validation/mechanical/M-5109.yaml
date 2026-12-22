@@ -1,0 +1,95 @@
+calculation: mechanical/M-5109
+cases:
+- id: M-5109-V1
+  title: Blow with 5 m/s
+  kind: hand_calculation
+  source: √(2·7850·81.5·10⁹) = 3.57708e+07 Pa·s/m, so 1 m/s gives 35.770798 MPa and 5 m/s 178.853991 MPa.
+  inputs:
+    impact_speed:
+      value: 5
+      unit: m/s
+    initial_stress:
+      value: 200
+      unit: MPa
+    allowable_stress:
+      value: 700
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_increase:
+        value: 178.853991
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 378.853991
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_per_speed:
+        value: 35.7707981
+        unit: MPa/(m/s)
+        rel_tol: 1.0e-06
+      highest_speed:
+        value: 13.9778821
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.1219987
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5109-X1
+  title: Energy in the wave
+  kind: cross_check
+  source: 'In the wave the kinetic energy ρ·v²/2 equals the strain energy τ²/(4·G) of a round wire: τ = 248.080632
+    MPa for 7 m/s and G = 80000 MPa.'
+  inputs:
+    impact_speed:
+      value: 7
+      unit: m/s
+    shear_modulus:
+      value: 80000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_increase:
+        value: 248.080632
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5109-B1
+  title: Exactly the highest speed
+  kind: boundary
+  source: v_max gives exactly the allowable stress.
+  inputs:
+    impact_speed:
+      value: 16.7734585499
+      unit: m/s
+    allowable_stress:
+      value: 600
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      total_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5109-R1
+  title: No reserve left
+  kind: reject
+  source: The stress before the blow already equals the allowable one.
+  inputs:
+    impact_speed:
+      value: 1
+      unit: m/s
+    initial_stress:
+      value: 600
+      unit: MPa
+    allowable_stress:
+      value: 600
+      unit: MPa
+  expect_error: invalid_value

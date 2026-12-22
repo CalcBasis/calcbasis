@@ -1,0 +1,131 @@
+calculation: mechanical/M-5107
+cases:
+- id: M-5107-P1
+  title: Formula of the standard with its rounded factor
+  kind: published
+  source: 'IS 7906 (Part 1):1997, clause 8.14: f_e = 3560·d/(n·D²)·√(G/ρ) = 201.522 Hz (ρ in kg/dm³) with d = 4
+    mm, D = 30 mm, n = 8. The exact factor is 3558.8.'
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 201.521538
+        unit: Hz
+        rel_tol: 0.001
+- id: M-5107-X1
+  title: Chain of masses, both ends held
+  kind: cross_check
+  source: 'The coils as a chain of 100 and 200 masses, extrapolated: 186.53170 Hz and 373.0634 Hz.'
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    shear_modulus:
+      value: 79500
+      unit: MPa
+    excitation_frequency:
+      value: 20
+      unit: Hz
+  expect:
+    results:
+      natural_frequency:
+        value: 186.531697
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 373.063393
+        unit: Hz
+        rel_tol: 1.0e-05
+      spring_mass:
+        value: 0.116214592
+        unit: kg
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 9.32658484
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5107-X2
+  title: Chain of masses, one end free
+  kind: cross_check
+  source: 'The coils as a chain of 100 and 200 masses, extrapolated: 93.26585 Hz and 279.7975 Hz.'
+  inputs:
+    wire_diameter:
+      value: 5
+      unit: mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    active_coils: 6
+    shear_modulus:
+      value: 79500
+      unit: MPa
+    excitation_frequency:
+      value: 20
+      unit: Hz
+    ends: one_free
+  expect:
+    results:
+      natural_frequency:
+        value: 93.2658484
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 279.797545
+        unit: Hz
+        rel_tol: 1.0e-05
+      spring_mass:
+        value: 0.116214592
+        unit: kg
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 4.66329242
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5107-B1
+  title: Driven at twice its period
+  kind: boundary
+  source: 'The natural frequency is exactly twice the working frequency: resonance with the second harmonic.'
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+    excitation_frequency:
+      value: 100.727164601
+      unit: Hz
+  expect:
+    warnings:
+    - resonance
+    results:
+      frequency_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5107-R1
+  title: Impossible coil
+  kind: reject
+  source: The coil is smaller than the wire.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 3
+      unit: mm
+    active_coils: 8
+  expect_error: invalid_value

@@ -1,0 +1,195 @@
+calculation: mechanical/M-5203
+cases:
+- id: M-5203-P1
+  title: Extension spring of annex A-1
+  kind: published
+  source: 'IS 7907 (Part 1):2004, annex A-1: L_0 = 150 mm, loops of 0.8·27.75 mm, 250 N at 30 mm, 550 N at most.
+    The standard prints L_K = 105.6 mm, n = 24, τ = 265 and 583 MPa. Its F_0 = 128.8 N does not follow from its
+    own numbers (123.4 N) and is not used.'
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+    hook_length:
+      value: 22.2
+      unit: mm
+    force:
+      value: 250
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+    largest_force:
+      value: 550
+      unit: N
+    shear_modulus:
+      value: 81370
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      body_length:
+        value: 105.6
+        unit: mm
+        rel_tol: 0.001
+      coils:
+        value: 24.0
+        unit: '1'
+        rel_tol: 0.01
+      shear_stress:
+        value: 265.0
+        unit: MPa
+        rel_tol: 0.002
+      largest_stress:
+        value: 583.0
+        unit: MPa
+        rel_tol: 0.002
+      loaded_length:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5203-X1
+  title: The same spring with 24 coils
+  kind: cross_check
+  source: 'Rate from the strain energy: R = 4.2195766 N/mm, F_0 = 250 − 30·R = 123.412703 N, s_2 = 101.097181 mm.'
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+    active_coils: 24
+    force:
+      value: 250
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+    largest_force:
+      value: 550
+      unit: N
+    shear_modulus:
+      value: 81370
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 4.21957657
+        unit: N/mm
+        rel_tol: 1.0e-06
+      initial_tension:
+        value: 123.412703
+        unit: N
+        rel_tol: 1.0e-06
+      initial_stress:
+        value: 131.003581
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_of_hook:
+        value: 21.875
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 101.097181
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_length:
+        value: 251.097181
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5203-B1
+  title: No initial tension needed
+  kind: boundary
+  source: The force equals rate times deflection.
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+    active_coils: 24
+    force:
+      value: 126.587297209
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+    shear_modulus:
+      value: 81370
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      coils:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      body_length:
+        value: 106.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5203-R1
+  title: Too stiff
+  kind: reject
+  source: Ten coils need more than 250 N for 30 mm.
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+    active_coils: 10
+    force:
+      value: 250
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+  expect_error: out_of_scope
+- id: M-5203-R2
+  title: Hooks longer than the spring
+  kind: reject
+  source: Two hooks of 80 mm do not fit into 150 mm.
+  inputs:
+    wire_diameter:
+      value: 4.25
+      unit: mm
+    coil_diameter:
+      value: 32
+      unit: mm
+    free_length:
+      value: 150
+      unit: mm
+    hook_length:
+      value: 80
+      unit: mm
+    force:
+      value: 250
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+  expect_error: out_of_scope

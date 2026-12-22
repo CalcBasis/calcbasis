@@ -1,0 +1,202 @@
+calculation: mechanical/M-5102
+cases:
+- id: M-5102-P1
+  title: Cold coiled spring of annex A-1
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-1: 1850 N at 90 mm, D = 60 mm, 620 MPa. The standard prints d = 7.7 mm
+    (8 mm chosen) and n = 9.4.'
+  inputs:
+    force:
+      value: 1850
+      unit: N
+    deflection:
+      value: 90
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    allowable_stress:
+      value: 620
+      unit: MPa
+    wire_diameter:
+      value: 8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_wire_diameter:
+        value: 7.7
+        unit: mm
+        rel_tol: 0.01
+      required_coils:
+        value: 9.4
+        unit: '1'
+        rel_tol: 0.01
+      stress:
+        value: 552.068709
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5102-P2
+  title: Hot coiled spring of annex A-2, bar
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-2: 31800 N, D = 130 mm, 750 MPa. The standard prints d = 24.3 mm.'
+  inputs:
+    force:
+      value: 31800
+      unit: N
+    deflection:
+      value: 144
+      unit: mm
+    coil_diameter:
+      value: 130
+      unit: mm
+    allowable_stress:
+      value: 750
+      unit: MPa
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    results:
+      required_wire_diameter:
+        value: 24.3
+        unit: mm
+        rel_tol: 0.01
+- id: M-5102-P3
+  title: Hot coiled spring of annex A-2, coils
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-2: 26500 N at 120 mm with d = 25 mm. The standard prints n = 8.05; its
+    own numbers give 7.90.'
+  inputs:
+    force:
+      value: 26500
+      unit: N
+    deflection:
+      value: 120
+      unit: mm
+    coil_diameter:
+      value: 130
+      unit: mm
+    allowable_stress:
+      value: 750
+      unit: MPa
+    wire_diameter:
+      value: 25
+      unit: mm
+    shear_modulus:
+      value: 78500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      required_coils:
+        value: 8.05
+        unit: '1'
+        rel_tol: 0.02
+- id: M-5102-P4
+  title: Moving load of annex B-1
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex B-1: load range 350 N, D = 31 mm, stress range 350 MPa. The standard prints
+    d = 4.54 mm.'
+  inputs:
+    force:
+      value: 350
+      unit: N
+    deflection:
+      value: 14
+      unit: mm
+    coil_diameter:
+      value: 31
+      unit: mm
+    allowable_stress:
+      value: 350
+      unit: MPa
+    stress_basis: corrected
+  expect:
+    results:
+      required_wire_diameter:
+        value: 4.54
+        unit: mm
+        rel_tol: 0.012
+- id: M-5102-X1
+  title: Outside diameter given, found by halving
+  kind: cross_check
+  source: '8·F·(40 − d)·k/(π·d³) = 600 MPa solved by halving the interval: d = 5.24993255 mm.'
+  inputs:
+    force:
+      value: 800
+      unit: N
+    deflection:
+      value: 30
+      unit: mm
+    outside_diameter:
+      value: 40
+      unit: mm
+    allowable_stress:
+      value: 600
+      unit: MPa
+    stress_basis: corrected
+  expect:
+    results:
+      required_wire_diameter:
+        value: 5.24993255
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 34.7500674
+        unit: mm
+        rel_tol: 1.0e-06
+      required_coils:
+        value: 6.91587014
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5102-B1
+  title: Chosen wire exactly as thick as needed
+  kind: boundary
+  source: 'τ_zul = 8·F·D/(π·d³) for d = 5 mm: the needed wire is 5 mm.'
+  inputs:
+    force:
+      value: 300
+      unit: N
+    spring_rate:
+      value: 15
+      unit: N/mm
+    coil_diameter:
+      value: 40
+      unit: mm
+    allowable_stress:
+      value: 244.461992589
+      unit: MPa
+    wire_diameter:
+      value: 5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_wire_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5102-R1
+  title: No coil diameter
+  kind: reject
+  source: One of the three diameters is needed.
+  inputs:
+    force:
+      value: 300
+      unit: N
+    spring_rate:
+      value: 15
+      unit: N/mm
+    allowable_stress:
+      value: 600
+      unit: MPa
+  expect_error: missing_input

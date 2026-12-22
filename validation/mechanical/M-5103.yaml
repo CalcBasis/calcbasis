@@ -1,0 +1,160 @@
+calculation: mechanical/M-5103
+cases:
+- id: M-5103-P1
+  title: Cold coiled spring of annex A-1
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-1: n = 9.5, d_max = 8.06 mm, 90 mm deflection. The standard prints n_t
+    = 11.5, L_c = 92.7 mm, L_n = 106.7 mm and L_0 = 196.7 mm with a gap sum rounded to 14 mm.'
+  inputs:
+    wire_diameter:
+      value: 8
+      unit: mm
+    coil_diameter:
+      value: 60
+      unit: mm
+    active_coils: 9.5
+    deflection:
+      value: 90
+      unit: mm
+    largest_wire_diameter:
+      value: 8.06
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      coils_total:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_length:
+        value: 92.7
+        unit: mm
+        rel_tol: 0.002
+      gap_sum:
+        value: 14.0
+        unit: mm
+        rel_tol: 0.002
+      shortest_length:
+        value: 106.7
+        unit: mm
+        rel_tol: 0.002
+      length_free:
+        value: 196.7
+        unit: mm
+        rel_tol: 0.002
+- id: M-5103-P2
+  title: Hot coiled spring of annex A-2
+  kind: published
+  source: 'IS 7906 (Part 1):1997, annex A-2: n = 8, d_max = 25.35 mm. The standard prints n_t = 9.5 and L_c = 233.2
+    mm.'
+  inputs:
+    wire_diameter:
+      value: 25
+      unit: mm
+    coil_diameter:
+      value: 130
+      unit: mm
+    active_coils: 8
+    ends: hot_closed_ground_rolled
+    free_length:
+      value: 370
+      unit: mm
+    largest_wire_diameter:
+      value: 25.35
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      coils_total:
+        value: 9.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_length:
+        value: 233.2
+        unit: mm
+        rel_tol: 0.001
+- id: M-5103-V1
+  title: Unground ends, moving spring
+  kind: hand_calculation
+  source: L_c = (10 + 1.5)·4 = 46 mm, S_a = 1.5·8·(0.0015·900/4 + 0.4) = 8.85 mm, m = (100 − 10)/8 = 11.25 mm.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+    ends: cold_closed_unground
+    loading: dynamic
+    free_length:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      solid_length:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_sum:
+        value: 8.85
+        unit: mm
+        rel_tol: 1.0e-06
+      shortest_length:
+        value: 54.85
+        unit: mm
+        rel_tol: 1.0e-06
+      usable_deflection:
+        value: 45.15
+        unit: mm
+        rel_tol: 1.0e-06
+      solid_deflection:
+        value: 54.0
+        unit: mm
+        rel_tol: 1.0e-06
+      coil_pitch:
+        value: 11.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5103-B1
+  title: Hardly any stroke left
+  kind: boundary
+  source: Free length 0.001 mm above the shortest allowed length of 40 + 5.9 mm.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+    free_length:
+      value: 45.901
+      unit: mm
+  expect:
+    results:
+      usable_deflection:
+        value: 0.001
+        unit: mm
+        rel_tol: 1.0e-05
+      shortest_length:
+        value: 45.9
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5103-R1
+  title: Too short
+  kind: reject
+  source: 45 mm is less than the shortest allowed length of 45.9 mm.
+  inputs:
+    wire_diameter:
+      value: 4
+      unit: mm
+    coil_diameter:
+      value: 30
+      unit: mm
+    active_coils: 8
+    free_length:
+      value: 45
+      unit: mm
+  expect_error: out_of_scope

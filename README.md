@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,345** in total: 1,240 open source, 105 closed source in the hosted service |
-| **Verification cases** | **8,343**: 636 from published literature, 3,654 hand calculations, 218 cross-checks, 1,667 boundary and 2,168 reject cases |
+| **Calculations** | **1,337** in total: 1,232 open source, 105 closed source in the hosted service |
+| **Verification cases** | **8,303**: 653 from published literature, 3,608 hand calculations, 238 cross-checks, 1,656 boundary and 2,148 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,7 +220,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 82 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 99 open, more being added</summary>
 
 <br>
 
@@ -239,13 +239,15 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 6 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 9 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 5 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 17 |
 
 Clearance and interference of a fit, also at operating temperature, worst-case and statistical tolerance chains,
 press and shrink fits, shafts in torsion and bending, their deflection, fatigue strength and critical speeds, parallel
 keys, strength theories, mean stress and fatigue life, Hertz contact pressure, oil film thickness, the static and
 dynamic load, life, reliability and selection of rolling bearings, the geometry, profile shift, contact ratio, forces and
 measurement of spur and helical gears, planetary, bevel and worm gears with their ratios, forces and efficiency, and the
-geometry, tensions and shaft loads of belt and chain drives. Gear strength, springs and couplings follow.
+geometry, tensions and shaft loads of belt and chain drives, and compression, extension and torsion springs. Gear
+strength, disc springs and couplings follow.
 
 </details>
 
@@ -426,7 +428,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,240 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,232 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
