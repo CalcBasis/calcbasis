@@ -423,3 +423,76 @@ def test_vacuum_forms_are_consistent():
     got = _run("F-9501", vacuum="0.6 bar", ambient_pressure="0.9 bar")
     back = _run("F-9501", absolute_pressure=f"{got['absolute']} mbar", ambient_pressure="0.9 bar")
     assert back["vacuum_share"] == pytest.approx(2.0 / 3.0) == got["vacuum_share"]
+
+
+def test_poppets_open_alike_for_small_lifts():
+    seat = {"seat_diameter": "10 mm", "lift": "0.001 mm"}
+    cone = _run("F-4008", poppet_shape="cone", cone_angle="90 deg", **seat)["flow_area"]
+    ball = _run("F-4008", poppet_shape="ball", ball_diameter=f"{10 * math.sqrt(2)} mm", **seat)["flow_area"]
+    assert cone == pytest.approx(ball, rel=1e-3)
+
+
+def test_flow_force_ways_agree():
+    first = _run("F-4303", flow="60 L/min", pressure_difference="70 bar")
+    area = f"{first['area']} mm**2"
+    assert _run("F-4303", flow="60 L/min", opening_area=area)["pressure_drop"] == pytest.approx(70.0)
+    assert _run("F-4303", opening_area=area, pressure_difference="70 bar")["flow_force"] == pytest.approx(
+        first["flow_force"]
+    )
+
+
+def test_leakage_and_drift_are_inverse():
+    held = {"bore_diameter": "80 mm", "rod_diameter": "45 mm", "load_side": "rod_side", "holding_time": "30 min"}
+    drift = _run("F-3015", leakage="0.4 mL/min", **held)["drift"]
+    assert _run("F-3015", measured_drift=f"{drift} mm", **held)["leakage_flow"] == pytest.approx(0.4)
+
+
+def test_barrel_growth_moves_the_oil_springiness_of_a_thin_tube():
+    thin = _run("F-3105", bore_diameter="100 mm", wall_thickness="0.1 mm", pressure="10 bar")["bore_growth"]
+    assert thin == pytest.approx(1000 * 1.0 * 100**2 / (2 * 0.1 * 210000), rel=5e-3)
+
+
+def test_tank_filled_in_two_steps_takes_the_same_time():
+    valve = {
+        "process": "fill",
+        "tank_volume": "50 L",
+        "outside_pressure": "6 bar",
+        "sonic_conductance": "2 L/(s*bar)",
+        "critical_pressure_ratio": 0.3,
+    }
+    whole = _run("F-9210", start_pressure="0 bar", end_pressure="5 bar", **valve)["time"]
+    first = _run("F-9210", start_pressure="0 bar", end_pressure="2 bar", **valve)["time"]
+    second = _run("F-9210", start_pressure="2 bar", end_pressure="5 bar", **valve)["time"]
+    assert first + second == pytest.approx(whole)
+
+
+def test_choked_tank_flow_matches_the_valve_calculation():
+    valve = {"sonic_conductance": "2 L/(s*bar)", "critical_pressure_ratio": 0.3, "outside_pressure": "6 bar"}
+    got = _run("F-9210", process="fill", tank_volume="50 L", start_pressure="0 bar", end_pressure="0.5 bar", **valve)
+    flow = _run(
+        "F-9201",
+        sonic_conductance="2 L/(s*bar)",
+        critical_pressure_ratio=0.3,
+        inlet_pressure="6 bar",
+        outlet_pressure="0.5 bar",
+    )["flow_rate"]
+    assert got["free_air"] / got["time"] * 60.0 == pytest.approx(flow)
+
+
+def test_hydropneumatic_spring_rate_is_the_slope_of_the_force():
+    unit = {
+        "sprung_mass": "1500 kg",
+        "piston_diameter": "50 mm",
+        "precharge_pressure": "30 bar",
+        "gas_volume": "0.75 L",
+    }
+    got = _run("F-6113", bump_travel="0.01 mm", **unit)
+    slope = (got["bump_force"] * 1000.0 - 1500 * 9.80665) / 0.01
+    assert slope == pytest.approx(got["spring_rate"], rel=1e-3)
+
+
+def test_offline_filter_time_and_count_are_inverse():
+    tank = {"tank_volume": "300 L", "filter_flow": "40 L/min", "beta_ratio": 50, "start_count": "5000 1/mL"}
+    time = _run("F-1310", target_count="200 1/mL", ingression_rate="1e6 1/min", **tank)["cleaning_time"]
+    after = _run("F-1310", filter_time=f"{time} min", ingression_rate="1e6 1/min", **tank)["count_after_time"]
+    assert after == pytest.approx(200.0)

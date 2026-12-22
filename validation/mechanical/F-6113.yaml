@@ -1,0 +1,107 @@
+calculation: mechanical/F-6113
+cases:
+- id: F-6113-P1
+  title: Rod side suspension
+  kind: published
+  source: 'Bauer, Hydropneumatic Suspension Systems, excerpt: rod side of 500 mm² at 10 MPa, so 5 kN, accumulator of 300,000
+    mm³ at 5 MPa, n = 1.3. Printed: about 21 N/mm; n·F²/(p_0·V_0) gives 21.67. The book uses absolute pressures throughout,
+    so the atmosphere is set to almost zero here. '
+  inputs:
+    sprung_mass: 509.8581065 kg
+    piston_diameter: 25.23132522 mm
+    precharge_pressure: 5 MPa
+    gas_volume: 300000 mm**3
+    polytropic_exponent: 1.3
+    atmospheric_pressure: 0.000001 bar
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 21.6666667
+        unit: N/mm
+        rel_tol: 0.0001
+      static_pressure:
+        value: 10.0
+        unit: MPa
+        rel_tol: 0.0001
+- id: F-6113-V1
+  title: 1.5 t on a 50 mm plunger
+  kind: hand_calculation
+  source: Static 74.917287 bar, gas 0.3063318 L; the numerical derivative of the force gives 124.230301 N/mm and 1.4483992
+    Hz; 50 mm inwards 124.461917 bar.
+  inputs:
+    sprung_mass: 1500 kg
+    piston_diameter: 50 mm
+    precharge_pressure: 30 bar
+    gas_volume: 0.75 L
+    bump_travel: 50 mm
+    atmospheric_pressure: 1.01325 bar
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 124230.301
+        unit: N/m
+        rel_tol: 1.0e-05
+      natural_frequency:
+        value: 1.44839918
+        unit: Hz
+        rel_tol: 1.0e-05
+      static_pressure:
+        value: 7491728.75
+        unit: Pa
+        rel_tol: 1.0e-06
+      static_gas_volume:
+        value: 0.00030633179
+        unit: m**3
+        rel_tol: 1.0e-06
+      bump_pressure:
+        value: 12446191.7
+        unit: Pa
+        rel_tol: 1.0e-06
+      bump_force:
+        value: 24438.0403
+        unit: N
+        rel_tol: 1.0e-06
+      rebound_travel:
+        value: 0.225958364
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-6113-B1
+  title: No travel
+  kind: boundary
+  source: With hardly any travel the pressure stays at the static value.
+  inputs:
+    sprung_mass: 1500 kg
+    piston_diameter: 50 mm
+    precharge_pressure: 30 bar
+    gas_volume: 0.75 L
+    bump_travel: 0.000001 mm
+    atmospheric_pressure: 1.01325 bar
+  expect:
+    results:
+      bump_pressure:
+        value: 7491728.75
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-6113-R1
+  title: Too light for the precharge
+  kind: reject
+  source: 300 kg give 15 bar, below the precharge of 30 bar.
+  inputs:
+    sprung_mass: 300 kg
+    piston_diameter: 50 mm
+    precharge_pressure: 30 bar
+    gas_volume: 0.75 L
+  expect_error: out_of_scope
+- id: F-6113-R2
+  title: Too much travel
+  kind: reject
+  source: 300 mm would push 0.59 L into 0.3 L of gas.
+  inputs:
+    sprung_mass: 1500 kg
+    piston_diameter: 50 mm
+    precharge_pressure: 30 bar
+    gas_volume: 0.75 L
+    bump_travel: 300 mm
+  expect_error: out_of_scope

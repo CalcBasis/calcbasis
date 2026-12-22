@@ -1,0 +1,145 @@
+calculation: mechanical/F-4008
+cases:
+- id: F-4008-V1
+  title: 90° cone on a 10 mm seat, 1 mm lift
+  kind: hand_calculation
+  source: 'The shortest way to the cone is 1 x sin 45° = 0.7071068 mm and ends at a radius of 4.5 mm: side of the cut cone
+    π·(5 + 4.5)·0.7071068 = 21.1036940 mm². At 100 bar with C_d = 0.6: 115.190418 L/min.'
+  inputs:
+    poppet_shape: cone
+    seat_diameter: 10 mm
+    lift: 1 mm
+    cone_angle: 90 deg
+    pressure_difference: 100 bar
+    density: 870 kg/m**3
+    discharge_coefficient: 0.6
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 21.103694
+        unit: mm**2
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.268700577
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 5.18363364
+        unit: mm
+        rel_tol: 1.0e-06
+      flow:
+        value: 0.00191984029
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: F-4008-V2
+  title: 12 mm ball on a 10 mm seat, 1 mm lift
+  kind: hand_calculation
+  source: 'Centre 4.316625 mm above the edge plane, 6.605547 mm from the edge; gap 0.605547 mm, foot at a radius of 4.541638
+    mm: π·(5 + 4.541638)·0.605547 = 18.151836 mm².'
+  inputs:
+    poppet_shape: ball
+    seat_diameter: 10 mm
+    lift: 1 mm
+    ball_diameter: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 18.1518361
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: F-4008-V3
+  title: Flat disc
+  kind: hand_calculation
+  source: π x 10 x 1 = 31.4159 mm².
+  inputs:
+    poppet_shape: disc
+    seat_diameter: 10 mm
+    lift: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 31.4159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4008-B1
+  title: Closed
+  kind: boundary
+  source: Without lift there is no opening.
+  inputs:
+    poppet_shape: ball
+    seat_diameter: 10 mm
+    lift: 0 mm
+    ball_diameter: 12 mm
+  expect:
+    results:
+      flow_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      open_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-4008-B2
+  title: Fully open disc
+  kind: boundary
+  source: 'A lift of 5 mm is more than a quarter of the seat: the bore decides.'
+  inputs:
+    poppet_shape: disc
+    seat_diameter: 10 mm
+    lift: 5 mm
+  expect:
+    warnings:
+    - fully_open
+    results:
+      flow_area:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4008-B3
+  title: Cone lifted out of the seat
+  kind: boundary
+  source: A 60° cone lifted by 30 mm is far out of the seat; the bore decides.
+  inputs:
+    poppet_shape: cone
+    seat_diameter: 10 mm
+    lift: 30 mm
+    cone_angle: 60 deg
+  expect:
+    warnings:
+    - fully_open
+    results:
+      flow_area:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: F-4008-R1
+  title: Ball smaller than the seat
+  kind: reject
+  source: A 9 mm ball falls through a 10 mm seat.
+  inputs:
+    poppet_shape: ball
+    seat_diameter: 10 mm
+    lift: 1 mm
+    ball_diameter: 9 mm
+  expect_error: out_of_scope
+- id: F-4008-R2
+  title: Cone without an angle
+  kind: reject
+  source: The angle is needed.
+  inputs:
+    poppet_shape: cone
+    seat_diameter: 10 mm
+    lift: 1 mm
+  expect_error: missing_input

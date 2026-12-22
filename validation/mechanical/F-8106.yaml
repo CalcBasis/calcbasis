@@ -1,0 +1,125 @@
+calculation: mechanical/F-8106
+cases:
+- id: F-8106-P1
+  title: Two loads of 22 kN
+  kind: published
+  source: 'NPTEL 112106175, Module 3, Lecture 25, Example 1.7: loads of 22,000 N, pistons of 65 and 50 cm², rods of 15 cm².
+    Printed: 6.77 MPa.'
+  inputs:
+    load_1: 22 kN
+    load_2: 22 kN
+    bore_1: 90.97283683 mm
+    rod_1: 43.70193722 mm
+    bore_2: 79.78845608 mm
+    rod_2: 43.70193722 mm
+  expect:
+    no_warnings: true
+    results:
+      pump_pressure:
+        value: 6.77
+        unit: MPa
+        rel_tol: 0.001
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_pressure:
+        value: 4.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-8106-P2
+  title: With 300 kPa in the return line
+  kind: published
+  source: 'NPTEL 112106175, Module 3, Lecture 25, Example 1.7: loads of 22,000 N, pistons of 65 and 50 cm², rods of 15 cm².
+    Printed: 6.93 MPa.'
+  inputs:
+    load_1: 22 kN
+    load_2: 22 kN
+    bore_1: 90.97283683 mm
+    rod_1: 43.70193722 mm
+    bore_2: 79.78845608 mm
+    rod_2: 43.70193722 mm
+    return_pressure: 300 kPa
+  expect:
+    no_warnings: true
+    results:
+      pump_pressure:
+        value: 6.93
+        unit: MPa
+        rel_tol: 0.001
+- id: F-8106-V1
+  title: 80 mm and 63 mm cylinders
+  kind: hand_calculation
+  source: p_2 = 49.466347 bar, p_1 = 73.603621 bar; speeds 0.1326291 and 0.1461961 m/s; the second cylinder needs √(80²
+    - 45²) = 66.14378 mm for the same speed.
+  inputs:
+    load_1: 20 kN
+    load_2: 15 kN
+    bore_1: 80 mm
+    rod_1: 45 mm
+    bore_2: 63 mm
+    rod_2: 36 mm
+    return_pressure: 2 bar
+    flow: 40 L/min
+    stroke: 500 mm
+  expect:
+    warnings:
+    - not_synchronous
+    results:
+      pump_pressure:
+        value: 7360362.15
+        unit: Pa
+        rel_tol: 1.0e-06
+      middle_pressure:
+        value: 4946634.71
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_1:
+        value: 0.132629119
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_2:
+        value: 0.146196119
+        unit: m/s
+        rel_tol: 1.0e-06
+      position_error:
+        value: 51.1463845
+        unit: mm
+        rel_tol: 1.0e-06
+      matching_bore_2:
+        value: 66.1437828
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-8106-B1
+  title: No loads
+  kind: boundary
+  source: Without loads and back pressure no pressure is needed.
+  inputs:
+    load_1: 0 kN
+    load_2: 0 kN
+    bore_1: 90.97283683 mm
+    rod_1: 43.70193722 mm
+    bore_2: 79.78845608 mm
+    rod_2: 43.70193722 mm
+  expect:
+    results:
+      pump_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      middle_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-8106-R1
+  title: Rod thicker than the bore
+  kind: reject
+  source: The rod of the first cylinder does not fit.
+  inputs:
+    load_1: 22 kN
+    load_2: 22 kN
+    bore_1: 90.97283683 mm
+    rod_1: 100 mm
+    bore_2: 79.78845608 mm
+    rod_2: 43.70193722 mm
+  expect_error: out_of_scope
