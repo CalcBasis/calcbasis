@@ -16,7 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-22
 
-- **Engine** · Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute. Reason: Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were always right. The other spellings were refused or misread. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
+- **Engine** · Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute. Reason: Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected mechanical/P-339, P-340, P-345, V-9603 and V-9605 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were always right. The other spellings were refused or misread. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
 - `mechanical/F-1003` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
 - `mechanical/F-2001` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
 - `mechanical/F-2002` 1.0.0 · added · First release. ([#450](https://github.com/CalcBasis/calcbasis/pull/450))
@@ -48,10 +48,16 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-3005` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-4001` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-4003` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
+- `mechanical/L-4004` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-4005` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-4006` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
+- `mechanical/L-4108` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
+- `mechanical/L-4109` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 - `mechanical/L-4201` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-4203` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
+- `mechanical/L-4204` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
+- `mechanical/L-5202` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
+- `mechanical/L-5203` 1.0.0 · added · First release. ([#448](https://github.com/CalcBasis/calcbasis/pull/448))
 
 ## 2026-12-21
 

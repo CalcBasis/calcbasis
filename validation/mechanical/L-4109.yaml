@@ -1,0 +1,99 @@
+calculation: mechanical/L-4109
+cases:
+- id: L-4109-V1
+  title: Enclosed building, roof suction zone
+  kind: hand_calculation
+  source: Internal ±0.2; with external −1.8 the net coefficients are −1.8 + 0.2 = −1.6 and −1.8 − 0.2 = −2.0.
+  inputs:
+    building_type: enclosed
+    external_coefficient: -1.8
+  expect:
+    no_warnings: true
+    results:
+      internal_coefficient_max:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_coefficient_min:
+        value: -0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_coefficient_max:
+        value: -1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_coefficient_min:
+        value: -2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4109-V2
+  title: Dominant opening of 15 %
+  kind: hand_calculation
+  source: 'Opening ratio 0.15 is over 0.10 and up to 0.30: 0.6 x 1.0 = 0.6. With external −1.2 the net is −1.8.'
+  inputs:
+    building_type: dominant_opening
+    opening_ratio: 0.15
+    opening_coefficient: 1.0
+    external_coefficient: -1.2
+  expect:
+    results:
+      internal_coefficient_max:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_coefficient_min:
+        value: -1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4109-V3
+  title: Large dominant opening
+  kind: hand_calculation
+  source: 'Opening ratio 0.4 > 0.30: 0.8 x 0.8 = 0.64.'
+  inputs:
+    building_type: dominant_opening
+    opening_ratio: 0.4
+    opening_coefficient: 0.8
+  expect:
+    results:
+      internal_coefficient_max:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4109-B1
+  title: Opening ratio exactly 0.10
+  kind: boundary
+  source: '0.10 is in the band over 0.02 and up to 0.10: 0.4 x 1.0 = 0.4.'
+  inputs:
+    building_type: dominant_opening
+    opening_ratio: 0.1
+    opening_coefficient: 1.0
+  expect:
+    results:
+      internal_coefficient_max:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4109-B2
+  title: Opening too small to dominate
+  kind: boundary
+  source: '0.02 is not above 0.02: treated as enclosed, ±0.2.'
+  inputs:
+    building_type: dominant_opening
+    opening_ratio: 0.02
+    opening_coefficient: 1.0
+  expect:
+    warnings:
+    - opening_not_dominant
+    results:
+      internal_coefficient_max:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4109-R1
+  title: Dominant opening without its ratio
+  kind: reject
+  source: The ratio and the coefficient at the opening are needed.
+  inputs:
+    building_type: dominant_opening
+    opening_coefficient: 1.0
+  expect_error: missing_input

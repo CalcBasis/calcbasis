@@ -23,6 +23,12 @@ LOAD_GROUPS = {
         "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by "
         "terrain category, with the recommended values of the code as defaults.",
     },
+    "snow-gb": {
+        "name": "Snow loads to GB 50009",
+        "name_zh": "雪荷载（国标 GB 50009）",
+        "description": "Roof snow distribution coefficients and the characteristic roof snow load of the "
+        "Chinese load code from the basic snow pressure.",
+    },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
         "name_zh": "风荷载（国标 GB 50009）",
@@ -240,6 +246,24 @@ LOADS = {
             r"z \ge 5,\ 10,\ 15,\ 30\ \text{m}; \quad z \le 300,\ 350,\ 450,\ 550\ \text{m (A, B, C, D)}",
         ],
     },
+    "mechanical/L-4004": {
+        "group": "wind-gb",
+        "slug": "l-4004-gb-terrain-factor",
+        "featured_case": "L-4004-V2",
+        "guidance": (
+            "Use this for the terrain factor η that multiplies μ_z for a building on a hill, an escarpment, in "
+            "a valley, at a gorge entrance or offshore. For hills and escarpments give the windward slope, "
+            "the height of the hill, the height of the point above the local ground and, away from the "
+            "crest, the horizontal distance to it. Where the code gives a range the upper end is returned "
+            "with the lower; choose within it for the site. The factor goes on μ_z in mechanical/L-4005 and "
+            "mechanical/L-4006."
+        ),
+        "formulas_latex": [
+            r"\eta_B = \left[ 1 + \kappa \tan\alpha \left( 1 - \frac{z}{2.5 H} \right) \right]^2, \quad \kappa = 2.2\ \text{hill},\ 1.4\ \text{escarpment}",
+            r"\tan\alpha \le 0.3, \quad z \le 2.5 H",
+            r"\eta_A = \eta_C = 1, \ \text{linear between}",
+        ],
+    },
     "mechanical/L-4005": {
         "group": "wind-gb",
         "slug": "l-4005-gb-main-wind-load",
@@ -306,6 +330,90 @@ LOADS = {
             r"\beta_{gz} = 1 + 2 g I_{10} \left( \frac{z}{10} \right)^{-\alpha}, \quad g = 2.5",
             r"I_{10} = 0.12,\ 0.14,\ 0.23,\ 0.39; \quad \alpha = 0.12,\ 0.15,\ 0.22,\ 0.30 \quad \text{(A, B, C, D)}",
             r"\beta_{gz,min} = 1 + \frac{0.7}{\sqrt{\mu_z}}",
+        ],
+    },
+    "mechanical/L-4108": {
+        "group": "wind-gb",
+        "slug": "l-4108-gb-local-coefficient-area",
+        "featured_case": "L-4108-V1",
+        "guidance": (
+            "Use this to get the local shape coefficient μ_s1 for a cladding element or its support. Give "
+            "the zone value from Table 8.3.3 for walls and roofs, or choose a projecting part (−2.0) or "
+            "another building (1.25 μ_s). For purlins, girts and curtain wall frames, which are not loaded "
+            "directly, give the tributary area to apply the reduction of 8.3.4. Add the internal pressure "
+            "with mechanical/L-4109."
+        ),
+        "formulas_latex": [
+            r"\mu_{s1}(A) = \mu_{s1}(1) + [\mu_{s1}(25) - \mu_{s1}(1)] \frac{\log A}{1.4}",
+            r"\mu_{s1}(25) = 0.8\,\mu_{s1}(1)\ \text{wall}, \quad 0.6\,\mu_{s1}(1)\ \text{roof with}\ |\mu_{s1}| > 1",
+            r"A \le 1\ \text{m}^2: \text{no reduction}; \quad A \ge 25\ \text{m}^2: \mu_{s1}(25)",
+        ],
+    },
+    "mechanical/L-4109": {
+        "group": "wind-gb",
+        "slug": "l-4109-gb-internal-pressure",
+        "featured_case": "L-4109-V2",
+        "guidance": (
+            "Use this for the internal pressure to combine with the external local coefficient of cladding. "
+            "An enclosed building takes ±0.2. If one wall has a dominant opening that stays open in a storm, "
+            "give its opening ratio and the external μ_s1 at the opening. Give the external coefficient of "
+            "the surface to get the net coefficients for both signs of the internal pressure."
+        ),
+        "formulas_latex": [
+            r"\mu_{si} = \pm 0.2 \quad \text{(enclosed)}",
+            r"\mu_{si} = 0.4,\ 0.6,\ 0.8\,\mu_{s1} \quad (0.02 < \psi \le 0.10,\ \le 0.30,\ > 0.30)",
+            r"\mu_{s1,net} = \mu_{s1,e} - \mu_{si}",
+        ],
+    },
+    "mechanical/L-4204": {
+        "group": "wind-gb",
+        "slug": "l-4204-gb-fundamental-period",
+        "featured_case": "L-4204-V1",
+        "guidance": (
+            "Use this for a first estimate of the fundamental period of a chimney, tower or tall building, "
+            "for example to decide whether wind vibration matters or to get f_1 for mechanical/L-4201. "
+            "Choose the structure type and give the dimensions it asks for. Where the code gives a range "
+            "both ends are returned. For final design the period should come from a dynamic analysis."
+        ),
+        "formulas_latex": [
+            r"T_1 = (0.007 \sim 0.013)\, H",
+            r"T_1 = 0.23 + 0.22 \times 10^{-2} \frac{H^2}{d} \quad \text{(brick chimney)}",
+            r"T_1 = 0.41 + 0.10 \times 10^{-2} \frac{H^2}{d}, \quad 0.53 + 0.08 \times 10^{-2} \frac{H^2}{d} \quad \text{(concrete chimney)}",
+            r"T_1 = 0.35 + 0.85 \times 10^{-3} \frac{H^2}{D_0}, \ 0.25 + 0.99 \times 10^{-3} \frac{H^2}{D_0}, \ 0.56 + 0.40 \times 10^{-3} \frac{H^2}{D_0}",
+            r"T_1 = (0.10 \sim 0.15)\, n \ \text{(steel)}, \quad (0.05 \sim 0.10)\, n \ \text{(concrete)}",
+            r"T_1 = 0.25 + 0.53 \times 10^{-3} \frac{H^2}{\sqrt[3]{B}}, \quad 0.03 + 0.03 \frac{H}{\sqrt[3]{B}}",
+        ],
+    },
+    "mechanical/L-5202": {
+        "group": "snow-gb",
+        "slug": "l-5202-gb-roof-snow-load",
+        "featured_case": "L-5202-V2",
+        "guidance": (
+            "Use this for the characteristic snow load on a roof to Chinese codes. Give the basic snow "
+            "pressure of the site and either μ_r or the roof shape and slope. For light or long-span roofs "
+            "that are sensitive to snow give the 100-year snow pressure; for mountain sites without local "
+            "data choose mountain. The snow zone gives the quasi-permanent factor. City snow pressures are "
+            "not included."
+        ),
+        "formulas_latex": [
+            r"s_k = \mu_r\, s_0",
+            r"s_0 \to s_{100}\ \text{(snow-sensitive)}, \quad \times 1.2\ \text{(mountain, no data)}",
+        ],
+    },
+    "mechanical/L-5203": {
+        "group": "snow-gb",
+        "slug": "l-5203-gb-snow-distribution",
+        "featured_case": "L-5203-V3",
+        "guidance": (
+            "Use this for the roof snow distribution coefficient μ_r of single-pitch, duopitch and arch "
+            "roofs, uniform and non-uniform. Give the slope of a pitched roof, or the rise and span of an "
+            "arch. Steep roofs from 60° carry no snow where it can slide off. Multiply by the basic snow "
+            "pressure in mechanical/L-5202; other roof shapes are other items of Table 7.2.1."
+        ),
+        "formulas_latex": [
+            r"\mu_r = 1.0\ (\alpha \le 25^\circ) \ \ldots\ 0\ (\alpha \ge 60^\circ)",
+            r"\text{duopitch, non-uniform: } 0.75\,\mu_r,\ 1.25\,\mu_r",
+            r"\mu_r = \frac{l}{8 f},\ 0.4 \le \mu_r \le 1.0; \quad \mu_{r,m} = 0.2 + 10 \frac{f}{l} \le 2.0",
         ],
     },
 }

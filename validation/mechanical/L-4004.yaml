@@ -1,0 +1,160 @@
+calculation: mechanical/L-4004
+cases:
+- id: L-4004-V1
+  title: Crest of a hill
+  kind: hand_calculation
+  source: 'Hill, tanα = 0.25, H = 100 m, z = 30 m: η_B = [1 + 2.2 x 0.25 x (1 − 30/250)]² = 2.202256.'
+  inputs:
+    terrain_type: hill
+    upwind_slope: 0.25
+    hill_height:
+      value: 100
+      unit: m
+    height:
+      value: 30
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      terrain_factor:
+        value: 2.202256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-V2
+  title: Behind the crest of a steep escarpment
+  kind: hand_calculation
+  source: >-
+    Escarpment, tanα = 0.5 capped to 0.3, H = 40 m, z = 10 m: η_B = [1 + 1.4 x 0.3 x (1 − 10/100)]² = 1.898884.
+    d = H/tanα = 80 m, C at 4d = 320 m; at x = 100 m behind the crest η = 1.898884 + (1 − 1.898884) x 100/320 =
+    1.617983.
+  inputs:
+    terrain_type: escarpment
+    upwind_slope: 0.5
+    hill_height:
+      value: 40
+      unit: m
+    height:
+      value: 10
+      unit: m
+    distance_from_crest:
+      value: 100
+      unit: m
+  expect:
+    warnings:
+    - slope_capped
+    results:
+      terrain_factor:
+        value: 1.61798275
+        unit: '1'
+        rel_tol: 1.0e-06
+      crest_factor:
+        value: 1.898884
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-V3
+  title: Upwind slope of a hill, half way up
+  kind: hand_calculation
+  source: >-
+    tanα = 0.2, H = 50 m, z = 0: η_B = 1.44² = 2.0736; d = 250 m; at x = −125 m η = 2.0736 + (1 − 2.0736) x 0.5
+    = 1.5368.
+  inputs:
+    terrain_type: hill
+    upwind_slope: 0.2
+    hill_height:
+      value: 50
+      unit: m
+    height:
+      value: 0
+      unit: m
+    distance_from_crest:
+      value: -125
+      unit: m
+  expect:
+    results:
+      terrain_factor:
+        value: 1.5368
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-V4
+  title: Island 50 km offshore
+  kind: published
+  source: 'GB 50009 Table 8.2.3: η = 1.0 to 1.1 at 40 to 60 km from the coast; the result is the upper end 1.1.'
+  inputs:
+    terrain_type: offshore
+    distance_from_coast:
+      value: 50
+      unit: km
+  expect:
+    warnings:
+    - range_given
+    results:
+      terrain_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      terrain_factor_lower:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-V5
+  title: Gorge entrance
+  kind: published
+  source: >-
+    8.2.2 item 3: η = 1.20 to 1.50 for a gorge in line with the wind; upper end 1.50, lower 1.20 (also the GB 55001
+    minimum).
+  inputs:
+    terrain_type: gorge_entrance
+  expect:
+    warnings:
+    - range_given
+    results:
+      terrain_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      terrain_factor_lower:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-B1
+  title: Above 2.5H on a hill
+  kind: boundary
+  source: 'z = 300 m > 2.5H = 250 m: z is taken as 2.5H and η_B = 1.'
+  inputs:
+    terrain_type: hill
+    upwind_slope: 0.25
+    hill_height:
+      value: 100
+      unit: m
+    height:
+      value: 300
+      unit: m
+  expect:
+    warnings:
+    - height_capped
+    results:
+      terrain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4004-R1
+  title: Hill without its height
+  kind: reject
+  source: A hill needs H.
+  inputs:
+    terrain_type: hill
+    upwind_slope: 0.25
+    height:
+      value: 30
+      unit: m
+  expect_error: missing_input
+- id: L-4004-R2
+  title: Beyond 100 km offshore
+  kind: reject
+  source: Table 8.2.3 ends at 100 km.
+  inputs:
+    terrain_type: offshore
+    distance_from_coast:
+      value: 150
+      unit: km
+  expect_error: out_of_scope

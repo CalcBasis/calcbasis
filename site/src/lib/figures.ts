@@ -1143,6 +1143,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { z: 'z', q: 'β_gz' },
     caption: 'Gusts are stronger relative to the mean wind near the ground and over rough terrain. β_gz turns the mean wind pressure into the peak gust pressure that cladding has to carry.',
   },
+  'mechanical/L-4004': {
+    figure: 'wind-profile', title: 'Terrain correction at the height z',
+    labels: { z: 'z', q: 'η' },
+    caption: 'Wind speeds up as it climbs over a hill or escarpment, most near the crest and close to the ground. η scales the height factor of flat ground for that effect, and falls back to 1 at the foot of the slope.',
+  },
   'mechanical/V-9002': {
     figure: 'exchanger-temps', title: 'Stream temperatures along a counterflow exchanger',
     labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2', dT1: 'Δ T_1', dT2: 'Δ T_2' },
