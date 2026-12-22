@@ -3818,31 +3818,31 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 448},
     ],
     "mechanical/L-5102": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5104": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5105": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5106": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5107": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5108": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5109": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5110": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5113": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 485},
     ],
     "mechanical/L-5202": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 448},

@@ -46294,7 +46294,7 @@ Related: `mechanical/L-5104`, `mechanical/L-5202`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5104
 
@@ -46352,7 +46352,7 @@ Related: `mechanical/L-5102`, `mechanical/L-5105`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5105
 
@@ -46407,7 +46407,7 @@ Related: `mechanical/L-5104`, `mechanical/L-5102`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5106
 
@@ -46460,7 +46460,7 @@ Related: `mechanical/L-5104`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5107
 
@@ -46522,7 +46522,7 @@ Related: `mechanical/L-5108`, `mechanical/L-5102`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5108
 
@@ -46575,7 +46575,7 @@ Related: `mechanical/L-5107`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5109
 
@@ -46625,7 +46625,7 @@ Related: `mechanical/L-5102`, `mechanical/L-5113`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5110
 
@@ -46676,7 +46676,7 @@ Related: `mechanical/L-5104`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5113
 
@@ -46726,7 +46726,7 @@ Related: `mechanical/L-5109`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#0](https://github.com/CalcBasis/calcbasis/pull/0))
+- 2026-12-22 · 1.0.0 · added · First release. ([#485](https://github.com/CalcBasis/calcbasis/pull/485))
 
 ## mechanical/L-5202
 
