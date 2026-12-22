@@ -1,0 +1,108 @@
+calculation: mechanical/L-5106
+cases:
+- id: L-5106-V1
+  title: Vault h = 3 m, b = 20 m
+  kind: published
+  source: >-
+    (5.5): μ3 = 0.2 + 10 x 3/20 = 1.7; arc R = (100 + 9)/6 = 18.166667 m, edge slope 33.3985° < 60°, so ls = b =
+    20 m.
+  inputs:
+    rise:
+      value: 3
+      unit: m
+    span:
+      value: 20
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mu3:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu3_half:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      undrifted:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5106-V2
+  title: Semicircular roof h = 5 m, b = 10 m
+  kind: published
+  source: μ3 = 0.2 + 5 = 5.2 → capped at 2.0; R = 5 m, edge slope 90°, ls = 2 x 5 x sin60 = 8.660254 m.
+  inputs:
+    rise:
+      value: 5
+      unit: m
+    span:
+      value: 10
+      unit: m
+  expect:
+    warnings:
+    - capped
+    results:
+      mu3:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 8.66025404
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5106-V3
+  title: Shallow vault h = 1 m, b = 25 m
+  kind: published
+  source: μ3 = 0.2 + 0.4 = 0.6.
+  inputs:
+    rise:
+      value: 1
+      unit: m
+    span:
+      value: 25
+      unit: m
+  expect:
+    results:
+      mu3:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu3_half:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5106-B1
+  title: Exactly at the cap
+  kind: boundary
+  source: 'h/b = 0.18: μ3 = 2.0, no warning.'
+  inputs:
+    rise:
+      value: 3.6
+      unit: m
+    span:
+      value: 20
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mu3:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5106-R1
+  title: Zero rise
+  kind: reject
+  source: h must be positive.
+  inputs:
+    rise:
+      value: 0
+      unit: m
+    span:
+      value: 20
+      unit: m
+  expect_error: out_of_scope

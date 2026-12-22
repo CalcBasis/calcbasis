@@ -1,0 +1,128 @@
+calculation: mechanical/L-3212
+cases:
+- id: L-3212-V1
+  title: Banner held on all sides
+  kind: hand_calculation
+  source: 1.8 x 0.5 x 6 = 5.4 kN.
+  inputs:
+    flag: fixed
+    height:
+      value: 2
+      unit: m
+    length:
+      value: 3
+      unit: m
+    velocity_pressure:
+      value: 0.5
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      wind_force:
+        value: 5.4
+        unit: kN
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_area:
+        value: 6.0
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-3212-V2
+  title: Free flag 2 x 3 m
+  kind: hand_calculation
+  source: c_f = 0.02 + 0.7 x 0.2/(1.25 x 2) x 1.5^-1.25 = 0.02 + 0.056 x 0.602402.
+  inputs:
+    flag: free_rectangular
+    height:
+      value: 2
+      unit: m
+    length:
+      value: 3
+      unit: m
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    flag_mass: &id001
+      value: 0.2
+      unit: kg/m^2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.0537344748
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 0.322406849
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3212-V3
+  title: Tapered flag 2 x 4 m
+  kind: hand_calculation
+  source: 'A = 4, A/h² = 1: c_f = 0.02 + 0.056 = 0.076; F = 0.304 kN.'
+  inputs:
+    flag: free_tapered
+    height:
+      value: 2
+      unit: m
+    length:
+      value: 4
+      unit: m
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    flag_mass: *id001
+  expect:
+    results:
+      reference_area:
+        value: 4.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.076
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 0.304
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3212-B1
+  title: Square free flag
+  kind: boundary
+  source: 'A/h² = 1: 0.02 + 0.056 = 0.076.'
+  inputs:
+    flag: free_rectangular
+    height:
+      value: 2
+      unit: m
+    length:
+      value: 2
+      unit: m
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    flag_mass: *id001
+  expect:
+    results:
+      force_coefficient:
+        value: 0.076
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3212-R1
+  title: Free flag without mass
+  kind: reject
+  source: The mass per area is needed.
+  inputs:
+    flag: free_rectangular
+    height:
+      value: 2
+      unit: m
+    length:
+      value: 3
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect_error: missing_input

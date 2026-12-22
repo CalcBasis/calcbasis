@@ -24,6 +24,7 @@ from . import (  # noqa: F401
     g1215_en_shear_area,
     g1217_cover_plated_section,
     g1218_tapered_member_properties,
+    g1219_section_kern,
     g1401_aisc_compression_slenderness,
     g1402_aisc_flexure_slenderness,
     g1403_en_section_classification,

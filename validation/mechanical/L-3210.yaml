@@ -1,0 +1,164 @@
+calculation: mechanical/L-3210
+cases:
+- id: L-3210-V1
+  title: Sphere 12 m well above ground
+  kind: hand_calculation
+  source: 'Re = 3.2e7; k/b = 1.2/12000 = 10⁻⁴: 0.3; F = 0.3 x 36π = 33.929 kN; z_e = 8 + 6 = 14.'
+  inputs:
+    diameter:
+      value: 12
+      unit: m
+    clearance:
+      value: 8
+      unit: m
+    surface_roughness:
+      value: 1.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      reynolds_number:
+        value: 32000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 33.9292007
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      reference_height:
+        value: 14.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3210-V2
+  title: Spherical tank near the ground
+  kind: hand_calculation
+  source: 'z_g = 2 ≤ 6: 0.3 x 1.6 = 0.48 and c_f,z = 0.6: F_x = 17.28π, F_z = 21.6π.'
+  inputs:
+    diameter:
+      value: 12
+      unit: m
+    clearance:
+      value: 2
+      unit: m
+    surface_roughness:
+      value: 1.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 54.2867211
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 67.8584013
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3210-V3
+  title: Small sphere below the fall
+  kind: hand_calculation
+  source: 'b = 0.1 m: Re = 2.667e5 < 3.8e5: 0.6.'
+  inputs:
+    diameter:
+      value: 0.1
+      unit: m
+    clearance:
+      value: 5
+      unit: m
+    surface_roughness:
+      value: 0.002
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3210-V4
+  title: Rough sphere
+  kind: hand_calculation
+  source: 'k/b = 10⁻³: 0.4.'
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    clearance:
+      value: 5
+      unit: m
+    surface_roughness:
+      value: 1
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3210-B1
+  title: Gap exactly half the diameter
+  kind: boundary
+  source: 'z_g = b/2 counts as near the ground: 0.48.'
+  inputs:
+    diameter:
+      value: 12
+      unit: m
+    clearance:
+      value: 6
+      unit: m
+    surface_roughness:
+      value: 1.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      force_coefficient:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3210-R1
+  title: Negative gap
+  kind: reject
+  source: The gap cannot be negative.
+  inputs:
+    diameter:
+      value: 12
+      unit: m
+    clearance:
+      value: -1
+      unit: m
+    surface_roughness:
+      value: 1.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect_error: out_of_scope

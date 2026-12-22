@@ -1,0 +1,154 @@
+calculation: mechanical/L-3204
+cases:
+- id: L-3204-V1
+  title: Long flat-roof warehouse, ribbed cladding
+  kind: hand_calculation
+  source: >-
+    min(40, 40) = 40; A = (20 + 20) x (120 - 40) = 3200 m²; F = 0.04 x 0.8 x 3200 = 102.4 kN; parallel/perpendicular
+    = 4800/400 = 12.
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    building_length:
+      value: 120
+      unit: m
+    surface: very_rough
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      friction_force:
+        value: 102.4
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_area:
+        value: 3200.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      start_distance:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3204-V2
+  title: Duopitch roof
+  kind: hand_calculation
+  source: >-
+    Eaves 7, ridge 10, half width 4: slope 5 m; around = 14 + 10 = 24; start min(16, 40) = 16; A = 24 x 44 = 1056;
+    F = 0.01 x 0.8 x 1056 = 8.448 kN.
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_width:
+      value: 8
+      unit: m
+    building_length:
+      value: 60
+      unit: m
+    surface: smooth
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+    eaves_height:
+      value: 7
+      unit: m
+  expect:
+    results:
+      friction_force:
+        value: 8.448
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_area:
+        value: 1056.0
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-3204-V3
+  title: Building short enough to leave friction out
+  kind: hand_calculation
+  source: 'h = 10, b = 20, d = 40: ratio = 40 x 40/400 = 4: may be disregarded; start 40 = d, no area.'
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    building_length:
+      value: 40
+      unit: m
+    surface: rough
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    warnings:
+    - may_be_disregarded
+    - no_friction_length
+    results:
+      friction_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      area_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3204-B1
+  title: Eaves equal to ridge
+  kind: boundary
+  source: 'Same as a flat roof: 102.4 kN.'
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    building_length:
+      value: 120
+      unit: m
+    surface: very_rough
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+    eaves_height:
+      value: 10
+      unit: m
+  expect:
+    results:
+      friction_force:
+        value: 102.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3204-R1
+  title: Eaves above ridge
+  kind: reject
+  source: h_e must not exceed h.
+  inputs:
+    building_height:
+      value: 10
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    building_length:
+      value: 120
+      unit: m
+    surface: rough
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+    eaves_height:
+      value: 12
+      unit: m
+  expect_error: out_of_scope
