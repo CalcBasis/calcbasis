@@ -1,0 +1,127 @@
+calculation: mechanical/F-1102
+cases:
+- id: F-1102-P1
+  title: Printed limits of VG 22
+  kind: published
+  source: 'Anton Paar wiki, ISO viscosity classification. Printed: ISO VG 22 from 19.8 to 24.2 mm²/s at 40 °C.'
+  inputs:
+    viscosity_40: 20 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      midpoint:
+        value: 22.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 19.8
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 24.2
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1102-P2
+  title: Printed limits of VG 46
+  kind: published
+  source: 'Anton Paar wiki, ISO viscosity classification. Printed: ISO VG 46 from 41.4 to 50.6 mm²/s at 40 °C.'
+  inputs:
+    viscosity_40: 50.6 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 46.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      midpoint:
+        value: 46.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 41.4
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 50.6
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1102-P3
+  title: Printed limits of VG 1500
+  kind: published
+  source: 'Anton Paar wiki, ISO viscosity classification. Printed: ISO VG 1500 from 1350 to 1650 mm²/s at 40 °C.'
+  inputs:
+    viscosity_40: 1650 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 1500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      midpoint:
+        value: 1500.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 1350.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 1650.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1102-V1
+  title: Oil of 55 mm²/s
+  kind: hand_calculation
+  source: '55/46 = 1.195652 and 68/55 = 1.236364: nearer to 46, but above its limit of 50.6, and below 61.2, where VG 68
+    begins.'
+  inputs:
+    viscosity_40: 55 mm**2/s
+  expect:
+    warnings:
+    - between_grades
+    results:
+      grade:
+        value: 46.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.195652174
+        unit: '1'
+        rel_tol: 1.0e-06
+      next_midpoint:
+        value: 68.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1102-B1
+  title: Thickest oil of VG 3200
+  kind: boundary
+  source: 3200 + 10 % = 3520 mm²/s still belongs to the last grade.
+  inputs:
+    viscosity_40: 3520 mm**2/s
+  expect:
+    results:
+      grade:
+        value: 3200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deviation:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 3520.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1102-R1
+  title: Thinner than VG 2
+  kind: reject
+  source: The thinnest grade begins at 1.98 mm²/s.
+  inputs:
+    viscosity_40: 1.9 mm**2/s
+  expect_error: out_of_scope

@@ -1,0 +1,113 @@
+calculation: mechanical/F-3119
+cases:
+- id: F-3119-V1
+  title: Cylinder of 80/56 mm
+  kind: hand_calculation
+  source: Coming back at 0.390086 m/s it pushes 117.64706 L/min out of the cap end. 5 m/s need 22.34524 mm there and 15.95769
+    mm at the rod end; in 16 mm it is 9.75214 m/s.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    flow: 60 L/min
+    allowed_velocity: 5 m/s
+    port_bore: 16 mm
+  expect:
+    warnings:
+    - port_too_small
+    results:
+      cap_port_flow:
+        value: 117.647059
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_port_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      cap_port_bore:
+        value: 22.3452372
+        unit: mm
+        rel_tol: 1.0e-06
+      rod_port_bore:
+        value: 15.9576912
+        unit: mm
+        rel_tol: 1.0e-06
+      cap_port_velocity:
+        value: 9.75214112
+        unit: m/s
+        rel_tol: 1.0e-06
+      rod_port_velocity:
+        value: 4.97359197
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_flow:
+        value: 30.7624753
+        unit: L/min
+        rel_tol: 1.0e-06
+      extend_speed:
+        value: 0.198943679
+        unit: m/s
+        rel_tol: 1.0e-06
+      retract_speed:
+        value: 0.390085645
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3119-V2
+  title: Press that only pushes
+  kind: hand_calculation
+  source: The pump gives 60 L/min to the cap end; 30.6 L/min leave the rod end.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    flow: 60 L/min
+    allowed_velocity: 5 m/s
+    port_bore: 16 mm
+    powered_strokes: extend
+  expect:
+    no_warnings: true
+    results:
+      cap_port_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_port_flow:
+        value: 30.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      cap_port_velocity:
+        value: 4.97359197
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_flow:
+        value: 60.3185789
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-3119-B1
+  title: Port exactly wide enough
+  kind: boundary
+  source: With the bore found for the cap end the oil has just the allowed speed.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    flow: 60 L/min
+    allowed_velocity: 5 m/s
+    port_bore: 22.3452371969 mm
+  expect:
+    results:
+      cap_port_velocity:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-3119-R1
+  title: Rod as thick as the piston
+  kind: reject
+  source: No ring area is left.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 80 mm
+    flow: 60 L/min
+    allowed_velocity: 5 m/s
+  expect_error: out_of_scope

@@ -1,0 +1,140 @@
+calculation: mechanical/F-9407
+cases:
+- id: F-9407-P1
+  title: Printed regulator with 4 psi per 100 psi
+  kind: published
+  source: 'Emerson (TESCOM), flow curves and calculations: the inlet falls by 3000 psi; 4 psi per 100 psi: 200 psi become
+    320 psi.'
+  inputs:
+    set_pressure: 200 psi
+    inlet_pressure: 3500 psi
+    lowest_inlet_pressure: 500 psi
+    supply_effect: 0.04
+  expect:
+    no_warnings: true
+    results:
+      outlet_rise:
+        value: 120.0
+        unit: psi
+        rel_tol: 1.0e-06
+      outlet_without_flow:
+        value: 320.0
+        unit: psi
+        rel_tol: 1.0e-06
+      outlet_with_flow:
+        value: 320.0
+        unit: psi
+        rel_tol: 1.0e-06
+- id: F-9407-P2
+  title: Printed regulator with 0.75 psi per 100 psi
+  kind: published
+  source: 'Emerson (TESCOM), flow curves and calculations: the inlet falls by 3000 psi; 0.75 psi per 100 psi: 200 psi become
+    222.5 psi.'
+  inputs:
+    set_pressure: 200 psi
+    inlet_pressure: 3500 psi
+    lowest_inlet_pressure: 500 psi
+    supply_effect: 0.0075
+  expect:
+    no_warnings: true
+    results:
+      outlet_rise:
+        value: 22.5
+        unit: psi
+        rel_tol: 1.0e-06
+      outlet_without_flow:
+        value: 222.5
+        unit: psi
+        rel_tol: 1.0e-06
+      outlet_with_flow:
+        value: 222.5
+        unit: psi
+        rel_tol: 1.0e-06
+- id: F-9407-V1
+  title: Bottle regulator from its parts
+  kind: hand_calculation
+  source: Seat 6 mm, diaphragm 40 mm. Spring force 1302.5043 N balances 6 bar at 200 bar. At 20 bar the same force needs
+    10.143223 bar; 0.5 mm of lift at 20 N/mm take 0.081409 bar away.
+  inputs:
+    set_pressure: 6 bar
+    inlet_pressure: 200 bar
+    lowest_inlet_pressure: 20 bar
+    seat_diameter: 6 mm
+    diaphragm_diameter: 40 mm
+    spring_rate: 20 N/mm
+    valve_lift: 0.5 mm
+    allowed_change: 1 bar
+  expect:
+    warnings:
+    - outlet_not_steady
+    results:
+      spring_force:
+        value: 1302.50431
+        unit: N
+        rel_tol: 1.0e-06
+      outlet_without_flow:
+        value: 10.1432225
+        unit: bar
+        rel_tol: 1.0e-06
+      outlet_rise:
+        value: 4.14322251
+        unit: bar
+        rel_tol: 1.0e-06
+      droop_used:
+        value: 0.0814091781
+        unit: bar
+        rel_tol: 1.0e-06
+      outlet_with_flow:
+        value: 10.0618133
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_change:
+        value: 4.14322251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9407-B1
+  title: Steady inlet, droop from the curve
+  kind: boundary
+  source: 'Without a change of the inlet only the droop counts: 6 - 0.4 = 5.6 bar.'
+  inputs:
+    set_pressure: 6 bar
+    inlet_pressure: 8 bar
+    supply_effect: 0.02
+    droop: 0.4 bar
+    allowed_change: 0.4 bar
+  expect:
+    results:
+      outlet_with_flow:
+        value: 5.6
+        unit: bar
+        rel_tol: 1.0e-06
+      outlet_rise:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      relative_change:
+        value: -0.0666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      use_of_change:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9407-R1
+  title: Neither effect nor diameters
+  kind: reject
+  source: The rise cannot be found.
+  inputs:
+    set_pressure: 6 bar
+    inlet_pressure: 8 bar
+  expect_error: missing_input
+- id: F-9407-R2
+  title: Seat larger than the diaphragm
+  kind: reject
+  source: The diameters are swapped.
+  inputs:
+    set_pressure: 6 bar
+    inlet_pressure: 8 bar
+    seat_diameter: 40 mm
+    diaphragm_diameter: 6 mm
+  expect_error: out_of_scope

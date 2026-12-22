@@ -1,0 +1,242 @@
+calculation: mechanical/F-1302
+cases:
+- id: F-1302-P1
+  title: Printed limits of class 6
+  kind: published
+  source: 'Parker, Guide to contamination standards, table of NAS 1638: class 6 allows 16000 / 2850 / 506 / 90 / 16 particles
+    in 100 mL. The ISO code printed beside it is 17/15/12.'
+  inputs:
+    count_5_15: 16000.0
+    count_15_25: 2850.0
+    count_25_50: 506.0
+    count_50_100: 90.0
+    count_100: 16.0
+  expect:
+    no_warnings: true
+    results:
+      nas_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_5_15:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_15_25:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_25_50:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_50_100:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_100:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 16000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_4:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_6:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_14:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-P2
+  title: Printed limits of class 12
+  kind: published
+  source: 'Parker, Guide to contamination standards, table of NAS 1638: class 12 allows 1024000 / 182400 / 32400 / 5760
+    / 1024 particles in 100 mL. The ISO code printed beside it is 23/21/18.'
+  inputs:
+    count_5_15: 1024000.0
+    count_15_25: 182400.0
+    count_25_50: 32400.0
+    count_50_100: 5760.0
+    count_100: 1024.0
+  expect:
+    no_warnings: true
+    results:
+      nas_class:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_5_15:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_15_25:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_25_50:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_50_100:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_100:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 1024000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_4:
+        value: 23.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_6:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_14:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-P3
+  title: Printed limits of class 1
+  kind: published
+  source: 'Parker, Guide to contamination standards, table of NAS 1638: class 1 allows 500 / 89 / 16 / 3 / 1 particles in
+    100 mL.'
+  inputs:
+    count_5_15: 500.0
+    count_15_25: 89.0
+    count_25_50: 16.0
+    count_50_100: 3.0
+    count_100: 1.0
+  expect:
+    no_warnings: true
+    results:
+      nas_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_5_15:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_15_25:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_25_50:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_50_100:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-V1
+  title: One dirty range decides
+  kind: hand_calculation
+  source: 60 000 lies between 32 000 (class 7) and 64 000 (class 8). 1000 of 15 to 25 µm lie between 712 and 1425 (class
+    5), 100 of 25 to 50 µm below 126 (class 4). The worst is class 8, for which the pairing gives 19/17/14.
+  inputs:
+    count_5_15: 60000
+    count_15_25: 1000
+    count_25_50: 100
+  expect:
+    warnings:
+    - uneven_sizes
+    results:
+      nas_class:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_15_25:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_25_50:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 64000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_4:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_6:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      iso_code_14:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-B1
+  title: Class 00, cleanest of all
+  kind: boundary
+  source: 'Printed limits of class 00: 125 / 22 / 4 / 1 / 0.'
+  inputs:
+    count_5_15: 125
+    count_15_25: 22
+    count_25_50: 4
+    count_50_100: 1
+    count_100: 0
+  expect:
+    warnings:
+    - class_00
+    results:
+      nas_class:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_5_15:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_100:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 125.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-B2
+  title: One particle too many for class 6
+  kind: boundary
+  source: 16 001 particles are above the 16 000 of class 6.
+  inputs:
+    count_5_15: 16001
+  expect:
+    results:
+      nas_class:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_5_15:
+        value: 32000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1302-R1
+  title: Negative count
+  kind: reject
+  source: A count cannot be negative.
+  inputs:
+    count_5_15: -1
+  expect_error: out_of_scope

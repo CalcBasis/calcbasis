@@ -1,0 +1,119 @@
+calculation: mechanical/F-2107
+cases:
+- id: F-2107-V1
+  title: Rotor of 40 mm, eccentricity 5 mm
+  kind: hand_calculation
+  source: 'The stator section was measured by integration; without the round rotor 8.000000 cm² stay open. They move 120
+    mm with each turn: 96.00000 cm³. 12 bar need 26.19236 N·m at 70 % and 2.4 pitches.'
+  inputs:
+    eccentricity: 5 mm
+    rotor_diameter: 40 mm
+    stator_pitch: 120 mm
+    speed: 300 rpm
+    volumetric_efficiency: 0.85
+    mechanical_efficiency: 0.7
+    pressure_difference: 12 bar
+    stator_length: 240 mm
+  expect:
+    warnings:
+    - too_few_stages
+    results:
+      open_area:
+        value: 8.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      displacement:
+        value: 96.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 28.8
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow:
+        value: 24.48
+        unit: L/min
+        rel_tol: 1.0e-06
+      axial_velocity:
+        value: 0.6
+        unit: m/s
+        rel_tol: 1.0e-06
+      stator_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 26.1923563
+        unit: N*m
+        rel_tol: 1.0e-06
+      pitches_needed:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_length_needed:
+        value: 288.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-2107-V2
+  title: Borehole pump at 200 rpm
+  kind: hand_calculation
+  source: '4 x 4 x 36 x 200 mm³ = 115.2 cm³; 5 L in 1/200 min: 23.04 L/min. 60 bar at 6 bar per pitch need 10 pitches or
+    2 m.'
+  inputs:
+    eccentricity: 4 mm
+    rotor_diameter: 36 mm
+    stator_pitch: 200 mm
+    speed: 200 rpm
+    pressure_difference: 60 bar
+    pressure_per_pitch: 6 bar
+    stator_length: 2.4 m
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 115.2
+        unit: cm**3
+        rel_tol: 1.0e-06
+      ideal_flow:
+        value: 23.04
+        unit: L/min
+        rel_tol: 1.0e-06
+      stator_length_needed:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      torque:
+        value: 110.007897
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2107-B1
+  title: Stator just long enough
+  kind: boundary
+  source: 10 bar at 5 bar per pitch need two pitches, 240 mm.
+  inputs:
+    eccentricity: 5 mm
+    rotor_diameter: 40 mm
+    stator_pitch: 120 mm
+    speed: 300 rpm
+    pressure_difference: 10 bar
+    stator_length: 240 mm
+  expect:
+    results:
+      pitches_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stator_length_needed:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-2107-R1
+  title: Rotor without eccentricity
+  kind: reject
+  source: Then nothing moves.
+  inputs:
+    eccentricity: 0 mm
+    rotor_diameter: 40 mm
+    stator_pitch: 120 mm
+    speed: 300 rpm
+  expect_error: out_of_scope

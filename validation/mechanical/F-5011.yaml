@@ -1,0 +1,110 @@
+calculation: mechanical/F-5011
+cases:
+- id: F-5011-V1
+  title: Tube 25 x 3 mm with clamps every 1.5 m
+  kind: hand_calculation
+  source: I = 12777.6427 mm⁴ and 1.874329 kg/m with oil. The energies of a half sine wave give 26.414929 Hz, the unit load
+    method a sag of 0.451544 mm. STAUFF advises 1.5 m for this tube.
+  inputs:
+    outside_diameter: 25 mm
+    wall_thickness: 3 mm
+    spacing: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 26.4149289
+        unit: Hz
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 1.87432916
+        unit: kg/m
+        rel_tol: 1.0e-06
+      sag:
+        value: 0.451544251
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 5.05729561
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-5011-V2
+  title: The same tube above 50 Hz
+  kind: hand_calculation
+  source: 'The distance was searched for 50 Hz: 1.090262 m. At 1.5 m the tube only has 26.4149 Hz.'
+  inputs:
+    outside_diameter: 25 mm
+    wall_thickness: 3 mm
+    spacing: 1.5 m
+    wanted_frequency: 50 Hz
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      largest_spacing:
+        value: 1.09026226
+        unit: m
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 26.4149289
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-5011-V3
+  title: Aluminium tube 22 x 2 mm, wrapped
+  kind: hand_calculation
+  source: 0.893761 kg/m with 0.3 kg/m of insulation; 0.591772 m for 100 Hz.
+  inputs:
+    outside_diameter: 22 mm
+    wall_thickness: 2 mm
+    wanted_frequency: 100 Hz
+    density: 1000 kg/m**3
+    tube_density: 2700 kg/m**3
+    elastic_modulus: 70 GPa
+    added_mass: 0.3 kg/m
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 0.591771993
+        unit: m
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 100.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 0.893761012
+        unit: kg/m
+        rel_tol: 1.0e-06
+- id: F-5011-B1
+  title: Exactly the wanted frequency
+  kind: boundary
+  source: At the largest spacing the frequency is the wanted one and there is no warning.
+  inputs:
+    outside_diameter: 25 mm
+    wall_thickness: 3 mm
+    spacing: 1.09026226247 m
+    wanted_frequency: 50 Hz
+  expect:
+    results:
+      natural_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-5011-R1
+  title: Walls that fill the tube
+  kind: reject
+  source: Two walls of 13 mm do not fit into 25 mm.
+  inputs:
+    outside_diameter: 25 mm
+    wall_thickness: 13 mm
+    spacing: 1 m
+  expect_error: out_of_scope
+- id: F-5011-R2
+  title: Neither distance nor frequency
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    outside_diameter: 25 mm
+    wall_thickness: 3 mm
+  expect_error: missing_input
