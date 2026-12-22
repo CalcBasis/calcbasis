@@ -1,0 +1,118 @@
+calculation: mechanical/L-6309
+cases:
+- id: L-6309-V1
+  title: Strong bracket
+  kind: hand_calculation
+  source: 1.3 x 20 = 26 < 45
+  inputs:
+    connected_force: &id001
+      value: 20.0
+      unit: kN
+    connected_strength:
+      value: 45.0
+      unit: kN
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      anchor_force:
+        value: 26.0
+        unit: kN
+        rel_tol: 1.0e-06
+      increased_force:
+        value: 26.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6309-V2
+  title: Ductile bracket yields first
+  kind: hand_calculation
+  source: 23 < 26
+  inputs:
+    connected_force: *id001
+    connected_strength:
+      value: 23.0
+      unit: kN
+  expect:
+    warnings: *id002
+    results:
+      anchor_force:
+        value: 23.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6309-V3
+  title: Force limited by the component
+  kind: hand_calculation
+  source: 22 kN is the least
+  inputs:
+    connected_force: *id001
+    connected_strength:
+      value: 45.0
+      unit: kN
+    transfer_limit:
+      value: 22.0
+      unit: kN
+  expect:
+    warnings: *id002
+    results:
+      anchor_force:
+        value: 22.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_rule:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6309-V4
+  title: Strength equal to the force
+  kind: boundary
+  source: The bracket is just strong enough
+  inputs:
+    connected_force: *id001
+    connected_strength:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings: *id002
+    results:
+      anchor_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6309-V5
+  title: Bracket too weak
+  kind: hand_calculation
+  source: 15 < 20
+  inputs:
+    connected_force: *id001
+    connected_strength:
+      value: 15.0
+      unit: kN
+  expect:
+    warnings:
+    - connected_part
+    results:
+      anchor_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6309-V6
+  title: No force
+  kind: reject
+  source: The force must be positive
+  inputs:
+    connected_force:
+      value: 0.0
+      unit: kN
+  expect_error: out_of_scope

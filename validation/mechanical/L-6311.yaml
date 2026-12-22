@@ -1,0 +1,119 @@
+calculation: mechanical/L-6311
+cases:
+- id: L-6311-V1
+  title: Riser between two floors
+  kind: hand_calculation
+  source: 120 - 70 = 50 < 4000 x 0.02 = 80
+  inputs:
+    arrangement: same_structure
+    upper_height: &id001
+      value: 12000.0
+      unit: mm
+    lower_height: &id002
+      value: 8000.0
+      unit: mm
+    upper_deflection: &id003
+      value: 120.0
+      unit: mm
+    lower_deflection: &id004
+      value: 70.0
+      unit: mm
+    allowable_ratio: 0.02
+  expect:
+    warnings: &id005
+    - edition_2002
+    results:
+      relative_displacement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      calculated_displacement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6311-V2
+  title: Pipe between two buildings
+  kind: hand_calculation
+  source: 120 + 70 = 190; 12000 x 0.02 + 8000 x 0.015 = 360
+  inputs:
+    arrangement: separate_structures
+    upper_height: *id001
+    lower_height: *id002
+    upper_deflection: *id003
+    lower_deflection: *id004
+    allowable_ratio: 0.02
+    allowable_ratio_b: 0.015
+  expect:
+    warnings: *id005
+    results:
+      relative_displacement:
+        value: 190.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6311-V3
+  title: Limit governs
+  kind: hand_calculation
+  source: 50 > 4000 x 0.01 = 40
+  inputs:
+    arrangement: same_structure
+    upper_height: *id001
+    lower_height: *id002
+    upper_deflection: *id003
+    lower_deflection: *id004
+    allowable_ratio: 0.01
+  expect:
+    warnings:
+    - limit_governs
+    results:
+      relative_displacement:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6311-V4
+  title: Both points at one level
+  kind: boundary
+  source: No relative displacement
+  inputs:
+    arrangement: same_structure
+    upper_height: *id001
+    lower_height:
+      value: 12000.0
+      unit: mm
+    upper_deflection: *id003
+    lower_deflection:
+      value: 120.0
+      unit: mm
+    allowable_ratio: 0.02
+  expect:
+    warnings: *id005
+    results:
+      relative_displacement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      upper_limit:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: L-6311-V5
+  title: Points swapped
+  kind: reject
+  source: The upper point must be the higher one
+  inputs:
+    arrangement: same_structure
+    upper_height:
+      value: 5000.0
+      unit: mm
+    lower_height: *id002
+    upper_deflection: *id003
+    lower_deflection: *id004
+    allowable_ratio: 0.02
+  expect_error: invalid_value

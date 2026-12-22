@@ -2639,6 +2639,41 @@ PIPING = {
             "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7607": {
+        "group": "steel-composite",
+        "slug": "g-7607-gb-encased-steel-member",
+        "guidance": (
+            "Use this for a concrete beam or column with a steel section inside, to the Chinese code JGJ 138-2016. Give the concrete, the steel section, the bars and the forces: it finds the bending resistance of a beam, or the axial resistance of a column at your eccentricity, and the shear resistance with its upper limit. Cross-shaped steel sections in columns are covered. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6106": {
+        "group": "steel-joints",
+        "slug": "g-6106-gb-rigid-beam-column",
+        "guidance": (
+            "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9401": {
+        "group": "steel-systems",
+        "slug": "g-9401-gb-steel-stack",
+        "guidance": (
+            "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9506": {
+        "group": "steel-systems",
+        "slug": "g-9506-gb-suspension-cable",
+        "guidance": (
+            "Use this for a shallow single cable or tie rod of a roof to the Chinese specification JGJ 257-2012. Give the initial load and tension, then the design and service loads, with an extra load on one half if needed, support movement and temperature: it finds the new tension, checks strength and deflection, and gives the node design force and the natural frequencies. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9402": {
+        "group": "steel-systems",
+        "slug": "g-9402-gb-lattice-tower-panel",
+        "guidance": (
+            "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

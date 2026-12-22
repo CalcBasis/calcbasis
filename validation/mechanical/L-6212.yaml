@@ -1,0 +1,112 @@
+calculation: mechanical/L-6212
+cases:
+- id: L-6212-V1
+  title: Steel frame beside a shear wall building
+  kind: hand_calculation
+  source: 5.5 x 20 = 110; 4 x 12 = 48
+  inputs:
+    deflection_a: &id001
+      value: 20.0
+      unit: mm
+    deflection_b: &id002
+      value: 12.0
+      unit: mm
+    deflection_factor_a: 5.5
+    deflection_factor_b: 4.0
+    provided_gap:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      required_gap:
+        value: 158.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_deflection_a:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_deflection_b:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.79
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6212-V2
+  title: Gap too small
+  kind: hand_calculation
+  source: 158/100
+  inputs:
+    deflection_a: *id001
+    deflection_b: *id002
+    deflection_factor_a: 5.5
+    deflection_factor_b: 4.0
+    provided_gap:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - pounding
+    results:
+      utilization:
+        value: 1.58
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6212-V3
+  title: Hospital
+  kind: hand_calculation
+  source: 110/1.5 + 48
+  inputs:
+    deflection_a: *id001
+    deflection_b: *id002
+    deflection_factor_a: 5.5
+    deflection_factor_b: 4.0
+    importance_factor_a: 1.5
+  expect:
+    warnings: *id003
+    results:
+      required_gap:
+        value: 121.333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6212-V4
+  title: Rigid neighbour
+  kind: boundary
+  source: Only structure A moves
+  inputs:
+    deflection_a: *id001
+    deflection_b:
+      value: 0.0
+      unit: mm
+    deflection_factor_a: 5.5
+    deflection_factor_b: 4.0
+    provided_gap:
+      value: 110.0
+      unit: mm
+  expect:
+    warnings: *id003
+    results:
+      required_gap:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6212-V5
+  title: Negative deflection
+  kind: reject
+  source: Give the size without sign
+  inputs:
+    deflection_a:
+      value: -1.0
+      unit: mm
+    deflection_b: *id002
+    deflection_factor_a: 5.5
+    deflection_factor_b: 4.0
+  expect_error: out_of_scope
