@@ -1,0 +1,194 @@
+calculation: mechanical/T-3001
+cases:
+- id: T-3001-V1
+  title: 45 m tank with 12 mm annular plates
+  kind: hand_calculation
+  source: Width 215·12/√(15·0.9) and its sum with shell and projection; rise 22.5 m/120.
+  inputs:
+    diameter:
+      value: 45.0
+      unit: m
+    shell_thickness:
+      value: 24.0
+      unit: mm
+    corrosion_allowance:
+      value: 1.5
+      unit: mm
+    projection:
+      value: 60.0
+      unit: mm
+    annular_thickness:
+      value: 12.0
+      unit: mm
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 0.9
+  expect:
+    no_warnings: true
+    results:
+      bottom_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_diameter:
+        value: 45.144
+        unit: m
+        rel_tol: 1.0e-06
+      centre_rise:
+        value: 187.5
+        unit: mm
+        rel_tol: 1.0e-06
+      annular_formula:
+        value: 702.18706
+        unit: mm
+        rel_tol: 1.0e-06
+      annular_inside:
+        value: 702.18706
+        unit: mm
+        rel_tol: 1.0e-06
+      annular_width:
+        value: 786.18706
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3001-X1
+  title: Annular width by the US formula
+  kind: cross_check
+  source: 390·tb/√(H·G) in inches and feet, converted; the constants of the two unit systems differ slightly.
+  inputs:
+    diameter:
+      value: 45.0
+      unit: m
+    shell_thickness:
+      value: 24.0
+      unit: mm
+    annular_thickness:
+      value: 12.0
+      unit: mm
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 0.9
+  expect:
+    results:
+      annular_formula:
+        value: 703.212287
+        unit: mm
+        rel_tol: 0.01
+- id: T-3001-V2
+  title: Bottom without annular plates
+  kind: hand_calculation
+  source: Only thickness, size and a slope of 1 %.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    shell_thickness:
+      value: 6.0
+      unit: mm
+    bottom_slope:
+      value: 1.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      bottom_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_diameter:
+        value: 12.106
+        unit: m
+        rel_tol: 1.0e-06
+      centre_rise:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3001-B1
+  title: 'Heavy load on a thin plate: 600 mm decide'
+  kind: boundary
+  source: 215·6/√16 = 322.5 mm is below 600 mm.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    annular_thickness:
+      value: 6.0
+      unit: mm
+    liquid_level:
+      value: 16.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      annular_formula:
+        value: 322.5
+        unit: mm
+        rel_tol: 1.0e-06
+      annular_inside:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      annular_width:
+        value: 660.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3001-W1
+  title: Projection of 30 mm
+  kind: hand_calculation
+  source: Below the 50 mm of the standard.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    shell_thickness:
+      value: 6.0
+      unit: mm
+    projection:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings:
+    - short_projection
+    results:
+      bottom_diameter:
+        value: 12.066
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-3001-R1
+  title: Annular plate without level
+  kind: reject
+  source: The liquid load is missing.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    annular_thickness:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input
+- id: T-3001-R2
+  title: Product height above 23 m
+  kind: reject
+  source: H·G = 24 m.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 8.0
+      unit: mm
+    liquid_level:
+      value: 20.0
+      unit: m
+    specific_gravity: 1.2
+  expect_error: out_of_scope

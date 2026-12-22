@@ -1,0 +1,231 @@
+calculation: mechanical/T-1006
+cases:
+- id: T-1006-V1
+  title: 15 m tank with four courses, cone roof and gasoline
+  kind: hand_calculation
+  source: Mass of each plate from area, thickness and 7.85 kg/(m²·mm).
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    courses:
+    - height:
+        value: 2.0
+        unit: m
+      thickness:
+        value: 10.0
+        unit: mm
+    - height:
+        value: 2.0
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.0
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    - height:
+        value: 2.0
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    roof_slope:
+      value: 10.0
+      unit: deg
+    roof_structure:
+      value: 20.0
+      unit: kg/m**2
+    attachments:
+      value: 5.0
+      unit: percent
+    liquid_level:
+      value: 7.5
+      unit: m
+    specific_gravity: 0.75
+  expect:
+    no_warnings: true
+    results:
+      total_mass:
+        value: 43.2676595
+        unit: t
+        rel_tol: 1.0e-06
+      shell_mass:
+        value: 22.1953521
+        unit: t
+        rel_tol: 1.0e-06
+      bottom_mass:
+        value: 8.43460372
+        unit: t
+        rel_tol: 1.0e-06
+      roof_mass:
+        value: 7.04304724
+        unit: t
+        rel_tol: 1.0e-06
+      structure_mass:
+        value: 3.53429174
+        unit: t
+        rel_tol: 1.0e-06
+      attachment_mass:
+        value: 2.06036474
+        unit: t
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      shell_centroid:
+        value: 3.53333333
+        unit: m
+        rel_tol: 1.0e-06
+      empty_pressure:
+        value: 2.40110792
+        unit: kPa
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 994.019551
+        unit: t
+        rel_tol: 1.0e-06
+      operating_mass:
+        value: 1037.28721
+        unit: t
+        rel_tol: 1.0e-06
+      test_mass:
+        value: 1368.62706
+        unit: t
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 75.9509829
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-1006-V2
+  title: 'Acid tank: the liquid is heavier than the test water'
+  kind: hand_calculation
+  source: Ground pressure from 1.84 t/m³ of acid; steel shell in one course.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    courses:
+    - height:
+        value: 6.0
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    bottom_projection:
+      value: 75.0
+      unit: mm
+    liquid_level:
+      value: 5.0
+      unit: m
+    specific_gravity: 1.84
+  expect:
+    results:
+      shell_mass:
+        value: 10.653769
+        unit: t
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 94.8868788
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-1006-B1
+  title: Open cylinder without projection
+  kind: boundary
+  source: 'One course, 10 m by 10 m by 10 mm, bottom of the same plate: masses 7.85·π and 1.9625·π t.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 10.0
+        unit: m
+      thickness:
+        value: 10.0
+        unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    bottom_projection:
+      value: 0.0
+      unit: mm
+  expect:
+    results:
+      shell_mass:
+        value: 24.6615023
+        unit: t
+        rel_tol: 1.0e-06
+      bottom_mass:
+        value: 6.16537558
+        unit: t
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 30.8268779
+        unit: t
+        rel_tol: 1.0e-06
+      shell_centroid:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1006-W1
+  title: Level above the shell
+  kind: hand_calculation
+  source: Volume of 5 m of water in a 4 m shell.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    courses:
+    - height:
+        value: 4.0
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+    liquid_level:
+      value: 5.0
+      unit: m
+  expect:
+    warnings:
+    - above_shell
+    results:
+      liquid_mass:
+        value: 141.371669
+        unit: t
+        rel_tol: 1.0e-06
+- id: T-1006-R1
+  title: Course without thickness
+  kind: reject
+  source: A plate needs a thickness.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    courses:
+    - height:
+        value: 4.0
+        unit: m
+      thickness:
+        value: 0.0
+        unit: mm
+    bottom_thickness:
+      value: 6.0
+      unit: mm
+  expect_error: out_of_scope

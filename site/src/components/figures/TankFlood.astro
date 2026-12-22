@@ -1,0 +1,24 @@
+---
+/** Tank in a flood. Slots: Hin, Hout, tb, pf (pressure below the bottom), Pe (vacuum), WT, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Tank with some liquid inside and flood water around it. The flood presses on the bottom from below; the plates and the liquid inside hold the bottom down.">
+  <Defs />
+  <rect x="40" y="146" width="380" height="88" fill="#dcebd9" /><path d="M40 146 H132 M322 146 H420" stroke="#4d7a45" stroke-width="1.5" />
+  <path d="M134 88 V230 H320 V88 L227 62 Z" fill="#fff" stroke="none" />
+  <rect x="134" y="184" width="186" height="46" fill="#cfe3ee" /><line x1="134" y1="184" x2="320" y2="184" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M132 88 V232 H322 V88 L227 62 Z" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M124 234 H330" stroke="#14232b" stroke-width="5" />
+  <g stroke="#b93a0a" stroke-width="2.5">{[150, 188, 227, 266, 304].map((x) => <line x1={x} y1="272" x2={x} y2="242" marker-end="url(#af)" />)}<path d="M146 272 H308" /></g>
+  <line x1="270" y1="98" x2="270" y2="138" stroke="#2f6f8f" stroke-width="2.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M36 234 H120" /><line x1="72" y1="148" x2="72" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="170" y1="186" x2="170" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M366 262 L328 236" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.Hout} x={80} y={196} /><Sym s={l.Hin} x={178} y={212} /><Sym s={l.tb} x={370} y={270} /><Sym s={l.WT} x={278} y={122} /><Sym s={l.Pe} x={176} y={132} /></g>
+  <g class="sym load"><Sym s={l.pf} x={318} y={284} /></g>
+</svg>
