@@ -35,6 +35,14 @@ def angular_term(y_over_t: float, beta: float, ends: str) -> float:
 
 def _formula(v, ctx):
     t = v["thickness"]
+    if v["offset"] >= t:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID} does not apply to these inputs: the offset ({v['offset']:g} mm) is not less than the "
+            f"plate thickness ({t:g} mm), so the two plates no longer overlap at the joint and the bending "
+            "model K_e = 3·e/t does not describe it. No result is returned.",
+            hint="Such a joint is outside fabrication tolerances; repair it rather than assess it.",
+        )
     axial = 3.0 * v["offset"] / t
     out = {"offset_term": axial}
     angle, half_span = v["angular_misalignment"], v["half_span"]
@@ -64,7 +72,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Stress magnification from weld misalignment (offset and peaking)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Stress magnification factor at a butt weld from offset of the plate mid-planes and from angular "
             "misalignment (peaking), including the straightening effect of the membrane stress, for fatigue "

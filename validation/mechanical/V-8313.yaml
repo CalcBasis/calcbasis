@@ -80,3 +80,14 @@ cases:
       bend_mean_radius: {value: 0, unit: mm}
       straight_required_thickness: {value: 1.5, unit: mm}
     expect_error: out_of_scope
+  - id: V-8313-R2
+    title: Bend mean radius below the tube radius
+    kind: reject
+    source: >-
+      R = 5 mm for a 25 mm tube would put the inside of the bend at a negative radius (report of 2026-12-22).
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      bend_mean_radius: {value: 5, unit: mm}
+      straight_required_thickness: {value: 1.5, unit: mm}
+      nominal_wall: {value: 2, unit: mm}
+    expect_error: invalid_value

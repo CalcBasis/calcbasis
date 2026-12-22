@@ -135,3 +135,14 @@ cases:
       elastic_modulus: {value: 200000, unit: MPa}
       outside_diameter: {value: 2000, unit: mm}
     expect_error: missing_input
+  - id: V-3101-R3
+    title: Hemispherical head thicker than its outside radius
+    kind: reject
+    source: >-
+      D_o = 2000 mm gives R_o = 1000 mm; t = 1200 mm is impossible.
+    inputs:
+      head_shape: hemispherical
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 1200, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: invalid_value

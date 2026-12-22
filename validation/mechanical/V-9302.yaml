@@ -152,3 +152,19 @@ cases:
       method: akers
       mass_flow: {value: 0.35, unit: kg/s}
     expect_error: out_of_scope
+  - id: V-9302-R3
+    title: Vapour quality of 1
+    kind: reject
+    source: >-
+      At x = 1 there is no condensate; Shah's correlation gave 0 (report of 2026-12-22).
+    inputs:
+      method: shah
+      mass_flow: {value: 0.05, unit: "kg/s"}
+      tube_inside_diameter: {value: 16, unit: mm}
+      vapour_quality: 1
+      liquid_viscosity: {value: 0.2, unit: "mPa*s"}
+      liquid_conductivity: {value: 0.08, unit: "W/(m*K)"}
+      liquid_specific_heat: {value: 1200, unit: "J/(kg*K)"}
+      pressure: {value: 500, unit: kPa}
+      critical_pressure: {value: 4000, unit: kPa}
+    expect_error: out_of_scope

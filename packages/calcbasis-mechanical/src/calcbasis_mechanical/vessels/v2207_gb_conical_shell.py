@@ -263,7 +263,7 @@ register(
         ),
         formulas=(
             "δ_c = p_c·D_iL / (2·[σ]^t·φ − p_c) / cos α",
-            "δ_r = Q·δ, with δ = p_c·D_i / (2·[σ]^t·φ − p_c) of the cylinder at that end",
+            "δ_r = max(Q·δ, δ_c, 0.0015·D_i), with δ = p_c·D_i / (2·[σ]^t·φ − p_c) of the cylinder at that end",
             "knuckle: δ_r = max[ K·p_c·D_iL / (2·[σ]^t·φ − 0.5·p_c), f·p_c·D_iL / ([σ]^t·φ − 0.5·p_c) ]",
             "f = [1 − 2·(r/D_iL)·(1 − cos α)] / (2·cos α), K = f·[3 + √(f·D_iL/r)] / 4",
             "L_1 = √(2·D_i·δ_r / cos α), L = √(2·D_i·δ_r); with a small-end knuckle without the factor 2",

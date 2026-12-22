@@ -95,3 +95,15 @@ cases:
       shape: sphere
       length: {value: 3, unit: m}
     expect_error: invalid_value
+  - id: V-2015-R2
+    title: Thickness more than twice the mean radius
+    kind: reject
+    source: >-
+      R_m = 100 mm and t = 250 mm would give a negative inside radius.
+    inputs:
+      shape: cylinder
+      pressure: {value: 1, unit: MPa}
+      mean_radius: {value: 100, unit: mm}
+      thickness: {value: 250, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect_error: invalid_value

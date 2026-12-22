@@ -114,7 +114,12 @@ register(
             _positive("jacket_modulus", "Elastic modulus of the jacket at temperature.", "MPa", "E_o"),
         ),
         outputs=(
-            Output("axial_force", "Axial force in each cylinder (equal and opposite).", "kN", "F"),
+            Output(
+                "axial_force",
+                "Size of the axial force in each cylinder (equal and opposite; the signs are in the two stresses).",
+                "kN",
+                "|F|",
+            ),
             Output("shell_stress", "Axial stress in the inner shell (negative is compression).", "MPa", "σ_i"),
             Output("jacket_stress", "Axial stress in the jacket (negative is compression).", "MPa", "σ_o"),
             Output("free_expansion_difference", "Inner shell minus jacket free expansion.", "mm", "Δ_f"),
@@ -122,7 +127,7 @@ register(
         ),
         formulas=(
             "F = (α_i·(T_i − T_0) − α_o·(T_o − T_0))/(1/(E_i·A_i) + 1/(E_o·A_o))",
-            "σ_i = −F/A_i, σ_o = F/A_o, A = π·(D − t)·t",
+            "σ_i = −F/A_i, σ_o = F/A_o, A = π·(D − t)·t; F > 0 compresses the inner shell, the output is |F|",
             "Δ_f = (α_i·(T_i − T_0) − α_o·(T_o − T_0))·L",
         ),
         assumptions=("Elastic; rigid closures; each cylinder at a uniform temperature; pressure loads not included.",),
