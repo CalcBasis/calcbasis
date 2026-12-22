@@ -19,7 +19,11 @@ WINDENBURG = Source(
     note="Approximation to the von Mises buckling pressure that does not need the number of lobes: "
     "p = 2.42·E·(t/D)^2.5/[(1 − ν²)^0.75·(L/D − 0.45·(t/D)^0.5)]. For ν = 0.3 this is the "
     "2.6·E·(t/D)^2.5/(L/D − 0.45·(t/D)^0.5) on which the short-cylinder rules of pressure vessel codes rest. "
-    "Written from memory; the report was not read. Against the von Mises pressure it lies within about 5 % for most "
+    "First written from memory; checked on 2026-12-22 against equation (19) of Bates and others, Simplified "
+    "formulas for external pressure design, ASME PVP2022-78354 (OSTI 1897867), which gives the coefficient "
+    "4.5·π/10.5^(3/4) = 2.424 and the length term π·√(t/D)/(4·[10.5·(1 − ν²)]^(1/4)), equal to 0.447·√(t/D) at "
+    "ν = 0.3; the rounded 2.42 and 0.45 used here change the pressure by well under 1 %. The 1934 report was "
+    "not read. Against the von Mises pressure it lies within about 5 % for most "
     "proportions and up to 15 % above it where the mode changes between two and three lobes (unit tests); "
     "the lower of the two is reported. Setting it equal, without the small 0.45 term, to "
     "the long-cylinder pressure 2·E·(t/D)³/(1 − ν²) gives the critical length "
@@ -184,8 +188,9 @@ register(
             "and plasticity; codes apply a factor of about 3 and their own charts (ASME UG-28, GB/T 150.3, "
             "EN 13445-3 clause 8). This is not a code calculation.",
             "D_o/t below 10 is refused.",
-            "The Windenburg-Trilling and von Mises formulas are written from memory and are not checked against "
-            "the original publications; they agree with each other within about 5 % for most proportions.",
+            "The Windenburg-Trilling formula was checked against a 2022 restatement (PVP2022-78354), not the 1934 "
+            "report; the von Mises formula is written from memory. They agree with each other within about 5 % "
+            "for most proportions.",
         ),
         sources=(LONG_TUBE, WINDENBURG, VON_MISES),
         related=("mechanical/P-220", "mechanical/V-3201", "mechanical/V-2001"),

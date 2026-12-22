@@ -24,8 +24,9 @@ MANSON = Source(
     license_status="public_domain",
     note="For a plate of half-thickness a cooled or heated on both faces with a heat transfer coefficient h, "
     "the largest surface stress is the fraction 1/(1.5 + 3.25/Bi − 0.5·e^(−16/Bi)) of σ_0, with the Biot "
-    "number Bi = h·a/k. Manson's fit to the exact series solution, written from memory; the report was not "
-    "read. On 2026-12-17 it was compared with a finite-difference solution of the transient conduction "
+    "number Bi = h·a/k. Manson's fit to the exact series solution, first written from memory and checked on "
+    "2026-12-22 in NACA TN 2933 (equation 8, β = a·h/k with a the half thickness; NASA Technical Reports "
+    "Server). On 2026-12-17 it was compared with a finite-difference solution of the transient conduction "
     "problem (surface stress = E·α·(T_mean − T_surface)/(1 − ν), largest over time): agreement within 5 % "
     "for Biot numbers from 0.2 to 50. A wall shocked on one face with the other face insulated behaves as "
     "half of such a plate only for temperature; it can bow, so the plate value is then an upper estimate "
@@ -201,7 +202,8 @@ register(
             "and temperature-dependent properties need a transient analysis.",
             "The stress is a peak thermal stress: it matters for fatigue and brittle fracture, not for "
             "plastic collapse. No code check is made.",
-            "The reduction formula is written from memory and checked only numerically, for Biot numbers 0.2 to 50.",
+            "The reduction formula is Manson's fit (NACA TN 2933, equation 8); it was also checked numerically for Biot "
+            "numbers 0.2 to 50.",
         ),
         sources=(RESTRAINED, MANSON),
         related=("mechanical/V-2016", "mechanical/V-7103", "mechanical/P-602"),
