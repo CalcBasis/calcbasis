@@ -1,0 +1,282 @@
+calculation: mechanical/M-4602
+cases:
+- id: M-4602-V1
+  title: Single-start worm, m = 8 mm, d_1 = 72 mm, μ = 0.05
+  kind: hand_calculation
+  source: tan γ = 8/72, γ = 6.340192°; tan ρ' = 0.05/cos 20°, ρ' = 3.045773°. η = tan γ/tan(γ + ρ') = 0.6721897.
+    T_2 = 50·31·η = 1041.89403 N·m, F_t1 = 100 000/72 = 1388.8889 N, F_x1 = 2·T_2/248 mm = 8402.3712 N. v_g = π·72·1500/60
+    000/cos γ = 5.689666 m/s.
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    worm_diameter:
+      value: 72
+      unit: mm
+    friction: 0.05
+    worm_torque:
+      value: 50
+      unit: N*m
+    worm_speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 67.21897
+        unit: percent
+        rel_tol: 1.0e-06
+      efficiency_backward:
+        value: 51.8057197
+        unit: percent
+        rel_tol: 1.0e-06
+      wheel_torque_result:
+        value: 1041.89403
+        unit: N*m
+        rel_tol: 1.0e-06
+      worm_tangential_force:
+        value: 1388.88889
+        unit: N
+        rel_tol: 1.0e-06
+      worm_axial_force:
+        value: 8402.37124
+        unit: N
+        rel_tol: 1.0e-06
+      lead_angle:
+        value: 6.34019175
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 3.04577253
+        unit: deg
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 5.68966629
+        unit: m/s
+        rel_tol: 1.0e-06
+      input_power:
+        value: 7.85398163
+        unit: kW
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 2.57461608
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4602-X1
+  title: Wheel drives a four-start worm
+  kind: cross_check
+  source: 'm = 5 mm, d_1 = 50 mm, 4/39 teeth, μ = 0.04, 600 N·m on the wheel. Components of normal and friction
+    force added directly: F_n = F_x1/(cos 20°·cos γ + μ·sin γ) = 6935.1746 N, F_t1 = F_n·(cos 20°·sin γ − μ·cos
+    γ) = 2162.7620 N, T_1 = 54.069050 N·m. Power out over power in: T_1·(39/4)/T_2 = 0.8786221.'
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    starts: 4
+    wheel_teeth: 39
+    worm_diameter:
+      value: 50
+      unit: mm
+    friction: 0.04
+    driver: wheel
+    wheel_torque:
+      value: 600
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 87.8622062
+        unit: percent
+        rel_tol: 1.0e-06
+      efficiency_backward:
+        value: 87.8622062
+        unit: percent
+        rel_tol: 1.0e-06
+      worm_torque_result:
+        value: 54.0690499
+        unit: N*m
+        rel_tol: 1.0e-06
+      worm_tangential_force:
+        value: 2162.762
+        unit: N
+        rel_tol: 1.0e-06
+      worm_axial_force:
+        value: 6153.84615
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 6935.17456
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 2371.9694
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4602-X2
+  title: 2.2 kW at 940 rpm, two starts, forces added
+  kind: cross_check
+  source: 'm = 6.3 mm, d_1 = 63 mm, 2/40 teeth, μ = 0.06: T_1 = 22.349418 N·m. F_n = F_t1/(cos 20°·sin γ + μ·cos
+    γ) = 2918.2891 N, F_x1 = F_n·(cos 20°·cos γ − μ·sin γ) = 2654.7018 N, T_2 = 334.49243 N·m.'
+  inputs:
+    module:
+      value: 6.3
+      unit: mm
+    starts: 2
+    wheel_teeth: 40
+    worm_diameter:
+      value: 63
+      unit: mm
+    friction: 0.06
+    worm_power:
+      value: 2.2
+      unit: kW
+    worm_speed:
+      value: 940
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      normal_force:
+        value: 2918.2891
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 998.113657
+        unit: N
+        rel_tol: 1.0e-06
+      worm_axial_force:
+        value: 2654.70181
+        unit: N
+        rel_tol: 1.0e-06
+      wheel_torque_result:
+        value: 334.492428
+        unit: N*m
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 74.832471
+        unit: percent
+        rel_tol: 1.0e-06
+      input_power:
+        value: 2.2
+        unit: kW
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.553685638
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4602-B1
+  title: No friction
+  kind: boundary
+  source: 'Without friction the efficiency is 1 and the forces are those of NASA RP-1152: F_n = F_t1/(cos 20°·sin
+    γ) = 13384.0828 N, F_x1 = F_n·cos 20°·cos γ, F_r = F_n·sin 20°.'
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    worm_diameter:
+      value: 72
+      unit: mm
+    friction: 0
+    worm_torque:
+      value: 50
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 13384.0828
+        unit: N
+        rel_tol: 1.0e-06
+      worm_axial_force:
+        value: 12500.0
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 4577.6259
+        unit: N
+        rel_tol: 1.0e-06
+      wheel_torque_result:
+        value: 1550.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4602-B2
+  title: Just self-locking
+  kind: boundary
+  source: μ_s = tan γ·cos 20° = 0.10441029. A little more friction and the wheel cannot drive; the efficiency of
+    the driving worm is then below one half, tan γ/tan 2γ = 0.493827.
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    worm_diameter:
+      value: 72
+      unit: mm
+    friction: 0.104410291303
+    worm_torque:
+      value: 50
+      unit: N*m
+  expect:
+    warnings:
+    - self_locking
+    results:
+      locking_friction:
+        value: 0.104410291
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 49.382716
+        unit: percent
+        rel_tol: 1.0e-06
+      efficiency_backward:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-4602-R1
+  title: Wheel against a self-locking worm
+  kind: reject
+  source: With μ = 0.12 the friction angle is larger than the lead angle.
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    worm_diameter:
+      value: 72
+      unit: mm
+    friction: 0.12
+    driver: wheel
+    wheel_torque:
+      value: 500
+      unit: N*m
+  expect_error: out_of_scope
+- id: M-4602-R2
+  title: Power without speed
+  kind: reject
+  source: Power alone does not give a torque.
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    worm_diameter:
+      value: 72
+      unit: mm
+    friction: 0.05
+    worm_power:
+      value: 5
+      unit: kW
+  expect_error: missing_input

@@ -1,0 +1,213 @@
+calculation: mechanical/M-4701
+cases:
+- id: M-4701-P1
+  title: Table of simple epicyclic trains
+  kind: published
+  source: 'NASA RP-1152, table 21: with the ring gear fixed and one turn of the arm the sun makes 1 + N_R/N_S turns;
+    1 + 72/24 = 4.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    carrier_speed:
+      value: 1
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      sun_speed_result:
+        value: 4.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      ratio_ring_held:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4701-P2
+  title: Sun fixed
+  kind: published
+  source: 'NASA RP-1152, table 21: with the sun fixed and one turn of the arm the ring gear makes 1 + N_S/N_R turns;
+    1 + 24/72 = 1.33333.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    carrier_speed:
+      value: 1
+      unit: rpm
+    sun_speed:
+      value: 0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      ring_speed_result:
+        value: 1.33333333
+        unit: rpm
+        rel_tol: 1.0e-06
+      ratio_sun_held:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4701-V1
+  title: Motor on the sun, ring gear held
+  kind: hand_calculation
+  source: 'z_s = 24, z_r = 72, z_p = 24: n_c = 1500/4 = 375 rpm. Relative to the carrier the sun turns at 1125 rpm,
+    so the planets turn at −1125 rpm on their pins and at −750 rpm in space. f_z = 1125·24/60 = 450 Hz.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      carrier_speed_result:
+        value: 375.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: -1125.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_speed:
+        value: -750.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      mesh_frequency_sun:
+        value: 450.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      ratio_carrier_held:
+        value: -3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4701-X1
+  title: Differential with stepped planets, rolling circles
+  kind: cross_check
+  source: 'Sun 20, planets 25 and 20, ring 65 teeth, equal modules. Sun at 980 and ring at −120 rpm. Equal velocities
+    of the pitch circles at both contact points give two equations: n_c = 97.283951 rpm, n_p = -608.888889 rpm.'
+  inputs:
+    sun_teeth: 20
+    ring_teeth: 65
+    planet_teeth: 25
+    planet_teeth_ring: 20
+    sun_speed:
+      value: 980
+      unit: rpm
+    ring_speed:
+      value: -120
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      carrier_speed_result:
+        value: 97.2839506
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_speed:
+        value: -608.888889
+        unit: rpm
+        rel_tol: 1.0e-06
+      ratio_carrier_held:
+        value: -4.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      mesh_frequency_ring:
+        value: 235.390947
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: M-4701-B1
+  title: Set turning as a block
+  kind: boundary
+  source: 'Sun and ring at the same speed: carrier and planets turn along and nothing rolls.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    sun_speed:
+      value: 100
+      unit: rpm
+    ring_speed:
+      value: 100
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      carrier_speed_result:
+        value: 100.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_speed:
+        value: 100.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: 0.0
+        unit: rpm
+        abs_tol: 1.0e-09
+      mesh_frequency_sun:
+        value: 0.0
+        unit: Hz
+        abs_tol: 1.0e-09
+- id: M-4701-B2
+  title: Planet one tooth smaller
+  kind: boundary
+  source: '24 + 2·23 = 70 is not 72: the ratio stays 4, but the set needs profile shift.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planet_teeth: 23
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+  expect:
+    warnings:
+    - needs_profile_shift
+    results:
+      carrier_speed_result:
+        value: 375.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      planet_bearing_speed:
+        value: -1173.91304
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-4701-R1
+  title: Three speeds given
+  kind: reject
+  source: Two speeds fix the third.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    carrier_speed:
+      value: 300
+      unit: rpm
+  expect_error: conflicting_inputs
+- id: M-4701-R2
+  title: Sun larger than the ring
+  kind: reject
+  source: The ring gear has to enclose sun and planets.
+  inputs:
+    sun_teeth: 72
+    ring_teeth: 24
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+  expect_error: invalid_value

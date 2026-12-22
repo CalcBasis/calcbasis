@@ -1,0 +1,262 @@
+calculation: mechanical/M-4601
+cases:
+- id: M-4601-P1
+  title: Worm with m = 2.5 mm, 1 start, q = 8
+  kind: published
+  source: 'IS 3734:1983, table 1: d = 20, d_a = 25, d_f = 14.09 mm, lead angle 7°08′, axial pitch 7.854 mm.'
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    starts: 1
+    wheel_teeth: 31
+    diameter_quotient: 8
+  expect:
+    no_warnings: true
+    results:
+      worm_reference_diameter:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_tip_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_root_diameter:
+        value: 14.09
+        unit: mm
+        rel_tol: 0.0006
+      lead_angle:
+        value: 7.13333333
+        unit: deg
+        rel_tol: 0.002
+      axial_pitch:
+        value: 7.854
+        unit: mm
+        rel_tol: 0.0002
+- id: M-4601-P2
+  title: Worm with m = 12 mm, 4 starts, q = 8
+  kind: published
+  source: 'IS 3734:1983, table 1: d = 96, d_a = 120, d_f = 72.77 mm, lead angle 26°34′, axial pitch 37.699 mm.'
+  inputs:
+    module:
+      value: 12
+      unit: mm
+    starts: 4
+    wheel_teeth: 31
+    diameter_quotient: 8
+  expect:
+    no_warnings: true
+    results:
+      worm_reference_diameter:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_tip_diameter:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_root_diameter:
+        value: 72.77
+        unit: mm
+        rel_tol: 0.0006
+      lead_angle:
+        value: 26.5666667
+        unit: deg
+        rel_tol: 0.002
+      axial_pitch:
+        value: 37.699
+        unit: mm
+        rel_tol: 0.0002
+- id: M-4601-P3
+  title: Worm with m = 1.25 mm, 2 starts, q = 10
+  kind: published
+  source: 'IS 3734:1983, table 1: d = 12.5, d_a = 15, d_f = 9.61 mm, lead angle 11°19′, axial pitch 3.927 mm.'
+  inputs:
+    module:
+      value: 1.25
+      unit: mm
+    starts: 2
+    wheel_teeth: 31
+    diameter_quotient: 10
+  expect:
+    no_warnings: true
+    results:
+      worm_reference_diameter:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_tip_diameter:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_root_diameter:
+        value: 9.61
+        unit: mm
+        rel_tol: 0.0006
+      lead_angle:
+        value: 11.3166667
+        unit: deg
+        rel_tol: 0.002
+      axial_pitch:
+        value: 3.927
+        unit: mm
+        rel_tol: 0.0002
+- id: M-4601-P4
+  title: Worm with m = 11 mm, 5 starts, q = 8
+  kind: published
+  source: 'IS 3734:1983, table 1: d = 88, d_a = 110, d_f = 68.95 mm, lead angle 32°00′, axial pitch 34.558 mm.'
+  inputs:
+    module:
+      value: 11
+      unit: mm
+    starts: 5
+    wheel_teeth: 31
+    diameter_quotient: 8
+  expect:
+    no_warnings: true
+    results:
+      worm_reference_diameter:
+        value: 88.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_tip_diameter:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      worm_root_diameter:
+        value: 68.95
+        unit: mm
+        rel_tol: 0.0006
+      lead_angle:
+        value: 32.0
+        unit: deg
+        rel_tol: 0.002
+      axial_pitch:
+        value: 34.558
+        unit: mm
+        rel_tol: 0.0002
+- id: M-4601-P5
+  title: Gear pair R 6/31/9/8
+  kind: published
+  source: 'IS 3734:1983, 5.1: 6 starts, 31 teeth, q = 9 and m = 8 mm belong to a centre distance of 160 mm.'
+  inputs:
+    module:
+      value: 8
+      unit: mm
+    starts: 6
+    wheel_teeth: 31
+    diameter_quotient: 9
+  expect:
+    no_warnings: true
+    results:
+      centre_distance_result:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      profile_shift_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      gear_ratio:
+        value: 5.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4601-X1
+  title: Pair 4/19/8/1.85 at 25 mm, worm as a helical gear
+  kind: cross_check
+  source: 'The standard gives 25 mm for this pair, 24.975 mm without shift: x = 0.025/1.85 = 0.0135135. Taken as
+    a helical gear with β = 90° − γ, the worm has tan α_t = tan 20°/sin γ and d_b = 14.8·cos α_t = 11.478831 mm.
+    The clearances a − d_a1/2 − d_f2/2 and a − d_f1/2 − d_a2/2 are both 0.2·m_n = 0.330938 mm.'
+  inputs:
+    module:
+      value: 1.85
+      unit: mm
+    starts: 4
+    wheel_teeth: 19
+    diameter_quotient: 8
+    centre_distance:
+      value: 25
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      profile_shift_result:
+        value: 0.0135135135
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 11.4788308
+        unit: mm
+        rel_tol: 1.0e-06
+      wheel_root_diameter:
+        value: 30.8381239
+        unit: mm
+        rel_tol: 1.0e-06
+      wheel_throat_diameter:
+        value: 38.1187612
+        unit: mm
+        rel_tol: 1.0e-06
+      lead:
+        value: 23.2477856
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_pressure_angle:
+        value: 22.142936
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4601-B1
+  title: Large profile shift
+  kind: boundary
+  source: 'm = 4, 1/30 teeth, q = 10: a_0 = 80 mm. At 84.4 mm x = 1.1.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    starts: 1
+    wheel_teeth: 30
+    worm_diameter:
+      value: 40
+      unit: mm
+    centre_distance:
+      value: 84.4
+      unit: mm
+  expect:
+    warnings:
+    - large_profile_shift
+    results:
+      profile_shift_result:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      quotient_result:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4601-R1
+  title: Centre distance and shift
+  kind: reject
+  source: Only one of the two is free.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    starts: 1
+    wheel_teeth: 30
+    diameter_quotient: 10
+    centre_distance:
+      value: 80
+      unit: mm
+    profile_shift: 0.1
+  expect_error: conflicting_inputs
+- id: M-4601-R2
+  title: No worm size
+  kind: reject
+  source: Neither diameter quotient nor worm diameter is given.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    starts: 1
+    wheel_teeth: 30
+  expect_error: missing_input
