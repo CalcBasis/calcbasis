@@ -231,3 +231,37 @@ def test_filter_volume_and_time_are_inverse():
     }
     minutes = _run("S-6201", filtrate_volume="6 m**3", **cake)["time"]
     assert _run("S-6201", filtration_time=f"{minutes} min", **cake)["volume"] == pytest.approx(6, rel=1e-9)
+
+
+def test_standard_cyclone_matches_the_cut_size_calculation():
+    gas = {"gas_flow": "9000 m**3/h", "body_diameter": "1 m", "particle_density": "1500 kg/m**3"}
+    air = {"gas_density": "1.2 kg/m**3", "gas_viscosity": "0.018 mPa*s"}
+    cut = _run("S-6001", **gas, **air)["cut_diameter"]
+    assert _run("S-6003", **gas)["cut_diameter"] == pytest.approx(cut, rel=1e-9)
+
+
+def test_filtration_test_feeds_the_filter_calculation():
+    cake = {
+        "filter_area": "0.05 m**2",
+        "pressure_drop": "2 bar",
+        "viscosity": "1 mPa*s",
+        "solids_per_filtrate": "40 kg/m**3",
+    }
+    known = {"cake_resistance": "2e11 m/kg", "medium_resistance": "3e10 1/m"}
+    readings = [
+        {
+            "time": f"{_run('S-6201', filtrate_volume=f'{volume} L', **cake, **known)['time']} min",
+            "filtrate": f"{volume} L",
+        }
+        for volume in (0.5, 1, 2, 4)
+    ]
+    found = _run("S-6202", readings=readings, **cake)
+    assert found["cake_resistance"] == pytest.approx(2e11, rel=1e-6)
+    assert found["medium_resistance"] == pytest.approx(3e10, rel=1e-6)
+
+
+def test_flash_tank_matches_the_flash_steam_calculation():
+    tank = _run("S-2304", water_flow="1000 kg/h", inlet_pressure="800 kPa", tank_pressure="120 kPa")
+    flash = _run("P-415", condensate_flow="1000 kg/h", upstream_pressure="800 kPa", flash_pressure="120 kPa")
+    assert tank["steam_flow"] == pytest.approx(flash["flash_steam_flow"], rel=1e-9)
+    assert tank["steam_volume_flow"] == pytest.approx(flash["flash_steam_volume_flow"], rel=1e-9)

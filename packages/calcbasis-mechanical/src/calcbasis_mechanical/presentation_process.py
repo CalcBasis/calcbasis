@@ -192,6 +192,25 @@ PROCESS = {
             r"h_1 = \frac{4\, Q_l \cdot 1\ \mathrm{min}}{\pi D^2}",
         ],
     },
+    "mechanical/S-1106": {
+        "group": "separation-basics",
+        "slug": "s-1106-level-change-time",
+        "featured_case": "S-1106-V1",
+        "guidance": (
+            "Use this to set alarms and trips: the level must not reach the limit before somebody can "
+            "act. Enter the flows as they are during the upset, for example an outflow of zero when the "
+            "pump stops."
+        ),
+        "formulas_latex": [
+            r"Q_n = Q_{in} - Q_{out}",
+            r"V = \frac{\pi D^2}{4}\, |h_2 - h_1| \quad \text{(vertical)}",
+            r"V = L\, |S(h_2) - S(h_1)| \quad \text{(horizontal)}",
+            r"S(h) = R^2 \arccos\frac{R - h}{R} - (R - h) \sqrt{2 R h - h^2}, \quad R = \frac{D}{2}",
+            r"t = \frac{V}{|Q_n|}",
+            r"v_h = \frac{Q_n}{A_1}, \quad A_1 = \text{surface at} \ h_1",
+            r"t_s = t - t_r",
+        ],
+    },
     "mechanical/S-1201": {
         "group": "gas-liquid-separators",
         "slug": "s-1201-nozzle-momentum-limit",
@@ -274,6 +293,41 @@ PROCESS = {
             r"a = \frac{4 (1 - \varepsilon)}{d_w}",
         ],
     },
+    "mechanical/S-2303": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2303-flash-drum",
+        "featured_case": "S-2303-V1",
+        "guidance": (
+            "Use this when you know the enthalpies from a property table or a simulator. For water and "
+            "steam mechanical/S-2304 finds them from the pressures. Then check the height of the drum and "
+            "the nozzles."
+        ),
+        "formulas_latex": [
+            r"x_v = \frac{h_f - h_l}{h_v - h_l}",
+            r"W_v = x_v\, W_f, \quad W_l = W_f - W_v, \quad Q_v = \frac{W_v}{\rho_v}",
+            r"v_{max} = K \sqrt{\frac{\rho_l - \rho_v}{\rho_v}}",
+            r"D_{min} = \sqrt{\frac{4\, Q_v}{\pi\, v_{max}}}",
+            r"v_v = \frac{4\, Q_v}{\pi D^2}, \quad D = D_{min} \ \text{if not given}",
+            r"V_l = \frac{W_l\, t_l}{\rho_l}, \quad H_l = \frac{4\, V_l}{\pi D^2}",
+        ],
+    },
+    "mechanical/S-2304": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2304-steam-flash-tank",
+        "featured_case": "S-2304-V1",
+        "guidance": (
+            "Use this for boiler blowdown, for hot condensate from steam traps and for the vent of a "
+            "condensate receiver. Enter the largest flow that can occur, and give the limit of the sewer "
+            "to get the cooling water."
+        ),
+        "formulas_latex": [
+            r"x_s = \frac{h_1 - h_2}{h_{fg2}} \quad \text{(IAPWS-IF97)}",
+            r"W_s = x_s\, W, \quad W_l = W - W_s, \quad Q_s = W_s\, v_{g2}",
+            r"D_t = \sqrt{\frac{4\, Q_s}{\pi\, v_t}}",
+            r"d_a = \sqrt{\frac{4\, Q_s}{\pi\, v_a}}",
+            r"W_c = W_l\, \frac{h_2 - h_m}{h_m - h_c}",
+        ],
+    },
     "mechanical/S-3001": {
         "group": "liquid-liquid-separators",
         "slug": "s-3001-liquid-droplet-settling",
@@ -322,6 +376,43 @@ PROCESS = {
             r"H_i = \frac{H_o + h_f - H_1\, \rho_1 / \rho_2}{1 - \rho_1 / \rho_2}, \quad H_o = H_2",
             r"h_1 = H_1 - H_i, \quad \Delta H = H_1 - H_o",
             r"k_i = \frac{1}{1 - \rho_1 / \rho_2}",
+        ],
+    },
+    "mechanical/S-3105": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3105-three-phase-separator-weirs",
+        "featured_case": "S-3105-V1",
+        "guidance": (
+            "Use this for separators with an oil bucket and a water weir, where no controller holds the "
+            "interface. Check the result at the largest and at the smallest flow, because the crests over "
+            "the weirs change."
+        ),
+        "formulas_latex": [
+            r"c_o = 750 \left( \frac{Q_o}{b_o} \right)^{2/3}, \quad c_w = 750 \left( \frac{Q_w}{b_w} \right)^{2/3}",
+            r"H_t = H_o + c_o",
+            r"H_i = \frac{\rho_w (H_{wu} + c_w) - \rho_o H_t}{\rho_w - \rho_o}",
+            r"H_{wu} = H_i + \frac{\rho_o}{\rho_w} (H_t - H_i) - c_w \quad \text{if} \ H_i = H_g \ \text{is given}",
+            r"s_o = H_t - H_i, \quad \Delta H = H_o - H_{wu}",
+            r"k_s = \frac{\rho_w}{\rho_w - \rho_o}",
+        ],
+    },
+    "mechanical/S-3106": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3106-three-phase-residence-time",
+        "featured_case": "S-3106-V1",
+        "guidance": (
+            "Use this for a separator with known levels, to see whether oil and water have the time they "
+            "need. The required times come from bottle tests with your oil or from the standard of the "
+            "project. The levels follow from mechanical/S-3105."
+        ),
+        "formulas_latex": [
+            r"S(h) = R^2 \arccos\frac{R - h}{R} - (R - h) \sqrt{2 R h - h^2}, \quad R = \frac{D}{2}",
+            r"A_w = S(h_w), \quad A_o = S(h_l) - S(h_w)",
+            r"V_o = A_o L_e, \quad V_w = A_w L_e",
+            r"t_o = \frac{V_o}{Q_o}, \quad t_w = \frac{V_w}{Q_w}",
+            r"u_o = \frac{Q_o}{A_o}, \quad u_w = \frac{Q_w}{A_w}",
+            r"x_g = 1 - \frac{4 (A_o + A_w)}{\pi D^2}",
+            r"L_n = L_e \max\left( \frac{t_{ro}}{t_o},\, \frac{t_{rw}}{t_w} \right)",
         ],
     },
     "mechanical/S-4001": {
@@ -623,6 +714,23 @@ PROCESS = {
             r"x_N = \frac{N}{N_{js}}",
         ],
     },
+    "mechanical/S-5008": {
+        "group": "mixing-agitators",
+        "slug": "s-5008-gas-liquid-mass-transfer",
+        "featured_case": "S-5008-V1",
+        "guidance": (
+            "Use this for a first estimate of fermenters, aerated reactors and oxidation tanks. Take the "
+            "power with gas. Give the content at saturation to get the oxygen that dissolves each hour, "
+            "and compare it with what the process uses."
+        ),
+        "formulas_latex": [
+            r"P_V = \frac{P_g}{V}, \quad v_s = \frac{4\, Q_g}{\pi T_k^2}, \quad q_v = \frac{Q_g}{V}",
+            r"k_La = 0.026\, P_V^{0.4}\, v_s^{0.5} \quad \text{(water)}",
+            r"k_La = 0.002\, P_V^{0.7}\, v_s^{0.2} \quad \text{(salt solution)}",
+            r"k_h = 3600\, k_La",
+            r"r_o = k_La\, (c_s - c_l), \quad W_o = r_o V, \quad e_o = \frac{W_o}{P_g}",
+        ],
+    },
     "mechanical/S-5010": {
         "group": "mixing-agitators",
         "slug": "s-5010-helical-ribbon-mixer",
@@ -659,6 +767,21 @@ PROCESS = {
             r"P_2 = P_1\, r_P",
         ],
     },
+    "mechanical/S-5012": {
+        "group": "mixing-agitators",
+        "slug": "s-5012-agitation-intensity-scale",
+        "featured_case": "S-5012-V1",
+        "guidance": (
+            "Use this to choose the speed of an agitator for blending when no test exists, or to compare "
+            "two tanks. Levels 3 to 6 suit most process tanks. The power for the speed follows from "
+            "mechanical/S-5001."
+        ),
+        "formulas_latex": [
+            r"Q = N_Q\, N D^3, \quad v_b = \frac{4\, Q}{\pi T_k^2}, \quad N = N_g \ \text{if no speed is given}",
+            r"S_a = \frac{v_b}{6\ \mathrm{ft/min}} = \frac{v_b}{1.8288\ \mathrm{m/min}}",
+            r"N_1 = \frac{6\ \mathrm{ft/min} \cdot \pi T_k^2}{4\, N_Q D^3}, \quad N_g = S_g\, N_1",
+        ],
+    },
     "mechanical/S-5101": {
         "group": "mixing-agitators",
         "slug": "s-5101-static-mixer",
@@ -677,6 +800,25 @@ PROCESS = {
             r"P = \Delta p\, (Q_1 + Q_2)",
             r"\text{laminar:} \ (K_L, K_i) = (6.9, 0.87),\ (37.5, 0.63),\ (7.8, 0.85),\ (5.6, 0.83)",
             r"\text{turbulent:} \ (K_L, K_i) = (150, 0.50),\ (500, 0.46),\ (100, 0.87),\ (130, 0.40)",
+        ],
+    },
+    "mechanical/S-5102": {
+        "group": "mixing-agitators",
+        "slug": "s-5102-jet-mixing-time",
+        "featured_case": "S-5102-V1",
+        "guidance": (
+            "Use this for storage and blend tanks that are mixed by a pump instead of an agitator. Give "
+            "the flow to get the time, or the time to get the flow. A nozzle that points slightly upwards "
+            "across the tank gives the longest jet."
+        ),
+        "formulas_latex": [
+            r"u_j = \frac{4\, Q}{\pi d_j^2}, \quad Q = Q_g \ \text{if no flow is given}",
+            r"z_j = \min\left( \frac{H}{\sin \beta},\, \frac{T_k}{\cos \beta} \right)",
+            r"\varphi = 9.34 \ (\beta > 15^\circ), \quad 13.8 \ (\beta \le 15^\circ)",
+            r"t_m = \frac{\varphi\, T_k^2 H}{u_j\, d_j\, z_j}",
+            r"Q_g = \frac{\pi\, \varphi\, T_k^2 H d_j}{4\, t_g\, z_j}",
+            r"t_F = \frac{9\, T_k^2}{u_j\, d_j}",
+            r"t_c = \frac{\pi T_k^2 H}{4\, Q}, \quad P_j = \frac{\rho\, Q\, u_j^2}{2}, \quad Re = \frac{\rho\, u_j d_j}{\mu}",
         ],
     },
     "mechanical/S-6001": {
@@ -710,6 +852,42 @@ PROCESS = {
             r"P = \frac{\Delta p\, Q}{\eta_f}",
         ],
     },
+    "mechanical/S-6003": {
+        "group": "cyclones",
+        "slug": "s-6003-standard-cyclone-dimensions",
+        "featured_case": "S-6003-V1",
+        "guidance": (
+            "Use this to get the full set of dimensions of a dust cyclone for a drawing. Start with the "
+            "general purpose type; take a high efficiency type for fine dust and a high throughput type "
+            "for coarse dust and little space."
+        ),
+        "formulas_latex": [
+            r"D = \sqrt{\frac{Q}{z\, v_g\, x_a x_b}} \quad \text{or} \quad D = D_g",
+            r"(a, b, D_e, S, L_b, L_c, D_d) = (x_a, x_b, x_e, x_S, x_L, x_c, x_d)\, D",
+            r"v_i = \frac{Q}{z\, a\, b}",
+            r"N_e = \frac{L_b + L_c / 2}{a}",
+            r"d_{50} = \sqrt{\frac{9\, \mu\, b}{2 \pi N_e v_i (\rho_p - \rho_g)}}",
+        ],
+    },
+    "mechanical/S-6005": {
+        "group": "cyclones",
+        "slug": "s-6005-hydrocyclone-cut-size",
+        "featured_case": "S-6005-V1",
+        "guidance": (
+            "Use this to choose hydrocyclones for removing sand or for classifying ground ore. Several "
+            "small cyclones give a finer cut than one large one. The number of cyclones is for the feed; "
+            "add spare ones."
+        ),
+        "formulas_latex": [
+            r"d_b = 2.84\, D^{0.66} \quad (\mathrm{\mu m},\ \mathrm{cm})",
+            r"C_1 = \left( \frac{0.53 - C}{0.53} \right)^{-1.43}",
+            r"C_2 = 3.27\, \Delta p^{-0.28} \quad (\mathrm{kPa})",
+            r"C_3 = \sqrt{\frac{1650}{\rho_s - \rho_l}} \quad (\mathrm{kg/m^3})",
+            r"d_{50} = d_b\, C_1 C_2 C_3",
+            r"D: \ \text{from the same equations if} \ d_g \ \text{is given}",
+            r"Q = 0.0094\, \sqrt{\Delta p}\, D^2 \quad (\mathrm{m^3/h},\ \mathrm{kPa},\ \mathrm{cm}), \quad n_z = \left\lceil \frac{Q_f}{Q} \right\rceil",
+        ],
+    },
     "mechanical/S-6101": {
         "group": "settling-filtration",
         "slug": "s-6101-settling-basin",
@@ -726,6 +904,23 @@ PROCESS = {
             r"w = \sqrt{\frac{4\, g\, d (\rho_p - \rho)}{3\, C_D\, \rho}}, \quad d_0: \ w(d_0) = v_0",
             r"u = \frac{Q}{W H}, \quad t_r = \frac{L\, W H}{Q}",
             r"Re = \frac{4\, \rho\, Q}{\mu\, (W + 2 H)}",
+        ],
+    },
+    "mechanical/S-6102": {
+        "group": "settling-filtration",
+        "slug": "s-6102-thickener-area",
+        "featured_case": "S-6102-V1",
+        "guidance": (
+            "Use this with settling tests of your own slurry. Test several contents between feed and "
+            "underflow, because the layer that settles too slowly for its load is often in between. For "
+            "clean single grains mechanical/S-1007 estimates the velocities."
+        ),
+        "formulas_latex": [
+            r"G_i = \frac{v_i}{1/C_i - 1/C_u}, \quad G_L = \min G_i",
+            r"M_s = Q_f\, C_f",
+            r"A = \frac{M_s}{x_a\, G_L}, \quad D = \sqrt{\frac{4 A}{\pi}}",
+            r"a_u = \frac{A}{M_s}",
+            r"Q_u = \frac{M_s}{C_u}, \quad Q_o = Q_f - Q_u, \quad u_o = \frac{Q_o}{A}",
         ],
     },
     "mechanical/S-6104": {
@@ -764,6 +959,22 @@ PROCESS = {
             r"t_w = \frac{V_w}{Q_e}, \quad x_c = \frac{\alpha_u\, c\, V}{\alpha_u\, c\, V + R_m A}",
         ],
     },
+    "mechanical/S-6202": {
+        "group": "settling-filtration",
+        "slug": "s-6202-filtration-test",
+        "featured_case": "S-6202-V1",
+        "guidance": (
+            "Use this before mechanical/S-6201: filter a sample on a small leaf at constant pressure and "
+            "note time and filtrate. Two tests at different pressures show whether more pressure will "
+            "help."
+        ),
+        "formulas_latex": [
+            r"y_i = \frac{t_i}{V_i}, \quad y = k_p V + b_p \ \text{(least squares)}",
+            r"\alpha = \frac{2\, k_p\, A^2 \Delta p}{\mu\, c}",
+            r"R_m = \frac{b_p\, A\, \Delta p}{\mu}",
+            r"n = \frac{\ln (\alpha_2 / \alpha)}{\ln (\Delta p_2 / \Delta p)}",
+        ],
+    },
     "mechanical/S-6301": {
         "group": "particle-beds",
         "slug": "s-6301-fixed-bed-ergun",
@@ -800,6 +1011,59 @@ PROCESS = {
             r"n_f = \frac{u}{u_{mf}}",
         ],
     },
+    "mechanical/S-6303": {
+        "group": "particle-beds",
+        "slug": "s-6303-fluidized-bed-velocity-range",
+        "featured_case": "S-6303-V1",
+        "guidance": (
+            "Use this when the bed holds a mix of sizes, as in dryers, coolers and combustors. If there "
+            "is no common velocity, sieve the feed or return the fines with a cyclone. For one size "
+            "mechanical/S-6302 also gives the pressure loss."
+        ),
+        "formulas_latex": [
+            r"Ar = \frac{\rho (\rho_p - \rho)\, g\, d^3}{\mu^2}",
+            r"u_{mf}(d) = \frac{\mu}{\rho\, d} \left[ \sqrt{33.7^2 + 0.0408\, Ar} - 33.7 \right]",
+            r"w(d) = \sqrt{\frac{4\, g\, d (\rho_p - \rho)}{3\, C_D\, \rho}}",
+            r"u_1 = u_{mf}(d_2), \quad u_3 = u_{mf}(d_1)",
+            r"u_2 = w(d_1), \quad w_2 = w(d_2), \quad x_u = \frac{u_2}{u_1}",
+            r"x_1 = \frac{u}{u_1}, \quad x_2 = \frac{u}{u_2}, \quad A = \frac{Q}{u}",
+        ],
+    },
+    "mechanical/S-6304": {
+        "group": "particle-beds",
+        "slug": "s-6304-adsorber-bed-size",
+        "featured_case": "S-6304-V1",
+        "guidance": (
+            "Use this for gas and liquid dryers with molecular sieve or silica gel and for carbon beds. "
+            "The capacity and the length of unused bed come from the maker of the adsorbent. A longer "
+            "time on stream makes better use of the bed but needs more of it."
+        ),
+        "formulas_latex": [
+            r"W = Q\, (c_1 - c_2)",
+            r"D = \sqrt{\frac{4\, Q}{\pi\, u_g}} \ \text{or} \ D = D_g, \quad u = \frac{4\, Q}{\pi D^2}",
+            r"H = \frac{W\, t_a}{q_u\, \rho_b} \cdot \frac{4}{\pi D^2} + L_u",
+            r"M = \rho_b H\, \frac{\pi D^2}{4}, \quad x_b = \frac{W\, t_a}{q_u\, M}",
+            r"t_c = \frac{H}{u}, \quad x_H = \frac{H}{D}",
+            r"n_b = 1 + \left\lceil \frac{t_r}{t_a} \right\rceil",
+        ],
+    },
+    "mechanical/S-6306": {
+        "group": "particle-beds",
+        "slug": "s-6306-empty-bed-contact-time",
+        "featured_case": "S-6306-V1",
+        "guidance": (
+            "Use this for water treatment with activated carbon, softeners and other ion exchangers. The "
+            "contact time sets the volume, the flow per area sets the shape. Leave free height so that "
+            "the bed can expand when it is washed."
+        ),
+        "formulas_latex": [
+            r"V_b = \frac{Q\, t_e}{z}",
+            r"D = \sqrt{\frac{4\, Q}{\pi z\, u_g}} \ \text{or} \ D = D_g, \quad u = \frac{4\, Q}{\pi z D^2}",
+            r"H = \frac{4\, V_b}{\pi D^2}, \quad H_s = H (1 + x_f)",
+            r"b_h = \frac{1}{t_e}",
+            r"n_b = \frac{q_t\, x_q}{c_i}, \quad t_r = n_b\, t_e, \quad V_t = n_b V_b",
+        ],
+    },
     "mechanical/S-7001": {
         "group": "surge-expansion-vessels",
         "slug": "s-7001-surge-drum-volume",
@@ -832,6 +1096,57 @@ PROCESS = {
             r"\text{diaphragm:} \ x_a = 1 - \frac{p_1 + p_a}{p_2 + p_a}",
             r"\text{air cushion:} \ x_a = \frac{p_a}{p_1 + p_a} - \frac{p_a}{p_2 + p_a}",
             r"V_t = \frac{V_e}{x_a}, \quad x_t = \frac{V_t}{V_s}",
+        ],
+    },
+    "mechanical/S-7003": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7003-open-expansion-tank",
+        "featured_case": "S-7003-V1",
+        "guidance": (
+            "Use this for heating and cooling circuits that are open to the air at their highest point, "
+            "and for hot oil systems with a vented tank. For a closed tank under pressure use "
+            "mechanical/S-7002."
+        ),
+        "formulas_latex": [
+            r"e = \frac{\rho(t_1)}{\rho(t_2)} - 1 \ \text{(water)} \quad \text{or} \quad e = e_g",
+            r"V_e = e\, V_s, \quad V_r = x_r V_s",
+            r"V_t = \frac{V_e + V_r}{x_u}",
+            r"\Delta h = \frac{V_e}{A}, \quad h_u = \frac{V_e + V_r}{A}",
+        ],
+    },
+    "mechanical/S-7004": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7004-pump-suction-vessel",
+        "featured_case": "S-7004-V1",
+        "guidance": (
+            "Use this for reflux drums, condensate tanks and day tanks that feed a pump. For a boiling "
+            "liquid the pressure in the vessel does not help, and only the height counts. The last result "
+            "shows how high the vessel must stand to make full use of its volume."
+        ),
+        "formulas_latex": [
+            r"h_p = \max\left[ 0,\, H_r + H_m + h_f - \frac{p_s - p_v}{\rho\, g} - z \right]",
+            r"h_{min} = \max(h_p,\, S)",
+            r"V_w = Q\, t, \quad h_n = h_{min} + \frac{4\, V_w}{\pi D^2}",
+            r"V_d = \frac{\pi D^2}{4}\, h_{min}",
+            r"H_a = \frac{p_s - p_v}{\rho\, g} + z + h_{min} - h_f",
+            r"z_{min} = \max\left[ 0,\, H_r + H_m + h_f - \frac{p_s - p_v}{\rho\, g} - S \right]",
+        ],
+    },
+    "mechanical/S-7010": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7010-liquid-seal-drum",
+        "featured_case": "S-7010-V1",
+        "guidance": (
+            "Use this for water seals on vent lines, gas holders and flare headers and for vacuum legs. "
+            "Give the largest vacuum as well if the line can cool down or empty, because then the liquid "
+            "is sucked up into the leg."
+        ),
+        "formulas_latex": [
+            r"H_s = \frac{p_s}{\rho\, g}",
+            r"h_s = H_s \left( 1 - \frac{d^2}{D^2} \right), \quad y = H_s - h_s",
+            r"H_v = \frac{p_v}{\rho\, g}, \quad x = H_v\, \frac{d^2}{D^2}",
+            r"H_l = h_s + H_v \left( 1 - \frac{d^2}{D^2} \right)",
+            r"D_{min} = d\, \sqrt{\frac{H_v}{h_s}} \ge d",
         ],
     },
 }

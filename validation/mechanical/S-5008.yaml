@@ -1,0 +1,97 @@
+calculation: mechanical/S-5008
+cases:
+- id: S-5008-V1
+  title: 1 kW/m³ in water
+  kind: hand_calculation
+  source: v_s = 0.0265258 m/s; 0.026 x 1000^0.4 x v_s^0.5 = 0.0671132 1/s; 6 g/m³ of difference dissolve 1.449645 kg/(m³
+    h).
+  inputs:
+    gassed_power: 10 kW
+    liquid_volume: 10 m**3
+    gas_flow: 300 m**3/h
+    tank_diameter: 2 m
+    saturation: 8 g/m**3
+    dissolved: 2 g/m**3
+  expect:
+    no_warnings: true
+    results:
+      transfer_coefficient:
+        value: 0.0671131756
+        unit: 1/s
+        rel_tol: 1.0e-06
+      transfer_coefficient_hourly:
+        value: 241.607432
+        unit: 1/h
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 1000.0
+        unit: W/m**3
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 26.5258238
+        unit: mm/s
+        rel_tol: 1.0e-06
+      gas_rate:
+        value: 0.5
+        unit: 1/min
+        rel_tol: 1.0e-06
+      transfer_rate:
+        value: 1.44964459
+        unit: kg/(m**3*h)
+        rel_tol: 1.0e-06
+      total_transfer:
+        value: 14.4964459
+        unit: kg/h
+        rel_tol: 1.0e-06
+      transfer_per_energy:
+        value: 1.44964459
+        unit: kg/(kW*h)
+        rel_tol: 1.0e-06
+- id: S-5008-V2
+  title: The same with a salt solution
+  kind: hand_calculation
+  source: 0.002 x 1000^0.7 x v_s^0.2 = 0.1218327 1/s.
+  inputs:
+    gassed_power: 10 kW
+    liquid_volume: 10 m**3
+    gas_flow: 300 m**3/h
+    tank_diameter: 2 m
+    liquid: electrolyte
+  expect:
+    no_warnings: true
+    results:
+      transfer_coefficient:
+        value: 0.121832673
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: S-5008-B1
+  title: Unit values
+  kind: boundary
+  source: At 1 W/m³ and 1 m/s only the constant 0.026 is left.
+  inputs:
+    gassed_power: 0.001 kW
+    liquid_volume: 1 m**3
+    gas_flow: 2827.43338823 m**3/h
+    tank_diameter: 1 m
+  expect:
+    results:
+      transfer_coefficient:
+        value: 0.026
+        unit: 1/s
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 1000.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: S-5008-R1
+  title: More gas than at saturation
+  kind: reject
+  source: The gas would leave the liquid.
+  inputs:
+    gassed_power: 10 kW
+    liquid_volume: 10 m**3
+    gas_flow: 300 m**3/h
+    tank_diameter: 2 m
+    saturation: 8 g/m**3
+    dissolved: 9 g/m**3
+  expect_error: invalid_value

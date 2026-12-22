@@ -1,0 +1,139 @@
+calculation: mechanical/S-3105
+cases:
+- id: S-3105-V1
+  title: Water weir 100 mm lower than the oil weir
+  kind: hand_calculation
+  source: 'Both crests are 750 x 0.008^(2/3) = 30 mm. Heads at the bottom: 1000 x 930 = 1000 x H + 800 x (1030 - H), so
+    H = 530 mm.'
+  inputs:
+    oil_flow: 36 m**3/h
+    water_flow: 36 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 1250 mm
+    water_weir_height: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      interface:
+        value: 530.0
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_layer:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_crest:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      water_crest:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_level:
+        value: 1030.0
+        unit: mm
+        rel_tol: 1.0e-06
+      weir_difference:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-3105-V2
+  title: Water weir for an interface at 600 mm
+  kind: hand_calculation
+  source: 600 + 0.8 x 430 = 944 mm of water level, less a crest of 750 x 0.01^(2/3) = 34.811916 mm.
+  inputs:
+    oil_flow: 36 m**3/h
+    water_flow: 72 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 2000 mm
+    interface_height: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      water_weir:
+        value: 909.188084
+        unit: mm
+        rel_tol: 1.0e-06
+      interface:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_layer:
+        value: 430.0
+        unit: mm
+        rel_tol: 1.0e-06
+      weir_difference:
+        value: 90.8119163
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3105-B1
+  title: Hardly any flow
+  kind: boundary
+  source: 'Without crests the balance of the weirs alone counts: (900 - 800)/0.2 = 500 mm.'
+  inputs:
+    oil_flow: 1e-9 m**3/h
+    water_flow: 1e-9 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 1250 mm
+    water_weir_height: 900 mm
+  expect:
+    results:
+      interface:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: S-3105-R1
+  title: Water weir too high
+  kind: reject
+  source: Water would run over the oil weir.
+  inputs:
+    oil_flow: 36 m**3/h
+    water_flow: 36 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 1250 mm
+    water_weir_height: 1000 mm
+  expect_error: out_of_scope
+- id: S-3105-R2
+  title: Water weir too low
+  kind: reject
+  source: Oil would leave with the water.
+  inputs:
+    oil_flow: 36 m**3/h
+    water_flow: 36 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 1250 mm
+    water_weir_height: 790 mm
+  expect_error: out_of_scope
+- id: S-3105-R3
+  title: Neither weir nor interface
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    oil_flow: 36 m**3/h
+    water_flow: 36 m**3/h
+    oil_density: 800 kg/m**3
+    water_density: 1000 kg/m**3
+    oil_weir_height: 1000 mm
+    oil_weir_length: 1250 mm
+    water_weir_length: 1250 mm
+  expect_error: missing_input

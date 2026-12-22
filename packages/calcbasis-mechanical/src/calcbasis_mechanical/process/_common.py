@@ -302,6 +302,103 @@ DISC_STACK = Source(
     url="https://mitocw.ups.edu.ec/courses/chemical-engineering/10-445-separation-processes-for-biochemical-products-summer-2005/lecture-notes/lecture_4.pdf",
     note="Read for the projected area of the discs, integrated from the inner to the outer radius.",
 )
+FLASH_TANK = Source(
+    title="Technical Bulletin, October 2023: Steam flash tanks",
+    publisher="National Institutes of Health, Office of Research Facilities",
+    year=2023,
+    license_status="public_domain",
+    url="https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/23TB/Steam%20Flash%20Tanks%20-%20October%202023%20Technical%20Bulletin_508.pdf",
+    note="Read for the velocities: 10 ft/s of flash steam in the tank and 60 ft/s in the steam outlet.",
+)
+KLA = Source(
+    title="Mass transfer and power characteristics of stirred tanks with Rushton impellers (paper with the correlations of Van't Riet as equations 3 and 4)",
+    publisher="Chemical and Biochemical Engineering Quarterly, Hrcak",
+    license_status="method_cited",
+    section="Equations 3 and 4",
+    url="https://hrcak.srce.hr/file/149663",
+    note="Read for the constants 0.026, 0.4, 0.5 (water) and 0.002, 0.7, 0.2 (electrolyte solutions). The "
+    "first set agrees with the source code of the biosteam library. The paper of Van't Riet (1979) was "
+    "not read.",
+)
+AGITATION_SCALE = Source(
+    title="Take mixing to the max",
+    publisher="Chemical Processing",
+    license_status="method_cited",
+    section="Agitation scale from 1 to 10",
+    url="https://www.chemicalprocessing.com/home/article/11379185/take-mixing-to-the-max",
+    note="Read for the scale: pumping rate over the cross-section of the tank in ft/min, divided by 6, and for "
+    "the words that describe the levels.",
+)
+JET_MIXING = Source(
+    title="Effect of Jet Nozzle Position on Mixing Time in Large Tanks (preprint 202306.0185)",
+    publisher="Preprints.org; published in Processes 11 (2023) 2200",
+    year=2023,
+    license_status="open_license",
+    section="Equations 2 and 10",
+    url="https://www.preprints.org/manuscript/202306.0185/v1",
+    note="Read for the circulation model of Grenville and Tilton with the constants 9.34 and 13.8 and its "
+    "range 0.4 to 1 of liquid height over diameter. Their papers were not read.",
+)
+JET_RECIRCULATION = Source(
+    title="Control of the mixing time in vessels agitated by submerged recirculating jets",
+    publisher="Royal Society Open Science",
+    year=2018,
+    license_status="open_license",
+    section="Equation 1.2",
+    url="https://pmc.ncbi.nlm.nih.gov/articles/PMC5792894/",
+    note="Read for the relation of Fossett and Prosser (1949) with the constant 9.",
+)
+CYCLONE_RATIOS = Source(
+    title="Cyclones (lecture slides), table of standard cyclone proportions",
+    publisher="SlideShare",
+    license_status="method_cited",
+    section="Table of the proportions after Stairmand (1951), Swift (1969) and Lapple (1951)",
+    url="https://www.slideshare.net/slideshow/cyclones-47222507/47222507",
+    note="Read for the proportions of the six standard cyclones. The papers named there were not read.",
+)
+CYCLONE_RATIOS_2 = Source(
+    title="Chapter on industrial cyclone separators, table 1",
+    publisher="IntechOpen",
+    license_status="open_license",
+    section="Table 1",
+    url="https://www.intechopen.com/chapters/6738",
+    note="Second source, read for the high efficiency proportions of Stairmand, which agree.",
+)
+HYDROCYCLONE = Source(
+    title="The sizing and selection of hydrocyclones",
+    publisher="R. A. Arterburn; copy at 911metallurgist.com",
+    license_status="method_cited",
+    section="Equations 2 to 6",
+    url="https://www.911metallurgist.com/blog/wp-content/uploads/2015/10/SIZING-AND-SELECTION-OF-HYDROCYCLONES.pdf",
+    note="Read for the base cut size, the three corrections and the example, whose printed factors 1.1 and "
+    "0.93 follow from the equations.",
+)
+HYDROCYCLONE_FLOW = Source(
+    title="NPTEL course 103103027, Module 5, Lecture 5: hydrocyclones",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod5.pdf",
+    note="Read for the capacity of a standard cyclone, 0.0094 m³/h for 1 kPa and 1 cm.",
+)
+THICKENER = Source(
+    title="Settling tank capacity calculations",
+    publisher="911 Metallurgist",
+    license_status="method_cited",
+    section="Area formula and the example of the Tigre pulp",
+    url="https://www.911metallurgist.com/blog/settling-tank-capacity-calculations/",
+    note="Read for the area by the method of Coe and Clevenger. The example, 14:1 thickened to 2.3:1 at 0.78 "
+    "ft/h, is used as a cross-check.",
+)
+EBCT = Source(
+    title="Granular activated carbon (GAC) fact sheet",
+    publisher="Water Quality Association",
+    year=2016,
+    license_status="method_cited",
+    section="Empty bed contact time",
+    url="https://wqa.org/wp-content/uploads/2022/09/2016_GAC.pdf",
+    note="Read for the definition with its example (1 ft³ at 2.5 US gal/min gives 3 min) and for the usual "
+    "times and surface flows.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",
@@ -387,3 +484,14 @@ def segment_area(diameter: float, depth: float) -> float:
     r = 0.5 * diameter
     depth = min(max(depth, 0.0), diameter)
     return r * r * math.acos((r - depth) / r) - (r - depth) * math.sqrt(depth * (diameter - depth))
+
+
+def fluidization_velocity(d: float, delta: float, rho: float, mu: float) -> float:
+    """Minimum fluidization velocity (m/s) of Wen and Yu for particles of diameter d (m)."""
+    ar = rho * delta * G * d**3 / mu**2
+    return 0.0408 * ar / (math.sqrt(33.7**2 + 0.0408 * ar) + 33.7) * mu / (rho * d)
+
+
+def upright_diameter(flow: float, velocity: float) -> float:
+    """Diameter (m) of the circle that passes the flow (m³/s) with the velocity (m/s)."""
+    return math.sqrt(4.0 * flow / (math.pi * velocity))
