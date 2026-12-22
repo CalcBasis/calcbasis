@@ -1,0 +1,115 @@
+calculation: mechanical/F-2008
+cases:
+- id: F-2008-V1
+  title: Pump at 300 bar, hotter oil and 1000 rpm
+  kind: hand_calculation
+  source: 'For 100 cm³ the test loses 0.05 x 150 = 7.5 L/min; at 300 bar and 20 mm²/s 18.0000 L/min, of 100 L/min at 1000
+    rpm: η = 0.820000.'
+  inputs:
+    machine: pump
+    tested_efficiency: 0.95
+    tested_pressure: 200 bar
+    tested_viscosity: 32 mm**2/s
+    tested_speed: 1500 rpm
+    pressure_difference: 300 bar
+    viscosity: 20 mm**2/s
+    speed: 1000 rpm
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_share:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_flow_scale:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2008-V2
+  title: Motor at 60 % displacement and 400 rpm
+  kind: hand_calculation
+  source: 'A 50 cm³ motor takes 50/0.94 L/min in the test, so 3.191489 L/min leak; then 3.469010 L/min beside 12 L/min of
+    geometric flow: η = 0.7757445.'
+  inputs:
+    machine: motor
+    tested_efficiency: 0.94
+    tested_pressure: 150 bar
+    tested_viscosity: 30 mm**2/s
+    tested_speed: 1000 rpm
+    pressure_difference: 250 bar
+    viscosity: 46 mm**2/s
+    speed: 400 rpm
+    displacement_setting: 0.6
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.775744528
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_flow_scale:
+        value: 1.08695652
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2008-B1
+  title: The tested point itself
+  kind: boundary
+  source: Nothing changes, so the tested efficiency comes back.
+  inputs:
+    machine: pump
+    tested_efficiency: 0.95
+    tested_pressure: 200 bar
+    tested_viscosity: 32 mm**2/s
+    tested_speed: 1500 rpm
+    pressure_difference: 200 bar
+    viscosity: 32 mm**2/s
+    speed: 1500 rpm
+  expect:
+    results:
+      volumetric_efficiency:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_flow_scale:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2008-B2
+  title: Pump at 200 rpm
+  kind: boundary
+  source: The leakage share grows 7.5 times to 37.5 %; flagged.
+  inputs:
+    machine: pump
+    tested_efficiency: 0.95
+    tested_pressure: 200 bar
+    tested_viscosity: 32 mm**2/s
+    tested_speed: 1500 rpm
+    pressure_difference: 200 bar
+    viscosity: 32 mm**2/s
+    speed: 200 rpm
+  expect:
+    warnings:
+    - efficiency_low
+    results:
+      volumetric_efficiency:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2008-R1
+  title: Pump too slow
+  kind: reject
+  source: At 50 rpm the leakage would be 1.5 times the flow.
+  inputs:
+    machine: pump
+    tested_efficiency: 0.95
+    tested_pressure: 200 bar
+    tested_viscosity: 32 mm**2/s
+    tested_speed: 1500 rpm
+    pressure_difference: 200 bar
+    viscosity: 32 mm**2/s
+    speed: 50 rpm
+  expect_error: out_of_scope
