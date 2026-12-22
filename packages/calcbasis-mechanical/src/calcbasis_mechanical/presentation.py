@@ -2483,6 +2483,13 @@ PIPING = {
             "Use this for a cold-formed Z, C or Σ purlin whose top flange is fastened to the sheeting, to Eurocode 3 Part 1-3 10.1: it turns torsion and lateral bending into a lateral load on the free flange, works out the spring K and the lateral moment from table 10.1, and checks the cross-section stresses and the buckling of the free flange. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7309": {
+        "group": "steel-cold-formed",
+        "slug": "g-7309-en-sheeting-diaphragm",
+        "guidance": (
+            "Use this for roof or wall sheeting that also acts as a shear diaphragm, to Eurocode 3 Part 1-3: it gives the shear stiffness of trapezoidal sheeting or liner trays, checks whether a purlin counts as laterally restrained (10.1a), and applies the stressed skin limits of 10.3 to your shear flow and fastener resistances. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

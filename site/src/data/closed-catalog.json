@@ -11600,7 +11600,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{w}"
+          "symbol_latex": "h_w"
         },
         {
           "name": "web_thickness",
@@ -13849,7 +13849,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{w}"
+          "symbol_latex": "h_w"
         },
         {
           "name": "other_flange",
@@ -14220,7 +14220,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7004-en-edge-stiffener-distortional",
       "guidance": "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service.",
-      "updated": "2026-12-22T07:20:04+00:00",
+      "updated": "2026-12-22T07:50:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14791,7 +14791,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7005-en-intermediate-stiffener-distortional",
       "guidance": "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service.",
-      "updated": "2026-12-22T07:20:04+00:00",
+      "updated": "2026-12-22T07:50:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16198,7 +16198,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7303-en-purlin-free-flange",
       "guidance": "Use this for a cold-formed Z, C or Σ purlin whose top flange is fastened to the sheeting, to Eurocode 3 Part 1-3 10.1: it turns torsion and lateral bending into a lateral load on the free flange, works out the spring K and the lateral moment from table 10.1, and checks the cross-section stresses and the buckling of the free flange. It is part of the hosted service.",
-      "updated": "2026-12-22T07:20:04+00:00",
+      "updated": "2026-12-22T07:50:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16735,7 +16735,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7307-en-sheeting-flange-stiffeners",
       "guidance": "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service.",
-      "updated": "2026-12-22T07:20:04+00:00",
+      "updated": "2026-12-22T07:50:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16826,6 +16826,663 @@
                 "value": 0.0,
                 "unit": "1",
                 "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7309",
+      "name": "Sheeting diaphragm: shear stiffness and stressed skin checks (EN 1993-1-3 10.1.1, 10.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Shear stiffness of trapezoidal sheeting (10.1b) or liner trays (10.24), the lateral restraint condition for a purlin (10.1a), and the stressed skin rules of EN 1993-1-3 10.3: diaphragm shear stress ≤ 0.25f_yb/γ_M1, fastener failure hierarchy (25 % and 40 % margins), openings, seam spacing, and liner tray T_v,Rd (10.22) and T_v,Cd (10.23).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sheeting_type",
+          "description": "trapezoidal sheeting or liner_tray.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "trapezoidal",
+            "liner_tray"
+          ],
+          "default": {
+            "value": "trapezoidal",
+            "reason": "roof sheeting"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Basic yield strength f_yb of the sheeting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design thickness t of the sheeting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "purlin_spacing",
+          "description": "Distance s between the purlins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "roof_width",
+          "description": "Width b_roof of the roof (10.1b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_roof",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{roof}"
+        },
+        {
+          "name": "profile_depth",
+          "description": "Profile depth h_w of the sheeting (10.1b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "fastening",
+          "description": "Sheeting fastened at every rib or every second rib (then 0.20S).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "every_rib",
+            "every_second_rib"
+          ],
+          "default": {
+            "value": "every_rib",
+            "reason": "10.1.1(6)"
+          }
+        },
+        {
+          "name": "diaphragm_length",
+          "description": "Overall length L of the liner tray diaphragm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_d"
+        },
+        {
+          "name": "diaphragm_width",
+          "description": "Overall width b = Σb_u of the liner tray diaphragm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_d"
+        },
+        {
+          "name": "tray_width",
+          "description": "Overall width b_u of the wide flange of one tray.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_u"
+        },
+        {
+          "name": "seam_spacing",
+          "description": "Seam fastener spacing (e_s for liner trays).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "seam_edge_distance",
+          "description": "Distance e_u of liner seam fasteners from the wide flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_u"
+        },
+        {
+          "name": "flange_inertia",
+          "description": "I_a of the liner tray wide flange about its own centroid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_a",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_a"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Stiffness factor α for (10.24).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "default": {
+            "value": 2000.0,
+            "reason": "conservative value of 10.3.5(7)",
+            "unit": "N/mm"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "shear_flow",
+          "description": "Diaphragm shear flow at ULS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_v,Ed",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "T_{v,Ed}"
+        },
+        {
+          "name": "service_shear_flow",
+          "description": "Diaphragm shear flow at SLS (liner trays).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_v,ser",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "T_{v,ser}"
+        },
+        {
+          "name": "purlin_warping_constant",
+          "description": "Warping constant I_w of the purlin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_w",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "purlin_torsion_constant",
+          "description": "Torsion constant I_t of the purlin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_t",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "purlin_minor_inertia",
+          "description": "I_z of the purlin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_z",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "purlin_span",
+          "description": "Span L of the purlin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "purlin_height",
+          "description": "Height h of the purlin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "seam_fastener_resistance",
+          "description": "Tearing resistance of the seam fasteners along the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_seam",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{seam}"
+        },
+        {
+          "name": "end_fastener_resistance",
+          "description": "Resistance of the end sheet-to-member fasteners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_end",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{end}"
+        },
+        {
+          "name": "purlin_fastener_resistance",
+          "description": "Sheet-to-purlin fasteners under shear with wind uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "other_mode_resistance",
+          "description": "Lowest resistance of any other failure mode.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_o",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Openings as a percentage of the diaphragm area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no openings",
+            "unit": "1"
+          },
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-3 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-3 2(3)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stiffness",
+          "description": "S of the sheeting for one purlin.",
+          "unit": "kN",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "effective_shear_stiffness",
+          "description": "S, or 0.20S for every second rib.",
+          "unit": "kN",
+          "symbol": "S_eff",
+          "symbol_latex": "S_{eff}"
+        },
+        {
+          "name": "required_shear_stiffness",
+          "description": "Right side of (10.1a).",
+          "unit": "kN",
+          "symbol": "S_req",
+          "symbol_latex": "S_{req}"
+        },
+        {
+          "name": "restraint_ratio",
+          "description": "S_eff/S_req (≥ 1: laterally restrained).",
+          "unit": "1",
+          "symbol": "ρ_S",
+          "symbol_latex": "\\rho_S"
+        },
+        {
+          "name": "shear_stress_utilisation",
+          "description": "τ/(0.25f_yb/γ_M1).",
+          "unit": "1",
+          "symbol": "η_τ",
+          "symbol_latex": "\\eta_{\\tau}"
+        },
+        {
+          "name": "liner_utilisation",
+          "description": "T_v,Ed/T_v,Rd (10.22).",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "serviceability_utilisation",
+          "description": "T_v,ser/T_v,Cd (10.23).",
+          "unit": "1",
+          "symbol": "η_ser",
+          "symbol_latex": "\\eta_{ser}"
+        },
+        {
+          "name": "purlin_fastener_margin",
+          "description": "R_p/R_gov (≥ 1.40).",
+          "unit": "1",
+          "symbol": "m_p",
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "other_mode_margin",
+          "description": "R_o/R_gov (≥ 1.25).",
+          "unit": "1",
+          "symbol": "m_o",
+          "symbol_latex": "m_o"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diaphragm_shear_stress",
+          "description": "τ = T_v,Ed/t.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "liner_shear_resistance",
+          "description": "T_v,Rd (10.22).",
+          "unit": "N/mm",
+          "symbol": "T_v,Rd",
+          "symbol_latex": "T_{v,Rd}"
+        },
+        {
+          "name": "serviceability_shear_limit",
+          "description": "T_v,Cd = S_v/375 (10.23).",
+          "unit": "N/mm",
+          "symbol": "T_v,Cd",
+          "symbol_latex": "T_{v,Cd}"
+        },
+        {
+          "name": "unit_shear_stiffness",
+          "description": "S_v (10.24).",
+          "unit": "N/mm",
+          "symbol": "S_v",
+          "symbol_latex": "S_v"
+        },
+        {
+          "name": "governing_resistance",
+          "description": "Lower of R_seam and R_end.",
+          "unit": "kN",
+          "symbol": "R_gov",
+          "symbol_latex": "R_{gov}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = 1000√(t³)(50 + 10∛b_roof)·s/h_w",
+          "latex": "S = 1000\\sqrt{t^3}\\,(50 + 10\\sqrt[3]{b_{roof}})\\,\\frac{s}{h_w}"
+        },
+        {
+          "text": "S_v = α·L·b_u/(e_s(b − b_u)); S = S_v·s",
+          "latex": "S_v = \\frac{\\alpha L b_u}{e_s (b - b_u)}; \\quad S = S_v\\, s"
+        },
+        {
+          "text": "S ≥ (EI_w·π²/L² + GI_t",
+          "latex": "S \\ge \\Bigl(E I_w \\frac{\\pi^2}{L^2} + G I_t"
+        },
+        {
+          "text": "    + EI_z·π²/L²·0.25h²)·70/h²",
+          "latex": "\\quad + E I_z \\frac{\\pi^2}{L^2} 0.25 h^2\\Bigr)\\frac{70}{h^2}"
+        },
+        {
+          "text": "τ = T_v,Ed/t ≤ 0.25f_yb/γ_M1",
+          "latex": "\\tau = T_{v,Ed}/t \\le 0.25 f_{yb}/\\gamma_{M1}"
+        },
+        {
+          "text": "T_v,Rd = 8.43E·∜(I_a(t/b_u)⁹); T_v,Cd = S_v/375",
+          "latex": "T_{v,Rd} = 8.43 E \\sqrt[4]{I_a (t/b_u)^9}; \\quad T_{v,Cd} = S_v/375"
+        },
+        {
+          "text": "R_p ≥ 1.40R_gov; R_o ≥ 1.25R_gov",
+          "latex": "R_p \\ge 1.40 R_{gov}; \\quad R_o \\ge 1.25 R_{gov}"
+        }
+      ],
+      "assumptions": [
+        "The diaphragm shear flow and the fastener resistances come from the user's own analysis; this calculation applies the EN 1993-1-3 limits to them.",
+        "G = E/(2(1 + ν)) with ν = 0.3 for (10.1a); the liner tray S per purlin is S_v·s as 10.1.1(10) states."
+      ],
+      "limitations": [
+        "The diaphragm flexibility and fastener resistances of ECCS Publication 88 are not covered; (10.1b) holds for trapezoidal sheeting fastened at every rib with every side overlap fastened.",
+        "Only steel diaphragms (10.3.1(2))."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "10.1.1(6) (10.1a), 10.1.1(10) (10.1b); 10.3.4(2), (4) to (6); 10.3.5(2) and (4) to (7), (10.22) to (10.24); 2(3) for γ_M1",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 76, 77, 97 to 101). Trapezoidal sheeting fastened at every rib with side overlaps fastened: S = 1000·√(t³)·(50 + 10·∛b_roof)·s/h_w (N; t, b_roof in mm) (10.1b); liner trays: S = S_v·s with S_v = α·L·b_u/(e_s(b − b_u)) (10.24), α = 2000 N/mm conservatively (10.3.5(7)). Purlin laterally restrained in the plane of the sheeting if S ≥ (EI_w·π²/L² + GI_t + EI_z·π²/L²·0.25h²)·70/h² (10.1a), with S replaced by 0.20S when fastened at every second rib. Diaphragm shear stress ≤ 0.25f_yb/γ_M1 (10.3.4(5)). Shear resistance based on the seam or end sheet-to-member fasteners; other failure modes at least 40 % higher for sheet-to-purlin fasteners under shear and uplift, 25 % for any other mode (10.3.4(6)). Seam fastener spacing ≤ 500 mm (10.3.4(2)); openings up to 3 % without calculation, up to 15 % with detailed calculation (10.3.4(4)). Liner trays: seam spacing e_s ≤ 300 mm at e_u ≤ 30 mm (10.3.5(2)); T_v,Ed ≤ T_v,Rd = 8.43E·∜(I_a(t/b_u)⁹) (10.22); T_v,ser ≤ S_v/375 (10.23). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7303",
+        "mechanical/G-7310",
+        "mechanical/G-7308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "stressed skin diaphragm sheeting",
+        "sheeting shear stiffness purlin restraint",
+        "EN 1993-1-3 10.3",
+        "liner tray shear flow",
+        "蒙皮效应 压型钢板 抗剪",
+        "屋面板 剪切刚度 檩条侧向约束"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7309-en-sheeting-diaphragm",
+      "guidance": "Use this for roof or wall sheeting that also acts as a shear diaphragm, to Eurocode 3 Part 1-3: it gives the shear stiffness of trapezoidal sheeting or liner trays, checks whether a purlin counts as laterally restrained (10.1a), and applies the stressed skin limits of 10.3 to your shear flow and fastener resistances. It is part of the hosted service.",
+      "updated": "2026-12-22T08:17:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9f63bba9b543a9a2",
+      "featured_case": "G-7309-V1",
+      "featured_cases": [
+        {
+          "id": "G-7309-V1",
+          "title": "Trapezoidal sheeting fastened at every rib: S and (10.1a)",
+          "kind": "hand_calculation",
+          "source": "S = 1000√(0.7³)(50 + 10∛20000)·1500/40 = 7059.609 kN; (10.1a) right side = 898.798 kN; ratio 7.855.",
+          "inputs": {
+            "yield_strength": "320 MPa",
+            "thickness": "0.7 mm",
+            "purlin_spacing": "1500 mm",
+            "roof_width": "20000 mm",
+            "profile_depth": "40 mm",
+            "purlin_warping_constant": "4.0e9 mm**6",
+            "purlin_torsion_constant": "300 mm**4",
+            "purlin_minor_inertia": "450000 mm**4",
+            "purlin_span": "6000 mm",
+            "purlin_height": "200 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "shear_stiffness": {
+                "value": 7059.61,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "effective_shear_stiffness": {
+                "value": 7059.61,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "required_shear_stiffness": {
+                "value": 898.798,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "restraint_ratio": {
+                "value": 7.8545,
+                "unit": "1",
+                "rel_tol": 1e-05
               }
             }
           }
@@ -52073,7 +52730,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{v}"
+          "symbol_latex": "S_v"
         },
         {
           "name": "nozzle_stress",
