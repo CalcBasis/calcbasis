@@ -1,0 +1,271 @@
+calculation: mechanical/M-7313
+cases:
+- id: M-7313-V1
+  title: Steel wheel on a cast iron wheel
+  kind: hand_calculation
+  source: Contact pressure from an elliptical pressure that flattens the two wheels, by bisection on the half width.
+  inputs:
+    driver_torque:
+      value: 5
+      unit: N*m
+    driver_speed:
+      value: 1400
+      unit: rpm
+    driver_diameter:
+      value: 80
+      unit: mm
+    driven_diameter:
+      value: 240
+      unit: mm
+    friction_coefficient: 0.12
+    contact_force:
+      value: 1200
+      unit: N
+    safety_factor: 1.1
+    creep:
+      value: 1
+      unit: percent
+    width:
+      value: 20
+      unit: mm
+    driver_modulus:
+      value: 206000
+      unit: MPa
+    driven_modulus:
+      value: 110000
+      unit: MPa
+    allowable_contact_pressure:
+      value: 400
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 125.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_contact_force:
+        value: 1145.83333
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.152
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_speed:
+        value: 462.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 3.03030303
+        unit: '1'
+        rel_tol: 1.0e-06
+      driven_torque:
+        value: 15.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_power:
+        value: 0.733038286
+        unit: kW
+        rel_tol: 1.0e-06
+      output_power:
+        value: 0.725707903
+        unit: kW
+        rel_tol: 1.0e-06
+      bearing_force:
+        value: 1206.49285
+        unit: N
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_speed:
+        value: 5.86430629
+        unit: m/s
+        rel_tol: 1.0e-06
+      line_load:
+        value: 60.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 223.978214
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 0.559945534
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7313-V2
+  title: Rubber wheel inside a steel ring
+  kind: hand_calculation
+  source: The ring curves the other way, so the contact is wider.
+  inputs:
+    driver_torque:
+      value: 2
+      unit: N*m
+    driver_speed:
+      value: 900
+      unit: rpm
+    driver_diameter:
+      value: 60
+      unit: mm
+    driven_diameter:
+      value: 300
+      unit: mm
+    friction_coefficient: 0.6
+    contact: internal
+    safety_factor: 1.4
+    width:
+      value: 25
+      unit: mm
+    driver_modulus:
+      value: 5
+      unit: MPa
+    driver_poisson_ratio: 0.45
+    driven_modulus:
+      value: 206000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      required_contact_force:
+        value: 155.555556
+        unit: N
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 0.575434413
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7313-B1
+  title: Groove of 60°
+  kind: boundary
+  source: 'sin 30° = 0.5: half of the contact force of a smooth wheel.'
+  inputs:
+    driver_torque:
+      value: 10
+      unit: N*m
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_diameter:
+      value: 100
+      unit: mm
+    driven_diameter:
+      value: 100
+      unit: mm
+    friction_coefficient: 0.1
+    groove_angle:
+      value: 60
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      required_contact_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      driven_speed:
+        value: 500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7313-W1
+  title: Contact force too small
+  kind: hand_calculation
+  source: The wheels slip and the pressure is too high for the material.
+  inputs:
+    driver_torque:
+      value: 10
+      unit: N*m
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_diameter:
+      value: 100
+      unit: mm
+    driven_diameter:
+      value: 200
+      unit: mm
+    friction_coefficient: 0.1
+    contact_force:
+      value: 1500
+      unit: N
+    width:
+      value: 5
+      unit: mm
+    driver_modulus:
+      value: 206000
+      unit: MPa
+    driven_modulus:
+      value: 206000
+      unit: MPa
+    allowable_contact_pressure:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - drive_slips
+    - contact_overloaded
+    results:
+      slip_safety:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 569.435101
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7313-R1
+  title: Wheel larger than the ring
+  kind: reject
+  source: The driving wheel does not fit.
+  inputs:
+    driver_torque:
+      value: 10
+      unit: N*m
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_diameter:
+      value: 300
+      unit: mm
+    driven_diameter:
+      value: 200
+      unit: mm
+    friction_coefficient: 0.1
+    contact: internal
+  expect_error: invalid_value
+- id: M-7313-R2
+  title: Modulus missing
+  kind: reject
+  source: The contact pressure needs both moduli.
+  inputs:
+    driver_torque:
+      value: 10
+      unit: N*m
+    driver_speed:
+      value: 500
+      unit: rpm
+    driver_diameter:
+      value: 100
+      unit: mm
+    driven_diameter:
+      value: 200
+      unit: mm
+    friction_coefficient: 0.1
+    width:
+      value: 10
+      unit: mm
+  expect_error: missing_input

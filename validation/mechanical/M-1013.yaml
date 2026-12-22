@@ -1,0 +1,190 @@
+calculation: mechanical/M-1013
+cases:
+- id: M-1013-V1
+  title: Turned pin, mean off centre
+  kind: hand_calculation
+  source: 16 µm and 24 µm to the limits over 12 µm; shares from the complementary error function.
+  inputs:
+    lower_limit:
+      value: 19.98
+      unit: mm
+    upper_limit:
+      value: 20.02
+      unit: mm
+    mean:
+      value: 20.004
+      unit: mm
+    standard_deviation:
+      value: 4
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      cp:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_capability:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_capability:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cpk:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_above:
+        value: 31.6712418
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_below:
+        value: 0.000986587645
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_out:
+        value: 31.6722284
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_out_centred:
+        value: 0.573303144
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_offset:
+        value: 4.0
+        unit: um
+        rel_tol: 1.0e-06
+      yield_share:
+        value: 99.9968328
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 4.01002506
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1013-V2
+  title: Only an upper limit
+  kind: hand_calculation
+  source: 'Runout with one limit: (30 − 12)/(3·5) = 1.2.'
+  inputs:
+    upper_limit:
+      value: 0.03
+      unit: mm
+    mean:
+      value: 0.012
+      unit: mm
+    standard_deviation:
+      value: 5
+      unit: um
+    required_capability: 1.33
+  expect:
+    warnings:
+    - capability_too_low
+    results:
+      cpk:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_out:
+        value: 159.10859
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_deviation:
+        value: 4.5112782
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1013-B1
+  title: Centred process with C_p = 1
+  kind: boundary
+  source: 'Three standard deviations on both sides: 2700 parts per million, from numerical integration of the bell
+    curve.'
+  inputs:
+    lower_limit:
+      value: 19.98
+      unit: mm
+    upper_limit:
+      value: 20.02
+      unit: mm
+    mean:
+      value: 20
+      unit: mm
+    standard_deviation:
+      value: 6.66666666667
+      unit: um
+    required_capability: 1.0
+  expect:
+    no_warnings: true
+    results:
+      cpk:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cp:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_out:
+        value: 2699.79606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1013-W1
+  title: Mean outside the limits
+  kind: hand_calculation
+  source: The mean lies 5 µm above the limit.
+  inputs:
+    lower_limit:
+      value: 19.98
+      unit: mm
+    upper_limit:
+      value: 20.02
+      unit: mm
+    mean:
+      value: 20.025
+      unit: mm
+    standard_deviation:
+      value: 4
+      unit: um
+  expect:
+    warnings:
+    - mean_outside
+    results:
+      cpk:
+        value: -0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_above:
+        value: 894350.226
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1013-R1
+  title: No limit
+  kind: reject
+  source: At least one limit is needed.
+  inputs:
+    mean:
+      value: 20
+      unit: mm
+    standard_deviation:
+      value: 4
+      unit: um
+  expect_error: missing_input
+- id: M-1013-R2
+  title: Limits swapped
+  kind: reject
+  source: Lower limit above the upper one.
+  inputs:
+    lower_limit:
+      value: 20.05
+      unit: mm
+    upper_limit:
+      value: 20.02
+      unit: mm
+    mean:
+      value: 20.004
+      unit: mm
+    standard_deviation:
+      value: 4
+      unit: um
+  expect_error: out_of_scope

@@ -1,0 +1,23 @@
+---
+/** Hub on a tapered shaft end, section along the axis. Slots: F, d, D, l, g, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const yc = 126, x1 = 120, x2 = 290, r1 = 62, r2 = 36; // cone from the thick end (left) to the thin end
+const r = (x: number) => r1 + ((r2 - r1) * (x - x1)) / (x2 - x1), xm = (x1 + x2) / 2;
+const n = [0.15, 0.38, 0.62, 0.85].map((k) => x1 + k * (x2 - x1));
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Section along the axis: a hub sits on a tapered shaft end and is pressed on along the axis.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><path d={`M${x1} 28 H${x2} V${yc - r2} L${x1} ${yc - r1} Z`} fill="url(#hatch)" /><path d={`M${x1} 224 H${x2} V${yc + r2} L${x1} ${yc + r1} Z`} fill="url(#hatch)" />
+    <path d={`M46 ${yc - r1} H${x1} L${x2 + 16} ${yc - r(x2 + 16)} V${yc + r(x2 + 16)} L${x1} ${yc + r1} H46`} fill="#eef2f3" /></g>
+  <g stroke="#b93a0a" stroke-width="1.6">{n.map((x) => <><line x1={x + 4} y1={yc - r(x) - 26} x2={x} y2={yc - r(x) - 2} marker-end="url(#af)" /><line x1={x + 4} y1={yc + r(x) + 26} x2={x} y2={yc + r(x) + 2} marker-end="url(#af)" /></>)}</g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1="344" y1="58" x2="296" y2="58" marker-end="url(#af)" /><line x1="344" y1="194" x2="296" y2="194" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="36" y1={yc} x2="428" y2={yc} stroke-dasharray="12 4 2 4" /><line x1={xm} y1={yc - r(xm)} x2={xm} y2={yc + r(xm)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${x1} 28 H76 M${x1} 224 H76`} /><line x1="82" y1="28" x2="82" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${x1} 224 V250 M${x2} 224 V250`} /><line x1={x1} y1="243" x2={x2} y2="243" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${x2 + 16} ${yc - r(x2 + 16)} L${x2 + 126} ${yc - r(x2 + 126)} M${x2 + 16} ${yc + r(x2 + 16)} L${x2 + 126} ${yc + r(x2 + 126)}`} stroke-dasharray="4 3" /><path d={`M372 ${yc - r(372)} A156 156 0 0 0 372 ${yc + r(372)}`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.D} x="76" y="112" anchor="end" /><Sym s={l.d} x={xm + 7} y="116" /><Sym s={l.l} x={xm} y="237" anchor="middle" /><Sym s={l.g} x="360" y="118" anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x="350" y="63" /><Sym s={l.p} x={x1 + 16} y="50" anchor="middle" /></g>
+</svg>

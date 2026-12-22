@@ -1,0 +1,24 @@
+---
+/** Round shaft section with a keyway. Slots: d, di, b, t, ys. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 196, cy = 156, r = 100, a = 27, t = 36, ri = 34;
+const edge = Math.sqrt(r * r - a * a);
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section of a hollow shaft with a keyway at the top. The centroid lies a little below the middle.">
+  <Defs />
+  <path d={`M${cx + a} ${cy - edge} A${r} ${r} 0 1 1 ${cx - a} ${cy - edge} L${cx - a} ${cy - r + t} L${cx + a} ${cy - r + t} Z`} fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  {l.di && <circle cx={cx} cy={cy} r={ri} fill="#ffffff" stroke="#14232b" stroke-width="1.5" />}
+  <path d={`M${cx - a} ${cy - edge} A${r} ${r} 0 0 1 ${cx + a} ${cy - edge}`} fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <line x1={cx} y1={cy - r - 14} x2={cx} y2={cy + r + 10} stroke-dasharray="12 4 2 4" /><line x1={cx - r - 14} y1={cy} x2={cx + r + 14} y2={cy} stroke-dasharray="12 4 2 4" />
+    <line x1={cx - a} y1={cy - edge - 4} x2={cx - a} y2="24" /><line x1={cx + a} y1={cy - edge - 4} x2={cx + a} y2="24" /><line x1={cx - a} y1="30" x2={cx + a} y2="30" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx + 4} y1={cy - r} x2="340" y2={cy - r} stroke-dasharray="2 4" /><line x1={cx + a + 3} y1={cy - r + t} x2="340" y2={cy - r + t} stroke-dasharray="2 4" /><line x1="332" y1={cy - r} x2="332" y2={cy - r + t} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx + 4} y1={cy + r} x2="396" y2={cy + r} stroke-dasharray="2 4" /><line x1="340" y1={cy - r} x2="396" y2={cy - r} stroke-dasharray="2 4" /><line x1="388" y1={cy - r} x2="388" y2={cy + r} marker-start="url(#ah)" marker-end="url(#ah)" />
+    {l.di && <line x1={cx - ri * 0.8} y1={cy + ri * 0.6} x2={cx + ri * 0.8} y2={cy - ri * 0.6} marker-start="url(#ah)" marker-end="url(#ah)" />}
+    <line x1={cx - 64} y1={cy + 12} x2={cx + 64} y2={cy + 12} stroke="#b93a0a" stroke-width="1.6" /><line x1={cx - 56} y1={cy - 20} x2={cx - 56} y2={cy} marker-end="url(#ah)" /><line x1={cx - 56} y1={cy + 34} x2={cx - 56} y2={cy + 12} marker-end="url(#ah)" /></g>
+  <circle cx={cx} cy={cy + 12} r="4" fill="#b93a0a" />
+  <g class="sym halo"><Sym s={l.b} x={cx} y="22" anchor="middle" /><Sym s={l.t} x="341" y={cy - r + t / 2 + 5} /><Sym s={l.d} x="380" y={cy + 34} anchor="end" /><Sym s={l.di} x={cx + 6} y={cy - 8} anchor="end" /><Sym s={l.ys} x={cx - 62} y={cy + 32} anchor="end" /></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** Side view of a braking car with axle loads and brake forces. Slots: G, NV, NH, BV, BH, L, a, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const xf = 110, xr = 320, road = 180, cg = 206, hc = 116;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Side view of a car that brakes while driving to the left: axle loads upwards, brake forces to the right and the inertia force to the left at the centre of gravity.">
+  <Defs />
+  <path d="M56 160 V132 Q58 120 82 116 L142 108 L176 74 H284 L322 110 L364 116 Q376 120 376 140 V160 Z" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><circle cx={xf} cy={road - 26} r="26" fill="#c3ccd0" /><circle cx={xr} cy={road - 26} r="26" fill="#c3ccd0" /></g>
+  <line x1="24" y1={road} x2="420" y2={road} stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1={cg} y1={hc} x2={cg - 66} y2={hc} marker-end="url(#af)" /><line x1={xf} y1="236" x2={xf} y2={road + 4} marker-end="url(#af)" /><line x1={xr} y1="214" x2={xr} y2={road + 4} marker-end="url(#af)" /><line x1={xf + 6} y1={road + 8} x2={xf + 66} y2={road + 8} marker-end="url(#af)" /><line x1={xr + 6} y1={road + 8} x2={xr + 40} y2={road + 8} marker-end="url(#af)" /></g>
+  <circle cx={cg} cy={hc} r="4.5" fill="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${cg} ${hc} H262 M${cg} ${hc} V228`} stroke-dasharray="3 4" /><line x1="254" y1={hc} x2="254" y2={road} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${xf} 236 V262 M${xr} 214 V262`} stroke-dasharray="2 4" /><line x1={xf} y1="222" x2={cg} y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={xf} y1="255" x2={xr} y2="255" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="96" y1="42" x2="44" y2="42" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.h} x="261" y="154" /><Sym s={l.a} x={(xf + cg) / 2 + 8} y="216" anchor="middle" /><Sym s={l.L} x={(xf + xr) / 2} y="249" anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.G} x={cg - 36} y={hc - 9} anchor="middle" /><Sym s={l.NV} x={xf - 9} y="224" anchor="end" /><Sym s={l.NH} x={xr - 9} y="210" anchor="end" /><Sym s={l.BV} x={xf + 72} y={road + 16} /><Sym s={l.BH} x={xr + 46} y={road + 16} /></g>
+  <g class="note"><text x="104" y="46">driving direction</text></g>
+</svg>

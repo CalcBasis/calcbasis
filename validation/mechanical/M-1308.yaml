@@ -1,0 +1,146 @@
+calculation: mechanical/M-1308
+cases:
+- id: M-1308-V1
+  title: Gear drive with peaks and a ramp
+  kind: hand_calculation
+  source: Damage n·F^6 of each step; the ramp by numerical integration.
+  inputs:
+    spectrum:
+    - load: 1.4
+      cycles: 20000.0
+    - load: 1.0
+      cycles: 300000.0
+    - load: 0.6
+      cycles: 1000000.0
+      load_change: -0.39999999999999997
+    life_exponent: 6
+    nominal_load: 1
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 0.839052491
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.599323208
+        unit: '1'
+        rel_tol: 1.0e-06
+      application_factor:
+        value: 0.839052491
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_cycles:
+        value: 1320000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_cycles:
+        value: 61170.285
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 65.134718
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1308-V2
+  title: Small loads left out, reference of a million cycles
+  kind: hand_calculation
+  source: Only the part of the ramp above 0.5 counts; exponent of ball bearings.
+  inputs:
+    spectrum:
+    - load: 1.4
+      cycles: 20000.0
+    - load: 1.0
+      cycles: 300000.0
+    - load: 0.6
+      cycles: 1000000.0
+      load_change: -0.39999999999999997
+    life_exponent: 3
+    cutoff_load: 0.5
+    reference_cycles: 1000000.0
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 0.734847023
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_cycles:
+        value: 144612.792
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1308-B1
+  title: One constant load
+  kind: boundary
+  source: A constant load is its own equivalent.
+  inputs:
+    spectrum:
+    - load: 0.8
+      cycles: 50000.0
+    life_exponent: 9.5
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1308-W1
+  title: Few reference cycles
+  kind: hand_calculation
+  source: '1000 reference cycles for 8000 cycles: factor 8^(1/3) = 2.'
+  inputs:
+    spectrum:
+    - load: 1.0
+      cycles: 8000
+    life_exponent: 3
+    reference_cycles: 1000
+  expect:
+    warnings:
+    - above_peak
+    results:
+      equivalent_load:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1308-R1
+  title: No cycles
+  kind: reject
+  source: Without cycles there is no damage.
+  inputs:
+    spectrum:
+    - load: 1.0
+      cycles: 0
+    life_exponent: 3
+  expect_error: invalid_value
+- id: M-1308-R2
+  title: All loads below the cut-off
+  kind: reject
+  source: The rule gives no damage at all.
+  inputs:
+    spectrum:
+    - load: 0.3
+      cycles: 100
+    life_exponent: 3
+    cutoff_load: 0.5
+  expect_error: invalid_value

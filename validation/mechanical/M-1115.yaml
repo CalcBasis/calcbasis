@@ -1,0 +1,214 @@
+calculation: mechanical/M-1115
+cases:
+- id: M-1115-V1
+  title: Normal strength and stress
+  kind: hand_calculation
+  source: 150/50 = 3 standard deviations; failure probability from a numerical integral over the stress; required
+    ratio of the means by bisection on that integral.
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 40
+      unit: MPa
+    stress_mean:
+      value: 350
+      unit: MPa
+    stress_deviation:
+      value: 30
+      unit: MPa
+    required_reliability:
+      value: 99.9
+      unit: percent
+  expect:
+    warnings:
+    - reliability_too_low
+    results:
+      reliability_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      failure_probability:
+        value: 0.134989803
+        unit: percent
+        rel_tol: 1.0e-06
+      reliability:
+        value: 99.8650102
+        unit: percent
+        rel_tol: 1.0e-06
+      central_safety_factor:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_index:
+        value: 3.09023231
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_safety_factor:
+        value: 1.44464762
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1115-V2
+  title: Lognormal values
+  kind: hand_calculation
+  source: The same integral with the logarithms.
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 40
+      unit: MPa
+    stress_mean:
+      value: 350
+      unit: MPa
+    stress_deviation:
+      value: 30
+      unit: MPa
+    distribution: lognormal
+    required_reliability:
+      value: 99
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      failure_probability:
+        value: 0.11391429
+        unit: percent
+        rel_tol: 1.0e-06
+      required_safety_factor:
+        value: 1.31234906
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_strength:
+        value: 459.32217
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1115-B1
+  title: Equal means
+  kind: boundary
+  source: With equal means half of the parts fail.
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 40
+      unit: MPa
+    stress_mean:
+      value: 500
+      unit: MPa
+    stress_deviation:
+      value: 30
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reliability_index:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reliability:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1115-V3
+  title: Constant stress
+  kind: hand_calculation
+  source: 'Only the strength scatters: (500 − 400)/40 = 2.5; for 40 % the needed ratio is below 1.'
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 40
+      unit: MPa
+    stress_mean:
+      value: 400
+      unit: MPa
+    stress_deviation:
+      value: 0
+      unit: MPa
+    required_reliability:
+      value: 40
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      reliability:
+        value: 99.3790335
+        unit: percent
+        rel_tol: 1.0e-06
+      required_safety_factor:
+        value: 0.980134854
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1115-W1
+  title: Stress above strength
+  kind: hand_calculation
+  source: (300 − 350)/50 = −1.
+  inputs:
+    strength_mean:
+      value: 300
+      unit: MPa
+    strength_deviation:
+      value: 40
+      unit: MPa
+    stress_mean:
+      value: 350
+      unit: MPa
+    stress_deviation:
+      value: 30
+      unit: MPa
+  expect:
+    warnings:
+    - mean_strength_below_stress
+    results:
+      reliability_index:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      failure_probability:
+        value: 84.1344746
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1115-R1
+  title: No scatter
+  kind: reject
+  source: Both deviations are zero.
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 0
+      unit: MPa
+    stress_mean:
+      value: 350
+      unit: MPa
+    stress_deviation:
+      value: 0
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1115-R2
+  title: Reliability cannot be reached
+  kind: reject
+  source: A strength with 30 % scatter and a normal distribution never gives 99.99 %.
+  inputs:
+    strength_mean:
+      value: 500
+      unit: MPa
+    strength_deviation:
+      value: 150
+      unit: MPa
+    stress_mean:
+      value: 350
+      unit: MPa
+    stress_deviation:
+      value: 30
+      unit: MPa
+    required_reliability:
+      value: 99.99
+      unit: percent
+  expect_error: out_of_scope

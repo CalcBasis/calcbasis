@@ -1,0 +1,169 @@
+calculation: mechanical/M-6404
+cases:
+- id: M-6404-V1
+  title: Winch with three turns
+  kind: hand_calculation
+  source: Rope force followed along the wrap in 20 000 steps.
+  inputs:
+    load_force:
+      value: 12
+      unit: kN
+    friction_coefficient: 0.15
+    turns: 3
+    holding_force:
+      value: 1
+      unit: kN
+    drum_diameter:
+      value: 250
+      unit: mm
+    rope_diameter:
+      value: 12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_holding_force:
+        value: 709.974132
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 16.9020243
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.40850202
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_turns:
+        value: 2.63656784
+        unit: '1'
+        rel_tol: 1.0e-06
+      hauling_force:
+        value: 202.824291
+        unit: kN
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 1375.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      rope_pressure:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_friction:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6404-V2
+  title: V-groove sheave with half a turn
+  kind: hand_calculation
+  source: Groove of 40°.
+  inputs:
+    load_force:
+      value: 30
+      unit: kN
+    friction_coefficient: 0.1
+    turns: 0.5
+    groove_angle:
+      value: 40
+      unit: deg
+    drum_diameter:
+      value: 500
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_friction:
+        value: 0.29238044
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_holding_force:
+        value: 11973.0362
+        unit: N
+        rel_tol: 1.0e-06
+      drum_torque:
+        value: 4506.74095
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-6404-V3
+  title: Turns for a hand force of 50 N
+  kind: hand_calculation
+  source: Turns by bisection on the followed rope force.
+  inputs:
+    load_force:
+      value: 8
+      unit: kN
+    friction_coefficient: 0.2
+    holding_force:
+      value: 0.05
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      required_turns:
+        value: 4.03869498
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6404-B1
+  title: Wrap that just holds
+  kind: boundary
+  source: 'Holding force equal to S_1·e^(−π·μ): safety 1.'
+  inputs:
+    load_force:
+      value: 10
+      unit: kN
+    friction_coefficient: 0.2
+    turns: 0.5
+    holding_force:
+      value: 5.33488091091
+      unit: kN
+  expect:
+    results:
+      required_turns:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6404-W1
+  title: Rope slips
+  kind: hand_calculation
+  source: One turn is not enough for this holding force.
+  inputs:
+    load_force:
+      value: 10
+      unit: kN
+    friction_coefficient: 0.1
+    turns: 1
+    holding_force:
+      value: 2
+      unit: kN
+  expect:
+    warnings:
+    - rope_slips
+    results:
+      slip_safety:
+        value: 0.374891218
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6404-R1
+  title: Neither turns nor holding force
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    load_force:
+      value: 10
+      unit: kN
+    friction_coefficient: 0.1
+  expect_error: missing_input
+- id: M-6404-R2
+  title: Forces swapped
+  kind: reject
+  source: The holding force is above the load.
+  inputs:
+    load_force:
+      value: 10
+      unit: kN
+    friction_coefficient: 0.1
+    holding_force:
+      value: 12
+      unit: kN
+  expect_error: invalid_value
