@@ -27,7 +27,9 @@ SP8007 = Source(
     "γ = 1 − 0.901·(1 − e^(−φ)) in axial compression with φ = (1/16)·√(r/t), for r/t below 1500, to be used "
     "with caution for L/r above 5; the classical stress is multiplied by γ. These statements were read on "
     "2026-12-17 in the 2020 revision on the NASA Technical Reports Server (equations 7 to 10). The bending "
-    "factor γ = 1 − 0.731·(1 − e^(−φ)) is written from memory; the bending section was not read. The "
+    "factor γ = 1 − 0.731·(1 − e^(−φ)), with the same φ, was first written from memory and checked on 2026-12-22 "
+    "in the 1968 revision (section 4.2.2, equations 9 and 10, page 7), which also cautions against r/t above "
+    "1500. The "
     "short-cylinder buckling coefficient (curvature parameter γ·Z below 2.85) is not implemented.",
 )
 
@@ -218,7 +220,6 @@ register(
             "EN 13445-3 clause 16.14 and GB/T 150 have their own allowable compressive stresses.",
             "Not for stiffened, sandwich or composite cylinders, for r/t of 1500 or more, or for buckling "
             "beyond the elastic range.",
-            "The bending knockdown formula is written from memory.",
         ),
         sources=(CLASSICAL, SP8007),
         related=("mechanical/V-3013", "mechanical/V-6101", "mechanical/P-220"),

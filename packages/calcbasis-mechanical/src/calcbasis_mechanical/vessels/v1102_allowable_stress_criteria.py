@@ -16,7 +16,10 @@ APPENDIX_1 = Source(
     "creep range, 100 % of the average stress for a creep rate of 0.01 % per 1000 h, F_avg times the average "
     "stress for rupture in 100 000 h (F_avg = 0.67 up to 815 °C) and 80 % of the minimum stress for rupture in "
     "100 000 h. S_T·R_T and S_y·R_y are the tensile and yield strength at temperature from the trend curves. "
-    "The appendix was not read; the criteria are restated from memory. The published table values also carry "
+    "First restated from memory; checked on 2026-12-22 against the list of Table 1-100 criteria quoted in "
+    "ORNL report A review of current operating conditions allowable stresses in ASME Section III Subsection "
+    "NH (OSTI 974283), which gives the same seven criteria and F_avg = 0.67 up to 1500 °F (815 °C). The "
+    "appendix itself was not read. The published table values also carry "
     "rounding and weld factors for welded pipe and tube (0.85), which are not applied here.",
 )
 
