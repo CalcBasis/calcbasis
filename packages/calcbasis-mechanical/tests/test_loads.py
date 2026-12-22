@@ -827,3 +827,46 @@ def test_live_load_reduction_starts_without_a_jump():
     above = _run("L-1205", tributary_area="18.59 m^2", **common)["reduction_factor"]
     assert below == 1.0
     assert above == pytest.approx(1.0, abs=1e-3)
+
+
+# Exposure A of ASCE 7-98, which the example in the commentary of ASCE 7-02 still uses (Table C6-4).
+EXPOSURE_A_98 = (0.2, 0.64, 1 / 3, 0.30, 0.45, 180.0, 0.5, 60.0)
+
+
+def test_gust_factor_reproduces_the_example_of_the_asce_7_02_commentary():
+    from calcbasis_mechanical.loads._asce7_02_wind import flexible, response
+
+    r = flexible(EXPOSURE_A_98, 600.0, 100.0, 100.0, 0.2, 0.01, 132.0)
+    assert r["z"] == pytest.approx(360.0)
+    assert r["intensity"] == pytest.approx(0.302, abs=5e-4)
+    assert r["scale"] == pytest.approx(594.52, abs=0.01)
+    assert r["q"] ** 2 == pytest.approx(0.589, abs=1e-3)
+    assert r["mean"] == pytest.approx(87.83, abs=0.01)
+    assert r["r"] ** 2 == pytest.approx(0.580, rel=0.01)
+    assert r["gr"] == pytest.approx(3.787, abs=1e-3)
+    assert r["g"] == pytest.approx(1.01, abs=5e-3)
+    # Table C6-6: 0.75 ft, 0.19 ft/s² and 0.72 ft/s² at the top; 0.37 ft and 0.36 ft/s² at half height.
+    top = response(EXPOSURE_A_98, 600.0, 100.0, r, 0.2, 132.0, 1.3, 0.0024, 745400.0, 1.0, 600.0)
+    half = response(EXPOSURE_A_98, 600.0, 100.0, r, 0.2, 132.0, 1.3, 0.0024, 745400.0, 1.0, 300.0)
+    assert top == pytest.approx((0.75, 0.19, 0.72), rel=0.02)
+    assert half[0] == pytest.approx(0.37, rel=0.02)
+    assert half[2] == pytest.approx(0.36, rel=0.02)
+
+
+def test_flexible_gust_factor_tends_to_the_rigid_one_without_resonance():
+    from calcbasis_mechanical.loads._asce7_02_wind import TERRAIN, flexible, rigid_gust
+
+    for terrain in TERRAIN.values():
+        stiff = flexible(terrain, 100.0, 80.0, 80.0, 50.0, 0.05, 130.0)
+        assert stiff["g"] == pytest.approx(rigid_gust(terrain, 100.0, 80.0), rel=2e-3)
+
+
+def test_topographic_multipliers_match_the_table_of_figure_6_4():
+    from calcbasis_mechanical.loads.l2004_asce7_02_topographic_factor import multipliers
+
+    table = {"ridge": (0.29, 0.72), "escarpment": (0.17, 0.43), "hill": (0.21, 0.53)}
+    for shape, (low, high) in table.items():
+        assert multipliers(shape, "C", 20.0, 100.0, 0.0, True, 0.0)[0] == pytest.approx(low, abs=0.006)
+        assert multipliers(shape, "C", 50.0, 100.0, 0.0, True, 0.0)[0] == pytest.approx(high, abs=0.006)
+    assert multipliers("escarpment", "C", 40.0, 100.0, 300.0, True, 50.0)[1:] == pytest.approx((0.25, 0.29), abs=0.006)
+    assert multipliers("hill", "C", 40.0, 100.0, 50.0, False, 50.0)[1:] == pytest.approx((0.67, 0.14), abs=0.006)

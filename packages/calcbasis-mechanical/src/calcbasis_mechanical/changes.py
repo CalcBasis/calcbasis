@@ -4099,6 +4099,15 @@ CATALOG_CHANGES = {
     "mechanical/L-1309": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
     ],
+    "mechanical/L-2002": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2003": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2004": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
     "mechanical/L-2006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
         {
@@ -4113,10 +4122,46 @@ CATALOG_CHANGES = {
             "above 1935 ft now return out_of_scope instead of 2.41.",
             "pr": 445,
         },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": "Adds edition asce_7_02 with its two cases for Exposure B.",
+            "reason": "The 2002 edition was read in full, and other calculations now follow it.",
+            "effect_on_results": "None for editions 7-16 and 7-22.",
+            "pr": 496,
+        },
     ],
     "mechanical/L-2007": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
         {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": "Adds edition asce_7_02, with K_d and the importance factor I.",
+            "reason": "The 2002 edition was read in full, and other calculations now follow it.",
+            "effect_on_results": "None for editions 7-16 and 7-22.",
+            "pr": 496,
+        },
+    ],
+    "mechanical/L-2008": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2009": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2011": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2012": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2104": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-2404": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
     ],
     "mechanical/L-3001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
