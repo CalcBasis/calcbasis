@@ -77,6 +77,12 @@ MACHINE_GROUPS = {
         "description": "Rate, stress, lengths, buckling and vibration of compression springs, extension springs with their "
         "hooks, torsion springs and torsion bars, and springs that work together.",
     },
+    "clutches-brakes": {
+        "name": "Clutches and brakes",
+        "name_zh": "离合器与制动器",
+        "description": "Torque, force and lining pressure of disc, cone, drum, band and caliper brakes and clutches, one-way and "
+        "jaw clutches, engagement and stopping time, friction heat and temperature.",
+    },
     "machine-fatigue": {
         "name": "Strength and fatigue of machine parts",
         "name_zh": "机械零件强度与疲劳",
@@ -135,6 +141,20 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "p_zul": r"p_{zul}",
+    "P_zul": r"P_{zul}",
+    "σ_zul": r"\sigma_{zul}",
+    "T_max": r"T_{max}",
+    "T_min": r"T_{min}",
+    "μ_req": r"\mu_{req}",
+    "μ_s": r"\mu_s",
+    "μ_g": r"\mu_g",
+    "D_so": r"D_{so}",
+    "D_si": r"D_{si}",
+    "ΔT": r"\Delta T",
+    "ΔT_r": r"\Delta T_r",
+    "σ_v": r"\sigma_v",
+    "U_σ": r"U_{\sigma}",
     "ΔD_e": r"\Delta D_e",
     "λ_ν": r"\lambda_{\nu}",
     "ψ_0": r"\psi_0",
@@ -2102,6 +2122,253 @@ MACHINE = {
             r"s = 2 c \sinh u",
             r"T = H + q g f",
             r"\tan \theta = \sinh u",
+        ],
+    },
+    "mechanical/M-7101": {
+        "group": "clutches-brakes",
+        "slug": "m-7101-disc-clutch-torque",
+        "featured_case": "M-7101-V1",
+        "guidance": (
+            "Start here with a dry clutch or a brake with one disc. Give the size of the lining and either "
+            "the force or the torque. Use the worn-in state for sizing, since the torque falls a little after "
+            "the first hours. Then check the heat of an engagement with mechanical/M-7104. For many discs use "
+            "mechanical/M-7102."
+        ),
+        "formulas_latex": [
+            r"T_f = z \mu F r_m, \quad T_f = K T",
+            r"\text{worn in: } r_m = \frac{D_o + D_i}{4}, \quad p_{max} = \frac{2 F}{\pi D_i (D_o - D_i)}",
+            r"\text{new: } r_m = \frac{D_o^3 - D_i^3}{3 (D_o^2 - D_i^2)}, \quad p_{max} = \frac{4 F}{\pi (D_o^2 - D_i^2)}",
+            r"A = \frac{\pi (D_o^2 - D_i^2)}{4}, \quad p_m = \frac{F}{A}, \quad T_{zul} = T_f \frac{p_{zul}}{p_{max}}",
+        ],
+    },
+    "mechanical/M-7102": {
+        "group": "clutches-brakes",
+        "slug": "m-7102-multi-disc-clutch",
+        "featured_case": "M-7102-X1",
+        "guidance": (
+            "Use this for a wet or dry clutch with a pack of discs. The discs slide in splines while they are "
+            "pressed together, and friction there takes away part of the force from one disc to the next. The "
+            "result shows how much of the ideal torque is left. If the last faces carry little, larger discs "
+            "help more than more discs."
+        ),
+        "formulas_latex": [
+            r"T_f = \mu r_m \sum F_j, \quad F_1 = F, \quad T_0 = z \mu r_m F",
+            r"F_{j+1} = F_j \frac{1 - q}{1 + q}, \quad q = \frac{2 \mu_s \mu r_m}{D_s}, \quad D_s = D_{so} \text{ or } D_{si} \text{ in turn}",
+            r"e_z = \frac{T_f}{T_0}, \quad T_f = K T",
+            r"r_m = \frac{D_o + D_i}{4} \text{ (worn in)}, \quad r_m = \frac{D_o^3 - D_i^3}{3 (D_o^2 - D_i^2)} \text{ (new)}",
+        ],
+    },
+    "mechanical/M-7103": {
+        "group": "clutches-brakes",
+        "slug": "m-7103-cone-clutch",
+        "featured_case": "M-7103-X1",
+        "guidance": (
+            "Use this for cone clutches, cone brakes and the rings of a gearbox synchronizer. A flat cone "
+            "angle gives much torque for little force, but below the friction angle the cone sticks and has "
+            "to be pulled out. Check sticking with the highest friction coefficient and torque with the "
+            "lowest."
+        ),
+        "formulas_latex": [
+            r"T_f = \frac{\mu F r_m}{\sin \alpha}, \quad T_f = K T, \quad N = \frac{F}{\sin \alpha}",
+            r"F_e = N (\sin \alpha + \mu \cos \alpha), \quad F_r = N (\mu \cos \alpha - \sin \alpha) \ge 0, \quad \tan \rho = \mu",
+            r"\text{worn in: } r_m = \frac{D_o + D_i}{4}, \quad p_{max} = \frac{2 F}{\pi D_i (D_o - D_i)}",
+            r"\text{new: } r_m = \frac{D_o^3 - D_i^3}{3 (D_o^2 - D_i^2)}, \quad p_{max} = \frac{4 F}{\pi (D_o^2 - D_i^2)}",
+            r"b = \frac{D_o - D_i}{2 \sin \alpha}",
+        ],
+    },
+    "mechanical/M-7104": {
+        "group": "clutches-brakes",
+        "slug": "m-7104-clutch-engagement-heat",
+        "featured_case": "M-7104-X1",
+        "guidance": (
+            "Use this after the torque of the clutch is known. It gives the time until both sides turn "
+            "together and the heat that is produced meanwhile. Enter the inertia of the driving side if the "
+            "motor slows down. A stronger clutch shortens the slip and saves heat, but it jerks more. Compare "
+            "the work per area with the values of the lining maker."
+        ),
+        "formulas_latex": [
+            r"\Delta \omega = \frac{\pi (n_1 - n_2)}{30}",
+            r"t_s = \frac{\Delta \omega}{\frac{T_c - T_2}{J_2} + \frac{T_c - T_1}{J_1}}",
+            r"W = \frac{T_c \Delta \omega t_s}{2}, \quad P_{max} = T_c \Delta \omega, \quad W_0 = \frac{\Delta \omega^2}{2} \cdot \frac{J_1 J_2}{J_1 + J_2}",
+            r"n_s = n_1 + \frac{30}{\pi} \cdot \frac{T_1 - T_c}{J_1} t_s, \quad N_s = \frac{\Delta \omega t_s}{4 \pi}",
+            r"P_m = W z_h, \quad w_A = \frac{W}{A}, \quad p_A = \frac{P_{max}}{A}, \quad \Delta T = \frac{W}{m c}",
+        ],
+    },
+    "mechanical/M-7108": {
+        "group": "clutches-brakes",
+        "slug": "m-7108-centrifugal-clutch",
+        "featured_case": "M-7108-V1",
+        "guidance": (
+            "Use this for clutches that close by themselves when the motor speeds up, as in chain saws and "
+            "karts. The springs set the speed at which the shoes touch the drum. Above it the torque grows "
+            "with the square of the speed. Give a wanted torque to see how fast the clutch has to turn."
+        ),
+        "formulas_latex": [
+            r"F_c = m r_g \omega^2, \quad F_s = m r_g \omega_0^2, \quad \omega = \frac{\pi n}{30}",
+            r"F_n = F_c - F_s, \quad T_f = \frac{N \mu F_n D}{2}, \quad P = T_f \omega",
+            r"n_T = \frac{30}{\pi} \sqrt{\frac{\frac{2 T}{N \mu D} + F_s}{m r_g}}",
+            r"p_m = \frac{F_n}{A}",
+        ],
+    },
+    "mechanical/M-7109": {
+        "group": "clutches-brakes",
+        "slug": "m-7109-jaw-clutch-strength",
+        "featured_case": "M-7109-V1",
+        "guidance": (
+            "Use this for clutches that lock by shape and are shifted at rest or at nearly equal speed. Check "
+            "the pressure on the flanks for wear and the stress at the root for strength. Sloping flanks are "
+            "easier to engage but push the halves apart. Count only part of the jaws unless they are machined "
+            "very exactly."
+        ),
+        "formulas_latex": [
+            r"d_m = \frac{D_o + D_i}{2}, \quad b = \frac{D_o - D_i}{2}",
+            r"F_t = \frac{2 K T}{d_m}, \quad F_1 = \frac{F_t}{\zeta z}",
+            r"p = \frac{F_1}{b h}, \quad \sigma_b = \frac{3 F_1 h}{b s^2}, \quad \tau = \frac{F_1}{b s}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
+            r"F_h = F_t \tan(\alpha - \rho) - \frac{2 \mu_s K T}{d} \ge 0, \quad \tan \rho = \mu",
+            r"F_d = F_t \tan(\rho - \alpha) + \frac{2 \mu_s K T}{d} \ge 0",
+        ],
+    },
+    "mechanical/M-7110": {
+        "group": "clutches-brakes",
+        "slug": "m-7110-roller-freewheel-clutch",
+        "featured_case": "M-7110-X1",
+        "guidance": (
+            "Use this for one-way clutches, backstops and starter drives with cylindrical rollers. The wedge "
+            "angle has to stay below the largest one, or the rollers slip. A smaller angle grips more safely "
+            "but raises the force on the rollers. Small changes of the flat distance change the angle a lot, "
+            "so check the tolerances too."
+        ),
+        "formulas_latex": [
+            r"\cos \alpha = \frac{2 c + d}{D - d}",
+            r"\alpha \le \alpha_{max} = 2 \arctan \mu, \quad \mu_{req} = \tan \frac{\alpha}{2}",
+            r"N = \frac{2 K T}{\zeta z D \tan(\alpha / 2)}",
+            r"p_c = \sqrt{\frac{N E}{\pi l d (1 - \nu^2)}}, \quad p_r = p_c \sqrt{1 - \frac{d}{D}}",
+            r"p_i = \frac{\zeta z N}{\pi D l}, \quad T_{zul} = T \left( \frac{p_{zul}}{p_c} \right)^2",
+        ],
+    },
+    "mechanical/M-7201": {
+        "group": "clutches-brakes",
+        "slug": "m-7201-short-shoe-brake",
+        "featured_case": "M-7201-V1",
+        "guidance": (
+            "Use this for a drum with one or more short blocks. The position of the pivot decides whether "
+            "friction presses the block on or lifts it off. Both directions of rotation are shown, since most "
+            "machines turn both ways. Stay well away from the friction coefficient at which the brake grabs. "
+            "For blocks over more than 45° use mechanical/M-7202."
+        ),
+        "formulas_latex": [
+            r"N = \frac{F a}{b - \mu c} \text{ (friction helps)}, \quad N = \frac{F a}{b + \mu c} \text{ (it hinders)}",
+            r"F_f = \mu N, \quad T = \frac{F_f D}{2}",
+            r"k_s = \frac{N b}{F a}, \quad \mu_g = \frac{b}{c}",
+            r"p = \frac{N}{l w}, \quad \sin \frac{\theta}{2} = \frac{l}{D}",
+        ],
+    },
+    "mechanical/M-7202": {
+        "group": "clutches-brakes",
+        "slug": "m-7202-long-shoe-brake",
+        "featured_case": "M-7202-X1",
+        "guidance": (
+            "Use this for drum brakes with hinged shoes, as on cars, hoists and washing machines. Measure the "
+            "angles from the line between drum centre and pivot. With one leading and one trailing shoe "
+            "choose opposite for the second shoe. The leading shoe brakes much more and wears faster. Check a "
+            "high friction coefficient against grabbing."
+        ),
+        "formulas_latex": [
+            r"p = p_{max} \frac{\sin \theta}{\sin \theta_a}, \quad \theta_a = 90^\circ \text{ or the end of the lining nearest to it}, \quad r = \frac{D}{2}",
+            r"A = \frac{\theta_2 - \theta_1}{2} - \frac{\sin 2 \theta_2 - \sin 2 \theta_1}{4}",
+            r"B = r (\cos \theta_1 - \cos \theta_2) - \frac{a}{2} (\sin^2 \theta_2 - \sin^2 \theta_1)",
+            r"F c = \frac{p_1 w r (a A \mp \mu B)}{\sin \theta_a} \quad \text{(minus: friction presses the shoe on)}",
+            r"T_1 = \frac{\mu p_1 w r^2 (\cos \theta_1 - \cos \theta_2)}{\sin \theta_a}, \quad T = T_1 + T_2",
+            r"k_s = \frac{a A}{a A \mp \mu B}, \quad \mu_g = \frac{a A}{|B|}",
+        ],
+    },
+    "mechanical/M-7203": {
+        "group": "clutches-brakes",
+        "slug": "m-7203-band-brake",
+        "featured_case": "M-7203-X2",
+        "guidance": (
+            "Use this for winches, hoists and backstops with a steel band around a drum. In the simple brake "
+            "one end of the band is fixed at the pivot. In the differential brake the tight end helps to pull "
+            "the lever, which saves force but can make the brake grab. The torque in the other direction is "
+            "much smaller."
+        ),
+        "formulas_latex": [
+            r"m = \frac{F_1}{F_2} = e^{\mu \beta}, \quad T = \frac{(F_1 - F_2) D}{2}",
+            r"F l = F_2 a_2 - F_1 a_1 = F_2 (a_2 - m a_1)",
+            r"T_r = \frac{F l (m - 1) D}{2 (m a_2 - a_1)}",
+            r"p_{max} = \frac{2 F_1}{D w}, \quad \sigma = \frac{F_1}{w t}",
+            r"F_A = \sqrt{F_1^2 + F_2^2 - 2 F_1 F_2 \cos \beta}, \quad \mu_g = \frac{\ln(a_2 / a_1)}{\beta}",
+        ],
+    },
+    "mechanical/M-7204": {
+        "group": "clutches-brakes",
+        "slug": "m-7204-caliper-disc-brake",
+        "featured_case": "M-7204-V1",
+        "guidance": (
+            "Use this for disc brakes with one or more calipers. Give the hydraulic pressure and the piston, "
+            "the force on a pad, or the torque you need. The piston should press at the given radius so that "
+            "the pad wears evenly. A disc brake does not strengthen itself, so the torque follows the "
+            "pressure exactly."
+        ),
+        "formulas_latex": [
+            r"T = z \mu F r_m, \quad F = p_h k \frac{\pi d_p^2}{4}, \quad F_f = \mu F, \quad F_w = \frac{2 T}{D_w}",
+            r"\text{worn in: } r_m = \frac{D_o + D_i}{4}, \quad p_{max} = \frac{4 F}{\theta D_i (D_o - D_i)}",
+            r"\text{new: } r_m = \frac{D_o^3 - D_i^3}{3 (D_o^2 - D_i^2)}, \quad p_{max} = \frac{F}{A}",
+            r"A = \frac{\theta (D_o^2 - D_i^2)}{8}, \quad p_m = \frac{F}{A}",
+            r"r_F = r_m \frac{\sin(\theta / 2)}{\theta / 2}",
+        ],
+    },
+    "mechanical/M-7206": {
+        "group": "clutches-brakes",
+        "slug": "m-7206-brake-stopping-distance",
+        "featured_case": "M-7206-X1",
+        "guidance": (
+            "Start here when you choose a brake. Give the speed, the inertia at the brake shaft and the load, "
+            "then either the brake torque or the wanted time or turns. A load being lowered drives the brake "
+            "and speeds up during the delay, so the delay matters. Take the friction work to "
+            "mechanical/M-7207 for the temperature."
+        ),
+        "formulas_latex": [
+            r"J_t = J + m \left( \frac{u}{2 \pi} \right)^2, \quad \omega = \frac{\pi n}{30}",
+            r"\omega_1 = \omega + \frac{T_L t_d}{J_t}, \quad n_1 = \frac{30 \omega_1}{\pi}",
+            r"t_b = \frac{J_t \omega_1}{T_b - T_L}, \quad t = t_d + t_b",
+            r"2 \pi N = \frac{(\omega + \omega_1) t_d}{2} + \frac{\omega_1 t_b}{2}, \quad s = N u",
+            r"W = \frac{T_b \omega_1 t_b}{2}, \quad P_{max} = T_b \omega_1, \quad E_k = \frac{J_t \omega^2}{2}",
+            r"a = \frac{\omega_1 u}{2 \pi t_b}, \quad S = \frac{T_b}{T_L}, \quad T_n = K T_b",
+        ],
+    },
+    "mechanical/M-7207": {
+        "group": "clutches-brakes",
+        "slug": "m-7207-brake-temperature-rise",
+        "featured_case": "M-7207-X1",
+        "guidance": (
+            "Use this to see how hot a disc, drum or clutch plate gets. One stop needs only the work and the "
+            "mass. For repeated stops add the time between them and the cooling. The temperature climbs in "
+            "steps and levels off after some time constants. For the heat flow in steady work use "
+            "mechanical/M-7208."
+        ),
+        "formulas_latex": [
+            r"\Delta T = \frac{\zeta W}{m c}, \quad T_1 = T_0 + \Delta T",
+            r"\tau = \frac{m c}{h A}, \quad q = e^{-t_c / \tau}",
+            r"T_k = T_a + (T_0 - T_a) q^{k-1} + \Delta T \frac{1 - q^k}{1 - q}",
+            r"T_{max} = T_a + \frac{\Delta T}{1 - q}, \quad T_{min} = T_a + \frac{q \Delta T}{1 - q}",
+            r"P_m = \frac{\zeta W}{t_c}",
+        ],
+    },
+    "mechanical/M-7208": {
+        "group": "clutches-brakes",
+        "slug": "m-7208-brake-cooling",
+        "featured_case": "M-7208-X1",
+        "guidance": (
+            "Use this for brakes and clutches that work often or slip all the time. Give the heat to get the "
+            "temperature, or the temperature to get the heat the brake can give off. With the work of one "
+            "stop it also returns the number of stops per hour. Below about 100 °C radiation adds little."
+        ),
+        "formulas_latex": [
+            r"P = P_c + P_r, \quad h = x h_r + (1 - x) h_0",
+            r"P_c = h A (T_s - T_a)",
+            r"P_r = \varepsilon \sigma A [(T_s + 273.15)^4 - (T_a + 273.15)^4], \quad \sigma = 5.670374419 \cdot 10^{-8} \, \mathrm{\frac{W}{m^2 K^4}}",
+            r"h_t = \frac{P}{A (T_s - T_a)}, \quad q = \frac{P}{A}, \quad z_h = \frac{P}{W}",
         ],
     },
 }

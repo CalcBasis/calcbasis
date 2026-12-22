@@ -1,0 +1,24 @@
+---
+/** Section through a cone clutch. Slots: F, Do, Di, al (cone angle), b (face width). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cy = 138, xa = 168, xb = 262, ra = 58, rb = 86;
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="Section through a cone clutch: an inner cone is pushed into an outer one.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="40" y={cy - 13} width="86" height="26" fill="#eef2f3" /><rect x="180" y={cy - 13} width="214" height="26" fill="#eef2f3" />
+    {[-1, 1].map((s) => <g><path d={`M126 ${cy} V${cy + s * (rb + 24)} H${xb} V${cy + s * (rb + 7)} L${xa - 12} ${cy + s * (ra + 3)} V${cy} z`} fill="url(#hatch)" />
+      <path d={`M${xa} ${cy + s * ra} L${xb} ${cy + s * rb} V${cy + s * (rb + 7)} L${xa} ${cy + s * (ra + 7)} z`} fill="#e7b9a4" />
+      <path d={`M${xa} ${cy + s * 13} V${cy + s * ra} L${xb} ${cy + s * rb} V${cy + s * (rb - 20)} L${xa + 26} ${cy + s * (ra - 14)} V${cy + s * 13} z`} fill="#eef2f3" /></g>)}
+  </g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="22" y1={cy} x2="418" y2={cy} stroke-dasharray="12 4 2 4" />
+    <line x1={xb + 3} y1={cy - rb} x2="374" y2={cy - rb} /><line x1={xb + 3} y1={cy + rb} x2="374" y2={cy + rb} /><line x1="368" y1={cy - rb} x2="368" y2={cy + rb} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={xa} y1={cy - ra} x2="318" y2={cy - ra} /><line x1={xa} y1={cy + ra} x2="318" y2={cy + ra} stroke-dasharray="4 3" /><line x1="312" y1={cy - ra} x2="312" y2={cy + ra} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${xa + 82} ${cy - ra} A82 82 0 0 0 ${xa + 78.6} ${cy - ra - 23.4}`} /></g>
+  <line x1="350" y1={cy} x2="290" y2={cy} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Do} x="375" y={cy - 28} /><Sym s={l.Di} x="319" y={cy - 28} /><Sym s={l.al} x={xb + 8} y={cy - ra - 9} /></g>
+  <g class="sym load halo"><Sym s={l.F} x="332" y={cy + 32} /></g>
+</svg>

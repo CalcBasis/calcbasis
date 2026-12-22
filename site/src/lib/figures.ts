@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -928,6 +928,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'hanging-chain', title: 'Chain between two points',
     labels: { l: 'l', f: 'f', H: 'H', T: 'T', angle: 'θ', s: 's' },
     caption: 'The tension is smallest in the middle, where it is horizontal, and largest at the supports. The flatter the chain hangs, the larger both get.',
+  },
+  'mechanical/M-7101': {
+    figure: 'disc-clutch', title: 'Clutch with one disc',
+    labels: { F: 'F', Do: 'D_o', Di: 'D_i' },
+    caption: 'The disc with its two linings is gripped between two plates, so there are two friction faces. A worn-in lining is pressed hardest at its inner edge.',
+  },
+  'mechanical/M-7102': {
+    figure: 'disc-clutch', title: 'Pack of clutch discs',
+    labels: { F: 'F', Do: 'D_o', Di: 'D_i', Fz: 'F_z' },
+    caption: 'Outer discs (white) turn with the housing, inner discs with the shaft. Every disc has to slide in its splines, so less force arrives at the last one.',
+  },
+  'mechanical/M-7103': {
+    figure: 'cone-clutch', title: 'Cone clutch',
+    labels: { F: 'F', Do: 'D_o', Di: 'D_i', al: 'α' },
+    caption: 'A small axial force F wedges the inner cone into the outer one. The angle α is measured between the cone and the axis.',
+  },
+  'mechanical/M-7104': {
+    figure: 'speed-lines', title: 'Speeds while the clutch slips',
+    labels: { n1: 'n_1', n2: 'n_2', ns: 'n_s', ts: 't_s' },
+    caption: 'The driving side slows down, the driven side speeds up. The shaded area is the slip; multiplied by the clutch torque it is the heat.',
+  },
+  'mechanical/M-7108': {
+    figure: 'centrifugal-clutch', title: 'Shoes thrown outwards',
+    labels: { D: 'D', rg: 'r_g', Fn: 'F_n', n: 'n' },
+    caption: 'The shoes slide outwards on their guides and press on the drum. The dot marks the centre of mass of one shoe. Springs pull the shoes back.',
+  },
+  'mechanical/M-7109': {
+    figure: 'jaw-clutch', title: 'Jaws, unrolled',
+    labels: { h: 'h', s: 's', al: 'α', Ft: 'F_t' },
+    caption: 'One flank of every jaw carries. The height h counts only where the flanks touch. A sloping flank pushes the halves apart.',
+  },
+  'mechanical/M-7110': {
+    figure: 'roller-freewheel', title: 'Rollers between flats and ring',
+    labels: { D: 'D', d: 'd', c: 'c', al: 'α', T: 'T' },
+    caption: 'When the ring turns with the arrow, it drags the rollers into the narrow side of the gap and locks. The other way it runs free. The angle α is drawn larger than usual.',
+  },
+  'mechanical/M-7201': {
+    figure: 'block-brake', title: 'Block on a lever',
+    labels: { F: 'F', a: 'a', b: 'b', c: 'c', N: 'N', D: 'D' },
+    caption: 'The friction force acts along the top of the drum, at the distance c from the pivot. Depending on the direction of rotation it presses the block on or lifts it off.',
+  },
+  'mechanical/M-7202': {
+    figure: 'drum-shoes', title: 'Two shoes inside a drum',
+    labels: { D: 'D', a: 'a', F: 'F', t1: 'θ_1', t2: 'θ_2', c: 'c' },
+    caption: 'Both shoes turn about the pivot at the bottom and are pushed apart at the top. The angles start at the line from the drum centre to the pivot.',
+  },
+  'mechanical/M-7203': {
+    figure: 'band-brake', title: 'Band around a drum',
+    labels: { F: 'F', l: 'l', a1: 'a_1', a2: 'a_2', F1: 'F_1', F2: 'F_2', beta: 'β', D: 'D' },
+    caption: 'With the arrow the left end is the tight one. Here it lies on the other side of the pivot and helps to pull the lever down. In a simple brake it is fixed at the pivot, so a_1 is zero.',
+  },
+  'mechanical/M-7204': {
+    figure: 'caliper-disc', title: 'Pad on a disc',
+    labels: { Do: 'D_o', Di: 'D_i', th: 'θ', rF: 'r_F', F: 'F' },
+    caption: 'The pad is a piece of a ring with the angle θ. The dot shows where the piston should press. On the right the two pads that squeeze the disc.',
+  },
+  'mechanical/M-7206': {
+    figure: 'speed-lines', title: 'Speed during a stop',
+    labels: { n: 'n', nb: 'n_1', td: 't_d', tb: 't_b', t: 't' },
+    caption: 'During the delay a load that drives makes the shaft even faster. Then the brake closes and the speed falls to zero. The shaded area gives the turns in which the brake rubs.',
+  },
+  'mechanical/M-7207': {
+    figure: 'heat-steps', title: 'Temperature over many stops',
+    labels: { Ta: 'T_a', Tmax: 'T_max', Tmin: 'T_min', dT: 'Δ T', tc: 't_c' },
+    caption: 'Every stop lifts the temperature by the same step. The hotter the brake, the faster it cools, so after a while the peaks stay level.',
+  },
+  'mechanical/M-7208': {
+    figure: 'hot-drum', title: 'Heat leaves the brake',
+    labels: { P: 'P', Pc: 'P_c', Pr: 'P_r', Ts: 'T_s', Ta: 'T_a' },
+    caption: 'The friction heat P leaves the surface in two ways: with the moving air and by radiation. In steady work both together equal P.',
   },
   'mechanical/P-101': {
     figure: 'pipe-section', title: 'Pipe cross section',

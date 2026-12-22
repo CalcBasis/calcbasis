@@ -1,0 +1,36 @@
+---
+/** Section through a disc clutch. Slots: F, Do, Di, and Fz (last force) for a pack of discs with Dso and Dsi (spline diameters). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cy = 138, pack = Boolean(l.Fz);
+const ro = 84, ri = 46, n = pack ? 7 : 1, x0 = pack ? 150 : 176, t = pack ? 10 : 16;
+const discs = Array.from({ length: n }, (_, i) => ({ x: x0 + i * (t + 6), outer: i % 2 === 0 }));
+const end = x0 + n * (t + 6);
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label={pack ? "Section through a pack of clutch discs, held outside and inside in turn and pressed together from the left." : "Section through a disc clutch: a disc with linings on both sides is gripped between two plates."}>
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x={pack ? 40 : 60} y={cy - 13} width={pack ? 60 : 70} height="26" fill="#eef2f3" /><rect x={pack ? 128 : 176} y={cy - 13} width={pack ? 262 : 214} height="26" fill="#eef2f3" />
+    {pack ? [-1, 1].map((s) => <g>
+      <rect x="112" y={s < 0 ? cy - ro - 26 : cy + ro + 14} width={end - 56} height="12" fill="url(#hatch)" /><rect x={end + 44} y={s < 0 ? cy - ro - 26 : cy + 13} width="12" height={ro + 13} fill="url(#hatch)" />
+      <rect x="130" y={s < 0 ? cy - ri + 8 : cy + 13} width={end - 132} height={ri - 21} fill="#dfe6e8" />
+      {discs.map((d) => d.outer ? <rect x={d.x} y={s < 0 ? cy - ro - 14 : cy + ri} width={t} height={ro + 14 - ri} fill="#ffffff" /> : <g><rect x={d.x + 2} y={s < 0 ? cy - ro : cy + ri - 8} width={t - 4} height={ro - ri + 8} fill="#eef2f3" /><rect x={d.x - 3} y={s < 0 ? cy - ro : cy + ri} width="5" height={ro - ri} fill="#e7b9a4" stroke-width="0.8" /><rect x={d.x + t - 2} y={s < 0 ? cy - ro : cy + ri} width="5" height={ro - ri} fill="#e7b9a4" stroke-width="0.8" /></g>)}
+    </g>) : [-1, 1].map((s) => <g>
+      <rect x="130" y={s < 0 ? cy - ro - 14 : cy} width="26" height={ro + 14} fill="url(#hatch)" />
+      <rect x="180" y={s < 0 ? cy - ro : cy + 13} width="8" height={ro - 13} fill="#eef2f3" />
+      <rect x="156" y={s < 0 ? cy - ro : cy + ri} width="24" height={ro - ri} fill="#e7b9a4" /><rect x="188" y={s < 0 ? cy - ro : cy + ri} width="24" height={ro - ri} fill="#e7b9a4" />
+      <rect x="212" y={s < 0 ? cy - ro - 14 : cy + ri - 14} width="22" height={ro - ri + 28} fill="#dfe6e8" />
+    </g>)}
+  </g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="22" y1={cy} x2="418" y2={cy} stroke-dasharray="12 4 2 4" />
+    {pack ? <g><line x1={end - 8} y1={cy - ro} x2="378" y2={cy - ro} /><line x1={end - 8} y1={cy + ro} x2="378" y2={cy + ro} /><line x1="372" y1={cy - ro} x2="372" y2={cy + ro} marker-start="url(#ah)" marker-end="url(#ah)" />
+      <line x1={end - 8} y1={cy - ri} x2="340" y2={cy - ri} /><line x1={end - 8} y1={cy + ri} x2="340" y2={cy + ri} /><line x1="334" y1={cy - ri} x2="334" y2={cy + ri} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+    : <g><line x1="214" y1={cy - ro} x2="336" y2={cy - ro} /><line x1="214" y1={cy + ro} x2="336" y2={cy + ro} /><line x1="330" y1={cy - ro} x2="330" y2={cy + ro} marker-start="url(#ah)" marker-end="url(#ah)" />
+      <line x1="236" y1={cy - ri} x2="286" y2={cy - ri} /><line x1="236" y1={cy + ri} x2="286" y2={cy + ri} /><line x1="280" y1={cy - ri} x2="280" y2={cy + ri} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g stroke="#b93a0a" stroke-width="2.6">{[-1, 1].map((s) => pack ? <line x1="96" y1={cy + s * 65} x2={x0} y2={cy + s * 65} marker-end="url(#af)" /> : <line x1="290" y1={cy + s * 65} x2="236" y2={cy + s * 65} marker-end="url(#af)" />)}</g>
+  <g class="sym halo"><Sym s={l.Do} x={pack ? 379 : 337} y={cy - 24} /><Sym s={l.Di} x={pack ? 340 : 274} y={cy + 32} anchor={pack ? 'start' : 'end'} /></g>
+  {pack && <line x1={end + 43} y1={cy - 65} x2={end - 4} y2={cy - 65} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />}
+  <g class="sym load halo"><Sym s={l.F} x={pack ? 88 : 296} y={cy - 60} anchor={pack ? 'end' : 'start'} /><Sym s={l.Fz} x={end + 26} y={cy - 71} anchor="middle" /></g>
+</svg>
