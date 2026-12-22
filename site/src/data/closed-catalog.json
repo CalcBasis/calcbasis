@@ -16691,7 +16691,7 @@
       "group": "steel-plates",
       "slug": "g-5406-web-opening-vierendeel",
       "guidance": "Use this when a duct or pipe needs a rectangular hole through the web of a steel beam: give the moment and shear at the hole, and it splits them between the tees above and below, adds the Vierendeel bending over the hole length and checks the worst corner stress with the EN 1993-1-1 elastic yield criterion, with or without edge bars. It is part of the hosted service.",
-      "updated": "2026-12-22T12:53:38+00:00",
+      "updated": "2026-12-22T13:00:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24900,6 +24900,334 @@
                 "value": 152955,
                 "unit": "MPa",
                 "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9406",
+      "name": "Silo: Janssen wall pressures and wall forces (vertical part)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Pressures of a stored granular solid on the vertical wall of a circular or rectangular silo by Janssen's theory: vertical stress, horizontal wall pressure, wall friction traction and the vertical force carried by the wall at a depth below the equivalent surface, with the hoop and axial membrane stresses of a circular steel wall. The lateral pressure ratio K and wall friction μ are your input.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Plan shape of the silo.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "rectangular"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter (circular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "side_a",
+          "description": "Inside side length a (rectangular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "side_b",
+          "description": "Inside side length b (rectangular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Bulk unit weight of the stored solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "lateral_pressure_ratio",
+          "description": "Lateral pressure ratio K (from the material data you use).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "wall_friction",
+          "description": "Wall friction coefficient μ (from the material data you use).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "depth",
+          "description": "Depth below the equivalent surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness, for membrane stresses (circular only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "horizontal_pressure",
+          "description": "Horizontal wall pressure p_h = K·p_v.",
+          "unit": "kPa",
+          "symbol": "p_h",
+          "symbol_latex": "p_h"
+        },
+        {
+          "name": "wall_friction_traction",
+          "description": "Wall friction traction p_w = μ·p_h.",
+          "unit": "kPa",
+          "symbol": "p_w",
+          "symbol_latex": "p_w"
+        },
+        {
+          "name": "vertical_stress",
+          "description": "Mean vertical stress in the solid.",
+          "unit": "kPa",
+          "symbol": "p_v",
+          "symbol_latex": "p_v"
+        },
+        {
+          "name": "wall_vertical_force",
+          "description": "Vertical (compressive) force in the wall per unit perimeter.",
+          "unit": "kN/m",
+          "symbol": "n_z",
+          "symbol_latex": "n_z"
+        },
+        {
+          "name": "hoop_stress",
+          "description": "Hoop membrane stress p_h·r/t (circular).",
+          "unit": "MPa",
+          "symbol": "σ_θ",
+          "symbol_latex": "\\sigma_\\theta"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial membrane stress n_z/t from wall friction (circular).",
+          "unit": "MPa",
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "characteristic_depth",
+          "description": "z₀ = A/(K·μ·U).",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "asymptotic_pressure",
+          "description": "p_h at great depth, γA/(μU).",
+          "unit": "kPa",
+          "symbol": "p_h,∞",
+          "symbol_latex": "p_{h,\\infty}"
+        },
+        {
+          "name": "hydraulic_radius",
+          "description": "A/U.",
+          "unit": "mm",
+          "symbol": "A/U",
+          "symbol_latex": "A/U"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "z₀ = A/(K·μ·U);   p_v = γ·z₀·(1 − e^(−z/z₀))",
+          "latex": "z_0 = \\frac{A}{K \\mu U}, \\quad p_v = \\gamma z_0 \\left(1 - e^{-z/z_0}\\right)"
+        },
+        {
+          "text": "p_h = K·p_v;   p_w = μ·p_h;   n_z = (A/U)(γz − p_v)",
+          "latex": "p_h = K p_v, \\quad p_w = \\mu p_h, \\quad n_z = \\frac{A}{U}\\left(\\gamma z - p_v\\right)"
+        },
+        {
+          "text": "σ_θ = p_h·r/t;   σ_z = n_z/t",
+          "latex": "\\sigma_\\theta = \\frac{p_h r}{t}, \\quad \\sigma_z = \\frac{n_z}{t}"
+        }
+      ],
+      "assumptions": [
+        "Symmetric filling, uniform K and μ over the depth, vertical walls, depth measured from the equivalent surface; no discharge factors, patch loads or eccentric emptying."
+      ],
+      "limitations": [
+        "Vertical part only: hoppers, squat silos, EN 1991-4 material tables and load factors, and wall buckling are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Janssen's slice equilibrium for a stored granular solid (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "A horizontal slice of the stored solid of area A and perimeter U is in equilibrium under its weight γA·dz, the change of the mean vertical stress A·dp_v and the wall friction U·μ·K·p_v·dz, with the horizontal pressure p_h = K·p_v and the wall friction traction p_w = μ·p_h. Integrating from the equivalent surface gives p_v = γ·z₀·(1 − e^(−z/z₀)) with z₀ = A/(K·μ·U). The total vertical force in the wall per unit perimeter follows from overall equilibrium, n_z = (A/U)(γz − p_v), and for a circular steel wall of radius r and thickness t the membrane stresses are σ_θ = p_h·r/t (tension) and σ_z = n_z/t (compression). Checked against the limits p_v → γz near the surface and p_h → γA/(μU) at great depth."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "Janssen silo pressure",
+        "silo wall friction force",
+        "筒仓 Janssen 压力",
+        "筒仓 侧压力 摩擦力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9406-silo-janssen-pressures",
+      "guidance": "Use this when you size the vertical wall of a steel silo for a stored granular solid: give the plan size, the bulk unit weight and the K and μ values from your material data, and it gives the Janssen horizontal pressure, wall friction and the vertical force the wall carries at any depth, with the hoop and axial membrane stresses of a circular wall. It is part of the hosted service.",
+      "updated": "2026-12-22T13:07:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "67ac80088eae1a78",
+      "featured_case": "G-9406-V1",
+      "featured_cases": [
+        {
+          "id": "G-9406-V1",
+          "title": "Circular silo D = 6 m, 10 m below the equivalent surface, 8 mm wall",
+          "kind": "hand_calculation",
+          "source": "A/U = D/4 = 1.5 m; z₀ = 1.5/(0.54·0.46) = 6.038647 m; p_v = 9·z₀·(1 − e^(−10/z₀)) = 43.972769 kPa; p_h = 0.54·p_v = 23.745295 kPa; p_w = 0.46·p_h = 10.922836 kPa; n_z = 1.5·(90 − p_v) = 69.040847 kN/m; σ_θ = p_h·3000/8 = 8.904486 MPa; σ_z = n_z/8 = 8.630106 MPa.",
+          "inputs": {
+            "shape": "circular",
+            "diameter": "6 m",
+            "unit_weight": "9 kN/m**3",
+            "lateral_pressure_ratio": 0.54,
+            "wall_friction": 0.46,
+            "depth": "10 m",
+            "wall_thickness": "8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "horizontal_pressure": {
+                "value": 23.7453,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "wall_friction_traction": {
+                "value": 10.9228,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "vertical_stress": {
+                "value": 43.9728,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "wall_vertical_force": {
+                "value": 69.0408,
+                "unit": "kN/m",
+                "rel_tol": 1e-05
+              },
+              "hoop_stress": {
+                "value": 8.90449,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "axial_stress": {
+                "value": 8.63011,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "characteristic_depth": {
+                "value": 6.03865,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "asymptotic_pressure": {
+                "value": 29.3478,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "hydraulic_radius": {
+                "value": 1500.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
               }
             }
           }

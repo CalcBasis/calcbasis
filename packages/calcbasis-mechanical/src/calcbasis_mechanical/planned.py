@@ -1347,6 +1347,18 @@ _PLANNED = (
         keywords=('web opening beam Vierendeel', 'rectangular web penetration stresses', '腹板开孔 空腹弯矩', '梁腹板开洞 应力'),
         related=('mechanical/G-3508',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9406',
+        name='Silo: Janssen wall pressures and wall forces (vertical part)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressures of a stored granular solid on the vertical wall of a circular or rectangular silo by Janssen's theory: vertical stress, horizontal wall pressure, wall friction traction and the vertical force carried by the wall at a depth below the equivalent surface, with the hoop and axial membrane stresses of a circular steel wall. The lateral pressure ratio K and wall friction μ are your input."
+        ),
+        methods=('Janssen slice equilibrium with membrane wall stresses (own derivation)',),
+        keywords=('Janssen silo pressure', 'silo wall friction force', '筒仓 Janssen 压力', '筒仓 侧压力 摩擦力'),
+        related=(),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

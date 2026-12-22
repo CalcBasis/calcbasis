@@ -2553,6 +2553,13 @@ PIPING = {
             "Use this when a duct or pipe needs a rectangular hole through the web of a steel beam: give the moment and shear at the hole, and it splits them between the tees above and below, adds the Vierendeel bending over the hole length and checks the worst corner stress with the EN 1993-1-1 elastic yield criterion, with or without edge bars. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9406": {
+        "group": "steel-systems",
+        "slug": "g-9406-silo-janssen-pressures",
+        "guidance": (
+            "Use this when you size the vertical wall of a steel silo for a stored granular solid: give the plan size, the bulk unit weight and the K and μ values from your material data, and it gives the Janssen horizontal pressure, wall friction and the vertical force the wall carries at any depth, with the hoop and axial membrane stresses of a circular wall. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
