@@ -1,0 +1,233 @@
+calculation: mechanical/M-3011
+cases:
+- id: M-3011-V1
+  title: Deep groove ball bearing with 15 µm
+  kind: hand_calculation
+  source: Pythagoras in the triangle of the groove centres; 8 µm lost by fits.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    radial_clearance:
+      value: 15
+      unit: um
+    clearance_loss:
+      value: 8
+      unit: um
+    pitch_diameter:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      free_axial_clearance:
+        value: 169.041415
+        unit: um
+        rel_tol: 1.0e-06
+      free_angle:
+        value: 10.1417934
+        unit: deg
+        rel_tol: 1.0e-06
+      groove_centre_distance:
+        value: 0.48
+        unit: mm
+        rel_tol: 1.0e-06
+      working_radial_clearance:
+        value: 7.0
+        unit: um
+        rel_tol: 1.0e-06
+      working_axial_clearance:
+        value: 115.719488
+        unit: um
+        rel_tol: 1.0e-06
+      working_angle:
+        value: 6.92333396
+        unit: deg
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.110503972
+        unit: deg
+        rel_tol: 1.0e-06
+      inner_osculation:
+        value: 0.515
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_osculation:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3011-V2
+  title: From a measured axial clearance
+  kind: hand_calculation
+  source: Radial clearance searched until the axial clearance is 200 µm.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    axial_clearance:
+      value: 200
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      free_radial_clearance:
+        value: 21.0644325
+        unit: um
+        rel_tol: 1.0e-06
+      free_angle:
+        value: 12.0246992
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-3011-V3
+  title: Angular contact bearing with 25°
+  kind: hand_calculation
+  source: Radial clearance searched until the angle is 25°.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    contact_angle:
+      value: 25
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      free_radial_clearance:
+        value: 89.9445244
+        unit: um
+        rel_tol: 1.0e-06
+      free_axial_clearance:
+        value: 405.713531
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3011-B1
+  title: No clearance
+  kind: boundary
+  source: Without clearance there is no axial play and no angle.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    radial_clearance:
+      value: 0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      free_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      free_axial_clearance:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: M-3011-W1
+  title: Clearance used up
+  kind: hand_calculation
+  source: 15 µm less 20 µm.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    radial_clearance:
+      value: 15
+      unit: um
+    clearance_loss:
+      value: 20
+      unit: um
+  expect:
+    warnings:
+    - radial_preload
+    results:
+      working_radial_clearance:
+        value: -5.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3011-R1
+  title: Groove tighter than the ball
+  kind: reject
+  source: The ball would not fit.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 5.9
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    radial_clearance:
+      value: 15
+      unit: um
+  expect_error: invalid_value
+- id: M-3011-R2
+  title: Axial clearance too large
+  kind: reject
+  source: More than twice the distance of the groove centres.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    axial_clearance:
+      value: 1000
+      unit: um
+  expect_error: out_of_scope
+- id: M-3011-R3
+  title: Two values given
+  kind: reject
+  source: One of them gives the others.
+  inputs:
+    ball_diameter:
+      value: 12
+      unit: mm
+    inner_groove_radius:
+      value: 6.18
+      unit: mm
+    outer_groove_radius:
+      value: 6.3
+      unit: mm
+    radial_clearance:
+      value: 15
+      unit: um
+    contact_angle:
+      value: 15
+      unit: deg
+  expect_error: conflicting_inputs

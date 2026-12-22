@@ -1,0 +1,24 @@
+---
+/** One tooth as a cantilever with the parabola of equal strength. Slots: F, s, h, phi. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 196, tip = 56, top = 74; // top: place where the force meets the centre line
+const flank = Array.from({ length: 31 }, (_, i) => { const y = tip + 3.2 * i; return [22 + 34 * ((y - tip) / 96) ** 0.75, y]; });
+const fillet = Array.from({ length: 41 }, (_, i) => { const t = i / 40, u = 1 - t, b = (a: number[]) => u ** 3 * a[0] + 3 * u * u * t * a[1] + 3 * u * t * t * a[2] + t ** 3 * a[3]; return [b([56, 62, 70, 98]), b([152, 174, 200, 200])]; });
+const side = [...flank, ...fillet];
+const weak = side.filter((p) => p[1] > top + 10).reduce((a, p) => (p[0] ** 2 / (p[1] - top) < a[0] ** 2 / (a[1] - top) ? p : a)); // where the parabola touches
+const half = weak[0], base = weak[1];
+const body = `M${side.map((p) => `${(cx + p[0]).toFixed(1)} ${p[1].toFixed(1)}`).join(' L')} H340 V222 H52 V200 L${[...side].reverse().map((p) => `${(cx - p[0]).toFixed(1)} ${p[1].toFixed(1)}`).join(' L')} Z`;
+const par = Array.from({ length: 41 }, (_, i) => { const x = -half * 1.1 + (half * 2.2 * i) / 40; return `${(cx + x).toFixed(1)} ${(top + (x / half) ** 2 * (base - top)).toFixed(1)}`; }).join(' L');
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A gear tooth with a force at its tip. A dashed parabola inside the tooth touches the outline at the weakest section near the root.">
+  <Defs />
+  <path d={body} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${par}`} fill="none" stroke="#1d6f8a" stroke-width="1.8" stroke-dasharray="6 4" />
+  <line x1={cx - half} y1={base} x2={cx + half} y2={base} stroke="#b93a0a" stroke-width="2.4" />
+  <line x1="300" y1="34" x2="228" y2="62" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="228" y1="62" x2={cx} y2={top} stroke="#b93a0a" stroke-width="1" stroke-dasharray="4 3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={cx} y1="24" x2={cx} y2="232" stroke-dasharray="12 4 2 4" /><path d={`M${cx} ${top} H346 M${cx + half} ${base} H346 M${cx - half} ${base} V244 M${cx + half} ${base} V244`} stroke-dasharray="2 4" /><line x1="340" y1={top} x2="340" y2={base} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={cx - half} y1="238" x2={cx + half} y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M296 ${top} A100 100 0 0 0 289 38`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.h} x="348" y={(top + base) / 2 + 5} /><Sym s={l.s} x={cx + 24} y="233" anchor="middle" /><Sym s={l.phi} x="302" y="62" /></g><g class="sym load halo"><Sym s={l.F} x="306" y="32" /></g>
+</svg>

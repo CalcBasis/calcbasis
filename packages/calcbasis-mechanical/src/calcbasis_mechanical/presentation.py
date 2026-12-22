@@ -2631,6 +2631,13 @@ PIPING = {
             "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
         ),
     },
+    "mechanical/G-2407": {
+        "group": "steel-columns",
+        "slug": "g-2407-gb-lattice-column-check",
+        "guidance": (
+            "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

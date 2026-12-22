@@ -1,0 +1,21 @@
+---
+/** Load over shift of two bearings pressed against each other. Slots: F0, FA, FB, Fa, s, FL, d0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 60, y0 = 236, u = 118, kx = 0.62; // u: deflection of each bearing by the preload in px
+const X = (s: number) => x0 + u + s, load = (d: number) => 62 * Math.pow(Math.max(d, 0) / u, 1.5), s = 58;
+const line = (f: (t: number) => number, a: number, b: number) => Array.from({ length: 50 }, (_, i) => { const t = a + ((b - a) * i) / 49; return `${X(t).toFixed(1)} ${(y0 - f(t)).toFixed(1)}`; }).join(" L");
+const fa = load(u + s), fb = load(u - s);
+---
+<svg class="fig" viewBox="0 0 440 266" role="img" aria-label="Two curves over the shift of the shaft: the load of bearing A rises, the load of bearing B falls. They cross at the preload. The outside force is the distance between them.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1={x0} y1={y0} x2="420" y2={y0} marker-end="url(#ah)" /><line x1={x0} y1={y0} x2={x0} y2="20" marker-end="url(#ah)" /></g>
+  <path d={`M${line((t) => load(u + t), -u, u * 1.1)}`} fill="none" stroke="#1d6f8a" stroke-width="2.2" /><path d={`M${line((t) => load(u - t), -u * 0.9, u)}`} fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1={X(s)} y1={y0 - fb} x2={X(s)} y2={y0 - fa} stroke="#b93a0a" stroke-width="2.4" marker-start="url(#af)" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${x0} ${y0 - 62} H${X(0)} V${y0 + 20} M${X(s)} ${y0 - fb} V${y0 + 20}`} stroke-dasharray="2 4" /><line x1={X(0)} y1={y0 + 14} x2={X(s)} y2={y0 + 14} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${X(u)} ${y0} V${y0 - load(2 * u)}`} stroke-dasharray="4 3" /></g>
+  <circle cx={X(0)} cy={y0 - 62} r="4" fill="#14232b" />
+  <g class="sym halo"><Sym s={l.F0} x={x0 - 6} y={y0 - 57} anchor="end" /><Sym s={l.s} x={X(s) + 8} y={y0 + 20} /><Sym s={l.FA} x={X(s) - 8} y={y0 - fa - 4} anchor="end" /><Sym s={l.FB} x={X(s) - 8} y={y0 - fb + 14} anchor="end" /><Sym s={l.FL} x={X(u) + 8} y={y0 - load(2 * u) + 40} /></g><g class="sym load halo"><Sym s={l.Fa} x={X(s) + 8} y={y0 - (fa + fb) / 2 + 5} /></g>
+  <g class="note"><text x="68" y="26">load</text><text x="420" y={y0 + 16} text-anchor="end">shift</text><text x="330" y="26" text-anchor="end">bearing A</text><text x="112" y="100">bearing B</text></g>
+</svg>

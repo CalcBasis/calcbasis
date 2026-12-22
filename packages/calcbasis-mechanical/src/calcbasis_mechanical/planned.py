@@ -1479,6 +1479,18 @@ _PLANNED = (
         keywords=('composite beam design AISC', 'partial composite action', 'headed stud composite floor beam', 'steel deck composite beam', 'lower bound moment of inertia deflection', 'effective slab width', '美标 组合梁 成套设计', '钢-混凝土组合梁 栓钉', '部分抗剪连接 组合梁'),
         related=('mechanical/G-7505', 'mechanical/G-7508', 'mechanical/G-7510', 'mechanical/G-3401'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-2407',
+        name='Two-limb laced or battened column: stability, limbs, lacing bars or battens (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a steel lattice column with two equal limbs by GB 50017-2017: equivalent slenderness about the open axis, member stability in compression, or for a laced column in compression and bending, limb slenderness, lacing bars or battens under the larger of the actual and the code shear, and the limb spacing for equal slenderness about both axes.'
+        ),
+        methods=('GB 50017-2017 clauses 7.2.1, 7.2.3 to 7.2.7, 7.6.1 and 8.2.2',),
+        keywords=('lattice column design', 'laced column check', 'battened column check', 'built-up column GB 50017', 'double channel column', 'lacing bar force', '格构柱 成套设计', '缀条柱 缀板柱', '换算长细比 分肢'),
+        related=('mechanical/G-2404', 'mechanical/G-2405', 'mechanical/G-2406', 'mechanical/G-2305'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
