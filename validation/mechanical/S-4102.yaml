@@ -1,0 +1,164 @@
+calculation: mechanical/S-4102
+cases:
+- id: S-4102-P1
+  title: Example of Stichlmair, Bravo and Fair
+  kind: published
+  source: Documentation of the fluids library 1.3.1, Stichlmair_dry, Stichlmair_wet and Stichlmair_flood; the documentation
+    states that the example is the one of the paper. 236.809, 539.877 Pa/m and 0.639432 m/s.
+  inputs:
+    gas_flow: 1440 m**3/h
+    liquid_flow: 18 m**3/h
+    column_diameter: 1.12837916709551 m
+    gas_density: 5 kg/m**3
+    liquid_density: 1200 kg/m**3
+    gas_viscosity: 0.05 mPa*s
+    void_fraction: 0.68
+    packing_area: 260 m**2/m**3
+    constant_1: 32
+    constant_2: 7
+    constant_3: 1
+  expect:
+    no_warnings: true
+    results:
+      dry_gradient:
+        value: 236.809043
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      pressure_gradient:
+        value: 539.876824
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 0.639432354
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-4102-V1
+  title: Air scrubber of 1 m
+  kind: hand_calculation
+  source: 'The wet gradient was put back into its own equation until it stayed the same: 25.696461 Pa/m, dry 19.466434 Pa/m,
+    holdup 0.0233495. The three constants are assumed.'
+  inputs:
+    gas_flow: 1800 m**3/h
+    liquid_flow: 6 m**3/h
+    column_diameter: 1 m
+    gas_density: 1.2 kg/m**3
+    liquid_density: 1000 kg/m**3
+    gas_viscosity: 0.018 mPa*s
+    void_fraction: 0.92
+    packing_area: 110 m**2/m**3
+    constant_1: 20
+    constant_2: 5
+    constant_3: 1.5
+    packed_height: 3 m
+  expect:
+    no_warnings: true
+    results:
+      dry_gradient:
+        value: 19.4664338
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      pressure_gradient:
+        value: 25.6964608
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 77.0893823
+        unit: Pa
+        rel_tol: 1.0e-06
+      liquid_holdup:
+        value: 0.0233495259
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.636619772
+        unit: m/s
+        rel_tol: 1.0e-06
+      liquid_load:
+        value: 7.63943727
+        unit: m/h
+        rel_tol: 1.0e-06
+- id: S-4102-X1
+  title: Close to flooding
+  kind: cross_check
+  source: 'Computed with the open-source library fluids 1.3.1: Stichlmair_wet at 0.55 m/s, with the other values of the
+    example.'
+  inputs:
+    gas_flow: 1980 m**3/h
+    liquid_flow: 18 m**3/h
+    column_diameter: 1.12837916709551 m
+    gas_density: 5 kg/m**3
+    liquid_density: 1200 kg/m**3
+    gas_viscosity: 0.05 mPa*s
+    void_fraction: 0.68
+    packing_area: 260 m**2/m**3
+    constant_1: 32
+    constant_2: 7
+    constant_3: 1
+  expect:
+    warnings:
+    - near_flooding
+    results:
+      pressure_gradient:
+        value: 1065.12965
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 0.860137896
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4102-R1
+  title: Flooded column
+  kind: reject
+  source: 0.7 m/s is above the flooding velocity of 0.639 m/s.
+  inputs:
+    gas_flow: 2520 m**3/h
+    liquid_flow: 18 m**3/h
+    column_diameter: 1.12837916709551 m
+    gas_density: 5 kg/m**3
+    liquid_density: 1200 kg/m**3
+    gas_viscosity: 0.05 mPa*s
+    void_fraction: 0.68
+    packing_area: 260 m**2/m**3
+    constant_1: 32
+    constant_2: 7
+    constant_3: 1
+  expect_error: out_of_scope
+- id: S-4102-R2
+  title: Far too much liquid
+  kind: reject
+  source: The liquid alone would fill the voids.
+  inputs:
+    gas_flow: 1440 m**3/h
+    liquid_flow: 2000 m**3/h
+    column_diameter: 1.12837916709551 m
+    gas_density: 5 kg/m**3
+    liquid_density: 1200 kg/m**3
+    gas_viscosity: 0.05 mPa*s
+    void_fraction: 0.68
+    packing_area: 260 m**2/m**3
+    constant_1: 32
+    constant_2: 7
+    constant_3: 1
+  expect_error: out_of_scope
+- id: S-4102-B1
+  title: Almost dry packing
+  kind: boundary
+  source: With almost no liquid the wet and the dry gradient are the same.
+  inputs:
+    gas_flow: 1440 m**3/h
+    liquid_flow: 1e-9 m**3/h
+    column_diameter: 1.12837916709551 m
+    gas_density: 5 kg/m**3
+    liquid_density: 1200 kg/m**3
+    gas_viscosity: 0.05 mPa*s
+    void_fraction: 0.68
+    packing_area: 260 m**2/m**3
+    constant_1: 32
+    constant_2: 7
+    constant_3: 1
+  expect:
+    results:
+      pressure_gradient:
+        value: 236.809043
+        unit: Pa/m
+        rel_tol: 1.0e-06

@@ -1,0 +1,133 @@
+calculation: mechanical/S-4012
+cases:
+- id: S-4012-V1
+  title: Boiling feed, reflux ratio 2
+  kind: hand_calculation
+  source: 'The balances of a feed of 100 mol were stepped off tray by tray: 11 stages (10.388001), feed on stage 5. R_min
+    = 1.1 from the pinch at x = 0.5, y = 0.714286; N_min = ln 361/ln 2.5.'
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.5
+    distillate: 0.95
+    bottoms: 0.05
+    reflux_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_exact:
+        value: 10.3880015
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_stage:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_stages:
+        value: 6.42686623
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4012-V2
+  title: Feed that is mostly vapour
+  kind: hand_calculation
+  source: R_min = 2.630756; at 1.5 times that the same balances give 15 stages (14.065756), feed on stage 8.
+  inputs:
+    relative_volatility: 2.4
+    feed: 0.4
+    distillate: 0.98
+    bottoms: 0.02
+    feed_quality: 0.3
+    reflux_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      minimum_reflux:
+        value: 2.63075563
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_exact:
+        value: 14.0657557
+        unit: '1'
+        rel_tol: 1.0e-05
+      feed_stage:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      boilup:
+        value: 2.0819495
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4012-B1
+  title: Close to total reflux
+  kind: boundary
+  source: 'At a reflux ratio of a million the stages, rounded up, are those of Fenske: ln 361/ln 2.5 = 6.43, so 7.'
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.5
+    distillate: 0.95
+    bottoms: 0.05
+    reflux_ratio: 1000000.0
+  expect:
+    results:
+      stages:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_stages:
+        value: 6.426866
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: S-4012-R1
+  title: Purities in the wrong order
+  kind: reject
+  source: The feed must lie between the products.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.5
+    distillate: 0.4
+    bottoms: 0.05
+  expect_error: invalid_value
+- id: S-4012-R2
+  title: Reflux below the minimum
+  kind: reject
+  source: The minimum is 1.1.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.5
+    distillate: 0.95
+    bottoms: 0.05
+    reflux_ratio: 1
+  expect_error: invalid_value
+- id: S-4012-R3
+  title: A flash is enough
+  kind: reject
+  source: The vapour of the feed already holds 71 %.
+  inputs:
+    relative_volatility: 2.5
+    feed: 0.5
+    distillate: 0.6
+    bottoms: 0.05
+  expect_error: out_of_scope

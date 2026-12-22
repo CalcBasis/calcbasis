@@ -1,0 +1,147 @@
+calculation: mechanical/S-4004
+cases:
+- id: S-4004-P1
+  title: Top tray of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), top section. Printed: 37.5, 27.2, 16.8
+    and about 122 mm.'
+  inputs:
+    vapor_flow: 25128 m**3/h
+    liquid_flow: 43.64516129 m**3/h
+    vapor_density: 2.08 kg/m**3
+    liquid_density: 744 kg/m**3
+    hole_area: 0.489 m**2
+    orifice_coefficient: 0.88
+    weir_length: 1.752 m
+    weir_height: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      dry_head:
+        value: 37.5
+        unit: mm
+        rel_tol: 0.002
+      weir_crest:
+        value: 27.2
+        unit: mm
+        rel_tol: 0.003
+      residual_head:
+        value: 16.8
+        unit: mm
+        rel_tol: 0.001
+      total_head:
+        value: 122.0
+        unit: mm
+        rel_tol: 0.006
+- id: S-4004-P2
+  title: Bottom tray of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), bottom section. Printed: 50.2, 18.7, 13
+    and about 122 mm.'
+  inputs:
+    vapor_flow: 57024 m**3/h
+    liquid_flow: 24.77026178 m**3/h
+    vapor_density: 0.693 kg/m**3
+    liquid_density: 955 kg/m**3
+    hole_area: 0.489 m**2
+    orifice_coefficient: 0.88
+    weir_length: 1.752 m
+    weir_height: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      dry_head:
+        value: 50.2
+        unit: mm
+        rel_tol: 0.003
+      weir_crest:
+        value: 18.7
+        unit: mm
+        rel_tol: 0.003
+      residual_head:
+        value: 13.0
+        unit: mm
+        rel_tol: 0.01
+      total_head:
+        value: 122.0
+        unit: mm
+        rel_tol: 0.006
+- id: S-4004-V1
+  title: Column of 25 trays
+  kind: hand_calculation
+  source: u_h = 2/0.2 = 10 m/s; h_d = 12.5²/(2g) x 2.4/800 = 23.899599 mm; h_wc = 750 x 0.008^(2/3) = 30 mm; h_r = 12500/800
+    = 15.625 mm; sum 119.524599 mm.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 2.4 kg/m**3
+    liquid_density: 800 kg/m**3
+    hole_area: 0.2 m**2
+    orifice_coefficient: 0.8
+    weir_length: 1.25 m
+    weir_height: 50 mm
+    trays: 25
+  expect:
+    no_warnings: true
+    results:
+      hole_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      dry_head:
+        value: 23.8995987
+        unit: mm
+        rel_tol: 1.0e-06
+      weir_crest:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      residual_head:
+        value: 15.625
+        unit: mm
+        rel_tol: 1.0e-06
+      total_head:
+        value: 119.524599
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 937.708725
+        unit: Pa
+        rel_tol: 1.0e-06
+      column_pressure_drop:
+        value: 23442.7181
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: S-4004-R1
+  title: No liquid flow
+  kind: reject
+  source: A tray without liquid is outside the formula.
+  inputs:
+    vapor_flow: 25128 m**3/h
+    liquid_flow: 0 m**3/h
+    vapor_density: 2.08 kg/m**3
+    liquid_density: 744 kg/m**3
+    hole_area: 0.489 m**2
+    orifice_coefficient: 0.88
+    weir_length: 1.752 m
+    weir_height: 40 mm
+  expect_error: out_of_scope
+- id: S-4004-B1
+  title: Tray almost without a weir
+  kind: boundary
+  source: Only the holes, the crest and the residual head are left.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 2.4 kg/m**3
+    liquid_density: 800 kg/m**3
+    hole_area: 0.2 m**2
+    orifice_coefficient: 0.8
+    weir_length: 1.25 m
+    weir_height: 0.000001 mm
+  expect:
+    results:
+      total_head:
+        value: 69.5245987
+        unit: mm
+        rel_tol: 1.0e-06

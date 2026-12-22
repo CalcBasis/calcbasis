@@ -1,0 +1,138 @@
+calculation: mechanical/S-6003
+cases:
+- id: S-6003-V1
+  title: Stairmand high efficiency cyclone for 5000 m³/h
+  kind: hand_calculation
+  source: D = √(1.388889/(18 x 0.5 x 0.2)) = 0.8784105 m; N = (1.5 + 1.25)/0.5 = 5.5.
+  inputs:
+    gas_flow: 5000 m**3/h
+    cyclone_type: stairmand_high_efficiency
+    particle_density: 2000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 878.410461
+        unit: mm
+        rel_tol: 1.0e-06
+      inlet_height:
+        value: 439.205231
+        unit: mm
+        rel_tol: 1.0e-06
+      inlet_width:
+        value: 175.682092
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_outlet:
+        value: 439.205231
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_depth:
+        value: 439.205231
+        unit: mm
+        rel_tol: 1.0e-06
+      body_length:
+        value: 1317.61569
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_length:
+        value: 2196.02615
+        unit: mm
+        rel_tol: 1.0e-06
+      dust_outlet:
+        value: 329.403923
+        unit: mm
+        rel_tol: 1.0e-06
+      turns:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cut_diameter:
+        value: 4.78441731
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-6003-V2
+  title: Four cyclones of 1 m, Swift high throughput
+  kind: hand_calculation
+  source: '40000 m³/h in four are 2.777778 m³/s each through 0.8 x 0.35 m²: 9.920635 m/s.'
+  inputs:
+    gas_flow: 40000 m**3/h
+    cyclones: 4
+    cyclone_type: swift_high_throughput
+    body_diameter: 1 m
+  expect:
+    warnings:
+    - inlet_velocity
+    results:
+      velocity:
+        value: 9.92063492
+        unit: m/s
+        rel_tol: 1.0e-06
+      turns:
+        value: 3.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_depth:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dust_outlet:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6003-X1
+  title: Lapple proportions
+  kind: cross_check
+  source: 'For the Lapple cyclone the turns are 6 and the cut size agrees with mechanical/S-6001 for a body of 1 m and 9000
+    m³/h: √(9 x 1.8e-5 x 0.25/(2π x 6 x 20 x 1498.8)).'
+  inputs:
+    gas_flow: 9000 m**3/h
+    body_diameter: 1 m
+    particle_density: 1500 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      turns:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      cut_diameter:
+        value: 5.9865293
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-6003-B1
+  title: Round numbers for the general purpose type
+  kind: boundary
+  source: '0.125 m² at 18 m/s pass 8100 m³/h: the body is exactly 1 m wide.'
+  inputs:
+    gas_flow: 8100 m**3/h
+  expect:
+    results:
+      diameter:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inlet_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_depth:
+        value: 625.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dust_outlet:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6003-R1
+  title: Particles lighter than the gas
+  kind: reject
+  source: They would not be thrown outwards.
+  inputs:
+    gas_flow: 8100 m**3/h
+    particle_density: 1 kg/m**3
+  expect_error: out_of_scope

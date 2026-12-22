@@ -1,0 +1,17 @@
+---
+/** A round thickener with a rake. Slots: D (diameter), Qf (feed), Qo (overflow), Qu (underflow), Cf (content of the feed), Cu (content of the underflow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Section through a shallow round tank with a sloping bottom: slurry enters in the middle, clear liquid leaves over the rim and thick slurry at the bottom.">
+  <Defs />
+  <path d="M70 80 H390 V170 L240 214 H220 L70 170 Z" fill="#dcebf2" /><path d="M70 128 H390 V170 L240 214 H220 L70 170 Z" fill="#b9c9d0" /><path d="M70 160 H390 V170 L240 214 H220 L70 170 Z" fill="#8a9ca5" />
+  <path d="M70 70 V170 L220 214 V240 M240 240 V214 L390 170 V70" fill="none" stroke="#14232b" stroke-width="2" /><path d="M70 74 H50 V98 H70 M390 74 H410 V98 H390" stroke="#14232b" stroke-width="2" fill="none" />
+  <path d="M230 30 V200 M230 194 L100 156 M230 194 L360 156" stroke="#14232b" stroke-width="2.5" /><path d="M200 66 V112 M260 66 V112" stroke="#14232b" stroke-width="2.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M150 46 H214 V92" marker-end="url(#ah)" /><path d="M412 88 H446" marker-end="url(#ah)" /><line x1="230" y1="224" x2="230" y2="262" marker-end="url(#ah)" />{[110, 150, 310, 350].map((x) => <line x1={x} y1="116" x2={x} y2="90" marker-end="url(#ah)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <line x1="72" y1="146" x2="388" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.D} x={320} y={141} anchor="middle" /><Sym s={l.Qf} x={152} y={38} /><Sym s={l.Qo} x={420} y={78} /><Sym s={l.Qu} x={242} y={254} /><Sym s={l.Cu} x={278} y={254} /></g>
+  <g class="note"><text x="96" y="50">slurry</text><text x="420" y="112">clear</text><text x="150" y="258">thickened</text></g>
+</svg>

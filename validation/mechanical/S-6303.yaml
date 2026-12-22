@@ -1,0 +1,120 @@
+calculation: mechanical/S-6303
+cases:
+- id: S-6303-V1
+  title: Sand of 0.1 to 0.5 mm in air
+  kind: hand_calculation
+  source: 'Wen and Yu for 0.5 mm: 0.198839 m/s; balance of drag and weight for 0.1 mm: 0.580889 m/s.'
+  inputs:
+    smallest_particle: 0.1 mm
+    largest_particle: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+    velocity: 0.4 m/s
+    fluid_flow: 1440 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      lower_velocity:
+        value: 0.19883905
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_velocity:
+        value: 0.580888876
+        unit: m/s
+        rel_tol: 1.0e-06
+      window:
+        value: 2.92140239
+        unit: '1'
+        rel_tol: 1.0e-06
+      carryover_large:
+        value: 3.89753244
+        unit: m/s
+        rel_tol: 1.0e-06
+      fluidization_small:
+        value: 0.00872816267
+        unit: m/s
+        rel_tol: 1.0e-06
+      fluidization_ratio:
+        value: 2.01167728
+        unit: '1'
+        rel_tol: 1.0e-06
+      carryover_ratio:
+        value: 0.688599863
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-6303-V2
+  title: Sizes too far apart
+  kind: hand_calculation
+  source: 2 mm need 1.10011 m/s to float; 0.1 mm leave at 0.58089 m/s.
+  inputs:
+    smallest_particle: 0.1 mm
+    largest_particle: 2 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+    velocity: 0.8 m/s
+  expect:
+    warnings:
+    - no_window
+    - coarse_at_rest
+    - fines_lost
+    results:
+      lower_velocity:
+        value: 1.10011388
+        unit: m/s
+        rel_tol: 1.0e-06
+      window:
+        value: 0.528026132
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6303-B1
+  title: One size
+  kind: boundary
+  source: Both limits belong to the same particle.
+  inputs:
+    smallest_particle: 0.5 mm
+    largest_particle: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect:
+    results:
+      lower_velocity:
+        value: 0.19883905
+        unit: m/s
+        rel_tol: 1.0e-06
+      fluidization_small:
+        value: 0.19883905
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_velocity:
+        value: 3.89753244
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-6303-R1
+  title: Sizes swapped
+  kind: reject
+  source: The smallest must not be larger than the largest.
+  inputs:
+    smallest_particle: 1 mm
+    largest_particle: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect_error: invalid_value
+- id: S-6303-R2
+  title: Floating particles
+  kind: reject
+  source: They are lighter than the fluid.
+  inputs:
+    smallest_particle: 0.1 mm
+    largest_particle: 0.5 mm
+    particle_density: 2650 kg/m**3
+    fluid_density: 3000 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect_error: out_of_scope

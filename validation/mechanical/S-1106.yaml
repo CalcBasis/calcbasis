@@ -1,0 +1,128 @@
+calculation: mechanical/S-1106
+cases:
+- id: S-1106-V1
+  title: Discharge pump trips on an upright vessel
+  kind: hand_calculation
+  source: π x 1.5 = 4.712389 m³ at 0.5 m³/min take 9.424778 min; the level rises 0.5/π m each minute.
+  inputs:
+    vessel_diameter: 2 m
+    start_level: 1 m
+    end_level: 2.5 m
+    inflow: 30 m**3/h
+    outflow: 0 m**3/h
+    reaction_time: 5 min
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 9.42477796
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 4.71238898
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_flow:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      level_rate:
+        value: 159.154943
+        unit: mm/min
+        rel_tol: 1.0e-06
+      spare_time:
+        value: 4.42477796
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-1106-V2
+  title: Feed of a lying drum fails in part
+  kind: hand_calculation
+  source: The segments between the levels, integrated numerically, hold 10.035688 m³; at 0.5 m³/min they leave in 20.071375
+    min.
+  inputs:
+    orientation: horizontal
+    vessel_diameter: 2 m
+    shell_length: 6 m
+    start_level: 1.2 m
+    end_level: 0.3 m
+    inflow: 10 m**3/h
+    outflow: 40 m**3/h
+    reaction_time: 30 min
+  expect:
+    warnings:
+    - too_fast
+    results:
+      time:
+        value: 20.071375
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 10.0356875
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_flow:
+        value: -30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      level_rate:
+        value: -42.5258636
+        unit: mm/min
+        rel_tol: 1.0e-06
+- id: S-1106-B1
+  title: Lying drum from empty to full
+  kind: boundary
+  source: The whole cylinder, π x 6 m³, at 0.5 m³/min; at zero level there is no surface and no rate.
+  inputs:
+    orientation: horizontal
+    vessel_diameter: 2 m
+    shell_length: 6 m
+    start_level: 0 mm
+    end_level: 2 m
+    inflow: 30 m**3/h
+    outflow: 0 m**3/h
+  expect:
+    results:
+      time:
+        value: 37.6991118
+        unit: min
+        rel_tol: 1.0e-06
+      volume:
+        value: 18.8495559
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-1106-R1
+  title: Level falls away from the limit
+  kind: reject
+  source: With more outflow than inflow the level never rises.
+  inputs:
+    vessel_diameter: 2 m
+    start_level: 1 m
+    end_level: 2.5 m
+    inflow: 30 m**3/h
+    outflow: 40 m**3/h
+  expect_error: out_of_scope
+- id: S-1106-R2
+  title: Lying drum without a length
+  kind: reject
+  source: The volume is unknown.
+  inputs:
+    orientation: horizontal
+    vessel_diameter: 2 m
+    start_level: 1.2 m
+    end_level: 0.3 m
+    inflow: 10 m**3/h
+    outflow: 40 m**3/h
+  expect_error: missing_input
+- id: S-1106-R3
+  title: Level above the top of a lying drum
+  kind: reject
+  source: Levels count within the shell.
+  inputs:
+    orientation: horizontal
+    vessel_diameter: 2 m
+    shell_length: 6 m
+    start_level: 1.2 m
+    end_level: 2.1 m
+    inflow: 10 m**3/h
+    outflow: 40 m**3/h
+  expect_error: invalid_value

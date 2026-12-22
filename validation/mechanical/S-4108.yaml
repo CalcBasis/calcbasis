@@ -1,0 +1,159 @@
+calculation: mechanical/S-4108
+cases:
+- id: S-4108-P1
+  title: Acetone washed out of nitrogen with water
+  kind: published
+  source: 'NPTEL course 103103035, module 4, lecture 4, example 4.2: 0.015 mol/mol down to 7.61e-4, 29.55 and 90 kmol/h,
+    Y = 2.53 X. Printed: A about 1.204 and 7.75 ideal stages; the printed inlet is rounded from 0.015228.'
+  inputs:
+    gas_flow: 29.55 kmol/h
+    liquid_flow: 90 kmol/h
+    equilibrium_slope: 2.53
+    inlet: 0.015228426395939085
+    outlet: 0.000761
+  expect:
+    no_warnings: true
+    results:
+      separation_factor:
+        value: 1.204
+        unit: '1'
+        rel_tol: 0.001
+      ideal_stages:
+        value: 7.75
+        unit: '1'
+        rel_tol: 0.002
+      other_outlet:
+        value: 0.00468
+        unit: '1'
+        rel_tol: 0.02
+- id: S-4108-V1
+  title: Six stages with a loaded wash liquid
+  kind: hand_calculation
+  source: A = 150/(1 x 100) = 1.5; the balances of the six stages, solved one after the other from the clean end, leave
+    0.001106119.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 150 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    other_inlet: 0.0005
+    stages: 6
+  expect:
+    no_warnings: true
+    results:
+      outlet_content:
+        value: 0.00110611948
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.944694026
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_factor:
+        value: 0.96891695
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_outlet:
+        value: 0.0130959203
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4108-V2
+  title: Stripping of water with air
+  kind: hand_calculation
+  source: S = 40 x 100/3200 = 1.25; four stages leave 0.001218467, and the calculation is turned round.
+  inputs:
+    duty: stripping
+    gas_flow: 100 kmol/h
+    liquid_flow: 3200 kmol/h
+    equilibrium_slope: 40
+    inlet: 0.01
+    outlet: 0.00121846739648
+  expect:
+    no_warnings: true
+    results:
+      ideal_stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_outlet:
+        value: 0.281009043
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4108-B1
+  title: Factor of exactly one
+  kind: boundary
+  source: With parallel lines N = 0.018/0.002 = 9.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 100 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.002
+  expect:
+    results:
+      ideal_stages:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4108-V3
+  title: Too little wash liquid
+  kind: hand_calculation
+  source: A = 0.5; three stages leave 0.010666667.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 50 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    stages: 3
+  expect:
+    warnings:
+    - factor_below_one
+    results:
+      outlet_content:
+        value: 0.0106666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4108-R1
+  title: Outlet out of reach
+  kind: reject
+  source: With A = 0.5 at most half of the solute is removed.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 50 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.005
+  expect_error: out_of_scope
+- id: S-4108-R2
+  title: Neither outlet nor stages
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 50 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+  expect_error: missing_input
+- id: S-4108-R3
+  title: Outlet above the inlet
+  kind: reject
+  source: The stream must lose solute.
+  inputs:
+    gas_flow: 100 kmol/h
+    liquid_flow: 150 kmol/h
+    equilibrium_slope: 1
+    inlet: 0.02
+    outlet: 0.03
+  expect_error: invalid_value
