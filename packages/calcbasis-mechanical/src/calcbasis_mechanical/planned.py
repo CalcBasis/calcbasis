@@ -1359,6 +1359,18 @@ _PLANNED = (
         keywords=('Janssen silo pressure', 'silo wall friction force', '筒仓 Janssen 压力', '筒仓 侧压力 摩擦力'),
         related=(),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5408',
+        name='Cellular beam: Vierendeel and web-post stresses at circular openings',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic stresses in a doubly symmetric I-beam with regularly spaced, centred circular web openings: the tees above and below an opening are checked at cuts every degree around the opening for the axial couple from the global moment and the Vierendeel bending from the shear, and the web post between two openings for the horizontal shear it transfers, all with the EN 1993-1-1 6.2.1(5) yield criterion. Web-post buckling is not covered.'
+        ),
+        methods=('Vierendeel and web-post statics with least work (own derivation), checked with the EN 1993-1-1 (6.1) yield criterion',),
+        keywords=('cellular beam Vierendeel', 'castellated circular openings web post', '蜂窝梁 圆孔 空腹弯矩', '圆孔梁 腹板墩柱 水平剪力'),
+        related=('mechanical/G-5406',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

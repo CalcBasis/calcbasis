@@ -16809,6 +16809,476 @@
       ]
     },
     {
+      "id": "mechanical/G-5408",
+      "name": "Cellular beam: Vierendeel and web-post stresses at circular openings",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic stresses in a doubly symmetric I-beam with regularly spaced, centred circular web openings: the tees above and below an opening are checked at cuts every degree around the opening for the axial couple from the global moment and the Vierendeel bending from the shear, and the web post between two openings for the horizontal shear it transfers, all with the EN 1993-1-1 6.2.1(5) yield criterion. Web-post buckling is not covered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall beam depth (after cutting and welding).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "opening_diameter",
+          "description": "Opening diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_0"
+        },
+        {
+          "name": "opening_spacing",
+          "description": "Centre-to-centre spacing of the openings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment at the opening centre, sagging positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear at the opening (M increases in +x when V > 0).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1(1) NOTE 2B recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_criterion",
+          "description": "Governing left side of EN 1993-1-1 (6.1), tees and web post (≤ 1).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "tee_criterion",
+          "description": "(6.1) in the tees at the governing cut.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "web_post_criterion",
+          "description": "(6.1) in the web post.",
+          "unit": "1",
+          "symbol": "η_wp",
+          "symbol_latex": "\\eta_{wp}"
+        },
+        {
+          "name": "tee_normal_stress",
+          "description": "σ at the governing tee point (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_T"
+        },
+        {
+          "name": "tee_shear_stress",
+          "description": "τ at the governing tee point.",
+          "unit": "MPa",
+          "symbol": "τ_T",
+          "symbol_latex": "\\tau_T"
+        },
+        {
+          "name": "critical_angle",
+          "description": "Angle φ of the governing cut from the vertical through the opening centre.",
+          "unit": "deg",
+          "symbol": "φ_crit",
+          "symbol_latex": "\\varphi_{crit}"
+        },
+        {
+          "name": "tee_local_moment",
+          "description": "Local (Vierendeel) moment of each tee at the governing cut.",
+          "unit": "kN*m",
+          "symbol": "m_T",
+          "symbol_latex": "m_T"
+        },
+        {
+          "name": "axial_force_tee",
+          "description": "Axial force in each tee, N₀ = M/d_eff.",
+          "unit": "kN",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Effective lever arm of the tee forces, d_eff = (∫d²/I dx + 4∫dx/A)/∫d/I dx.",
+          "unit": "mm",
+          "symbol": "d_eff",
+          "symbol_latex": "d_{eff}"
+        },
+        {
+          "name": "web_post_shear",
+          "description": "Horizontal shear in the web post, V·s/d_eff.",
+          "unit": "kN",
+          "symbol": "V_h",
+          "symbol_latex": "V_h"
+        },
+        {
+          "name": "web_post_normal_stress",
+          "description": "Largest bending stress in the web post.",
+          "unit": "MPa",
+          "symbol": "σ_wp",
+          "symbol_latex": "\\sigma_{wp}"
+        },
+        {
+          "name": "web_post_shear_stress",
+          "description": "Shear stress at the narrowest post section, 1.5V_h/(w₀t_w).",
+          "unit": "MPa",
+          "symbol": "τ_wp",
+          "symbol_latex": "\\tau_{wp}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_tee",
+          "description": "Governing tee: 1 top, 2 bottom.",
+          "unit": "1",
+          "symbol": "i_tee",
+          "symbol_latex": "i_{tee}"
+        },
+        {
+          "name": "critical_point",
+          "description": "Governing point: 1 flange face, 2 opening edge, 3 tee neutral axis.",
+          "unit": "1",
+          "symbol": "i_pt",
+          "symbol_latex": "i_{pt}"
+        },
+        {
+          "name": "web_post_critical_height",
+          "description": "Height above mid-depth of the largest post bending stress.",
+          "unit": "mm",
+          "symbol": "y_wp",
+          "symbol_latex": "y_{wp}"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Distance between tee centroids at the opening centre.",
+          "unit": "mm",
+          "symbol": "d_0,T",
+          "symbol_latex": "d_{0,T}"
+        },
+        {
+          "name": "area_tee",
+          "description": "Tee area at the opening centre.",
+          "unit": "mm**2",
+          "symbol": "A_T",
+          "symbol_latex": "A_T"
+        },
+        {
+          "name": "inertia_tee",
+          "description": "Tee second moment of area at the opening centre.",
+          "unit": "mm**4",
+          "symbol": "I_T",
+          "symbol_latex": "I_T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x = r·sinφ;   y_e = r·cosφ;   d(φ) = 2y_c(φ)",
+          "latex": "x = r \\sin\\varphi, \\quad y_e = r \\cos\\varphi, \\quad d(\\varphi) = 2 y_c(\\varphi)"
+        },
+        {
+          "text": "N₀ = M/d_eff;   d_eff = (∫d²/I dx + 4∫dx/A)/∫d/I dx",
+          "latex": "N_0 = \\frac{M}{d_{eff}}, \\quad d_{eff} = \\frac{\\int d^2/I\\,dx + 4\\int dx/A}{\\int d/I\\,dx}"
+        },
+        {
+          "text": "m(φ) = (M + V·x − N₀·d(φ))/2;   σ = ∓N₀/A − m(y − y_c)/I",
+          "latex": "m = \\frac{M + V x - N_0 d}{2}, \\quad \\sigma = \\mp\\frac{N_0}{A} - \\frac{m (y - y_c)}{I}"
+        },
+        {
+          "text": "V_h = V·s/d_eff;   σ_wp = 6V_h·y/(w(y)²·t_w);   τ_wp = 1.5V_h/(w₀·t_w)",
+          "latex": "V_h = \\frac{V s}{d_{eff}}, \\quad \\sigma_{wp} = \\frac{6 V_h y}{w(y)^2 t_w}, \\quad \\tau_{wp} = \\frac{1.5 V_h}{w_0 t_w}"
+        },
+        {
+          "text": "(σ/(f_y/γ_M0))² + 3(τ/(f_y/γ_M0))² ≤ 1",
+          "latex": "\\left(\\frac{\\sigma}{f_y/\\gamma_{M0}}\\right)^2 + 3\\left(\\frac{\\tau}{f_y/\\gamma_{M0}}\\right)^2 \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric plate I-section with centred circular openings of equal size and spacing, root radii ignored; local tee moments vanish on the opening centre line; shear shared equally by the two tees.",
+        "Linear elastic beam theory for the curved tees and the web post; σ_z = 0."
+      ],
+      "limitations": [
+        "No stress concentration at the hole edge, web-post buckling, local buckling of the tees, lateral-torsional buckling, end posts, infilled or elongated openings, or composite action."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vierendeel and web-post analysis of a beam with regularly spaced circular web openings (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "At an opening of radius r the beam is two equal tees. A vertical cut at x = r·sinφ from the opening centre leaves a tee from the opening edge y_e = r·cosφ to the flange, with centroid y_c(φ), area A(φ) and second moment I(φ). The free opening edge carries no horizontal load, so the axial force N₀ in each tee is the same at every cut, and moment equilibrium of the cut gives the local tee moment m(φ) = (M + V·x − N₀·d(φ))/2 with d(φ) = 2y_c(φ). N₀ is statically indeterminate; least work over the opening, ∂/∂N₀ ∫(m²/EI + N₀²/EA) dx = 0 for both tees, gives N₀ = M/d_eff with d_eff = (∫d²/I dx + 4∫dx/A)/∫d/I dx over −r ≤ x ≤ r (the shear term is odd in x and drops out); for a constant tee this reproduces plane-section bending of the net section. The tee stresses are σ = ∓N₀/A − m(y − y_c)/I and τ = (V/2)·S/(I·t) at the tee neutral axis. Between two openings s apart the axial force in a tee changes by V·s/d_eff, which the web post carries as a horizontal shear V_h at mid-depth; the post bends with M_wp(y) = V_h·y, giving σ = 6V_h·y/(w(y)²·t_w) on the rectangular post section of width w(y) = s − 2√(r² − y²), and τ = 1.5V_h/(w₀·t_w) at mid-depth. The lever arm and the largest post stress were recomputed with a separate numerical integration."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1(1) NOTE 2B; 6.2.1(5) (6.1)",
+          "note": "Elastic yield criterion (σ_x,Ed/(f_y/γ_M0))² + 3(τ_Ed/(f_y/γ_M0))² ≤ 1 (σ_z,Ed = 0); recommended γ_M0 = 1.00. Read from the BS EN copy, PDF page 47."
+        }
+      ],
+      "related": [
+        "mechanical/G-5406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "cellular beam Vierendeel",
+        "castellated circular openings web post",
+        "蜂窝梁 圆孔 空腹弯矩",
+        "圆孔梁 腹板墩柱 水平剪力"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5408-cellular-beam-stresses",
+      "guidance": "Use this for a first elastic check of a cellular beam: give the finished section, the opening diameter and spacing and the moment and shear at an opening, and it finds the worst cut around the opening for Vierendeel bending of the tees and the bending and shear in the web post between openings. Web-post buckling needs a separate check. It is part of the hosted service.",
+      "updated": "2026-12-22T13:31:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "d88e5cc474ef20e8",
+      "featured_case": "G-5408-V1",
+      "featured_cases": [
+        {
+          "id": "G-5408-V1",
+          "title": "Tee properties at the opening centre and tee shear under pure shear",
+          "kind": "hand_calculation",
+          "source": "Tee at φ = 0: flange 200×15 plus web stub 85×10, A_T = 3850.0 mm², centroid 281.461039 mm above mid-depth, I_T = 2223864.989 mm⁴, d₀ = 562.922078 mm. V = 100 kN, each tee 50 kN, S at the tee neutral axis = 33179.504 mm³, τ = 50 000·S/(I_T·10) = 74.598738 MPa, (6.1) in the tee = 3(τ/355)² = 0.132473.",
+          "inputs": {
+            "design_moment": "0 kN*m",
+            "design_shear": "100 kN",
+            "depth": "600 mm",
+            "flange_width": "200 mm",
+            "flange_thickness": "15 mm",
+            "web_thickness": "10 mm",
+            "opening_diameter": "400 mm",
+            "opening_spacing": "600 mm",
+            "yield_strength": "355 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_criterion": {
+                "value": 0.152959,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tee_criterion": {
+                "value": 0.132473,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_criterion": {
+                "value": 0.152959,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tee_normal_stress": {
+                "value": 0.0,
+                "unit": "MPa",
+                "abs_tol": 1e-09
+              },
+              "tee_shear_stress": {
+                "value": 74.5987,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "critical_angle": {
+                "value": 0.0,
+                "unit": "deg",
+                "abs_tol": 1e-09
+              },
+              "tee_local_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "axial_force_tee": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "lever_arm": {
+                "value": 561.381,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_post_shear": {
+                "value": 106.879,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_normal_stress": {
+                "value": 99.9452,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "web_post_shear_stress": {
+                "value": 80.1595,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "critical_tee": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_point": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_critical_height": {
+                "value": 105.104,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "centroid_distance": {
+                "value": 562.922,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area_tee": {
+                "value": 3850.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "inertia_tee": {
+                "value": 2223860.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-6503",
       "name": "Initial rotational stiffness of a beam-to-column joint by the component method (EN 1993-1-8 6.3)",
       "version": "1.0.0",
@@ -25154,7 +25624,7 @@
       "group": "steel-systems",
       "slug": "g-9406-silo-janssen-pressures",
       "guidance": "Use this when you size the vertical wall of a steel silo for a stored granular solid: give the plan size, the bulk unit weight and the K and μ values from your material data, and it gives the Janssen horizontal pressure, wall friction and the vertical force the wall carries at any depth, with the hoop and axial membrane stresses of a circular wall. It is part of the hosted service.",
-      "updated": "2026-12-22T13:07:26+00:00",
+      "updated": "2026-12-22T13:21:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32685,7 +33155,7 @@
           "description": "σT of the cover without the shell.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         }
       ],
       "formulas": [
@@ -33614,7 +34084,7 @@
           "description": "Largest total stress of the listed points.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         }
       ],
       "intermediates": [
@@ -34120,7 +34590,7 @@
           "description": "Largest total stress of the points.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "stay_stress",
@@ -34790,7 +35260,7 @@
           "description": "Largest total stress of the points, as a magnitude.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "total_stress_limit",
@@ -40724,7 +41194,7 @@
           "description": "Tangential stress in the flange ring.",
           "unit": "MPa",
           "symbol": "σ_T",
-          "symbol_latex": "\\sigma_{T}"
+          "symbol_latex": "\\sigma_T"
         },
         {
           "name": "hub_stress_ratio",
@@ -48776,7 +49246,7 @@
           "description": "Tie rod diameter for the tube size.",
           "unit": "mm",
           "symbol": "d_0",
-          "symbol_latex": "d_{0}"
+          "symbol_latex": "d_0"
         },
         {
           "name": "tie_rod_count",
@@ -55936,7 +56406,7 @@
           "description": "The same without the weld toe magnification.",
           "unit": "1",
           "symbol": "N_0",
-          "symbol_latex": "N_{0}"
+          "symbol_latex": "N_0"
         },
         {
           "name": "life_reduction_factor",

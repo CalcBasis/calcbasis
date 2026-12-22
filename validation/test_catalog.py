@@ -724,6 +724,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7108": "g-7108-finite-strip-buckling",
         "mechanical/G-5406": "g-5406-web-opening-vierendeel",
         "mechanical/G-9406": "g-9406-silo-janssen-pressures",
+        "mechanical/G-5408": "g-5408-cellular-beam-stresses",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
