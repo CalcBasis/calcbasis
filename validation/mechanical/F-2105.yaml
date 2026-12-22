@@ -1,0 +1,105 @@
+calculation: mechanical/F-2105
+cases:
+- id: F-2105-V1
+  title: Seven pistons of 20 mm at 40°
+  kind: hand_calculation
+  source: Following the ball of a rod around the flange, its way along the barrel axis is 44.995133 mm; 7 x π/4 x 2² x 4.499513
+    = 98.949465 cm³.
+  inputs:
+    piston_count: 7
+    piston_diameter: 20 mm
+    flange_circle_diameter: 70 mm
+    bend_angle: 40 deg
+    speed: 1500 rpm
+    volumetric_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      piston_stroke:
+        value: 0.0449951327
+        unit: m
+        rel_tol: 1.0e-06
+      displacement:
+        value: 98.9494648
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      flow:
+        value: 141.002987
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2105-V2
+  title: Angle for 60 cm³
+  kind: hand_calculation
+  source: Halving the interval until the displacement is 60 cm³ gives 22.940015°.
+  inputs:
+    piston_count: 7
+    piston_diameter: 20 mm
+    flange_circle_diameter: 70 mm
+    wanted_displacement: 60 cm**3/rev
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 22.9400152
+        unit: deg
+        rel_tol: 1.0e-06
+      displacement:
+        value: 60.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2105-B1
+  title: Barrel in line with the shaft
+  kind: boundary
+  source: At 0° the pistons do not move.
+  inputs:
+    piston_count: 7
+    piston_diameter: 20 mm
+    flange_circle_diameter: 70 mm
+    bend_angle: 0 deg
+  expect:
+    results:
+      displacement:
+        value: 0.0
+        unit: cm**3/rev
+        abs_tol: 1.0e-09
+      piston_stroke:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-2105-B2
+  title: 50° is more than such machines have
+  kind: boundary
+  source: The geometry still gives a number; flagged.
+  inputs:
+    piston_count: 7
+    piston_diameter: 20 mm
+    flange_circle_diameter: 70 mm
+    bend_angle: 50 deg
+  expect:
+    warnings:
+    - angle_large
+    results:
+      piston_stroke:
+        value: 53.623111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-2105-R1
+  title: Displacement out of reach
+  kind: reject
+  source: Even at 90° seven pistons of 20 mm on 70 mm give only 154 cm³.
+  inputs:
+    piston_count: 7
+    piston_diameter: 20 mm
+    flange_circle_diameter: 70 mm
+    wanted_displacement: 200 cm**3/rev
+  expect_error: out_of_scope
+- id: F-2105-R2
+  title: Pistons do not fit
+  kind: reject
+  source: Nine pistons of 30 mm overlap on a circle of 70 mm.
+  inputs:
+    piston_count: 9
+    piston_diameter: 30 mm
+    flange_circle_diameter: 70 mm
+    bend_angle: 40 deg
+  expect_error: out_of_scope

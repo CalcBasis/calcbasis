@@ -1,0 +1,137 @@
+calculation: mechanical/F-2305
+cases:
+- id: F-2305-V1
+  title: 71 cm³ pump and variable 107 cm³ motor
+  kind: hand_calculation
+  source: Q = 142.0000 L/min; T = 107e-6 x 350e5/2π = 596.035262 N·m; base speed 1327.10280 rpm, top speed 4437.50000 rpm.
+    Corner power equals Q·Δp = 82.833333 kW.
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    smallest_motor_displacement: 32 cm**3/rev
+    maximum_pressure: 350 bar
+  expect:
+    no_warnings: true
+    results:
+      maximum_torque:
+        value: 596.035262
+        unit: N*m
+        rel_tol: 1.0e-06
+      base_speed:
+        value: 1327.1028
+        unit: rpm
+        rel_tol: 1.0e-06
+      maximum_speed:
+        value: 4437.5
+        unit: rpm
+        rel_tol: 1.0e-06
+      corner_power:
+        value: 82833.3333
+        unit: W
+        rel_tol: 1.0e-06
+      output_power:
+        value: 82833.3333
+        unit: W
+        rel_tol: 1.0e-06
+      full_torque_speed:
+        value: 1327.1028
+        unit: rpm
+        rel_tol: 1.0e-06
+      torque_at_maximum_speed:
+        value: 178.253536
+        unit: N*m
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 3.34375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2305-V2
+  title: 45 kW engine, with losses, at 1500 rpm
+  kind: hand_calculation
+  source: The shaft gets 45 x 0.93 x 0.94 = 39.339000 kW; full torque 560.27315 N·m up to 670.49399 rpm; at 1500 rpm 250.439852
+    N·m.
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    smallest_motor_displacement: 32 cm**3/rev
+    maximum_pressure: 350 bar
+    drive_power: 45 kW
+    volumetric_efficiency: 0.93
+    mechanical_efficiency: 0.94
+    motor_speed: 1500 rpm
+  expect:
+    no_warnings: true
+    results:
+      output_power:
+        value: 39339.0
+        unit: W
+        rel_tol: 1.0e-06
+      maximum_torque:
+        value: 560.273146
+        unit: N*m
+        rel_tol: 1.0e-06
+      full_torque_speed:
+        value: 670.493992
+        unit: rpm
+        rel_tol: 1.0e-06
+      available_torque:
+        value: 250.439852
+        unit: N*m
+        rel_tol: 1.0e-06
+      base_speed:
+        value: 1234.20561
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: F-2305-B1
+  title: Fixed motor
+  kind: boundary
+  source: Without a smaller displacement the drive ends at the base speed.
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    maximum_pressure: 350 bar
+    motor_speed: 500 rpm
+  expect:
+    results:
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_speed:
+        value: 1327.1028
+        unit: rpm
+        rel_tol: 1.0e-06
+      available_torque:
+        value: 596.035262
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_at_maximum_speed:
+        value: 596.035262
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2305-R1
+  title: Faster than the drive can turn
+  kind: reject
+  source: 5000 rpm lies above the 4438 rpm of the smallest displacement.
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    smallest_motor_displacement: 32 cm**3/rev
+    maximum_pressure: 350 bar
+    motor_speed: 5000 rpm
+  expect_error: out_of_scope
+- id: F-2305-R2
+  title: Displacements swapped
+  kind: reject
+  source: The smallest displacement is larger than the full one.
+  inputs:
+    pump_displacement: 71 cm**3/rev
+    pump_speed: 2000 rpm
+    motor_displacement: 107 cm**3/rev
+    smallest_motor_displacement: 120 cm**3/rev
+    maximum_pressure: 350 bar
+  expect_error: invalid_value

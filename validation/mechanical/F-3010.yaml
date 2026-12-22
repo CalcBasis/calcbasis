@@ -1,0 +1,92 @@
+calculation: mechanical/F-3010
+cases:
+- id: F-3010-V1
+  title: Plunger of 80 mm at 200 bar
+  kind: hand_calculation
+  source: 200e5 x π/4 x 0.08² = 100.530965 kN; 40 L/min give 0.13262912 m/s; 1200 mm take 9.047787 s.
+  inputs:
+    cylinder_type: plunger
+    rod_diameter: 80 mm
+    pressure: 200 bar
+    flow: 40 L/min
+    stroke: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 100530.965
+        unit: N
+        rel_tol: 1.0e-06
+      speed:
+        value: 0.132629119
+        unit: m/s
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 0.00603185789
+        unit: m**3
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 9.04778684
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-3010-V2
+  title: Double-rod cylinder 63/36 mm against 20 kN
+  kind: hand_calculation
+  source: Ring area 20.993693 cm²; 20000/(A x 0.9) + 8 bar = 113.851897 bar.
+  inputs:
+    cylinder_type: double_rod
+    bore_diameter: 63 mm
+    rod_diameter: 36 mm
+    load_force: 20 kN
+    back_pressure: 8 bar
+    cylinder_efficiency: 0.9
+    flow: 25 L/min
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 0.00209936929
+        unit: m**2
+        rel_tol: 1.0e-06
+      pressure_needed:
+        value: 11385189.7
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed:
+        value: 0.198472307
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3010-B1
+  title: Bore given for a plunger
+  kind: boundary
+  source: 'The bore of a plunger cylinder does not matter: the force is that of the plunger.'
+  inputs:
+    cylinder_type: plunger
+    rod_diameter: 80 mm
+    bore_diameter: 90 mm
+    pressure: 200 bar
+  expect:
+    results:
+      force:
+        value: 100530.965
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-3010-R1
+  title: Double rod without a bore
+  kind: reject
+  source: The ring area needs the bore.
+  inputs:
+    cylinder_type: double_rod
+    rod_diameter: 36 mm
+    pressure: 100 bar
+  expect_error: missing_input
+- id: F-3010-R2
+  title: Rod as thick as the bore
+  kind: reject
+  source: No ring area is left.
+  inputs:
+    cylinder_type: double_rod
+    rod_diameter: 63 mm
+    bore_diameter: 63 mm
+    pressure: 100 bar
+  expect_error: out_of_scope

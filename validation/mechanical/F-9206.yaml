@@ -1,0 +1,116 @@
+calculation: mechanical/F-9206
+cases:
+- id: F-9206-V1
+  title: Two valves in a row, 6 to 5 bar
+  kind: hand_calculation
+  source: 'Looking for the pressure in the middle at which both pass the same air: choked 0.8425345 of the inlet, so C =
+    1.2638017 and b = 0.25 x 0.84253 = 0.2106336. From 6 to 5 bar 301.42647 L/min.'
+  inputs:
+    arrangement: series
+    parts: &id001
+    - sonic_conductance: 2 L/(s*bar)
+      critical_pressure_ratio: 0.3
+    - sonic_conductance: 1.5 L/(s*bar)
+      critical_pressure_ratio: 0.25
+    inlet_pressure: 6 bar
+    outlet_pressure: 5 bar
+  expect:
+    no_warnings: true
+    results:
+      conductance:
+        value: 1.2638017
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.210633616
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 301.42647
+        unit: L/min
+        rel_tol: 1.0e-06
+      share_of_smallest:
+        value: 0.842534465
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9206-V2
+  title: The same side by side at 40 °C
+  kind: hand_calculation
+  source: C = 3.5; the ratio that gives the same flow at a tiny pressure drop is 0.279203. Flow from 6 to 4 bar as a sum,
+    times √(293.15/313.15) = 1135.16005 L/min.
+  inputs:
+    arrangement: parallel
+    parts: *id001
+    inlet_pressure: 6 bar
+    outlet_pressure: 4 bar
+    air_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      conductance:
+        value: 3.5
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.279202836
+        unit: '1'
+        rel_tol: 1.0e-05
+      flow:
+        value: 1135.16005
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9206-B1
+  title: A small part in front of a large one
+  kind: boundary
+  source: 'The large part hardly matters: the small one stays choked and sets C = 1.'
+  inputs:
+    arrangement: series
+    parts:
+    - sonic_conductance: 1 L/(s*bar)
+      critical_pressure_ratio: 0.4
+    - sonic_conductance: 10 L/(s*bar)
+      critical_pressure_ratio: 0.4
+  expect:
+    results:
+      conductance:
+        value: 1.0
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.392379001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9206-B2
+  title: No pressure difference
+  kind: boundary
+  source: Without a difference no air flows.
+  inputs:
+    arrangement: series
+    parts: *id001
+    inlet_pressure: 6 bar
+    outlet_pressure: 6 bar
+  expect:
+    results:
+      flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-9206-R1
+  title: Pressures swapped
+  kind: reject
+  source: The outlet lies above the inlet.
+  inputs:
+    arrangement: series
+    parts: *id001
+    inlet_pressure: 5 bar
+    outlet_pressure: 6 bar
+  expect_error: out_of_scope
+- id: F-9206-R2
+  title: Outlet pressure missing
+  kind: reject
+  source: The flow needs both pressures.
+  inputs:
+    arrangement: series
+    parts: *id001
+    inlet_pressure: 5 bar
+  expect_error: missing_input

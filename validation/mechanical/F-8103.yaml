@@ -1,0 +1,113 @@
+calculation: mechanical/F-8103
+cases:
+- id: F-8103-P1
+  title: Press with 3941 in³ at 2800 psi
+  kind: published
+  source: 'Power & Motion, book 2 chapter 7: 1 % per 1000 psi gives 110 in³ of extra oil.'
+  inputs:
+    oil_volume: 3941 in**3
+    pressure: 2800 psi
+    bulk_modulus: 100000 psi
+  expect:
+    no_warnings: true
+    results:
+      released_volume:
+        value: 110.0
+        unit: in**3
+        rel_tol: 0.005
+- id: F-8103-V1
+  title: 50 L at 250 bar through 4 mm
+  kind: hand_calculation
+  source: ΔV = 50 x 250/10000 = 1.25 L; E = V·p²/(2K) = 15625.000 J; integrating dt = V·dp/(K·Q) gives 1.3830998 s.
+  inputs:
+    oil_volume: 50 L
+    pressure: 250 bar
+    bulk_modulus: 1000 MPa
+    orifice_diameter: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      released_volume:
+        value: 1.25
+        unit: L
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 15625.0
+        unit: J
+        rel_tol: 1.0e-06
+      time:
+        value: 1.3830998
+        unit: s
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 0.00180753406
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 54.2260219
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8103-V2
+  title: Orifice for half a second down to 30 bar
+  kind: hand_calculation
+  source: 'Trying diameters until the integral gives 0.5 s: 5.3784160 mm.'
+  inputs:
+    oil_volume: 50 L
+    pressure: 250 bar
+    end_pressure: 30 bar
+    bulk_modulus: 1000 MPa
+    decompression_time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      orifice:
+        value: 0.00537841605
+        unit: m
+        rel_tol: 1.0e-06
+      released_volume:
+        value: 1.1
+        unit: L
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 132.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8103-B1
+  title: Only the volume
+  kind: boundary
+  source: Without orifice or time only volume and energy come back.
+  inputs:
+    oil_volume: 1 L
+    pressure: 100 bar
+    bulk_modulus: 1400 MPa
+  expect:
+    results:
+      released_volume:
+        value: 0.00714285714
+        unit: L
+        rel_tol: 1.0e-06
+      stored_energy:
+        value: 35.7142857
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-8103-R1
+  title: End pressure too high
+  kind: reject
+  source: The pressure cannot rise.
+  inputs:
+    oil_volume: 50 L
+    pressure: 250 bar
+    end_pressure: 300 bar
+    bulk_modulus: 1000 MPa
+  expect_error: out_of_scope
+- id: F-8103-R2
+  title: Orifice and time
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    oil_volume: 50 L
+    pressure: 250 bar
+    bulk_modulus: 1000 MPa
+    orifice_diameter: 4 mm
+    decompression_time: 0.5 s
+  expect_error: invalid_value
