@@ -1,0 +1,94 @@
+calculation: mechanical/F-9102
+cases:
+- id: F-9102-V1
+  title: 600 N moving load at 6 bar
+  kind: hand_calculation
+  source: F_th = 600/0.5 = 1200 N, D = √(4 x 1200/(π x 0.6)) = 50.4626504 mm; 63 mm gives 1870.347186 N, a load ratio of
+    0.32079606.
+  inputs:
+    load: 600 N
+    supply_pressure: 6 bar
+    load_ratio: 0.5
+    work: push
+    chosen_bore: 63 mm
+  expect:
+    no_warnings: true
+    results:
+      required_bore:
+        value: 50.4626504
+        unit: mm
+        rel_tol: 1.0e-06
+      required_output:
+        value: 1200.0
+        unit: N
+        rel_tol: 1.0e-06
+      chosen_output:
+        value: 1870.34719
+        unit: N
+        rel_tol: 1.0e-06
+      chosen_load_ratio:
+        value: 0.320796056
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9102-V2
+  title: The same load pulled
+  kind: hand_calculation
+  source: With a 20 mm rod D = √(50.462650² + 20²) = 54.2814802 mm.
+  inputs:
+    load: 600 N
+    supply_pressure: 6 bar
+    load_ratio: 0.5
+    work: pull
+    rod_diameter: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      required_bore:
+        value: 54.2814802
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-9102-B1
+  title: Whole force used
+  kind: boundary
+  source: With a load ratio of 1 a 50 mm bore at 5 bar bears exactly 0.5 x 1963.49541 = 981.747704 N.
+  inputs:
+    load:
+      value: 981.747704
+      unit: N
+    supply_pressure: 5 bar
+    load_ratio: 1
+    work: push
+  expect:
+    results:
+      required_bore:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-9102-B2
+  title: Chosen bore too small
+  kind: boundary
+  source: 40 mm for V1; flagged.
+  inputs:
+    load: 600 N
+    supply_pressure: 6 bar
+    load_ratio: 0.5
+    work: push
+    chosen_bore: 40 mm
+  expect:
+    warnings:
+    - load_ratio_too_high
+    results:
+      required_bore:
+        value: 50.4626504
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-9102-R1
+  title: Load ratio above 1
+  kind: reject
+  source: No cylinder gives more than its theoretical force.
+  inputs:
+    load: 600 N
+    supply_pressure: 6 bar
+    load_ratio: 1.2
+    work: push
+  expect_error: out_of_scope

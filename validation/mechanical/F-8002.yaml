@@ -1,0 +1,111 @@
+calculation: mechanical/F-8002
+cases:
+- id: F-8002-V1
+  title: Slewing ring with gearbox
+  kind: hand_calculation
+  source: ω = 1.25663706 rad/s, α = 0.41887902 rad/s²; 2400 x α = 1005.309649 N·m, with 600 N·m of load and friction 1605.309649
+    N·m; motor 42.6944056 N·m; energy 2400 x ω²/2 = 1894.96405 J.
+  inputs:
+    inertia: 2400 kg*m**2
+    load_speed: 12 rpm
+    acceleration_time: 3 s
+    load_torque: 500 N*m
+    friction_torque: 100 N*m
+    gear_ratio: 40
+    gear_efficiency: 0.94
+    displacement: 160 cm**3/rev
+    motor_mechanical_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      starting_torque:
+        value: 1605.30965
+        unit: N*m
+        rel_tol: 1.0e-06
+      running_torque:
+        value: 600.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_starting_torque:
+        value: 42.6944056
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 480.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      starting_pressure:
+        value: 1862894.87
+        unit: Pa
+        rel_tol: 1.0e-06
+      running_pressure:
+        value: 696274.968
+        unit: Pa
+        rel_tol: 1.0e-06
+      peak_power:
+        value: 2146.05489
+        unit: W
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 1894.96405
+        unit: J
+        rel_tol: 1.0e-06
+      turns:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8002-V2
+  title: Direct drive without friction
+  kind: hand_calculation
+  source: '50 kg·m² to 60 rpm in 1 s: 50 x 2π = 314.159265 N·m; half a turn on the way; 50 x (2π)²/2 = 986.96044 J.'
+  inputs:
+    inertia: 50 kg*m**2
+    load_speed: 60 rpm
+    acceleration_time: 1 s
+  expect:
+    no_warnings: true
+    results:
+      starting_torque:
+        value: 314.159265
+        unit: N*m
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 986.96044
+        unit: J
+        rel_tol: 1.0e-06
+      turns:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      running_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+- id: F-8002-B1
+  title: Very slow start
+  kind: boundary
+  source: 'Over an hour the acceleration hardly counts: only the 100 N·m of friction remain, plus a little.'
+  inputs:
+    inertia: 10 kg*m**2
+    load_speed: 60 rpm
+    acceleration_time: 3600 s
+    friction_torque: 100 N*m
+  expect:
+    results:
+      starting_torque:
+        value: 100.017453
+        unit: N*m
+        rel_tol: 1.0e-06
+      running_torque:
+        value: 100.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-8002-R1
+  title: No time
+  kind: reject
+  source: The acceleration time must be positive.
+  inputs:
+    inertia: 10 kg*m**2
+    load_speed: 60 rpm
+    acceleration_time: 0 s
+  expect_error: out_of_scope

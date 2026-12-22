@@ -1,0 +1,99 @@
+calculation: mechanical/F-3113
+cases:
+- id: F-3113-V1
+  title: 200 kN pull on a 50 mm rod with M42x2
+  kind: hand_calculation
+  source: Rod 1963.49541 mm² and 101.859164 MPa; thread 1264.41508 mm² and 158.175906 MPa; S = 600/158.175906 = 3.7932452;
+    with S = 2 the rod bears 379.324523 kN.
+  inputs:
+    load: 200 kN
+    rod_diameter: 50 mm
+    yield_strength: 600 MPa
+    thread_diameter: 42 mm
+    thread_pitch: 2 mm
+    required_safety_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      rod_stress:
+        value: 101.859164
+        unit: MPa
+        rel_tol: 1.0e-06
+      thread_stress:
+        value: 158.175906
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 3.79324523
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 379.324523
+        unit: kN
+        rel_tol: 1.0e-06
+      thread_stress_area:
+        value: 1264.41508
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: F-3113-V2
+  title: Hollow rod without a thread
+  kind: hand_calculation
+  source: '40 mm outside and 20 mm inside: 942.47780 mm², 106.103295 MPa.'
+  inputs:
+    load: 100 kN
+    rod_diameter: 40 mm
+    rod_bore: 20 mm
+    yield_strength: 355 MPa
+    required_safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      rod_stress:
+        value: 106.103295
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 3.34579618
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3113-B1
+  title: Safety factor below the wanted one
+  kind: boundary
+  source: The rod of V1 with S = 4 wanted; flagged.
+  inputs:
+    load: 200 kN
+    rod_diameter: 50 mm
+    yield_strength: 600 MPa
+    thread_diameter: 42 mm
+    thread_pitch: 2 mm
+    required_safety_factor: 4
+  expect:
+    warnings:
+    - rod_overloaded
+    results:
+      safety_factor:
+        value: 3.79324523
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3113-R1
+  title: Thread without its pitch
+  kind: reject
+  source: The stress area needs the pitch.
+  inputs:
+    load: 200 kN
+    rod_diameter: 50 mm
+    yield_strength: 600 MPa
+    thread_diameter: 42 mm
+    required_safety_factor: 2
+  expect_error: missing_input
+- id: F-3113-R2
+  title: Bore larger than the rod
+  kind: reject
+  source: No metal is left.
+  inputs:
+    load: 200 kN
+    rod_diameter: 50 mm
+    rod_bore: 60 mm
+    yield_strength: 600 MPa
+    required_safety_factor: 2
+  expect_error: out_of_scope

@@ -1,0 +1,165 @@
+calculation: mechanical/F-5003
+cases:
+- id: F-5003-P1
+  title: Esposito Example 4.4
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 4.4: 5 m/s in 50 mm, 50 m long, 0.001 m²/s, 8800 N/m³. Printed: 326 m of
+    oil and 28.7 bar (the notebook labels it kPa and rounds the head down first).'
+  inputs:
+    flow:
+      value: 0.00981747704
+      unit: m**3/s
+    bore: 50 mm
+    length: 50 m
+    kinematic_viscosity: 0.001 m**2/s
+    density:
+      value: 897.959184
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 28.7
+        unit: bar
+        rel_tol: 0.002
+      reynolds_number:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5003-P2
+  title: Esposito Example 4.3
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 4.3: 10 ft/s in 1 in, 100 ft, 100 cSt, specific gravity 0.9. Printed: 60
+    psi.'
+  inputs:
+    flow:
+      value: 0.0545415391
+      unit: ft**3/s
+    bore: 1 in
+    length: 100 ft
+    kinematic_viscosity: 100 mm**2/s
+    density:
+      value: 899.1
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 60.0
+        unit: psi
+        rel_tol: 0.005
+      reynolds_number:
+        value: 774.0
+        unit: '1'
+        rel_tol: 0.002
+- id: F-5003-V1
+  title: 60 L/min through 8 m of 20 mm, ISO VG 46
+  kind: hand_calculation
+  source: v = 3.1830989 m/s, Re = 1383.9560 (laminar), λ = 64/Re = 0.04624424; line 0.81528075 bar, fittings 4.5 x 0.04407471
+    = 0.19833622 bar.
+  inputs:
+    flow: 60 L/min
+    bore: 20 mm
+    length: 8 m
+    kinematic_viscosity: 46 mm**2/s
+    density: 870 kg/m**3
+    fittings_k: 4.5
+  expect:
+    no_warnings: true
+    results:
+      friction_pressure_drop:
+        value: 0.815280745
+        unit: bar
+        rel_tol: 1.0e-06
+      fittings_pressure_drop:
+        value: 0.198336217
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 1.01361696
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 101.361696
+        unit: W
+        rel_tol: 1.0e-06
+      velocity:
+        value: 3.18309886
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 1383.95603
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5003-V2
+  title: Turbulent flow
+  kind: hand_calculation
+  source: '200 L/min in 25 mm at 20 mm²/s: Re = 8488.264, λ = 0.316/Re^0.25 = 0.03292171, Δp = 3.13335610 bar.'
+  inputs:
+    flow: 200 L/min
+    bore: 25 mm
+    length: 12 m
+    kinematic_viscosity: 20 mm**2/s
+    density: 860 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 3.1333561
+        unit: bar
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0329217087
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5003-B1
+  title: At the laminar limit
+  kind: boundary
+  source: Just below Re = 2300 the factor is 64/2300 = 0.0278261.
+  inputs:
+    flow:
+      value: 0.000722566238
+      unit: m**3/s
+    bore: 20 mm
+    length: 1 m
+    kinematic_viscosity: 20 mm**2/s
+    density: 860 kg/m**3
+  expect:
+    results:
+      friction_factor:
+        value: 0.027826087
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 0.0316479968
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-5003-B2
+  title: Transition range
+  kind: boundary
+  source: Re = 3183.10 lies between 2300 and 4000; the turbulent value is given and flagged.
+  inputs:
+    flow: 60 L/min
+    bore: 20 mm
+    length: 1 m
+    kinematic_viscosity: 20 mm**2/s
+    density: 860 kg/m**3
+  expect:
+    warnings:
+    - transition_flow
+    results:
+      pressure_drop:
+        value: 0.0916459474
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-5003-R1
+  title: No viscosity
+  kind: reject
+  source: The viscosity must be positive.
+  inputs:
+    flow: 60 L/min
+    bore: 20 mm
+    length: 1 m
+    kinematic_viscosity: 0 mm**2/s
+    density: 860 kg/m**3
+  expect_error: out_of_scope

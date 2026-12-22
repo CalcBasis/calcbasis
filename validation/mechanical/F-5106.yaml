@@ -1,0 +1,97 @@
+calculation: mechanical/F-5106
+cases:
+- id: F-5106-P1
+  title: 'Supplier sheet: 2 in hose with a 90° bend'
+  kind: published
+  source: 'Hose length calculation sheet: radius 334 mm, straight parts 266 mm and 66 mm. Printed: 525 + 266 + 66 = 857
+    mm.'
+  inputs:
+    first_straight: 266 mm
+    second_straight: 66 mm
+    bend_angle: 90 deg
+    bend_radius: 334 mm
+  expect:
+    no_warnings: true
+    results:
+      hose_length:
+        value: 857.0
+        unit: mm
+        rel_tol: 0.001
+      bent_length:
+        value: 525.0
+        unit: mm
+        rel_tol: 0.001
+- id: F-5106-V1
+  title: Loop that follows 400 mm of travel
+  kind: hand_calculation
+  source: π x 200 = 628.318531 mm; 150 + 150 + 628.318531 + 400 = 1328.318531 mm, with 7 % allowance 1421.300828 mm.
+  inputs:
+    first_straight: 150 mm
+    second_straight: 150 mm
+    bend_angle: 180 deg
+    bend_radius: 200 mm
+    travel: 400 mm
+    length_allowance: 0.07
+    minimum_bend_radius: 180 mm
+  expect:
+    no_warnings: true
+    results:
+      hose_length:
+        value: 1421.30083
+        unit: mm
+        rel_tol: 1.0e-06
+      design_length:
+        value: 1328.31853
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 628.318531
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-5106-B1
+  title: Straight hose
+  kind: boundary
+  source: 'No bend: only the straight parts count.'
+  inputs:
+    first_straight: 500 mm
+    second_straight: 300 mm
+    bend_angle: 0 deg
+    bend_radius: 100 mm
+  expect:
+    results:
+      hose_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-5106-B2
+  title: Bend tighter than the hose allows
+  kind: boundary
+  source: 100 mm against a smallest radius of 130 mm; flagged.
+  inputs:
+    first_straight: 100 mm
+    second_straight: 100 mm
+    bend_angle: 90 deg
+    bend_radius: 100 mm
+    minimum_bend_radius: 130 mm
+  expect:
+    warnings:
+    - bend_too_tight
+    results:
+      hose_length:
+        value: 357.079633
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-5106-R1
+  title: Bend beyond a full circle
+  kind: reject
+  source: The angle must not exceed 360°.
+  inputs:
+    first_straight: 100 mm
+    second_straight: 100 mm
+    bend_angle: 400 deg
+    bend_radius: 100 mm
+  expect_error: out_of_scope

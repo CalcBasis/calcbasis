@@ -1,0 +1,79 @@
+calculation: mechanical/F-8303
+cases:
+- id: F-8303-V1
+  title: 100 cm³ motor on a drum
+  kind: hand_calculation
+  source: (100 cm³/2π)² = 2.533030e-10 m⁶; c_t = 2 x 1.4e9 x that/0.0003 = 2364.16095 N·m/rad; J = 0.02 + 80/25 = 3.22 kg·m²;
+    ω = 27.096337 rad/s.
+  inputs:
+    displacement: 100 cm**3/rev
+    side_volume: 0.3 L
+    bulk_modulus: 1400 MPa
+    load_inertia: 80 kg*m**2
+    gear_ratio: 5
+    motor_inertia: 0.02 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      torsional_stiffness:
+        value: 2364.16095
+        unit: N*m/rad
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 3.22
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      angular_frequency:
+        value: 27.0963369
+        unit: rad/s
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 4.31251596
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-8303-V2
+  title: Same as an equal-area cylinder
+  kind: hand_calculation
+  source: 'A motor of 2π·r·A = 2π x 0.05 m x 20 cm² = 628.31853 cm³ with J = m·r² = 2 kg·m² and 0.5 L on each side moves
+    like the cylinder of 20 cm² with 800 kg and 1 L in F-8301-V2: 167.332005 rad/s.'
+  inputs:
+    displacement:
+      value: 628.318531
+      unit: cm**3/rev
+    side_volume: 0.5 L
+    bulk_modulus: 1400 MPa
+    load_inertia: 2 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      angular_frequency:
+        value: 167.332005
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: F-8303-B1
+  title: Four times the oil, half the frequency
+  kind: boundary
+  source: The frequency goes with 1/√V_0.
+  inputs:
+    displacement:
+      value: 628.318531
+      unit: cm**3/rev
+    side_volume: 2 L
+    bulk_modulus: 1400 MPa
+    load_inertia: 2 kg*m**2
+  expect:
+    results:
+      angular_frequency:
+        value: 83.6660027
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: F-8303-R1
+  title: No oil volume
+  kind: reject
+  source: The volume must be above zero.
+  inputs:
+    displacement: 100 cm**3/rev
+    side_volume: 0 L
+    bulk_modulus: 1400 MPa
+    load_inertia: 80 kg*m**2
+  expect_error: out_of_scope

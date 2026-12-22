@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -53,6 +53,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'cylinder-section', title: 'Pressure and force while accelerating',
     labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F', v: 'v' },
     caption: 'Drawn while extending: the pressure on the piston has to carry the steady load, the back pressure on the ring around the rod, and the force that brings the mass up to speed. When retracting, the two sides change places.',
+  },
+  'mechanical/F-4203': {
+    figure: 'cylinder-section', title: 'Cylinder with a throttle in its lines',
+    labels: { D: 'D', d: 'd', rod: 'p_2', F: 'F', v: 'v', qin: 'Q_v' },
+    caption: 'Drawn while extending with the throttle in the inlet. In the outlet the throttle sits in the line of the rod side and builds up the pressure there; as a bypass it takes part of the pump flow away before the cylinder.',
+  },
+  'mechanical/F-8301': {
+    figure: 'cylinder-section', title: 'Cylinder as a spring of oil',
+    labels: { cap: 'A_1', rod: 'A_2' },
+    caption: 'With the valve closed, the oil on both sides of the piston acts as two springs that hold the mass. Each spring is as stiff as its piston area squared over its oil volume. The volumes include the lines up to the valve. The drive is softest near the middle of the stroke.',
   },
   'mechanical/F-3202': {
     figure: 'column-buckling', title: 'Extended cylinder with pivots at both ends',
@@ -1239,10 +1249,65 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Smax: 'S_max,t', Smin: 'S_min,t' },
     caption: 'Each part grows in proportion to its diameter, its expansion coefficient and its own temperature rise. A hole that grows more than the shaft moves the two zones apart; a shaft that grows more moves them together.',
   },
+  'mechanical/M-1113': {
+    figure: 'stress-element', title: 'Stresses on a small element',
+    labels: { sx: 'σ_x', sy: 'σ_y', txy: 'τ_xy', s1: 'σ_1', s3: 'σ_3' },
+    caption: 'Turned to the right angle, the element carries normal stresses only: the principal stresses. The theories combine them in different ways into one equivalent stress.',
+  },
+  'mechanical/M-1302': {
+    figure: 'haigh-diagram', title: 'Amplitude and mean stress, Goodman line',
+    labels: { sa: 'σ_a', sm: 'σ_m', rm: 'R_m', sar: 'σ_ar,G' },
+    caption: 'The line from the tensile strength R_m through the stress in the part meets the vertical axis at the amplitude that does the same damage without a mean stress. The other rules use other lines or curves.',
+  },
+  'mechanical/M-1303': {
+    figure: 'haigh-diagram', title: 'Haigh diagram',
+    labels: { sa: 'σ_a', sm: 'σ_m', limit: 'σ_w', rm: 'R_m', re: 'R_e' },
+    caption: 'The point is the stress in the part. The arrow shows a load that grows in proportion; it ends on the Goodman line. Its length over the distance of the point is the safety factor. The dashed line marks yielding.',
+  },
+  'mechanical/M-1304': {
+    figure: 'sn-curve', title: 'S-N line of a machine part',
+    labels: { stress: 'σ_a', n: 'N', limit: 'σ_2' },
+    caption: 'On logarithmic axes the strength falls along a straight line down to point 2 and stays there if the line is taken as horizontal. The amplitude is read across to the line and down to the cycles.',
+  },
   'mechanical/M-1306': {
     figure: 'sn-curve', title: 'Straight S-N line of a machine part',
     labels: { stress: 'σ_eq', limit: 'σ_f' },
     caption: 'Stress amplitude against cycles on logarithmic axes. Below the limit σ_f the line goes on or stops, depending on the choice made. The amplitude σ_eq, held constant, would do the same damage as the whole spectrum.',
+  },
+  'mechanical/M-1401': {
+    figure: 'hertz-contact', title: 'Ball on a round body',
+    labels: { F: 'F', R1: 'R_1', R2: 'R_2', half: 'a', p: 'p_0' },
+    caption: 'The bodies flatten each other over a small circle of radius a. The pressure is largest in the middle and falls to zero at the edge. The contact is drawn much too large.',
+  },
+  'mechanical/M-1402': {
+    figure: 'hertz-contact', title: 'Cylinder on cylinder, seen along the axes',
+    labels: { F: 'F', R1: 'R_1', R2: 'R_2', half: 'b', p: 'p_0' },
+    caption: 'The cylinders flatten each other over a narrow strip of the half width b. The pressure is largest in the middle and falls to zero at the edges. The contact is drawn much too large.',
+  },
+  'mechanical/M-1403': {
+    figure: 'hertz-contact', title: 'Contact ellipse of two curved bodies',
+    labels: { F: 'F', R1: 'r_1x', R2: 'r_2x', a: 'a', b: 'b', p: 'p_0' },
+    caption: 'Bodies that are curved differently in two directions touch over an ellipse with the half axes a and b. Its long side lies where the two surfaces fit each other best.',
+  },
+  'mechanical/M-1404': {
+    figure: 'contact-depth', title: 'Shear stress below a line contact',
+    labels: { p: 'p_0', b: 'b', tau: 'τ_max', z: 'z_τ', core: 'z_h' },
+    caption: 'The largest shear stress lies below the surface, so fatigue cracks can start there. The hardened layer (blue) has to reach down to z_h, where the stress is low enough for the core.',
+  },
+  'mechanical/M-1413': {
+    figure: 'oil-film', title: 'Oil film between two rollers',
+    labels: { F: 'F', u: 'u', R1: 'R_1', R2: 'R_2', h: 'h_min', hc: 'h_c' },
+    caption: 'The surfaces draw oil into the gap. Under the high pressure the oil gets stiff and the bodies flatten, so the film is even in the middle and thinnest just before the outlet. The film is drawn much too thick.',
+  },
+  'mechanical/M-1414': {
+    figure: 'oil-film', title: 'Oil film between ball and raceway',
+    labels: { F: 'F', u: 'u', R1: 'r_1x', R2: 'r_2x', h: 'h_min', hc: 'h_c' },
+    caption: 'Section in the direction of motion. The film is even in the middle and thinnest near the outlet and at the sides, where oil escapes. The film is drawn much too thick.',
+  },
+  'mechanical/M-1415': {
+    figure: 'oil-film', title: 'Oil film between rough surfaces',
+    labels: { h: 'h_min', rq1: 'Rq_1', rq2: 'Rq_2' },
+    caption: 'The film has to be thicker than the peaks of both surfaces together. At three times the combined roughness they hardly ever touch.',
   },
   'mechanical/M-2001': {
     figure: 'shaft-loads', title: 'Torque and speed of a shaft',

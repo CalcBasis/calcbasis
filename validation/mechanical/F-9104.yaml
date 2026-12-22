@@ -1,0 +1,116 @@
+calculation: mechanical/F-9104
+cases:
+- id: F-9104-P1
+  title: Festo calculation aid
+  kind: published
+  source: 'Festo, calculation aid for cushioning components: 50 kg at 1.5 m/s, 190 N, 45° downwards, 40 mm. Printed: about
+    78 J.'
+  inputs:
+    moving_mass: 50 kg
+    speed: 1.5 m/s
+    driving_force: 190 N
+    inclination: 45 deg
+    cushion_length: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 78.0
+        unit: J
+        rel_tol: 0.005
+- id: F-9104-V1
+  title: Horizontal load on an air cushion
+  kind: hand_calculation
+  source: 20 x 0.6²/2 = 3.6 J against 4.5 J; the speed may be √(2 x 4.5/20) = 0.6708204 m/s.
+  inputs:
+    moving_mass: 20 kg
+    speed: 0.6 m/s
+    allowable_energy: 4.5 J
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 3.6
+        unit: J
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 0.670820393
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-9104-V2
+  title: Lifting at 30° into a shock absorber
+  kind: hand_calculation
+  source: '300 N - 30 x 9.81 x sin 30° = 152.8500 N over 25 mm: 3.8212500 J; with 9.600000000000001 J of motion 13.4212500
+    J.'
+  inputs:
+    moving_mass: 30 kg
+    speed: 0.8 m/s
+    driving_force: 300 N
+    inclination: -30 deg
+    cushion_length: 25 mm
+    allowable_energy: 20 J
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 13.42125
+        unit: J
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 9.6
+        unit: J
+        rel_tol: 1.0e-06
+      work_of_forces:
+        value: 3.82125
+        unit: J
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 1.03854867
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-9104-B1
+  title: Exactly at the allowed energy
+  kind: boundary
+  source: 10 kg at 1 m/s are 5 J.
+  inputs:
+    moving_mass: 10 kg
+    speed: 1 m/s
+    allowable_energy: 5 J
+  expect:
+    results:
+      used_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-9104-B2
+  title: Above the allowed energy
+  kind: boundary
+  source: 10 kg at 1 m/s are 5 J against 2 J; flagged.
+  inputs:
+    moving_mass: 10 kg
+    speed: 1 m/s
+    allowable_energy: 2 J
+  expect:
+    warnings:
+    - cushion_overloaded
+    results:
+      used_share:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9104-R1
+  title: No speed
+  kind: reject
+  source: The speed must be positive.
+  inputs:
+    moving_mass: 10 kg
+    speed: 0 m/s
+  expect_error: out_of_scope
