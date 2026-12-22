@@ -1,0 +1,93 @@
+calculation: mechanical/F-1408
+cases:
+- id: F-1408-V1
+  title: Pad of 20 and 50 mm at 200 bar
+  kind: hand_calculation
+  source: Adding up the resistance of thin rings, 6·μ·dr/(π·r·h³), gives Q = 0.13714392 L/min; adding up pressure times
+    ring area gives F = 18000.140 N.
+  inputs:
+    inner_diameter: 20 mm
+    outer_diameter: 50 mm
+    gap: 20 um
+    pressure_difference: 200 bar
+    dynamic_viscosity: 40 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 2.28573206e-06
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      film_force:
+        value: 18000.1399
+        unit: N
+        rel_tol: 1.0e-05
+      power_loss:
+        value: 45.7146412
+        unit: W
+        rel_tol: 1.0e-06
+      inner_velocity:
+        value: 1.81892778
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-1408-V2
+  title: 10 µm gap, diameters 1 to 2
+  kind: hand_calculation
+  source: π x (10e-6)³ x 100e5/(6 x 0.03 x ln 2) = 2.517978e-07 m³/s; force π x 100e5 x (0.02² - 0.01²)/(2 ln 2) = 6798.5402
+    N.
+  inputs:
+    inner_diameter: 20 mm
+    outer_diameter: 40 mm
+    gap: 10 um
+    pressure_difference: 100 bar
+    dynamic_viscosity: 30 mPa*s
+    density: 850 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 2.51797786e-07
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      film_force:
+        value: 6798.54021
+        unit: N
+        rel_tol: 1.0e-06
+      inertia_number:
+        value: 9.46212025e-06
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1408-B1
+  title: Wide gap with thin oil
+  kind: boundary
+  source: '100 µm and 10 mPa·s: the inertia number is far above 0.1, and the result is flagged.'
+  inputs:
+    inner_diameter: 20 mm
+    outer_diameter: 30 mm
+    gap: 100 um
+    pressure_difference: 200 bar
+    dynamic_viscosity: 10 mPa*s
+    density: 870 kg/m**3
+  expect:
+    warnings:
+    - inertia_matters
+    results:
+      flow:
+        value: 0.00258270695
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      inertia_number:
+        value: 2.98011668
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1408-R1
+  title: Diameters swapped
+  kind: reject
+  source: The inner diameter is larger than the outer one.
+  inputs:
+    inner_diameter: 50 mm
+    outer_diameter: 20 mm
+    gap: 20 um
+    pressure_difference: 200 bar
+    dynamic_viscosity: 40 mPa*s
+  expect_error: out_of_scope

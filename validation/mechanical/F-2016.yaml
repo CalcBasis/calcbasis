@@ -1,0 +1,119 @@
+calculation: mechanical/F-2016
+cases:
+- id: F-2016-V1
+  title: Press with 100 and 15 L/min
+  kind: hand_calculation
+  source: Large pump 85 L/min. 40 bar x 100 L/min = 6.666667 kW, 250 bar x 15 L/min = 6.250000 kW, one pump 250 bar x 100
+    L/min = 41.666667 kW.
+  inputs:
+    fast_flow: 100 L/min
+    fast_pressure: 40 bar
+    press_flow: 15 L/min
+    press_pressure: 250 bar
+  expect:
+    no_warnings: true
+    results:
+      large_pump_flow:
+        value: 85.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      fast_power:
+        value: 6.66666667
+        unit: kW
+        rel_tol: 1.0e-06
+      press_power:
+        value: 6.25
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 6.66666667
+        unit: kW
+        rel_tol: 1.0e-06
+      single_pump_power:
+        value: 41.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      power_saving:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_pump_waste:
+        value: 35.4166667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2016-V2
+  title: With unloading at 60 bar and losses
+  kind: hand_calculation
+  source: 'Efficiency 0.85: before the switch 11.764706 kW, pressing 7.852941 kW with 3 bar left at the unloaded pump; the
+    switch point decides.'
+  inputs:
+    fast_flow: 100 L/min
+    fast_pressure: 40 bar
+    press_flow: 15 L/min
+    press_pressure: 250 bar
+    unloading_pressure: 60 bar
+    idle_pressure: 3 bar
+    pump_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      switch_power:
+        value: 11.7647059
+        unit: kW
+        rel_tol: 1.0e-06
+      press_power:
+        value: 7.85294118
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_power:
+        value: 11.7647059
+        unit: kW
+        rel_tol: 1.0e-06
+      power_saving:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2016-B1
+  title: Equal power in both phases
+  kind: boundary
+  source: 50 bar x 100 L/min and 250 bar x 20 L/min need the same power, the best split.
+  inputs:
+    fast_flow: 100 L/min
+    fast_pressure: 50 bar
+    press_flow: 20 L/min
+    press_pressure: 250 bar
+  expect:
+    results:
+      fast_power:
+        value: 8.33333333
+        unit: kW
+        rel_tol: 1.0e-06
+      press_power:
+        value: 8.33333333
+        unit: kW
+        rel_tol: 1.0e-06
+      power_saving:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2016-R1
+  title: Phases swapped
+  kind: reject
+  source: The approach cannot need less flow than the pressing.
+  inputs:
+    fast_flow: 15 L/min
+    fast_pressure: 250 bar
+    press_flow: 100 L/min
+    press_pressure: 40 bar
+  expect_error: out_of_scope
+- id: F-2016-R2
+  title: Unloading pressure too low
+  kind: reject
+  source: 30 bar lies below the pressure of the approach.
+  inputs:
+    fast_flow: 100 L/min
+    fast_pressure: 40 bar
+    press_flow: 15 L/min
+    press_pressure: 250 bar
+    unloading_pressure: 30 bar
+  expect_error: out_of_scope

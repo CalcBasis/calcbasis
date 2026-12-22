@@ -1,0 +1,92 @@
+calculation: mechanical/F-4303
+cases:
+- id: F-4303-P1
+  title: 0.1 in² at 1000 psi
+  kind: published
+  source: 'Machine Design, sizing up flow forces: F = 0.5·A·P with C_d = 0.7, C_v = 1 and 69°, here 0.5 x 0.1 x 1000 = 50
+    lbf.'
+  inputs:
+    opening_area: 0.1 in**2
+    pressure_difference: 1000 psi
+  expect:
+    no_warnings: true
+    results:
+      flow_force:
+        value: 222.411081
+        unit: N
+        rel_tol: 0.005
+- id: F-4303-P2
+  title: 20 gpm through 0.1 in²
+  kind: published
+  source: 'Machine Design, sizing up flow forces: F = 6.15e-4·Q²/A = 6.15e-4 x 400/0.1 = 2.46 lbf, with 8.1e-5 lb·s²/in⁴.'
+  inputs:
+    opening_area: 0.1 in**2
+    flow: 20 gpm
+    density: 865.638509 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_force:
+        value: 10.9426252
+        unit: N
+        rel_tol: 0.005
+- id: F-4303-V1
+  title: Two edges with 60 L/min at 70 bar
+  kind: hand_calculation
+  source: Jet 126.854066 m/s; 2 x 870 x 0.001 x 126.8541 x cos 69° = 79.101151 N; over 0.5 mm 158.20230 N/mm. Area 11.261534
+    mm².
+  inputs:
+    flow: 60 L/min
+    pressure_difference: 70 bar
+    metering_edges: 2
+    opening: 0.5 mm
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_force:
+        value: 79.1011508
+        unit: N
+        rel_tol: 1.0e-06
+      force_gradient:
+        value: 158.202302
+        unit: N/mm
+        rel_tol: 1.0e-06
+      area:
+        value: 1.12615344e-05
+        unit: m**2
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 126.854066
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-4303-B1
+  title: Jet square to the spool
+  kind: boundary
+  source: At 90° the jet has no part along the axis.
+  inputs:
+    flow: 60 L/min
+    pressure_difference: 70 bar
+    jet_angle: 90 deg
+  expect:
+    results:
+      flow_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: F-4303-R1
+  title: Only the flow
+  kind: reject
+  source: Flow alone does not fix the jet.
+  inputs:
+    flow: 60 L/min
+  expect_error: missing_input
+- id: F-4303-R2
+  title: Three values
+  kind: reject
+  source: Area, flow and pressure together could contradict each other.
+  inputs:
+    flow: 60 L/min
+    pressure_difference: 70 bar
+    opening_area: 10 mm**2
+  expect_error: invalid_value

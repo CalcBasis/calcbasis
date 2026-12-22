@@ -1,0 +1,147 @@
+calculation: mechanical/F-9507
+cases:
+- id: F-9507-V1
+  title: Six cups, centre of gravity 100 and 50 mm off
+  kind: hand_calculation
+  source: 'Solving force and two moment balances for a stiff part on six equal springs: 155.505000 N and 41.961667 N, 98.73333
+    N on average. With S = 2 and 0.6 bar 81.239382 mm.'
+  inputs:
+    mass: 40 kg
+    acceleration: 5 m/s**2
+    cups_x: 3
+    cups_y: 2
+    spacing_x: 400 mm
+    spacing_y: 500 mm
+    offset_x: 100 mm
+    offset_y: 50 mm
+    vacuum: 0.6 bar
+    cup_diameter: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      highest_cup_force:
+        value: 155.505
+        unit: N
+        rel_tol: 1.0e-06
+      lowest_cup_force:
+        value: 41.9616667
+        unit: N
+        rel_tol: 1.0e-06
+      uneven_factor:
+        value: 1.575
+        unit: '1'
+        rel_tol: 1.0e-06
+      cup_diameter_needed:
+        value: 0.081239382
+        unit: m
+        rel_tol: 1.0e-06
+      safety:
+        value: 3.03037779
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9507-V2
+  title: Four cups, 60 mm off along x
+  kind: hand_calculation
+  source: 'Lever rule between the two rows 300 mm apart: the near row carries 210/300 of the weight, 68.670000 N per cup,
+    the far one 29.430000 N.'
+  inputs:
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cups_x: 2
+    cups_y: 2
+    spacing_x: 300 mm
+    spacing_y: 300 mm
+    offset_x: 60 mm
+    vacuum: 0.6 bar
+  expect:
+    no_warnings: true
+    results:
+      highest_cup_force:
+        value: 68.67
+        unit: N
+        rel_tol: 1.0e-06
+      lowest_cup_force:
+        value: 29.43
+        unit: N
+        rel_tol: 1.0e-06
+      uneven_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9507-B1
+  title: Centre of gravity beside the gripper
+  kind: boundary
+  source: '200 mm off with rows at 150 mm: the far row is pressed; flagged.'
+  inputs:
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cups_x: 2
+    cups_y: 2
+    spacing_x: 300 mm
+    spacing_y: 300 mm
+    offset_x: 200 mm
+    vacuum: 0.6 bar
+  expect:
+    warnings:
+    - cups_pressed
+    results:
+      highest_cup_force:
+        value: 114.45
+        unit: N
+        rel_tol: 1.0e-06
+      lowest_cup_force:
+        value: -16.35
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-9507-B2
+  title: One cup in the middle
+  kind: boundary
+  source: A single cup over the centre of gravity carries all; 40 mm is too small and flagged.
+  inputs:
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cups_x: 1
+    cups_y: 1
+    offset_x: 0 mm
+    vacuum: 0.6 bar
+    cup_diameter: 40 mm
+  expect:
+    warnings:
+    - cup_too_small
+    results:
+      highest_cup_force:
+        value: 196.2
+        unit: N
+        rel_tol: 1.0e-06
+      lowest_cup_force:
+        value: 196.2
+        unit: N
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.384292679
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9507-R1
+  title: One cup beside the load
+  kind: reject
+  source: A single cup cannot take a moment.
+  inputs:
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cups_x: 1
+    cups_y: 1
+    offset_x: 50 mm
+    vacuum: 0.6 bar
+  expect_error: out_of_scope
+- id: F-9507-R2
+  title: No spacing
+  kind: reject
+  source: Two cups need their distance.
+  inputs:
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cups_x: 2
+    cups_y: 1
+    offset_x: 50 mm
+    vacuum: 0.6 bar
+  expect_error: missing_input

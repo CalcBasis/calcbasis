@@ -1,0 +1,100 @@
+calculation: mechanical/F-1413
+cases:
+- id: F-1413-V1
+  title: 6 m of 12 mm pipe
+  kind: hand_calculation
+  source: Adding up the parabolic flow profile gives 4.126239e+08 Pa·s/m³; C = A·l/K = 4.847029e-13 m³/Pa; L = ρ·l/A = 4.615493e+07
+    kg/m⁴; c = √(K/ρ) = 1268.54066 m/s.
+  inputs:
+    length: 6 m
+    bore: 12 mm
+    dynamic_viscosity: 35 mPa*s
+    bulk_modulus: 1400 MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 412623927.0
+        unit: Pa/(m**3/s)
+        rel_tol: 1.0e-06
+      capacitance:
+        value: 4.84702867e-13
+        unit: m**3/Pa
+        rel_tol: 1.0e-06
+      inertance:
+        value: 46154933.5
+        unit: kg/m**4
+        rel_tol: 1.0e-06
+      wave_speed:
+        value: 1268.54066
+        unit: m/s
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 0.00472984446
+        unit: s
+        rel_tol: 1.0e-06
+      quarter_wave_frequency:
+        value: 52.8558608
+        unit: Hz
+        rel_tol: 1.0e-06
+      half_wave_frequency:
+        value: 105.711722
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-1413-V2
+  title: With 10 L/min
+  kind: hand_calculation
+  source: Re = 4·ρ·Q/(π·d·μ) = 439.570795; Δp = R·Q = 0.6877065 bar. The wave time is also √(L·C) = 4.729844 ms.
+  inputs:
+    length: 6 m
+    bore: 12 mm
+    dynamic_viscosity: 35 mPa*s
+    bulk_modulus: 1400 MPa
+    flow: 10 L/min
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 68770.6544
+        unit: Pa
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 439.570795
+        unit: '1'
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 0.00472984446
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-1413-B1
+  title: Turbulent flow
+  kind: boundary
+  source: '100 L/min give a Reynolds number above 2300: the laminar loss is too low, and this is flagged.'
+  inputs:
+    length: 6 m
+    bore: 12 mm
+    dynamic_viscosity: 35 mPa*s
+    bulk_modulus: 1400 MPa
+    flow: 100 L/min
+  expect:
+    warnings:
+    - flow_not_laminar
+    results:
+      reynolds_number:
+        value: 4395.70795
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 687706.544
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-1413-R1
+  title: No bore
+  kind: reject
+  source: A line without a bore.
+  inputs:
+    length: 6 m
+    bore: 0 mm
+    dynamic_viscosity: 35 mPa*s
+    bulk_modulus: 1400 MPa
+  expect_error: out_of_scope
