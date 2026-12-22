@@ -1,0 +1,105 @@
+calculation: mechanical/S-2202
+cases:
+- id: S-2202-X1
+  title: Wet pressure loss
+  kind: cross_check
+  source: Documentation of the fluids library 1.3.1, dP_demister_wet_ElDessouky(6, 0.978, 0.00032) = 688.92164 Pa for 1
+    m; a pad of 150 mm takes 0.15 of it.
+  inputs:
+    gas_velocity: 6 m/s
+    void_fraction: 0.978
+    wire_diameter: 0.32 mm
+    pad_thickness: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_gradient:
+        value: 688.921642
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 103.338246
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: S-2202-X2
+  title: Droplets of 5 mm
+  kind: cross_check
+  source: Documentation of the fluids library 1.3.1, separation_demister_ElDessouky(1.35, 0.974, 0.0002, 0.005) = 0.89828930.
+  inputs:
+    gas_velocity: 1.35 m/s
+    void_fraction: 0.974
+    wire_diameter: 0.2 mm
+    pad_thickness: 100 mm
+    droplet_diameter: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.8982893
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2202-V1
+  title: The form of the paper in mm and pad density
+  kind: hand_calculation
+  source: With the density of the pad, 0.02 x 7999 = 159.98 kg/m³, and lengths in mm the correlations of the paper read
+    3.88178 ρ^0.375798 v^0.81317 d_w^-1.56114147 = 465.97178 Pa/m and 17.5047 d_w^-0.28264 ρ^0.099625 v^0.106878 d^0.383197
+    = 61.00108 %.
+  inputs:
+    gas_velocity: 3 m/s
+    void_fraction: 0.98
+    wire_diameter: 0.28 mm
+    pad_thickness: 150 mm
+    droplet_diameter: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_gradient:
+        value: 465.971775
+        unit: Pa/m
+        rel_tol: 0.0001
+      pressure_drop:
+        value: 69.8957663
+        unit: Pa
+        rel_tol: 0.0001
+      efficiency:
+        value: 0.610010805
+        unit: '1'
+        rel_tol: 0.0001
+      carried_share:
+        value: 0.389989195
+        unit: '1'
+        rel_tol: 0.001
+      specific_area:
+        value: 285.714286
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+- id: S-2202-B1
+  title: Efficiency capped at one
+  kind: boundary
+  source: The fit would give more than 100 %.
+  inputs:
+    gas_velocity: 7 m/s
+    void_fraction: 0.974
+    wire_diameter: 0.2 mm
+    pad_thickness: 100 mm
+    droplet_diameter: 5 mm
+  expect:
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      carried_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: S-2202-R1
+  title: Solid block
+  kind: reject
+  source: A pad without voids is no pad.
+  inputs:
+    gas_velocity: 7 m/s
+    void_fraction: 0.1
+    wire_diameter: 0.2 mm
+    pad_thickness: 100 mm
+  expect_error: out_of_scope

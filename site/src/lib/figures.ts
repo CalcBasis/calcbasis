@@ -14,7 +14,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
-  | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank';
+  | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
+  | 'tray-column' | 'sieve-tray' | 'packed-tower' | 'stage-diagram' | 'countercurrent-stages' | 'ribbon-mixer' | 'static-mixer' | 'settling-basin' | 'centrifuge-bowl' | 'filter-cake' | 'settling-suspension';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -2185,6 +2186,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd_c', v: 'v_g' },
     caption: 'The gas flows upwards as fast as this droplet falls, so it stays where it is. Larger droplets drop out, smaller ones leave with the gas.',
   },
+  'mechanical/S-1007': {
+    figure: 'settling-suspension', title: 'Settling suspension',
+    labels: { w: 'w_h', C: 'C' },
+    caption: 'All particles sink together with a sharp interface to the clear liquid above. The liquid they push aside flows up between them and slows them down.',
+  },
   'mechanical/S-1103': {
     figure: 'vessel-level', title: 'Vessel with its liquid',
     labels: { D: 'D', Lt: 'L' },
@@ -2210,6 +2216,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Lt: 'L', hz: 'h' },
     caption: 'The liquid takes the segment below the level h, the gas the rest of the circle. Near the middle the area changes fastest with the level.',
   },
+  'mechanical/S-2202': {
+    figure: 'vertical-separator', title: 'Mesh pad in a separator',
+    labels: { v: 'v_g' },
+    caption: 'The gas flows up through the pad of knitted wire. Droplets hit the wires, run together and fall back against the gas.',
+  },
   'mechanical/S-3001': {
     figure: 'settling-droplet', title: 'Droplet in another liquid',
     labels: { d: 'd', w: 'u_d' },
@@ -2225,6 +2236,71 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H1: 'H_1', H3: 'H_i', h1: 'h_1', H2: 'H_o' },
     caption: 'The short column of heavy liquid in the leg balances the taller column of both liquids in the vessel. Raising the leg by a little raises the interface by much more.',
   },
+  'mechanical/S-4001': {
+    figure: 'tray-column', title: 'Column with trays',
+    labels: { D: 'D', Ht: 'H_t', v: 'u_n' },
+    caption: 'Above the flooding velocity the vapour carries the liquid up to the next tray. The velocity u_n counts over the column without one downcomer.',
+  },
+  'mechanical/S-4003': {
+    figure: 'sieve-tray', title: 'Liquid in the downcomer',
+    labels: { hb: 'h_b', ha: 'h_a', Ht: 'H_t', hw: 'h_w', hwc: 'h_wc' },
+    caption: 'The liquid stands in the downcomer until its weight balances the pressure loss of the tray and of the gap h_a. If it reaches the weir above, the column floods.',
+  },
+  'mechanical/S-4004': {
+    figure: 'sieve-tray', title: 'Flow across a sieve tray',
+    labels: { uh: 'u_h', hw: 'h_w', hwc: 'h_wc' },
+    caption: 'The vapour loses pressure in the holes and in the liquid on the tray. The liquid stands as high as the weir plus the crest h_wc that flows over it.',
+  },
+  'mechanical/S-4005': {
+    figure: 'sieve-tray', title: 'Tray that weeps',
+    labels: { uh: 'u_h', weep: 'u_w' },
+    caption: 'When the vapour in the holes is slower than the weep velocity, liquid drips through the holes. It then misses the contact with the vapour on the tray.',
+  },
+  'mechanical/S-4010': {
+    figure: 'tray-column', title: 'Real trays of a column',
+    labels: { N: 'N' },
+    caption: 'On a real tray vapour and liquid do not quite reach equilibrium, so more trays are needed than ideal stages. Drawn with only a few of the N trays.',
+  },
+  'mechanical/S-4011': {
+    figure: 'tray-column', title: 'Streams of the column',
+    labels: { F: 'z_i', R: 'R_u', Dd: 'x_D' },
+    caption: 'The light components leave at the top, the heavy ones at the bottom. More reflux needs fewer trays but a larger column and more heat.',
+  },
+  'mechanical/S-4012': {
+    figure: 'stage-diagram', title: 'Stages in the x-y diagram',
+    labels: { xD: 'x_D', xF: 'x_F', xB: 'x_B' },
+    caption: 'Each step between the equilibrium curve and the balance lines is one ideal stage. The lines change over at the feed. Drawn for a boiling feed.',
+  },
+  'mechanical/S-4013': {
+    figure: 'tray-column', title: 'Height of the column',
+    labels: { Z: 'Z', Ht: 'H_t', D: 'D' },
+    caption: 'The height counts between the tangent lines: trays, space above and below them, and the liquid of the sump.',
+  },
+  'mechanical/S-4102': {
+    figure: 'packed-tower', title: 'Packed column',
+    labels: { D: 'D', H: 'H', ug: 'u_g', B: 'B', dp: 'Δ p' },
+    caption: 'The liquid runs down over the packing as a film, the gas flows up between. Close to flooding the gas holds the liquid back and the loss rises steeply.',
+  },
+  'mechanical/S-4103': {
+    figure: 'packed-tower', title: 'Packed column',
+    labels: { D: 'D_u', H: 'H', ug: 'u_g', B: 'B', dp: 'Δ p' },
+    caption: 'The allowed loss per metre of packing sets the diameter. A wider column has a smaller loss but needs more packing and more liquid to wet it.',
+  },
+  'mechanical/S-4106': {
+    figure: 'packed-tower', title: 'Liquid over the packing',
+    labels: { D: 'D', B: 'B' },
+    caption: 'Too little liquid leaves parts of the packing dry, and the gas passes them without contact. A slimmer column spreads the same flow over less packing.',
+  },
+  'mechanical/S-4107': {
+    figure: 'packed-tower', title: 'Height of the packing',
+    labels: { H: 'H', Z1: 'Z_1', Z2: 'Z_2' },
+    caption: 'Drawn for absorption: the gas enters below with the content Z_1 and leaves above with Z_2. In a stripper the liquid gives off the solute and the contents belong to it.',
+  },
+  'mechanical/S-4108': {
+    figure: 'countercurrent-stages', title: 'Stages in counterflow',
+    labels: { Z1: 'Z_1', Z2: 'Z_2', Zo: 'Z_o', Zo2: 'Z_o2', N: 'N' },
+    caption: 'The cleanest gas meets the freshest liquid, so little solute is left. In absorption the gas gives off the solute, in stripping the liquid.',
+  },
   'mechanical/S-5001': {
     figure: 'stirred-tank', title: 'Stirred tank',
     labels: { D: 'D', N: 'N' },
@@ -2235,15 +2311,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', N: 'N', T: 'T_k', Q: 'Q' },
     caption: 'The impeller moves the flow Q, which returns along the wall. The contents of the tank have turned over once when their volume has passed the impeller.',
   },
+  'mechanical/S-5005': {
+    figure: 'stirred-tank', title: 'Blending in a stirred tank',
+    labels: { D: 'D', N: 'N', T: 'T_k' },
+    caption: 'The impeller drives the loops that carry an added liquid through the tank. The blend time ends when the content differs from its final value by less than the chosen share.',
+  },
   'mechanical/S-5006': {
     figure: 'stirred-tank', title: 'Solids kept off the bottom',
     labels: { D: 'D', N: 'N_js', dp: 'd_p' },
     caption: 'At the speed N_js no particle rests on the bottom for more than a second or two. The solids are not yet spread evenly up to the surface.',
   },
+  'mechanical/S-5010': {
+    figure: 'ribbon-mixer', title: 'Helical ribbon',
+    labels: { D: 'D', H: 'H', p: 'p', s: 's_w', N: 'N' },
+    caption: 'The ribbon lifts the liquid at the wall and it sinks again near the shaft. Drawn with one ribbon; two ribbons are set half a turn apart.',
+  },
   'mechanical/S-5011': {
     figure: 'similar-tanks', title: 'Tank and larger copy',
     labels: { D1: 'D_1', N1: 'N_1', D2: 'D_2', N2: 'N_2' },
     caption: 'All lengths grow by the same factor. The larger impeller turns more slowly unless the blend time has to stay the same.',
+  },
+  'mechanical/S-5101': {
+    figure: 'static-mixer', title: 'Static mixer in a pipe',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', d: 'd', L: 'L' },
+    caption: 'Each element divides, turns and joins the streams again. The pump pays for the mixing with a higher pressure loss.',
   },
   'mechanical/S-6001': {
     figure: 'cyclone', title: 'Gas cyclone',
@@ -2254,6 +2345,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'cyclone', title: 'Gas cyclone',
     labels: { D: 'D', Q: 'Q', v: 'v_i' },
     caption: 'Most of the pressure is lost in the vortex and in the outlet pipe. The loss is counted in velocity heads of the inlet.',
+  },
+  'mechanical/S-6101': {
+    figure: 'settling-basin', title: 'Settling basin',
+    labels: { L: 'L', H: 'H', Q: 'Q', w: 'w', u: 'u' },
+    caption: 'A particle is caught when it reaches the bottom before the end of the basin. A deeper basin gives more time but also a longer way down, so only the area counts.',
+  },
+  'mechanical/S-6104': {
+    figure: 'centrifuge-bowl', title: 'Tubular bowl',
+    labels: { r1: 'r_1', r2: 'r_2', L: 'L', w: 'N', Q: 'Q' },
+    caption: 'The liquid forms a ring at the wall of the turning bowl. A particle is caught when it reaches the wall before the liquid leaves. In a disc stack it only has to cross the gap between two discs.',
+  },
+  'mechanical/S-6201': {
+    figure: 'filter-cake', title: 'Filter cake',
+    labels: { A: 'A', dp: 'Δ p', V: 'V' },
+    caption: 'The cake grows with every litre of filtrate and does most of the filtering itself. Its resistance grows with it, so the flow becomes slower and slower.',
   },
   'mechanical/S-6301': {
     figure: 'particle-bed', title: 'Fixed bed',

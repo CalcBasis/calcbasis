@@ -165,6 +165,143 @@ EXPANSION_TANK = Source(
     note="Its equations could not be read; its numbers for both kinds of tank are used as verification cases and "
     "agree with the relations derived here. The standards ASHRAE and EN 12828 were not read.",
 )
+NPTEL_TRAY = Source(
+    title="NPTEL course 103103027, Module 7: process design of mass transfer columns",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 7.1 to 7.14 and the acetone-water design example",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod7.pdf",
+    note="Read for the equations of sieve trays and the numbers of the example, which are used as verification "
+    "cases. The charts for the capacity factor, the orifice coefficient and the weep constant are inputs "
+    "here.",
+)
+TRIESTE = Source(
+    title="Staged column design (lecture slides 09)",
+    publisher="University of Trieste",
+    license_status="method_cited",
+    section="Overall efficiency, height and general criteria of tray columns",
+    url="https://moodle2.units.it/pluginfile.php/395399/mod_resource/content/1/09_StagedColumnDesign.pdf",
+    note="Read for the height Z = (N - 1)·H plus the spaces at both ends, for the flow parameter and for the "
+    "efficiency example (0.480 gives 0.59 on O'Connell's chart).",
+)
+OCONNELL = Source(
+    title="A new model for distillation tray efficiency, with the correlation of O'Connell (1946) as equation 13",
+    publisher="AIDIC, Chemical Engineering Transactions 69",
+    year=2018,
+    license_status="method_cited",
+    section="Equation 13",
+    url="https://www.aidic.it/cet/18/69/116.pdf",
+    note="Read for the constants 0.503 and -0.226 and for the comparison with sieve tray data: 17 % low on "
+    "average, 20 % mean absolute deviation. The paper of 1946 was not read.",
+)
+SHORTCUT = Source(
+    title="Shortcut distillation (Fenske, Underwood, Gilliland and Kirkbride), engineering reference",
+    publisher="CheCalc",
+    license_status="method_cited",
+    url="https://checalc.com/shortcut_distillation.html",
+    note="Read for the four relations with the constants of the Gilliland fit and the exponent 0.206 of "
+    "Kirkbride. The constants of the fit agree with a paper of King Saud University that cites Molokanov "
+    "et al. (1972).",
+)
+WANKAT = Source(
+    title="Separation Process Engineering, 5th edition, chapter 7 (excerpt online), examples 7-1 and 7-2",
+    publisher="P. C. Wankat; Pearson, InformIT",
+    license_status="method_cited",
+    section="Sections 7.1 and 7.2",
+    url="https://www.informit.com/articles/article.aspx?p=3167983&seqNum=3",
+    note="Read for the examples with benzene, toluene and cumene, which are used as verification cases. The "
+    "equations are images there and were not read.",
+)
+KREMSER = Source(
+    title="NPTEL course 103103035, Module 4, Lecture 4: number of ideal stages, Kremser equations",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Equations 4.33 to 4.37 and example 4.2",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103035/module4/lec4.pdf",
+    note="Read for absorption and stripping with straight equilibrium and operating lines. The example gives "
+    "7.75 ideal stages.",
+)
+EPA_ABSORBER = Source(
+    title="EPA Air Pollution Control Cost Manual, Section 5.2, Chapter 1: Wet scrubbers for acid gas",
+    publisher="US Environmental Protection Agency",
+    license_status="method_cited",
+    section="Equations 1.24 to 1.28 and the example problem in Section 1.6",
+    url="https://www.epa.gov/sites/default/files/2020-11/documents/cs5-2ch1.pdf",
+    note="Read for the least wetting rates 0.85 and 1.3 ft²/h, for the height of packing as number times "
+    "height of the transfer units, and for the numbers of the example.",
+)
+STICHLMAIR = Source(
+    title="Stichlmair, Bravo and Fair (1989) model of packed columns, as documented in the fluids library",
+    publisher="C. Bell and contributors (open source, MIT licence)",
+    license_status="open_license",
+    section="fluids.packed_tower, functions Stichlmair_dry, Stichlmair_wet and Stichlmair_flood",
+    url=FLUIDS,
+    note="Read in the library documentation, whose example matches the one of the paper. The paper was not read.",
+)
+ROBBINS = Source(
+    title="Robbins (1991) pressure drop of packed columns, as documented in the fluids library",
+    publisher="C. Bell and contributors (open source, MIT licence)",
+    license_status="open_license",
+    section="fluids.packed_tower, function Robbins",
+    url=FLUIDS,
+    note="Read in the library documentation, whose example is used as a cross-check. The paper was not read; "
+    "the documentation gives no limits of validity.",
+)
+MESH_PAD = Source(
+    title="El-Dessouky et al. (2000) correlations of wire mesh mist eliminators, as documented in the fluids library",
+    publisher="C. Bell and contributors (open source, MIT licence)",
+    license_status="open_license",
+    section="fluids.packed_tower, functions dP_demister_wet_ElDessouky and separation_demister_ElDessouky",
+    url=FLUIDS,
+    note="Read in the library documentation with the range of the tests. The paper was not read.",
+)
+BLENDING = Source(
+    title="Blend time, helical ribbon and static mixer relations of the Handbook of Industrial Mixing (2004), as documented in the fluids library",
+    publisher="C. Bell and contributors (open source, MIT licence)",
+    license_status="open_license",
+    section="fluids.mixing, functions agitator_time_homogeneous, Kp_helical_ribbon_Rieger, time_helical_ribbon_Grenville and COV_motionless_mixer, and the table StatixMixers",
+    url=FLUIDS,
+    note="Read in the library documentation and source, whose examples are used as cross-checks. The handbook "
+    "was not read.",
+)
+HOLDICH_SETTLING = Source(
+    title="Fundamentals of Particle Technology, chapter 6: hindered systems and rheology",
+    publisher="R. G. Holdich; particles.org.uk",
+    year=2002,
+    license_status="method_cited",
+    section="Equation 6.1 with the table of exponents after Richardson and Zaki",
+    url="https://particles.org.uk/particle_technology_book/chapter_6.pdf",
+    note="Read for the exponents and their ranges of the Reynolds number, with the terms for a narrow vessel.",
+)
+HOLDICH_FILTRATION = Source(
+    title="Fundamentals of Particle Technology, chapter 4: filtration of liquids",
+    publisher="R. G. Holdich; particles.org.uk",
+    year=2002,
+    license_status="method_cited",
+    section="Equations 4.11, 4.18 and 4.19",
+    url="https://particles.org.uk/particle_technology_book/chapter_4.pdf",
+    note="Read for the general filtration equation, its integral at constant pressure and the power law of "
+    "compressible cakes.",
+)
+HOLDICH_CENTRIFUGE = Source(
+    title="Fundamentals of Particle Technology, chapter 8: centrifugal separation",
+    publisher="R. G. Holdich; particles.org.uk",
+    year=2002,
+    license_status="method_cited",
+    section="Equations 8.8 to 8.10",
+    url="https://www.particles.org.uk/particle_technology_book/chapter_8.pdf",
+    note="Read for the sigma of a tubular bowl and of the process. The relation was derived again from the "
+    "settling path.",
+)
+DISC_STACK = Source(
+    title="Separation processes for biochemical products (course 10.445), lecture 4: centrifugation",
+    publisher="MIT OpenCourseWare",
+    year=2005,
+    license_status="method_cited",
+    section="Throughput of a disc stack centrifuge",
+    url="https://mitocw.ups.edu.ec/courses/chemical-engineering/10-445-separation-processes-for-biochemical-products-summer-2005/lecture-notes/lecture_4.pdf",
+    note="Read for the projected area of the discs, integrated from the inner to the outer radius.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",

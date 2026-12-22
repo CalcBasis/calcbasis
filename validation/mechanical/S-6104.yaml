@@ -1,0 +1,123 @@
+calculation: mechanical/S-6104
+cases:
+- id: S-6104-V1
+  title: Tubular bowl
+  kind: hand_calculation
+  source: A particle needs the time ∫dr/(w ω² r/g) from 40 to 160 mm; the bowl volume over that time is 17.058032 m³/h,
+    and over the settling velocity 5.448139e-7 m/s it is 8697.1759 m². Bowl from the course of the University of Georgia,
+    example 5-2.
+  inputs:
+    particle_diameter: 5 um
+    particle_density: 1040 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    centrifuge_type: tubular
+    speed: 10000 rpm
+    outer_radius: 160 mm
+    inner_radius: 40 mm
+    bowl_length: 1430 mm
+    flow: 10 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      sigma:
+        value: 8697.17594
+        unit: m**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 17.0580321
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      gravity_velocity:
+        value: 5.44813889e-07
+        unit: m/s
+        rel_tol: 1.0e-06
+      g_force:
+        value: 17891.9033
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_sigma:
+        value: 5098.58106
+        unit: m**2
+        rel_tol: 1.0e-06
+      smallest_removed:
+        value: 3.82829628
+        unit: um
+        rel_tol: 1.0e-06
+- id: S-6104-V2
+  title: Disc stack of 80 discs
+  kind: hand_calculation
+  source: The plan area of the discs, each ring weighted with ω² r/g, adds up to 29371.759 m². Stack from the same course;
+    60 % of it is counted.
+  inputs:
+    particle_diameter: 5 um
+    particle_density: 1040 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    centrifuge_type: disc_stack
+    speed: 6000 rpm
+    outer_radius: 157 mm
+    inner_radius: 60 mm
+    discs: 80
+    disc_angle: 40 deg
+    machine_efficiency: 0.6
+  expect:
+    no_warnings: true
+    results:
+      sigma:
+        value: 29371.7591
+        unit: m**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 34.5646273
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-6104-B1
+  title: Twice the speed
+  kind: boundary
+  source: Sigma grows with the square of the speed.
+  inputs:
+    particle_diameter: 5 um
+    particle_density: 1040 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    centrifuge_type: tubular
+    speed: 20000 rpm
+    outer_radius: 160 mm
+    inner_radius: 40 mm
+    bowl_length: 1430 mm
+  expect:
+    results:
+      sigma:
+        value: 34788.7037
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-6104-R1
+  title: Disc stack without discs
+  kind: reject
+  source: The number and the angle of the discs are needed.
+  inputs:
+    particle_diameter: 5 um
+    particle_density: 1040 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    centrifuge_type: disc_stack
+    speed: 6000 rpm
+    outer_radius: 157 mm
+    inner_radius: 60 mm
+  expect_error: missing_input
+- id: S-6104-R2
+  title: Radii swapped
+  kind: reject
+  source: The liquid surface lies inside the bowl.
+  inputs:
+    particle_diameter: 5 um
+    particle_density: 1040 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    centrifuge_type: tubular
+    speed: 6000 rpm
+    outer_radius: 60 mm
+    inner_radius: 157 mm
+    bowl_length: 500 mm
+  expect_error: invalid_value
