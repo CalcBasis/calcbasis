@@ -1,0 +1,112 @@
+calculation: mechanical/L-5203
+cases:
+- id: L-5203-V1
+  title: Single-pitch roof at 30°
+  kind: published
+  source: 'GB 50009 Table 7.2.1 item 1: μ_r = 0.85 at 30°.'
+  inputs:
+    roof_shape: single_pitch
+    roof_angle:
+      value: 30
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      uniform_coefficient:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5203-V2
+  title: Duopitch at 37.5°
+  kind: hand_calculation
+  source: >-
+    Between 35° (0.7) and 40° (0.55): μ_r = 0.625; non-uniform 1.25 x 0.625 = 0.78125 and 0.75 x 0.625 = 0.46875.
+  inputs:
+    roof_shape: duopitch
+    roof_angle:
+      value: 37.5
+      unit: deg
+  expect:
+    results:
+      uniform_coefficient:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_coefficient:
+        value: 0.78125
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_coefficient:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5203-V3
+  title: Arch roof, f/l = 0.15
+  kind: hand_calculation
+  source: 'l = 40 m, f = 6 m: μ_r = 40/48 = 0.833333; μ_r,m = 0.2 + 10 x 0.15 = 1.7; 0.5 μ_r,m = 0.85.'
+  inputs:
+    roof_shape: arch
+    rise:
+      value: 6
+      unit: m
+    span:
+      value: 40
+      unit: m
+  expect:
+    results:
+      uniform_coefficient:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_coefficient:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_coefficient:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5203-B1
+  title: Flat arch hits the limits
+  kind: boundary
+  source: 'l = 60 m, f = 3 m: l/(8f) = 2.5 capped to 1.0; μ_r,m = 0.2 + 0.5 = 0.7.'
+  inputs:
+    roof_shape: arch
+    rise:
+      value: 3
+      unit: m
+    span:
+      value: 60
+      unit: m
+  expect:
+    results:
+      uniform_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      maximum_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5203-B2
+  title: Steep roof at 60°
+  kind: boundary
+  source: 'Table 7.2.1 and GB 55001 4.5.4: μ_r = 0 from 60°.'
+  inputs:
+    roof_shape: single_pitch
+    roof_angle:
+      value: 60
+      unit: deg
+  expect:
+    results:
+      uniform_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-5203-R1
+  title: Pitched roof without its slope
+  kind: reject
+  source: A pitched roof needs α.
+  inputs:
+    roof_shape: duopitch
+  expect_error: missing_input

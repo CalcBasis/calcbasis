@@ -1,0 +1,99 @@
+calculation: mechanical/L-4108
+cases:
+- id: L-4108-V1
+  title: Purlin on a roof edge zone, 10 m²
+  kind: hand_calculation
+  source: >-
+    |μ_s1(1)| = 1.8 > 1: μ_s1(25) = 0.6 x (−1.8) = −1.08; μ_s1(10) = −1.8 + 0.72 x log 10/1.4 = -1.285714.
+  inputs:
+    surface: roof
+    local_coefficient: -1.8
+    member: supporting
+    tributary_area:
+      value: 10
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      local_coefficient:
+        value: -1.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4108-V2
+  title: Curtain wall mullion, 5 m²
+  kind: hand_calculation
+  source: 'Wall: μ_s1(25) = 0.8 x (−1.4) = −1.12; μ_s1(5) = −1.4 + 0.28 x log 5/1.4 = -1.260206.'
+  inputs:
+    surface: wall
+    local_coefficient: -1.4
+    member: supporting
+    tributary_area:
+      value: 5
+      unit: m**2
+  expect:
+    results:
+      local_coefficient:
+        value: -1.260206
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4108-V3
+  title: Canopy
+  kind: hand_calculation
+  source: '8.3.3 item 2: projecting parts take −2.0; a panel loaded directly is not reduced.'
+  inputs:
+    surface: projecting_part
+    member: direct
+    tributary_area:
+      value: 3
+      unit: m**2
+  expect:
+    results:
+      local_coefficient:
+        value: -2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4108-B1
+  title: At and beyond 25 m² on a wall
+  kind: boundary
+  source: 'From 25 m² the wall factor is 0.8: μ_s1 = 0.8 x 1.0 = 0.8 at 40 m².'
+  inputs:
+    surface: wall
+    local_coefficient: 1.0
+    member: supporting
+    tributary_area:
+      value: 40
+      unit: m**2
+  expect:
+    results:
+      local_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4108-B2
+  title: Roof zone with |μ_s1| not above 1
+  kind: boundary
+  source: '|−1.0| is not above 1.0, so the roof factor is 1.0: no reduction at 20 m².'
+  inputs:
+    surface: roof
+    local_coefficient: -1.0
+    member: supporting
+    tributary_area:
+      value: 20
+      unit: m**2
+  expect:
+    results:
+      local_coefficient:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4108-R1
+  title: Wall without its zone coefficient
+  kind: reject
+  source: A wall needs the zone value of Table 8.3.3.
+  inputs:
+    surface: wall
+    member: supporting
+    tributary_area:
+      value: 5
+      unit: m**2
+  expect_error: missing_input

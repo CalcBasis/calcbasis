@@ -1,0 +1,114 @@
+calculation: mechanical/L-5202
+cases:
+- id: L-5202-V1
+  title: Flat roof, s_0 = 0.45
+  kind: hand_calculation
+  source: s_k = 1.0 x 0.45 = 0.45 kN/m².
+  inputs:
+    basic_snow_pressure:
+      value: 0.45
+      unit: kPa
+    distribution_coefficient: 1.0
+  expect:
+    no_warnings: true
+    results:
+      snow_load:
+        value: 0.45
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-5202-V2
+  title: Duopitch at 30°, snow zone II
+  kind: hand_calculation
+  source: >-
+    μ_r = 0.85: s_k = 0.85 x 0.5 = 0.425 kN/m²; non-uniform max 1.25 x 0.425 = 0.53125; quasi-permanent factor 0.2.
+  inputs:
+    basic_snow_pressure:
+      value: 0.5
+      unit: kPa
+    roof_shape: duopitch
+    roof_angle:
+      value: 30
+      unit: deg
+    snow_zone: II
+  expect:
+    results:
+      snow_load:
+        value: 0.425
+        unit: kPa
+        rel_tol: 1.0e-06
+      snow_load_nonuniform_max:
+        value: 0.53125
+        unit: kPa
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5202-V3
+  title: Light roof, snow-sensitive, mountain site
+  kind: hand_calculation
+  source: >-
+    s_100 = 0.55 used instead of 0.45, times 1.2 for the mountain site: 0.66; s_k = 1.0 x 0.66 = 0.66 kN/m².
+  inputs:
+    basic_snow_pressure:
+      value: 0.45
+      unit: kPa
+    distribution_coefficient: 1.0
+    snow_sensitive: 'yes'
+    snow_pressure_100_year:
+      value: 0.55
+      unit: kPa
+    site: mountain
+  expect:
+    results:
+      snow_load:
+        value: 0.66
+        unit: kPa
+        rel_tol: 1.0e-06
+      snow_pressure_used:
+        value: 0.66
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-5202-B1
+  title: Roof at 60° carries no snow
+  kind: boundary
+  source: 'μ_r = 0 from 60°: s_k = 0.'
+  inputs:
+    basic_snow_pressure:
+      value: 0.6
+      unit: kPa
+    roof_shape: single_pitch
+    roof_angle:
+      value: 65
+      unit: deg
+  expect:
+    results:
+      snow_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-5202-R1
+  title: Coefficient and roof shape both given
+  kind: reject
+  source: Only one way to μ_r may be used.
+  inputs:
+    basic_snow_pressure:
+      value: 0.5
+      unit: kPa
+    distribution_coefficient: 1.0
+    roof_shape: duopitch
+    roof_angle:
+      value: 20
+      unit: deg
+  expect_error: conflicting_inputs
+- id: L-5202-R2
+  title: Snow-sensitive without the 100-year value
+  kind: reject
+  source: GB 55001 4.5.2 needs the 100-year snow pressure.
+  inputs:
+    basic_snow_pressure:
+      value: 0.5
+      unit: kPa
+    distribution_coefficient: 1.0
+    snow_sensitive: 'yes'
+  expect_error: missing_input
