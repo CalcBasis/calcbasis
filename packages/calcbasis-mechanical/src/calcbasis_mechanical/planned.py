@@ -1716,7 +1716,7 @@ _PLANNED = (
             'Lightest KCS open web steel joist for uniform, partial and point loads on a simple span, with moment, shear, deflection and rows of bridging by the SJI table of 1994.'
         ),
         methods=('SJI standard specifications and load tables 1994, KCS joists',),
-        keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist'),
+        keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist', '空腹钢格栅梁', '钢搁栅 选型'),
         related=('mechanical/G-9206', 'mechanical/G-8001', 'mechanical/G-9003'),
     ),
 )  # fmt: skip
