@@ -190,3 +190,42 @@ def test_the_wave_height_follows_from_the_design_values():
     )
     # The sloshing force is reduced by R_wc = 2, the wave is not.
     assert wave["wave_acceleration"] == pytest.approx(2.0 * design["convective_acceleration"])
+
+
+def test_a_shell_of_the_needed_thickness_just_stands_the_vacuum():
+    given = {
+        "diameter": q(20.0, "m"),
+        "external_pressure": q(1.0, "kPa"),
+        "elastic_modulus": q(200000.0, "MPa"),
+        "yield_strength": q(250.0, "MPa"),
+    }
+    first = out(
+        "T-5206",
+        courses=[{"height": q(8.0, "m"), "thickness": q(8.0, "mm")}],
+        **given,
+    )
+    again = out(
+        "T-5206",
+        courses=[{"height": q(8.0, "m"), "thickness": q(first["required_thickness"], "mm")}],
+        **given,
+    )
+    assert again["utilization"] == pytest.approx(100.0, rel=2e-3)
+
+
+def test_the_level_against_flood_brings_the_net_pressure_to_zero():
+    given = {
+        "diameter": q(20.0, "m"),
+        "bottom_thickness": q(6.0, "mm"),
+        "specific_gravity": 0.8,
+        "flood_level": q(1.5, "m"),
+    }
+    level = out("T-5205", **given)["level_for_flood"]
+    assert out("T-5205", liquid_level=q(level, "m"), **given)["flood_net"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_pressure_and_added_head_give_the_same_shell():
+    given = {"specific_gravity": 0.8, "diameter": q(20.0, "m"), "design_stress": q(160.0, "MPa")}
+    given["test_stress"] = q(171.0, "MPa")
+    gas = out("T-2006", liquid_level=q(12.0, "m"), internal_pressure=q(10.0, "kPa"), **given)
+    head = 12.0 + gas["added_head"]
+    assert gas["design_thickness"] == pytest.approx(4.9 * 20.0 * (head - 0.3) * 0.8 / 160.0)

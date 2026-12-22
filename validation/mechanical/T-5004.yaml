@@ -1,0 +1,269 @@
+calculation: mechanical/T-5004
+cases:
+- id: T-5004-P1
+  title: Table 5-20a, top angle 65 × 65 × 6 on 6 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 6.77 cm³.'
+  inputs:
+    detail: top_angle
+    shell_thickness:
+      value: 6.0
+      unit: mm
+    ring_width:
+      value: 65.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+    ring_depth:
+      value: 65.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 6.77
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-P2
+  title: Table 5-20a, curb angle 75 × 75 × 10 on 5 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 47.24 cm³.'
+  inputs:
+    detail: curb_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 75.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 47.24
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-P3
+  title: Table 5-20a, one angle 125 × 75 × 8 on 8 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 99.86 cm³.'
+  inputs:
+    detail: one_angle
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    ring_width:
+      value: 125.0
+      unit: mm
+    ring_thickness:
+      value: 8.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 99.86
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-P4
+  title: Table 5-20a, two angles 150 × 100 × 10 on 10 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 513.69 cm³.'
+  inputs:
+    detail: two_angles
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    ring_width:
+      value: 150.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+    ring_depth:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 513.69
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-P5
+  title: Table 5-20a, formed plate, b = 600 mm on 8 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 1181 cm³.'
+  inputs:
+    detail: formed_plate
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    ring_width:
+      value: 600.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 1181.0
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-P6
+  title: Table 5-20a, top angle 75 × 75 × 10 on 5 mm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table 5-20a: 13.82 cm³.'
+  inputs:
+    detail: top_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 75.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_modulus:
+        value: 13.82
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-V1
+  title: One angle 65 × 65 × 6 on 5 mm by hand
+  kind: hand_calculation
+  source: Strip of 166 × 5 and legs of 59 × 6 and 6 × 65; Z = I/(70 − x_c).
+  inputs:
+    detail: one_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 65.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+    ring_depth:
+      value: 65.0
+      unit: mm
+    required_modulus:
+      value: 20.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 1574.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      centroid:
+        value: 25.678526
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 124.496
+        unit: cm**4
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 28.0893186
+        unit: cm**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 71.2014425
+        unit: percent
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 166.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ring_reach:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 744.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-5004-B1
+  title: Ring too small
+  kind: boundary
+  source: The same ring, 40 cm³ needed.
+  inputs:
+    detail: one_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 65.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+    ring_depth:
+      value: 65.0
+      unit: mm
+    required_modulus:
+      value: 40.0
+      unit: cm**3
+  expect:
+    warnings:
+    - ring_too_small
+    results:
+      section_modulus:
+        value: 28.09
+        unit: cm**3
+        rel_tol: 0.001
+- id: T-5004-R1
+  title: Angle without a vertical leg
+  kind: reject
+  source: ring_depth is missing.
+  inputs:
+    detail: one_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 65.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+  expect_error: missing_input
+- id: T-5004-R2
+  title: Top angle longer than 16·t
+  kind: reject
+  source: 100 mm leg on a 5 mm shell, 80 mm count.
+  inputs:
+    detail: top_angle
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    ring_width:
+      value: 100.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+    ring_depth:
+      value: 100.0
+      unit: mm
+  expect_error: out_of_scope

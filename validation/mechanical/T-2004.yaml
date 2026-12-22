@@ -1,0 +1,179 @@
+calculation: mechanical/T-2004
+cases:
+- id: T-2004-P1
+  title: Table A-2a, 30 m by 10.8 m
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a: 12.5 mm.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 10.8
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 12.5
+        unit: mm
+        rel_tol: 0.006
+- id: T-2004-P2
+  title: Table A-2a, 18 m by 16.2 m
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a: 11.4 mm.'
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    liquid_level:
+      value: 16.2
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 11.4
+        unit: mm
+        rel_tol: 0.006
+- id: T-2004-P3
+  title: Table A-2a, 24 m by 9 m
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table A-2a: 8.3 mm.'
+  inputs:
+    diameter:
+      value: 24.0
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 8.3
+        unit: mm
+        rel_tol: 0.006
+- id: T-2004-V1
+  title: Second course without radiography
+  kind: hand_calculation
+  source: t = 4.9·20·(10 − 2.4 − 0.3)·1.1/(0.70·145) + 1.5; H_13 = 2.4 + 0.3 + 11.5·101.5/(4.9·22).
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 10.0
+      unit: m
+    specific_gravity: 1.1
+    course_bottom:
+      value: 2.4
+      unit: m
+    corrosion_allowance:
+      value: 1.5
+      unit: mm
+    radiography: none
+    nominal_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      calculated_thickness:
+        value: 9.25310345
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 9.25310345
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_level:
+        value: 13.5279221
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.5310345
+        unit: percent
+        rel_tol: 1.0e-06
+      joint_efficiency:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_height:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-2004-X1
+  title: The formula in US units
+  kind: cross_check
+  source: t = 2.6·D·(H − 1)·G/(E·21,000) in inches with D and H in ft.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    liquid_level:
+      value: 9.144
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    results:
+      calculated_thickness:
+        value: 8.58335014
+        unit: mm
+        rel_tol: 0.006
+- id: T-2004-B1
+  title: 'Light product: water counts'
+  kind: boundary
+  source: G = 0.75 is raised to 1. The smallest thickness decides.
+  inputs:
+    diameter:
+      value: 9.0
+      unit: m
+    liquid_level:
+      value: 6.0
+      unit: m
+    specific_gravity: 0.75
+  expect:
+    warnings:
+    - water_counts
+    results:
+      required_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      calculated_thickness:
+        value: 2.03951318
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2004-R1
+  title: More than 13 mm
+  kind: reject
+  source: 30 m by 12 m needs 13.96 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: out_of_scope
+- id: T-2004-R2
+  title: Course above the liquid
+  kind: reject
+  source: z = 7 m, level 6 m.
+  inputs:
+    diameter:
+      value: 9.0
+      unit: m
+    liquid_level:
+      value: 6.0
+      unit: m
+    specific_gravity: 1.0
+    course_bottom:
+      value: 7.0
+      unit: m
+  expect_error: invalid_value

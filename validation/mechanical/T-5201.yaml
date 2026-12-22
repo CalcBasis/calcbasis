@@ -1,0 +1,170 @@
+calculation: mechanical/T-5201
+cases:
+- id: T-5201-P1
+  title: Example V.10, 0.6 lbf/in² of vacuum
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: P_r = 116.8 lbf/ft², W = 31 lbf/ft², W +
+    0.4·P_e = 65.6 lbf/ft², P_s = 86.4 lbf/ft².'
+  inputs:
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    wind_speed:
+      value: 193.12128
+      unit: km/hour
+  expect:
+    no_warnings: true
+    results:
+      roof_pressure:
+        value: 5.59241425
+        unit: kPa
+        rel_tol: 0.001
+      wind_pressure:
+        value: 1.48428803
+        unit: kPa
+        rel_tol: 0.04
+      combined_pressure:
+        value: 3.14094499
+        unit: kPa
+        rel_tol: 0.02
+      shell_pressure:
+        value: 4.13685438
+        unit: kPa
+        rel_tol: 0.001
+      vacuum_demand:
+        value: 12.4105631
+        unit: kPa
+        rel_tol: 0.001
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5201-V1
+  title: 0.5 kPa with snow and wind
+  kind: hand_calculation
+  source: P_r = 0.4 + 1.5 + 0.2; ψ = 1.2/0.95; W = 1.48·(160/190)².
+  inputs:
+    external_pressure:
+      value: 0.5
+      unit: kPa
+    dead_load:
+      value: 0.4
+      unit: kPa
+    snow_load:
+      value: 1.5
+      unit: kPa
+    wind_speed:
+      value: 160.0
+      unit: km/hour
+  expect:
+    no_warnings: true
+    results:
+      roof_pressure:
+        value: 2.1
+        unit: kPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.26315789
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_pressure:
+        value: 1.24952909
+        unit: kPa
+        rel_tol: 1.0e-06
+      wind_demand:
+        value: 1.57835253
+        unit: kPa
+        rel_tol: 1.0e-06
+      vacuum_demand:
+        value: 1.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5201-V2
+  title: '1 kPa: ψ = P_e/0.48'
+  kind: hand_calculation
+  source: ψ = 2.083.
+  inputs:
+    external_pressure:
+      value: 1.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 2.08333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_demand:
+        value: 3.91666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_pressure:
+        value: 1.4
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-5201-B1
+  title: '0.25 kPa: basic design'
+  kind: boundary
+  source: ψ = 1.
+  inputs:
+    external_pressure:
+      value: 0.25
+      unit: kPa
+  expect:
+    warnings:
+    - basic_design
+    results:
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_demand:
+        value: 1.58
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-5201-B2
+  title: '6.9 kPa: ψ stops at 2.5'
+  kind: boundary
+  source: The end of Appendix V.
+  inputs:
+    external_pressure:
+      value: 6.9
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_pressure:
+        value: 6.9
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5201-R1
+  title: 10 kPa
+  kind: reject
+  source: A pressure vessel.
+  inputs:
+    external_pressure:
+      value: 10.0
+      unit: kPa
+  expect_error: out_of_scope

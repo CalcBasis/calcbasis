@@ -1,0 +1,231 @@
+calculation: mechanical/T-2006
+cases:
+- id: T-2006-V1
+  title: 20 m tank with 10 kPa
+  kind: hand_calculation
+  source: ΔH = 10/(9.8·0.8) = 1.276 m; the product with 1 mm of corrosion decides.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 10.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+    nominal_thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      added_head:
+        value: 1.2755102
+        unit: m
+        rel_tol: 1.0e-06
+      design_thickness:
+        value: 7.358
+        unit: mm
+        rel_tol: 1.0e-06
+      test_thickness:
+        value: 7.29005848
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 7.358
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_test_stress:
+        value: 158.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.975
+        unit: percent
+        rel_tol: 1.0e-06
+      thickness_without:
+        value: 6.733
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2006-X1
+  title: Hoop stress by p·D/(2·t)
+  kind: cross_check
+  source: 'Pressure 0.3 m above the edge: 10 kPa + 0.8·9.80665·11.7 kPa on a ring of 10 m radius.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 10.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    results:
+      design_thickness:
+        value: 6.36189025
+        unit: mm
+        rel_tol: 0.001
+- id: T-2006-X2
+  title: Pressure in inches of water, the US rule
+  kind: cross_check
+  source: ΔH = P/(12·G) ft with P in inches of water.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    internal_pressure:
+      value: 4.981778
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    results:
+      added_head:
+        value: 0.564444444
+        unit: m
+        rel_tol: 0.002
+- id: T-2006-B1
+  title: 'Small tank: smallest plate decides'
+  kind: boundary
+  source: 5 m tank, 2 kPa, upper course.
+  inputs:
+    diameter:
+      value: 5.0
+      unit: m
+    liquid_level:
+      value: 6.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 2.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    course_bottom:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      required_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2006-B2
+  title: Too thin plate at 18 kPa
+  kind: boundary
+  source: The limit of Appendix F.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 18.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    nominal_thickness:
+      value: 7.0
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      test_thickness:
+        value: 7.75789474
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2006-R1
+  title: Above 18 kPa
+  kind: reject
+  source: API 620 covers this.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 20.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: T-2006-R2
+  title: Course above the liquid
+  kind: reject
+  source: z above the level.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.8
+    internal_pressure:
+      value: 5.0
+      unit: kPa
+    design_stress:
+      value: 160.0
+      unit: MPa
+    test_stress:
+      value: 171.0
+      unit: MPa
+    course_bottom:
+      value: 12.5
+      unit: m
+  expect_error: invalid_value
