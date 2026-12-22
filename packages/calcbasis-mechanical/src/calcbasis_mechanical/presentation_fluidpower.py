@@ -2672,9 +2672,9 @@ FLUID_POWER = {
         ),
         "formulas_latex": [
             r"p = \frac{R T}{v} + \frac{B_0 R T - A_0 - C_0 / T^2}{v^2} + \frac{b R T - a}{v^3} + \frac{a \alpha}{v^6} + \frac{c \left( 1 + \gamma / v^2 \right)}{v^3 T^2}\, e^{-\gamma / v^2}",
-            r"v_0 = v(p_0, T_0), \quad v_2 = v(p_2, T_2)",
+            r"v_0 = v(p_0, T_0), \quad v_2 = v(p_2, T_2), \quad w = e^{-\gamma / v^2}",
             r"\text{slow:} \ T_1 = T_2, \quad \text{fast:} \ s(v_1, T_1) = s(v_2, T_2)",
-            r"s = \frac{5 R \ln T}{2} + R \ln v - \frac{B_0 R + 2 C_0 / T^3}{v} - \frac{b R}{2 v^2} + \frac{c \left( 2 - 2 e - \gamma e / v^2 \right)}{\gamma\, T^3}, \quad e = e^{-\gamma / v^2}",
+            r"s = \frac{5 R \ln T}{2} + R \ln v - \frac{B_0 R + 2 C_0 / T^3}{v} - \frac{b R}{2 v^2} + \frac{c \left( 2 - 2 w - \gamma w / v^2 \right)}{\gamma\, T^3}",
             r"v_1 = v(p_1, T_1), \quad V_1 = V_0\, \frac{v_1}{v_0}, \quad V_2 = V_0\, \frac{v_2}{v_0}",
             r"\Delta V = V_1 - V_2, \quad C_g = \frac{\Delta V}{\Delta V_i}",
             r"\Delta V_i = V_0\, \frac{p_0}{p_2}\, \frac{T_2}{T_0} \left[ \left( \frac{p_2}{p_1} \right)^{1/n} - 1 \right]",

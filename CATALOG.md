@@ -186,7 +186,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-3401`](#mechanicalf-3401) | Cylinder on a swinging arm: force, lever arm and stroke | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-3403`](#mechanicalf-3403) | Scissor lift: hydraulic cylinder force at any height | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-4002`](#mechanicalf-4002) | Hydraulic valve pressure drop or flow from its rated point | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-4005`](#mechanicalf-4005) | Valve pressure drop curve from measured points, with viscosity correction | `open` | available | 1.0.0 | 5 |
+| [`mechanical/F-4005`](#mechanicalf-4005) | Valve characteristic curve from measured points, with viscosity correction | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-4006`](#mechanicalf-4006) | Spool valve opening area (full ring, slots or round holes) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/F-4007`](#mechanicalf-4007) | Metering notches of a spool: opening area of V, U and disc notches | `open` | available | 1.0.0 | 7 |
 | [`mechanical/F-4008`](#mechanicalf-4008) | Poppet valve flow area and flow: cone, ball or flat disc | `open` | available | 1.0.0 | 8 |
@@ -11713,7 +11713,7 @@ Related: `mechanical/F-1401`, `mechanical/F-3004`, `mechanical/F-7103`
 
 ## mechanical/F-4005
 
-**Valve pressure drop curve from measured points, with viscosity correction**
+**Valve characteristic curve from measured points, with viscosity correction**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -13942,9 +13942,9 @@ When to use: Use this above about 200 bar, where the ideal gas law promises more
 **Formulas**
 
 - `p = R·T/v + (B_0·R·T − A_0 − C_0/T²)/v² + (b·R·T − a)/v³ + a·α/v⁶ + c·(1 + γ/v²)·exp(−γ/v²)/(v³·T²)`
-- `v_0 = v(p_0, T_0), v_2 = v(p_2, T_2)`
+- `v_0 = v(p_0, T_0), v_2 = v(p_2, T_2), w = exp(−γ/v²)`
 - `slow: T_1 = T_2; fast: s(v_1, T_1) = s(v_2, T_2)`
-- `s = 2.5·R·ln T + R·ln v − (B_0·R + 2·C_0/T³)/v − b·R/(2·v²) + (c/T³)·(2 − 2·e − γ·e/v²)/γ, e = exp(−γ/v²)`
+- `s = 2.5·R·ln T + R·ln v − (B_0·R + 2·C_0/T³)/v − b·R/(2·v²) + (c/T³)·(2 − 2·w − γ·w/v²)/γ`
 - `v_1 = v(p_1, T_1), V_1 = V_0·v_1/v_0, V_2 = V_0·v_2/v_0`
 - `ΔV = V_1 − V_2, C_g = ΔV/ΔV_i`
 - `ΔV_i = V_0·(p_0/p_2)·(T_2/T_0)·[(p_2/p_1)^(1/n) − 1], n = 1 slow, 1.4 fast`

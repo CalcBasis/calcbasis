@@ -63,7 +63,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Valve pressure drop curve from measured points, with viscosity correction",
+        name="Valve characteristic curve from measured points, with viscosity correction",
         version="1.0.0",
         summary=(
             "Fits the pressure drop of a valve, filter or cooler with one term that grows with the flow and one "
@@ -72,10 +72,10 @@ register(
         ),
         keywords=(
             "valve pressure drop curve fit",
-            "pressure drop at another viscosity",
+            "valve curve at another viscosity",
             "viscosity correction valve pressure drop",
             "catalog curve interpolation",
-            "linear and quadratic pressure drop",
+            "linear and quadratic flow terms",
             "阀压降曲线 拟合",
             "粘度修正 压降",
             "样本曲线 压降",

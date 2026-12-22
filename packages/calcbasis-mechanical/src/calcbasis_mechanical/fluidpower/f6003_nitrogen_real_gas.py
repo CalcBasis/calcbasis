@@ -164,9 +164,9 @@ register(
         ),
         formulas=(
             "p = R·T/v + (B_0·R·T − A_0 − C_0/T²)/v² + (b·R·T − a)/v³ + a·α/v⁶ + c·(1 + γ/v²)·exp(−γ/v²)/(v³·T²)",
-            "v_0 = v(p_0, T_0), v_2 = v(p_2, T_2)",
+            "v_0 = v(p_0, T_0), v_2 = v(p_2, T_2), w = exp(−γ/v²)",
             "slow: T_1 = T_2; fast: s(v_1, T_1) = s(v_2, T_2)",
-            "s = 2.5·R·ln T + R·ln v − (B_0·R + 2·C_0/T³)/v − b·R/(2·v²) + (c/T³)·(2 − 2·e − γ·e/v²)/γ, e = exp(−γ/v²)",
+            "s = 2.5·R·ln T + R·ln v − (B_0·R + 2·C_0/T³)/v − b·R/(2·v²) + (c/T³)·(2 − 2·w − γ·w/v²)/γ",
             "v_1 = v(p_1, T_1), V_1 = V_0·v_1/v_0, V_2 = V_0·v_2/v_0",
             "ΔV = V_1 − V_2, C_g = ΔV/ΔV_i",
             "ΔV_i = V_0·(p_0/p_2)·(T_2/T_0)·[(p_2/p_1)^(1/n) − 1], n = 1 slow, 1.4 fast",
