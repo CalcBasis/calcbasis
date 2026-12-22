@@ -1,0 +1,178 @@
+calculation: mechanical/L-5007
+cases:
+- id: L-5007-V1
+  title: Two equal spans of 6 m
+  kind: hand_calculation
+  source: >-
+    Support: w L²/8 with both spans full. Span: full on one, half on the other gives M = -(w + w/2) L²/16 and M_max
+    = R²/(2 w)
+  inputs:
+    snow_load: &id001
+      value: 1.0
+      unit: kN/m^2
+    tributary_width: &id002
+      value: 2.0
+      unit: m
+    spans:
+    - length:
+        value: 6.0
+        unit: m
+    - length:
+        value: 6.0
+        unit: m
+  expect:
+    warnings:
+    - governing_cases
+    results:
+      span_moment:
+        value: 5.94140625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_reaction:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      support_moment_balanced:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment_balanced:
+        value: 5.0625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      line_load:
+        value: 2.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5007-V2
+  title: Three equal spans of 5 m
+  kind: hand_calculation
+  source: 4 M1 + M2 = -(w1 + w2) L²/4 and M1 + 4 M2 = -(w2 + w3) L²/4, solved for each case
+  inputs:
+    snow_load: *id001
+    tributary_width: *id002
+    spans:
+    - length:
+        value: 5.0
+        unit: m
+    - length:
+        value: 5.0
+        unit: m
+    - length:
+        value: 5.0
+        unit: m
+  expect:
+    warnings:
+    - governing_cases
+    results:
+      support_moment:
+        value: 5.41666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 4.34027778
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-5007-V3
+  title: Single span with one cantilever
+  kind: hand_calculation
+  source: >-
+    Half load on the cantilever: M_a = -1 x 2²/2 = -2; M_max = (w L/2 - 2/L)²/(2 w). Full load: M_a = -4; reaction
+    2 x 2 + 2 x 8/2 + 4/8
+  inputs:
+    snow_load: *id001
+    tributary_width: *id002
+    spans:
+    - length:
+        value: 8.0
+        unit: m
+    left_cantilever:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - governing_cases
+    results:
+      span_moment:
+        value: 15.015625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 4.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_reaction:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment_balanced:
+        value: 14.0625
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-5007-V4
+  title: Span with a cantilever at each end
+  kind: hand_calculation
+  source: The three spans count two cantilevers; one of them carries half snow in the governing case
+  inputs:
+    snow_load: *id001
+    tributary_width: *id002
+    spans:
+    - length:
+        value: 6.0
+        unit: m
+    left_cantilever:
+      value: 2.0
+      unit: m
+    right_cantilever:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - governing_cases
+    results:
+      span_moment:
+        value: 6.02777778
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 4.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-5007-V5
+  title: Very short second span
+  kind: boundary
+  source: With a second span of 1 mm the first support moment follows M = -(w1 L1³ + w2 L2³)/(8 (L1 + L2))
+  inputs:
+    snow_load: *id001
+    tributary_width: *id002
+    spans:
+    - length:
+        value: 6.0
+        unit: m
+    - length:
+        value: 0.001
+        unit: m
+  expect:
+    warnings:
+    - governing_cases
+    results:
+      support_moment:
+        value: 8.99850025
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-5007-V6
+  title: Single span without cantilever
+  kind: reject
+  source: Partial load cases need at least two spans
+  inputs:
+    snow_load: *id001
+    tributary_width: *id002
+    spans:
+    - length:
+        value: 6.0
+        unit: m
+  expect_error: out_of_scope

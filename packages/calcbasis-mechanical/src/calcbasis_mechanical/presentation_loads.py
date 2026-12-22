@@ -25,6 +25,12 @@ LOAD_GROUPS = {
         "terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding, "
         "galloping, divergence and acceleration, with the recommended values of the code as defaults.",
     },
+    "snow-asce": {
+        "name": "Snow loads to ASCE 7-02",
+        "name_zh": "雪荷载（美标 ASCE 7-02）",
+        "description": "Flat and sloped roof snow, partial and unbalanced loads, drifts and sliding snow of the "
+        "2002 edition of ASCE 7. Check the edition that your building code adopts.",
+    },
     "snow-eurocode": {
         "name": "Snow loads to EN 1991-1-3",
         "name_zh": "雪荷载（欧标 EN 1991-1-3）",
@@ -70,6 +76,57 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "p_f,r": r"p_{f,r}",
+    "p_f,1": r"p_{f,1}",
+    "p_min": r"p_{min}",
+    "Δp_r": r"\Delta p_r",
+    "p_g": r"p_g",
+    "p_f": r"p_f",
+    "θ_1": r"\theta_1",
+    "p_ice": r"p_{ice}",
+    "M_span": r"M_{span}",
+    "M_sup": r"M_{sup}",
+    "M_span,b": r"M_{span,b}",
+    "M_sup,b": r"M_{sup,b}",
+    "R_max": r"R_{max}",
+    "w_s": r"w_s",
+    "a_l": r"a_l",
+    "a_r": r"a_r",
+    "p_lee": r"p_{lee}",
+    "p_wind": r"p_{wind}",
+    "θ_min": r"\theta_{min}",
+    "θ_e": r"\theta_e",
+    "θ_c": r"\theta_c",
+    "p_30": r"p_{30}",
+    "p_s,e": r"p_{s,e}",
+    "h_d,lee": r"h_{d,lee}",
+    "h_d,wind": r"h_{d,wind}",
+    "p_d,e": r"p_{d,e}",
+    "p_max": r"p_{max}",
+    "l_u": r"l_u",
+    "l_l": r"l_l",
+    "l_p": r"l_p",
+    "b_p": r"b_p",
+    "p_sl": r"p_{sl}",
+    "P_sl": r"P_{sl}",
+    "p_tot": r"p_{tot}",
+    "b_s": r"b_s",
+    "b_l": r"b_l",
+    "L_o": r"L_o",
+    "A_T": r"A_T",
+    "L/L_o": r"L/L_o",
+    "P_L": r"P_L",
+    "K_LL A_T": r"K_{LL} A_T",
+    "K_LL": r"K_{LL}",
+    "P_Lr": r"P_{Lr}",
+    "L_r": r"L_r",
+    "R_1": r"R_1",
+    "R_2": r"R_2",
+    "r_1": r"r_1",
+    "R_s": r"R_s",
+    "d_s": r"d_s",
+    "d_h": r"d_h",
+    "case": r"\text{case}",
     "b_tx": r"b_{tx}",
     "b_ty": r"b_{ty}",
     "b_cx": r"b_{cx}",
@@ -578,6 +635,21 @@ LOADS = {
             r"\text{secondary beam: } q_e = \max\left(\dfrac{8 M_{max}}{s_b l^2},\ \dfrac{2 V_{max}}{s_b l}\right)",
         ],
     },
+    "mechanical/L-1205": {
+        "group": "load-basis",
+        "slug": "l-1205-asce-live-load-reduction",
+        "featured_case": "L-1205-V1",
+        "guidance": (
+            "Use this for the floor live load of a beam, column or slab with a large tributary area. Give the unreduced load of the occupancy."
+        ),
+        "formulas_latex": [
+            r"L = L_o \left(0.25 + \dfrac{15}{\sqrt{K_{LL} A_T}}\right), \quad K_{LL} A_T \ge 400\ \text{ft}^2",
+            r"L \ge 0.50 L_o\ \text{(one floor)}, \quad L \ge 0.40 L_o\ \text{(two or more)}",
+            r"L_o > 100\ \text{lb/ft}^2 \text{ or garage: } L = 0.8 L_o\ \text{for two or more floors, else } L_o",
+            r"\text{one-way slab: } A_T \le 1.5\, l^2",
+            r"P_L = L A_T",
+        ],
+    },
     "mechanical/L-1206": {
         "group": "load-basis",
         "slug": "l-1206-en-imposed-load-reduction",
@@ -588,6 +660,21 @@ LOADS = {
         "formulas_latex": [
             r"\alpha_A = \tfrac{5}{7}\psi_0 + A_0/A \le 1.0, \quad A_0 = 10\ \text{m}^2,\ \ge 0.6\ \text{for C, D}",
             r"\alpha_n = \dfrac{2 + (n-2)\psi_0}{n}, \quad n > 2",
+        ],
+    },
+    "mechanical/L-1208": {
+        "group": "load-basis",
+        "slug": "l-1208-asce-roof-live-load",
+        "featured_case": "L-1208-V1",
+        "guidance": (
+            "Use this for the maintenance live load of a roof member. Snow, rain and wind are separate loads."
+        ),
+        "formulas_latex": [
+            r"L_r = 20 R_1 R_2\ \text{lb/ft}^2, \quad 12 \le L_r \le 20",
+            r"R_1 = 1.2 - 0.001 A_t, \quad 0.6 \le R_1 \le 1.0",
+            r"R_2 = 1.2 - 0.05 F, \quad 0.6 \le R_2 \le 1.0",
+            r"F = 12 \tan\theta; \quad \text{arch or dome: } F = \dfrac{32 f}{l}",
+            r"\text{promenade: } 60\ \text{lb/ft}^2; \quad \text{roof garden or assembly: } 100\ \text{lb/ft}^2",
         ],
     },
     "mechanical/L-1210": {
@@ -689,6 +776,18 @@ LOADS = {
             r"p_{hf} = p_{ho} Y, \quad p_{wf} = \mu p_{hf}, \quad p_{vf} = \gamma z_V, \quad n_{z,f} = \mu p_{ho} (z - z_V)",
             r"p_{he} = C_h p_{hf}, \quad p_{we} = C_w p_{wf}, \quad n_{z,e} = C_w n_{z,f}",
             r"\text{class 2, 3: } C_h = 1 + 0.15 C_S, \quad C_w = 1 + 0.10 C_S, \quad C_S = \dfrac{h_c}{d_c} - 1, \quad 0 \le C_S \le 1",
+        ],
+    },
+    "mechanical/L-1305": {
+        "group": "load-basis",
+        "slug": "l-1305-asce-rain-load",
+        "featured_case": "L-1305-V1",
+        "guidance": ("Use this for a roof with parapets, where water can collect when the primary drains are blocked."),
+        "formulas_latex": [
+            r"R = 5.2 (d_s + d_h)\ \text{lb/ft}^2\ \text{(in.)}",
+            r"R_s = 5.2\, d_s",
+            r"d = d_s + d_h",
+            r"Q = A i",
         ],
     },
     "mechanical/L-1309": {
@@ -1402,6 +1501,101 @@ LOADS = {
             r"S_{q,h} = 0.5 + \sqrt{(S_s(B) - 0.5)^2 + \dfrac{0.25}{B^{0.5} H N_x^2 \xi_x}}, \quad S_{q,z} = S_{q,h} - 1.2\left[S_{q,h} - \left(\dfrac{10}{H}\right)^{0.14}\right]\left(1 - \dfrac{Z}{H}\right)",
             r"W_z = Q_z C_f S_{q,z} B, \quad V_b = \int_0^H W_z\,dZ, \quad M_b = \int_0^H W_z Z\,dZ",
             r"\Delta T_z = e W_z, \quad e = 0.05 B\ (B/D \le 1)\ \text{to}\ 0.20 B\ (B/D = 6)",
+        ],
+    },
+    "mechanical/L-5002": {
+        "group": "snow-asce",
+        "slug": "l-5002-asce-flat-roof-snow",
+        "featured_case": "L-5002-V1",
+        "guidance": (
+            "Use this first for snow on a roof to ASCE 7-02. The other snow calculations start from its result."
+        ),
+        "formulas_latex": [
+            r"p_{f,1} = 0.7 C_e C_t I p_g",
+            r"p_{min} = I \min(p_g,\ 20\ \text{lb/ft}^2)",
+            r"\text{monoslope } \theta < 15^\circ; \quad \text{hip, gable } \theta \le \dfrac{70}{W} + 0.5; \quad \text{curved} < 10^\circ",
+            r"p_f = \max(p_{f,1},\ p_{min})\ \text{for low slopes, else } p_{f,1}",
+            r"\Delta p_r = 5\ \text{lb/ft}^2 - (p_f - p_{f,1}) \ge 0",
+        ],
+    },
+    "mechanical/L-5005": {
+        "group": "snow-asce",
+        "slug": "l-5005-asce-sloped-roof-snow",
+        "featured_case": "L-5005-V1",
+        "guidance": ("Use this after the flat roof snow load, for the balanced load on a sloped or curved roof."),
+        "formulas_latex": [
+            r"C_s = 1 - \dfrac{\theta - \theta_1}{70^\circ - \theta_1}, \quad 0 \le C_s \le 1",
+            r"C_t \le 1.0\text{: } \theta_1 = 5^\circ, 30^\circ; \quad C_t = 1.1\text{: } 10^\circ, 37.5^\circ; \quad C_t = 1.2\text{: } 15^\circ, 45^\circ",
+            r"p_s = C_s p_f",
+            r"p_{ice} = 2 p_f",
+        ],
+    },
+    "mechanical/L-5007": {
+        "group": "snow-asce",
+        "slug": "l-5007-asce-partial-snow",
+        "featured_case": "L-5007-V1",
+        "guidance": (
+            "Use this for continuous purlins and roof beams, and for beams with cantilevers, after the balanced snow load is known."
+        ),
+        "formulas_latex": [
+            r"w_s = p_s b",
+            r"\text{case 1: } w_s \text{ on one exterior span}, \ \tfrac{1}{2} w_s \text{ on all others}",
+            r"\text{case 2: } \tfrac{1}{2} w_s \text{ on one exterior span}, \ w_s \text{ on all others}",
+            r"\text{case 3: } w_s \text{ on two adjacent spans}, \ \tfrac{1}{2} w_s \text{ on all others}",
+            r"M_{i-1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = -\dfrac{w_i L_i^3 + w_{i+1} L_{i+1}^3}{4}",
+        ],
+    },
+    "mechanical/L-5008": {
+        "group": "snow-asce",
+        "slug": "l-5008-asce-unbalanced-gable-snow",
+        "featured_case": "L-5008-V1",
+        "guidance": ("Use this for the frame and roof members of a gable or hip roof, beside the balanced snow load."),
+        "formulas_latex": [
+            r"\theta_{min} = \dfrac{70}{W} + 0.5",
+            r"W \le 20\ \text{ft: } p_{lee} = \dfrac{1.5 p_s}{C_e}, \quad p_{wind} = 0",
+            r"W > 20\ \text{ft: } p_{lee} = 1.2 \left(1 + \dfrac{\beta}{2}\right) \dfrac{p_s}{C_e}, \quad p_{wind} = 0.3 p_s",
+            r"\beta = 1.5 - 0.025 p_g, \quad 0.5 \le \beta \le 1.0",
+        ],
+    },
+    "mechanical/L-5009": {
+        "group": "snow-asce",
+        "slug": "l-5009-asce-curved-roof-snow",
+        "featured_case": "L-5009-V1",
+        "guidance": ("Use this for arch, vault, dome and sawtooth roofs, beside the balanced snow load."),
+        "formulas_latex": [
+            r"\text{curved: } p_c = 0.5 p_f; \quad \text{windward side: } 0",
+            r"\theta_e < 30^\circ\text{: } p_e = \dfrac{2 p_f C_s(\theta_e)}{C_e}",
+            r"\theta_e \ge 30^\circ\text{: } p_{30} = \dfrac{2 p_f C_s(30^\circ)}{C_e}, \quad p_e = \dfrac{2 p_f C_s(\theta_e)}{C_e}",
+            r"\text{sawtooth: } p_c = 0.5 p_f, \quad p_v = \dfrac{2 p_f}{C_e} \le p_c + \gamma h_r",
+            r"\gamma = 0.13 p_g + 14 \le 30",
+        ],
+    },
+    "mechanical/L-5010": {
+        "group": "snow-asce",
+        "slug": "l-5010-asce-snow-drift",
+        "featured_case": "L-5010-V1",
+        "guidance": (
+            "Use this wherever a roof is next to something higher: a roof step, a taller building, a parapet or rooftop equipment."
+        ),
+        "formulas_latex": [
+            r"\gamma = 0.13 p_g + 14 \le 30, \quad h_b = \dfrac{p_b}{\gamma}, \quad h_c = h - h_b",
+            r"h_d(l) = 0.43 \sqrt[3]{l}\, \sqrt[4]{p_g + 10} - 1.5",
+            r"\text{step: } h_d = \max(h_d(l_u),\ 0.75 h_d(l_l)); \quad \text{parapet, projection: } h_d = 0.75 h_d(l_p)",
+            r"h_d \le h_c\text{: } w = 4 h_d; \quad h_d > h_c\text{: } w = \dfrac{4 h_d^2}{h_c} \le 8 h_c",
+            r"p_d = \gamma h_d; \quad \text{adjacent structure: } \times \dfrac{20 - s}{20}",
+        ],
+    },
+    "mechanical/L-5013": {
+        "group": "snow-asce",
+        "slug": "l-5013-asce-sliding-snow",
+        "featured_case": "L-5013-V1",
+        "guidance": ("Use this for a lower roof or canopy under the eave of a sloped roof."),
+        "formulas_latex": [
+            r"\text{slippery: } \theta > \tfrac{1}{4}\ \text{on } 12; \quad \text{other: } \theta > 2\ \text{on } 12",
+            r"P_0 = 0.4 p_f W",
+            r"p_{sl} = \dfrac{P_0}{15\ \text{ft}}",
+            r"P_{sl} = P_0 \dfrac{b_l}{15\ \text{ft}}\ \text{for } b_l < 15\ \text{ft}",
+            r"p_{tot} = p_b + p_{sl}",
         ],
     },
     "mechanical/L-5101": {

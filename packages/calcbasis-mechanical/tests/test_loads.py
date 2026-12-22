@@ -771,3 +771,59 @@ def test_heat_release_curve_burns_the_whole_fire_load(load):
     burnt = [rate((i + 0.5) * step) * step for i in range(n)]
     assert sum(burnt) == pytest.approx(r["fire_energy"], rel=1e-3)
     assert sum(burnt[: round(t2 / step)]) == pytest.approx(0.7 * r["fire_energy"], rel=1e-3)
+
+
+def test_partial_snow_beam_solver_agrees_with_the_pattern_loading_solver():
+    from calcbasis_mechanical.loads.l1218_pattern_live_load import support_moments
+    from calcbasis_mechanical.loads.l5007_asce7_02_partial_snow import beam_moments, cases
+
+    spans = [4.0, 7.5, 5.0, 6.0]
+    for _, loads in cases(4):
+        assert beam_moments(spans, loads, 0.0, 0.0) == pytest.approx(support_moments(spans, loads))
+    assert len(cases(4)) == 1 + 4 + 3
+
+
+def test_partial_snow_cantilever_equals_a_beam_with_that_end_moment():
+    from calcbasis_mechanical.loads.l5007_asce7_02_partial_snow import beam_moments
+
+    # Fixed-end moments of a symmetric beam: three equal spans under w with end moments -w L²/12 keep -w L²/12.
+    w, span = 3.0, 6.0
+    end = -w * span**2 / 12.0
+    assert beam_moments([span] * 3, [w] * 3, end, end) == pytest.approx([end] * 4)
+
+
+def test_snow_slope_factor_falls_from_one_to_zero_at_70_degrees():
+    from calcbasis_mechanical.loads._asce7_02 import slope_factor
+
+    for start in (5.0, 10.0, 15.0, 30.0, 37.5, 45.0):
+        assert slope_factor(start, start) == 1.0
+        assert slope_factor((start + 70.0) / 2.0, start) == pytest.approx(0.5)
+        assert slope_factor(70.0, start) == 0.0
+
+
+@pytest.mark.parametrize("step", ["1.2 m", "1.6 m", "2.5 m"])
+def test_limited_snow_drift_keeps_the_cross_section_until_the_width_limit(step):
+    r = _run(
+        "L-5010",
+        location="roof_step",
+        ground_snow_load="2 kN/m^2",
+        balanced_load="1.4 kN/m^2",
+        step_height=step,
+        upper_length="60 m",
+        lower_length="60 m",
+    )
+    free = 2.0 * r["leeward_height"] ** 2
+    area = r["drift_height"] * r["drift_width"] / 2.0
+    if r["drift_width"] < 8.0 * r["clear_height"] * (1 - 1e-9):
+        assert area == pytest.approx(free)
+    else:
+        assert area < free
+    assert r["drift_height"] <= r["clear_height"] * (1 + 1e-12)
+
+
+def test_live_load_reduction_starts_without_a_jump():
+    common = {"live_load": "2.4 kN/m^2", "element": "interior_beam"}
+    below = _run("L-1205", tributary_area="18.57 m^2", **common)["reduction_factor"]
+    above = _run("L-1205", tributary_area="18.59 m^2", **common)["reduction_factor"]
+    assert below == 1.0
+    assert above == pytest.approx(1.0, abs=1e-3)
