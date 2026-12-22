@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'linear-carriages' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -644,6 +644,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { major: 'd', P: 'P' },
     caption: 'The limits of size are measured from this basic profile. The fundamental deviation moves the tolerance zone away from it and the tolerance grade sets its width.',
   },
+  'mechanical/M-3113': {
+    figure: 'load-zone', title: 'Load on the balls of a bearing',
+    labels: { F: 'F_r', Q: 'Q_max', Q2: 'Q_2', psi: 'ψ_L' },
+    caption: 'Only the balls inside the load zone carry load. With clearance the zone is narrower than half of the ring.',
+  },
   'mechanical/M-3301': {
     figure: 'journal-bearing', title: 'Shaft in a plain bearing',
     labels: { D: 'D', h: 'h_min', phi: 'φ', F: 'F', n: 'n' },
@@ -688,6 +693,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pressed-bush', title: 'Bush pressed into a housing',
     labels: { d: 'd', D: 'D', Dh: 'D_h', p: 'p' },
     caption: 'The dashed circle shows the smaller bore after pressing in, drawn much too small.',
+  },
+  'mechanical/M-3503': {
+    figure: 'linear-carriages', title: 'Table on four carriages',
+    labels: { F: 'F_zj', V: 'V', H: 'H', xi: 'x_i', yi: 'y_i' },
+    caption: 'A force outside the middle loads the carriages unevenly. The red dot marks its place seen from above.',
   },
   'mechanical/M-4002': {
     figure: 'involute-string', title: 'String that unwinds from the base circle',
@@ -1859,6 +1869,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { X: 'X_0' },
     caption: 'The gap X_0 is what the other dimensions leave over. It is unlikely that all parts are at their worst limit in the same assembly, so the tolerances are added as squares and most gaps fall in a narrower band.',
   },
+  'mechanical/M-1013': {
+    figure: 'bell-limits', title: 'Scatter of a size between its limits',
+    labels: { L: 'L', U: 'U', m: 'm', s: 'σ', low: 'ppm_L', high: 'ppm_U' },
+    caption: 'The curve shows how often each size turns up. The parts in the tails beyond the limits are out of tolerance.',
+  },
   'mechanical/M-1014': {
     figure: 'fit-zones', title: 'Clearances at the operating temperature',
     labels: { D: 'D', Smax: 'S_max,t', Smin: 'S_min,t' },
@@ -1868,6 +1883,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'stress-element', title: 'Stresses on a small element',
     labels: { sx: 'σ_x', sy: 'σ_y', txy: 'τ_xy', s1: 'σ_1', s3: 'σ_3' },
     caption: 'Turned to the right angle, the element carries normal stresses only: the principal stresses. The theories combine them in different ways into one equivalent stress.',
+  },
+  'mechanical/M-1115': {
+    figure: 'bell-overlap', title: 'Scatter of stress and strength',
+    labels: { T: 'σ_m', S: 'S', sT: 's_σ', sS: 's_S', P: 'P_f' },
+    caption: 'A part fails when its strength is below its stress. This can happen only where the two curves overlap.',
+  },
+  'mechanical/M-1213': {
+    figure: 'curved-beam', title: 'Hook and the stress in its section',
+    labels: { F: 'F', ri: 'r_i', h: 'h', si: 'σ_i', so: 'σ_o' },
+    caption: 'In a curved bar the stress does not follow a straight line. It is highest at the inside of the bend.',
   },
   'mechanical/M-1302': {
     figure: 'haigh-diagram', title: 'Amplitude and mean stress, Goodman line',
@@ -1884,10 +1909,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { stress: 'σ_a', n: 'N', limit: 'σ_2' },
     caption: 'On logarithmic axes the strength falls along a straight line down to point 2 and stays there if the line is taken as horizontal. The amplitude is read across to the line and down to the cycles.',
   },
+  'mechanical/M-1305': {
+    figure: 'strain-life', title: 'Strain and life',
+    labels: { ea: 'ε_a', N: 'N', ee: 'ε_e', ep: 'ε_p', Nt: 'N_t' },
+    caption: 'The full curve is the sum of the steep plastic line and the flat elastic line. Left of their crossing the plastic part decides, right of it the elastic part.',
+  },
   'mechanical/M-1306': {
     figure: 'sn-curve', title: 'Straight S-N line of a machine part',
     labels: { stress: 'σ_eq', limit: 'σ_f' },
     caption: 'Stress amplitude against cycles on logarithmic axes. Below the limit σ_f the line goes on or stops, depending on the choice made. The amplitude σ_eq, held constant, would do the same damage as the whole spectrum.',
+  },
+  'mechanical/M-1319': {
+    figure: 'drop-mass', title: 'Mass that falls onto a beam',
+    labels: { m: 'm', h: 'h', dd: 'δ_d', d0: 'δ_0', mp: 'm_p' },
+    caption: 'The blue line is the beam under the resting weight, the red one its largest deflection after the fall. Both are drawn much too large.',
   },
   'mechanical/M-1401': {
     figure: 'hertz-contact', title: 'Ball on a round body',
@@ -1924,10 +1959,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { h: 'h_min', rq1: 'Rq_1', rq2: 'Rq_2' },
     caption: 'The film has to be thicker than the peaks of both surfaces together. At three times the combined roughness they hardly ever touch.',
   },
+  'mechanical/M-1501': {
+    figure: 'keyway-section', title: 'Hollow shaft with a keyway',
+    labels: { d: 'd', di: 'd_i', b: 'b', t: 't', ys: 'y_s' },
+    caption: 'The depth t counts from the full circle. The centroid moves away from the keyway by y_s, drawn too large.',
+  },
+  'mechanical/M-1502': {
+    figure: 'bar-torsion', title: 'Twisted flat bar and the stress on its edges',
+    labels: { T: 'T', a: 'a', b: 'b', tau: 'τ', t2: 'τ_2' },
+    caption: 'The shear stress is zero in the corners and largest in the middle of the long sides.',
+  },
+  'mechanical/M-1503': {
+    figure: 'column-buckling', title: 'Rod under compression',
+    labels: { L: 'L', N: 'F', Le: 'L_e' },
+    caption: 'The dashed line is the shape of the rod when it buckles. With pinned ends the effective length is the whole length.',
+  },
   'mechanical/M-2001': {
     figure: 'shaft-loads', title: 'Torque and speed of a shaft',
     labels: { T: 'T', n: 'n' },
     caption: 'The power passed on by a shaft is its torque T times its angular velocity. At the same power, a shaft that turns more slowly carries more torque.',
+  },
+  'mechanical/M-2003': {
+    figure: 'shaft-beam', title: 'Shaft on two bearings',
+    labels: { F: 'F_yi', RA: 'R_A', RB: 'R_B', xi: 'x_i' },
+    caption: 'The picture shows one plane; the forces in the other plane act at right angles to the page. All positions count from the same point.',
   },
   'mechanical/M-2005': {
     figure: 'shaft-loads', title: 'Shaft in torsion',
@@ -1943,6 +1998,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'shaft-loads', title: 'Rotating shaft in bending and torsion',
     labels: { T: 'T_m', M: 'M_a', d: 'd', di: 'd_i' },
     caption: 'The bending moment M_a stays fixed in space while the shaft turns, so each point of the surface goes from tension to compression once per revolution. The torque T_m is steady.',
+  },
+  'mechanical/M-2009': {
+    figure: 'haigh-diagram', title: 'Stress in the shaft and its limits',
+    labels: { sa: 'σ_a', sm: 'σ_m', limit: 'σ_f', rm: 'R_m', re: 'R_e' },
+    caption: 'The full line is the Goodman line. The Soderberg line ends at the yield strength instead, and the Gerber curve bulges above the Goodman line.',
   },
   'mechanical/M-2101': {
     figure: 'shaft-beam', title: 'Stepped shaft on two bearings',
@@ -2008,6 +2068,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'press-fit', title: 'Joining with a hot hub',
     labels: { d: 'd', th: 't_h', ts: 't_s' },
     caption: 'The hub at the temperature t_h has a wider bore than the shaft at t_s, so it slides on. When both have the same temperature again, the hub sits tight.',
+  },
+  'mechanical/M-2503': {
+    figure: 'cross-pin', title: 'Pin through hub and shaft',
+    labels: { T: 'T', d: 'd', D: 'D', dp: 'd_p', p1: 'p_1', p2: 'p_2' },
+    caption: 'The pin is cut at the two dashed lines. The red areas show the pressure on it: growing outwards in the shaft, even in the hub.',
   },
   'mechanical/M-3005': {
     figure: 'rolling-bearing', title: 'Rolling bearing under radial load',

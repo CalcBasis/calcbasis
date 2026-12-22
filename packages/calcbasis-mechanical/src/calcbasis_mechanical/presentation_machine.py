@@ -23,6 +23,11 @@ MACHINE_GROUPS = {
         "description": "Rating life of ball and roller bearings to ISO 281, dynamic and static equivalent load, "
         "reliability, the life of several bearings together and the load rating a bearing needs.",
     },
+    "linear-motion": {
+        "name": "Linear guides",
+        "name_zh": "直线导轨",
+        "description": "Loads, static safety and life of the carriages of linear guides.",
+    },
     "plain-bearings": {
         "name": "Plain bearings",
         "name_zh": "滑动轴承",
@@ -176,6 +181,15 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ε_F": r"\varepsilon_F",
+    "ε_a": r"\varepsilon_a",
+    "ε_e": r"\varepsilon_e",
+    "ε_f": r"\varepsilon_f",
+    "ε_p": r"\varepsilon_p",
+    "ε_t": r"\varepsilon_t",
+    "λ": r"\lambda",
+    "λ_1": r"\lambda_1",
+    "ψ_L": r"\psi_L",
     "ζ": r"\zeta",
     "η_w": r"\eta_w",
     "ξ": r"\xi",
@@ -403,6 +417,24 @@ MACHINE = {
             r"T_{wc} = \sum |c_i|\, T_i",
         ],
     },
+    "mechanical/M-1013": {
+        "group": "fits-tolerances",
+        "slug": "m-1013-process-capability",
+        "featured_case": "M-1013-V1",
+        "guidance": (
+            "Use this to judge whether a machine can hold a tolerance. C_p shows what the process could reach "
+            "with a centred mean, and C_pk what it reaches now. If C_p is good and C_pk is not, move the "
+            "mean; if both are poor, the scatter has to go down. Values of 1.33 or 1.67 are common demands."
+        ),
+        "formulas_latex": [
+            r"C_p = \frac{U - L}{6 \sigma}",
+            r"C_U = \frac{U - m}{3 \sigma}, \quad C_L = \frac{m - L}{3 \sigma}, \quad C_{pk} = \min(C_U, C_L)",
+            r"ppm_U = 10^6 \, \Phi(-3 C_U), \quad ppm_L = 10^6 \, \Phi(-3 C_L)",
+            r"ppm = ppm_U + ppm_L, \quad Y = 1 - \frac{ppm}{10^6}",
+            r"ppm_0 = 2 \cdot 10^6 \, \Phi(-3 C_p)",
+            r"\sigma_{req} = \sigma \frac{C_{pk}}{C_{req}}, \quad e = m - \frac{U + L}{2}",
+        ],
+    },
     "mechanical/M-1014": {
         "group": "fits-tolerances",
         "slug": "m-1014-fit-at-temperature",
@@ -439,6 +471,42 @@ MACHINE = {
             r"\sigma_{e4} = \sqrt{\tfrac{1}{2} \left[ (\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2 \right]}",
             r"\sigma_{eM} = \max(\sigma_1, 0) - \frac{R_m}{R_c} \min(\sigma_3, 0)",
             r"S_4 = \frac{R_e}{\sigma_{e4}}, \quad S_3 = \frac{R_e}{\sigma_{e3}}, \quad S_M = \frac{R_m}{\sigma_{eM}}, \quad S_1 = \frac{R_m}{\sigma_1}",
+        ],
+    },
+    "mechanical/M-1115": {
+        "group": "machine-fatigue",
+        "slug": "m-1115-stress-strength-reliability",
+        "featured_case": "M-1115-V1",
+        "guidance": (
+            "Use this when a safety factor alone does not say enough: two designs with the same factor can "
+            "have very different failure rates if their scatter differs. Take the deviations from tests. "
+            "Without tests, 5 to 8 % of the mean is a common guess for the strength of steel."
+        ),
+        "formulas_latex": [
+            r"\text{normal: } \beta = \frac{S - \sigma_m}{\sqrt{s_S^2 + s_{\sigma}^2}}",
+            r"\text{lognormal: } \beta = \frac{\ln \left( \frac{S}{\sigma_m} \sqrt{b / a} \right)}{\sqrt{\ln(a b)}}",
+            r"a = 1 + \left( \frac{s_S}{S} \right)^2, \quad b = 1 + \left( \frac{s_{\sigma}}{\sigma_m} \right)^2",
+            r"R = \Phi(\beta), \quad P_f = 1 - R, \quad n_c = \frac{S}{\sigma_m}",
+            r"S_{req} = n_{req} \sigma_m, \quad \beta(n_{req}) = \beta_{req} = \Phi^{-1}(R_{req})",
+        ],
+    },
+    "mechanical/M-1213": {
+        "group": "machine-fatigue",
+        "slug": "m-1213-curved-beam",
+        "featured_case": "M-1213-V1",
+        "guidance": (
+            "Use this for hooks, C-frames, clamps and links whose radius is less than about ten times the "
+            "height of the section. The stress at the inside is clearly higher than a straight beam formula "
+            "gives. More width at the inside helps, which is why crane hooks have a trapezoidal section."
+        ),
+        "formulas_latex": [
+            r"M = F l + M_0, \quad l = r_c \text{ if it is not given}",
+            r"r_n = \frac{A}{\int (b / r) \, dr}, \quad e = r_c - r_n, \quad r_o = r_i + h",
+            r"\sigma_i = \frac{F}{A} + \frac{M (r_n - r_i)}{A e r_i}",
+            r"\sigma_o = \frac{F}{A} - \frac{M (r_o - r_n)}{A e r_o}",
+            r"\text{circle: } r_n = \frac{r_c + \sqrt{r_c^2 - d^2 / 4}}{2}",
+            r"\text{rectangle: } r_n = \frac{h}{\ln(r_o / r_i)}",
+            r"\text{trapezoid: } r_n = \frac{A}{(b_i - s r_i) \ln(r_o / r_i) + s h}, \quad s = \frac{b_o - b_i}{h}",
         ],
     },
     "mechanical/M-1301": {
@@ -523,6 +591,24 @@ MACHINE = {
             r"S = \frac{\sigma_A}{\sigma_a}",
         ],
     },
+    "mechanical/M-1305": {
+        "group": "machine-fatigue",
+        "slug": "m-1305-strain-life",
+        "featured_case": "M-1305-V1",
+        "guidance": (
+            "Use this for parts that yield a little at a notch in every cycle, with lives up to about 100 000 "
+            "cycles. Above that the stress-life method is simpler. Take the local strain at the notch from a "
+            "strain gauge, a finite element model or a notch rule."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_a = \frac{\sigma_F - \sigma_m}{E} (2 N)^b + \varepsilon_F (2 N)^c",
+            r"\varepsilon_e = \frac{\sigma_F - \sigma_m}{E} (2 N)^b, \quad \varepsilon_p = \varepsilon_F (2 N)^c, \quad \sigma_a = E \varepsilon_e",
+            r"N_t = \frac{1}{2} \left( \frac{\varepsilon_F E}{\sigma_F} \right)^{1 / (b - c)}",
+            r"n_c = \frac{b}{c}, \quad K_c = \frac{\sigma_F}{\varepsilon_F^{n_c}}, \quad D = \frac{n}{N}",
+            r"\text{universal slopes: } 2 \varepsilon_a = 3.5 \frac{R_m}{E} N^{-0.12} + D_f^{0.6} N^{-0.6}",
+            r"D_f = \ln \frac{1}{1 - Z}, \quad \sigma_F = 1.75 \cdot 2^{0.12} R_m, \quad \varepsilon_F = 2^{-0.4} D_f^{0.6}",
+        ],
+    },
     "mechanical/M-1306": {
         "group": "machine-fatigue",
         "slug": "m-1306-miner-damage-sum",
@@ -541,6 +627,24 @@ MACHINE = {
             r"D = \sum \frac{n_i}{N_i}",
             r"FS = D^{-b}",
             r"\sigma_{eq} = \left( \frac{\sum n_i\, \sigma_{a,i}^{1/b}}{\sum n_i} \right)^{b}",
+        ],
+    },
+    "mechanical/M-1319": {
+        "group": "machine-fatigue",
+        "slug": "m-1319-impact-factor",
+        "featured_case": "M-1319-V1",
+        "guidance": (
+            "Use this for dropped loads, stops and hits when the stiffness of the struck part is known. A "
+            "soft part gets a much lower force than a stiff one. Even a load that is put on suddenly without "
+            "any fall gives twice its weight. For stops with rubber or springs see mechanical/M-5606."
+        ),
+        "formulas_latex": [
+            r"\delta_0 = \frac{m g}{k}, \quad g = 9.80665 \text{ m/s}^2",
+            r"\text{falling: } K_d = 1 + \sqrt{1 + \frac{2 h}{\delta_0 (1 + \alpha)}}",
+            r"\text{horizontal: } K_d = \frac{v}{\sqrt{g \delta_0 (1 + \alpha)}}",
+            r"\alpha = \xi \frac{m_p}{m}, \quad \eta = \frac{1}{1 + \alpha}",
+            r"\xi = \frac{1}{3} \text{ (bar end)}, \; \frac{17}{35} \text{ (beam middle)}, \; \frac{33}{140} \text{ (cantilever end)}",
+            r"F_d = K_d m g, \quad \delta_d = K_d \delta_0, \quad \sigma_d = K_d \sigma_s",
         ],
     },
     "mechanical/M-1401": {
@@ -682,6 +786,63 @@ MACHINE = {
             r"\sigma_{lim} = \frac{h_{min}}{\lambda_{req}}",
         ],
     },
+    "mechanical/M-1501": {
+        "group": "shafts",
+        "slug": "m-1501-shaft-section",
+        "featured_case": "M-1501-V1",
+        "guidance": (
+            "Use this for the nominal stress of a shaft end with keyways or flats, or for the weight and "
+            "stiffness of a hollow shaft. A normal keyway takes about 10 to 15 % off the section modulus. The "
+            "notch effect of the keyway comes on top and is usually larger."
+        ),
+        "formulas_latex": [
+            r"r = \frac{d}{2}, \quad y_0 = r - t; \quad \text{keyway: } a = \frac{b}{2}; \quad \text{flat: } a = \sqrt{r^2 - y_0^2}",
+            r"A = \pi (r^2 - r_i^2) - k \int_{-a}^{a} \left( \sqrt{r^2 - x^2} - y_0 \right) dx",
+            r"I_x = \frac{\pi}{4} (r^4 - r_i^4) - \frac{k}{3} \int_{-a}^{a} \left[ (r^2 - x^2)^{3/2} - y_0^3 \right] dx - A y_s^2",
+            r"I_y = \frac{\pi}{4} (r^4 - r_i^4) - k \int_{-a}^{a} x^2 \left( \sqrt{r^2 - x^2} - y_0 \right) dx",
+            r"k = 1: \; y_s = \frac{1}{2 A} \int_{-a}^{a} (r^2 - x^2 - y_0^2) \, dx; \quad k = 2: \; y_s = 0",
+            r"Z_x = \frac{I_x}{y_{max}}, \quad Z_y = \frac{I_y}{r}, \quad \sigma_b = \frac{M}{\min(Z_x, Z_y)}",
+            r"I_p = I_x + I_y, \quad i = \sqrt{\frac{\min(I_x, I_y)}{A}}, \quad m_L = \rho A",
+        ],
+    },
+    "mechanical/M-1502": {
+        "group": "machine-fatigue",
+        "slug": "m-1502-bar-torsion",
+        "featured_case": "M-1502-V1",
+        "guidance": (
+            "Use this for square and flat drive bars, hexagonal keys and other solid bars that are not round. "
+            "The highest stress lies in the middle of the long side, where the edge is closest to the axis, "
+            "and not in the corners. A round bar of the same area is always stiffer."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{T}{W_t}, \quad \theta_L = \frac{T}{G J}, \quad \theta = \theta_L L, \quad l = \max(a, b), \quad s = \min(a, b)",
+            r"\text{rectangle: } J = l s^3 \left[ \frac{1}{3} - \frac{64 s}{\pi^5 l} \sum_n \frac{1}{n^5} \tanh \frac{n \pi l}{2 s} \right]",
+            r"\text{rectangle: } W_t = \frac{J}{s} \left[ 1 - \frac{8}{\pi^2} \sum_n \frac{1}{n^2 \cosh(n \pi l / 2 s)} \right]^{-1}, \quad n = 1, 3, 5, \dots",
+            r"\text{ellipse: } J = \frac{\pi l^3 s^3}{16 (l^2 + s^2)}, \quad W_t = \frac{\pi l s^2}{16}",
+            r"\text{triangle: } J = \frac{\sqrt{3} \, a^4}{80}, \quad W_t = \frac{a^3}{20}",
+            r"\text{hexagon: } J = 0.115051 \, a^4, \quad W_t = 0.18767 \, a^3",
+        ],
+    },
+    "mechanical/M-1503": {
+        "group": "machine-fatigue",
+        "slug": "m-1503-column-buckling",
+        "featured_case": "M-1503-V1",
+        "guidance": (
+            "Use this for push rods, piston rods, screws and struts in machines. Long rods fail by Euler and "
+            "only the stiffness counts; a stronger steel does not help. Short rods follow the parabola, where "
+            "the yield strength counts. An off-centre load of a few tenths of the radius lowers the load a "
+            "lot."
+        ),
+        "formulas_latex": [
+            r"L_e = K L, \quad i = \sqrt{\frac{I}{A}}, \quad \lambda = \frac{L_e}{i}, \quad \lambda_1 = \sqrt{\frac{2 \pi^2 E}{R_e}}",
+            r"\lambda \ge \lambda_1: \; \sigma_c = \frac{\pi^2 E}{\lambda^2}",
+            r"\lambda < \lambda_1: \; \sigma_c = R_e - \frac{1}{E} \left( \frac{R_e \lambda}{2 \pi} \right)^2",
+            r"e = 0: \; F_c = A \sigma_c; \quad e > 0: \; F_c = \min \left( A \sigma_c, \; F \text{ at } \sigma_{max} = R_e \right)",
+            r"\sigma_{max} = \frac{F}{A} \left[ 1 + \frac{e d}{2 i^2} \sec \left( \frac{\lambda}{2} \sqrt{\frac{F}{E A}} \right) \right]",
+            r"F_{zul} = \frac{F_c}{S}, \quad S_F = \frac{F_c}{F}, \quad F_E = \frac{\pi^2 E I}{L_e^2}",
+            r"K = 1 \text{ (pinned)}, \; 0.699 \text{ (fixed and pinned)}, \; 0.5 \text{ (fixed)}, \; 2 \text{ (free end)}",
+        ],
+    },
     "mechanical/M-2001": {
         "group": "shafts",
         "slug": "m-2001-power-torque-speed",
@@ -696,6 +857,25 @@ MACHINE = {
             r"P = T\, \omega",
             r"\omega = \frac{2 \pi n}{60}",
             r"T = 9549.3\, \frac{P}{n} \quad (\text{N·m, kW, rpm})",
+        ],
+    },
+    "mechanical/M-2003": {
+        "group": "shafts",
+        "slug": "m-2003-shaft-reactions",
+        "featured_case": "M-2003-V1",
+        "guidance": (
+            "Use this as the first step of a shaft design. Put the forces of gears and belts in as they act "
+            "on the shaft, with their signs. The result gives the loads for the bearing choice and the moment "
+            "for a first diameter. Then check the notches with mechanical/M-2009 and the deflection with "
+            "mechanical/M-2101."
+        ),
+        "formulas_latex": [
+            r"R_{By} = -\frac{\sum [F_{yi} (x_i - x_A) + C_{yi}]}{x_B - x_A}",
+            r"R_{Ay} = -\sum F_{yi} - R_{By}, \text{ z direction in the same way}",
+            r"R_A = \sqrt{R_{Ay}^2 + R_{Az}^2}, \quad R_B = \sqrt{R_{By}^2 + R_{Bz}^2}",
+            r"M_y(x) = \sum_{x_i < x} [F_y (x - x_i) - C_{yi}] \text{ for all loads and reactions}",
+            r"M = \sqrt{M_y^2 + M_z^2}, \quad M_v = \sqrt{M^2 + \frac{3}{4} T^2}",
+            r"d_{req} = \left( \frac{32 M_v}{\pi \sigma_{zul}} \right)^{1/3}",
         ],
     },
     "mechanical/M-2005": {
@@ -758,6 +938,27 @@ MACHINE = {
             r"\sigma_{max} = \frac{\sqrt{(M_m + M_a)^2 + \frac{3}{4} (T_m + T_a)^2}}{Z}",
             r"n_y = \frac{\sigma_y}{\sigma_{max}}",
             r"d_{req} = d \left( \frac{FS}{\min(n_f,\, n_y)} \right)^{1/3}",
+        ],
+    },
+    "mechanical/M-2009": {
+        "group": "shafts",
+        "slug": "m-2009-shaft-diameter-criteria",
+        "featured_case": "M-2009-V1",
+        "guidance": (
+            "Use this to compare the common design lines for one section of a shaft. Goodman is a good choice "
+            "for most steels, Gerber comes closer to tests on ductile steel, and Soderberg is the strictest. "
+            "A single section that is already sized with corrected fatigue limits can also be checked with "
+            "mechanical/M-2007."
+        ),
+        "formulas_latex": [
+            r"Z = \frac{\pi d^3}{32} \left[ 1 - \left( \frac{d_i}{d} \right)^4 \right]",
+            r"\sigma_a = \frac{1}{Z} \sqrt{(K_f M_a)^2 + \frac{3}{4} (K_{fs} T_a)^2}",
+            r"\sigma_m = \frac{1}{Z} \sqrt{(K_f M_m)^2 + \frac{3}{4} (K_{fs} T_m)^2}",
+            r"\frac{1}{n_G} = \frac{\sigma_a}{\sigma_f} + \frac{\sigma_m}{R_m}, \quad \frac{1}{n_S} = \frac{\sigma_a}{\sigma_f} + \frac{\sigma_m}{R_e}",
+            r"\frac{n_P \sigma_a}{\sigma_f} + \left( \frac{n_P \sigma_m}{R_m} \right)^2 = 1",
+            r"n_y = \frac{R_e Z}{\sqrt{(M_a + M_m)^2 + \frac{3}{4} (T_a + T_m)^2}}",
+            r"d_G = d \left( \frac{S}{n_G} \right)^{1/3}, \text{ the others in the same way}",
+            r"d_{req} = \max(\text{diameter of the chosen line}, d_y)",
         ],
     },
     "mechanical/M-2101": {
@@ -1028,6 +1229,26 @@ MACHINE = {
             r"t_{s,req} = t_0 - \frac{\frac{U + S}{d} - \alpha_h (t_{lim} - t_0)}{\alpha_s}",
         ],
     },
+    "mechanical/M-2503": {
+        "group": "shafts",
+        "slug": "m-2503-pin-hub-joint",
+        "featured_case": "M-2503-V1",
+        "guidance": (
+            "Use this for levers, collars and small gears that are held by a pin. The pin is often meant to "
+            "be the weakest part and to shear first. The hole weakens the shaft, so a pin of a quarter of the "
+            "shaft diameter is a common size. A lengthwise pin in the joint line needs shaft and hub of "
+            "similar hardness, or the drill runs off."
+        ),
+        "formulas_latex": [
+            r"\text{cross: } \tau = \frac{4}{z \pi d_p^2} \sqrt{\left( \frac{T}{d} \right)^2 + \left( \frac{F_a}{2} \right)^2}",
+            r"\text{cross: } p_1 = \frac{1}{z} \sqrt{\left( \frac{6 T}{d_p d^2} \right)^2 + \left( \frac{F_a}{d_p d} \right)^2}",
+            r"\text{cross: } p_2 = \frac{1}{z} \sqrt{\left( \frac{4 T}{d_p (D^2 - d^2)} \right)^2 + \left( \frac{F_a}{d_p (D - d)} \right)^2}",
+            r"\text{lengthwise: } \tau = \frac{2 T}{z d d_p l}, \quad p_1 = p_2 = 2 \tau",
+            r"u_{\tau} = \frac{\tau}{\tau_{zul}}, \quad u_1 = \frac{p_1}{p_W}, \quad u_2 = \frac{p_2}{p_N}",
+            r"\text{cross: } d_{req} = d_p \max(\sqrt{u_{\tau}}, u_1, u_2); \quad \text{lengthwise: } d_{req} = d_p \max(u_{\tau}, u_1, u_2)",
+            r"T_{zul} = \frac{T}{\max(u_{\tau}, u_1, u_2)}",
+        ],
+    },
     "mechanical/M-3005": {
         "group": "rolling-bearings",
         "slug": "m-3005-bearing-equivalent-load",
@@ -1153,6 +1374,23 @@ MACHINE = {
             r"L_{sys} = \left( \sum N_i L_i^{-e} \right)^{-1/e}",
             r"S_t = 100 \exp \left[ -\ln \frac{100}{90} \left( \frac{t}{L_{sys}} \right)^e \right]",
             r"L_1 = L_{req} \left( \sum N_i \right)^{1/e}",
+        ],
+    },
+    "mechanical/M-3113": {
+        "group": "rolling-bearings",
+        "slug": "m-3113-bearing-load-distribution",
+        "featured_case": "M-3113-V1",
+        "guidance": (
+            "Use this to find the load of the most loaded ball or roller for a contact stress check, or to "
+            "see how clearance narrows the load zone. The often used rule Q = 5 F/n already covers a normal "
+            "clearance. A slight preload spreads the load over more elements and makes the bearing stiffer."
+        ),
+        "formulas_latex": [
+            r"\delta_j = \delta \cos \psi_j - \frac{P_d}{2}, \quad Q_j = K \delta_j^m \text{ for } \delta_j > 0, \text{ else } 0",
+            r"F_r = \sum_j Q_j \cos \psi_j, \text{ solved for } \delta",
+            r"m = \frac{3}{2} \text{ (ball)}, \quad m = 1 \text{ (roller)}",
+            r"\psi_j = \frac{2 \pi j}{n} \quad \text{or} \quad \psi_j = \frac{2 \pi (j + 1/2)}{n}",
+            r"Z_S = \frac{Q_{max} n}{F_r}, \quad \psi_L = 2 \arccos \frac{P_d}{2 \delta}, \quad c_r = \frac{F_r}{\delta}",
         ],
     },
     "mechanical/M-3301": {
@@ -1321,6 +1559,27 @@ MACHINE = {
             r"\Delta d = \frac{2 p d}{E_b (1 - q^2)}, \quad \kappa = \frac{\Delta d}{\delta}",
             r"d_1 = d (1 + \alpha_b \Delta T) - \Delta d, \quad s = d_1 - d_s (1 + \alpha_s \Delta T)",
             r"\sigma_b = \frac{2 p}{1 - q^2}, \quad \sigma_h = \frac{p (1 + Q^2)}{1 - Q^2}, \quad u = \frac{\sigma_b}{R_e}",
+        ],
+    },
+    "mechanical/M-3503": {
+        "group": "linear-motion",
+        "slug": "m-3503-linear-carriage-loads",
+        "featured_case": "M-3503-V1",
+        "guidance": (
+            "Use this to choose the size and the spacing of the carriages of a machine table. Run it once for "
+            "each load case: steady running, speeding up with the inertia force at the centre of gravity, and "
+            "working. A longer spacing lowers the load from tilting. Put the drive close to the line of the "
+            "forces."
+        ),
+        "formulas_latex": [
+            r"F_D = -\sum F_{xj}",
+            r"M_x = \sum (y_j F_{zj} - z_j F_{yj}), \quad M_y = \sum (z_j F_{xj} - x_j F_{zj}) + z_D F_D",
+            r"M_z = \sum (x_j F_{yj} - y_j F_{xj}) - y_D F_D",
+            r"V_i = c_0 + c_1 x_i + c_2 y_i",
+            r"\sum V_i = \sum F_{zj}, \quad \sum V_i y_i = M_x, \quad \sum V_i x_i = -M_y",
+            r"H_i = h_0 + h_1 x_i, \quad \sum H_i = \sum F_{yj}, \quad \sum H_i x_i = M_z",
+            r"P = \max(|V_i| + |H_i|), \quad S_0 = \frac{C_0}{P}, \quad L = L_0 \left( \frac{C}{P} \right)^p",
+            r"p = 3 \text{ (ball)}, \quad p = \frac{10}{3} \text{ (roller)}",
         ],
     },
     "mechanical/M-4002": {

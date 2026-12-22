@@ -1,0 +1,217 @@
+calculation: mechanical/M-1501
+cases:
+- id: M-1501-V1
+  title: Shaft 50 mm with keyway 14 × 5.5
+  kind: hand_calculation
+  source: Section cut into strips, integrals over the height with Gauss points.
+  inputs:
+    outer_diameter:
+      value: 50
+      unit: mm
+    width:
+      value: 14
+      unit: mm
+    depth:
+      value: 5.5
+      unit: mm
+    bending_moment:
+      value: 500
+      unit: N*m
+  expect:
+    warnings:
+    - no_torsion_constant
+    results:
+      area:
+        value: 1891.12409
+        unit: mm**2
+        rel_tol: 1.0e-06
+      second_moment_x:
+        value: 269954.779
+        unit: mm**4
+        rel_tol: 1.0e-06
+      second_moment_y:
+        value: 305674.889
+        unit: mm**4
+        rel_tol: 1.0e-06
+      centroid_shift:
+        value: 0.845484797
+        unit: mm
+        rel_tol: 1.0e-05
+      section_modulus_x:
+        value: 10865.3456
+        unit: mm**3
+        rel_tol: 1.0e-06
+      section_modulus_y:
+        value: 12226.9956
+        unit: mm**3
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 46.0178643
+        unit: MPa
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 14.8453241
+        unit: kg/m
+        rel_tol: 1.0e-06
+      modulus_share:
+        value: 88.5388013
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1501-V2
+  title: Hollow shaft with two keyways
+  kind: hand_calculation
+  source: The same strips with cuts above and below.
+  inputs:
+    outer_diameter:
+      value: 80
+      unit: mm
+    inner_diameter:
+      value: 40
+      unit: mm
+    feature: two_keyways
+    width:
+      value: 18
+      unit: mm
+    depth:
+      value: 7
+      unit: mm
+  expect:
+    warnings:
+    - no_torsion_constant
+    results:
+      area:
+        value: 3530.15516
+        unit: mm**2
+        rel_tol: 1.0e-06
+      second_moment_x:
+        value: 1567491.07
+        unit: mm**4
+        rel_tol: 1.0e-06
+      second_moment_y:
+        value: 1878747.53
+        unit: mm**4
+        rel_tol: 1.0e-06
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      section_modulus_x:
+        value: 40218.5295
+        unit: mm**3
+        rel_tol: 1.0e-06
+      polar_moment:
+        value: 3446238.59
+        unit: mm**4
+        rel_tol: 1.0e-06
+      radius_of_gyration:
+        value: 21.0719943
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1501-V3
+  title: Shaft with one flat
+  kind: hand_calculation
+  source: Strips up to the flat.
+  inputs:
+    outer_diameter:
+      value: 30
+      unit: mm
+    feature: one_flat
+    depth:
+      value: 4
+      unit: mm
+  expect:
+    warnings:
+    - no_torsion_constant
+    results:
+      area:
+        value: 650.830298
+        unit: mm**2
+        rel_tol: 1.0e-06
+      second_moment_x:
+        value: 30007.7694
+        unit: mm**4
+        rel_tol: 1.0e-06
+      second_moment_y:
+        value: 38553.6304
+        unit: mm**4
+        rel_tol: 1.0e-06
+      section_modulus_x:
+        value: 2156.72263
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: M-1501-B1
+  title: Round tube
+  kind: boundary
+  source: Closed formulas of the ring.
+  inputs:
+    outer_diameter:
+      value: 60
+      unit: mm
+    inner_diameter:
+      value: 50
+      unit: mm
+    feature: none
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 863.93798
+        unit: mm**2
+        rel_tol: 1.0e-06
+      second_moment_x:
+        value: 329376.355
+        unit: mm**4
+        rel_tol: 1.0e-06
+      modulus_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-1501-R1
+  title: Keyway cuts into the bore
+  kind: reject
+  source: 5 mm wall and a keyway of 6 mm.
+  inputs:
+    outer_diameter:
+      value: 40
+      unit: mm
+    inner_diameter:
+      value: 30
+      unit: mm
+    width:
+      value: 12
+      unit: mm
+    depth:
+      value: 6
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1501-R2
+  title: Keyway without side walls
+  kind: reject
+  source: 30 mm wide and 2 mm deep in a 50 mm shaft.
+  inputs:
+    outer_diameter:
+      value: 50
+      unit: mm
+    width:
+      value: 30
+      unit: mm
+    depth:
+      value: 2
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1501-R3
+  title: Width missing
+  kind: reject
+  source: A keyway needs its width.
+  inputs:
+    outer_diameter:
+      value: 50
+      unit: mm
+    depth:
+      value: 5
+      unit: mm
+  expect_error: missing_input
