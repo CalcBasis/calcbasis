@@ -99,6 +99,17 @@ MACHINE_GROUPS = {
         "description": "Design torque of couplings, sleeve, clamp and pin couplings, torsional resonance, universal joints, cardan "
         "shafts and safety couplings.",
     },
+    "ropes-hoists": {
+        "name": "Wire ropes, drums and tackles",
+        "name_zh": "钢丝绳、卷筒与滑轮组",
+        "description": "Rope pull of tackles, rope on capstans and friction sheaves, stretch of wire ropes, and capacity, torque "
+        "and wall stress of rope drums.",
+    },
+    "bonded-joints": {
+        "name": "Adhesive joints",
+        "name_zh": "胶接",
+        "description": "Mean stress and overlap of bonded lap, scarf and sleeve joints, and the stress peaks at the ends of the overlap.",
+    },
     "clutches-brakes": {
         "name": "Clutches and brakes",
         "name_zh": "离合器与制动器",
@@ -181,6 +192,16 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ΔF_i": r"\Delta F_i",
+    "ΔL_1": r"\Delta L_1",
+    "ΔL_2": r"\Delta L_2",
+    "ΔL_3": r"\Delta L_3",
+    "ΔL_4": r"\Delta L_4",
+    "ΔN": r"\Delta N",
+    "Δt_h": r"\Delta t_h",
+    "Δt_s": r"\Delta t_s",
+    "η_r": r"\eta_r",
+    "τ_∞": r"\tau_∞",
     "ε_F": r"\varepsilon_F",
     "ε_a": r"\varepsilon_a",
     "ε_e": r"\varepsilon_e",
@@ -627,6 +648,44 @@ MACHINE = {
             r"D = \sum \frac{n_i}{N_i}",
             r"FS = D^{-b}",
             r"\sigma_{eq} = \left( \frac{\sum n_i\, \sigma_{a,i}^{1/b}}{\sum n_i} \right)^{b}",
+        ],
+    },
+    "mechanical/M-1308": {
+        "group": "machine-fatigue",
+        "slug": "m-1308-equivalent-load",
+        "featured_case": "M-1308-V1",
+        "guidance": (
+            "Use this to turn a measured or planned load spectrum into one design load, for example for a "
+            "gearbox or a bearing. High loads count far more than their share of the time: with an exponent "
+            "of 6 a load of 1.4 does as much damage as eight cycles at 1.0. Give loads as a share of the "
+            "nominal load."
+        ),
+        "formulas_latex": [
+            r"F_{eq} = \left( \frac{\sum n_i F_i^k}{N_{ref}} \right)^{1/k} \text{ for } F_i \ge F_c",
+            r"\text{ramp, } F_j = F_i + \Delta F_i: \quad F_i^k \to \frac{F_j^{k+1} - F_i^{k+1}}{(k + 1) \, \Delta F_i}",
+            r"N_{max} = \sum n_i \left( \frac{F_i}{F_{max}} \right)^k",
+            r"\lambda = \frac{F_{eq}}{F_{max}}, \quad K_A = \frac{F_{eq}}{F_n}",
+        ],
+    },
+    "mechanical/M-1315": {
+        "group": "machine-fatigue",
+        "slug": "m-1315-life-distribution",
+        "featured_case": "M-1315-V1",
+        "guidance": (
+            "Use this to read a life with a wanted reliability from a handful of tests. Parts that did not "
+            "fail count too: enter them as stopped, or the life comes out too low. A shape above 1 means wear "
+            "or fatigue, a shape below 1 early failures. For bearings with a known rating see "
+            "mechanical/M-3108."
+        ),
+        "formulas_latex": [
+            r"n_i = f_i + g_i, \quad r = \sum f_i, \quad n = \sum n_i",
+            r"\text{Weibull: } R(t) = \exp \left[ -(t / \eta)^{\beta} \right]",
+            r"\frac{\sum n_i t_i^{\beta} \ln t_i}{\sum n_i t_i^{\beta}} - \frac{1}{\beta} = \frac{1}{r} \sum f_i \ln t_i",
+            r"\eta = \left( \frac{\sum n_i t_i^{\beta}}{r} \right)^{1 / \beta}",
+            r"t_R = \eta (-\ln R)^{1 / \beta}, \quad t_m = \eta \, \Gamma \left( 1 + \frac{1}{\beta} \right)",
+            r"\text{lognormal: } \mu = \frac{\sum f_i \ln t_i}{n}, \quad s = \sqrt{\frac{\sum f_i (\ln t_i - \mu)^2}{n - 1}}",
+            r"t_R = \exp \left[ \mu - s \, \Phi^{-1}(R) \right], \quad t_m = \exp \left( \mu + \frac{s^2}{2} \right)",
+            r"T_N = \frac{t_{10}}{t_{90}}",
         ],
     },
     "mechanical/M-1319": {
@@ -1170,6 +1229,42 @@ MACHINE = {
             r"\tau = \frac{F_t}{b\, l_e\, n_k}",
         ],
     },
+    "mechanical/M-2208": {
+        "group": "shafts",
+        "slug": "m-2208-woodruff-key",
+        "featured_case": "M-2208-V1",
+        "guidance": (
+            "Use this for small shafts and tapered shaft ends, where a Woodruff key is easy to fit and cannot "
+            "tip out. Only a narrow strip of the key stands in the hub, so the pressure there usually "
+            "decides. The deep slot costs shaft strength."
+        ),
+        "formulas_latex": [
+            r"S(y) = R^2 \arccos \frac{R - y}{R} - (R - y) \sqrt{y (D - y)}, \quad R = \frac{D}{2}",
+            r"A_1 = S(t), \quad A_2 = S(h) - S(t), \quad l = 2 \sqrt{t (D - t)}",
+            r"F = \frac{2 T}{d}",
+            r"p_1 = \frac{F}{A_1}, \quad p_2 = \frac{F}{A_2}, \quad \tau = \frac{F}{b l}",
+            r"u = \max \left( \frac{p_1}{p_W}, \frac{p_2}{p_N}, \frac{\tau}{\tau_{zul}} \right), \quad T_{zul} = \frac{T}{u}",
+        ],
+    },
+    "mechanical/M-2307": {
+        "group": "shafts",
+        "slug": "m-2307-spline-pressure",
+        "featured_case": "M-2307-V1",
+        "guidance": (
+            "Use this for a first check of a splined shaft with straight or involute teeth. For a joint that "
+            "slides under load, as in a gearbox or a cardan shaft, use a far lower allowable pressure than "
+            "for a fixed one. Long splines do not help much, because the shaft twists and the first part "
+            "takes most of the torque."
+        ),
+        "formulas_latex": [
+            r"h = \frac{d_a - d_i}{2}, \quad d_m = \frac{d_a + d_i}{2}, \quad F = \frac{2 T}{d_m}",
+            r"p = \frac{F}{\psi z h l}",
+            r"\tau_z = \frac{F}{\psi z s l}",
+            r"\tau_t = \frac{16 T}{\pi d_f^3 \left[ 1 - (d_0 / d_f)^4 \right]}",
+            r"u_p = \frac{p}{p_{zul}}, \quad u_z = \frac{\tau_z}{\tau_{zul}}, \quad u_t = \frac{\tau_t}{\tau_{zul}}",
+            r"l_{req} = l u_p, \quad T_{zul} = \frac{T}{\max(u_p, u_z, u_t)}",
+        ],
+    },
     "mechanical/M-2401": {
         "group": "interference-fits",
         "slug": "m-2401-interference-fit-pressure",
@@ -1227,6 +1322,47 @@ MACHINE = {
             r"t_h = t_0 + \frac{\frac{U + S}{d} + \alpha_s (t_s - t_0)}{\alpha_h}",
             r"\Delta d = \alpha_h\, d\, (t_h - t_0)",
             r"t_{s,req} = t_0 - \frac{\frac{U + S}{d} - \alpha_h (t_{lim} - t_0)}{\alpha_s}",
+        ],
+    },
+    "mechanical/M-2407": {
+        "group": "interference-fits",
+        "slug": "m-2407-press-fit-speed",
+        "featured_case": "M-2407-V1",
+        "guidance": (
+            "Use this for impellers, rotors, couplings and grinding wheels that are shrunk on a shaft and run "
+            "fast. The hub grows more than the shaft, so the grip falls with the square of the speed. Check "
+            "also the start, when a light hub warms up before the shaft."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{d}{D}, \quad q = \frac{d_i}{d}, \quad \omega = \frac{\pi n}{30}",
+            r"\sigma_1 = \frac{\rho_h \omega^2}{16} \left[ (3 + \nu_h) D^2 + (1 - \nu_h) d^2 \right]",
+            r"\sigma_2 = \frac{\rho_s \omega^2}{16} \left[ (3 + \nu_s) d_i^2 + (1 - \nu_s) d^2 \right]",
+            r"\Delta_n = d \left( \frac{\sigma_1}{E_h} - \frac{\sigma_2}{E_s} \right), \quad \Delta_t = d (\alpha_h \Delta t_h - \alpha_s \Delta t_s)",
+            r"U_n = U - G - \Delta_t - \Delta_n",
+            r"K = \frac{1}{E_h} \left( \frac{1 + Q^2}{1 - Q^2} + \nu_h \right) + \frac{1}{E_s} \left( \frac{1 + q^2}{1 - q^2} - \nu_s \right)",
+            r"p = \frac{U_n}{d K}, \quad T_{max} = \frac{\pi}{2} \mu p d^2 l",
+            r"n_0 = n \sqrt{\frac{U - G - \Delta_t}{\Delta_n}}",
+            r"\sigma_h = p \frac{1 + Q^2}{1 - Q^2} + \sigma_1, \quad \sigma_v = \sqrt{\sigma_h^2 + \sigma_h p + p^2}",
+        ],
+    },
+    "mechanical/M-2413": {
+        "group": "interference-fits",
+        "slug": "m-2413-taper-joint",
+        "featured_case": "M-2413-V1",
+        "guidance": (
+            "Use this for tapered shaft ends, tool tapers and hubs that a nut pulls onto a cone. A slim cone "
+            "gives a high pressure for a small force and holds itself, but it needs a puller to come off. A "
+            "steep cone comes off by itself when the nut is loosened. Use the lowest likely friction for the "
+            "torque and the highest for the puller."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{\gamma}{2} \quad \text{or} \quad \tan \alpha = \frac{C}{2}",
+            r"N = \frac{F_a}{\sin \alpha + \mu \cos \alpha}",
+            r"p = \frac{N \cos \alpha}{\pi d_m l}, \quad T_{max} = \frac{\mu N d_m}{2}",
+            r"F_l = N (\mu \cos \alpha - \sin \alpha), \quad s = \frac{\mu}{\tan \alpha}",
+            r"S_r = \frac{T_{max}}{T}, \quad F_{req} = F_a \frac{S T}{T_{max}}",
+            r"Q = \frac{d_m}{D}, \quad U = \frac{2 p d_m}{E (1 - Q^2)}, \quad a = \frac{U}{2 \tan \alpha}",
+            r"\sigma_v = p \frac{\sqrt{3 + Q^4}}{1 - Q^2}",
         ],
     },
     "mechanical/M-2503": {
@@ -2816,6 +2952,79 @@ MACHINE = {
             r"\tan \theta = \sinh u",
         ],
     },
+    "mechanical/M-6403": {
+        "group": "ropes-hoists",
+        "slug": "m-6403-rope-reeving",
+        "featured_case": "M-6403-V1",
+        "guidance": (
+            "Use this to choose rope, drum and motor of a hoist or a winch with a tackle. More falls lower "
+            "the rope pull but make the rope longer and faster, and every sheave costs a few percent. When "
+            "the load goes down the rope pull at the drum is lower than when it goes up."
+        ),
+        "formulas_latex": [
+            r"G = (m + m_0) g, \quad g = 9.80665 \text{ m/s}^2",
+            r"F_1 = \frac{G}{z \, \eta^j (1 + \eta + \dots + \eta^{i-1})}",
+            r"F_2 = \frac{G \eta^j}{z (1 + \eta^{-1} + \dots + \eta^{1-i})}",
+            r"F_0 = \frac{G}{z i}, \quad \eta_r = \frac{F_0}{F_1}, \quad F_e = F_1 \eta^{j+i-1}",
+            r"v_r = i v, \quad P = z F_1 v_r",
+            r"S_1 = \frac{F_B}{F_1}, \quad F_{Breq} = S F_1",
+        ],
+    },
+    "mechanical/M-6404": {
+        "group": "ropes-hoists",
+        "slug": "m-6404-capstan-rope",
+        "featured_case": "M-6404-V1",
+        "guidance": (
+            "Use this for capstans, bollards, belt winches and friction sheaves, and to see how many dead "
+            "turns take the load off a rope clamp. Each extra turn multiplies the holding power, so three "
+            "turns are often enough to hold tonnes by hand. Because friction sits in the exponent, a small "
+            "error in it changes the result a lot."
+        ),
+        "formulas_latex": [
+            r"\mu_e = \frac{\mu}{\sin(\varphi / 2)}, \quad \text{no groove: } \mu_e = \mu",
+            r"m = e^{2 \pi n \mu_e}, \quad S_{min} = \frac{S_1}{m}, \quad S_h = m S_1",
+            r"n_{req} = \frac{\ln(S_1 / S_2)}{2 \pi \mu_e}",
+            r"S_r = \frac{m S_2}{S_1}",
+            r"T = \frac{(S_1 - S_2) D}{2}, \quad p = \frac{2 S_1}{D d}",
+        ],
+    },
+    "mechanical/M-6406": {
+        "group": "ropes-hoists",
+        "slug": "m-6406-rope-stretch",
+        "featured_case": "M-6406-V1",
+        "guidance": (
+            "Use this to see how far a hook or a lift car sinks when it is loaded, or to get the stiffness of "
+            "a rope for a vibration check. New ropes also settle by a few tenths of a percent and stay "
+            "longer. Take modulus and metal area from the data sheet of the rope; both differ a lot between "
+            "types."
+        ),
+        "formulas_latex": [
+            r"A = f \frac{\pi d^2}{4}, \quad S = \frac{F}{i}",
+            r"\Delta L_1 = \frac{S L}{E_r A}",
+            r"\Delta L_2 = \frac{q g L^2}{2 E_r A}, \quad g = 9.80665 \text{ m/s}^2",
+            r"\Delta L_3 = e_s L, \quad \Delta L_4 = \alpha \, \Delta t \, L",
+            r"\Delta L = \Delta L_1 + \Delta L_2 + \Delta L_3 + \Delta L_4",
+            r"c = \frac{i E_r A}{L}, \quad S_{max} = S + q g L, \quad \sigma = \frac{S_{max}}{A}",
+        ],
+    },
+    "mechanical/M-6407": {
+        "group": "ropes-hoists",
+        "slug": "m-6407-rope-drum",
+        "featured_case": "M-6407-V1",
+        "guidance": (
+            "Use this to size the drum of a winch or a hoist. In the last layer the torque is highest and the "
+            "rope runs fastest, so check the motor there. The wall is squeezed by the rope like a pipe under "
+            "outside pressure; for more than one layer the real stress is higher than shown."
+        ),
+        "formulas_latex": [
+            r"z = \left\lfloor \frac{l}{p} \right\rfloor",
+            r"D_k = D + d + 2 (k - 1) e, \quad e = d \text{ (stacked)}, \; \frac{\sqrt{3}}{2} d \text{ (nested)}",
+            r"L_{max} = \pi z \sum_{k=1}^{m} D_k - \pi z_0 D_1",
+            r"T_1 = \frac{S D_1}{2}, \quad T_m = \frac{S D_m}{2}, \quad D_a = D_m + d, \quad h = \frac{D_1}{d}",
+            r"n_1 = \frac{v}{\pi D_1}, \quad n_m = \frac{v}{\pi D_m}",
+            r"\sigma_t = \frac{S}{t p}, \quad t_{req} = \frac{S}{\sigma_{zul} p}",
+        ],
+    },
     "mechanical/M-7101": {
         "group": "clutches-brakes",
         "slug": "m-7101-disc-clutch-torque",
@@ -3063,6 +3272,26 @@ MACHINE = {
             r"h_t = \frac{P}{A (T_s - T_a)}, \quad q = \frac{P}{A}, \quad z_h = \frac{P}{W}",
         ],
     },
+    "mechanical/M-7211": {
+        "group": "clutches-brakes",
+        "slug": "m-7211-vehicle-braking",
+        "featured_case": "M-7211-V1",
+        "guidance": (
+            "Use this for cars, trailers with their own frame, carts and test rigs with two axles. Braking "
+            "presses the front axle down and lifts the rear one, so the front brakes have to do most of the "
+            "work. If the rear wheels lock first the vehicle can turn round; then raise the front share."
+        ),
+        "formulas_latex": [
+            r"G_V = m g \frac{L - a_v}{L}, \quad G_H = m g \frac{a_v}{L}, \quad g = 9.80665 \text{ m/s}^2",
+            r"\Delta N = \frac{m a h}{L}, \quad N_V = G_V + \Delta N, \quad N_H = G_H - \Delta N",
+            r"a_V = \frac{\mu g (L - a_v)}{\varphi L - \mu h}",
+            r"a_H = \frac{\mu g a_v}{(1 - \varphi) L + \mu h}",
+            r"a_{max} = \min(a_V, a_H), \quad \varepsilon = \frac{a_{max}}{\mu g}, \quad \varphi_0 = \frac{L - a_v + \mu h}{L}",
+            r"B_V = \varphi m a, \quad B_H = (1 - \varphi) m a, \quad f_V = \frac{B_V}{N_V}, \quad f_H = \frac{B_H}{N_H}",
+            r"T_V = B_V r, \quad T_H = B_H r",
+            r"s_B = \frac{v^2}{2 a}, \quad s = s_B + v t_r, \quad W = \frac{m v^2}{2}",
+        ],
+    },
     "mechanical/M-7301": {
         "group": "drive-selection",
         "slug": "m-7301-mass-moment-inertia",
@@ -3258,6 +3487,24 @@ MACHINE = {
             r"\sigma_{rmax} = \frac{3 + \nu}{32} \rho \omega^2 (D - d)^2 \text{ at } d_r = \sqrt{D d}",
             r"\sigma_m = \frac{\rho \omega^2 (D^2 + D d + d^2)}{12}, \quad n_B = n \sqrt{\frac{R_m}{\sigma_m}}, \quad n_{zul} = n \sqrt{\frac{\sigma_{zul}}{\sigma_{tmax}}}",
             r"\Delta_d = \frac{d \sigma_{tmax}}{E}, \quad \Delta_D = \frac{D \sigma_{ta}}{E}, \quad \omega = \frac{\pi n}{30}",
+        ],
+    },
+    "mechanical/M-7313": {
+        "group": "drive-selection",
+        "slug": "m-7313-friction-wheel-drive",
+        "featured_case": "M-7313-V1",
+        "guidance": (
+            "Use this for turntables, drum drives, test benches and small feeders. The drive is quiet and "
+            "slips when it is overloaded, but the contact force is many times the driving force and loads the "
+            "bearings. V-grooves lower it at the price of more wear."
+        ),
+        "formulas_latex": [
+            r"F_t = \frac{2 T_1}{d_1}, \quad \mu_e = \frac{\mu}{\sin(\varphi / 2)}, \quad \text{smooth: } \mu_e = \mu",
+            r"F_{req} = \frac{S F_t}{\mu_e}, \quad S_r = \frac{\mu_e F_N}{F_t}",
+            r"n_2 = n_1 \frac{d_1}{d_2} (1 - s), \quad i = \frac{n_1}{n_2}, \quad T_2 = T_1 \frac{d_2}{d_1}",
+            r"a = \frac{d_1 + d_2}{2} \text{ (external)}, \quad a = \frac{d_2 - d_1}{2} \text{ (internal)}",
+            r"F_L = \sqrt{F_N^2 + F_t^2}, \quad P_1 = \frac{\pi n_1 T_1}{30}, \quad P_2 = P_1 (1 - s)",
+            r"p_0 = \sqrt{\frac{F_N}{\pi b} \cdot \frac{2 / d_1 \pm 2 / d_2}{(1 - \nu_1^2) / E_1 + (1 - \nu_2^2) / E_2}}",
         ],
     },
     "mechanical/M-8001": {
@@ -3649,6 +3896,45 @@ MACHINE = {
             r"\text{eccentric: } Q = \frac{F a}{e \cos \varphi + \mu_1 (D/2 + e \sin \varphi) + f}, \quad i_0 = \frac{a}{e \cos \varphi}",
             r"\Delta_h = \mu_1 \left( \frac{D}{2} + e \sin \varphi \right) + f - e \cos \varphi, \quad \Delta_{min} = \frac{\mu_1 D}{2} + f - e \sqrt{1 + \mu_1^2}",
             r"e_{max} = \frac{\mu_1 D/2 + f}{\sqrt{1 + \mu_1^2}}, \quad s = e (1 + \sin \varphi)",
+        ],
+    },
+    "mechanical/M-8301": {
+        "group": "bonded-joints",
+        "slug": "m-8301-bonded-joint",
+        "featured_case": "M-8301-V1",
+        "guidance": (
+            "Use this for a first size of a glued joint. Choose the overlap so that the sheet gives way "
+            "before the bond, but not much longer, because the middle of a long overlap hardly carries. Load "
+            "the glue in shear and avoid peeling. The strength in the data sheet comes from a small test "
+            "piece, so keep a clear reserve."
+        ),
+        "formulas_latex": [
+            r"\text{lap: } A = n b l, \quad \tau = \frac{F}{A}, \quad n = 1 \text{ (single)}, \; 2 \text{ (double)}",
+            r"\text{scarf: } A = \frac{b t}{\sin \theta}, \quad \tau = \frac{F \cos \theta}{A}, \quad \sigma_n = \frac{F \sin \theta}{A}",
+            r"\text{sleeve: } A = \pi d l, \quad \tau = \sqrt{\left( \frac{F}{A} \right)^2 + \left( \frac{2 T}{d A} \right)^2}",
+            r"u = \max \left( \frac{S \tau}{\tau_B}, \frac{S \sigma_n}{\sigma_B} \right), \quad \lambda = \frac{1}{u}",
+            r"l_{req} = l u, \quad l_0 = \frac{S R_e t}{n \tau_B}, \quad \sigma = \frac{F}{b t}",
+        ],
+    },
+    "mechanical/M-8302": {
+        "group": "bonded-joints",
+        "slug": "m-8302-bond-shear-distribution",
+        "featured_case": "M-8302-V1",
+        "guidance": (
+            "Use this to see why a longer overlap soon stops helping. The sheets stretch, so the glue at the "
+            "ends has to follow and carries the most. Thicker or stiffer sheets, a softer glue and a thicker "
+            "glue line spread the stress. If the two sheets differ, the peak sits at the end of the softer "
+            "one."
+        ),
+        "formulas_latex": [
+            r"K_1 = E_1 t_1, \quad K_2 = E_2 t_2, \quad F_L = \frac{F}{b}",
+            r"\text{double lap: } K_1 = \frac{E_1 t_1}{2}, \quad F_L = \frac{F}{2 b}",
+            r"\omega = \sqrt{\frac{G}{s} \left( \frac{1}{K_1} + \frac{1}{K_2} \right)}, \quad l_c = \frac{1}{\omega}, \quad \tau_m = \frac{F_L}{l}",
+            r"\tau_1 = \frac{F_L \omega}{K_1 + K_2} \left[ K_2 \coth(\omega l) + \frac{K_1}{\sinh(\omega l)} \right]",
+            r"\tau_2 = \frac{F_L \omega}{K_1 + K_2} \left[ K_1 \coth(\omega l) + \frac{K_2}{\sinh(\omega l)} \right]",
+            r"\tau(x) = \tau_1 \cosh(\omega x) + B \sinh(\omega x), \quad B = \frac{\tau_2 - \tau_1 \cosh(\omega l)}{\sinh(\omega l)}",
+            r"\tau_{min} = \sqrt{\tau_1^2 - B^2} \text{ if it lies inside the overlap}",
+            r"\tau_{\infty} = F_L \omega \frac{\max(K_1, K_2)}{K_1 + K_2}, \quad F_{\infty} = F \frac{\tau_{zul}}{\tau_{\infty}}",
         ],
     },
 }

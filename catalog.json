@@ -237,6 +237,16 @@
       "name_zh": "联轴器与万向节",
       "description": "Design torque of couplings, sleeve, clamp and pin couplings, torsional resonance, universal joints, cardan shafts and safety couplings."
     },
+    "ropes-hoists": {
+      "name": "Wire ropes, drums and tackles",
+      "name_zh": "钢丝绳、卷筒与滑轮组",
+      "description": "Rope pull of tackles, rope on capstans and friction sheaves, stretch of wire ropes, and capacity, torque and wall stress of rope drums."
+    },
+    "bonded-joints": {
+      "name": "Adhesive joints",
+      "name_zh": "胶接",
+      "description": "Mean stress and overlap of bonded lap, scarf and sleeve joints, and the stress peaks at the ends of the overlap."
+    },
     "clutches-brakes": {
       "name": "Clutches and brakes",
       "name_zh": "离合器与制动器",
@@ -379,7 +389,7 @@
     }
   },
   "counts": {
-    "available": 1341,
+    "available": 1355,
     "hosted": 109,
     "planned": 0
   },
@@ -201521,7 +201531,7 @@
           "description": "Factor on the roof structure's seismic effect.",
           "unit": "1",
           "symbol": "η_r",
-          "symbol_latex": "η_{r}"
+          "symbol_latex": "\\eta_r"
         },
         {
           "name": "amplified_effect",
@@ -205079,7 +205089,7 @@
       "group": "fits-tolerances",
       "slug": "m-1013-process-capability",
       "guidance": "Use this to judge whether a machine can hold a tolerance. C_p shows what the process could reach with a centred mean, and C_pk what it reaches now. If C_p is good and C_pk is not, move the mean; if both are poor, the scatter has to go down. Values of 1.33 or 1.67 are common demands.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -205943,7 +205953,7 @@
       "group": "machine-fatigue",
       "slug": "m-1115-stress-strength-reliability",
       "guidance": "Use this when a safety factor alone does not say enough: two designs with the same factor can have very different failure rates if their scatter differs. Take the deviations from tests. Without tests, 5 to 8 % of the mean is a common guess for the strength of steel.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -206267,7 +206277,7 @@
       "group": "machine-fatigue",
       "slug": "m-1213-curved-beam",
       "guidance": "Use this for hooks, C-frames, clamps and links whose radius is less than about ten times the height of the section. The stress at the inside is clearly higher than a straight beam formula gives. More width at the inside helps, which is why crane hooks have a trapezoidal section.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207890,7 +207900,7 @@
       "group": "machine-fatigue",
       "slug": "m-1305-strain-life",
       "guidance": "Use this for parts that yield a little at a notch in every cycle, with lives up to about 100 000 cycles. Above that the stress-life method is simpler. Take the local strain at the notch from a strain gauge, a finite element model or a notch rule.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208172,6 +208182,573 @@
         }
       ],
       "featured_case": "M-1306-P1"
+    },
+    {
+      "id": "mechanical/M-1308",
+      "name": "Equivalent load of a load spectrum",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Constant load that does the same fatigue damage as a spectrum of load steps and ramps, with the application factor and the step that does most of the damage.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spectrum",
+          "description": "Steps of the spectrum, one row each. Use one kind of load throughout, as a share of a reference load.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Load of the step, or at the start of a ramp.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "F_{i}"
+            },
+            {
+              "name": "load_change",
+              "description": "Change of the load during the step, for a ramp.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "ΔF_i",
+              "unit": "1",
+              "default": {
+                "value": 0.0,
+                "reason": "constant load",
+                "unit": "1"
+              },
+              "symbol_latex": "\\Delta F_i"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles of the step.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "life_exponent",
+          "description": "Exponent k of the life line N ∝ F^(−k): 3 for ball bearings, for gears and parts from their S-N line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "reference_cycles",
+          "description": "Number of cycles of the constant load. Left out: all cycles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_ref",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{ref}"
+        },
+        {
+          "name": "nominal_load",
+          "description": "Nominal load for the application factor, on the same scale.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "cutoff_load",
+          "description": "Loads below this value do no damage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "every load counts, which is on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "F_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_load",
+          "description": "Constant load with the same damage.",
+          "unit": "1",
+          "symbol": "F_eq",
+          "symbol_latex": "F_{\\mathrm{eq}}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Equivalent load over largest load.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "application_factor",
+          "description": "Equivalent load over nominal load.",
+          "unit": "1",
+          "symbol": "K_A",
+          "symbol_latex": "K_{A}"
+        },
+        {
+          "name": "peak_load",
+          "description": "Largest load of the spectrum.",
+          "unit": "1",
+          "symbol": "F_max",
+          "symbol_latex": "F_{max}"
+        },
+        {
+          "name": "peak_cycles",
+          "description": "Cycles at the largest load with the same damage.",
+          "unit": "1",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "total_cycles",
+          "description": "All cycles of the spectrum.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "critical_step",
+          "description": "Row that does most of the damage.",
+          "unit": "1",
+          "symbol": "i_max",
+          "symbol_latex": "i_{\\max}"
+        },
+        {
+          "name": "critical_share",
+          "description": "Share of that row in the damage.",
+          "unit": "percent",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_eq = (Σ n_i·F_i^k / N_ref)^(1/k), only for F_i ≥ F_c",
+          "latex": "F_{eq} = \\left( \\frac{\\sum n_i F_i^k}{N_{ref}} \\right)^{1/k} \\text{ for } F_i \\ge F_c"
+        },
+        {
+          "text": "ramp from F_i to F_j = F_i + ΔF_i: F_i^k → (F_j^(k+1) − F_i^(k+1))/((k + 1)·ΔF_i)",
+          "latex": "\\text{ramp, } F_j = F_i + \\Delta F_i: \\quad F_i^k \\to \\frac{F_j^{k+1} - F_i^{k+1}}{(k + 1) \\, \\Delta F_i}"
+        },
+        {
+          "text": "N_max = Σ n_i·(F_i/F_max)^k",
+          "latex": "N_{max} = \\sum n_i \\left( \\frac{F_i}{F_{max}} \\right)^k"
+        },
+        {
+          "text": "λ = F_eq/F_max, K_A = F_eq/F_n",
+          "latex": "\\lambda = \\frac{F_{eq}}{F_{max}}, \\quad K_A = \\frac{F_{eq}}{F_n}"
+        }
+      ],
+      "assumptions": [
+        "The life line is straight on log scales with one exponent, and damage adds up linearly.",
+        "The order of the loads does not matter."
+      ],
+      "limitations": [
+        "Rare high loads can yield the part; check them for static strength.",
+        "Loads with changing direction or mean value need a mean stress correction first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Constant load with the same linear damage as a load spectrum",
+          "license_status": "own_derivation",
+          "note": "With a life line N ∝ F^(−k) and damage added up linearly, a load step does the damage n·F^k. The constant load with the same damage in the reference number of cycles is the power mean. A ramp is integrated over its cycles."
+        }
+      ],
+      "related": [
+        "mechanical/M-1306",
+        "mechanical/M-3005",
+        "mechanical/M-1304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1308.yaml"
+      },
+      "name_zh": "载荷谱的等效载荷与使用系数",
+      "keywords": [
+        "equivalent load",
+        "load spectrum",
+        "duty cycle fatigue",
+        "power mean load",
+        "application factor from spectrum",
+        "damage equivalent torque",
+        "等效载荷",
+        "载荷谱",
+        "当量载荷",
+        "使用系数",
+        "constant torque with the same damage as a duty cycle",
+        "变载荷等效成恒定载荷"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1308-equivalent-load",
+      "guidance": "Use this to turn a measured or planned load spectrum into one design load, for example for a gearbox or a bearing. High loads count far more than their share of the time: with an exponent of 6 a load of 1.4 does as much damage as eight cycles at 1.0. Give loads as a share of the nominal load.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1308-V1"
+    },
+    {
+      "id": "mechanical/M-1315",
+      "name": "Life distribution from test results",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Weibull or lognormal distribution fitted to the lives of tested parts, with parts that did not fail, and the life for a wanted reliability.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tests",
+          "description": "Tested parts, one row each. Use one unit for all lives: cycles, hours or kilometres.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "life",
+              "description": "Life of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "t_i"
+            },
+            {
+              "name": "failed_count",
+              "description": "Number of parts that failed at this life.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "f_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "one failed part",
+                "unit": "1"
+              },
+              "symbol_latex": "f_i"
+            },
+            {
+              "name": "stopped_count",
+              "description": "Number of parts that were still good when the test was stopped at this life.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "g_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "none",
+                "unit": "1"
+              },
+              "symbol_latex": "g_{i}"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "distribution",
+          "description": "Kind of distribution.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "weibull",
+            "lognormal"
+          ],
+          "default": {
+            "value": "weibull",
+            "reason": "usual for bearings, gears and springs"
+          }
+        },
+        {
+          "name": "reliability",
+          "description": "Share of parts that has to reach the reliable life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 99.9999,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "gives the B10 life",
+            "unit": "percent"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "target_life",
+          "description": "Life for which the reliability is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "t_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reliable_life",
+          "description": "Life that the wanted share of parts reaches.",
+          "unit": "1",
+          "symbol": "t_R",
+          "symbol_latex": "t_{R}"
+        },
+        {
+          "name": "target_reliability",
+          "description": "Share of parts that reaches the target life.",
+          "unit": "percent",
+          "symbol": "R_z",
+          "symbol_latex": "R_{z}"
+        },
+        {
+          "name": "shape",
+          "description": "Shape of the Weibull distribution.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "scale",
+          "description": "Life by which 63.2 % have failed.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "log_deviation",
+          "description": "Standard deviation of the natural logarithms of life.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "median_life",
+          "description": "Life that half of the parts reach.",
+          "unit": "1",
+          "symbol": "t_50",
+          "symbol_latex": "t_{\\mathrm{50}}"
+        },
+        {
+          "name": "mean_life",
+          "description": "Mean life.",
+          "unit": "1",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "scatter_ratio",
+          "description": "Life reached by 10 % over life reached by 90 %.",
+          "unit": "1",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "failures",
+          "description": "Number of failed parts.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "sample_size",
+          "description": "Number of tested parts.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_i = f_i + g_i, r = Σf_i, n = Σn_i",
+          "latex": "n_i = f_i + g_i, \\quad r = \\sum f_i, \\quad n = \\sum n_i"
+        },
+        {
+          "text": "weibull: R(t) = exp(−(t/η)^β)",
+          "latex": "\\text{Weibull: } R(t) = \\exp \\left[ -(t / \\eta)^{\\beta} \\right]"
+        },
+        {
+          "text": "Σn_i·t_i^β·ln t_i/Σn_i·t_i^β − 1/β = Σf_i·ln t_i/r",
+          "latex": "\\frac{\\sum n_i t_i^{\\beta} \\ln t_i}{\\sum n_i t_i^{\\beta}} - \\frac{1}{\\beta} = \\frac{1}{r} \\sum f_i \\ln t_i"
+        },
+        {
+          "text": "η = (Σn_i·t_i^β/r)^(1/β)",
+          "latex": "\\eta = \\left( \\frac{\\sum n_i t_i^{\\beta}}{r} \\right)^{1 / \\beta}"
+        },
+        {
+          "text": "t_R = η·(−ln R)^(1/β), t_m = η·Γ(1 + 1/β)",
+          "latex": "t_R = \\eta (-\\ln R)^{1 / \\beta}, \\quad t_m = \\eta \\, \\Gamma \\left( 1 + \\frac{1}{\\beta} \\right)"
+        },
+        {
+          "text": "lognormal: μ = Σf_i·ln t_i/n, s = √(Σf_i·(ln t_i − μ)²/(n − 1))",
+          "latex": "\\text{lognormal: } \\mu = \\frac{\\sum f_i \\ln t_i}{n}, \\quad s = \\sqrt{\\frac{\\sum f_i (\\ln t_i - \\mu)^2}{n - 1}}"
+        },
+        {
+          "text": "t_R = exp(μ − s·Φ⁻¹(R)), t_m = exp(μ + s²/2)",
+          "latex": "t_R = \\exp \\left[ \\mu - s \\, \\Phi^{-1}(R) \\right], \\quad t_m = \\exp \\left( \\mu + \\frac{s^2}{2} \\right)"
+        },
+        {
+          "text": "T_N = t_10/t_90",
+          "latex": "T_N = \\frac{t_{10}}{t_{90}}"
+        }
+      ],
+      "assumptions": [
+        "All parts were tested in the same way and fail for the same reason.",
+        "Life starts at zero; there is no time without failures."
+      ],
+      "limitations": [
+        "This is the best estimate, without a confidence range; small samples give a shape that is too high.",
+        "A reliability far above what the sample size can show is an extrapolation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Maximum likelihood fit of a life distribution with tests stopped early",
+          "license_status": "own_derivation",
+          "note": "A failed part adds the density at its life to the likelihood, a part that was stopped early adds the survival probability. For the Weibull distribution the derivative by the scale gives η^β = Σt^β/r and leaves one equation for β. For the lognormal distribution mean and deviation of the logarithms are used, the deviation with n − 1."
+        }
+      ],
+      "related": [
+        "mechanical/M-3108",
+        "mechanical/M-1115",
+        "mechanical/M-1304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1315.yaml"
+      },
+      "name_zh": "试验寿命的 Weibull 与对数正态分布",
+      "keywords": [
+        "weibull",
+        "life distribution",
+        "B10 life",
+        "lognormal life",
+        "reliability test",
+        "censored data",
+        "suspended tests",
+        "威布尔分布",
+        "寿命分布",
+        "存活率",
+        "B10 寿命",
+        "b10 life from broken test parts",
+        "疲劳试验得到 B10"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1315-life-distribution",
+      "guidance": "Use this to read a life with a wanted reliability from a handful of tests. Parts that did not fail count too: enter them as stopped, or the life comes out too low. A shape above 1 means wear or fatigue, a shape below 1 early failures. For bearings with a known rating see mechanical/M-3108.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1315-V1"
     },
     {
       "id": "mechanical/M-1319",
@@ -208467,7 +209044,7 @@
       "group": "machine-fatigue",
       "slug": "m-1319-impact-factor",
       "guidance": "Use this for dropped loads, stops and hits when the stiffness of the struck part is known. A soft part gets a much lower force than a stiff one. Even a load that is put on suddenly without any fall gives twice its weight. For stops with rubber or springs see mechanical/M-5606.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211082,7 +211659,7 @@
       "group": "shafts",
       "slug": "m-1501-shaft-section",
       "guidance": "Use this for the nominal stress of a shaft end with keyways or flats, or for the weight and stiffness of a hollow shaft. A normal keyway takes about 10 to 15 % off the section modulus. The notch effect of the keyway comes on top and is usually larger.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211372,7 +211949,7 @@
       "group": "machine-fatigue",
       "slug": "m-1502-bar-torsion",
       "guidance": "Use this for square and flat drive bars, hexagonal keys and other solid bars that are not round. The highest stress lies in the middle of the long side, where the edge is closest to the axis, and not in the corners. A round bar of the same area is always stiffer.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211730,7 +212307,7 @@
       "group": "machine-fatigue",
       "slug": "m-1503-column-buckling",
       "guidance": "Use this for push rods, piston rods, screws and struts in machines. Long rods fail by Euler and only the stiffness counts; a stronger steel does not help. Short rods follow the parabola, where the yield strength counts. An off-centre load of a few tenths of the radius lowers the load a lot.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -212215,7 +212792,7 @@
       "group": "shafts",
       "slug": "m-2003-shaft-reactions",
       "guidance": "Use this as the first step of a shaft design. Put the forces of gears and belts in as they act on the shaft, with their signs. The result gives the loads for the bearing choice and the moment for a first diameter. Then check the notches with mechanical/M-2009 and the deflection with mechanical/M-2101.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213621,7 +214198,7 @@
       "group": "shafts",
       "slug": "m-2009-shaft-diameter-criteria",
       "guidance": "Use this to compare the common design lines for one section of a shaft. Goodman is a good choice for most steels, Gerber comes closer to tests on ductile steel, and Soderberg is the strictest. A single section that is already sized with corrected fatigue limits can also be checked with mechanical/M-2007.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -216631,6 +217208,643 @@
       "featured_case": "M-2205-V1"
     },
     {
+      "id": "mechanical/M-2208",
+      "name": "Woodruff key",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure in hub and shaft and shear stress of a Woodruff key from the shape of its disc, with the torque for given limits.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shaft_diameter",
+          "description": "Shaft diameter at the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "key_width",
+          "description": "Width of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "key_disc_diameter",
+          "description": "Diameter of the disc from which the key is cut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "key_height",
+          "description": "Full height of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "shaft_depth",
+          "description": "Depth of the slot in the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "allowable_pressure_hub",
+          "description": "Allowable pressure of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_N",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{N}"
+        },
+        {
+          "name": "allowable_pressure_shaft",
+          "description": "Allowable pressure of shaft and key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_W",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{W}"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_hub",
+          "description": "Pressure between key and hub.",
+          "unit": "MPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "pressure_shaft",
+          "description": "Pressure between key and shaft.",
+          "unit": "MPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the key at the shaft surface.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest ratio of a stress to its limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "allowable_torque",
+          "description": "Torque for the given limits.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Force on the key.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "chord_length",
+          "description": "Length of the key at the shaft surface.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "hub_area",
+          "description": "Side area of the key in the hub.",
+          "unit": "mm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "shaft_area",
+          "description": "Side area of the key in the shaft.",
+          "unit": "mm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S(y) = R²·arccos((R − y)/R) − (R − y)·√(y·(D − y)), R = D/2",
+          "latex": "S(y) = R^2 \\arccos \\frac{R - y}{R} - (R - y) \\sqrt{y (D - y)}, \\quad R = \\frac{D}{2}"
+        },
+        {
+          "text": "A_1 = S(t), A_2 = S(h) − S(t), l = 2·√(t·(D − t))",
+          "latex": "A_1 = S(t), \\quad A_2 = S(h) - S(t), \\quad l = 2 \\sqrt{t (D - t)}"
+        },
+        {
+          "text": "F = 2·T/d",
+          "latex": "F = \\frac{2 T}{d}"
+        },
+        {
+          "text": "p_1 = F/A_1, p_2 = F/A_2, τ = F/(b·l)",
+          "latex": "p_1 = \\frac{F}{A_1}, \\quad p_2 = \\frac{F}{A_2}, \\quad \\tau = \\frac{F}{b l}"
+        },
+        {
+          "text": "u = max(p_1/p_W, p_2/p_N, τ/τ_zul), T_zul = T/u",
+          "latex": "u = \\max \\left( \\frac{p_1}{p_W}, \\frac{p_2}{p_N}, \\frac{\\tau}{\\tau_{zul}} \\right), \\quad T_{zul} = \\frac{T}{u}"
+        }
+      ],
+      "assumptions": [
+        "The pressure is even over each side area.",
+        "The shaft surface is taken as flat across the key width; t is measured there."
+      ],
+      "limitations": [
+        "The deep slot weakens the shaft more than a parallel key; check the shaft with a notch factor.",
+        "For alternating torque use lower limits.",
+        "Dimensions of standard keys are inputs; take them from the standard or the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium of a disc-shaped key between shaft and hub",
+          "license_status": "own_derivation",
+          "note": "The side of the key is a part of a circle. A straight line at the shaft surface divides it into the area in the shaft and the area in the hub; its length times the key width is the shear area. The force 2·T/d acts evenly on each area."
+        }
+      ],
+      "related": [
+        "mechanical/M-2205",
+        "mechanical/M-1501",
+        "mechanical/M-2503"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2208.yaml"
+      },
+      "name_zh": "半圆键强度",
+      "keywords": [
+        "woodruff key",
+        "half moon key",
+        "disc key",
+        "半圆键",
+        "半圆键强度",
+        "半圆键挤压",
+        "月牙键",
+        "half moon key torque",
+        "半圆键传扭矩"
+      ],
+      "group": "shafts",
+      "slug": "m-2208-woodruff-key",
+      "guidance": "Use this for small shafts and tapered shaft ends, where a Woodruff key is easy to fit and cannot tip out. Only a narrow strip of the key stands in the hub, so the pressure there usually decides. The deep slot costs shaft strength.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2208-V1"
+    },
+    {
+      "id": "mechanical/M-2307",
+      "name": "Splined joint: tooth pressure and shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure on the flanks of a straight-sided or involute spline, shear in the teeth and in the core of the shaft, with the length and the torque for given limits.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "tooth_count",
+          "description": "Number of teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "outer_contact_diameter",
+          "description": "Outer end of the contact: tip of the shaft teeth less chamfer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "inner_contact_diameter",
+          "description": "Inner end of the contact: tip of the hub teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length over which the teeth touch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "load_share",
+          "description": "Share of the teeth that carry. Tooth spacing errors keep some teeth off; ask for a value that fits the accuracy.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "tooth_thickness",
+          "description": "Thickness of a shaft tooth where it could shear off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "root_diameter",
+          "description": "Diameter at the foot of the shaft teeth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "bore_diameter",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable pressure. It is much lower if the joint slides under load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{zul}}"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure",
+          "description": "Mean pressure on the flanks that carry.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "pressure_utilization",
+          "description": "Pressure over allowable value.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "required_length",
+          "description": "Length for the allowable pressure.",
+          "unit": "mm",
+          "symbol": "l_req",
+          "symbol_latex": "l_{\\mathrm{req}}"
+        },
+        {
+          "name": "tooth_shear_stress",
+          "description": "Mean shear stress in the teeth.",
+          "unit": "MPa",
+          "symbol": "τ_z",
+          "symbol_latex": "\\tau_{z}"
+        },
+        {
+          "name": "tooth_shear_utilization",
+          "description": "Tooth shear stress over allowable value.",
+          "unit": "1",
+          "symbol": "u_z",
+          "symbol_latex": "u_{z}"
+        },
+        {
+          "name": "core_shear_stress",
+          "description": "Torsional stress at the foot circle, without notch effect.",
+          "unit": "MPa",
+          "symbol": "τ_t",
+          "symbol_latex": "\\tau_{t}"
+        },
+        {
+          "name": "core_utilization",
+          "description": "Torsional stress over allowable value.",
+          "unit": "1",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "allowable_torque",
+          "description": "Torque for the given limits.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Force at the mean diameter.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "contact_height",
+          "description": "Height of the contact.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean diameter of the contact.",
+          "unit": "mm",
+          "symbol": "d_m",
+          "symbol_latex": "d_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h = (d_a − d_i)/2, d_m = (d_a + d_i)/2, F = 2·T/d_m",
+          "latex": "h = \\frac{d_a - d_i}{2}, \\quad d_m = \\frac{d_a + d_i}{2}, \\quad F = \\frac{2 T}{d_m}"
+        },
+        {
+          "text": "p = F/(ψ·z·h·l)",
+          "latex": "p = \\frac{F}{\\psi z h l}"
+        },
+        {
+          "text": "τ_z = F/(ψ·z·s·l)",
+          "latex": "\\tau_z = \\frac{F}{\\psi z s l}"
+        },
+        {
+          "text": "τ_t = 16·T/(π·d_f³·(1 − (d_0/d_f)⁴))",
+          "latex": "\\tau_t = \\frac{16 T}{\\pi d_f^3 \\left[ 1 - (d_0 / d_f)^4 \\right]}"
+        },
+        {
+          "text": "u_p = p/p_zul, u_z = τ_z/τ_zul, u_t = τ_t/τ_zul",
+          "latex": "u_p = \\frac{p}{p_{zul}}, \\quad u_z = \\frac{\\tau_z}{\\tau_{zul}}, \\quad u_t = \\frac{\\tau_t}{\\tau_{zul}}"
+        },
+        {
+          "text": "l_req = l·u_p, T_zul = T/max(u_p, u_z, u_t)",
+          "latex": "l_{req} = l u_p, \\quad T_{zul} = \\frac{T}{\\max(u_p, u_z, u_t)}"
+        }
+      ],
+      "assumptions": [
+        "The pressure is even over the length and the height of the teeth that carry.",
+        "Only torque acts; side loads and tilting add pressure at the ends."
+      ],
+      "limitations": [
+        "The notch effect at the foot of the teeth is not in the torsional stress; it matters for fatigue.",
+        "The bursting stress of a thin hub is not checked.",
+        "Standards such as DIN 5466 and GB/T 17855 have finer methods; they were not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium of a splined joint",
+          "license_status": "own_derivation",
+          "note": "The torque acts as tangential forces at the middle of the tooth contact, shared by the teeth that carry. On a sloping flank the normal force grows by 1/cos α and so does the flank area, so the pressure is the same as on a straight tooth of the same contact height. The core is the full circle at the foot of the shaft teeth."
+        }
+      ],
+      "related": [
+        "mechanical/M-2205",
+        "mechanical/M-2005",
+        "mechanical/M-7109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2307.yaml"
+      },
+      "name_zh": "花键挤压、剪切与轴心扭转",
+      "keywords": [
+        "spline pressure",
+        "splined shaft torque",
+        "involute spline strength",
+        "straight-sided spline",
+        "sliding spline",
+        "花键挤压强度",
+        "矩形花键强度",
+        "渐开线花键强度",
+        "滑移花键比压",
+        "花键轴扭转",
+        "splined shaft length for torque",
+        "花键连接长度"
+      ],
+      "group": "shafts",
+      "slug": "m-2307-spline-pressure",
+      "guidance": "Use this for a first check of a splined shaft with straight or involute teeth. For a joint that slides under load, as in a gearbox or a cardan shaft, use a far lower allowable pressure than for a fixed one. Long splines do not help much, because the shaft twists and the first part takes most of the torque.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2307-V1"
+    },
+    {
       "id": "mechanical/M-2401",
       "name": "Interference fit: joint pressure, torque capacity and stress",
       "version": "1.0.0",
@@ -217735,6 +218949,902 @@
       "featured_case": "M-2405-V2"
     },
     {
+      "id": "mechanical/M-2407",
+      "name": "Interference fit at speed and temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure, torque capacity and hub stress of a press or shrink fit at running speed and temperature, and the speed at which the hub comes loose.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint_diameter",
+          "description": "Nominal diameter of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hub_diameter",
+          "description": "Outside diameter of the hub.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shaft_bore",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "joint_length",
+          "description": "Length over which hub and shaft touch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "interference",
+          "description": "Interference of the joint at rest and room temperature; use the smallest.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "interference_loss",
+          "description": "Interference lost because the surface peaks are flattened when the parts are joined.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no loss; give it for rough surfaces",
+            "unit": "um"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "speed",
+          "description": "Speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "rpm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "at rest",
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "hub_temperature_rise",
+          "description": "Hub temperature above room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_h",
+          "unit": "delta_degC",
+          "default": {
+            "value": 0.0,
+            "reason": "room temperature",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_h"
+        },
+        {
+          "name": "shaft_temperature_rise",
+          "description": "Shaft temperature above room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_s",
+          "unit": "delta_degC",
+          "default": {
+            "value": 0.0,
+            "reason": "room temperature",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "hub_modulus",
+          "description": "Modulus of elasticity of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{h}"
+        },
+        {
+          "name": "hub_poisson_ratio",
+          "description": "Poisson's ratio of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_{h}"
+        },
+        {
+          "name": "shaft_modulus",
+          "description": "Modulus of elasticity of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "shaft_poisson_ratio",
+          "description": "Poisson's ratio of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1",
+            "reason": "Poisson's ratio of solids lies between 0 and 0.5"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_{s}"
+        },
+        {
+          "name": "hub_density",
+          "description": "Density of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_h",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{h}"
+        },
+        {
+          "name": "shaft_density",
+          "description": "Density of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "hub_expansion",
+          "description": "Expansion coefficient of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_h",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "default": {
+            "value": 1.2e-05,
+            "reason": "steel",
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha_h"
+        },
+        {
+          "name": "shaft_expansion",
+          "description": "Expansion coefficient of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_s",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "default": {
+            "value": 1.2e-05,
+            "reason": "steel",
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha_{s}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1",
+            "reason": "friction coefficients of metal joints are well below 1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "torque",
+          "description": "Torque of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "hub_yield_strength",
+          "description": "Yield strength of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure",
+          "description": "Joint pressure at speed and temperature.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "pressure_at_rest",
+          "description": "Joint pressure at rest and room temperature.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "remaining_interference",
+          "description": "Interference left; below zero is a gap.",
+          "unit": "um",
+          "symbol": "U_n",
+          "symbol_latex": "U_{n}"
+        },
+        {
+          "name": "loss_from_speed",
+          "description": "Interference lost by the growth from speed.",
+          "unit": "um",
+          "symbol": "Δ_n",
+          "symbol_latex": "\\Delta_{n}"
+        },
+        {
+          "name": "loss_from_heat",
+          "description": "Interference lost by heat; below zero it grows.",
+          "unit": "um",
+          "symbol": "Δ_t",
+          "symbol_latex": "\\Delta_{t}"
+        },
+        {
+          "name": "release_speed",
+          "description": "Speed at which the joint has no pressure left, at this temperature.",
+          "unit": "rpm",
+          "symbol": "n_0",
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Torque at which the joint slips.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "slip_safety",
+          "description": "Slip torque over torque.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "hub_hoop_stress",
+          "description": "Hoop stress at the bore of the hub.",
+          "unit": "MPa",
+          "symbol": "σ_h",
+          "symbol_latex": "\\sigma_{h}"
+        },
+        {
+          "name": "hub_equivalent_stress",
+          "description": "Von Mises stress at the bore of the hub.",
+          "unit": "MPa",
+          "symbol": "σ_v",
+          "symbol_latex": "\\sigma_{v}"
+        },
+        {
+          "name": "hub_yield_safety",
+          "description": "Yield strength over von Mises stress.",
+          "unit": "1",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = d/D, q = d_i/d, ω = π·n/30",
+          "latex": "Q = \\frac{d}{D}, \\quad q = \\frac{d_i}{d}, \\quad \\omega = \\frac{\\pi n}{30}"
+        },
+        {
+          "text": "σ_1 = ρ_h/4·ω²·[(3 + ν_h)·D² + (1 − ν_h)·d²]/4",
+          "latex": "\\sigma_1 = \\frac{\\rho_h \\omega^2}{16} \\left[ (3 + \\nu_h) D^2 + (1 - \\nu_h) d^2 \\right]"
+        },
+        {
+          "text": "σ_2 = ρ_s/4·ω²·[(3 + ν_s)·d_i² + (1 − ν_s)·d²]/4",
+          "latex": "\\sigma_2 = \\frac{\\rho_s \\omega^2}{16} \\left[ (3 + \\nu_s) d_i^2 + (1 - \\nu_s) d^2 \\right]"
+        },
+        {
+          "text": "Δ_n = d·(σ_1/E_h − σ_2/E_s), Δ_t = d·(α_h·Δt_h − α_s·Δt_s)",
+          "latex": "\\Delta_n = d \\left( \\frac{\\sigma_1}{E_h} - \\frac{\\sigma_2}{E_s} \\right), \\quad \\Delta_t = d (\\alpha_h \\Delta t_h - \\alpha_s \\Delta t_s)"
+        },
+        {
+          "text": "U_n = U − G − Δ_t − Δ_n",
+          "latex": "U_n = U - G - \\Delta_t - \\Delta_n"
+        },
+        {
+          "text": "K = [(1 + Q²)/(1 − Q²) + ν_h]/E_h + [(1 + q²)/(1 − q²) − ν_s]/E_s",
+          "latex": "K = \\frac{1}{E_h} \\left( \\frac{1 + Q^2}{1 - Q^2} + \\nu_h \\right) + \\frac{1}{E_s} \\left( \\frac{1 + q^2}{1 - q^2} - \\nu_s \\right)"
+        },
+        {
+          "text": "p = U_n/(d·K), T_max = μ·p·π·d²·l/2",
+          "latex": "p = \\frac{U_n}{d K}, \\quad T_{max} = \\frac{\\pi}{2} \\mu p d^2 l"
+        },
+        {
+          "text": "n_0 = n·√((U − G − Δ_t)/Δ_n)",
+          "latex": "n_0 = n \\sqrt{\\frac{U - G - \\Delta_t}{\\Delta_n}}"
+        },
+        {
+          "text": "σ_h = p·(1 + Q²)/(1 − Q²) + σ_1, σ_v = √(σ_h² + σ_h·p + p²)",
+          "latex": "\\sigma_h = p \\frac{1 + Q^2}{1 - Q^2} + \\sigma_1, \\quad \\sigma_v = \\sqrt{\\sigma_h^2 + \\sigma_h p + p^2}"
+        }
+      ],
+      "assumptions": [
+        "Hub and shaft are plain rings of even thickness and stay elastic; each has one temperature.",
+        "Shaft and hub have the same length in the axial direction under stress (plane stress, no end effects)."
+      ],
+      "limitations": [
+        "Blades, webs and collars change the growth; use a finite element model for impellers.",
+        "Start-up can be the worst case, when the hub is warmer than the shaft.",
+        "Moduli are taken at one value; they fall with temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two thick-walled cylinders pressed together (Lamé equations, plane stress)",
+          "license_status": "own_derivation",
+          "note": "Under the joint pressure p the hub bore widens by p·d/E_h·[(1 + Q²)/(1 − Q²) + ν_h] and the shaft shrinks by p·d/E_s·[(1 + q²)/(1 − q²) − ν_s], with Q = d/D and q = d_i/d. The two add up to the effective interference. DIN 7190-1 and GB/T 5371 use the same elastic relations; neither text was read."
+        },
+        {
+          "title": "Growth of a spinning hub and shaft (plane stress)",
+          "license_status": "own_derivation",
+          "note": "From the equilibrium of a spinning ring with free edges at the radii a < b: hoop stress at the inside ρ·ω²/4·[(3 + ν)·b² + (1 − ν)·a²], at the outside ρ·ω²/4·[(3 + ν)·a² + (1 − ν)·b²]. Stress over modulus times diameter is the growth. Growth from speed, from heat and from the joint pressure add up."
+        }
+      ],
+      "related": [
+        "mechanical/M-2401",
+        "mechanical/M-1014",
+        "mechanical/M-7311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2407.yaml"
+      },
+      "name_zh": "过盈配合在高速与温度下的压力",
+      "keywords": [
+        "press fit speed",
+        "shrink fit centrifugal force",
+        "release speed",
+        "hub loosens at speed",
+        "interference at temperature",
+        "impeller shrink fit",
+        "过盈配合离心力",
+        "松脱转速",
+        "过盈配合温度",
+        "高速过盈连接",
+        "shrink fitted impeller comes loose at speed",
+        "叶轮热装转速松脱"
+      ],
+      "group": "interference-fits",
+      "slug": "m-2407-press-fit-speed",
+      "guidance": "Use this for impellers, rotors, couplings and grinding wheels that are shrunk on a shaft and run fast. The hub grows more than the shaft, so the grip falls with the square of the speed. Check also the start, when a light hub warms up before the shaft.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2407-V1"
+    },
+    {
+      "id": "mechanical/M-2413",
+      "name": "Taper joint: self-locking, press-on force and torque",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque capacity, pressure and release force of a tapered shaft end pressed into a hub, whether the cone locks itself, and how far it moves when it is pressed on.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_force",
+          "description": "Force with which the cone is pressed on.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Diameter in the middle of the contact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length of the contact along the axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "taper",
+          "description": "Taper as diameter change over length, for example 0.1 for 1:10.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "cone_angle",
+          "description": "Full angle of the cone, instead of taper.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 120.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the cone. Use a low value for the torque.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1",
+            "reason": "friction coefficients of metal joints are well below 1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "torque",
+          "description": "Torque that the joint has to carry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety against slipping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "hub_diameter",
+          "description": "Outside diameter of the hub, for the advance and the hub stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque_capacity",
+          "description": "Torque at which the cone slips.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "slip_safety",
+          "description": "Slip torque over torque.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "required_axial_force",
+          "description": "Press-on force for the torque and the safety.",
+          "unit": "kN",
+          "symbol": "F_req",
+          "symbol_latex": "F_{\\mathrm{req}}"
+        },
+        {
+          "name": "release_force",
+          "description": "Force that pulls the cone off; below zero it slides out by itself.",
+          "unit": "kN",
+          "symbol": "F_l",
+          "symbol_latex": "F_l"
+        },
+        {
+          "name": "locking_ratio",
+          "description": "Friction over slope; above 1 the cone locks itself.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure in the joint.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "normal_force",
+          "description": "Normal force on the cone.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "interference",
+          "description": "Interference that belongs to the pressure.",
+          "unit": "um",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "advance",
+          "description": "Way of the hub from first contact.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "hub_equivalent_stress",
+          "description": "Von Mises stress at the bore of the hub.",
+          "unit": "MPa",
+          "symbol": "σ_v",
+          "symbol_latex": "\\sigma_{v}"
+        },
+        {
+          "name": "half_angle",
+          "description": "Half of the cone angle.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "taper_value",
+          "description": "Taper as diameter change over length.",
+          "unit": "1",
+          "symbol": "C_0",
+          "symbol_latex": "C_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "α = γ/2 or tan α = C/2",
+          "latex": "\\alpha = \\frac{\\gamma}{2} \\quad \\text{or} \\quad \\tan \\alpha = \\frac{C}{2}"
+        },
+        {
+          "text": "N = F_a/(sin α + μ·cos α)",
+          "latex": "N = \\frac{F_a}{\\sin \\alpha + \\mu \\cos \\alpha}"
+        },
+        {
+          "text": "p = N·cos α/(π·d_m·l), T_max = μ·N·d_m/2",
+          "latex": "p = \\frac{N \\cos \\alpha}{\\pi d_m l}, \\quad T_{max} = \\frac{\\mu N d_m}{2}"
+        },
+        {
+          "text": "F_l = N·(μ·cos α − sin α), s = μ/tan α",
+          "latex": "F_l = N (\\mu \\cos \\alpha - \\sin \\alpha), \\quad s = \\frac{\\mu}{\\tan \\alpha}"
+        },
+        {
+          "text": "S_r = T_max/T, F_req = F_a·S·T/T_max",
+          "latex": "S_r = \\frac{T_{max}}{T}, \\quad F_{req} = F_a \\frac{S T}{T_{max}}"
+        },
+        {
+          "text": "Q = d_m/D, U = 2·p·d_m/(E·(1 − Q²)), a = U/(2·tan α)",
+          "latex": "Q = \\frac{d_m}{D}, \\quad U = \\frac{2 p d_m}{E (1 - Q^2)}, \\quad a = \\frac{U}{2 \\tan \\alpha}"
+        },
+        {
+          "text": "σ_v = p·√(3 + Q⁴)/(1 − Q²)",
+          "latex": "\\sigma_v = p \\frac{\\sqrt{3 + Q^4}}{1 - Q^2}"
+        }
+      ],
+      "assumptions": [
+        "The pressure is even over the cone; both angles are equal.",
+        "The normal force stays after pressing on, held by friction or by the nut.",
+        "For the advance the shaft is solid and hub and shaft have the same modulus."
+      ],
+      "limitations": [
+        "The surface peaks flatten in addition; the real advance is somewhat larger.",
+        "If a key carries part of the torque, count only the rest here.",
+        "Vibration and heat can loosen a cone that is only just self-locking."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium of a cone pressed into a tapered hub",
+          "license_status": "own_derivation",
+          "note": "The normal force N on the cone has the axial part N·sin α. Friction acts against the motion: it adds N·μ·cos α when the cone is pressed on and holds back N·μ·cos α when it is pulled off. If friction holds more than the cone pushes out, tan α < μ, the joint locks itself. The advance follows from the Lamé equations for a solid shaft and a hub of one material."
+        }
+      ],
+      "related": [
+        "mechanical/M-2401",
+        "mechanical/M-7103",
+        "mechanical/M-2205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2413.yaml"
+      },
+      "name_zh": "圆锥连接：自锁、压入力与传扭",
+      "keywords": [
+        "taper joint",
+        "tapered shaft end",
+        "self-locking taper",
+        "cone friction joint",
+        "morse taper holding",
+        "taper press fit",
+        "圆锥连接",
+        "圆锥面自锁",
+        "锥面过盈",
+        "锥轴传递扭矩",
+        "莫氏锥度自锁",
+        "taper sticks in the hub",
+        "锥度自锁"
+      ],
+      "group": "interference-fits",
+      "slug": "m-2413-taper-joint",
+      "guidance": "Use this for tapered shaft ends, tool tapers and hubs that a nut pulls onto a cone. A slim cone gives a high pressure for a small force and holds itself, but it needs a puller to come off. A steep cone comes off by itself when the nut is loosened. Use the lowest likely friction for the torque and the highest for the puller.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2413-V1"
+    },
+    {
       "id": "mechanical/M-2503",
       "name": "Pinned shaft-hub joint: cross pin and lengthwise pin",
       "version": "1.0.0",
@@ -218054,7 +220164,7 @@
       "group": "shafts",
       "slug": "m-2503-pin-hub-joint",
       "guidance": "Use this for levers, collars and small gears that are held by a pin. The pin is often meant to be the weakest part and to shear first. The hole weakens the shaft, so a pin of a quarter of the shaft diameter is a common size. A lengthwise pin in the joint line needs shaft and hub of similar hardness, or the drill runs off.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220057,7 +222167,7 @@
       "group": "rolling-bearings",
       "slug": "m-3113-bearing-load-distribution",
       "guidance": "Use this to find the load of the most loaded ball or roller for a contact stress check, or to see how clearance narrows the load zone. The often used rule Q = 5 F/n already covers a normal clearance. A slight preload spreads the load over more elements and makes the bearing stiffer.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223391,7 +225501,7 @@
       "group": "linear-motion",
       "slug": "m-3503-linear-carriage-loads",
       "guidance": "Use this to choose the size and the spacing of the carriages of a machine table. Run it once for each load case: steady running, speeding up with the inertia force at the centre of gravity, and working. A longer spacing lowers the load from tilting. Put the drive close to the line of the forces.",
-      "updated": "2026-12-22T14:08:17+00:00",
+      "updated": "2026-12-22T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -242187,6 +244297,1356 @@
       "featured_case": "M-6311-X1"
     },
     {
+      "id": "mechanical/M-6403",
+      "name": "Rope reeving of hoists: rope pull and efficiency",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rope pull at the drum for lifting and lowering with a tackle, its efficiency, the rope speed and the breaking force that the rope needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_mass",
+          "description": "Mass of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "hook_mass",
+          "description": "Mass of hook block, slings and lifting gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_0",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "part of the load",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "falls_per_end",
+          "description": "Rope falls that carry the hook block, for each rope end at the drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "rope_ends",
+          "description": "Rope ends at the drum: 1, or 2 for a twin drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "single drum",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "guide_sheaves",
+          "description": "Fixed sheaves between the tackle and the drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "rope runs straight to the drum",
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "sheave_efficiency",
+          "description": "Efficiency of one sheave, from the maker or from the crane standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "percent",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent",
+            "reason": "a sheave that turns loses a few percent"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "hook_speed",
+          "description": "Lifting speed of the hook.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "breaking_force",
+          "description": "Minimum breaking force of the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_B",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{B}"
+        },
+        {
+          "name": "required_safety",
+          "description": "Required safety of the rope, from the crane standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rope_pull_lifting",
+          "description": "Rope force at the drum when lifting.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "rope_pull_lowering",
+          "description": "Rope force at the drum when lowering.",
+          "unit": "kN",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "rope_pull_ideal",
+          "description": "Rope force without losses.",
+          "unit": "kN",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "dead_end_force",
+          "description": "Force at the fixed end of the rope when lifting.",
+          "unit": "kN",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "reeving_ratio",
+          "description": "Rope speed over hook speed.",
+          "unit": "1",
+          "symbol": "i_0",
+          "symbol_latex": "i_0"
+        },
+        {
+          "name": "reeving_efficiency",
+          "description": "Efficiency of tackle and guide sheaves.",
+          "unit": "percent",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "hoisted_weight",
+          "description": "Weight of load and hook block.",
+          "unit": "kN",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "rope_speed",
+          "description": "Speed of the rope at the drum.",
+          "unit": "m/min",
+          "symbol": "v_r",
+          "symbol_latex": "v_{r}"
+        },
+        {
+          "name": "drum_power",
+          "description": "Power at the drum when lifting.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "rope_safety",
+          "description": "Breaking force over rope pull when lifting.",
+          "unit": "1",
+          "symbol": "S_1",
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "required_breaking_force",
+          "description": "Breaking force that the rope needs.",
+          "unit": "kN",
+          "symbol": "F_Breq",
+          "symbol_latex": "F_{\\mathrm{Breq}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = (m + m_0)·g, g = 9.80665 m/s²",
+          "latex": "G = (m + m_0) g, \\quad g = 9.80665 \\text{ m/s}^2"
+        },
+        {
+          "text": "F_1 = G/(z·(1 + η + … + η^(i−1))·η^j)",
+          "latex": "F_1 = \\frac{G}{z \\, \\eta^j (1 + \\eta + \\dots + \\eta^{i-1})}"
+        },
+        {
+          "text": "F_2 = G·η^j/(z·(1 + η⁻¹ + … + η^(1−i)))",
+          "latex": "F_2 = \\frac{G \\eta^j}{z (1 + \\eta^{-1} + \\dots + \\eta^{1-i})}"
+        },
+        {
+          "text": "F_0 = G/(z·i), η_r = F_0/F_1, F_e = F_1·η^(j+i−1)",
+          "latex": "F_0 = \\frac{G}{z i}, \\quad \\eta_r = \\frac{F_0}{F_1}, \\quad F_e = F_1 \\eta^{j+i-1}"
+        },
+        {
+          "text": "v_r = i·v, P = z·F_1·v_r",
+          "latex": "v_r = i v, \\quad P = z F_1 v_r"
+        },
+        {
+          "text": "S_1 = F_B/F_1, F_Breq = S·F_1",
+          "latex": "S_1 = \\frac{F_B}{F_1}, \\quad F_{Breq} = S F_1"
+        }
+      ],
+      "assumptions": [
+        "All falls hang straight down and all sheaves have the same efficiency.",
+        "The rope comes to the drum from the hook block or over fixed guide sheaves."
+      ],
+      "limitations": [
+        "Dynamic and acceleration forces are not included; add them to the load.",
+        "Falls that slope at the highest hook position carry more by 1/cos of the angle.",
+        "The compensating sheave of a twin drum stands still and has no loss."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rope forces in a tackle with sheave losses",
+          "license_status": "own_derivation",
+          "note": "Each sheave lowers the rope force by the factor η in the direction of motion. The falls that carry the hook block therefore have the forces S, S·η, S·η², … when lifting and S, S/η, S/η², … when lowering; their sum is the load. Every guide sheave between tackle and drum adds one more loss."
+        }
+      ],
+      "related": [
+        "mechanical/M-7307",
+        "mechanical/M-6407",
+        "mechanical/M-6406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6403.yaml"
+      },
+      "name_zh": "滑轮组倍率、效率与钢丝绳拉力",
+      "keywords": [
+        "reeving",
+        "pulley block",
+        "block and tackle",
+        "rope falls",
+        "hoist rope pull",
+        "tackle efficiency",
+        "滑轮组倍率",
+        "滑轮组效率",
+        "钢丝绳拉力",
+        "起升机构",
+        "rope pull with four falls",
+        "四倍率滑轮组拉力"
+      ],
+      "group": "ropes-hoists",
+      "slug": "m-6403-rope-reeving",
+      "guidance": "Use this to choose rope, drum and motor of a hoist or a winch with a tackle. More falls lower the rope pull but make the rope longer and faster, and every sheave costs a few percent. When the load goes down the rope pull at the drum is lower than when it goes up.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6403-V1"
+    },
+    {
+      "id": "mechanical/M-6404",
+      "name": "Rope on a capstan, bollard or friction sheave",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Holding force, number of turns or slip safety of a rope around a drum, bollard or friction sheave, with the torque and the rope pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_force",
+          "description": "Larger rope force, on the side of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "holding_force",
+          "description": "Smaller rope force, on the side of the hand or the counterweight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "turns",
+          "description": "Turns of the rope around the drum; 0.5 for half a turn.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient between rope and drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "groove_angle",
+          "description": "Included angle of a V-groove. Leave out for a smooth drum or a round groove.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "drum_diameter",
+          "description": "Diameter of the drum at the middle of the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rope_diameter",
+          "description": "Diameter of the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_holding_force",
+          "description": "Smallest holding force at which the rope does not slip.",
+          "unit": "N",
+          "symbol": "S_min",
+          "symbol_latex": "S_{min}"
+        },
+        {
+          "name": "required_turns",
+          "description": "Turns needed for the given holding force.",
+          "unit": "1",
+          "symbol": "n_req",
+          "symbol_latex": "n_{\\mathrm{req}}"
+        },
+        {
+          "name": "slip_safety",
+          "description": "Holding force over the least holding force.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "force_ratio",
+          "description": "Largest ratio of the two rope forces.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "hauling_force",
+          "description": "Force to pull the load over a drum that stands still.",
+          "unit": "kN",
+          "symbol": "S_h",
+          "symbol_latex": "S_{h}"
+        },
+        {
+          "name": "effective_friction",
+          "description": "Friction coefficient with the effect of the groove.",
+          "unit": "1",
+          "symbol": "μ_e",
+          "symbol_latex": "\\mu_{e}"
+        },
+        {
+          "name": "drum_torque",
+          "description": "Torque that the rope puts on the drum.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "rope_pressure",
+          "description": "Pressure of the rope on the drum.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ_e = μ/sin(φ/2), without a groove μ_e = μ",
+          "latex": "\\mu_e = \\frac{\\mu}{\\sin(\\varphi / 2)}, \\quad \\text{no groove: } \\mu_e = \\mu"
+        },
+        {
+          "text": "m = e^(2·π·n·μ_e), S_min = S_1/m, S_h = S_1·m",
+          "latex": "m = e^{2 \\pi n \\mu_e}, \\quad S_{min} = \\frac{S_1}{m}, \\quad S_h = m S_1"
+        },
+        {
+          "text": "n_req = ln(S_1/S_2)/(2·π·μ_e)",
+          "latex": "n_{req} = \\frac{\\ln(S_1 / S_2)}{2 \\pi \\mu_e}"
+        },
+        {
+          "text": "S_r = m·S_2/S_1",
+          "latex": "S_r = \\frac{m S_2}{S_1}"
+        },
+        {
+          "text": "T = (S_1 − S_2)·D/2, p = 2·S_1/(D·d)",
+          "latex": "T = \\frac{(S_1 - S_2) D}{2}, \\quad p = \\frac{2 S_1}{D d}"
+        }
+      ],
+      "assumptions": [
+        "The rope is fully flexible and the friction coefficient is the same everywhere.",
+        "Without holding_force the torque is that at the point of slipping."
+      ],
+      "limitations": [
+        "The result reacts strongly to the friction coefficient; use a low value to hold and a high value to haul.",
+        "Several layers, or turns that ride on each other, are not covered.",
+        "Lifts and friction hoists need more checks by their standards."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Belt friction (Euler and Eytelwein) with centrifugal force",
+          "license_status": "own_derivation",
+          "note": "Equilibrium of a belt element on the pulley: dT = μ·(T − q·v²)·dβ, so (T_1 − q·v²)/(T_2 − q·v²) = e^(μ·β). In a groove with the angle φ the two flanks carry the radial force and μ becomes μ/sin(φ/2)."
+        },
+        {
+          "title": "Rope wrapped around a round body",
+          "license_status": "own_derivation",
+          "note": "Without motion the rope force can rise by e^(μ·β) at most along the wrap. Solved for the smaller force, for the wrap or for the reserve. The pressure in a groove or on a drum is the rope force over radius and rope diameter."
+        }
+      ],
+      "related": [
+        "mechanical/M-6003",
+        "mechanical/M-7203",
+        "mechanical/M-6407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6404.yaml"
+      },
+      "name_zh": "绞盘与摩擦卷筒（欧拉公式）",
+      "keywords": [
+        "capstan equation",
+        "capstan",
+        "bollard",
+        "friction winch",
+        "traction sheave",
+        "rope turns on drum",
+        "dead turns",
+        "摩擦卷筒",
+        "绞盘",
+        "欧拉公式 绳",
+        "曳引轮",
+        "缠绕圈数",
+        "turns around a bollard",
+        "绳子绕几圈拉得住"
+      ],
+      "group": "ropes-hoists",
+      "slug": "m-6404-capstan-rope",
+      "guidance": "Use this for capstans, bollards, belt winches and friction sheaves, and to see how many dead turns take the load off a rope clamp. Each extra turn multiplies the holding power, so three turns are often enough to hold tonnes by hand. Because friction sits in the exponent, a small error in it changes the result a lot.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6404-V1"
+    },
+    {
+      "id": "mechanical/M-6406",
+      "name": "Stretch of a wire rope",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How far a load on a wire rope sinks by elastic stretch, own weight, settling of the rope and heat, with the stiffness at the hook.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rope_diameter",
+          "description": "Diameter of the rope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "rope_length",
+          "description": "Length of one fall under load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "load_force",
+          "description": "Load on all falls together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the own weight",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "falls",
+          "description": "Number of falls that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one fall",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "fill_factor",
+          "description": "Metal area of the rope over the area of a circle of its diameter, from the rope maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1",
+            "reason": "the wires cannot fill more than the circle"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "rope_modulus",
+          "description": "Modulus of the rope on its metal area, from the rope maker; clearly below that of steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{r}"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass of the rope per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "own weight not counted",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "hanging",
+          "description": "yes: the rope hangs and carries its own weight. no: it lies or runs level.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "hoist rope"
+          }
+        },
+        {
+          "name": "permanent_stretch",
+          "description": "Settling of a new rope, as a share of its length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_s",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "rope has settled",
+            "unit": "percent"
+          },
+          "symbol_latex": "e_{s}"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Warming of the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "delta_degC",
+          "default": {
+            "value": 0.0,
+            "reason": "no change",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "expansion",
+          "description": "Expansion coefficient of the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "default": {
+            "value": 1.2e-05,
+            "reason": "steel",
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hook_drop",
+          "description": "How far the load sinks in all.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "load_stretch",
+          "description": "Stretch from the load.",
+          "unit": "mm",
+          "symbol": "ΔL_1",
+          "symbol_latex": "\\Delta L_1"
+        },
+        {
+          "name": "weight_stretch",
+          "description": "Stretch from the own weight.",
+          "unit": "mm",
+          "symbol": "ΔL_2",
+          "symbol_latex": "\\Delta L_2"
+        },
+        {
+          "name": "permanent_part",
+          "description": "Settling of the new rope.",
+          "unit": "mm",
+          "symbol": "ΔL_3",
+          "symbol_latex": "\\Delta L_3"
+        },
+        {
+          "name": "thermal_part",
+          "description": "Growth from heat.",
+          "unit": "mm",
+          "symbol": "ΔL_4",
+          "symbol_latex": "\\Delta L_4"
+        },
+        {
+          "name": "hook_stiffness",
+          "description": "Force at the hook per millimetre.",
+          "unit": "N/mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "metal_area",
+          "description": "Metal area of the rope.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "fall_force",
+          "description": "Force in one fall at the load.",
+          "unit": "kN",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "largest_force",
+          "description": "Force at the top of the rope.",
+          "unit": "kN",
+          "symbol": "S_max",
+          "symbol_latex": "S_{\\max}"
+        },
+        {
+          "name": "largest_stress",
+          "description": "Tensile stress at the top of the rope.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = f·π·d²/4, S = F/i",
+          "latex": "A = f \\frac{\\pi d^2}{4}, \\quad S = \\frac{F}{i}"
+        },
+        {
+          "text": "ΔL_1 = S·L/(E_r·A)",
+          "latex": "\\Delta L_1 = \\frac{S L}{E_r A}"
+        },
+        {
+          "text": "ΔL_2 = q·g·L²/(2·E_r·A), g = 9.80665 m/s²",
+          "latex": "\\Delta L_2 = \\frac{q g L^2}{2 E_r A}, \\quad g = 9.80665 \\text{ m/s}^2"
+        },
+        {
+          "text": "ΔL_3 = e_s·L, ΔL_4 = α·Δt·L",
+          "latex": "\\Delta L_3 = e_s L, \\quad \\Delta L_4 = \\alpha \\, \\Delta t \\, L"
+        },
+        {
+          "text": "ΔL = ΔL_1 + ΔL_2 + ΔL_3 + ΔL_4",
+          "latex": "\\Delta L = \\Delta L_1 + \\Delta L_2 + \\Delta L_3 + \\Delta L_4"
+        },
+        {
+          "text": "c = i·E_r·A/L, S_max = S + q·g·L, σ = S_max/A",
+          "latex": "c = \\frac{i E_r A}{L}, \\quad S_{max} = S + q g L, \\quad \\sigma = \\frac{S_{max}}{A}"
+        }
+      ],
+      "assumptions": [
+        "All falls have the same length and share the load evenly.",
+        "The rope modulus is constant in the range of the load."
+      ],
+      "limitations": [
+        "Rope on the drum and between guide sheaves also stretches; add its length if it matters.",
+        "The rope can untwist and stretch more if its end is free to turn."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic stretch of a hanging rope",
+          "license_status": "own_derivation",
+          "note": "Hooke's law on the metal area of the rope with the modulus of the rope as a whole, which is lower than that of the wires because the strands settle. The own weight grows evenly along a hanging rope, so it stretches the rope like half of the weight at the end. With several falls the hook moves by the stretch of one fall."
+        }
+      ],
+      "related": [
+        "mechanical/M-6403",
+        "mechanical/M-1319",
+        "mechanical/M-6407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6406.yaml"
+      },
+      "name_zh": "钢丝绳伸长与刚度",
+      "keywords": [
+        "wire rope stretch",
+        "rope elongation",
+        "elastic elongation of cable",
+        "rope stiffness",
+        "hoist rope sag under load",
+        "钢丝绳伸长",
+        "钢丝绳弹性伸长",
+        "钢丝绳刚度",
+        "吊索伸长",
+        "steel cable stretch",
+        "吊重钢丝绳伸长"
+      ],
+      "group": "ropes-hoists",
+      "slug": "m-6406-rope-stretch",
+      "guidance": "Use this to see how far a hook or a lift car sinks when it is loaded, or to get the stiffness of a rope for a vibration check. New ropes also settle by a few tenths of a percent and stay longer. Take modulus and metal area from the data sheet of the rope; both differ a lot between types.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6406-V1"
+    },
+    {
+      "id": "mechanical/M-6407",
+      "name": "Rope drum: capacity, torque and wall stress",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length of rope that a drum holds in one or more layers, torque and speed for the first and the last layer, and the stress in the drum wall under one layer.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rope_diameter",
+          "description": "Diameter of the rope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "drum_diameter",
+          "description": "Diameter of the drum under the rope (bottom of the grooves).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "drum_length",
+          "description": "Length of the drum for the rope, for one rope end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance from turn to turn. Left out: rope diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "layers",
+          "description": "Number of layers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one layer",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "winding",
+          "description": "stacked: a layer lies on top of the turns below. nested: it lies in the gaps.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "stacked",
+            "nested"
+          ],
+          "default": {
+            "value": "nested",
+            "reason": "the usual case; it gives the lower capacity"
+          }
+        },
+        {
+          "name": "dead_turns",
+          "description": "Turns that always stay on the drum to relieve the rope clamp.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted; crane rules ask for two or more",
+            "unit": "1"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "rope_pull",
+          "description": "Rope force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "rope_length",
+          "description": "Rope length to be wound up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "rope_speed",
+          "description": "Rope speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the drum wall under the rope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable compressive stress of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "usable_length",
+          "description": "Rope length on the full drum without the dead turns.",
+          "unit": "m",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        },
+        {
+          "name": "length_reserve",
+          "description": "Usable length less rope length.",
+          "unit": "m",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "working_turns",
+          "description": "Turns of the drum for the rope length.",
+          "unit": "1",
+          "symbol": "z_L",
+          "symbol_latex": "z_{L}"
+        },
+        {
+          "name": "turns_per_layer",
+          "description": "Turns beside each other.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "dead_length",
+          "description": "Rope length in the dead turns.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "first_layer_diameter",
+          "description": "Diameter to the middle of the rope, first layer.",
+          "unit": "mm",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "top_layer_diameter",
+          "description": "Diameter to the middle of the rope, last layer.",
+          "unit": "mm",
+          "symbol": "D_m",
+          "symbol_latex": "D_{m}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Diameter over the last layer.",
+          "unit": "mm",
+          "symbol": "D_a",
+          "symbol_latex": "D_a"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "First layer diameter over rope diameter.",
+          "unit": "1",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "torque_first_layer",
+          "description": "Torque from the rope in the first layer.",
+          "unit": "N*m",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "torque_top_layer",
+          "description": "Torque from the rope in the last layer.",
+          "unit": "N*m",
+          "symbol": "T_m",
+          "symbol_latex": "T_m"
+        },
+        {
+          "name": "speed_first_layer",
+          "description": "Drum speed in the first layer.",
+          "unit": "rpm",
+          "symbol": "n_1",
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "speed_top_layer",
+          "description": "Drum speed in the last layer.",
+          "unit": "rpm",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "wall_stress",
+          "description": "Compressive hoop stress in the wall under one layer.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "required_wall",
+          "description": "Wall thickness for the allowable stress.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "z = floor(l/p)",
+          "latex": "z = \\left\\lfloor \\frac{l}{p} \\right\\rfloor"
+        },
+        {
+          "text": "D_k = D + d + 2·(k − 1)·e, stacked e = d, nested e = √3/2·d",
+          "latex": "D_k = D + d + 2 (k - 1) e, \\quad e = d \\text{ (stacked)}, \\; \\frac{\\sqrt{3}}{2} d \\text{ (nested)}"
+        },
+        {
+          "text": "L_max = π·z·Σ D_k − π·z_0·D_1, k = 1 … m",
+          "latex": "L_{max} = \\pi z \\sum_{k=1}^{m} D_k - \\pi z_0 D_1"
+        },
+        {
+          "text": "T_1 = S·D_1/2, T_m = S·D_m/2, D_a = D_m + d, h = D_1/d",
+          "latex": "T_1 = \\frac{S D_1}{2}, \\quad T_m = \\frac{S D_m}{2}, \\quad D_a = D_m + d, \\quad h = \\frac{D_1}{d}"
+        },
+        {
+          "text": "n_1 = v/(π·D_1), n_m = v/(π·D_m)",
+          "latex": "n_1 = \\frac{v}{\\pi D_1}, \\quad n_m = \\frac{v}{\\pi D_m}"
+        },
+        {
+          "text": "σ_t = S/(t·p), t_req = S/(σ_zul·p)",
+          "latex": "\\sigma_t = \\frac{S}{t p}, \\quad t_{req} = \\frac{S}{\\sigma_{zul} p}"
+        }
+      ],
+      "assumptions": [
+        "Every layer is full and has the same number of turns.",
+        "The slope of the rope is ignored; it adds less than 0.1 % for common drums."
+      ],
+      "limitations": [
+        "Bending and torsion of the drum body and the bending of the wall at the edge of the winding are not included.",
+        "Real winding on a smooth drum is looser; keep a reserve.",
+        "The flanges have to stand above the last layer; the height is set by the crane standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rope layers on a drum and hoop pressure from the rope",
+          "license_status": "own_derivation",
+          "note": "Each turn is a circle at the middle of the rope. The next layer lies higher by one rope diameter if the ropes lie on top of each other, or by √3/2 of it if they lie in the gaps. The wall under one layer is a ring of the width of one pitch that is pressed together by the rope force on both sides."
+        }
+      ],
+      "related": [
+        "mechanical/M-6403",
+        "mechanical/M-6404",
+        "mechanical/M-7307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6407.yaml"
+      },
+      "name_zh": "卷筒容绳量、扭矩与壁厚",
+      "keywords": [
+        "rope drum capacity",
+        "winch drum",
+        "drum rope length",
+        "drum wall thickness",
+        "rope layers",
+        "hoist drum",
+        "卷筒容绳量",
+        "卷筒壁厚",
+        "多层缠绕",
+        "卷扬机卷筒",
+        "rope that fits on a winch drum",
+        "卷筒绕多少米"
+      ],
+      "group": "ropes-hoists",
+      "slug": "m-6407-rope-drum",
+      "guidance": "Use this to size the drum of a winch or a hoist. In the last layer the torque is highest and the rope runs fastest, so check the motor there. The wall is squeezed by the rope like a pipe under outside pressure; for more than one layer the real stress is higher than shown.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6407-V1"
+    },
+    {
       "id": "mechanical/M-7001",
       "name": "Shaft coupling selection: design torque",
       "version": "1.0.0",
@@ -249296,6 +252756,404 @@
       "featured_case": "M-7208-X1"
     },
     {
+      "id": "mechanical/M-7211",
+      "name": "Vehicle braking: axle loads, brake balance and stopping distance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest deceleration of a two-axle vehicle before an axle locks, axle loads and brake forces front and rear, and the stopping distance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the vehicle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "wheelbase",
+          "description": "Distance between the axles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "front_distance",
+          "description": "Distance from the front axle to the centre of gravity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_v"
+        },
+        {
+          "name": "centre_height",
+          "description": "Height of the centre of gravity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "front_share",
+          "description": "Share of the front axle in the brake force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "road_friction",
+          "description": "Friction coefficient between tyre and road.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "deceleration",
+          "description": "Deceleration. Left out: the largest one without locking.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the start of braking.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "km/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km/h"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "reaction_time",
+          "description": "Time before the brakes act.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "common value for an alert driver",
+            "unit": "s"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "wheel_radius",
+          "description": "Rolling radius of the wheels, for the brake torques.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_deceleration",
+          "description": "Largest deceleration without a locked axle.",
+          "unit": "m/s**2",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "front_lock_deceleration",
+          "description": "Deceleration at which the front axle locks.",
+          "unit": "m/s**2",
+          "symbol": "a_V",
+          "symbol_latex": "a_{V}"
+        },
+        {
+          "name": "rear_lock_deceleration",
+          "description": "Deceleration at which the rear axle locks.",
+          "unit": "m/s**2",
+          "symbol": "a_H",
+          "symbol_latex": "a_{H}"
+        },
+        {
+          "name": "brake_efficiency",
+          "description": "Largest deceleration over μ·g.",
+          "unit": "percent",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "ideal_front_share",
+          "description": "Front share at which both axles lock together.",
+          "unit": "percent",
+          "symbol": "φ_0",
+          "symbol_latex": "\\varphi_0"
+        },
+        {
+          "name": "front_load",
+          "description": "Front axle load when braking.",
+          "unit": "kN",
+          "symbol": "N_V",
+          "symbol_latex": "N_{V}"
+        },
+        {
+          "name": "rear_load",
+          "description": "Rear axle load when braking.",
+          "unit": "kN",
+          "symbol": "N_H",
+          "symbol_latex": "N_{H}"
+        },
+        {
+          "name": "load_shift",
+          "description": "Load that moves to the front axle.",
+          "unit": "kN",
+          "symbol": "ΔN",
+          "symbol_latex": "\\Delta N"
+        },
+        {
+          "name": "static_front_load",
+          "description": "Front axle load at rest.",
+          "unit": "kN",
+          "symbol": "G_V",
+          "symbol_latex": "G_{V}"
+        },
+        {
+          "name": "static_rear_load",
+          "description": "Rear axle load at rest.",
+          "unit": "kN",
+          "symbol": "G_H",
+          "symbol_latex": "G_{H}"
+        },
+        {
+          "name": "front_brake_force",
+          "description": "Brake force of the front axle.",
+          "unit": "kN",
+          "symbol": "B_V",
+          "symbol_latex": "B_{V}"
+        },
+        {
+          "name": "rear_brake_force",
+          "description": "Brake force of the rear axle.",
+          "unit": "kN",
+          "symbol": "B_H",
+          "symbol_latex": "B_{H}"
+        },
+        {
+          "name": "front_friction_use",
+          "description": "Brake force over load, front axle.",
+          "unit": "1",
+          "symbol": "f_V",
+          "symbol_latex": "f_{V}"
+        },
+        {
+          "name": "rear_friction_use",
+          "description": "Brake force over load, rear axle.",
+          "unit": "1",
+          "symbol": "f_H",
+          "symbol_latex": "f_{H}"
+        },
+        {
+          "name": "front_brake_torque",
+          "description": "Brake torque of the front axle, both wheels.",
+          "unit": "N*m",
+          "symbol": "T_V",
+          "symbol_latex": "T_{V}"
+        },
+        {
+          "name": "rear_brake_torque",
+          "description": "Brake torque of the rear axle, both wheels.",
+          "unit": "N*m",
+          "symbol": "T_H",
+          "symbol_latex": "T_{H}"
+        },
+        {
+          "name": "braking_distance",
+          "description": "Way from the start of braking.",
+          "unit": "m",
+          "symbol": "s_B",
+          "symbol_latex": "s_{B}"
+        },
+        {
+          "name": "stopping_distance",
+          "description": "Way with the reaction time.",
+          "unit": "m",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "brake_work",
+          "description": "Energy that the brakes take up.",
+          "unit": "kJ",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G_V = m·g·(L − a_v)/L, G_H = m·g·a_v/L, g = 9.80665 m/s²",
+          "latex": "G_V = m g \\frac{L - a_v}{L}, \\quad G_H = m g \\frac{a_v}{L}, \\quad g = 9.80665 \\text{ m/s}^2"
+        },
+        {
+          "text": "ΔN = m·a·h/L, N_V = G_V + ΔN, N_H = G_H − ΔN",
+          "latex": "\\Delta N = \\frac{m a h}{L}, \\quad N_V = G_V + \\Delta N, \\quad N_H = G_H - \\Delta N"
+        },
+        {
+          "text": "a_V = μ·g·(L − a_v)/(φ·L − μ·h)",
+          "latex": "a_V = \\frac{\\mu g (L - a_v)}{\\varphi L - \\mu h}"
+        },
+        {
+          "text": "a_H = μ·g·a_v/((1 − φ)·L + μ·h)",
+          "latex": "a_H = \\frac{\\mu g a_v}{(1 - \\varphi) L + \\mu h}"
+        },
+        {
+          "text": "a_max = min(a_V, a_H), ε = a_max/(μ·g), φ_0 = (L − a_v + μ·h)/L",
+          "latex": "a_{max} = \\min(a_V, a_H), \\quad \\varepsilon = \\frac{a_{max}}{\\mu g}, \\quad \\varphi_0 = \\frac{L - a_v + \\mu h}{L}"
+        },
+        {
+          "text": "B_V = φ·m·a, B_H = (1 − φ)·m·a, f_V = B_V/N_V, f_H = B_H/N_H",
+          "latex": "B_V = \\varphi m a, \\quad B_H = (1 - \\varphi) m a, \\quad f_V = \\frac{B_V}{N_V}, \\quad f_H = \\frac{B_H}{N_H}"
+        },
+        {
+          "text": "T_V = B_V·r, T_H = B_H·r",
+          "latex": "T_V = B_V r, \\quad T_H = B_H r"
+        },
+        {
+          "text": "s_B = v²/(2·a), s = s_B + v·t_r, W = m·v²/2",
+          "latex": "s_B = \\frac{v^2}{2 a}, \\quad s = s_B + v t_r, \\quad W = \\frac{m v^2}{2}"
+        }
+      ],
+      "assumptions": [
+        "Level road, straight line, constant deceleration and equal friction on all wheels.",
+        "Air drag, rolling resistance and engine drag are not counted, which is on the safe side for the distance."
+      ],
+      "limitations": [
+        "Trailers and more than two axles are not covered.",
+        "The spinning wheels and the drive train add a little work.",
+        "Legal rules for brake balance are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Axle loads and brake balance of a braking vehicle",
+          "license_status": "own_derivation",
+          "note": "Moments about the tyre contacts with the inertia force at the centre of gravity: braking moves the load m·a·h/L from the rear to the front axle. An axle locks when its brake force reaches the friction force of its load."
+        }
+      ],
+      "related": [
+        "mechanical/M-7206",
+        "mechanical/M-7207",
+        "mechanical/M-7204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-7211.yaml"
+      },
+      "name_zh": "车辆制动：轴荷、制动力分配与距离",
+      "keywords": [
+        "vehicle braking",
+        "brake balance",
+        "axle load transfer",
+        "stopping distance",
+        "wheel lock",
+        "brake bias",
+        "汽车制动",
+        "制动力分配",
+        "轴荷转移",
+        "制动距离",
+        "车轮抱死",
+        "front or rear wheels lock first",
+        "前轮后轮先抱死"
+      ],
+      "group": "clutches-brakes",
+      "slug": "m-7211-vehicle-braking",
+      "guidance": "Use this for cars, trailers with their own frame, carts and test rigs with two axles. Braking presses the front axle down and lifts the rear one, so the front brakes have to do most of the work. If the rear wheels lock first the vehicle can turn round; then raise the front share.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-7211-V1"
+    },
+    {
       "id": "mechanical/M-7301",
       "name": "Mass and moment of inertia of simple bodies",
       "version": "1.0.0",
@@ -253055,6 +256913,460 @@
         }
       ],
       "featured_case": "M-7311-X1"
+    },
+    {
+      "id": "mechanical/M-7313",
+      "name": "Friction wheel drive",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Contact force, slip safety, speeds, bearing force and contact pressure of two wheels that drive each other by friction, smooth or with V-grooves.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "driver_torque",
+          "description": "Torque of the driving wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "driver_speed",
+          "description": "Speed of the driving wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "driver_diameter",
+          "description": "Diameter of the driving wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "driven_diameter",
+          "description": "Diameter of the driven wheel, or inside diameter of a ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "contact",
+          "description": "external: two wheels side by side. internal: the driving wheel runs inside a ring.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "external",
+            "internal"
+          ],
+          "default": {
+            "value": "external",
+            "reason": "the usual layout"
+          }
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient of the pair of materials.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "groove_angle",
+          "description": "Included angle of V-grooves. Leave out for smooth wheels.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety against slipping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "contact_force",
+          "description": "Force that presses the wheels together. Left out: the required one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_N",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{N}"
+        },
+        {
+          "name": "creep",
+          "description": "Loss of speed by creep in the contact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no creep; rubber can reach a few percent",
+            "unit": "percent"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "width",
+          "description": "Width of the contact, for the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "driver_modulus",
+          "description": "Modulus of elasticity of the driving wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "driven_modulus",
+          "description": "Modulus of elasticity of the driven wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{2}"
+        },
+        {
+          "name": "driver_poisson_ratio",
+          "description": "Poisson's ratio of the driving wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "metals",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "driven_poisson_ratio",
+          "description": "Poisson's ratio of the driven wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "metals",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_2"
+        },
+        {
+          "name": "allowable_contact_pressure",
+          "description": "Allowable contact pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_contact_force",
+          "description": "Contact force that carries the torque with the safety.",
+          "unit": "N",
+          "symbol": "F_req",
+          "symbol_latex": "F_{\\mathrm{req}}"
+        },
+        {
+          "name": "slip_safety",
+          "description": "Friction force over tangential force.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force.",
+          "unit": "N",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "driven_speed",
+          "description": "Speed of the driven wheel.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Speed ratio with creep.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "driven_torque",
+          "description": "Torque of the driven wheel.",
+          "unit": "N*m",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "input_power",
+          "description": "Power of the driving wheel.",
+          "unit": "kW",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "output_power",
+          "description": "Power of the driven wheel.",
+          "unit": "kW",
+          "symbol": "P_2",
+          "symbol_latex": "P_2"
+        },
+        {
+          "name": "bearing_force",
+          "description": "Force on the bearings of each shaft.",
+          "unit": "N",
+          "symbol": "F_L",
+          "symbol_latex": "F_L"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Centre distance.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "surface_speed",
+          "description": "Surface speed of the driving wheel.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "line_load",
+          "description": "Contact force per width.",
+          "unit": "N/mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Largest contact pressure.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "pressure_utilization",
+          "description": "Contact pressure over allowable value.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_t = 2·T_1/d_1, μ_e = μ/sin(φ/2), smooth μ_e = μ",
+          "latex": "F_t = \\frac{2 T_1}{d_1}, \\quad \\mu_e = \\frac{\\mu}{\\sin(\\varphi / 2)}, \\quad \\text{smooth: } \\mu_e = \\mu"
+        },
+        {
+          "text": "F_req = S·F_t/μ_e, S_r = μ_e·F_N/F_t",
+          "latex": "F_{req} = \\frac{S F_t}{\\mu_e}, \\quad S_r = \\frac{\\mu_e F_N}{F_t}"
+        },
+        {
+          "text": "n_2 = n_1·d_1/d_2·(1 − s), i = n_1/n_2, T_2 = T_1·d_2/d_1",
+          "latex": "n_2 = n_1 \\frac{d_1}{d_2} (1 - s), \\quad i = \\frac{n_1}{n_2}, \\quad T_2 = T_1 \\frac{d_2}{d_1}"
+        },
+        {
+          "text": "a = (d_1 + d_2)/2, internal (d_2 − d_1)/2",
+          "latex": "a = \\frac{d_1 + d_2}{2} \\text{ (external)}, \\quad a = \\frac{d_2 - d_1}{2} \\text{ (internal)}"
+        },
+        {
+          "text": "F_L = √(F_N² + F_t²), P_1 = π·n_1·T_1/30, P_2 = P_1·(1 − s)",
+          "latex": "F_L = \\sqrt{F_N^2 + F_t^2}, \\quad P_1 = \\frac{\\pi n_1 T_1}{30}, \\quad P_2 = P_1 (1 - s)"
+        },
+        {
+          "text": "p_0 = √(F_N/(π·b)·(2/d_1 ± 2/d_2)/((1 − ν_1²)/E_1 + (1 − ν_2²)/E_2))",
+          "latex": "p_0 = \\sqrt{\\frac{F_N}{\\pi b} \\cdot \\frac{2 / d_1 \\pm 2 / d_2}{(1 - \\nu_1^2) / E_1 + (1 - \\nu_2^2) / E_2}}"
+        }
+      ],
+      "assumptions": [
+        "The wheels are clean and touch over the full width.",
+        "The rolling loss of soft wheels is not counted."
+      ],
+      "limitations": [
+        "Oil, water and dust lower the friction; use a value for the worst state.",
+        "Rubber is soft and changes its shape; its contact pressure is only a rough value.",
+        "Wear and heating are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two wheels pressed together, with Hertz line contact",
+          "license_status": "own_derivation",
+          "note": "The tangential force is limited by friction, F_t = μ·F_N. In V-grooves both flanks carry and the friction force grows by 1/sin(φ/2). The line contact pressure √(F_N/(π·b·ρ·Σ(1 − ν²)/E)) is that of two parallel cylinders after Hertz, with the radius of one body negative for a wheel inside a ring."
+        }
+      ],
+      "related": [
+        "mechanical/M-1402",
+        "mechanical/M-7103",
+        "mechanical/M-6003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-7313.yaml"
+      },
+      "name_zh": "摩擦轮传动",
+      "keywords": [
+        "friction wheel",
+        "friction drive",
+        "roller drive",
+        "contact force to avoid slipping",
+        "traction drive",
+        "摩擦轮传动",
+        "摩擦轮压紧力",
+        "滚轮驱动",
+        "槽形摩擦轮",
+        "rubber wheel press to drive a drum",
+        "摩擦轮压紧不打滑"
+      ],
+      "group": "drive-selection",
+      "slug": "m-7313-friction-wheel-drive",
+      "guidance": "Use this for turntables, drum drives, test benches and small feeders. The drive is quiet and slips when it is overloaded, but the contact force is many times the driving force and loads the bearings. V-grooves lower it at the price of more wear.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-7313-V1"
     },
     {
       "id": "mechanical/M-8001",
@@ -259637,6 +263949,694 @@
         }
       ],
       "featured_case": "M-8110-X2"
+    },
+    {
+      "id": "mechanical/M-8301",
+      "name": "Bonded joint: mean stress and overlap",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean shear stress of an adhesive lap, double lap, scarf or sleeve joint, the overlap for a given strength and the overlap at which the bond is as strong as the sheet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "single_lap and double_lap: sheets on top of each other. scarf: sloping butt joint. sleeve: tube or shaft in a hub.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_lap",
+            "double_lap",
+            "scarf",
+            "sleeve"
+          ],
+          "default": {
+            "value": "single_lap",
+            "reason": "the most common joint"
+          }
+        },
+        {
+          "name": "force",
+          "description": "Force along the parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "torque",
+          "description": "Torque on a sleeve joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no torque",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "width",
+          "description": "Width of the sheets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "overlap",
+          "description": "Length of the overlap or of the sleeve joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet; for a double lap the middle one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "sleeve_diameter",
+          "description": "Diameter of the glue line of a sleeve joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "scarf_angle",
+          "description": "Angle between the glue line and the force in a scarf joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Lap shear strength of the adhesive for this material, temperature and age.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{B}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the bond, for a scarf joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{B}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no margin",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "sheet_yield_strength",
+          "description": "Yield strength of the sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress in the bond.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "normal_stress",
+          "description": "Mean tensile stress across a scarf joint.",
+          "unit": "MPa",
+          "symbol": "σ_n",
+          "symbol_latex": "\\sigma_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress times safety over strength.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor by which the load can grow.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "required_overlap",
+          "description": "Overlap for the load, the strength and the safety.",
+          "unit": "mm",
+          "symbol": "l_req",
+          "symbol_latex": "l_{\\mathrm{req}}"
+        },
+        {
+          "name": "balanced_overlap",
+          "description": "Overlap at which the bond is as strong as the sheet.",
+          "unit": "mm",
+          "symbol": "l_0",
+          "symbol_latex": "l_0"
+        },
+        {
+          "name": "sheet_stress",
+          "description": "Tensile stress in the sheet.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "bond_area",
+          "description": "Bonded area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "lap: A = n·b·l, τ = F/A, n = 1 single, 2 double",
+          "latex": "\\text{lap: } A = n b l, \\quad \\tau = \\frac{F}{A}, \\quad n = 1 \\text{ (single)}, \\; 2 \\text{ (double)}"
+        },
+        {
+          "text": "scarf: A = b·t/sin θ, τ = F·cos θ/A, σ_n = F·sin θ/A",
+          "latex": "\\text{scarf: } A = \\frac{b t}{\\sin \\theta}, \\quad \\tau = \\frac{F \\cos \\theta}{A}, \\quad \\sigma_n = \\frac{F \\sin \\theta}{A}"
+        },
+        {
+          "text": "sleeve: A = π·d·l, τ = √((F/A)² + (2·T/(d·A))²)",
+          "latex": "\\text{sleeve: } A = \\pi d l, \\quad \\tau = \\sqrt{\\left( \\frac{F}{A} \\right)^2 + \\left( \\frac{2 T}{d A} \\right)^2}"
+        },
+        {
+          "text": "u = max(S·τ/τ_B, S·σ_n/σ_B), λ = 1/u",
+          "latex": "u = \\max \\left( \\frac{S \\tau}{\\tau_B}, \\frac{S \\sigma_n}{\\sigma_B} \\right), \\quad \\lambda = \\frac{1}{u}"
+        },
+        {
+          "text": "l_req = l·u, l_0 = S·R_e·t/(n·τ_B), σ = F/(b·t)",
+          "latex": "l_{req} = l u, \\quad l_0 = \\frac{S R_e t}{n \\tau_B}, \\quad \\sigma = \\frac{F}{b t}"
+        }
+      ],
+      "assumptions": [
+        "The stress is taken as even over the bond. The strength has to come from a test with a similar overlap.",
+        "The whole area is wetted with adhesive."
+      ],
+      "limitations": [
+        "The ends of the overlap carry much more than the mean; see mechanical/M-8302. A longer overlap helps less and less.",
+        "Peel, creep, moisture and ageing are not included; they need reduction factors from the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium of bonded lap, scarf and sleeve joints",
+          "license_status": "own_derivation",
+          "note": "Force over bonded area. In a scarf joint the force splits into a part along the glue line and a part across it. In a sleeve joint the torque acts at the radius of the glue line and adds to the axial force at right angles."
+        }
+      ],
+      "related": [
+        "mechanical/M-8302",
+        "mechanical/M-2401",
+        "mechanical/M-2503"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8301.yaml"
+      },
+      "name_zh": "胶接接头平均应力与搭接长度",
+      "keywords": [
+        "adhesive joint",
+        "bonded lap joint",
+        "glue overlap length",
+        "scarf joint",
+        "bonded shaft hub",
+        "lap shear strength",
+        "胶接强度",
+        "搭接长度 胶",
+        "粘接接头",
+        "胶接剪切应力",
+        "套接胶接",
+        "glued sheet overlap",
+        "铝板胶粘搭接"
+      ],
+      "group": "bonded-joints",
+      "slug": "m-8301-bonded-joint",
+      "guidance": "Use this for a first size of a glued joint. Choose the overlap so that the sheet gives way before the bond, but not much longer, because the middle of a long overlap hardly carries. Load the glue in shear and avoid peeling. The strength in the data sheet comes from a small test piece, so keep a clear reserve.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8301-V1"
+    },
+    {
+      "id": "mechanical/M-8302",
+      "name": "Shear stress along a bonded lap joint",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak and lowest shear stress along the overlap of a bonded single or double lap joint with stretching sheets, and the overlap beyond which more length does not help.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "single_lap: one glue line. double_lap: the first sheet lies between two second sheets.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_lap",
+            "double_lap"
+          ],
+          "default": {
+            "value": "single_lap",
+            "reason": "the most common joint"
+          }
+        },
+        {
+          "name": "force",
+          "description": "Force on the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "width",
+          "description": "Width of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "overlap",
+          "description": "Length of the overlap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "first_thickness",
+          "description": "Thickness of the first sheet; in a double lap the middle one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "second_thickness",
+          "description": "Thickness of the second sheet; in a double lap each outer one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "first_modulus",
+          "description": "Modulus of elasticity of the first sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "second_modulus",
+          "description": "Modulus of elasticity of the second sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{2}"
+        },
+        {
+          "name": "glue_shear_modulus",
+          "description": "Shear modulus of the adhesive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "glue_thickness",
+          "description": "Thickness of the glue line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable peak shear stress of the adhesive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peak_stress",
+          "description": "Largest shear stress, at one end of the overlap.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        },
+        {
+          "name": "mean_stress",
+          "description": "Mean shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Peak stress over mean stress.",
+          "unit": "1",
+          "symbol": "n_τ",
+          "symbol_latex": "n_{\\tau}"
+        },
+        {
+          "name": "start_stress",
+          "description": "Shear stress where the first sheet comes in.",
+          "unit": "MPa",
+          "symbol": "τ_1",
+          "symbol_latex": "\\tau_{1}"
+        },
+        {
+          "name": "end_stress",
+          "description": "Shear stress where the second sheet goes out.",
+          "unit": "MPa",
+          "symbol": "τ_2",
+          "symbol_latex": "\\tau_{2}"
+        },
+        {
+          "name": "lowest_stress",
+          "description": "Lowest shear stress inside the overlap.",
+          "unit": "MPa",
+          "symbol": "τ_min",
+          "symbol_latex": "\\tau_{\\min}"
+        },
+        {
+          "name": "transfer_length",
+          "description": "Length over which the stress falls to about a third.",
+          "unit": "mm",
+          "symbol": "l_c",
+          "symbol_latex": "l_{c}"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Force for the allowable peak stress.",
+          "unit": "kN",
+          "symbol": "F_zul",
+          "symbol_latex": "F_{\\mathrm{zul}}"
+        },
+        {
+          "name": "required_overlap",
+          "description": "Overlap for the force and the allowable stress.",
+          "unit": "mm",
+          "symbol": "l_req",
+          "symbol_latex": "l_{\\mathrm{req}}"
+        },
+        {
+          "name": "endless_peak_stress",
+          "description": "Peak stress with a very long overlap.",
+          "unit": "MPa",
+          "symbol": "τ_∞",
+          "symbol_latex": "\\tau_∞"
+        },
+        {
+          "name": "endless_force",
+          "description": "Largest force with a very long overlap.",
+          "unit": "kN",
+          "symbol": "F_∞",
+          "symbol_latex": "F_{∞}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_1 = E_1·t_1, K_2 = E_2·t_2, F_L = F/b",
+          "latex": "K_1 = E_1 t_1, \\quad K_2 = E_2 t_2, \\quad F_L = \\frac{F}{b}"
+        },
+        {
+          "text": "double lap: K_1 = E_1·t_1/2, F_L = F/(2·b)",
+          "latex": "\\text{double lap: } K_1 = \\frac{E_1 t_1}{2}, \\quad F_L = \\frac{F}{2 b}"
+        },
+        {
+          "text": "ω = √(G/s·(1/K_1 + 1/K_2)), l_c = 1/ω, τ_m = F_L/l",
+          "latex": "\\omega = \\sqrt{\\frac{G}{s} \\left( \\frac{1}{K_1} + \\frac{1}{K_2} \\right)}, \\quad l_c = \\frac{1}{\\omega}, \\quad \\tau_m = \\frac{F_L}{l}"
+        },
+        {
+          "text": "τ_1 = F_L·ω·(K_2·coth(ω·l) + K_1/sinh(ω·l))/(K_1 + K_2)",
+          "latex": "\\tau_1 = \\frac{F_L \\omega}{K_1 + K_2} \\left[ K_2 \\coth(\\omega l) + \\frac{K_1}{\\sinh(\\omega l)} \\right]"
+        },
+        {
+          "text": "τ_2 = F_L·ω·(K_1·coth(ω·l) + K_2/sinh(ω·l))/(K_1 + K_2)",
+          "latex": "\\tau_2 = \\frac{F_L \\omega}{K_1 + K_2} \\left[ K_1 \\coth(\\omega l) + \\frac{K_2}{\\sinh(\\omega l)} \\right]"
+        },
+        {
+          "text": "τ(x) = τ_1·cosh(ω·x) + B·sinh(ω·x), B = (τ_2 − τ_1·cosh(ω·l))/sinh(ω·l)",
+          "latex": "\\tau(x) = \\tau_1 \\cosh(\\omega x) + B \\sinh(\\omega x), \\quad B = \\frac{\\tau_2 - \\tau_1 \\cosh(\\omega l)}{\\sinh(\\omega l)}"
+        },
+        {
+          "text": "τ_min = √(τ_1² − B²) if it lies inside the overlap",
+          "latex": "\\tau_{min} = \\sqrt{\\tau_1^2 - B^2} \\text{ if it lies inside the overlap}"
+        },
+        {
+          "text": "τ_∞ = F_L·ω·max(K_1, K_2)/(K_1 + K_2), F_∞ = F·τ_zul/τ_∞",
+          "latex": "\\tau_{\\infty} = F_L \\omega \\frac{\\max(K_1, K_2)}{K_1 + K_2}, \\quad F_{\\infty} = F \\frac{\\tau_{zul}}{\\tau_{\\infty}}"
+        }
+      ],
+      "assumptions": [
+        "Sheets and glue stay elastic; the sheets carry only tension, the glue only shear.",
+        "The sheets stay straight."
+      ],
+      "limitations": [
+        "The bending of a single lap joint and the peel stress at its ends are not included.",
+        "Tough adhesives yield at the ends and carry more than this elastic peak suggests.",
+        "The stress is really zero at the free edge of the glue; the peak lies a little inside."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shear lag in a bonded lap joint (Volkersen's model)",
+          "license_status": "own_derivation",
+          "note": "The sheets stretch, the glue only shears. Equilibrium of a sheet element and the shear strain of the glue give τ'' = ω²·τ with ω² = G/s·(1/(E_1·t_1) + 1/(E_2·t_2)). The slopes at the ends follow from the sheet that is fully loaded there. A double lap joint is cut along the middle of the inner sheet. Volkersen's paper was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-8301",
+        "mechanical/M-1113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8302.yaml"
+      },
+      "name_zh": "胶接搭接的剪应力分布（Volkersen）",
+      "keywords": [
+        "volkersen",
+        "shear lag",
+        "adhesive stress distribution",
+        "bonded joint peak stress",
+        "lap joint stress concentration",
+        "胶接应力分布",
+        "胶层剪应力峰值",
+        "剪滞",
+        "搭接胶接应力集中",
+        "longer glue overlap not stronger",
+        "搭接越长强度不增加"
+      ],
+      "group": "bonded-joints",
+      "slug": "m-8302-bond-shear-distribution",
+      "guidance": "Use this to see why a longer overlap soon stops helping. The sheets stretch, so the glue at the ends has to follow and carries the most. Thicker or stiffer sheets, a softer glue and a thicker glue line spread the stress. If the two sheets differ, the peak sits at the end of the softer one.",
+      "updated": "2026-12-22T14:35:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 488,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/488"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8302-V1"
     },
     {
       "id": "mechanical/P-101",
