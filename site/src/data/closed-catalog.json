@@ -10153,7 +10153,7 @@
       "group": "steel-sections",
       "slug": "g-1104-gb-steel-design-strength",
       "guidance": "Use this first in any check to the Chinese steel code: it gives the design strength of the plate or section by grade and thickness, with the shear and end bearing strength, the yield and tensile strength and the grade factor for width limits. Enter the thicker plate for members under axial force. It is part of the hosted service.",
-      "updated": "2026-12-22T19:06:36+00:00",
+      "updated": "2026-12-22T19:10:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10386,7 +10386,7 @@
       "group": "steel-sections",
       "slug": "g-1105-gb-tube-casting-strength",
       "guidance": "Use this for seamless structural tubes and for steel castings, such as cast joints, in a design to the Chinese steel code. It gives the design strength by grade and wall thickness, because tubes and castings have their own tables. Plates and rolled sections are in G-1104. It is part of the hosted service.",
-      "updated": "2026-12-22T19:06:36+00:00",
+      "updated": "2026-12-22T19:10:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37537,6 +37537,716 @@
       ]
     },
     {
+      "id": "mechanical/G-9602",
+      "name": "Shop tolerances of portal frame columns and beams (JG/T 144)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowed deviations of length, twist, sweep, end plate and bolt hole distance for the columns and rafters of light portal frame buildings, from the Chinese product standard JG/T 144-2016, with a check of a measured length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Column, or solid-web beam or rafter.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "column",
+            "beam"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Beam length, or for a column the distance from the base to the top bolt hole of the rafter connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam section. Beams only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bracket_height",
+          "description": "Height from the base to the seat of a crane bracket. Columns only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_1"
+        },
+        {
+          "name": "end_plate_height",
+          "description": "Height of the end plate. Beams only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "hole_distance",
+          "description": "Distance between two bolt holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "hole_pair",
+          "description": "Any two holes of one group, or the end holes of neighbouring groups.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "same_group",
+            "adjacent_groups"
+          ],
+          "default": {
+            "value": "same_group",
+            "reason": "The tighter tolerance."
+          }
+        },
+        {
+          "name": "measured_length_error",
+          "description": "Measured minus nominal length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔL",
+          "unit": "mm",
+          "symbol_latex": "\\Delta L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length_tolerance",
+          "description": "Allowed deviation of the length, plus or minus.",
+          "unit": "mm",
+          "symbol": "δ_L",
+          "symbol_latex": "\\delta_L"
+        },
+        {
+          "name": "utilization",
+          "description": "Measured length error over its tolerance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "twist_tolerance",
+          "description": "Allowed twist of the member.",
+          "unit": "mm",
+          "symbol": "δ_t",
+          "symbol_latex": "\\delta_t"
+        },
+        {
+          "name": "twist_tolerance_at_bracket",
+          "description": "Allowed twist of a column at the bracket.",
+          "unit": "mm",
+          "symbol": "δ_tb",
+          "symbol_latex": "\\delta_{tb}"
+        },
+        {
+          "name": "sweep_tolerance",
+          "description": "Allowed sideways bow of a beam.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "bracket_height_tolerance",
+          "description": "Allowed deviation of the bracket height, plus or minus.",
+          "unit": "mm",
+          "symbol": "δ_H",
+          "symbol_latex": "\\delta_H"
+        },
+        {
+          "name": "end_plate_tilt",
+          "description": "Allowed tilt of a beam end plate over the beam depth.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_a"
+        },
+        {
+          "name": "end_plate_bow",
+          "description": "Allowed bow of the end plate.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "hole_distance_tolerance",
+          "description": "Allowed deviation of the hole distance, plus or minus.",
+          "unit": "mm",
+          "symbol": "δ_h",
+          "symbol_latex": "\\delta_h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_share",
+          "description": "Length over 1500 or 2000, before the fixed limit.",
+          "unit": "mm",
+          "symbol": "δ_0",
+          "symbol_latex": "\\delta_0"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Column: δ_0 = L/1500, δ_L = min(δ_0, 15 mm), δ_H = min(H_1/2000, 8 mm)",
+          "latex": "\\text{Column: } \\delta_0 = \\frac{L}{1500}, \\quad \\delta_L = \\min(\\delta_0, 15), \\quad \\delta_H = \\min\\left(\\frac{H_1}{2000}, 8\\right)"
+        },
+        {
+          "text": "Beam: δ_0 = L/2000, δ_L = min(δ_0, 10 mm), δ_t = min(h/250, 10 mm)",
+          "latex": "\\text{Beam: } \\delta_0 = \\frac{L}{2000}, \\quad \\delta_L = \\min(\\delta_0, 10), \\quad \\delta_t = \\min\\left(\\frac{h}{250}, 10\\right)"
+        },
+        {
+          "text": "Beam: δ_a = h/300, δ_c = H/300",
+          "latex": "\\text{Beam: } \\delta_a = \\frac{h}{300}, \\quad \\delta_c = \\frac{H}{300}"
+        },
+        {
+          "text": "δ_s, δ_h = tables 12 and 7",
+          "latex": "\\delta_s, \\delta_h = \\text{tables 12 and 7}"
+        },
+        {
+          "text": "U = |ΔL|/δ_L",
+          "latex": "U = \\frac{|\\Delta L|}{\\delta_L}"
+        }
+      ],
+      "assumptions": [
+        "Where the table prints two values for a column length, the smaller one governs, as it does for beams.",
+        "Hole distances between 500 and 501 mm and similar gaps of the table belong to the longer range."
+      ],
+      "limitations": [
+        "These are shop tolerances of light portal frames. Erection tolerances and heavy or high-rise frames follow GB 50205, AISC 303 or EN 1090-2, which were not used here.",
+        "Column straightness is not listed in this standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JG/T 144-2016, Steel components of light-weight buildings with portal frames (门式刚架轻型房屋钢构件)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.4.1, 6.4.3; tables 7, 11 and 12",
+          "note": "Tolerances of columns, beams and bolt hole distances. Tables read from the images of a public online copy on 2026-12-22. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-9603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "steel fabrication tolerance column length",
+        "beam sweep tolerance",
+        "bolt hole spacing tolerance",
+        "end plate tilt tolerance",
+        "portal frame shop tolerance",
+        "钢柱 外形尺寸 允许偏差",
+        "焊接实腹梁 允许偏差",
+        "螺栓孔距 允许偏差",
+        "侧弯矢高 允许偏差"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9602-jgt-member-tolerances",
+      "guidance": "Use this to set or check shop tolerances of the columns and rafters of a light portal frame building made to the Chinese product standard JG/T 144. Enter the member, its length and depth and, if needed, the distance between bolt holes. It returns the allowed deviation of length, twist, sweep, end plate and hole distance. The section itself is checked in G-9603. It is part of the hosted service.",
+      "updated": "2026-12-22T19:17:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5d22029cdb9cefc3",
+      "featured_case": "G-9602-V1",
+      "featured_cases": [
+        {
+          "id": "G-9602-V1",
+          "title": "Column with a crane bracket",
+          "kind": "published",
+          "source": "JG/T 144-2016 table 11: 7500/1500 = 5 mm; 5000/2000 = 2.5 mm; twist 8 mm, at the bracket 3 mm.",
+          "inputs": {
+            "member": "column",
+            "length": "7500 mm",
+            "bracket_height": "5000 mm",
+            "measured_length_error": "-4 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "length_tolerance": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "twist_tolerance": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "twist_tolerance_at_bracket": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "bracket_height_tolerance": {
+                "value": 2.5,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "length_share": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-9602-V3",
+          "title": "Large members reach the fixed limits",
+          "kind": "hand_calculation",
+          "source": "JG/T 144-2016 tables 7, 11: 24000/1500 = 16 above 15 mm; 18000/2000 = 9 above 8 mm; end holes of two groups above 3000 mm: 3 mm.",
+          "inputs": {
+            "member": "column",
+            "length": "24000 mm",
+            "bracket_height": "18000 mm",
+            "hole_distance": "6000 mm",
+            "hole_pair": "adjacent_groups"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "length_tolerance": {
+                "value": 15.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "twist_tolerance": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "twist_tolerance_at_bracket": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "bracket_height_tolerance": {
+                "value": 8.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "hole_distance_tolerance": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "length_share": {
+                "value": 16.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9603",
+      "name": "Flange tilt, web offset and web flatness limits of welded H-sections (JG/T 144)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowed flange tilt, web offset, web flatness and size deviation of a welded H-section for light portal frames, at connections and elsewhere, from the Chinese product standard JG/T 144-2016, with a check of measured values.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Column, or solid-web beam or rafter.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "column",
+            "beam"
+          ]
+        },
+        {
+          "name": "location",
+          "description": "At a connection, or elsewhere along the member.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "connection",
+            "elsewhere"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "measured_tilt",
+          "description": "Measured tilt at the flange edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "measured_web_offset",
+          "description": "Measured distance of the web from the flange centre line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "measured_web_bow",
+          "description": "Measured web bow over a length of 1 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_tilt",
+          "description": "Allowed tilt at the flange edge.",
+          "unit": "mm",
+          "symbol": "Δ_a",
+          "symbol_latex": "\\Delta_a"
+        },
+        {
+          "name": "web_offset",
+          "description": "Allowed offset of the web. Beams only.",
+          "unit": "mm",
+          "symbol": "e_a",
+          "symbol_latex": "e_a"
+        },
+        {
+          "name": "web_flatness",
+          "description": "Allowed web bow over 1 m. Beams only.",
+          "unit": "mm",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "size_plus",
+          "description": "Allowed excess of the section width and depth.",
+          "unit": "mm",
+          "symbol": "δ_+",
+          "symbol_latex": "\\delta_+"
+        },
+        {
+          "name": "size_minus",
+          "description": "Allowed shortfall of the section width and depth.",
+          "unit": "mm",
+          "symbol": "δ_-",
+          "symbol_latex": "\\delta_-"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest measured deviation over its tolerance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tilt_angle",
+          "description": "Allowed tilt over half the flange width, in thousandths.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Column: Δ_a = 1.5 mm at connections, else min(b/100, 5 mm)",
+          "latex": "\\text{Column: } \\Delta_a = 1.5 \\text{ at connections, else } \\min\\left(\\frac{b}{100}, 5\\right)"
+        },
+        {
+          "text": "Beam: Δ_a = 2 mm at connections, else 5 mm",
+          "latex": "\\text{Beam: } \\Delta_a = 2 \\text{ at connections, else } 5"
+        },
+        {
+          "text": "Beam: e_a = 3 mm, f_a = table 12 (t_w, h)",
+          "latex": "\\text{Beam: } e_a = 3, \\quad f_a = \\text{table 12 } (t_w, h)"
+        },
+        {
+          "text": "U = max(Δ/Δ_a, e/e_a, f/f_a)",
+          "latex": "U = \\max\\left(\\frac{\\Delta}{\\Delta_a}, \\frac{e}{e_a}, \\frac{f}{f_a}\\right)"
+        },
+        {
+          "text": "θ = 1000·Δ_a/(b/2)",
+          "latex": "\\theta = \\frac{1000 \\Delta_a}{b / 2}"
+        }
+      ],
+      "assumptions": [
+        "Where the table prints two values for the flange tilt of a column, the smaller one governs."
+      ],
+      "limitations": [
+        "These are limits for light portal frames. GB 50205 and AWS D1.1 have their own, which were not used here.",
+        "The standard lists web offset and web flatness for beams only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JG/T 144-2016, Steel components of light-weight buildings with portal frames (门式刚架轻型房屋钢构件)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.4.3; tables 11 and 12",
+          "note": "Tolerances of welded columns and beams. Tables read from the images of a public online copy on 2026-12-22. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-9602"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "welded H-section tolerance",
+        "flange tilt tolerance",
+        "web eccentricity tolerance built-up section",
+        "web flatness tolerance",
+        "flange out of square",
+        "焊接 H 型钢 翼缘倾斜 允许偏差",
+        "腹板偏心 允许偏差",
+        "腹板平面度",
+        "翼缘板垂直度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9603-welded-h-section-tolerances",
+      "guidance": "Use this when a welded H-section for a light portal frame is assembled or inspected to the Chinese product standard JG/T 144. Enter the section and say whether the point is at a connection. It returns the allowed flange tilt, web offset, web flatness and size deviation, and compares measured values with them. It is part of the hosted service.",
+      "updated": "2026-12-22T19:17:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ee3b679058d5878a",
+      "featured_case": "G-9603-V1",
+      "featured_cases": [
+        {
+          "id": "G-9603-V1",
+          "title": "Beam with an 8 mm web, away from connections",
+          "kind": "published",
+          "source": "JG/T 144-2016 table 12: tilt 5 mm, web offset 3 mm, flatness 5.5 mm above 6 to 10 mm, size +3/−2 mm. Largest ratio 2.4/3 = 0.8.",
+          "inputs": {
+            "member": "beam",
+            "location": "elsewhere",
+            "depth": "600 mm",
+            "flange_width": "250 mm",
+            "web_thickness": "8 mm",
+            "measured_tilt": "3 mm",
+            "measured_web_offset": "2.4 mm",
+            "measured_web_bow": "4 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flange_tilt": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_offset": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_flatness": {
+                "value": 5.5,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "size_plus": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "size_minus": {
+                "value": 2.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tilt_angle": {
+                "value": 40.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-9603-V6",
+          "title": "Wide column flange with a 12 mm web",
+          "kind": "hand_calculation",
+          "source": "JG/T 144-2016 table 11: 600/100 = 6 above 5 mm.",
+          "inputs": {
+            "member": "column",
+            "location": "elsewhere",
+            "depth": "900 mm",
+            "flange_width": "600 mm",
+            "web_thickness": "12 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flange_tilt": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "size_plus": {
+                "value": 4.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "size_minus": {
+                "value": 4.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "tilt_angle": {
+                "value": 16.6667,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-9605",
       "name": "Least inside bend radius of cold-formed steel (Hong Kong steel code)",
       "version": "1.0.0",
@@ -37684,7 +38394,7 @@
       "group": "steel-cold-formed",
       "slug": "g-9605-cold-bend-radius",
       "guidance": "Use this when a plate or strip is bent cold on a press brake or rolled into a sheet pile. It gives the least inside radius by grade and thickness from the Hong Kong steel code, and the strain that the bend puts into the outer fibre. For products other than sheet piles, compare with the steel standard. It is part of the hosted service.",
-      "updated": "2026-12-22T19:06:36+00:00",
+      "updated": "2026-12-22T19:10:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47227,7 +47937,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "H_{1}"
+          "symbol_latex": "H_1"
         },
         {
           "name": "long_stiffener_length",
@@ -52919,7 +53629,7 @@
             "hard_max": 1000.0,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{0}"
+          "symbol_latex": "\\delta_0"
         },
         {
           "name": "hub_large_end",
@@ -54113,7 +54823,7 @@
             "hard_max": 1000.0,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{0}"
+          "symbol_latex": "\\delta_0"
         },
         {
           "name": "hub_large_end",

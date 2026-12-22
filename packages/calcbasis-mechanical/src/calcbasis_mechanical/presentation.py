@@ -2709,6 +2709,20 @@ PIPING = {
             "Use this when a plate or strip is bent cold on a press brake or rolled into a sheet pile. It gives the least inside radius by grade and thickness from the Hong Kong steel code, and the strain that the bend puts into the outer fibre. For products other than sheet piles, compare with the steel standard. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9602": {
+        "group": "steel-systems",
+        "slug": "g-9602-jgt-member-tolerances",
+        "guidance": (
+            "Use this to set or check shop tolerances of the columns and rafters of a light portal frame building made to the Chinese product standard JG/T 144. Enter the member, its length and depth and, if needed, the distance between bolt holes. It returns the allowed deviation of length, twist, sweep, end plate and hole distance. The section itself is checked in G-9603. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9603": {
+        "group": "steel-systems",
+        "slug": "g-9603-welded-h-section-tolerances",
+        "guidance": (
+            "Use this when a welded H-section for a light portal frame is assembled or inspected to the Chinese product standard JG/T 144. Enter the section and say whether the point is at a connection. It returns the allowed flange tilt, web offset, web flatness and size deviation, and compares measured values with them. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

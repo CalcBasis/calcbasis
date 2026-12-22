@@ -1611,6 +1611,30 @@ _PLANNED = (
         keywords=('minimum bend radius steel plate', 'cold bending inside radius S355', 'press brake bend radius structural steel', 'S355MC minimum bend radius', 'cold-formed sheet pile radius', '折弯最小内半径', '钢板冷弯 最小弯曲半径', 'S355 折弯半径'),
         related=('mechanical/G-7203',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9602',
+        name='Shop tolerances of portal frame columns and beams (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of length, twist, sweep, end plate and bolt hole distance for the columns and rafters of light portal frame buildings, from the Chinese product standard JG/T 144-2016, with a check of a measured length.'
+        ),
+        methods=('JG/T 144-2016 tables 7, 11 and 12',),
+        keywords=('steel fabrication tolerance column length', 'beam sweep tolerance', 'bolt hole spacing tolerance', 'end plate tilt tolerance', 'portal frame shop tolerance', '钢柱 外形尺寸 允许偏差', '焊接实腹梁 允许偏差', '螺栓孔距 允许偏差', '侧弯矢高 允许偏差'),
+        related=('mechanical/G-9603',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9603',
+        name='Flange tilt, web offset and web flatness limits of welded H-sections (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed flange tilt, web offset, web flatness and size deviation of a welded H-section for light portal frames, at connections and elsewhere, from the Chinese product standard JG/T 144-2016, with a check of measured values.'
+        ),
+        methods=('JG/T 144-2016 tables 11 and 12',),
+        keywords=('welded H-section tolerance', 'flange tilt tolerance', 'web eccentricity tolerance built-up section', 'web flatness tolerance', 'flange out of square', '焊接 H 型钢 翼缘倾斜 允许偏差', '腹板偏心 允许偏差', '腹板平面度', '翼缘板垂直度'),
+        related=('mechanical/G-9602',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
