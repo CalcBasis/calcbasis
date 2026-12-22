@@ -397,6 +397,7 @@ from . import (  # noqa: F401
     g9204_osha_stairs,
     g9205_osha_fixed_ladder,
     g9207_gb_platform_live_load,
+    g9208_masonry_lintel,
     g9306_sling_angle_forces,
     g9307_multi_point_lift,
     g9308_beam_lifting_stability,

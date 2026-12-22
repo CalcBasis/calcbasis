@@ -494,7 +494,7 @@
     }
   },
   "counts": {
-    "available": 1677,
+    "available": 1678,
     "hosted": 129,
     "planned": 0
   },
@@ -55417,7 +55417,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{b}"
+          "symbol_latex": "f_b"
         }
       ],
       "outputs": [
@@ -161438,7 +161438,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{b}"
+          "symbol_latex": "f_b"
         },
         {
           "name": "column_strength",
@@ -207464,7 +207464,7 @@
       "group": "steel-systems",
       "slug": "g-8512-en-capacity-design-forces",
       "guidance": "Use this after the seismic analysis of a steel building in ductility class DCM or DCH. Enter the smallest ratio of plastic resistance to design force among the dissipative zones, and the member forces from the non-seismic and the seismic actions. It returns the raised forces for the columns and braces that must stay elastic, the connection resistance and the section class.",
-      "updated": "2026-12-22T18:59:15+00:00",
+      "updated": "2026-12-22T19:00:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -214315,6 +214315,382 @@
         }
       ],
       "featured_case": "G-9207-V1"
+    },
+    {
+      "id": "mechanical/G-9208",
+      "name": "Steel lintel over a masonry opening",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress, deflection and bearing pressure of a loose steel lintel, such as an angle or a channel, that carries masonry over a door or window. The wall load is the triangle left by arching or the full wall height, plus any uniform load from a floor and the lintel itself.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "clear_opening",
+          "description": "Clear width of the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_n"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Bearing length at each end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "bearing_width",
+          "description": "Width of the lintel leg that sits on the masonry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "supported_thickness",
+          "description": "Thickness of the masonry that this lintel carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "masonry_height",
+          "description": "Height of masonry above the lintel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "masonry_unit_weight",
+          "description": "Unit weight of the masonry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "arching",
+          "description": "Yes when the masonry can arch over the opening: enough wall beside and above it, and no movement joint at the opening. No puts the full wall height on the lintel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "load_angle",
+          "description": "Slope of the sides of the load triangle from the horizontal, from your masonry code. Needed with arching.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 75.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "second_moment",
+          "description": "Second moment of area about the horizontal axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Smallest section modulus about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "other_uniform_load",
+          "description": "Other uniform load over the span, such as the lintel weight and a floor within the triangle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_o",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No floor load; the weight of the lintel is small.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_o"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the lintel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Value for structural steel in AISC 360-16.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable bending stress for the loads entered, with lateral buckling and torsion in mind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_stress",
+          "description": "Bending stress at midspan.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "utilization",
+          "description": "Bending stress over the allowable stress.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at midspan.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "Span divided by the deflection.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "bearing_pressure",
+          "description": "Average pressure on the masonry at each end.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "reaction",
+          "description": "Reaction at each end.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bending_moment",
+          "description": "Moment at midspan.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "span",
+          "description": "Span between the centres of the bearings.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "peak_wall_load",
+          "description": "Peak of the triangular load.",
+          "unit": "kN/m",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load, with the wall when it does not arch.",
+          "unit": "kN/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "triangle_height",
+          "description": "Height of the load triangle; 0 without arching.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L = L_n + b",
+          "latex": "L = L_n + b"
+        },
+        {
+          "text": "h = (L/2)·tan θ, p = γ·t·h with arching and H ≥ h",
+          "latex": "h = \\frac{L}{2} \\tan\\theta, \\quad p = \\gamma t h"
+        },
+        {
+          "text": "w = w_o + γ·t·H without arching",
+          "latex": "w = w_o + \\gamma t H \\quad \\text{(no arching)}"
+        },
+        {
+          "text": "M = w·L²/8 + p·L²/12",
+          "latex": "M = \\frac{w L^2}{8} + \\frac{p L^2}{12}"
+        },
+        {
+          "text": "R = w·L/2 + p·L/4",
+          "latex": "R = \\frac{w L}{2} + \\frac{p L}{4}"
+        },
+        {
+          "text": "δ = 5·w·L⁴/(384·E·I) + p·L⁴/(120·E·I)",
+          "latex": "\\delta = \\frac{5 w L^4}{384 E I} + \\frac{p L^4}{120 E I}"
+        },
+        {
+          "text": "σ = M/Z, f_b = R/(b·c)",
+          "latex": "\\sigma = \\frac{M}{Z}, \\quad f_b = \\frac{R}{b c}"
+        }
+      ],
+      "assumptions": [
+        "The lintel is simply supported at the centres of its bearings, and the load triangle spans between them.",
+        "The bearing pressure is uniform over the bearing length."
+      ],
+      "limitations": [
+        "Torsion from masonry that sits off the shear centre, and unsymmetric bending of an angle, are not included.",
+        "Point loads and floor loads that enter the wall above the triangle need their own check.",
+        "Whether the wall can arch, the load angle, and deflection and bearing limits come from your masonry code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Simply supported beam with a uniform load and a symmetric triangular load (statics and beam theory)",
+          "license_status": "own_derivation",
+          "note": "Triangle with peak p at midspan: reaction p·L/4, moment p·L²/12, deflection p·L⁴/(120·E·I). Uniform load w: w·L/2, w·L²/8, 5·w·L⁴/(384·E·I). The load angle and the choice of arching are inputs, not code values."
+        }
+      ],
+      "related": [
+        "mechanical/G-3401",
+        "mechanical/G-1204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-9208.yaml"
+      },
+      "name_zh": "砌体门窗洞口的钢过梁（三角形或整墙荷载）",
+      "keywords": [
+        "loose steel lintel",
+        "angle lintel brick",
+        "masonry lintel triangular load",
+        "lintel over door opening",
+        "relieving angle opening",
+        "钢过梁",
+        "角钢过梁 砌体",
+        "门窗洞口 过梁 三角形荷载"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9208-masonry-lintel",
+      "guidance": "Use this for a loose steel angle, channel or small beam that carries masonry over a door or window. Say whether the wall can arch over the opening, enter the wall, the opening and the section properties, and it returns the bending stress, the deflection and the pressure on the bearings. Take the load angle and the limits from your masonry code.",
+      "updated": "2026-12-22T19:00:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 503,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/503"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9208-V1"
     },
     {
       "id": "mechanical/G-9306",
