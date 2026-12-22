@@ -1,0 +1,106 @@
+calculation: mechanical/F-3306
+cases:
+- id: F-3306-V1
+  title: 500 kg at 0.3 m/s, 20 kN behind it, 200 kN/mm
+  kind: hand_calculation
+  source: 'Motion followed in steps of 0.2 µs until it stops: 0.5847680 mm after 2.812170 ms, 116.95360 kN.'
+  inputs:
+    mass: 500 kg
+    speed: 0.3 m/s
+    driving_force: 20 kN
+    stop_stiffness: 200 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 116.953597
+        unit: kN
+        rel_tol: 1.0e-05
+      compression:
+        value: 0.584767987
+        unit: mm
+        rel_tol: 1.0e-05
+      stopping_time:
+        value: 2.81216977
+        unit: ms
+        rel_tol: 0.0001
+      peak_deceleration:
+        value: 193.907195
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 5.84767987
+        unit: '1'
+        rel_tol: 1.0e-05
+      kinetic_energy:
+        value: 22.5
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-3306-V2
+  title: Pad over 5 mm, and the speed for 150 kN
+  kind: hand_calculation
+  source: 22.5 J over 5 mm are 4.5 kN beside the 20 kN push; trying speeds gives 0.4062019 m/s for a peak of 150 kN.
+  inputs:
+    mass: 500 kg
+    speed: 0.3 m/s
+    driving_force: 20 kN
+    stop_stiffness: 200 kN/mm
+    stopping_distance: 5 mm
+    allowed_force: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      mean_force:
+        value: 24.5
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_deceleration:
+        value: 9.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      allowed_speed:
+        value: 0.40620192
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3306-B1
+  title: Free mass
+  kind: boundary
+  source: Without a push the peak is v·√(c·m), after a quarter of an oscillation.
+  inputs:
+    mass: 500 kg
+    speed: 0.3 m/s
+    stop_stiffness: 200 kN/mm
+  expect:
+    results:
+      peak_force:
+        value: 94.8683298
+        unit: kN
+        rel_tol: 1.0e-06
+      stopping_time:
+        value: 2.48364707
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-3306-B2
+  title: Push alone is too much
+  kind: boundary
+  source: '30 kN are less than twice the push of 20 kN: no speed is small enough.'
+  inputs:
+    mass: 500 kg
+    speed: 0.3 m/s
+    driving_force: 20 kN
+    stop_stiffness: 200 kN/mm
+    allowed_force: 30 kN
+  expect:
+    results:
+      allowed_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: F-3306-R1
+  title: Nothing known about the stop
+  kind: reject
+  source: Without stiffness or way there is no force.
+  inputs:
+    mass: 500 kg
+    speed: 0.3 m/s
+  expect_error: missing_input

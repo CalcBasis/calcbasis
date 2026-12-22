@@ -1,0 +1,117 @@
+calculation: mechanical/F-8105
+cases:
+- id: F-8105-V1
+  title: Two cylinders of 80 mm, 1 m stroke, divider ±3 %
+  kind: hand_calculation
+  source: 'The faster one arrives after 9.760288 s, the other is at 941.74757 mm. 0.05 L/min more leakage: 1.618123 mm.
+    50 bar more load on 5.52655 L: 3.926685 mm. Sum 63.79724 mm over 2 m.'
+  inputs:
+    bore_diameter: 80 mm
+    stroke: 1000 mm
+    cylinder_flow: 30 L/min
+    flow_error: 0.03
+    leakage_difference: 0.05 L/min
+    pressure_difference: 50 bar
+    bulk_modulus: 1400 MPa
+    line_volume: 0.5 L
+    cylinder_spacing: 2000 mm
+    allowed_error: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_way_error:
+        value: 58.2524272
+        unit: mm
+        rel_tol: 1.0e-06
+      leakage_way_error:
+        value: 1.61812298
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_way_error:
+        value: 3.92668514
+        unit: mm
+        rel_tol: 1.0e-06
+      total_error:
+        value: 63.7972353
+        unit: mm
+        rel_tol: 1.0e-06
+      error_share:
+        value: 0.0637972353
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt_angle:
+        value: 1.82703665
+        unit: deg
+        rel_tol: 1.0e-06
+      error_ratio:
+        value: 0.637972353
+        unit: '1'
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 9.76028786
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-8105-V2
+  title: Rod side, 600 mm, ±5 %, 10 mm allowed
+  kind: hand_calculation
+  source: 600 x (1 - 0.95/1.05) = 57.142857 mm after 5.890486 s; more than allowed, flagged.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    stroke: 600 mm
+    cylinder_flow: 20 L/min
+    flow_error: 0.05
+    allowed_error: 10 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      total_error:
+        value: 57.1428571
+        unit: mm
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 5.89048623
+        unit: s
+        rel_tol: 1.0e-06
+      error_ratio:
+        value: 5.71428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8105-B1
+  title: Perfect divider
+  kind: boundary
+  source: 'Equal flow, no leakage and equal loads: no error.'
+  inputs:
+    bore_diameter: 80 mm
+    stroke: 600 mm
+    cylinder_flow: 20 L/min
+    flow_error: 0
+  expect:
+    results:
+      total_error:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-8105-R1
+  title: Unequal load without a bulk modulus
+  kind: reject
+  source: The compression needs the bulk modulus.
+  inputs:
+    bore_diameter: 80 mm
+    stroke: 600 mm
+    cylinder_flow: 20 L/min
+    flow_error: 0.03
+    pressure_difference: 50 bar
+  expect_error: missing_input
+- id: F-8105-R2
+  title: Rod thicker than the bore
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    bore_diameter: 45 mm
+    rod_diameter: 80 mm
+    stroke: 600 mm
+    cylinder_flow: 20 L/min
+    flow_error: 0.03
+  expect_error: out_of_scope

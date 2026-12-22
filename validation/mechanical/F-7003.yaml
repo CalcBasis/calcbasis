@@ -1,0 +1,106 @@
+calculation: mechanical/F-7003
+cases:
+- id: F-7003-V1
+  title: 300 L at 100 L/min, bubbles of 1 mm
+  kind: hand_calculation
+  source: 3 minutes in the tank. Buoyancy against 3πμdw gives 11.849702 mm/s and 42.19515 s for 500 mm. Trying diameters,
+    0.484167 mm just gets out.
+  inputs:
+    oil_volume: 300 L
+    return_flow: 100 L/min
+    oil_level: 500 mm
+    density: 870 kg/m**3
+    dynamic_viscosity: 40 mPa*s
+    bubble_diameter: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      dwell_time:
+        value: 180.0
+        unit: s
+        rel_tol: 1.0e-06
+      bubble_rise_speed:
+        value: 0.0118497021
+        unit: m/s
+        rel_tol: 1.0e-06
+      rise_time:
+        value: 42.1951536
+        unit: s
+        rel_tol: 1.0e-06
+      time_reserve:
+        value: 4.26589275
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_bubble:
+        value: 0.484166831
+        unit: mm
+        rel_tol: 1.0e-06
+      volume_needed:
+        value: 70.3252561
+        unit: L
+        rel_tol: 1.0e-06
+      tank_changes:
+        value: 20.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      bubble_reynolds:
+        value: 0.25773102
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7003-V2
+  title: Half of the tank is dead, bubbles of 0.5 mm
+  kind: hand_calculation
+  source: '90 s are left; 2.962426 mm/s need 168.7806 s: the bubbles stay in, flagged.'
+  inputs:
+    oil_volume: 300 L
+    return_flow: 100 L/min
+    oil_level: 500 mm
+    density: 870 kg/m**3
+    dynamic_viscosity: 40 mPa*s
+    useful_share: 0.5
+  expect:
+    warnings:
+    - air_stays_in
+    results:
+      dwell_time:
+        value: 90.0
+        unit: s
+        rel_tol: 1.0e-06
+      rise_time:
+        value: 168.780615
+        unit: s
+        rel_tol: 1.0e-06
+      time_reserve:
+        value: 0.533236594
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7003-B1
+  title: Large bubble
+  kind: boundary
+  source: At 5 mm the Reynolds number would be 32.216; flagged.
+  inputs:
+    oil_volume: 300 L
+    return_flow: 100 L/min
+    oil_level: 500 mm
+    density: 870 kg/m**3
+    dynamic_viscosity: 40 mPa*s
+    bubble_diameter: 5 mm
+  expect:
+    warnings:
+    - bubble_too_large
+    results:
+      bubble_reynolds:
+        value: 32.2163775
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7003-R1
+  title: No flow
+  kind: reject
+  source: Without flow there is no dwell time.
+  inputs:
+    oil_volume: 300 L
+    return_flow: 0 L/min
+    oil_level: 500 mm
+    density: 870 kg/m**3
+    dynamic_viscosity: 40 mPa*s
+  expect_error: out_of_scope
