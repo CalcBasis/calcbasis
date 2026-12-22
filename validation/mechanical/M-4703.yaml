@@ -1,0 +1,160 @@
+calculation: mechanical/M-4703
+cases:
+- id: M-4703-V1
+  title: 100 N·m on the sun, three planets
+  kind: hand_calculation
+  source: T_r = 100·72/24 = 300 N·m, T_c = 400 N·m. F_t = 2·100 000/(48·3) = 1388.88889 N at each mesh, twice that
+    on the pin, F_rad = F_t·tan 20° = 505.51421 N.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 3
+    module:
+      value: 2
+      unit: mm
+    sun_torque:
+      value: 100
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      ring_torque_result:
+        value: 300.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      carrier_torque_result:
+        value: 400.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 1388.88889
+        unit: N
+        rel_tol: 1.0e-06
+      pin_force:
+        value: 2777.77778
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 505.514214
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 1478.02468
+        unit: N
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4703-X1
+  title: From the carrier, with centrifugal force
+  kind: cross_check
+  source: 21/30/81 teeth, m = 4 mm, four planets, 2500 N·m on the carrier, K_γ = 1.2. The pins at the radius of
+    102 mm carry 2500 N·m, 6127.4510 N each, half of it from each mesh; about the sun axis this gives T_s = 514.70588
+    and T_r = 1985.29412 N·m. A planet of 6.2 kg at 180 rpm pulls with 224.6954 N.
+  inputs:
+    sun_teeth: 21
+    ring_teeth: 81
+    planets: 4
+    module:
+      value: 4
+      unit: mm
+    carrier_torque:
+      value: 2500
+      unit: N*m
+    load_sharing_factor: 1.2
+    planet_mass:
+      value: 6.2
+      unit: kg
+    carrier_speed:
+      value: 180
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      sun_torque_result:
+        value: 514.705882
+        unit: N*m
+        rel_tol: 1.0e-06
+      ring_torque_result:
+        value: 1985.29412
+        unit: N*m
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 3676.47059
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_force:
+        value: 224.695362
+        unit: N
+        rel_tol: 1.0e-06
+      pin_force:
+        value: 7356.37356
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4703-B1
+  title: One planet
+  kind: boundary
+  source: 'A single planet carries everything: F_t = 2·72 000/(144·1) = 1000 N from 72 N·m on the ring gear.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 1
+    module:
+      value: 2
+      unit: mm
+    ring_torque:
+      value: 72
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      sun_torque_result:
+        value: 24.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4703-B2
+  title: Corrected set
+  kind: boundary
+  source: '24/23/72 teeth: the torques stay in the ratio of the teeth.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planet_teeth: 23
+    planets: 3
+    module:
+      value: 2
+      unit: mm
+    sun_torque:
+      value: 100
+      unit: N*m
+  expect:
+    warnings:
+    - needs_profile_shift
+    results:
+      carrier_torque_result:
+        value: 400.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4703-R1
+  title: Two torques
+  kind: reject
+  source: One torque fixes the other two.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 3
+    module:
+      value: 2
+      unit: mm
+    sun_torque:
+      value: 100
+      unit: N*m
+    ring_torque:
+      value: 100
+      unit: N*m
+  expect_error: conflicting_inputs

@@ -1,0 +1,256 @@
+calculation: mechanical/M-4504
+cases:
+- id: M-4504-V1
+  title: Straight bevel gears, ratio 2, 100 N·m
+  kind: hand_calculation
+  source: d_m1 = 80 − 28·sin δ_1 = 67.478019 mm, F_t = 200 000/d_m1 = 2963.9281 N. F_a1 = F_t·tan 20°·sin δ_1 =
+    482.4458 N, F_r1 = F_t·tan 20°·cos δ_1 = 964.8916 N; at 90° the gear gets them the other way round.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 28
+      unit: mm
+    torque:
+      value: 100
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      mean_diameter_1:
+        value: 67.4780193
+        unit: mm
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 2963.92814
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_1:
+        value: 482.445806
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_1:
+        value: 964.891612
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_2:
+        value: 964.891612
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_2:
+        value: 482.445806
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 3154.14644
+        unit: N
+        rel_tol: 1.0e-06
+      torque_2:
+        value: 200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4504-X1
+  title: Spiral bevel pinion, overhung, with vectors
+  kind: cross_check
+  source: '15/46 teeth, 35° spiral, left-hand pinion turning clockwise, 15 kW at 1450 rpm. The force at right angles
+    to the slanted flank, as a vector in space: (2462.6483, -629.4251, ±3065.0605) N on the pinion. Moment equilibrium
+    in space about bearing A gives R_B = 1337.0056 N and R_A = 4322.1137 N.'
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth_1: 15
+    teeth_2: 46
+    face_width:
+      value: 34
+      unit: mm
+    spiral_angle:
+      value: 35
+      unit: deg
+    spiral_hand: left
+    power:
+      value: 15
+      unit: kW
+    speed:
+      value: 1450
+      unit: rpm
+    bearing_a:
+      value: 45
+      unit: mm
+    bearing_b:
+      value: 155
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 3065.06051
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_1:
+        value: 2462.64828
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_1:
+        value: 629.425064
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_2:
+        value: 629.425064
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_2:
+        value: 2462.64828
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 3981.88503
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_a:
+        value: 4322.11366
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_b:
+        value: 1337.00565
+        unit: N
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 4.8938675
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4504-X2
+  title: Shaft angle of 75°, straddle mounted, other hand
+  kind: cross_check
+  source: 'The same teeth at a shaft angle of 75°, right-hand pinion, 120 N·m, bearings 40 mm before and 60 mm behind
+    the teeth. Vectors in space: the axial force of -2009.1966 N points to the apex.'
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth_1: 15
+    teeth_2: 46
+    face_width:
+      value: 34
+      unit: mm
+    shaft_angle:
+      value: 75
+      unit: deg
+    spiral_angle:
+      value: 35
+      unit: deg
+    torque:
+      value: 120
+      unit: N*m
+    bearing_a:
+      value: -40
+      unit: mm
+    bearing_b:
+      value: 60
+      unit: mm
+  expect:
+    warnings:
+    - pinion_pulled_in
+    results:
+      tangential_force:
+        value: 3663.21232
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_1:
+        value: -2009.1966
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_1:
+        value: 2278.52444
+        unit: N
+        rel_tol: 1.0e-06
+      axial_force_2:
+        value: 2720.90394
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_2:
+        value: -1351.00937
+        unit: N
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 4758.95673
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_a:
+        value: 2988.75966
+        unit: N
+        rel_tol: 1.0e-06
+      reaction_b:
+        value: 1487.00626
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4504-B1
+  title: Spiral that just cancels the axial force
+  kind: boundary
+  source: The axial force is zero for sin β_m = tan 20°·tan δ_1, β_m = 10.485409°.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 28
+      unit: mm
+    torque:
+      value: 100
+      unit: N*m
+    spiral_angle:
+      value: 10.485408563
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 2963.92814
+        unit: N
+        rel_tol: 1.0e-06
+      radial_force_1:
+        value: 1226.59711
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4504-R1
+  title: One bearing only
+  kind: reject
+  source: Reactions need both bearings.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 28
+      unit: mm
+    torque:
+      value: 100
+      unit: N*m
+    bearing_a:
+      value: 40
+      unit: mm
+  expect_error: missing_input
+- id: M-4504-R2
+  title: Power without speed
+  kind: reject
+  source: Power alone does not give a torque.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 28
+      unit: mm
+    power:
+      value: 5
+      unit: kW
+  expect_error: missing_input

@@ -47,6 +47,18 @@ MACHINE_GROUPS = {
         "description": "Span over several teeth, dimension over pins or balls and chordal thickness, with the profile "
         "shift and the tooth thickness that belong to a measured value.",
     },
+    "gear-trains": {
+        "name": "Gear trains and planetary gears",
+        "name_zh": "行星传动与轮系",
+        "description": "Numbers of teeth for a ratio, planetary gear speeds, assembly, torques and efficiency, mesh "
+        "frequencies, and the mass and inertia of gears.",
+    },
+    "bevel-worm-gears": {
+        "name": "Bevel and worm gears",
+        "name_zh": "锥齿轮与蜗杆传动",
+        "description": "Geometry and tooth forces of bevel gears, and geometry, efficiency, self-locking, shaft deflection "
+        "and heat balance of worm gears.",
+    },
     "belt-drives": {
         "name": "Belt drives",
         "name_zh": "带传动",
@@ -117,6 +129,20 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "f_1−": r"f_{1-}",
+    "f_1+": r"f_{1+}",
+    "f_2−": r"f_{2-}",
+    "f_2+": r"f_{2+}",
+    "GD²": r"GD^2",
+    "η'": r"\eta'",
+    "ρ'": r"\rho'",
+    "Σz": r"\Sigma z",
+    "z_Σ": r"z_{\Sigma}",
+    "Δφ": r"\Delta \varphi",
+    "K_γ": r"K_{\gamma}",
+    "φ_z": r"\varphi_z",
+    "κ": r"\kappa",
+    "ψ": r"\psi",
     "h_a*": r"h_a^*",
     "h_f*": r"h_f^*",
     "h_Ff*": r"h_{Ff}^*",
@@ -1205,6 +1231,39 @@ MACHINE = {
             r"v = \pi d n, \quad F_t = \frac{2 T}{d}",
         ],
     },
+    "mechanical/M-4019": {
+        "group": "gear-trains",
+        "slug": "m-4019-gear-ratio-matching",
+        "featured_case": "M-4019-V1",
+        "guidance": (
+            "Use this when a ratio is wanted and the numbers of teeth are still open. If the centre distance "
+            "is fixed, give the sum of the teeth as well. Ask for hunting teeth where even wear matters. The "
+            "numbers found go into mechanical/M-4005, and mechanical/M-4008 shows whether the pinion needs a "
+            "profile shift."
+        ),
+        "formulas_latex": [
+            r"i_x = \frac{z_2}{z_1} \quad \text{or} \quad i_x = \frac{z_2}{z_1} \cdot \frac{z_4}{z_3}",
+            r"\delta = \frac{i_x}{i} - 1, \quad |\delta| \to \min, \quad z_{min} \le z \le z_{max}",
+        ],
+    },
+    "mechanical/M-4020": {
+        "group": "gear-trains",
+        "slug": "m-4020-gear-mass-inertia",
+        "featured_case": "M-4020-X1",
+        "guidance": (
+            "Use this for start-up times, brakes and vibration. A gear without a web only needs diameter, "
+            "width and bore. For the diameter take the reference circle: tooth tips and spaces nearly balance "
+            "there. The inertia goes into mechanical/M-2111 or mechanical/M-2109. It also works for pulleys "
+            "and flywheels."
+        ),
+        "formulas_latex": [
+            r"m = \sum \frac{\pi}{4} \rho b (D^2 - d^2)",
+            r"J = \sum \frac{m (D^2 + d^2)}{8}",
+            r"J_o = n_h m_o \left( \frac{d_o^2}{8} + \frac{D_o^2}{4} \right)",
+            r"k = \sqrt{\frac{J}{m}}, \quad GD^2 = 4 J",
+            r"W = \frac{J \omega^2}{2}, \quad \omega = \frac{2 \pi n}{60}",
+        ],
+    },
     "mechanical/M-4101": {
         "group": "gear-measurement",
         "slug": "m-4101-gear-span-measurement",
@@ -1277,6 +1336,208 @@ MACHINE = {
             r"F_a = F_{bt} \tan \beta_b, \quad \sin \beta_b = \sin \beta \cos \alpha_n",
             r"F_n = \frac{F_{bt}}{\cos \beta_b}",
             r"d_w = \frac{d_b}{\cos \alpha_{wt}}, \quad M_a = \frac{F_a d_w}{2}",
+        ],
+    },
+    "mechanical/M-4412": {
+        "group": "gear-trains",
+        "slug": "m-4412-gear-mesh-frequency",
+        "featured_case": "M-4412-V1",
+        "guidance": (
+            "Use this to read a vibration spectrum of a gearbox. A strong line at the mesh frequency is "
+            "normal. Sidebands at the distance of one shaft speed point to a fault on that shaft, such as a "
+            "damaged tooth or a bent shaft. A common divisor of the two numbers of teeth lets the same teeth "
+            "meet too often."
+        ),
+        "formulas_latex": [
+            r"f_1 = \frac{n_1}{60}, \quad f_z = z_1 f_1 = z_2 f_2",
+            r"f_k = k f_z, \quad f_k \pm j f_1, \quad f_k \pm j f_2",
+            r"f_h = \frac{f_z g}{z_1 z_2}, \quad N_h = \frac{z_2}{g}, \quad g = \gcd(z_1, z_2)",
+        ],
+    },
+    "mechanical/M-4501": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4501-bevel-gear-geometry",
+        "featured_case": "M-4501-V1",
+        "guidance": (
+            "Start a bevel gear pair here. Give the module at the large end, both numbers of teeth and the "
+            "face width. The angles and tip diameters are what the blank needs. For the forces go on to "
+            "mechanical/M-4504."
+        ),
+        "formulas_latex": [
+            r"\tan \delta_1 = \frac{\sin \Sigma}{\frac{z_2}{z_1} + \cos \Sigma}, \quad \delta_2 = \Sigma - \delta_1",
+            r"d_e = m_e z, \quad R_e = \frac{d_{e1}}{2 \sin \delta_1}",
+            r"h_{a1} = (h_a^* + x_1) m_e, \quad h_{a2} = (h_a^* - x_1) m_e",
+            r"d_{ae} = d_e + 2 h_a \cos \delta, \quad t_e = R_e \cos \delta - h_a \sin \delta",
+            r"\delta_a = \delta + \arctan \frac{h_a}{R_e}, \quad \delta_f = \delta - \arctan \frac{h_f}{R_e}",
+            r"m_m = m_e \left( 1 - \frac{b}{2 R_e} \right), \quad d_m = z m_m",
+            r"z_v = \frac{z}{\cos \delta}",
+        ],
+    },
+    "mechanical/M-4504": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4504-bevel-gear-forces",
+        "featured_case": "M-4504-X1",
+        "guidance": (
+            "Use this for the shafts and bearings of a bevel gear drive. Straight teeth always push both "
+            "gears away from the apex. With spiral teeth the hand and the direction of rotation decide; "
+            "choose them so that the pinion is pushed outwards in its main direction. Give the two bearing "
+            "positions to get the bearing loads of the pinion for mechanical/M-3005."
+        ),
+        "formulas_latex": [
+            r"T_1 = \frac{P}{\omega_1}, \quad F_t = \frac{2 T_1}{d_{m1}}, \quad d_{m1} = m_e z_1 - b \sin \delta_1",
+            r"F_{a1} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \sin \delta_1 \mp \sin \beta_m \cos \delta_1)",
+            r"F_{r1} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \cos \delta_1 \pm \sin \beta_m \sin \delta_1)",
+            r"F_{a2} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \sin \delta_2 \pm \sin \beta_m \cos \delta_2)",
+            r"F_{r2} = \frac{F_t}{\cos \beta_m} (\tan \alpha_n \cos \delta_2 \mp \sin \beta_m \sin \delta_2)",
+            r"R_B = \frac{\sqrt{\left( \frac{F_{a1} d_{m1}}{2} - l_A F_{r1} \right)^2 + (l_A F_t)^2}}{|l_B - l_A|}",
+        ],
+    },
+    "mechanical/M-4601": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4601-worm-gear-geometry",
+        "featured_case": "M-4601-P5",
+        "guidance": (
+            "Start a worm gear here. Module, starts, teeth and the diameter quotient fix the gear. A small "
+            "quotient gives a large lead angle and a good efficiency, but a thin worm. Give a round centre "
+            "distance to get the profile shift of the wheel. Then check mechanical/M-4602 for efficiency and "
+            "mechanical/M-4604 for the stiffness of the worm."
+        ),
+        "formulas_latex": [
+            r"d_1 = q m, \quad d_2 = z_2 m, \quad \tan \gamma = \frac{z_1}{q}",
+            r"a = \frac{d_1 + d_2}{2} + x m",
+            r"p_x = \pi m, \quad p_z = z_1 p_x, \quad m_n = m \cos \gamma",
+            r"d_{a1} = d_1 + 2 m, \quad d_{f1} = d_1 - 2 m (2.2 \cos \gamma - 1)",
+            r"d_{a2} = d_2 + 2 m (2 \cos \gamma - 1 + x)",
+            r"d_{f2} = d_2 - 2 m (1 + 0.2 \cos \gamma - x)",
+            r"\tan \alpha_x = \frac{\tan \alpha_n}{\cos \gamma}",
+            r"d_{b1} = \frac{d_1 \tan \gamma}{\tan \gamma_b}, \quad \cos \gamma_b = \cos \gamma \cos \alpha_n",
+        ],
+    },
+    "mechanical/M-4602": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4602-worm-gear-efficiency",
+        "featured_case": "M-4602-V1",
+        "guidance": (
+            "Use this for the torque that arrives at the wheel, for the bearing loads and for the question "
+            "whether a load can drive the worm backwards. The friction decides everything, so take it from "
+            "the maker or run the calculation with a low and a high value. The loss goes into "
+            "mechanical/M-4605 and the forces into mechanical/M-4604."
+        ),
+        "formulas_latex": [
+            r"\tan \gamma = \frac{z_1 m}{d_1}, \quad \tan \rho' = \frac{\mu}{\cos \alpha_n}",
+            r"\eta = \frac{\tan \gamma}{\tan(\gamma + \rho')}, \quad T_2 = T_1 i \eta \quad \text{(worm drives)}",
+            r"\eta' = \frac{\tan(\gamma - \rho')}{\tan \gamma}, \quad T_1 = \frac{T_2 \eta'}{i} \quad \text{(wheel drives)}",
+            r"F_{t1} = \frac{2 T_1}{d_1}, \quad F_{x1} = \frac{2 T_2}{z_2 m}",
+            r"F_n = \frac{\sqrt{F_{t1}^2 + F_{x1}^2} \cos \rho'}{\cos \alpha_n}, \quad F_r = F_n \sin \alpha_n",
+            r"\mu \ge \mu_s = \tan \gamma \cos \alpha_n \quad \text{(self-locking)}",
+            r"v_g = \frac{\pi n_1 d_1}{60 \cos \gamma}, \quad P_v = P_{in} (1 - \eta)",
+        ],
+    },
+    "mechanical/M-4604": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4604-worm-shaft-deflection",
+        "featured_case": "M-4604-X1",
+        "guidance": (
+            "Use this when the bearings of the worm are far apart or the worm is thin. A bent worm moves the "
+            "contact to the edge of the wheel teeth. Take the forces from mechanical/M-4602 and the root "
+            "diameter from mechanical/M-4601. Give the deflection that the maker or your design code allows "
+            "to get the core diameter it needs."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi d_{f1}^4}{64}, \quad l_b = l - l_a",
+            r"f_t = \frac{F_{t1} l_a^2 l_b^2}{3 E I l}",
+            r"f_r = \frac{F_r l_a^2 l_b^2}{3 E I l} + \frac{F_{x1} d_1}{2} \cdot \frac{l_a l_b |l_b - l_a|}{3 E I l}",
+            r"f = \sqrt{f_t^2 + f_r^2}",
+            r"M_b = \sqrt{\left( \frac{F_{t1} l_a l_b}{l} \right)^2 + \left( \frac{F_r l_a l_b}{l} + \frac{F_{x1} d_1 \max(l_a, l_b)}{2 l} \right)^2}",
+            r"\sigma_b = \frac{32 M_b}{\pi d_{f1}^3}",
+        ],
+    },
+    "mechanical/M-4605": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4605-worm-gearbox-temperature",
+        "featured_case": "M-4605-V1",
+        "guidance": (
+            "Use this for gearboxes that run for hours. Worm gears lose much of their power as heat, and the "
+            "oil limit often decides the size before the strength does. Give the power, the efficiency and "
+            "the surface of the housing. With a temperature limit you also get the power that the gearbox can "
+            "carry without a cooler."
+        ),
+        "formulas_latex": [
+            r"P_v = P_1 (1 - \eta), \quad P_1 = \frac{P_2}{\eta}",
+            r"\theta = \theta_0 + \frac{P_v - P_c}{k A}",
+            r"A_{req} = \frac{P_v - P_c}{k (\theta_{max} - \theta_0)}, \quad P_k = P_v - k A (\theta_{max} - \theta_0)",
+            r"P_{th} = \frac{k A (\theta_{max} - \theta_0) + P_c}{1 - \eta}",
+            r"\theta_t = \theta - (\theta - \theta_0) e^{-t/\tau}, \quad \tau = \frac{C}{k A}",
+        ],
+    },
+    "mechanical/M-4701": {
+        "group": "gear-trains",
+        "slug": "m-4701-planetary-gear-ratio",
+        "featured_case": "M-4701-V1",
+        "guidance": (
+            "Start a planetary gear here. Give the teeth of sun and ring gear and two of the three speeds; "
+            "the held member has zero. The planets do not change the ratio unless they are stepped, but their "
+            "speed on the pins sizes the planet bearings. Then check the assembly with mechanical/M-4702."
+        ),
+        "formulas_latex": [
+            r"i_0 = -\frac{z_r}{z_s} \quad \text{or} \quad i_0 = -\frac{z_p}{z_s} \cdot \frac{z_r}{z_{p2}}",
+            r"n_s - n_c = i_0 (n_r - n_c)",
+            r"i_{sc} = 1 - i_0, \quad i_{rc} = 1 - \frac{1}{i_0}",
+            r"n_{pc} = -(n_s - n_c) \frac{z_s}{z_p}, \quad n_p = n_c + n_{pc}",
+            r"f_z = \frac{|n_s - n_c| z_s}{60}",
+        ],
+    },
+    "mechanical/M-4702": {
+        "group": "gear-trains",
+        "slug": "m-4702-planetary-gear-assembly",
+        "featured_case": "M-4702-V1",
+        "guidance": (
+            "Use this right after choosing the numbers of teeth. Not every set can be assembled with equally "
+            "spaced planets, and with a large ratio the planets get so big that they touch. The mesh phase "
+            "shows whether all planets are hit at the same moment; a value other than zero usually runs "
+            "quieter."
+        ),
+        "formulas_latex": [
+            r"G = \frac{z_s + z_r}{N} \quad \text{or} \quad G = \frac{z_s z_{p2} + z_r z_p}{N \gcd(z_p, z_{p2})}",
+            r"s_p = 2 a \sin \frac{\pi}{N} - d_{ap}, \quad d_{ap} = m (z_p + 2 h_a^*)",
+            r"a_{sp} = \frac{m (z_s + z_p)}{2}, \quad a_{pr} = \frac{m_2 (z_r - z_{p2})}{2}",
+            r"\varphi_z = \operatorname{frac} \frac{z_s}{N}, \quad \Delta \varphi = \frac{360^\circ}{z_s + z_r}",
+        ],
+    },
+    "mechanical/M-4703": {
+        "group": "gear-trains",
+        "slug": "m-4703-planetary-gear-torques",
+        "featured_case": "M-4703-V1",
+        "guidance": (
+            "Use this for the bolts that hold the ring gear, for the output shaft on the carrier and for the "
+            "planet bearings. One torque fixes the other two. The planets rarely share the load evenly; raise "
+            "the load sharing factor for four or more planets or stiff members. The pin force goes into "
+            "mechanical/M-3101."
+        ),
+        "formulas_latex": [
+            r"\frac{T_s}{z_s} = \frac{T_r}{z_r} = \frac{T_c}{z_s + z_r}",
+            r"F_t = \frac{2 K_\gamma T_s}{N m z_s}",
+            r"F_{rad} = F_t \tan \alpha_n, \quad F_n = \frac{F_t}{\cos \alpha_n}",
+            r"F_c = m_p \left( \frac{2 \pi n_c}{60} \right)^2 a",
+            r"F_p = \sqrt{(2 F_t)^2 + F_c^2}",
+        ],
+    },
+    "mechanical/M-4704": {
+        "group": "gear-trains",
+        "slug": "m-4704-planetary-gear-efficiency",
+        "featured_case": "M-4704-V1",
+        "guidance": (
+            "Use this to compare arrangements of a planetary set. The efficiency with the carrier at rest is "
+            "the product of two ordinary mesh efficiencies. If much more power rolls through the meshes than "
+            "the set passes on, the losses grow and the set can lock itself. For stepped planets take the "
+            "basic ratio from mechanical/M-4701."
+        ),
+        "formulas_latex": [
+            r"n_s - n_c = i_0 (n_r - n_c), \quad i_0 = -\frac{z_r}{z_s}",
+            r"t_r = \frac{T_r}{T_s} = -i_0 \eta_0^w, \quad t_c = \frac{T_c}{T_s} = -1 - t_r",
+            r"w = +1 \text{ if } T_s (n_s - n_c) > 0, \text{ otherwise } w = -1",
+            r"\psi = \frac{|T_s (n_s - n_c)|}{\sum_{T n > 0} T n}",
+            r"\eta = -\frac{\sum_{T n < 0} T n}{\sum_{T n > 0} T n}, \quad P_v = P (1 - \eta)",
         ],
     },
     "mechanical/M-6001": {

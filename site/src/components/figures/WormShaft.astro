@@ -1,0 +1,29 @@
+---
+/** Worm shaft on two bearings, bent by the mesh. Slots: l (span), la (position of the mesh), Fr, Fx (forces), f (deflection), df (core diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 62, x1 = 378, xm = 196, cy = 122, L = x1 - x0, a = xm - x0, b = x1 - xm, up = 46, p = 24, r = 24, ra = 33, rc = 17;
+const at = (x: number) => { const s = x - x0; const v = s <= a ? b * s * (L * L - b * b - s * s) : a * (L - s) * (L * L - a * a - (L - s) ** 2); return (v / (b * a * (L * L - b * b - a * a))) * up; };
+const bent = Array.from({ length: 65 }, (_, i) => x0 + (i * L) / 64).map((x, i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${(cy - at(x)).toFixed(1)}`).join(' ');
+const low = [-2, -1, 0, 1, 2].map((k) => xm + k * p), prof = (xs: number[], s: number) => xs.map((x) => `L${x - 9} ${cy + s * rc} L${x - 4} ${cy + s * ra} L${x + 4} ${cy + s * ra} L${x + 9} ${cy + s * rc}`).join(' ');
+const xs = xm - 2.6 * p, xe = xm + 2.6 * p;
+const body = `M${xs} ${cy + rc} ${prof(low, 1)} L${xe} ${cy + rc} L${xe} ${cy - rc} ${[...low].reverse().map((x) => x - p / 2).map((x) => `L${x + 9} ${cy - rc} L${x + 4} ${cy - ra} L${x - 4} ${cy - ra} L${x - 9} ${cy - rc}`).join(' ')} L${xs} ${cy - rc} z`;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Worm shaft on two bearings; radial and axial force of the mesh bend it upwards.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round"><rect x="40" y={cy - rc} width={xs - 40} height={2 * rc} /><rect x={xe} y={cy - rc} width={402 - xe} height={2 * rc} /><path d={body} />
+    {[x0, x1].map((x) => <path d={`M${x} ${cy + rc} l-13 22 h26 z`} fill="#fff" />)}</g>
+  <g stroke="#14232b" stroke-width="1.1">{low.map((x) => <g><line x1={x - 4} y1={cy + ra} x2={x - p / 2 - 4} y2={cy - ra} /><line x1={x + 4} y1={cy + ra} x2={x - p / 2 + 4} y2={cy - ra} /></g>)}{[x0, x1].map((x) => <line x1={x - 20} y1={cy + rc + 22} x2={x + 20} y2={cy + rc + 22} />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="22" y1={cy} x2="420" y2={cy} stroke-dasharray="12 4 2 4" />
+    <line x1={x0} y1={cy + rc + 26} x2={x0} y2="240" /><line x1={x1} y1={cy + rc + 26} x2={x1} y2="240" /><line x1={xm} y1={cy - up - 4} x2={xm} y2="40" /><line x1={xm} y1={cy + 96} x2={xm} y2={cy + 80} />
+    <line x1={x0} y1="234" x2={x1} y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={x0} y1="206" x2={xm} y2="206" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={xm} y1={cy - up} x2="306" y2={cy - up} /><line x1="300" y1={cy} x2="300" y2={cy - up} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="342" y1={cy - rc} x2="342" y2={cy + rc} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d={bent} fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 4" />
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={xm} y1={cy + r + 52} x2={xm} y2={cy + r} marker-end="url(#af)" /><line x1={xm} y1={cy + r} x2={xm - 74} y2={cy + r} marker-end="url(#af)" /></g>
+  <circle cx={xm} cy={cy + r} r="3.5" fill="#14232b" />
+  <g class="sym halo"><Sym s={l.l} x={(xm + x1) / 2} y="229" anchor="middle" /><Sym s={l.la} x={(x0 + xm) / 2 - 8} y="201" anchor="middle" /><Sym s={l.f} x="307" y={cy - up / 2 + 2} /><Sym s={l.df} x="348" y={cy + 14} /></g>
+  <g class="sym load halo"><Sym s={l.Fr} x={xm + 8} y={cy + r + 48} /><Sym s={l.Fx} x={xm - 78} y={cy + r + 20} anchor="end" /></g>
+</svg>

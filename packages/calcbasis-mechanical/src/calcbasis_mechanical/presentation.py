@@ -2504,6 +2504,20 @@ PIPING = {
             "Use this when you need the warping properties of a thin-walled open section that is not in a table, such as a channel, Z, lipped C or hat section drawn as a chain of midline segments: it gives the shear centre, the sectorial coordinate at each node, I_w, I_t and the largest sectorial static moment. It is part of the hosted service."
         ),
     },
+    "mechanical/G-3505": {
+        "group": "steel-beams",
+        "slug": "g-3505-open-section-torsion",
+        "guidance": (
+            "Use this when an I, channel or Z beam carries a torque, for example from an eccentric load: it solves warping torsion exactly for fork, warping-fixed or free ends and gives the twist, the bimoment, the split between warping and St Venant torque, and with ω, S_ω and t the warping and shear stresses. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4314": {
+        "group": "steel-stability",
+        "slug": "g-4314-frame-second-order",
+        "guidance": (
+            "Use this when you want to know whether a small rigid-jointed plane frame needs second-order analysis and what the second-order moments are: give up to six nodes with supports and loads and up to six members, and it gives α_cr, the first- and second-order largest moments and sway, the amplification and the EN 1993-1-1 5.2 checks. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
