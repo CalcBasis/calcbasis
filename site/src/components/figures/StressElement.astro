@@ -1,0 +1,20 @@
+---
+/** Small element of a body with the stresses on its faces, and the same element turned to the principal directions. Slots: sx, sy (normal stresses), txy (shear stress), s1, s3 (principal stresses). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A small square element with normal and shear stresses on its faces, and the same element turned until only normal stresses are left.">
+  <Defs />
+  <rect x="72" y="88" width="88" height="88" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="2.5"><line x1="164" y1="132" x2="204" y2="132" marker-end="url(#af)" /><line x1="68" y1="132" x2="28" y2="132" marker-end="url(#af)" /><line x1="116" y1="84" x2="116" y2="44" marker-end="url(#af)" /><line x1="116" y1="180" x2="116" y2="220" marker-end="url(#af)" /></g>
+  <g stroke="#1f6f8b" stroke-width="2" fill="none"><path d="M126 80 L154 80" marker-end="url(#ah)" /><path d="M168 122 L168 94" marker-end="url(#ah)" /><path d="M106 184 L78 184" marker-end="url(#ah)" /><path d="M64 142 L64 170" marker-end="url(#ah)" /></g>
+  <path d="M214 152 L246 152" stroke="#3a4a52" stroke-width="1.5" marker-end="url(#ah)" />
+  <g transform="translate(336 132) rotate(-28)">
+    <rect x="-40" y="-40" width="80" height="80" fill="#eef2f3" stroke="#14232b" stroke-width="2" />
+    <g stroke="#b93a0a" stroke-width="2.5"><line x1="44" y1="0" x2="84" y2="0" marker-end="url(#af)" /><line x1="-44" y1="0" x2="-84" y2="0" marker-end="url(#af)" /><line x1="0" y1="-76" x2="0" y2="-44" marker-end="url(#af)" /><line x1="0" y1="76" x2="0" y2="44" marker-end="url(#af)" /></g>
+  </g>
+  <g class="sym load"><Sym s={l.sx} x={190} y={122} anchor="middle" /><Sym s={l.sy} x={124} y={52} /><Sym s={l.s1} x={412} y={78} anchor="middle" /><Sym s={l.s3} x={286} y={62} anchor="middle" /></g>
+  <g class="sym"><Sym s={l.txy} x={176} y={96} /></g>
+</svg>

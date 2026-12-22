@@ -1,0 +1,301 @@
+calculation: mechanical/M-1414
+cases:
+- id: M-1414-P1
+  title: 'NASA example: ball on the inner race'
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 14.2: 4513 N, 6.252
+    m/s, 0.04 N·s/m², ξ = 2.3e-8 m²/N. The report finds k = 9.42 rounded, U = 2.227e-10, W = 7.863e-4, G = 5055
+    and a smallest film of 0.557 µm.'
+  inputs:
+    load:
+      value: 4513
+      unit: N
+    radius_1x:
+      value: 6.35
+      unit: mm
+    radius_1y:
+      value: 6.35
+      unit: mm
+    radius_2x:
+      value: 26.1455
+      unit: mm
+    radius_2y:
+      value: -6.604
+      unit: mm
+    dynamic_viscosity:
+      value: 40
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 23
+      unit: 1/GPa
+    mean_speed:
+      value: 6.252
+      unit: m/s
+    modulus_1:
+      value: 200000
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 200000
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.557
+        unit: um
+        rel_tol: 0.01
+      speed_parameter:
+        value: 2.227e-10
+        unit: '1'
+        rel_tol: 0.002
+      load_parameter:
+        value: 0.0007863
+        unit: '1'
+        rel_tol: 0.002
+      material_parameter:
+        value: 5055.0
+        unit: '1'
+        rel_tol: 0.001
+- id: M-1414-P2
+  title: 'NASA example: ball on the outer race'
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 14.2: R_x = 7.59 mm,
+    R_y = 165 mm. The report finds a smallest film of 0.665 µm.'
+  inputs:
+    load:
+      value: 4513
+      unit: N
+    radius_1x:
+      value: 6.35
+      unit: mm
+    radius_1y:
+      value: 6.35
+      unit: mm
+    radius_2x:
+      value: -38.853
+      unit: mm
+    radius_2y:
+      value: -6.604
+      unit: mm
+    dynamic_viscosity:
+      value: 40
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 23
+      unit: 1/GPa
+    mean_speed:
+      value: 6.252
+      unit: m/s
+    modulus_1:
+      value: 200000
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 200000
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.665
+        unit: um
+        rel_tol: 0.01
+      relative_radius:
+        value: 7.59
+        unit: mm
+        rel_tol: 0.001
+- id: M-1414-P3
+  title: 'NASA example: cylindrical roller as an infinitely long ellipse'
+  kind: published
+  source: 'Hamrock, B. J.; Anderson, W. J.: Rolling-Element Bearings, NASA RP-1105, section 14.1: roller 8 mm on
+    an inner race of 32 mm radius, 4800 N, 10.061 m/s, 0.01 N·s/m², ξ = 2.2e-8 m²/N, E'' = 2.28e11 N/m². The report
+    finds H_min = 50.5e-6, that is 0.32 µm.'
+  inputs:
+    load:
+      value: 4800
+      unit: N
+    radius_1x:
+      value: 8
+      unit: mm
+    radius_2x:
+      value: 32
+      unit: mm
+    dynamic_viscosity:
+      value: 10
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 22
+      unit: 1/GPa
+    mean_speed:
+      value: 10.061
+      unit: m/s
+    modulus_1:
+      value: 207480
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 207480
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.3232
+        unit: um
+        rel_tol: 0.01
+      load_parameter:
+        value: 0.000514
+        unit: '1'
+        rel_tol: 0.002
+      speed_parameter:
+        value: 6.895e-11
+        unit: '1'
+        rel_tol: 0.002
+- id: M-1414-P4
+  title: 'NASA example: ball that rolls under its own weight'
+  kind: published
+  source: 'Hamrock, B. J.; Dowson, D.: Applications of Film Thickness Equations, NASA TM-81701, section 13.1.4:
+    10 mm steel ball on a plane, 0.04 N, 1 m/s, 0.05 N·s/m², α = 2e-8 m²/N. The report finds 0.20 µm from this formula
+    and 27.4 µm for rigid surfaces, so the load is too light for elastohydrodynamic lubrication.'
+  inputs:
+    load:
+      value: 0.04
+      unit: N
+    radius_1x:
+      value: 5
+      unit: mm
+    radius_1y:
+      value: 5
+      unit: mm
+    dynamic_viscosity:
+      value: 50
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20
+      unit: 1/GPa
+    mean_speed:
+      value: 1
+      unit: m/s
+    modulus_1:
+      value: 200200
+      unit: MPa
+    poisson_ratio_1: 0.3
+    modulus_2:
+      value: 200200
+      unit: MPa
+    poisson_ratio_2: 0.3
+  expect:
+    warnings:
+    - load_too_light
+    results:
+      min_film_thickness:
+        value: 0.19885
+        unit: um
+        rel_tol: 0.01
+      load_parameter:
+        value: 7.273e-09
+        unit: '1'
+        rel_tol: 0.001
+- id: M-1414-V1
+  title: Crowned roller on a plane, in SI base units
+  kind: hand_calculation
+  source: 'R_x = 8 mm, R_y = 20 mm: κ = 2.5^(2/π) = 1.791994. With metres, newtons and pascals the formulas give
+    0.270249 and 0.397112 µm.'
+  inputs:
+    load:
+      value: 500
+      unit: N
+    radius_1x:
+      value: 8
+      unit: mm
+    radius_1y:
+      value: 20
+      unit: mm
+    dynamic_viscosity:
+      value: 30
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 21
+      unit: 1/GPa
+    mean_speed:
+      value: 3
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.270248797
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.397111998
+        unit: um
+        rel_tol: 1.0e-06
+      ellipticity:
+        value: 1.7919937
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1414-B1
+  title: Round contact, κ = 1
+  kind: boundary
+  source: 'Equal radii along and across the motion give κ = 1, the lower end of the fitted range: 0.210051 and 0.372361
+    µm, no warning.'
+  inputs:
+    load:
+      value: 500
+      unit: N
+    radius_1x:
+      value: 10
+      unit: mm
+    radius_1y:
+      value: 10
+      unit: mm
+    dynamic_viscosity:
+      value: 30
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 21
+      unit: 1/GPa
+    mean_speed:
+      value: 3
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.210050511
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.372361062
+        unit: um
+        rel_tol: 1.0e-06
+      ellipticity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1414-R1
+  title: No radius in the direction of motion
+  kind: reject
+  source: Two flat surfaces in the direction of motion form no wedge for the oil.
+  inputs:
+    load:
+      value: 500
+      unit: N
+    radius_1y:
+      value: 10
+      unit: mm
+    dynamic_viscosity:
+      value: 30
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 21
+      unit: 1/GPa
+    mean_speed:
+      value: 3
+      unit: m/s
+  expect_error: out_of_scope
