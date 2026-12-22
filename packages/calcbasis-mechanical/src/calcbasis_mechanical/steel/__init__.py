@@ -306,6 +306,7 @@ from . import (  # noqa: F401
     g7507_gb_shear_connector_strength,
     g7508_aisc_composite_lower_bound_inertia,
     g7509_en_composite_creep_shrinkage,
+    g7510_construction_stage_beam,
     g7511_gb_slab_longitudinal_shear,
     g7512_gb_composite_rebar_stress,
     g7513_gb_composite_connector_spacing,

@@ -110,6 +110,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/F-9502` 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 - `mechanical/F-9503` 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 - `mechanical/F-9504` 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
+- `mechanical/G-1216` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-5006` 1.0.0 · added · First release.
@@ -123,7 +124,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7303` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.0.0 · added · First release.
 - `mechanical/G-7309` 1.0.0 · added · First release.
+- `mechanical/G-7510` 1.0.0 · added · First release. ([#470](https://github.com/CalcBasis/calcbasis/pull/470))
 - `mechanical/G-7604` 1.0.0 · added · First release.
+- `mechanical/G-8204` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/L-1003` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-1006` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))

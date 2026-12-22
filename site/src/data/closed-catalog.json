@@ -9993,6 +9993,585 @@
       ]
     },
     {
+      "id": "mechanical/G-1216",
+      "name": "Sectorial coordinates and warping constant of a thin-walled open section",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "For an unbranched thin-walled open section given as a chain of up to seven midline segments: area, centroid, second moments, shear centre, normalised sectorial coordinate ω at each node, warping constant I_w, torsion constant I_t and the largest sectorial static moment S_ω for warping shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "y_0",
+          "description": "y coordinate of node 0 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_0",
+          "unit": "mm",
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "z_0",
+          "description": "z coordinate of node 0 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "mm",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "y_1",
+          "description": "y coordinate of node 1 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_1",
+          "unit": "mm",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "z_1",
+          "description": "z coordinate of node 1 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_1",
+          "unit": "mm",
+          "symbol_latex": "z_1"
+        },
+        {
+          "name": "y_2",
+          "description": "y coordinate of node 2 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_2",
+          "unit": "mm",
+          "symbol_latex": "y_2"
+        },
+        {
+          "name": "z_2",
+          "description": "z coordinate of node 2 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_2",
+          "unit": "mm",
+          "symbol_latex": "z_2"
+        },
+        {
+          "name": "y_3",
+          "description": "y coordinate of node 3 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_3",
+          "unit": "mm",
+          "symbol_latex": "y_3"
+        },
+        {
+          "name": "z_3",
+          "description": "z coordinate of node 3 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_3",
+          "unit": "mm",
+          "symbol_latex": "z_3"
+        },
+        {
+          "name": "y_4",
+          "description": "y coordinate of node 4 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_4",
+          "unit": "mm",
+          "symbol_latex": "y_4"
+        },
+        {
+          "name": "z_4",
+          "description": "z coordinate of node 4 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_4",
+          "unit": "mm",
+          "symbol_latex": "z_4"
+        },
+        {
+          "name": "y_5",
+          "description": "y coordinate of node 5 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_5",
+          "unit": "mm",
+          "symbol_latex": "y_5"
+        },
+        {
+          "name": "z_5",
+          "description": "z coordinate of node 5 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_5",
+          "unit": "mm",
+          "symbol_latex": "z_5"
+        },
+        {
+          "name": "y_6",
+          "description": "y coordinate of node 6 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_6",
+          "unit": "mm",
+          "symbol_latex": "y_6"
+        },
+        {
+          "name": "z_6",
+          "description": "z coordinate of node 6 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_6",
+          "unit": "mm",
+          "symbol_latex": "z_6"
+        },
+        {
+          "name": "y_7",
+          "description": "y coordinate of node 7 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_7",
+          "unit": "mm",
+          "symbol_latex": "y_7"
+        },
+        {
+          "name": "z_7",
+          "description": "z coordinate of node 7 on the midline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_7",
+          "unit": "mm",
+          "symbol_latex": "z_7"
+        },
+        {
+          "name": "thickness",
+          "description": "Common wall thickness (used where t_i is not given).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "t_1",
+          "description": "Thickness of segment 1 (node 0 to 1); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "t_2",
+          "description": "Thickness of segment 2 (node 1 to 2); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "t_3",
+          "description": "Thickness of segment 3 (node 2 to 3); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "t_4",
+          "description": "Thickness of segment 4 (node 3 to 4); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_4",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "t_5",
+          "description": "Thickness of segment 5 (node 4 to 5); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_5",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_5"
+        },
+        {
+          "name": "t_6",
+          "description": "Thickness of segment 6 (node 5 to 6); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_6",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_6"
+        },
+        {
+          "name": "t_7",
+          "description": "Thickness of segment 7 (node 6 to 7); default the common thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_7",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_7"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "warping_constant",
+          "description": "Warping constant I_w = ∫ω² dA.",
+          "unit": "mm**6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "shear_centre_y",
+          "description": "y of the shear centre (input axes).",
+          "unit": "mm",
+          "symbol": "y_S",
+          "symbol_latex": "y_S"
+        },
+        {
+          "name": "shear_centre_z",
+          "description": "z of the shear centre (input axes).",
+          "unit": "mm",
+          "symbol": "z_S",
+          "symbol_latex": "z_S"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant I_t = ΣL·t³/3.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "sectorial_static_moment_max",
+          "description": "Largest |S_ω| along the section.",
+          "unit": "mm**4",
+          "symbol": "S_ω,max",
+          "symbol_latex": "S_{\\omega,max}"
+        },
+        {
+          "name": "omega_0",
+          "description": "Normalised sectorial coordinate ω at node 0.",
+          "unit": "mm**2",
+          "symbol": "ω_0",
+          "symbol_latex": "\\omega_0"
+        },
+        {
+          "name": "omega_1",
+          "description": "Normalised sectorial coordinate ω at node 1.",
+          "unit": "mm**2",
+          "symbol": "ω_1",
+          "symbol_latex": "\\omega_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "omega_2",
+          "description": "Normalised sectorial coordinate ω at node 2.",
+          "unit": "mm**2",
+          "symbol": "ω_2",
+          "symbol_latex": "\\omega_2"
+        },
+        {
+          "name": "omega_3",
+          "description": "Normalised sectorial coordinate ω at node 3.",
+          "unit": "mm**2",
+          "symbol": "ω_3",
+          "symbol_latex": "\\omega_3"
+        },
+        {
+          "name": "omega_4",
+          "description": "Normalised sectorial coordinate ω at node 4.",
+          "unit": "mm**2",
+          "symbol": "ω_4",
+          "symbol_latex": "\\omega_4"
+        },
+        {
+          "name": "omega_5",
+          "description": "Normalised sectorial coordinate ω at node 5.",
+          "unit": "mm**2",
+          "symbol": "ω_5",
+          "symbol_latex": "\\omega_5"
+        },
+        {
+          "name": "omega_6",
+          "description": "Normalised sectorial coordinate ω at node 6.",
+          "unit": "mm**2",
+          "symbol": "ω_6",
+          "symbol_latex": "\\omega_6"
+        },
+        {
+          "name": "omega_7",
+          "description": "Normalised sectorial coordinate ω at node 7.",
+          "unit": "mm**2",
+          "symbol": "ω_7",
+          "symbol_latex": "\\omega_7"
+        },
+        {
+          "name": "area",
+          "description": "Area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid.",
+          "unit": "mm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "centroid_z",
+          "description": "z of the centroid.",
+          "unit": "mm",
+          "symbol": "z_c",
+          "symbol_latex": "z_c"
+        },
+        {
+          "name": "second_moment_y",
+          "description": "I_y = ∫z² dA about the centroid.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "second_moment_z",
+          "description": "I_z = ∫y² dA about the centroid.",
+          "unit": "mm**4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "product_moment",
+          "description": "I_yz = ∫yz dA about the centroid.",
+          "unit": "mm**4",
+          "symbol": "I_yz",
+          "symbol_latex": "I_{yz}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δω = (y_a − y_P)(z_b − z_P) − (y_b − y_P)(z_a − z_P)",
+          "latex": "\\Delta\\omega = (y_a - y_P)(z_b - z_P) - (y_b - y_P)(z_a - z_P)"
+        },
+        {
+          "text": "y_S = (I_ωz·I_z − I_ωy·I_yz)/(I_y·I_z − I_yz²)",
+          "latex": "y_S = \\frac{I_{\\omega z} I_z - I_{\\omega y} I_{yz}}{I_y I_z - I_{yz}^2}"
+        },
+        {
+          "text": "z_S = −(I_ωy·I_y − I_ωz·I_yz)/(I_y·I_z − I_yz²)",
+          "latex": "z_S = -\\frac{I_{\\omega y} I_y - I_{\\omega z} I_{yz}}{I_y I_z - I_{yz}^2}"
+        },
+        {
+          "text": "ω_n = ω_S − ∫ω_S dA/A; I_w = ∫ω_n² dA",
+          "latex": "\\omega_n = \\omega_S - \\frac{1}{A}\\int \\omega_S\\, dA; \\quad I_w = \\int \\omega_n^2\\, dA"
+        },
+        {
+          "text": "I_t = ΣL·t³/3; S_ω(s) = ∫₀^s ω_n·t ds",
+          "latex": "I_t = \\sum \\frac{L t^3}{3}; \\quad S_\\omega(s) = \\int_0^s \\omega_n t\\, ds"
+        }
+      ],
+      "assumptions": [
+        "Midline model of straight segments with constant thickness each; corner overlaps and fillets are ignored, as usual for thin-walled theory.",
+        "ω is normalised about the shear centre; its sign follows the node order."
+      ],
+      "limitations": [
+        "Unbranched (chain) open sections only, up to eight nodes; I and T sections (branched) and closed cells are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thin-walled open section theory (Vlasov): sectorial coordinate, shear centre and warping constant (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Section idealised as a chain of straight midline segments of constant thickness. Sectorial coordinate about a pole P: ω grows along the chain by the doubled area swept, Δω = (y_a − y_P)(z_b − z_P) − (y_b − y_P)(z_a − z_P) per segment a→b, and varies linearly within a segment. Shear centre from ∫ω·y dA and ∫ω·z dA with the centroidal second moments; ω is then taken about the shear centre and normalised so that ∫ω dA = 0; I_w = ∫ω² dA, I_t = Σ L·t³/3, S_ω(s) = ∫₀^s ω·t ds. Segment integrals of linear functions are exact (Simpson form). Checked against the closed-form channel results e = 3b²t_f/(6bt_f + ht_w) and I_w = t_f·b³h²(3bt_f + 2ht_w)/(12(6bt_f + ht_w))."
+        }
+      ],
+      "related": [
+        "mechanical/G-3309",
+        "mechanical/G-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "sectorial coordinate warping constant",
+        "shear centre thin-walled open section",
+        "warping constant channel lipped section",
+        "sectorial static moment",
+        "扇性坐标 扇性静矩",
+        "翘曲常数 剪心 薄壁开口截面"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1216-sectorial-properties",
+      "guidance": "Use this when you need the warping properties of a thin-walled open section that is not in a table, such as a channel, Z, lipped C or hat section drawn as a chain of midline segments: it gives the shear centre, the sectorial coordinate at each node, I_w, I_t and the largest sectorial static moment. It is part of the hosted service.",
+      "updated": "2026-12-22T09:28:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6ae6dc44579e5bb5",
+      "featured_case": "G-1216-V1",
+      "featured_cases": [
+        {
+          "id": "G-1216-V1",
+          "title": "Channel 200 × 80, uniform t = 5 mm",
+          "kind": "hand_calculation",
+          "source": "e = 3b²/(6b + h) = 28.2353 mm behind the web; I_w = tb³h²(3b + 2h)/(12(6b + h)) = 8.03137e+09 mm⁶; I_t = 3·... = 15000 mm⁴.",
+          "inputs": {
+            "y_0": "80 mm",
+            "z_0": "100 mm",
+            "y_1": "0 mm",
+            "z_1": "100 mm",
+            "y_2": "0 mm",
+            "z_2": "-100 mm",
+            "y_3": "80 mm",
+            "z_3": "-100 mm",
+            "thickness": "5 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "warping_constant": {
+                "value": 8031370000.0,
+                "unit": "mm**6",
+                "rel_tol": 1e-05
+              },
+              "shear_centre_y": {
+                "value": -28.2353,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "shear_centre_z": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "torsion_constant": {
+                "value": 15000.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "sectorial_static_moment_max": {
+                "value": 669896.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "omega_0": {
+                "value": -5176.47,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "omega_1": {
+                "value": 2823.53,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "omega_2": {
+                "value": -2823.53,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "omega_3": {
+                "value": 5176.47,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 1800.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "centroid_y": {
+                "value": 17.7778,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "centroid_z": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "second_moment_y": {
+                "value": 11333300.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "second_moment_z": {
+                "value": 1137780.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "product_moment": {
+                "value": 0.0,
+                "unit": "mm**4",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-3206",
       "name": "Overall stability factor of a simply supported rolled I-beam from the table (GB 50017 table C.0.2)",
       "version": "1.0.0",
@@ -17431,7 +18010,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7309-en-sheeting-diaphragm",
       "guidance": "Use this for roof or wall sheeting that also acts as a shear diaphragm, to Eurocode 3 Part 1-3: it gives the shear stiffness of trapezoidal sheeting or liner trays, checks whether a purlin counts as laterally restrained (10.1a), and applies the stressed skin limits of 10.3 to your shear flow and fastener resistances. It is part of the hosted service.",
-      "updated": "2026-12-22T08:17:53+00:00",
+      "updated": "2026-12-22T08:29:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18682,6 +19261,933 @@
               "imperfection": {
                 "value": 13.3333,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-8204",
+      "name": "Crane actions on runway beams: dynamic factors, drive and skewing forces (EN 1991-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Characteristic crane actions to EN 1991-3: dynamic factors φ_1 to φ_7 (tables 2.4, 2.5, 2.6, 2.10, (2.13)), drive force K (2.5) with the longitudinal and transverse forces H_L and H_T (2.2) to (2.4), skewing forces S and H_S (2.6) to (2.12) with tables 2.7 to 2.9, and the buffer force H_B,1 (2.15).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hoisting_class",
+          "description": "Hoisting class HC1 to HC4 (table 2.5).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HC1",
+            "HC2",
+            "HC3",
+            "HC4"
+          ],
+          "default": {
+            "value": "HC2",
+            "reason": "overhead travelling cranes, annex B"
+          }
+        },
+        {
+          "name": "hoisting_speed",
+          "description": "Steady hoisting speed v_h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_h",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_h"
+        },
+        {
+          "name": "phi_1",
+          "description": "φ_1 within 0.9 to 1.1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "upper value of table 2.4",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "released_mass_ratio",
+          "description": "Δm/m for φ_3 (released or dropped part).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δm/m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Delta m/m"
+        },
+        {
+          "name": "release_type",
+          "description": "slow (grab, β_3 = 0.5) or rapid (magnet, β_3 = 1.0).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "slow",
+            "rapid"
+          ],
+          "default": {
+            "value": "rapid",
+            "reason": "β_3 = 1.0 is the larger"
+          }
+        },
+        {
+          "name": "test_load",
+          "description": "Test load case for φ_6.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dynamic",
+            "static"
+          ],
+          "default": {
+            "value": "dynamic",
+            "reason": "(2.13)"
+          }
+        },
+        {
+          "name": "wheel_load_max_sum",
+          "description": "ΣQ_r,max on the more heavily loaded rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣQ_r,max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Sigma Q_{r,max}"
+        },
+        {
+          "name": "wheel_load_accompanying_sum",
+          "description": "ΣQ_r,(max) on the other rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣQ_r,(max)",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Sigma Q_{r,(max)}"
+        },
+        {
+          "name": "drive_force",
+          "description": "Drive force K from the crane supplier.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "drive_type",
+          "description": "single wheel drives or a central drive.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "central"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "modern cranes, 2.7.3 note 1"
+          }
+        },
+        {
+          "name": "single_drives",
+          "description": "Number m_w of single wheel drives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "one per rail",
+            "unit": "1"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "min_wheel_load",
+          "description": "Q_r,min per driven wheel (or on rail 1 for a central drive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r,min",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{r,min}"
+        },
+        {
+          "name": "min_wheel_load_accompanying",
+          "description": "Q_r,(min) (central drive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r,(min)",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{r,(min)}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Friction factor μ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "steel on steel, 2.7.3 note 2",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "phi_5",
+          "description": "Dynamic factor φ_5 chosen from table 2.6.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_5"
+        },
+        {
+          "name": "runway_beams",
+          "description": "Number n_r of runway beams.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "two rails",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "span",
+          "description": "Span l of the crane bridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "guide_spacing",
+          "description": "Spacing a of the guide rollers or flanged wheels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "skewing",
+          "description": "Work out the skewing forces?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "2.7.4"
+          }
+        },
+        {
+          "name": "guidance",
+          "description": "Guide rollers or wheel flanges (table 2.7).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rollers",
+            "flanges"
+          ],
+          "default": {
+            "value": "flanges",
+            "reason": "flanged wheels"
+          }
+        },
+        {
+          "name": "guide_outer_spacing",
+          "description": "a_ext: spacing of the outer guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_ext",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a_{ext}"
+        },
+        {
+          "name": "track_clearance",
+          "description": "Track clearance x between rail and guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "wear",
+          "description": "Wear y of rail and guidance means (minimum of table 2.7 applies).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "rail_head_width",
+          "description": "Width b of the rail head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "wheel_system",
+          "description": "Wheel pair combination of table 2.8.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "CFF",
+            "IFF",
+            "CFM",
+            "IFM"
+          ],
+          "default": {
+            "value": "IFF",
+            "reason": "independent wheel pairs, fixed/fixed"
+          }
+        },
+        {
+          "name": "coupled_pairs",
+          "description": "Number m of coupled wheel pairs (coupled systems).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one coupled pair",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "wheel_pairs",
+          "description": "Number n of wheel pairs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "2",
+            "3",
+            "4"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "four-wheel crane"
+          }
+        },
+        {
+          "name": "wheel_pair_distance_1",
+          "description": "Distance e_1 of wheel pair 1 from the relevant guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "wheel_pair_distance_2",
+          "description": "Distance e_2 of wheel pair 2 from the relevant guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e_2"
+        },
+        {
+          "name": "wheel_pair_distance_3",
+          "description": "Distance e_3 of wheel pair 3 from the relevant guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_3",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e_3"
+        },
+        {
+          "name": "wheel_pair_distance_4",
+          "description": "Distance e_4 of wheel pair 4 from the relevant guidance means.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_4",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e_4"
+        },
+        {
+          "name": "buffer_characteristic",
+          "description": "ξ_b of the buffer (figure 2.9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "φ_7 = 1.25",
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi_b"
+        },
+        {
+          "name": "crane_mass",
+          "description": "Mass m_c of the crane and hoist load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "buffer_stiffness",
+          "description": "Spring constant S_B of the buffer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_B",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "S_B"
+        },
+        {
+          "name": "long_travel_speed",
+          "description": "Long travel speed (v_1 = 0.7 of it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_lt",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{lt}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "phi_2",
+          "description": "φ_2 = φ_2,min + β_2·v_h.",
+          "unit": "1",
+          "symbol": "φ_2",
+          "symbol_latex": "\\varphi_2"
+        },
+        {
+          "name": "phi_3",
+          "description": "φ_3 = 1 − (Δm/m)(1 + β_3).",
+          "unit": "1",
+          "symbol": "φ_3",
+          "symbol_latex": "\\varphi_3"
+        },
+        {
+          "name": "phi_6",
+          "description": "φ_6 for the test load.",
+          "unit": "1",
+          "symbol": "φ_6",
+          "symbol_latex": "\\varphi_6"
+        },
+        {
+          "name": "drive_force",
+          "description": "Drive force K.",
+          "unit": "kN",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "longitudinal_force",
+          "description": "H_L,i = φ_5·K/n_r (2.2).",
+          "unit": "kN",
+          "symbol": "H_L",
+          "symbol_latex": "H_L"
+        },
+        {
+          "name": "transverse_force_1",
+          "description": "H_T,1 (2.3).",
+          "unit": "kN",
+          "symbol": "H_T,1",
+          "symbol_latex": "H_{T,1}"
+        },
+        {
+          "name": "transverse_force_2",
+          "description": "H_T,2 (2.4).",
+          "unit": "kN",
+          "symbol": "H_T,2",
+          "symbol_latex": "H_{T,2}"
+        },
+        {
+          "name": "guide_force",
+          "description": "Guide force S (2.6).",
+          "unit": "kN",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "buffer_force",
+          "description": "Buffer force H_B,1 (2.15).",
+          "unit": "kN",
+          "symbol": "H_B,1",
+          "symbol_latex": "H_{B,1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "skew_longitudinal_force",
+          "description": "H_S,i,j,L (2.7)/(2.8), driven pair.",
+          "unit": "kN",
+          "symbol": "H_S,L",
+          "symbol_latex": "H_{S,L}"
+        },
+        {
+          "name": "skew_transverse_1_1",
+          "description": "H_S,1,1,T on rail 1 at wheel pair 1 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,1,1,T",
+          "symbol_latex": "H_{S,1,1,T}"
+        },
+        {
+          "name": "skew_transverse_1_2",
+          "description": "H_S,1,2,T on rail 1 at wheel pair 2 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,1,2,T",
+          "symbol_latex": "H_{S,1,2,T}"
+        },
+        {
+          "name": "skew_transverse_1_3",
+          "description": "H_S,1,3,T on rail 1 at wheel pair 3 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,1,3,T",
+          "symbol_latex": "H_{S,1,3,T}"
+        },
+        {
+          "name": "skew_transverse_1_4",
+          "description": "H_S,1,4,T on rail 1 at wheel pair 4 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,1,4,T",
+          "symbol_latex": "H_{S,1,4,T}"
+        },
+        {
+          "name": "skew_transverse_2_1",
+          "description": "H_S,2,1,T on rail 2 at wheel pair 1 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,2,1,T",
+          "symbol_latex": "H_{S,2,1,T}"
+        },
+        {
+          "name": "skew_transverse_2_2",
+          "description": "H_S,2,2,T on rail 2 at wheel pair 2 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,2,2,T",
+          "symbol_latex": "H_{S,2,2,T}"
+        },
+        {
+          "name": "skew_transverse_2_3",
+          "description": "H_S,2,3,T on rail 2 at wheel pair 3 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,2,3,T",
+          "symbol_latex": "H_{S,2,3,T}"
+        },
+        {
+          "name": "skew_transverse_2_4",
+          "description": "H_S,2,4,T on rail 2 at wheel pair 4 (2.9)/(2.10).",
+          "unit": "kN",
+          "symbol": "H_S,2,4,T",
+          "symbol_latex": "H_{S,2,4,T}"
+        },
+        {
+          "name": "phi_1",
+          "description": "φ_1.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "phi_4",
+          "description": "φ_4 (rail tolerances of EN 1993-6 met).",
+          "unit": "1",
+          "symbol": "φ_4",
+          "symbol_latex": "\\varphi_4"
+        },
+        {
+          "name": "phi_7",
+          "description": "φ_7 (table 2.10).",
+          "unit": "1",
+          "symbol": "φ_7",
+          "symbol_latex": "\\varphi_7"
+        },
+        {
+          "name": "xi_1",
+          "description": "ξ_1 = ΣQ_r,max/ΣQ_r.",
+          "unit": "1",
+          "symbol": "ξ_1",
+          "symbol_latex": "\\xi_1"
+        },
+        {
+          "name": "skew_angle",
+          "description": "Skewing angle α (2.12).",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "non_positive_factor",
+          "description": "f (2.11).",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "rotation_centre_distance",
+          "description": "h of table 2.8.",
+          "unit": "m",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_2 = φ_2,min + β_2·v_h; φ_3 = 1 − (Δm/m)(1 + β_3)",
+          "latex": "\\varphi_2 = \\varphi_{2,min} + \\beta_2 v_h; \\quad \\varphi_3 = 1 - \\frac{\\Delta m}{m}(1 + \\beta_3)"
+        },
+        {
+          "text": "K = μ·ΣQ*_r,min; H_L = φ_5·K/n_r",
+          "latex": "K = \\mu \\sum Q^*_{r,min}; \\quad H_L = \\varphi_5 K / n_r"
+        },
+        {
+          "text": "H_T,1 = φ_5·ξ_2·K·l_s/a; H_T,2 = φ_5·ξ_1·K·l_s/a",
+          "latex": "H_{T,1} = \\varphi_5 \\xi_2 \\frac{K l_s}{a}; \\quad H_{T,2} = \\varphi_5 \\xi_1 \\frac{K l_s}{a}"
+        },
+        {
+          "text": "l_s = (ξ_1 − 0.5)l",
+          "latex": "l_s = (\\xi_1 - 0.5)\\, l"
+        },
+        {
+          "text": "α = α_F + α_V + α_0 ≤ 0.015",
+          "latex": "\\alpha = \\alpha_F + \\alpha_V + \\alpha_0 \\le 0.015"
+        },
+        {
+          "text": "f = 0.3(1 − e^(−250α)) ≤ 0.3",
+          "latex": "f = 0.3\\,(1 - e^{-250\\alpha}) \\le 0.3"
+        },
+        {
+          "text": "S = f·λ_S,j·ΣQ_r; H_S,i,j,k = f·λ_S,i,j,k·ΣQ_r",
+          "latex": "S = f \\lambda_{S,j} \\sum Q_r; \\quad H_{S,i,j,k} = f \\lambda_{S,i,j,k} \\sum Q_r"
+        },
+        {
+          "text": "φ_6 = 0.5(1 + φ_2); H_B,1 = φ_7·v_1·√(m_c·S_B)",
+          "latex": "\\varphi_6 = 0.5(1 + \\varphi_2); \\quad H_{B,1} = \\varphi_7 v_1 \\sqrt{m_c S_B}"
+        }
+      ],
+      "assumptions": [
+        "φ_4 = 1.0 assumes the rail tolerances of EN 1993-6; otherwise EN 13001-2 applies (table 2.4 note).",
+        "φ_5 is the user's choice within the ranges of table 2.6; μ defaults to the recommended 0.2.",
+        "The wear y and clearance x are raised to the minimum values of table 2.7 when smaller."
+      ],
+      "limitations": [
+        "Crane supplier values take precedence (2.6(2), 2.7.1); in-service wind (annex A), fatigue (2.12), H_B,2 (2.11.2), tilting force (2.11.3) and the load groups of table 2.2 are not covered.",
+        "Up to four wheel pairs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-3:2006, Eurocode 1: Actions on structures, Part 3: Actions induced by cranes and machinery",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.6 table 2.4, table 2.5; 2.7.2 (2.2) to (2.4), table 2.6; 2.7.3 (2.5); 2.7.4 (2.6) to (2.12), tables 2.7 to 2.9; 2.10 (2.13), (2.14); 2.11.1 (2.15), table 2.10",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 23 to 33). φ_1 between 0.9 and 1.1; φ_2 = φ_2,min + β_2·v_h with HC1 to HC4: β_2 = 0.17/0.34/0.51/0.68, φ_2,min = 1.05/1.10/1.15/1.20 (table 2.5); φ_3 = 1 − (Δm/m)(1 + β_3), β_3 = 0.5 for grabs or slow release, 1.0 for magnets or rapid release; φ_4 = 1.0 when the EN 1993-6 rail tolerances are met (table 2.4). Drive: K = μ·ΣQ*_r,min (2.5), μ = 0.2 steel-steel, 0.5 steel-rubber recommended; ΣQ*_r,min = m_w·Q_r,min (single wheel drives) or Q_r,min + Q_r,(min) (central drive). H_L,i = φ_5·K/n_r (2.2); ξ_1 = ΣQ_r,max/ΣQ_r, ξ_2 = 1 − ξ_1, l_s = (ξ_1 − 0.5)l, M = K·l_s, H_T,1 = φ_5·ξ_2·M/a, H_T,2 = φ_5·ξ_1·M/a (2.3), (2.4); φ_5 ranges of table 2.6 (1.0 centrifugal; 1.0 to 1.5 smooth; 1.5 to 2.0 sudden; 3.0 backlash). Skewing: α = α_F + α_V + α_0 ≤ 0.015 rad, α_F = 0.75x/a_ext with 0.75x ≥ 5 mm (rollers) or 10 mm (flanges), α_V = y/a_ext with y ≥ 0.03b or 0.10b, α_0 = 0.001 (table 2.7); f = 0.3(1 − exp(−250α)) ≤ 0.3 (2.11); h from table 2.8 ((m·ξ_1·ξ_2·l² + Σe_j²)/Σe_j for FF, (m·ξ_1·l² + Σe_j²)/Σe_j for FM); λ from table 2.9; S = f·λ_S,j·ΣQ_r and H_S,i,j,k = f·λ_S,i,j,k·ΣQ_r (2.6) to (2.10). Test loads φ_6 = 0.5(1 + φ_2) dynamic, 1.0 static; buffers H_B,1 = φ_7·v_1·√(m_c·S_B) with v_1 = 0.7 of the long travel speed, φ_7 = 1.25 (ξ_b ≤ 0.5) or 1.25 + 0.7(ξ_b − 0.5) (table 2.10). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-8201",
+        "mechanical/G-8202",
+        "mechanical/G-8212"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "crane skewing force eurocode",
+        "crane dynamic factor phi",
+        "EN 1991-3 crane actions",
+        "crane drive force runway",
+        "欧标 吊车荷载 动力系数",
+        "吊车 歪斜力 导向力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8204-en-crane-actions",
+      "guidance": "Use this for the loads an overhead crane puts on its runway beams to Eurocode 1 Part 3 when the crane supplier has not given them: the dynamic factors φ_1 to φ_7, the drive force with its longitudinal and transverse forces, the skewing guide force S and H_S, and the buffer force. It is part of the hosted service.",
+      "updated": "2026-12-22T09:08:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "47f09293b3dabacf",
+      "featured_case": "G-8204-V1",
+      "featured_cases": [
+        {
+          "id": "G-8204-V1",
+          "title": "Four-wheel crane, IFF, single wheel drives",
+          "kind": "hand_calculation",
+          "source": "φ_2 = 1.10 + 0.34·0.1 = 1.134; K = 0.2·2·60 = 24 kN; ξ_1 = 400/550; H_L = 1.5·24/2 = 18 kN; H_T,1 = 11.157, H_T,2 = 29.752 kN; α = (10 + 6)/4000 + 0.001 = 0.0050; f = 0.2140; h = 16/4 = 4 m; S = 58.863 kN; H_S,1,1,T = 16.054 kN.",
+          "inputs": {
+            "hoisting_class": "HC2",
+            "hoisting_speed": "0.1 m/s",
+            "wheel_load_max_sum": "400 kN",
+            "wheel_load_accompanying_sum": "150 kN",
+            "min_wheel_load": "60 kN",
+            "phi_5": 1.5,
+            "span": "20 m",
+            "guide_spacing": "4 m",
+            "guide_outer_spacing": "4 m",
+            "track_clearance": "10 mm",
+            "rail_head_width": "60 mm",
+            "wheel_pair_distance_1": "0 m",
+            "wheel_pair_distance_2": "4 m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "phi_2": {
+                "value": 1.134,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "phi_6": {
+                "value": 1.067,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "drive_force": {
+                "value": 24.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "longitudinal_force": {
+                "value": 18.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "transverse_force_1": {
+                "value": 11.157,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "transverse_force_2": {
+                "value": 29.7521,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "guide_force": {
+                "value": 58.8634,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "skew_longitudinal_force": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "skew_transverse_1_1": {
+                "value": 16.0536,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "skew_transverse_1_2": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "skew_transverse_2_1": {
+                "value": 42.8097,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "skew_transverse_2_2": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "phi_1": {
+                "value": 1.1,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "phi_4": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "xi_1": {
+                "value": 0.727273,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "skew_angle": {
+                "value": 0.005,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "non_positive_factor": {
+                "value": 0.214049,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rotation_centre_distance": {
+                "value": 4.0,
+                "unit": "m",
                 "rel_tol": 1e-05
               }
             }
@@ -21269,7 +22775,7 @@
           "description": "Fraction of the pipe cross-section occupied by liquid.",
           "unit": "1",
           "symbol": "H_L",
-          "symbol_latex": "H_{L}"
+          "symbol_latex": "H_L"
         },
         {
           "name": "flow_pattern",
@@ -22457,7 +23963,7 @@
           "description": "Surge tank: level before the event, −h_f.",
           "unit": "m",
           "symbol": "z_0",
-          "symbol_latex": "z_{0}"
+          "symbol_latex": "z_0"
         },
         {
           "name": "initial_vessel_head",
@@ -25587,14 +27093,14 @@
           "description": "Listed temperature below the design temperature.",
           "unit": "degC",
           "symbol": "t_1",
-          "symbol_latex": "t_{1}"
+          "symbol_latex": "t_1"
         },
         {
           "name": "upper_temperature",
           "description": "Listed temperature above the design temperature.",
           "unit": "degC",
           "symbol": "t_2",
-          "symbol_latex": "t_{2}"
+          "symbol_latex": "t_2"
         }
       ],
       "formulas": [
@@ -30341,7 +31847,7 @@
           "description": "Calculated number of layers before rounding.",
           "unit": "1",
           "symbol": "m_c",
-          "symbol_latex": "m_{c}"
+          "symbol_latex": "m_c"
         },
         {
           "name": "ribbon_layers_thickness",
@@ -31331,7 +32837,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{1}"
+          "symbol_latex": "t_1"
         },
         {
           "name": "thread_turns",
@@ -33932,7 +35438,7 @@
             "hard_max": 20000.0,
             "unit": "mm"
           },
-          "symbol_latex": "e_{1}"
+          "symbol_latex": "e_1"
         },
         {
           "name": "edge_distance_2",
@@ -33947,7 +35453,7 @@
             "hard_max": 20000.0,
             "unit": "mm"
           },
-          "symbol_latex": "e_{2}"
+          "symbol_latex": "e_2"
         }
       ],
       "outputs": [
@@ -41684,7 +43190,7 @@
           "description": "Radial bending stress of the tubesheet: governing load case of table 8-11 (1 to 6).",
           "unit": "1",
           "symbol": "n_r",
-          "symbol_latex": "n_{r}"
+          "symbol_latex": "n_r"
         },
         {
           "name": "shear_stress_case",
