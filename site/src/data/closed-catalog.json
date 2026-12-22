@@ -3324,7 +3324,7 @@
           "description": "Tensile stress area of the thread.",
           "unit": "mm**2",
           "symbol": "A_s",
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "pitch_diameter",
@@ -6510,7 +6510,7 @@
             "hard_max": 100000.0,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "plate_width",
@@ -7404,7 +7404,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "bolt_ultimate_strength",
@@ -7478,7 +7478,7 @@
             "hard_max": 10000.0,
             "unit": "mm"
           },
-          "symbol_latex": "L_{b}"
+          "symbol_latex": "L_b"
         },
         {
           "name": "partial_factor_flange",
@@ -11947,7 +11947,7 @@
       "group": "steel-plates",
       "slug": "g-5009-en-reduced-stress-method",
       "guidance": "Use this for a Eurocode 3 plate panel or web under longitudinal, transverse and shear stress together by the reduced stress method of EN 1993-1-5 section 10: from the stresses at the critical point and α_cr it gives α_ult,k, λ̄_p, ρ and the check ρ·α_ult,k/γ_M1 ≥ 1. It is part of the hosted service.",
-      "updated": "2026-12-22T02:05:18+00:00",
+      "updated": "2026-12-22T02:24:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12018,6 +12018,680 @@
               },
               "chi_w": {
                 "value": 0.890252,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6503",
+      "name": "Initial rotational stiffness of a beam-to-column joint by the component method (EN 1993-1-8 6.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Rotational stiffness S_j,ini and S_j of a single-sided or double-sided beam-to-column joint with a welded or bolted end-plate connection by the component method of EN 1993-1-8 6.3: stiffness coefficients k1 to k5 and k10 of table 6.11, the equivalent coefficient k_eq and lever arm z_eq for two or three bolt-rows (6.29 to 6.31), and μ for the moment level (6.28).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "welded: components k1, k2, k3 (table 6.9); end_plate: bolted end-plate (table 6.10).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded",
+            "end_plate"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_area",
+          "description": "Shear area A_vc of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_vc",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{vc}"
+        },
+        {
+          "name": "beta",
+          "description": "Transformation parameter β (table 5.4): 1 single-sided, 0 equal and opposite moments, 2 for opposite or unequal moments of opposite sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "single-sided joint, table 5.4",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Column web thickness t_wc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{wc}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth d_c of the column web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "compression_width",
+          "description": "Effective width b_eff,c,wc of the column web in compression (6.2.6.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_eff,c,wc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{eff,c,wc}"
+        },
+        {
+          "name": "tension_width",
+          "description": "Welded only. Effective width b_eff,t,wc of the column web in tension (6.2.6.3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_eff,t,wc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{eff,t,wc}"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Welded only. Lever arm z (figure 6.15).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "panel_stiffened",
+          "description": "Column web panel in shear stiffened (k1 = ∞).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "unstiffened column web"
+          }
+        },
+        {
+          "name": "compression_stiffened",
+          "description": "Column web in compression stiffened (k2 = ∞).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "unstiffened column web"
+          }
+        },
+        {
+          "name": "tension_stiffened",
+          "description": "Welded only. Column web in tension stiffened (k3 = ∞).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "unstiffened column web"
+          }
+        },
+        {
+          "name": "flange_thickness",
+          "description": "End-plate only. Column flange thickness t_fc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fc}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "End-plate only. End-plate thickness t_p.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "bolt_area",
+          "description": "End-plate only. Tensile stress area A_s of one bolt (1.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "bolt_length",
+          "description": "End-plate only. Bolt elongation length L_b: grip plus half the sum of head and nut heights.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "row1_lever",
+          "description": "Distance h_1 from bolt-row 1 to the centre of compression. End-plate only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "row1_leff_cf",
+          "description": "Smallest effective length l_eff of the column flange for row 1 (table 6.4 or 6.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,cf,1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,cf,1}"
+        },
+        {
+          "name": "row1_m_cf",
+          "description": "Distance m of row 1 on the column flange (figure 6.8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_cf,1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{cf,1}"
+        },
+        {
+          "name": "row1_leff_ep",
+          "description": "Smallest effective length l_eff of the end-plate for row 1 (table 6.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,ep,1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,ep,1}"
+        },
+        {
+          "name": "row1_m_ep",
+          "description": "Distance m of row 1 on the end-plate (figure 6.11; m_x for the extended part).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_ep,1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{ep,1}"
+        },
+        {
+          "name": "row2_lever",
+          "description": "Distance h_2 from bolt-row 2 to the centre of compression. Leave empty if there is no row 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "row2_leff_cf",
+          "description": "Smallest effective length l_eff of the column flange for row 2 (table 6.4 or 6.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,cf,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,cf,2}"
+        },
+        {
+          "name": "row2_m_cf",
+          "description": "Distance m of row 2 on the column flange (figure 6.8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_cf,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{cf,2}"
+        },
+        {
+          "name": "row2_leff_ep",
+          "description": "Smallest effective length l_eff of the end-plate for row 2 (table 6.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,ep,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,ep,2}"
+        },
+        {
+          "name": "row2_m_ep",
+          "description": "Distance m of row 2 on the end-plate (figure 6.11; m_x for the extended part).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_ep,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{ep,2}"
+        },
+        {
+          "name": "row3_lever",
+          "description": "Distance h_3 from bolt-row 3 to the centre of compression. Leave empty if there is no row 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_3"
+        },
+        {
+          "name": "row3_leff_cf",
+          "description": "Smallest effective length l_eff of the column flange for row 3 (table 6.4 or 6.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,cf,3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,cf,3}"
+        },
+        {
+          "name": "row3_m_cf",
+          "description": "Distance m of row 3 on the column flange (figure 6.8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_cf,3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{cf,3}"
+        },
+        {
+          "name": "row3_leff_ep",
+          "description": "Smallest effective length l_eff of the end-plate for row 3 (table 6.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_eff,ep,3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{eff,ep,3}"
+        },
+        {
+          "name": "row3_m_ep",
+          "description": "Distance m of row 3 on the end-plate (figure 6.11; m_x for the extended part).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_ep,3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{ep,3}"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Optional. M_j,Ed/M_j,Rd for μ (6.28).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_j,Ed/M_j,Rd",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_{j,Ed}/M_{j,Rd}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "initial_stiffness",
+          "description": "Initial rotational stiffness S_j,ini (μ = 1).",
+          "unit": "kN*m/rad",
+          "symbol": "S_j,ini",
+          "symbol_latex": "S_{j,ini}"
+        },
+        {
+          "name": "rotational_stiffness",
+          "description": "Rotational stiffness S_j = S_j,ini/μ.",
+          "unit": "kN*m/rad",
+          "symbol": "S_j",
+          "symbol_latex": "S_j"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lever_arm",
+          "description": "Lever arm z (z_eq for end-plates).",
+          "unit": "mm",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "shear_coefficient",
+          "description": "k1, column web panel in shear (10¹² for ∞).",
+          "unit": "mm",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "compression_coefficient",
+          "description": "k2, column web in compression (10¹² for ∞).",
+          "unit": "mm",
+          "symbol": "k_2",
+          "symbol_latex": "k_2"
+        },
+        {
+          "name": "tension_coefficient",
+          "description": "k3 (welded) or k_eq (end-plate) (10¹² for ∞).",
+          "unit": "mm",
+          "symbol": "k_t",
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Stiffness ratio μ (6.28).",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k1 = 0.38A_vc/(βz); k2 = 0.7b_eff,c,wc·t_wc/d_c",
+          "latex": "k_1 = \\frac{0.38 A_{vc}}{\\beta z}, \\quad k_2 = \\frac{0.7 b_{eff,c,wc} t_{wc}}{d_c}"
+        },
+        {
+          "text": "k3 = 0.7b_eff,t,wc·t_wc/d_c (each ∞ where stiffened)",
+          "latex": "k_3 = \\frac{0.7 b_{eff,t,wc} t_{wc}}{d_c} \\quad (\\infty \\text{ where stiffened})"
+        },
+        {
+          "text": "k4 = 0.9l_eff·t_fc³/m³; k5 = 0.9l_eff·t_p³/m³",
+          "latex": "k_4 = \\frac{0.9 l_{eff} t_{fc}^3}{m^3}, \\quad k_5 = \\frac{0.9 l_{eff} t_p^3}{m^3}"
+        },
+        {
+          "text": "k10 = 1.6A_s/L_b; k_eff,r = 1/Σ(1/k_i,r), i = 3, 4, 5, 10",
+          "latex": "k_{10} = \\frac{1.6 A_s}{L_b}, \\quad k_{eff,r} = 1 \\Big/ \\sum_i \\frac{1}{k_{i,r}}"
+        },
+        {
+          "text": "z_eq = Σk_eff,r·h_r²/Σk_eff,r·h_r; k_eq = Σk_eff,r·h_r/z_eq",
+          "latex": "z_{eq} = \\frac{\\sum k_{eff,r} h_r^2}{\\sum k_{eff,r} h_r}, \\quad k_{eq} = \\frac{\\sum k_{eff,r} h_r}{z_{eq}}"
+        },
+        {
+          "text": "S_j,ini = E·z²/Σ(1/k_i)",
+          "latex": "S_{j,ini} = \\frac{E z^2}{\\sum 1/k_i}"
+        },
+        {
+          "text": "μ = 1 (M_j,Ed ≤ 2/3·M_j,Rd), else (1.5M_j,Ed/M_j,Rd)^2.7",
+          "latex": "\\mu = 1 \\ (M_{j,Ed} \\le \\tfrac{2}{3} M_{j,Rd}), \\quad \\mu = (1.5 M_{j,Ed}/M_{j,Rd})^{2.7}"
+        },
+        {
+          "text": "S_j = S_j,ini/μ",
+          "latex": "S_j = S_{j,ini}/\\mu"
+        }
+      ],
+      "assumptions": [
+        "The column web in tension of an end-plate row uses b_eff,t,wc = the smallest column flange l_eff of that row, as table 6.11 says for a single row; the same is used row by row for k_eq.",
+        "For one bolt-row k_eq of (6.29) equals k_eff of the row and z = h_1, the same as summing k3, k4, k5 and k10 in (6.27).",
+        "k10 = 1.6A_s/L_b is the bolt-row coefficient of table 6.11 with A_s of one bolt as defined in 1.5.",
+        "Welds, beam flange and web (k7 to k9, k19) are rigid (table 6.11 notes 3 and 4)."
+      ],
+      "limitations": [
+        "Valid when N_Ed in the connected member is at most 5% of N_pl,Rd (6.3.1(4)).",
+        "Flange cleats (k6, k11, k12), splices and column bases (6.3.4, see G-6308) are not covered; at most three bolt-rows in tension.",
+        "The simplified method of 6.3.3.2 for extended end-plates is not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8:2005 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3(7) table 5.4; 6.3.1(4) to (8) (6.27), (6.28), tables 6.8 to 6.10; 6.3.2 table 6.11; 6.3.3.1 (6.29) to (6.31); 1.5 (A_s)",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 61, 94, 95, 97 to 100). S_j = E·z²/(μ·Σ1/k_i) (6.27), μ = 1 for M_j,Ed ≤ 2/3·M_j,Rd, else (1.5M_j,Ed/M_j,Rd)^ψ (6.28), ψ = 2.7 for welded and bolted end-plate connections (table 6.8). Components: welded single-sided k1, k2, k3 (table 6.9); bolted end-plate single-sided one row k1, k2, k3, k4, k5, k10, two or more rows k1, k2, k_eq (table 6.10). Table 6.11: k1 = 0.38A_vc/(βz), k2 = 0.7b_eff,c,wc·t_wc/d_c, k3 = 0.7b_eff,t,wc·t_wc/d_c (∞ when stiffened, k3 only for welded connections), k4 = 0.9l_eff·t_fc³/m³, k5 = 0.9l_eff·t_p³/m³, k10 = 1.6A_s/L_b; b_eff,t,wc of a bolt row is the smallest l_eff of the column flange (tables 6.4, 6.5). k_eff,r = 1/Σ(1/k_i,r) (6.30), z_eq = Σk_eff,r·h_r²/Σk_eff,r·h_r (6.31), k_eq = Σk_eff,r·h_r/z_eq (6.29); k_eq replaces k3, k4, k5, k10 (6.3.3.1(4)) and z = z_eq (6.3.1(8)). β of table 5.4. A_s is the tensile stress area of the bolt (1.5). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-6501",
+        "mechanical/G-6308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "joint rotational stiffness",
+        "Sj,ini component method",
+        "EN 1993-1-8 6.3",
+        "stiffness coefficients k1 k2 k3",
+        "keq zeq end plate",
+        "欧标 节点 初始转动刚度",
+        "组件法 刚度系数",
+        "梁柱节点 刚度 欧标"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6503-en-joint-initial-stiffness",
+      "guidance": "Use this for the rotational stiffness of a Eurocode 3 beam-to-column joint, welded or with a bolted end-plate of up to three tension rows: it gives the coefficients k1 to k5 and k10 of table 6.11, k_eq and z_eq, S_j,ini and S_j for the moment level. It is part of the hosted service.",
+      "updated": "2026-12-22T02:50:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "cb11d4d1f0f9bfcd",
+      "featured_case": "G-6503-V1",
+      "featured_cases": [
+        {
+          "id": "G-6503-V1",
+          "title": "Welded single-sided joint, all column web zones unstiffened",
+          "kind": "hand_calculation",
+          "source": "k1 = 0.38·4743/(1·290) = 6.2150 mm; k2 = k3 = 0.7·300·11/208 = 11.1058 mm; S_j,ini = 210000·290²/(1/k1 + 2/k2) = 51793.5 kN·m/rad.",
+          "inputs": {
+            "connection": "welded",
+            "shear_area": "4743 mm**2",
+            "web_thickness": "11 mm",
+            "web_depth": "208 mm",
+            "compression_width": "300 mm",
+            "tension_width": "300 mm",
+            "lever_arm": "290 mm"
+          },
+          "expect": {
+            "warnings": [
+              "initial_stiffness_only"
+            ],
+            "results": {
+              "initial_stiffness": {
+                "value": 51793.5,
+                "unit": "kN*m/rad",
+                "rel_tol": 1e-05
+              },
+              "rotational_stiffness": {
+                "value": 51793.5,
+                "unit": "kN*m/rad",
+                "rel_tol": 1e-05
+              },
+              "lever_arm": {
+                "value": 290.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "shear_coefficient": {
+                "value": 6.21497,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "compression_coefficient": {
+                "value": 11.1058,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "tension_coefficient": {
+                "value": 11.1058,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "stiffness_ratio": {
+                "value": 1.0,
                 "unit": "1",
                 "rel_tol": 1e-05
               }
@@ -16079,7 +16753,7 @@
             "hard_min_exclusive": true,
             "unit": "m**2"
           },
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "net_head",
@@ -23043,7 +23717,7 @@
             "hard_min_exclusive": true,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "stiffener_inertia",
@@ -23113,7 +23787,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{1}"
+          "symbol_latex": "h_1"
         }
       ],
       "outputs": [
@@ -24600,7 +25274,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{1}"
+          "symbol_latex": "h_1"
         },
         {
           "name": "cover_allowable_stress",
@@ -25168,7 +25842,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{1}"
+          "symbol_latex": "h_1"
         },
         {
           "name": "poisson_ratio",
@@ -25281,7 +25955,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{2}"
+          "symbol_latex": "h_2"
         },
         {
           "name": "cover_allowable_stress",
@@ -25994,7 +26668,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{1}"
+          "symbol_latex": "h_1"
         },
         {
           "name": "screw_hole_diameter",
@@ -26106,7 +26780,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{2}"
+          "symbol_latex": "h_2"
         },
         {
           "name": "section_length",
@@ -26218,7 +26892,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{3}"
+          "symbol_latex": "h_3"
         },
         {
           "name": "poisson_ratio",
@@ -27158,7 +27832,7 @@
             "hard_max": 10000000.0,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{s}"
+          "symbol_latex": "A_s"
         },
         {
           "name": "design_pressure",

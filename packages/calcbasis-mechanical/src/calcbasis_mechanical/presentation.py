@@ -2418,6 +2418,13 @@ PIPING = {
             "Use this for a Eurocode 3 plate panel or web under longitudinal, transverse and shear stress together by the reduced stress method of EN 1993-1-5 section 10: from the stresses at the critical point and α_cr it gives α_ult,k, λ̄_p, ρ and the check ρ·α_ult,k/γ_M1 ≥ 1. It is part of the hosted service."
         ),
     },
+    "mechanical/G-6503": {
+        "group": "steel-joints",
+        "slug": "g-6503-en-joint-initial-stiffness",
+        "guidance": (
+            "Use this for the rotational stiffness of a Eurocode 3 beam-to-column joint, welded or with a bolted end-plate of up to three tension rows: it gives the coefficients k1 to k5 and k10 of table 6.11, k_eq and z_eq, S_j,ini and S_j for the moment level. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
