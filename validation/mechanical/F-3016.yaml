@@ -1,0 +1,120 @@
+calculation: mechanical/F-3016
+cases:
+- id: F-3016-V1
+  title: Two cylinders 100/70 with a stroke of 600 mm
+  kind: hand_calculation
+  source: 'Piston side 4.712389 L, rod side 2.403318 L, 0.3 L besides. Barrel 120/100 x 720 mm: 19.53191 kg; rod 800 mm:
+    24.16827 kg; 25 kg for the other parts.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    stroke: 600 mm
+    cylinder_count: 2
+    dead_volume: 0.3 L
+    barrel_outer_diameter: 120 mm
+    barrel_length: 720 mm
+    rod_length: 800 mm
+    other_mass: 25 kg
+  expect:
+    no_warnings: true
+    results:
+      cap_volume:
+        value: 4.71238898
+        unit: L
+        rel_tol: 1.0e-06
+      rod_side_volume:
+        value: 2.40331838
+        unit: L
+        rel_tol: 1.0e-06
+      rod_volume:
+        value: 2.3090706
+        unit: L
+        rel_tol: 1.0e-06
+      cycle_volume:
+        value: 14.2314147
+        unit: L
+        rel_tol: 1.0e-06
+      fill_retracted:
+        value: 5.40663676
+        unit: L
+        rel_tol: 1.0e-06
+      fill_extended:
+        value: 10.024778
+        unit: L
+        rel_tol: 1.0e-06
+      barrel_mass:
+        value: 19.5319098
+        unit: kg
+        rel_tol: 1.0e-06
+      rod_mass:
+        value: 24.1682723
+        unit: kg
+        rel_tol: 1.0e-06
+      dry_mass:
+        value: 68.7001821
+        unit: kg
+        rel_tol: 1.0e-06
+      mass_extended:
+        value: 73.0609605
+        unit: kg
+        rel_tol: 1.0e-06
+- id: F-3016-V2
+  title: Volumes only
+  kind: hand_calculation
+  source: 'Without the outer sizes only the oil is given: 4.712389 and 2.403318 L.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    stroke: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      cycle_volume:
+        value: 7.11570736
+        unit: L
+        rel_tol: 1.0e-06
+      fill_extended:
+        value: 4.71238898
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-3016-B1
+  title: Area ratio of one half
+  kind: boundary
+  source: With a rod of D/√2 the rod side holds half of the piston side.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70.7106781187 mm
+    stroke: 600 mm
+  expect:
+    results:
+      rod_side_volume:
+        value: 2.35619449
+        unit: L
+        rel_tol: 1.0e-06
+      rod_volume:
+        value: 2.35619449
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-3016-R1
+  title: Barrel thinner than its bore
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    stroke: 600 mm
+    barrel_outer_diameter: 90 mm
+    barrel_length: 720 mm
+    rod_length: 800 mm
+  expect_error: out_of_scope
+- id: F-3016-R2
+  title: Barrel without a rod length
+  kind: reject
+  source: The mass needs all three sizes.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    stroke: 600 mm
+    barrel_outer_diameter: 120 mm
+    barrel_length: 720 mm
+  expect_error: missing_input

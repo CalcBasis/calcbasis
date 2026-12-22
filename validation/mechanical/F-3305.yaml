@@ -1,0 +1,124 @@
+calculation: mechanical/F-3305
+cases:
+- id: F-3305-V1
+  title: 300 kg at 0.3 m/s, plunger 40 mm with a gap of 0.6 mm
+  kind: hand_calculation
+  source: 'm·dv/dx = -p·A/v solved step by step: 0.1349504 m/s after 20 mm; the largest pressure, 1.927074 bar, acts after
+    15.56764 mm; the mass would stop after 26.96394 mm.'
+  inputs:
+    mass: 300 kg
+    entry_speed: 0.3 m/s
+    cushion_area: 40 cm**2
+    cushion_length: 20 mm
+    plunger_diameter: 40 mm
+    radial_gap: 0.6 mm
+    dynamic_viscosity: 35 mPa*s
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 0.134950429
+        unit: m/s
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 192707.43
+        unit: Pa
+        rel_tol: 1.0e-06
+      peak_position:
+        value: 15.5676406
+        unit: mm
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 167051.328
+        unit: Pa
+        rel_tol: 1.0e-06
+      way_to_stop:
+        value: 26.9639444
+        unit: mm
+        rel_tol: 1.0e-06
+      energy_share_left:
+        value: 0.202351315
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_reynolds:
+        value: 474.736459
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3305-V2
+  title: Cold oil of 300 mPa·s, plunger half off centre, 4 mm already covered, gap of 1.2 mm
+  kind: hand_calculation
+  source: The gap of varying height lets 1.375000 times as much oil through. The step by step solution gives 0.1199459 m/s
+    at the end and up to 1.7450 bar. A push of 5 kN goes on at 1.0799225 m/s.
+  inputs:
+    mass: 300 kg
+    entry_speed: 0.3 m/s
+    cushion_area: 40 cm**2
+    cushion_length: 20 mm
+    plunger_diameter: 40 mm
+    radial_gap: 1.2 mm
+    dynamic_viscosity: 300 mPa*s
+    density: 870 kg/m**3
+    starting_length: 4 mm
+    eccentricity: 0.5
+    driving_force: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      end_speed:
+        value: 0.119945923
+        unit: m/s
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 174503.825
+        unit: Pa
+        rel_tol: 1.0e-06
+      end_pressure:
+        value: 138836.266
+        unit: Pa
+        rel_tol: 1.0e-06
+      creep_speed_at_end:
+        value: 1.07992247
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-3305-B1
+  title: Cushion so long that the mass stops
+  kind: boundary
+  source: With a way longer than the stopping way the end speed is zero.
+  inputs:
+    mass: 300 kg
+    entry_speed: 0.3 m/s
+    cushion_area: 40 cm**2
+    cushion_length: 32.3567333 mm
+    plunger_diameter: 40 mm
+    radial_gap: 0.6 mm
+    dynamic_viscosity: 35 mPa*s
+    density: 870 kg/m**3
+  expect:
+    results:
+      end_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      energy_share_left:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      way_to_stop:
+        value: 26.9639444
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3305-R1
+  title: Gap as wide as a tenth of the plunger
+  kind: reject
+  source: That is not a narrow gap.
+  inputs:
+    mass: 300 kg
+    entry_speed: 0.3 m/s
+    cushion_area: 40 cm**2
+    cushion_length: 20 mm
+    plunger_diameter: 40 mm
+    radial_gap: 4 mm
+    dynamic_viscosity: 35 mPa*s
+    density: 870 kg/m**3
+  expect_error: out_of_scope

@@ -1,0 +1,95 @@
+calculation: mechanical/F-2102
+cases:
+- id: F-2102-V1
+  title: Gerotor pump with 6 inner teeth
+  kind: hand_calculation
+  source: 6 chambers of (95 - 5) mm² x 15 mm = 8.1 cm³ per turn; at 1500 rpm and 0.9 10.935 L/min.
+  inputs:
+    rotor_set: gerotor
+    inner_teeth: 6
+    largest_chamber_area: 95 mm**2
+    smallest_chamber_area: 5 mm**2
+    width: 15 mm
+    speed: 1500 rpm
+    volumetric_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 8.1
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      flow:
+        value: 10.935
+        unit: L/min
+        rel_tol: 1.0e-06
+      chambers_per_turn:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2102-V2
+  title: Orbital motor with 6 inner and 7 outer teeth
+  kind: hand_calculation
+  source: 'One orbit fills all 7 chambers and turns the shaft back by one of its 6 teeth: 42 fillings per turn, 42 x 110
+    mm² x 20 mm = 92.4 cm³; work per turn over 2π gives 1.4705917 N·m per bar.'
+  inputs:
+    rotor_set: orbital
+    inner_teeth: 6
+    largest_chamber_area: 110 mm**2
+    width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 92.4
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      torque_per_bar:
+        value: 1.47059167
+        unit: N*m/bar
+        rel_tol: 1.0e-06
+      chambers_per_turn:
+        value: 42.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2102-B1
+  title: Width for 100 cm³
+  kind: boundary
+  source: 100,000 mm³/(42 x 110 mm²).
+  inputs:
+    rotor_set: orbital
+    inner_teeth: 6
+    largest_chamber_area: 110 mm**2
+    wanted_displacement: 100 cm**3/rev
+  expect:
+    results:
+      rotor_width:
+        value: 21.6450216
+        unit: mm
+        rel_tol: 1.0e-06
+      displacement:
+        value: 100.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2102-R1
+  title: Areas swapped
+  kind: reject
+  source: The largest chamber is smaller than the smallest.
+  inputs:
+    rotor_set: gerotor
+    inner_teeth: 6
+    largest_chamber_area: 5 mm**2
+    smallest_chamber_area: 95 mm**2
+    width: 15 mm
+  expect_error: out_of_scope
+- id: F-2102-R2
+  title: Width and displacement
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    rotor_set: gerotor
+    inner_teeth: 6
+    largest_chamber_area: 95 mm**2
+    width: 15 mm
+    wanted_displacement: 8 cm**3/rev
+  expect_error: invalid_value

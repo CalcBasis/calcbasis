@@ -1,0 +1,116 @@
+calculation: mechanical/F-9215
+cases:
+- id: F-9215-V1
+  title: Cylinder 50/20 at 6 bar, extending against 300 N, C = 0.3
+  kind: hand_calculation
+  source: The forces balance at 5.323944 bar in front of the throttle. It is choked, passes 1.901158 L/s of free air, and
+    at that pressure this is 0.1818914 m/s.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    direction: extend
+    supply_pressure: 6 bar
+    load_force: 300 N
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+    stroke: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      exhaust_pressure:
+        value: 532394.351
+        unit: Pa
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 0.181891364
+        unit: m/s
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 1.09955743
+        unit: s
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.159889389
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9215-V2
+  title: Retracting against 500 N at 4 bar and 30 °C
+  kind: hand_calculation
+  source: 'Only 0.813521 bar are left in front of the throttle: 0.913774 of the choked flow, 0.2366261 m/s. The speed then
+    depends on the load; flagged.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    direction: retract
+    supply_pressure: 4 bar
+    load_force: 500 N
+    sonic_conductance: 0.5 L/(s*bar)
+    critical_pressure_ratio: 0.25
+    air_temperature: 30 degC
+  expect:
+    warnings:
+    - speed_depends_on_load
+    results:
+      exhaust_pressure:
+        value: 81352.0911
+        unit: Pa
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 0.236626149
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 0.913773972
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9215-B1
+  title: C for 0.2 m/s
+  kind: boundary
+  source: 'Choked: 0.2 m/s times the ring area is the C at 1 bar.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    direction: extend
+    supply_pressure: 6 bar
+    load_force: 0 N
+    wanted_speed: 0.2 m/s
+    critical_pressure_ratio: 0.3
+  expect:
+    results:
+      conductance:
+        value: 0.329867229
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 0.2
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-9215-R1
+  title: Load too heavy
+  kind: reject
+  source: 2000 N are more than the cylinder can push.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    direction: extend
+    supply_pressure: 6 bar
+    load_force: 2000 N
+    sonic_conductance: 0.3 L/(s*bar)
+    critical_pressure_ratio: 0.3
+  expect_error: out_of_scope
+- id: F-9215-R2
+  title: Neither throttle nor speed
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    direction: extend
+    supply_pressure: 6 bar
+    load_force: 0 N
+    critical_pressure_ratio: 0.3
+  expect_error: missing_input

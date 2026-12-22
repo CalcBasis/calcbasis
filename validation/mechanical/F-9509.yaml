@@ -1,0 +1,109 @@
+calculation: mechanical/F-9509
+cases:
+- id: F-9509-V1
+  title: 100 L/min through 5 m of 9 mm hose at 0.8 bar vacuum
+  kind: hand_calculation
+  source: Re = 15451.5050, λ = 0.0283429. The pressure added up along the hose from the pump leaves 0.5962292 bar at the
+    cup.
+  inputs:
+    flow: 100 L/min
+    bore: 9 mm
+    length: 5 m
+    pump_vacuum: 0.8 bar
+  expect:
+    warnings:
+    - air_too_fast
+    results:
+      cup_vacuum:
+        value: 0.596229239
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_loss:
+        value: 0.203770761
+        unit: bar
+        rel_tol: 1.0e-05
+      vacuum_share:
+        value: 0.745286548
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_speed:
+        value: 122.852729
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 15451.505
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0283429066
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_volume:
+        value: 0.318086256
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9509-V2
+  title: 10 L/min through 6 mm, laminar, with fittings, at 30 °C
+  kind: hand_calculation
+  source: 'Re = 2258.6098, laminar: λ = 64/Re = 0.0283360. 3 m of hose and 1.5 m for the fittings leave 0.5891625 bar.'
+  inputs:
+    flow: 10 L/min
+    bore: 6 mm
+    length: 3 m
+    fittings_length: 1.5 m
+    pump_vacuum: 0.6 bar
+    air_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      cup_vacuum:
+        value: 0.589162494
+        unit: bar
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.0283360144
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_speed:
+        value: 14.7506507
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-9509-B1
+  title: Hardly any flow
+  kind: boundary
+  source: Without flow the whole vacuum reaches the cup.
+  inputs:
+    flow: 1e-6 L/min
+    bore: 9 mm
+    length: 5 m
+    pump_vacuum: 0.8 bar
+  expect:
+    results:
+      cup_vacuum:
+        value: 0.8
+        unit: bar
+        rel_tol: 1.0e-06
+      vacuum_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9509-R1
+  title: Hose far too narrow
+  kind: reject
+  source: 500 L/min do not pass 5 m of 6 mm hose.
+  inputs:
+    flow: 500 L/min
+    bore: 6 mm
+    length: 5 m
+    pump_vacuum: 0.8 bar
+  expect_error: out_of_scope
+- id: F-9509-R2
+  title: Vacuum larger than the atmosphere
+  kind: reject
+  source: 1.05 bar below the atmosphere do not exist.
+  inputs:
+    flow: 100 L/min
+    bore: 9 mm
+    length: 5 m
+    pump_vacuum: 1.05 bar
+  expect_error: out_of_scope

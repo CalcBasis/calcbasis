@@ -1,0 +1,88 @@
+calculation: mechanical/F-9510
+cases:
+- id: F-9510-V1
+  title: 20 L at 0.8 bar vacuum, gripper of 2 L, 5 L/min leakage
+  kind: hand_calculation
+  source: 'Air before: 4.26500 + 2.02650 bar·L in 22 L gives 0.2859773 bar absolute, 0.7272727 bar vacuum. Up to 0.5 bar
+    vacuum 4.934616 L of free air may leak in: 59.21540 s.'
+  inputs:
+    gripper_volume: 2 L
+    reservoir_vacuum: 0.8 bar
+    reservoir_volume: 20 L
+    leakage: 5 L/min
+    lowest_vacuum: 0.5 bar
+  expect:
+    no_warnings: true
+    results:
+      vacuum_after_opening:
+        value: 0.727272727
+        unit: bar
+        rel_tol: 1.0e-06
+      vacuum_share:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 59.215396
+        unit: s
+        rel_tol: 1.0e-06
+      air_taken_in:
+        value: 1.43552475
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-9510-V2
+  title: Reservoir for 0.7 bar after opening 3 L
+  kind: hand_calculation
+  source: Trying volumes gives 21.000000 L.
+  inputs:
+    gripper_volume: 3 L
+    reservoir_vacuum: 0.8 bar
+    wanted_vacuum: 0.7 bar
+  expect:
+    no_warnings: true
+    results:
+      needed_reservoir:
+        value: 21.0
+        unit: L
+        rel_tol: 1.0e-06
+      vacuum_after_opening:
+        value: 0.7
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-9510-B1
+  title: Reservoir as large as the gripper
+  kind: boundary
+  source: The vacuum halves.
+  inputs:
+    gripper_volume: 3 L
+    reservoir_vacuum: 0.8 bar
+    reservoir_volume: 3 L
+  expect:
+    results:
+      vacuum_after_opening:
+        value: 0.4
+        unit: bar
+        rel_tol: 1.0e-06
+      vacuum_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9510-R1
+  title: More vacuum than before
+  kind: reject
+  source: Opening cannot raise the vacuum.
+  inputs:
+    gripper_volume: 3 L
+    reservoir_vacuum: 0.6 bar
+    wanted_vacuum: 0.7 bar
+  expect_error: out_of_scope
+- id: F-9510-R2
+  title: Leak without a limit
+  kind: reject
+  source: The lowest vacuum is missing.
+  inputs:
+    gripper_volume: 3 L
+    reservoir_vacuum: 0.8 bar
+    reservoir_volume: 30 L
+    leakage: 5 L/min
+  expect_error: missing_input

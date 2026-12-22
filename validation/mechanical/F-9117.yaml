@@ -1,0 +1,102 @@
+calculation: mechanical/F-9117
+cases:
+- id: F-9117-V1
+  title: Cylinder 50/20 x 200 at mid-stroke with 10 kg
+  kind: hand_calculation
+  source: 'Force of the shut-in air at ±0.1 µm: 25.2344508 N/mm, so 7.994974 Hz; 50 N move the piston by 1.981418 mm.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    cap_pressure: 4 bar
+    rod_pressure: 5 bar
+    cap_dead_volume: 20 cm**3
+    rod_dead_volume: 15 cm**3
+    mass: 10 kg
+    force_change: 50 N
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 25.2344508
+        unit: N/mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 7.99497409
+        unit: Hz
+        rel_tol: 1.0e-06
+      movement:
+        value: 1.98141819
+        unit: mm
+        rel_tol: 1.0e-06
+      static_force:
+        value: -39.2699082
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-9117-V2
+  title: Slow change at 50 mm, rod side vented
+  kind: hand_calculation
+  source: 'Constant temperature: 28.6550949 N/mm; 200 N give 6.97956 mm, more than a tenth of the 50 mm air column, flagged.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    piston_position: 50 mm
+    cap_pressure: 6 bar
+    rod_pressure: 0 bar
+    polytropic_exponent: 1.0
+    force_change: 200 N
+  expect:
+    warnings:
+    - movement_large
+    results:
+      stiffness:
+        value: 28.6550949
+        unit: N/mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 6.9795616
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-9117-B1
+  title: Retracted, with the tube as only air
+  kind: boundary
+  source: '40 cm³ behind the piston: 88.082898 N/mm.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    piston_position: 0 mm
+    cap_pressure: 5 bar
+    rod_pressure: 5 bar
+    cap_dead_volume: 40 cm**3
+  expect:
+    results:
+      stiffness:
+        value: 88.0828982
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: F-9117-R1
+  title: At the end without dead volume
+  kind: reject
+  source: No air is left on one side.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    piston_position: 0 mm
+    cap_pressure: 5 bar
+    rod_pressure: 5 bar
+  expect_error: out_of_scope
+- id: F-9117-R2
+  title: Beyond the stroke
+  kind: reject
+  source: 250 mm of 200 mm.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 200 mm
+    piston_position: 250 mm
+    cap_pressure: 5 bar
+    rod_pressure: 5 bar
+  expect_error: out_of_scope

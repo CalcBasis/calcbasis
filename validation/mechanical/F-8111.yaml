@@ -1,0 +1,147 @@
+calculation: mechanical/F-8111
+cases:
+- id: F-8111-V1
+  title: Extending 100/70 against 60 kN
+  kind: hand_calculation
+  source: '60 kN are above 9.621128 kN, so the piston side carries: 89.144373 bar. 47.123890 L/min go in, 24.033184 L/min
+    come out.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    speed: 0.1 m/s
+    charge_pressure: 25 bar
+    stroke: 500 mm
+    direction: extend
+    load_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      pump_flow:
+        value: 47.1238898
+        unit: L/min
+        rel_tol: 1.0e-06
+      exchange_flow:
+        value: 23.090706
+        unit: L/min
+        rel_tol: 1.0e-06
+      exchange_volume:
+        value: 1.9242255
+        unit: L
+        rel_tol: 1.0e-06
+      cap_pressure:
+        value: 8914437.27
+        unit: Pa
+        rel_tol: 1.0e-06
+      rod_pressure:
+        value: 25.0
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 5037.88725
+        unit: W
+        rel_tol: 1.0e-06
+      turning_load:
+        value: 9621.1275
+        unit: N
+        rel_tol: 1.0e-06
+      speed_step:
+        value: 1.96078431
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8111-V2
+  title: Extending while the load pulls with 40 kN
+  kind: hand_calculation
+  source: Now the rod side carries, 148.881533 bar, and drives the pump.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    speed: 0.1 m/s
+    charge_pressure: 25 bar
+    stroke: 500 mm
+    direction: extend
+    load_force: -40 kN
+  expect:
+    no_warnings: true
+    results:
+      cap_pressure:
+        value: 25.0
+        unit: bar
+        rel_tol: 1.0e-06
+      rod_pressure:
+        value: 14888153.3
+        unit: Pa
+        rel_tol: 1.0e-06
+      pump_flow:
+        value: 24.0331838
+        unit: L/min
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: -4962.11275
+        unit: W
+        rel_tol: 1.0e-06
+      speed_step:
+        value: 0.51
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8111-V3
+  title: Moving in under 60 kN
+  kind: hand_calculation
+  source: 'The load pushes the oil through the pump: the same power as in V1, given back.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    speed: 0.1 m/s
+    charge_pressure: 25 bar
+    stroke: 500 mm
+    direction: retract
+    load_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      cap_pressure:
+        value: 8914437.27
+        unit: Pa
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: -5037.88725
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-8111-B1
+  title: Load exactly at the turning point
+  kind: boundary
+  source: Both sides have the charge pressure and the pump does no work.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    speed: 0.1 m/s
+    charge_pressure: 25 bar
+    stroke: 500 mm
+    direction: extend
+    load_force: 9.62112750161874 kN
+  expect:
+    results:
+      cap_pressure:
+        value: 25.0
+        unit: bar
+        rel_tol: 1.0e-06
+      rod_pressure:
+        value: 25.0
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-8111-R1
+  title: Rod thicker than the bore
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    bore_diameter: 60 mm
+    rod_diameter: 70 mm
+    speed: 0.1 m/s
+    charge_pressure: 25 bar
+    stroke: 500 mm
+    direction: extend
+    load_force: 60 kN
+  expect_error: out_of_scope
