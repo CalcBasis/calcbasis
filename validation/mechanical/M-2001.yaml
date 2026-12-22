@@ -1,0 +1,125 @@
+calculation: mechanical/M-2001
+cases:
+- id: M-2001-V1
+  title: 5.5 kW motor at 1450 rpm
+  kind: hand_calculation
+  source: T = 5500/(2π x 1450/60) = 36.221470 N·m.
+  inputs:
+    power:
+      value: 5.5
+      unit: kW
+    speed:
+      value: 1450
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 36.2214698
+        unit: N*m
+        rel_tol: 1.0e-06
+      angular_velocity:
+        value: 151.843645
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: M-2001-P1
+  title: Constant 9550 in SI units
+  kind: published
+  source: 'NASA RP-1123 equation (1): T = 9550·P/n in N·m, kW and rpm. For 1 kW at 1 rpm 9550 N·m (exactly 9549.30).'
+  inputs:
+    power:
+      value: 1
+      unit: kW
+    speed:
+      value: 1
+      unit: rpm
+  expect:
+    results:
+      torque:
+        value: 9550.0
+        unit: N*m
+        rel_tol: 0.0001
+- id: M-2001-P2
+  title: Constant 63 025 in US units
+  kind: published
+  source: 'NASA RP-1123 equation (1): T = 63 025·P/n in lbf·in, hp and rpm. 100 hp at 1750 rpm: 3601.43 lbf·in x
+    0.112984829 = 406.907 N·m.'
+  inputs:
+    power:
+      value: 100
+      unit: hp
+    speed:
+      value: 1750
+      unit: rpm
+  expect:
+    results:
+      torque:
+        value: 406.906791
+        unit: N*m
+        rel_tol: 0.0001
+- id: M-2001-V2
+  title: Speed from power and torque
+  kind: hand_calculation
+  source: '3 kW at 40 N·m: ω = 75 rad/s, n = 75 x 60/(2π) = 716.197244 rpm.'
+  inputs:
+    power:
+      value: 3
+      unit: kW
+    torque:
+      value: 40
+      unit: N*m
+  expect:
+    results:
+      speed:
+        value: 716.197244
+        unit: rpm
+        rel_tol: 1.0e-06
+      angular_velocity:
+        value: 75.0
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: M-2001-B1
+  title: Speed written as 1500 1/min
+  kind: boundary
+  source: 'A speed in 1/min means revolutions: 100 N·m x 2π x 25 1/s = 15.707963 kW.'
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    speed:
+      value: 1500
+      unit: 1/min
+  expect:
+    results:
+      power:
+        value: 15.7079633
+        unit: kW
+        rel_tol: 1.0e-06
+      speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-2001-R1
+  title: All three given
+  kind: reject
+  source: Two of the three fix the third.
+  inputs:
+    power:
+      value: 5.5
+      unit: kW
+    speed:
+      value: 1450
+      unit: rpm
+    torque:
+      value: 36
+      unit: N*m
+  expect_error: invalid_value
+- id: M-2001-R2
+  title: Only the power given
+  kind: reject
+  source: One value is not enough.
+  inputs:
+    power:
+      value: 5.5
+      unit: kW
+  expect_error: missing_input

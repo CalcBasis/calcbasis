@@ -1,0 +1,128 @@
+calculation: mechanical/M-3101
+cases:
+- id: M-3101-V1
+  title: Ball bearing, C = 35 kN, P = 4 kN, 1500 rpm
+  kind: hand_calculation
+  source: L10 = 8.75³ = 669.921875 million revolutions; 669.921875e6/(60 x 1500) = 7443.5764 h.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 35
+      unit: kN
+    equivalent_load:
+      value: 4
+      unit: kN
+    speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      basic_life:
+        value: 669.921875
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 7443.57639
+        unit: h
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 8.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3101-V2
+  title: Roller bearing, load ratio 8
+  kind: hand_calculation
+  source: 8^(10/3) = 2^10 = 1024 million revolutions.
+  inputs:
+    bearing_type: roller
+    dynamic_load_rating:
+      value: 160
+      unit: kN
+    equivalent_load:
+      value: 20
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      basic_life:
+        value: 1024.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3101-V3
+  title: Wheel bearing, life as a distance
+  kind: hand_calculation
+  source: L10 = 512 million revolutions x π x 0.92 m = 1479815.80 km.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 80
+      unit: kN
+    equivalent_load:
+      value: 10
+      unit: kN
+    wheel_diameter:
+      value: 920
+      unit: mm
+  expect:
+    results:
+      basic_life_distance:
+        value: 1479815.8
+        unit: km
+        rel_tol: 1.0e-06
+- id: M-3101-B1
+  title: Load equal to the rating
+  kind: boundary
+  source: C = P gives one million revolutions, the definition of C (ISO 281 3.5); above 0.5 C the formula is doubtful.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 35
+      unit: kN
+    equivalent_load:
+      value: 35
+      unit: kN
+  expect:
+    warnings:
+    - heavy_load
+    results:
+      basic_life:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3101-B2
+  title: Above the static rating but below half of C
+  kind: boundary
+  source: 'P = 10 kN, C = 35 kN, C_0 = 9 kN: life 42.875 million revolutions with a warning.'
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 35
+      unit: kN
+    equivalent_load:
+      value: 10
+      unit: kN
+    static_load_rating:
+      value: 9
+      unit: kN
+  expect:
+    warnings:
+    - above_static_rating
+    results:
+      basic_life:
+        value: 42.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3101-R1
+  title: No load
+  kind: reject
+  source: The life would be infinite.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 35
+      unit: kN
+    equivalent_load:
+      value: 0
+      unit: kN
+  expect_error: out_of_scope

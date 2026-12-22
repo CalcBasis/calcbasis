@@ -1,0 +1,224 @@
+calculation: mechanical/M-1003
+cases:
+- id: M-1003-V1
+  title: H7/g6 at 40 mm
+  kind: hand_calculation
+  source: 'H7: +25/0 µm, g6: −9/−25 µm. S_max = 25 + 25 = 50 µm, S_min = 0 + 9 = 9 µm, T_f = 25 + 16 = 41 µm.'
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 25
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: -9
+      unit: um
+    shaft_lower_deviation:
+      value: -25
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      max_clearance:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance:
+        value: 0.009
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_variation:
+        value: 0.041
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hole_max_size:
+        value: 40.025
+        unit: mm
+        rel_tol: 1.0e-06
+      shaft_min_size:
+        value: 39.975
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1003-P1
+  title: Shaft 40g11 of the worked example in ISO 286-1
+  kind: published
+  source: 'ISO 286-1:1988 B.3.1: shaft 40g11 has deviations −9 and −169 µm and limits of size 39.991 and 39.831
+    mm. Paired here with a hole H11, IT11 = 160 µm (table 1): S_max = 160 + 169 = 329 µm, S_min = 9 µm.'
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 160
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: -9
+      unit: um
+    shaft_lower_deviation:
+      value: -169
+      unit: um
+  expect:
+    results:
+      shaft_max_size:
+        value: 39.991
+        unit: mm
+        rel_tol: 1.0e-09
+      shaft_min_size:
+        value: 39.831
+        unit: mm
+        rel_tol: 1.0e-09
+      max_clearance:
+        value: 0.329
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance:
+        value: 0.009
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1003-V2
+  title: H7/p6 at 40 mm, interference
+  kind: hand_calculation
+  source: 'p6: +42/+26 µm. S_max = 25 − 26 = −1 µm, S_min = −42 µm: interference of 1 to 42 µm.'
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 25
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: 42
+      unit: um
+    shaft_lower_deviation:
+      value: 26
+      unit: um
+  expect:
+    results:
+      max_clearance:
+        value: -0.001
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance:
+        value: -0.042
+        unit: mm
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 0.042
+        unit: mm
+        rel_tol: 1.0e-06
+      min_interference:
+        value: 0.001
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1003-V3
+  title: H7/k6 at 40 mm, transition
+  kind: hand_calculation
+  source: 'k6: +18/+2 µm. S_max = 23 µm, S_min = −18 µm.'
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 25
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: 18
+      unit: um
+    shaft_lower_deviation:
+      value: 2
+      unit: um
+  expect:
+    results:
+      max_clearance:
+        value: 0.023
+        unit: mm
+        rel_tol: 1.0e-06
+      min_clearance:
+        value: -0.018
+        unit: mm
+        rel_tol: 1.0e-06
+      max_interference:
+        value: 0.018
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1003-B1
+  title: H/h fit that can just touch
+  kind: boundary
+  source: 'EI = es = 0: S_min = 0. ISO 286-1 4.10.1 counts a smallest hole equal to the largest shaft as a clearance
+    fit.'
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 25
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: 0
+      unit: um
+    shaft_lower_deviation:
+      value: -16
+      unit: um
+  expect:
+    results:
+      min_clearance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      max_clearance:
+        value: 0.041
+        unit: mm
+        rel_tol: 1.0e-06
+      fit_type:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1003-R1
+  title: Shaft deviations swapped
+  kind: reject
+  source: es must not be below ei.
+  inputs:
+    nominal_size:
+      value: 40
+      unit: mm
+    hole_upper_deviation:
+      value: 25
+      unit: um
+    hole_lower_deviation:
+      value: 0
+      unit: um
+    shaft_upper_deviation:
+      value: -25
+      unit: um
+    shaft_lower_deviation:
+      value: -9
+      unit: um
+  expect_error: out_of_scope

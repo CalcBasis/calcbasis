@@ -1,0 +1,255 @@
+calculation: mechanical/M-1010
+cases:
+- id: M-1010-V1
+  title: Three symmetric dimensions in a row
+  kind: hand_calculation
+  source: '25 ± 0.1, 40 ± 0.15 and 10 ± 0.05 mm: 75 ± 0.3 mm.'
+  inputs:
+    links:
+    - nominal:
+        value: 25
+        unit: mm
+      upper_deviation:
+        value: 0.1
+        unit: mm
+      lower_deviation:
+        value: -0.1
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 40
+        unit: mm
+      upper_deviation:
+        value: 0.15
+        unit: mm
+      lower_deviation:
+        value: -0.15
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 10
+        unit: mm
+      upper_deviation:
+        value: 0.05
+        unit: mm
+      lower_deviation:
+        value: -0.05
+        unit: mm
+      coefficient: 1
+  expect:
+    no_warnings: true
+    results:
+      closing_nominal:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_max:
+        value: 75.3
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_min:
+        value: 74.7
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_tolerance:
+        value: 0.6
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1010-V2
+  title: Axial gap with one-sided tolerances
+  kind: hand_calculation
+  source: Housing 100 (+0.2/0) less 30 (0/−0.1), 45 ± 0.05 and 24.7 (0/−0.08). Nominal 0.3; largest 100.2 − 29.9
+    − 44.95 − 24.62 = 0.73; smallest 100 − 30 − 45.05 − 24.7 = 0.25 mm.
+  inputs:
+    links:
+    - nominal:
+        value: 100
+        unit: mm
+      upper_deviation:
+        value: 0.2
+        unit: mm
+      lower_deviation:
+        value: 0
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 30
+        unit: mm
+      upper_deviation:
+        value: 0
+        unit: mm
+      lower_deviation:
+        value: -0.1
+        unit: mm
+      coefficient: -1
+    - nominal:
+        value: 45
+        unit: mm
+      upper_deviation:
+        value: 0.05
+        unit: mm
+      lower_deviation:
+        value: -0.05
+        unit: mm
+      coefficient: -1
+    - nominal:
+        value: 24.7
+        unit: mm
+      upper_deviation:
+        value: 0
+        unit: mm
+      lower_deviation:
+        value: -0.08
+        unit: mm
+      coefficient: -1
+    min_allowed:
+      value: 0.2
+      unit: mm
+    max_allowed:
+      value: 0.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      closing_nominal:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_max:
+        value: 0.73
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_min:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_tolerance:
+        value: 0.48
+        unit: mm
+        rel_tol: 1.0e-06
+      margin_at_min:
+        value: 0.05
+        unit: mm
+        rel_tol: 1.0e-06
+      margin_at_max:
+        value: 0.07
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1010-V3
+  title: Dimension at an angle
+  kind: hand_calculation
+  source: '50 ± 0.1 along the gap direction less 20 ± 0.2 at 60° (cos 60° = 0.5): 50 − 10 = 40; T = 0.2 + 0.5 x
+    0.4 = 0.4 mm.'
+  inputs:
+    links:
+    - nominal:
+        value: 50
+        unit: mm
+      upper_deviation:
+        value: 0.1
+        unit: mm
+      lower_deviation:
+        value: -0.1
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 20
+        unit: mm
+      upper_deviation:
+        value: 0.2
+        unit: mm
+      lower_deviation:
+        value: -0.2
+        unit: mm
+      coefficient: -0.5
+  expect:
+    results:
+      closing_nominal:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_tolerance:
+        value: 0.4
+        unit: mm
+        rel_tol: 1.0e-06
+      closing_max:
+        value: 40.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1010-B1
+  title: Gap that just closes
+  kind: boundary
+  source: '50 (+0.1/0) less 50 (0/−0.1): the gap runs from 0 to 0.2 mm; with a required 0.05 mm it is not always
+    met.'
+  inputs:
+    links:
+    - nominal:
+        value: 50
+        unit: mm
+      upper_deviation:
+        value: 0.1
+        unit: mm
+      lower_deviation:
+        value: 0
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 50
+        unit: mm
+      upper_deviation:
+        value: 0
+        unit: mm
+      lower_deviation:
+        value: -0.1
+        unit: mm
+      coefficient: -1
+    min_allowed:
+      value: 0.05
+      unit: mm
+  expect:
+    warnings:
+    - outside_allowed_range
+    results:
+      closing_min:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      closing_max:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      margin_at_min:
+        value: -0.05
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1010-R1
+  title: Deviations in the wrong order
+  kind: reject
+  source: The upper deviation is below the lower one.
+  inputs:
+    links:
+    - nominal:
+        value: 50
+        unit: mm
+      upper_deviation:
+        value: -0.1
+        unit: mm
+      lower_deviation:
+        value: 0.1
+        unit: mm
+      coefficient: 1
+    - nominal:
+        value: 20
+        unit: mm
+      upper_deviation:
+        value: 0.1
+        unit: mm
+      lower_deviation:
+        value: -0.1
+        unit: mm
+      coefficient: -1
+  expect_error: invalid_value
