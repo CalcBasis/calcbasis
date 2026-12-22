@@ -17151,7 +17151,7 @@
       "group": "steel-plates",
       "slug": "g-5408-cellular-beam-stresses",
       "guidance": "Use this for a first elastic check of a cellular beam: give the finished section, the opening diameter and spacing and the moment and shear at an opening, and it finds the worst cut around the opening for Vierendeel bending of the tees and the bending and shear in the web post between openings. Web-post buckling needs a separate check. It is part of the hosted service.",
-      "updated": "2026-12-22T13:31:32+00:00",
+      "updated": "2026-12-22T13:48:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25697,6 +25697,441 @@
               "hydraulic_radius": {
                 "value": 1500.0,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9412",
+      "name": "Bin or tank wall panel: rectangular plate under linearly varying lateral pressure",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Deflection, bending moments and surface stress of a flat rectangular steel plate panel between stiffeners under a pressure that varies linearly over its height, as on a bin, hopper or tank wall, with simply supported or clamped sides and a simply supported, clamped or free top and bottom edge, checked with the EN 1993-1-1 6.2.1(5) yield criterion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Panel height, in the direction the pressure varies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "width",
+          "description": "Panel width between the side edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure_bottom",
+          "description": "Design pressure at the bottom edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "pressure_top",
+          "description": "Design pressure at the top edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "side_edges",
+          "description": "Both side edges. Clamped suits a plate that runs on over the stiffener into an equal panel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped"
+          ]
+        },
+        {
+          "name": "bottom_edge",
+          "description": "Bottom edge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped",
+            "free"
+          ]
+        },
+        {
+          "name": "top_edge",
+          "description": "Top edge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped",
+            "free"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1(1) NOTE 2B recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_criterion",
+          "description": "Left side of EN 1993-1-1 (6.1) at the worst surface point (≤ 1).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "Largest von Mises stress at the plate surface.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection.",
+          "unit": "mm",
+          "symbol": "w_max",
+          "symbol_latex": "w_{max}"
+        },
+        {
+          "name": "moment_x_max",
+          "description": "Largest moment spanning the width (mid-panel).",
+          "unit": "kN*m/m",
+          "symbol": "M_x+",
+          "symbol_latex": "M_x^{+}"
+        },
+        {
+          "name": "moment_x_min",
+          "description": "Most negative moment spanning the width (at clamped sides).",
+          "unit": "kN*m/m",
+          "symbol": "M_x-",
+          "symbol_latex": "M_x^{-}"
+        },
+        {
+          "name": "moment_y_max",
+          "description": "Largest moment spanning the height.",
+          "unit": "kN*m/m",
+          "symbol": "M_y+",
+          "symbol_latex": "M_y^{+}"
+        },
+        {
+          "name": "moment_y_min",
+          "description": "Most negative moment spanning the height.",
+          "unit": "kN*m/m",
+          "symbol": "M_y-",
+          "symbol_latex": "M_y^{-}"
+        },
+        {
+          "name": "total_load",
+          "description": "Total load on the panel.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_x",
+          "description": "Worst point: distance from mid-width.",
+          "unit": "mm",
+          "symbol": "x_crit",
+          "symbol_latex": "x_{crit}"
+        },
+        {
+          "name": "critical_y",
+          "description": "Worst point: height above the bottom edge.",
+          "unit": "mm",
+          "symbol": "y_crit",
+          "symbol_latex": "y_{crit}"
+        },
+        {
+          "name": "deflection_y",
+          "description": "Height of the largest deflection above the bottom edge.",
+          "unit": "mm",
+          "symbol": "y_w",
+          "symbol_latex": "y_w"
+        },
+        {
+          "name": "plate_stiffness",
+          "description": "Plate stiffness Et³/[12(1 − ν²)].",
+          "unit": "kN*m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D∇⁴w = p_b + (p_t − p_b)·y/a;   D = Et³/[12(1 − ν²)]",
+          "latex": "D \\nabla^4 w = p_b + (p_t - p_b)\\frac{y}{a}, \\quad D = \\frac{E t^3}{12(1 - \\nu^2)}"
+        },
+        {
+          "text": "M_x = −D(w_xx + ν·w_yy);   M_y = −D(w_yy + ν·w_xx)",
+          "latex": "M_x = -D(w_{xx} + \\nu w_{yy}), \\quad M_y = -D(w_{yy} + \\nu w_{xx})"
+        },
+        {
+          "text": "M_xy = −D(1 − ν)·w_xy;   σ = 6M/t²",
+          "latex": "M_{xy} = -D(1 - \\nu) w_{xy}, \\quad \\sigma = \\frac{6M}{t^2}"
+        },
+        {
+          "text": "(σ_x² + σ_y² − σ_x·σ_y + 3τ²)/(f_y/γ_M0)² ≤ 1",
+          "latex": "\\frac{\\sigma_x^2 + \\sigma_y^2 - \\sigma_x \\sigma_y + 3\\tau^2}{(f_y/\\gamma_{M0})^2} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Thin flat plate of constant thickness, linear elastic, small deflections; supported edges do not move out of plane.",
+        "Values are read on a grid of 40 divisions over the height and the width."
+      ],
+      "limitations": [
+        "One panel only: the stiffeners, membrane action, in-plane wall forces and buckling are not covered, and the plastic and large-deflection rules of EN 1993-1-7 are not used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Ritz solution of a thin rectangular plate under linearly varying pressure (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Small-deflection plate bending: the deflection is a sum of products of polynomials that satisfy the displacement conditions of each edge, (1 + ξ)^α(1 − ξ)^β·P_n(ξ) with exponent 0 for a free, 1 for a simply supported and 2 for a clamped edge and P_n the Legendre polynomials. The coefficients minimise ½D∫[(w_xx + w_yy)² − 2(1 − ν)(w_xx·w_yy − w_xy²)]dA − ∫p·w dA with D = Et³/[12(1 − ν²)] and p = p_b + (p_t − p_b)·y/a. Moments M_x = −D(w_xx + νw_yy), M_y = −D(w_yy + νw_xx), M_xy = −D(1 − ν)w_xy give the surface stresses 6M/t². Checked against the Navier double series for simply supported edges and the clamped and simply supported strip."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1(1) NOTE 2B; 6.2.1(5) (6.1)",
+          "note": "Elastic yield criterion with both normal stresses and the shear stress at one point; recommended γ_M0 = 1.00. Read from the BS EN copy, PDF page 47. EN 1993-1-7 was not read and none of its tables are used."
+        }
+      ],
+      "related": [
+        "mechanical/G-9406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "bin wall plate panel",
+        "plate hydrostatic pressure",
+        "out-of-plane loaded plate",
+        "料仓壁板 侧压力",
+        "加劲板区格 面外荷载"
+      ],
+      "group": "steel-plates",
+      "slug": "g-9412-plate-panel-pressure",
+      "guidance": "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service.",
+      "updated": "2026-12-22T14:36:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "90266e96339051de",
+      "featured_case": "G-9412-V1",
+      "featured_cases": [
+        {
+          "id": "G-9412-V1",
+          "title": "Strip clamped at both sides, no Poisson effect",
+          "kind": "hand_calculation",
+          "source": "With ν = 0 and free top and bottom edges the panel is a strip of span b = 1000 mm: D = Et³/12 = 17.5000 kN·m, w = pb⁴/(384D) = 1.488095 mm, M = pb²/24 = 0.416667 and −pb²/12 = −0.833333 kN·m/m, σ = 6·833.333/10² = 50 MPa, (50/235)² = 0.045269.",
+          "inputs": {
+            "thickness": "10 mm",
+            "yield_strength": "235 MPa",
+            "height": "800 mm",
+            "width": "1000 mm",
+            "pressure_bottom": "10 kPa",
+            "pressure_top": "10 kPa",
+            "side_edges": "clamped",
+            "bottom_edge": "free",
+            "top_edge": "free",
+            "poisson_ratio": 0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_criterion": {
+                "value": 0.0452694,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "equivalent_stress": {
+                "value": 50.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "deflection": {
+                "value": 1.4881,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "moment_x_max": {
+                "value": 0.416667,
+                "unit": "kN*m/m",
+                "rel_tol": 1e-05
+              },
+              "moment_x_min": {
+                "value": -0.833333,
+                "unit": "kN*m/m",
+                "rel_tol": 1e-05
+              },
+              "moment_y_max": {
+                "value": 0.0,
+                "unit": "kN*m/m",
+                "abs_tol": 1e-09
+              },
+              "moment_y_min": {
+                "value": 0.0,
+                "unit": "kN*m/m",
+                "abs_tol": 1e-09
+              },
+              "total_load": {
+                "value": 8.0,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "critical_x": {
+                "value": 500.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "critical_y": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "deflection_y": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "plate_stiffness": {
+                "value": 17.5,
+                "unit": "kN*m",
                 "rel_tol": 1e-05
               }
             }
@@ -45324,7 +45759,7 @@
           "required": true,
           "symbol": "p_t",
           "unit": "MPa",
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "pressure_basis",
@@ -46153,7 +46588,7 @@
           "required": true,
           "symbol": "p_t",
           "unit": "MPa",
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "pressure_basis",
@@ -46908,7 +47343,7 @@
           "required": true,
           "symbol": "p_t",
           "unit": "MPa",
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "inside_diameter",
@@ -49426,7 +49861,7 @@
             "hard_max": 100.0,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "shell_design_pressure",

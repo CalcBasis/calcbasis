@@ -1,0 +1,22 @@
+---
+/** Bell curve of a size between two limits. Slots: L, U (limits), m (mean), s (standard deviation), low, high (shares outside). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y0 = 196, m = 238, s = 40, lo = 130, hi = 322;
+const y = (x: number) => y0 - 140 * Math.exp(-(((x - m) / s) ** 2) / 2);
+const run = (a: number, b: number) => Array.from({ length: 61 }, (_, i) => a + (b - a) * i / 60).map((x) => `${x.toFixed(1)} ${y(x).toFixed(1)}`).join(' L');
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Bell curve of the sizes of many parts between a lower and an upper limit. The small tails beyond the limits are the rejects.">
+  <Defs />
+  <path d={`M${lo} ${y0} L${run(lo, hi)} L${hi} ${y0} Z`} fill="#dfeaee" />
+  <g fill="#e9a58c"><path d={`M80 ${y0} L${run(80, lo)} L${lo} ${y0} Z`} /><path d={`M${hi} ${y0} L${run(hi, 390)} L390 ${y0} Z`} /></g>
+  <path d={`M${run(80, 390)}`} fill="none" stroke="#1f6f8b" stroke-width="2.5" />
+  <g stroke="#14232b" stroke-width="2"><line x1={lo} y1="34" x2={lo} y2={y0 + 14} /><line x1={hi} y1="34" x2={hi} y2={y0 + 14} /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="44" y1={y0} x2="418" y2={y0} marker-end="url(#ah)" /><line x1={m} y1="46" x2={m} y2={y0 + 10} stroke-dasharray="12 4 2 4" />
+    <line x1={m} y1={y(m + s)} x2={m + s} y2={y(m + s)} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.L} x={lo} y={y0 + 32} anchor="middle" /><Sym s={l.U} x={hi} y={y0 + 32} anchor="middle" /><Sym s={l.m} x={m} y={y0 + 28} anchor="middle" /><Sym s={l.s} x={m + s / 2} y={y(m + s) - 7} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.low} x="76" y={y0 - 16} anchor="middle" /><Sym s={l.high} x="378" y={y0 - 16} anchor="middle" /></g>
+  <g class="note"><text x="418" y={y0 + 22} text-anchor="end">size</text></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Load spectrum as bars over the cycles with the equivalent load. Slots: F, n, eq, max. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const bars = [[60, 40, 190], [100, 90, 140], [190, 150, 88], [340, 70, 46]];
+const base = 222;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Bars of different height and width show load steps over the number of cycles; a dashed line marks the constant load with the same damage.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5" fill="#dfe8ec">{bars.map(([x, w, h]) => <rect x={x} y={base - h} width={w} height={h} />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1={base} x2="426" y2={base} marker-end="url(#ah)" /><line x1="60" y1={base} x2="60" y2="16" marker-end="url(#ah)" />
+    <line x1="190" y1="122" x2="340" y2="122" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="265" y1={base - 1} x2="265" y2="136" marker-end="url(#ah)" /><line x1="52" y1="32" x2="60" y2="32" /></g>
+  <line x1="60" y1="98" x2="414" y2="98" stroke="#b93a0a" stroke-width="2" stroke-dasharray="8 5" />
+  <g class="sym"><Sym s={l.n} x="265" y="116" anchor="middle" /><Sym s={l.F} x="274" y="186" /><Sym s={l.max} x="50" y="37" anchor="end" /></g>
+  <g class="sym load"><Sym s={l.eq} x="376" y="88" anchor="middle" /></g>
+  <g class="note"><text x="426" y="242" text-anchor="end">cycles</text><text x="70" y="18">load</text></g>
+</svg>

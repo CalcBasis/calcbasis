@@ -1,0 +1,343 @@
+calculation: mechanical/M-8302
+cases:
+- id: M-8302-V1
+  title: Aluminium on steel
+  kind: hand_calculation
+  source: Movement of both sheets from a spectral solution of the two equilibrium equations.
+  inputs:
+    force:
+      value: 4
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 12.5
+      unit: mm
+    first_thickness:
+      value: 1.5
+      unit: mm
+    second_thickness:
+      value: 2
+      unit: mm
+    first_modulus:
+      value: 70000
+      unit: MPa
+    second_modulus:
+      value: 206000
+      unit: MPa
+    glue_shear_modulus:
+      value: 1000
+      unit: MPa
+    glue_thickness:
+      value: 0.2
+      unit: mm
+    allowable_shear_stress:
+      value: 35
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_stress:
+        value: 32.0567413
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 12.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_factor:
+        value: 2.50443291
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_stress:
+        value: 32.0567413
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 10.9209273
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 7.49461454
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_force:
+        value: 4.36725614
+        unit: kN
+        rel_tol: 1.0e-06
+      required_overlap:
+        value: 7.79163793
+        unit: mm
+        rel_tol: 1.0e-05
+      endless_peak_stress:
+        value: 31.1683399
+        unit: MPa
+        rel_tol: 1.0e-06
+      endless_force:
+        value: 4.49173746
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-8302-V2
+  title: Balanced double lap
+  kind: hand_calculation
+  source: Half of the middle sheet and one outer sheet, half of the force.
+  inputs:
+    force:
+      value: 20
+      unit: kN
+    width:
+      value: 40
+      unit: mm
+    overlap:
+      value: 30
+      unit: mm
+    first_thickness:
+      value: 3
+      unit: mm
+    second_thickness:
+      value: 1.5
+      unit: mm
+    first_modulus:
+      value: 70000
+      unit: MPa
+    second_modulus:
+      value: 70000
+      unit: MPa
+    glue_shear_modulus:
+      value: 800
+      unit: MPa
+    glue_thickness:
+      value: 0.15
+      unit: mm
+    joint: double_lap
+  expect:
+    warnings:
+    - middle_idle
+    results:
+      peak_stress:
+        value: 39.8465608
+        unit: MPa
+        rel_tol: 1.0e-06
+      start_stress:
+        value: 39.8465608
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 39.8465608
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 8.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 0.668444758
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: M-8302-B1
+  title: Thick sheets and soft glue
+  kind: boundary
+  source: The stress is almost even and the peak factor close to 1.
+  inputs:
+    force:
+      value: 1
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 5
+      unit: mm
+    first_thickness:
+      value: 10
+      unit: mm
+    second_thickness:
+      value: 10
+      unit: mm
+    first_modulus:
+      value: 206000
+      unit: MPa
+    second_modulus:
+      value: 206000
+      unit: MPa
+    glue_shear_modulus:
+      value: 5
+      unit: MPa
+    glue_thickness:
+      value: 0.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      peak_stress:
+        value: 8.00016155
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_factor:
+        value: 1.00002019
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8302-W1
+  title: Longer overlap does not help
+  kind: hand_calculation
+  source: The peak with an endless overlap is already too high.
+  inputs:
+    force:
+      value: 12
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 25
+      unit: mm
+    first_thickness:
+      value: 1.5
+      unit: mm
+    second_thickness:
+      value: 1.5
+      unit: mm
+    first_modulus:
+      value: 70000
+      unit: MPa
+    second_modulus:
+      value: 70000
+      unit: MPa
+    glue_shear_modulus:
+      value: 1000
+      unit: MPa
+    glue_thickness:
+      value: 0.2
+      unit: mm
+    allowable_shear_stress:
+      value: 35
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - overlap_does_not_help
+    - middle_idle
+    results:
+      peak_stress:
+        value: 74.1317056
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 5.66559203
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-8302-V3
+  title: Thin sheet on a thick plate
+  kind: hand_calculation
+  source: The stress falls from the thin sheet's end to the other end.
+  inputs:
+    force:
+      value: 1
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 10
+      unit: mm
+    first_thickness:
+      value: 1
+      unit: mm
+    second_thickness:
+      value: 8
+      unit: mm
+    first_modulus:
+      value: 70000
+      unit: MPa
+    second_modulus:
+      value: 206000
+      unit: MPa
+    glue_shear_modulus:
+      value: 300
+      unit: MPa
+    glue_thickness:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      start_stress:
+        value: 5.70461861
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.26441487
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 3.25835022
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: M-8302-R1
+  title: No glue thickness
+  kind: reject
+  source: The thickness of the glue line has to be above zero.
+  inputs:
+    force:
+      value: 1
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    overlap:
+      value: 5
+      unit: mm
+    first_thickness:
+      value: 10
+      unit: mm
+    second_thickness:
+      value: 10
+      unit: mm
+    first_modulus:
+      value: 206000
+      unit: MPa
+    second_modulus:
+      value: 206000
+      unit: MPa
+    glue_shear_modulus:
+      value: 5
+      unit: MPa
+    glue_thickness:
+      value: 0
+      unit: mm
+  expect_error: out_of_scope
+- id: M-8302-R2
+  title: Overlap missing
+  kind: reject
+  source: The overlap is required.
+  inputs:
+    force:
+      value: 1
+      unit: kN
+    width:
+      value: 25
+      unit: mm
+    first_thickness:
+      value: 10
+      unit: mm
+    second_thickness:
+      value: 10
+      unit: mm
+    first_modulus:
+      value: 206000
+      unit: MPa
+    second_modulus:
+      value: 206000
+      unit: MPa
+    glue_shear_modulus:
+      value: 5
+      unit: MPa
+    glue_thickness:
+      value: 0.5
+      unit: mm
+  expect_error: missing_input

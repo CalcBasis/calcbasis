@@ -1,0 +1,426 @@
+calculation: mechanical/G-9308
+cases:
+- id: G-9308-V1
+  title: 'Slings at the ends: statics and the roll of an untwisted beam'
+  kind: hand_calculation
+  source: R = 1.7·30/2 = 25.5 kN, M = wL²/8 = 191.25 kN·m, I_y = 3618880000 mm⁴, σ = 26.42392 MPa; I_z = 90080000
+    mm⁴, ∫M²dx = w²L⁵/120, so z₀ = wL⁴/(120EI_z) = 606.6037 mm and λ_r = 1200/z₀ = 1.978227.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 1200 mm
+    overhang: 0 m
+  expect:
+    warnings:
+    - unstable_lift
+    results:
+      stability_factor:
+        value: 0.907547
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 25.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 191.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      rigid_roll_factor:
+        value: 1.97823
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 606.604
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V2
+  title: Slings 6 m from the ends, 30 mm sweep and 6 mm offset
+  kind: hand_calculation
+  source: M_lift = −1.7·6²/2 = −30.6 kN·m, M_mid = 1.7·18²/8 − 30.6 = 38.25 kN·m; integrating M² exactly over the
+    overhangs and the 18 m between slings gives z₀ = 14.55849 mm.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 600 mm
+    overhang: 6 m
+    initial_sweep: 30 mm
+    lift_offset: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 13.3323
+        unit: '1'
+        rel_tol: 1.0e-05
+      tilt_max:
+        value: 0.712802
+        unit: deg
+        rel_tol: 1.0e-05
+      tilt_midspan:
+        value: 0.712802
+        unit: deg
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 6.52177
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 5.28478
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 25.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 38.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: -30.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rigid_roll_factor:
+        value: 41.2131
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 14.5585
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V3
+  title: 'Very stiff in torsion: the closed form for a beam that does not twist'
+  kind: cross_check
+  source: 'With G = 10¹² MPa the twist vanishes: λ = y_r/z₀ = 1.978227.'
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 1200 mm
+    overhang: 0 m
+    shear_modulus: 1e12 MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.97823
+        unit: '1'
+        rel_tol: 1.0e-05
+      tilt_max:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      tilt_midspan:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      combined_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 25.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 191.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      rigid_roll_factor:
+        value: 1.97823
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 606.604
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V4
+  title: 'Very high attachment at the ends: the fork-supported beam of G-3309'
+  kind: cross_check
+  source: With y_r = 10⁹ mm the ends cannot rotate, and the factor must equal the lateral-torsional buckling factor
+    of a simply supported beam under its own weight at the shear centre, 1.21990 from the sine-series solution of
+    G-3309.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 1e9 mm
+    overhang: 0 m
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.2199
+        unit: '1'
+        rel_tol: 1.0e-05
+      tilt_max:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      tilt_midspan:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      combined_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 25.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 191.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      rigid_roll_factor:
+        value: 1648520.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 606.604
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V5
+  title: Slings 3 m from the ends with a hoisting factor
+  kind: boundary
+  source: Closer to the ends, the tilt grows quickly.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 600 mm
+    overhang: 3 m
+    initial_sweep: 30 mm
+    lift_offset: 6 mm
+    dynamic_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.55321
+        unit: '1'
+        rel_tol: 1.0e-05
+      tilt_max:
+        value: 4.26787
+        unit: deg
+        rel_tol: 1.0e-05
+      tilt_midspan:
+        value: 4.26787
+        unit: deg
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 46.1521
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 20.6107
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 33.15
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 149.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: -9.945
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rigid_roll_factor:
+        value: 2.72708
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 220.015
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V6
+  title: 'Slings at the ends, low attachment: the beam rolls over'
+  kind: boundary
+  source: λ_cr < 1, so no tilt is given.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 600 mm
+    overhang: 0 m
+  expect:
+    warnings:
+    - unstable_lift
+    results:
+      stability_factor:
+        value: 0.686394
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 26.4239
+        unit: MPa
+        rel_tol: 1.0e-05
+      sling_force:
+        value: 25.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_midspan:
+        value: 191.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_lift_point:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      rigid_roll_factor:
+        value: 0.989114
+        unit: '1'
+        rel_tol: 1.0e-05
+      cg_shift_per_radian:
+        value: 606.604
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 90080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 21609000000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-9308-V7
+  title: Lift points past mid-length
+  kind: reject
+  source: a ≥ L/2.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 600 mm
+    overhang: 15 m
+  expect_error: invalid_value
+- id: G-9308-V8
+  title: Flanges thicker than the section
+  kind: reject
+  source: 2t_f ≥ h.
+  inputs:
+    depth: 1000 mm
+    flange_width: 300 mm
+    flange_thickness: 500 mm
+    web_thickness: 10 mm
+    length: 30 m
+    self_weight: 1.7 kN/m
+    roll_axis_height: 600 mm
+    overhang: 6 m
+  expect_error: invalid_value

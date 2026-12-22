@@ -1,0 +1,267 @@
+calculation: mechanical/M-7211
+cases:
+- id: M-7211-V1
+  title: Car at 6 m/s²
+  kind: hand_calculation
+  source: Axle loads from a linear system; locking by bisection on brake force against friction.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    wheelbase:
+      value: 2700
+      unit: mm
+    front_distance:
+      value: 1200
+      unit: mm
+    centre_height:
+      value: 550
+      unit: mm
+    front_share:
+      value: 74
+      unit: percent
+    road_friction: 0.8
+    deceleration:
+      value: 6
+      unit: m/s**2
+    speed:
+      value: 100
+      unit: km/h
+    wheel_radius:
+      value: 310
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      front_lock_deceleration:
+        value: 7.55326059
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      rear_lock_deceleration:
+        value: 8.24376883
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      largest_deceleration:
+        value: 7.55326059
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      brake_efficiency:
+        value: 96.2772786
+        unit: percent
+        rel_tol: 1.0e-06
+      ideal_front_share:
+        value: 71.8518519
+        unit: percent
+        rel_tol: 1.0e-06
+      static_front_load:
+        value: 8.17220833
+        unit: kN
+        rel_tol: 1.0e-06
+      static_rear_load:
+        value: 6.53776667
+        unit: kN
+        rel_tol: 1.0e-06
+      front_load:
+        value: 10.0055417
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_load:
+        value: 4.70443333
+        unit: kN
+        rel_tol: 1.0e-06
+      load_shift:
+        value: 1.83333333
+        unit: kN
+        rel_tol: 1.0e-06
+      front_brake_force:
+        value: 6.66
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_brake_force:
+        value: 2.34
+        unit: kN
+        rel_tol: 1.0e-06
+      front_friction_use:
+        value: 0.665631129
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_friction_use:
+        value: 0.497403159
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_brake_torque:
+        value: 2064.6
+        unit: N*m
+        rel_tol: 1.0e-06
+      rear_brake_torque:
+        value: 725.4
+        unit: N*m
+        rel_tol: 1.0e-06
+      braking_distance:
+        value: 64.3004115
+        unit: m
+        rel_tol: 1.0e-06
+      stopping_distance:
+        value: 92.0781893
+        unit: m
+        rel_tol: 1.0e-06
+      brake_work:
+        value: 578.703704
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: M-7211-W1
+  title: Too much brake at the rear
+  kind: hand_calculation
+  source: Front share 55 % on a dry road.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    wheelbase:
+      value: 2700
+      unit: mm
+    front_distance:
+      value: 1200
+      unit: mm
+    centre_height:
+      value: 550
+      unit: mm
+    front_share:
+      value: 55
+      unit: percent
+    road_friction: 0.9
+  expect:
+    warnings:
+    - rear_locks_first
+    results:
+      largest_deceleration:
+        value: 6.19367368
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      front_load:
+        value: 10.0647197
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_friction_use:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7211-W2
+  title: Wheels lock on ice
+  kind: hand_calculation
+  source: Friction 0.1 and a wanted 3 m/s².
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    wheelbase:
+      value: 2700
+      unit: mm
+    front_distance:
+      value: 1200
+      unit: mm
+    centre_height:
+      value: 550
+      unit: mm
+    front_share:
+      value: 68
+      unit: percent
+    road_friction: 0.1
+    deceleration:
+      value: 3
+      unit: m/s**2
+  expect:
+    warnings:
+    - wheels_lock
+    results:
+      largest_deceleration:
+        value: 0.825939079
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-7211-B1
+  title: Both axles lock together
+  kind: boundary
+  source: With the ideal front share the full friction is used.
+  inputs:
+    mass:
+      value: 1500
+      unit: kg
+    wheelbase:
+      value: 2700
+      unit: mm
+    front_distance:
+      value: 1200
+      unit: mm
+    centre_height:
+      value: 550
+      unit: mm
+    front_share:
+      value: 65.7407407407
+      unit: percent
+    road_friction: 0.5
+  expect:
+    no_warnings: true
+    results:
+      largest_deceleration:
+        value: 4.903325
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      brake_efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      front_friction_use:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rear_friction_use:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7211-R1
+  title: Rear axle lifts off
+  kind: reject
+  source: A high and short vehicle tips over the front axle.
+  inputs:
+    mass:
+      value: 200
+      unit: kg
+    wheelbase:
+      value: 1400
+      unit: mm
+    front_distance:
+      value: 700
+      unit: mm
+    centre_height:
+      value: 800
+      unit: mm
+    front_share:
+      value: 100
+      unit: percent
+    road_friction: 1.2
+    deceleration:
+      value: 9.5
+      unit: m/s**2
+  expect_error: out_of_scope
+- id: M-7211-R2
+  title: Centre of gravity behind the rear axle
+  kind: reject
+  source: The distance is larger than the wheelbase.
+  inputs:
+    mass:
+      value: 200
+      unit: kg
+    wheelbase:
+      value: 1400
+      unit: mm
+    front_distance:
+      value: 1500
+      unit: mm
+    centre_height:
+      value: 800
+      unit: mm
+    front_share:
+      value: 60
+      unit: percent
+    road_friction: 0.8
+  expect_error: invalid_value

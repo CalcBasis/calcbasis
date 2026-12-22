@@ -1,0 +1,211 @@
+calculation: mechanical/M-1315
+cases:
+- id: M-1315-V1
+  title: Seven springs, all broken
+  kind: hand_calculation
+  source: Largest likelihood found with Newton steps on the log-likelihood itself; mean life by integration.
+  inputs:
+    tests:
+    - life: 152000
+    - life: 231000
+    - life: 287000
+    - life: 340000
+    - life: 405000
+    - life: 478000
+    - life: 610000
+    target_life: 200000
+  expect:
+    no_warnings: true
+    results:
+      shape:
+        value: 2.72052346
+        unit: '1'
+        rel_tol: 1.0e-05
+      scale:
+        value: 403220.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      reliable_life:
+        value: 176320.384
+        unit: '1'
+        rel_tol: 1.0e-05
+      median_life:
+        value: 352398.619
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_life:
+        value: 358671.359
+        unit: '1'
+        rel_tol: 0.0001
+      target_reliability:
+        value: 86.2047512
+        unit: percent
+        rel_tol: 1.0e-05
+      scatter_ratio:
+        value: 3.1072942
+        unit: '1'
+        rel_tol: 1.0e-05
+      failures:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_size:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1315-V2
+  title: Bearings with stopped tests
+  kind: hand_calculation
+  source: The same search; seven bearings were stopped while still good.
+  inputs:
+    tests:
+    - life: 120
+    - life: 190
+      failed_count: 2
+    - life: 260
+    - life: 310
+      stopped_count: 3
+    - life: 400
+      stopped_count: 4
+    reliability:
+      value: 95
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      shape:
+        value: 2.32276231
+        unit: '1'
+        rel_tol: 1.0e-05
+      scale:
+        value: 452.649915
+        unit: '1'
+        rel_tol: 1.0e-05
+      reliable_life:
+        value: 126.012986
+        unit: '1'
+        rel_tol: 1.0e-05
+      failures:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sample_size:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1315-V3
+  title: Lognormal distribution
+  kind: hand_calculation
+  source: Mean and deviation of the logarithms; normal quantile by bisection on the error function.
+  inputs:
+    tests:
+    - life: 152000
+    - life: 231000
+    - life: 287000
+    - life: 340000
+    - life: 405000
+    - life: 478000
+    - life: 610000
+    distribution: lognormal
+    reliability:
+      value: 99
+      unit: percent
+    target_life: 200000
+  expect:
+    no_warnings: true
+    results:
+      log_deviation:
+        value: 0.466339954
+        unit: '1'
+        rel_tol: 1.0e-06
+      median_life:
+        value: 327559.256
+        unit: '1'
+        rel_tol: 1.0e-06
+      reliable_life:
+        value: 110697.363
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_life:
+        value: 365185.503
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_reliability:
+        value: 85.495465
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_ratio:
+        value: 3.30447429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1315-B1
+  title: Two failures
+  kind: boundary
+  source: The smallest sample that has a solution.
+  inputs:
+    tests:
+    - life: 100
+    - life: 200
+  expect:
+    warnings:
+    - few_failures
+    results:
+      shape:
+        value: 3.46154085
+        unit: '1'
+        rel_tol: 1.0e-05
+      scale:
+        value: 167.867741
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-1315-W1
+  title: Failures soon after the start
+  kind: hand_calculation
+  source: Lives over three decades give a shape below 1.
+  inputs:
+    tests:
+    - life: 5
+    - life: 20
+    - life: 150
+    - life: 700
+    - life: 2500
+    - life: 9000
+  expect:
+    warnings:
+    - early_failures
+    results:
+      shape:
+        value: 0.444502161
+        unit: '1'
+        rel_tol: 1.0e-05
+      scale:
+        value: 895.461094
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-1315-R1
+  title: Only one failure
+  kind: reject
+  source: One failure does not show the scatter.
+  inputs:
+    tests:
+    - life: 100
+    - life: 200
+      failed_count: 0
+      stopped_count: 3
+  expect_error: out_of_scope
+- id: M-1315-R2
+  title: Lognormal with stopped tests
+  kind: reject
+  source: The lognormal fit needs all failures.
+  inputs:
+    tests:
+    - life: 120
+    - life: 190
+      failed_count: 2
+    - life: 260
+    - life: 310
+      stopped_count: 3
+    - life: 400
+      stopped_count: 4
+    distribution: lognormal
+  expect_error: out_of_scope
