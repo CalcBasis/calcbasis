@@ -1,0 +1,99 @@
+calculation: mechanical/M-2106
+cases:
+- id: M-2106-V1
+  title: Two disks and the shaft
+  kind: hand_calculation
+  source: '1/n² = 1/3000² + 1/4000² + 1/12000² = (16 + 9 + 1)/12000²: n = 12000/√26 = 2353.394 rpm. The first part
+    has 16/26 of the sum.'
+  inputs:
+    parts:
+    - critical_speed:
+        value: 3000
+        unit: rpm
+    - critical_speed:
+        value: 4000
+        unit: rpm
+    - critical_speed:
+        value: 12000
+        unit: rpm
+    operating_speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      critical_speed:
+        value: 2353.39362
+        unit: rpm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 39.223227
+        unit: Hz
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 61.5384615
+        unit: percent
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.637377439
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2106-X1
+  title: Lower bound for the two-disk shaft of M-2105-V2
+  kind: cross_check
+  source: 'Single-disk speeds 3615.0196 and 3130.6988 rpm from the influence numbers. Dunkerley: 2366.5858 rpm;
+    exact 2467.0791 rpm; Rayleigh 2467.0975 rpm. The exact value lies between the two estimates.'
+  inputs:
+    parts:
+    - critical_speed:
+        value: 3615.01959333
+        unit: rpm
+    - critical_speed:
+        value: 3130.698803
+        unit: rpm
+  expect:
+    results:
+      critical_speed:
+        value: 2366.58585
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-2106-B1
+  title: A very stiff second part changes nothing
+  kind: boundary
+  source: With a part at 10⁹ rpm the result stays 3000 rpm.
+  inputs:
+    parts:
+    - critical_speed:
+        value: 3000
+        unit: rpm
+    - critical_speed:
+        value: 1000000000.0
+        unit: rpm
+    operating_speed:
+      value: 3000
+      unit: rpm
+  expect:
+    warnings:
+    - near_critical_speed
+    results:
+      critical_speed:
+        value: 3000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2106-R1
+  title: Partial critical speed of zero
+  kind: reject
+  source: A partial critical speed must be above zero.
+  inputs:
+    parts:
+    - critical_speed:
+        value: 3000
+        unit: rpm
+    - critical_speed:
+        value: 0
+        unit: rpm
+  expect_error: out_of_scope
