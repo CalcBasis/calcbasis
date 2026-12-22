@@ -1,0 +1,106 @@
+calculation: mechanical/F-9202
+cases:
+- id: F-9202-V1
+  title: C = 2 L/(s·bar) with b = 0.3
+  kind: hand_calculation
+  source: For a small drop the ellipse gives C·√[2·p_1·Δp/(1-b)] of free air. The same mass through a passage of Kv is Kv·√[Δp·ρ_w/ρ],
+    so Kv = 3.6·C·√[2·1.185/(1000·0.7)].
+  inputs:
+    sonic_conductance: 2 L/(s*bar)
+  expect:
+    no_warnings: true
+    results:
+      kv_result:
+        value: 0.418945615
+        unit: '1'
+        rel_tol: 1.0e-06
+      cv_result:
+        value: 0.484342703
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area_result:
+        value: 10.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      choked_flow:
+        value: 840.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      nominal_flow_result:
+        value: 508.539325
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9202-P1
+  title: S over Cv of 18 for usual valves
+  kind: cross_check
+  source: Machine Design gives S = 18·Cv as the middle for valves with b of 0.3 to 0.5. The derivation gives 20.6 at 0.3
+    and 17.4 at 0.5; compared here at b = 0.5.
+  inputs:
+    cv: 1
+    critical_pressure_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      effective_area_result:
+        value: 18.0
+        unit: mm**2
+        rel_tol: 0.04
+      area_over_cv:
+        value: 17.4495094
+        unit: '1'
+        rel_tol: 1.0e-06
+      cv_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9202-V2
+  title: From a nominal flow of 1000 L/min
+  kind: hand_calculation
+  source: 'b = 0.4: the ellipse is searched for the C that passes 1000 L/min from 7 to 6 bar: 3.676073.'
+  inputs:
+    nominal_flow: 1000 L/min
+    critical_pressure_ratio: 0.4
+  expect:
+    no_warnings: true
+    results:
+      sonic_conductance_result:
+        value: 3.67607311
+        unit: L/(s*bar)
+        rel_tol: 1.0e-07
+      effective_area_result:
+        value: 18.3803656
+        unit: mm**2
+        rel_tol: 1.0e-07
+      nominal_flow_result:
+        value: 1000.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9202-B1
+  title: b = 0
+  kind: boundary
+  source: 'With b = 0 and S = 5 mm²: C = 1, Kv = 3.6·√0.00237, nominal flow 420·√(1 - 36/49).'
+  inputs:
+    effective_area: 5 mm**2
+    critical_pressure_ratio: 0
+  expect:
+    results:
+      sonic_conductance_result:
+        value: 1.0
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      kv_result:
+        value: 0.175257525
+        unit: '1'
+        rel_tol: 1.0e-06
+      nominal_flow_result:
+        value: 216.333077
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9202-R1
+  title: Two coefficients
+  kind: reject
+  source: Only one coefficient may be given.
+  inputs:
+    kv: 1
+    cv: 1.2
+  expect_error: invalid_value

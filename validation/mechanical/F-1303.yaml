@@ -1,0 +1,114 @@
+calculation: mechanical/F-1303
+cases:
+- id: F-1303-P1
+  title: 5 µm in ISO/TR 16386
+  kind: published
+  source: 'ISO/TR 16386:1999, table 1: 5 µm ACFTD is 6.4 µm(c). The curve is a fit within 1.6 %.'
+  inputs:
+    old_size: 5 um
+  expect:
+    no_warnings: true
+    results:
+      size_new_scale:
+        value: 6.4
+        unit: um
+        rel_tol: 0.016
+      size_old_scale:
+        value: 5.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: F-1303-P2
+  title: 15 µm in ISO/TR 16386
+  kind: published
+  source: 'ISO/TR 16386:1999, table 1: 15 µm ACFTD is 13.6 µm(c). The curve is a fit within 1.6 %.'
+  inputs:
+    old_size: 15 um
+  expect:
+    no_warnings: true
+    results:
+      size_new_scale:
+        value: 13.6
+        unit: um
+        rel_tol: 0.016
+      size_old_scale:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: F-1303-P3
+  title: 40 µm in ISO/TR 16386
+  kind: published
+  source: 'ISO/TR 16386:1999, table 1: 40 µm ACFTD is 31.7 µm(c). The curve is a fit within 1.6 %.'
+  inputs:
+    old_size: 40 um
+  expect:
+    no_warnings: true
+    results:
+      size_new_scale:
+        value: 31.7
+        unit: um
+        rel_tol: 0.016
+      size_old_scale:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: F-1303-P4
+  title: 100 µm in the note of Beckman
+  kind: published
+  source: 'Beckman Coulter: 100 µm is 68.8 µm(c).'
+  inputs:
+    old_size: 100 um
+  expect:
+    no_warnings: true
+    results:
+      size_new_scale:
+        value: 68.8
+        unit: um
+        rel_tol: 0.016
+- id: F-1303-V1
+  title: Back from 10 µm(c)
+  kind: hand_calculation
+  source: The old size is found by searching the curve for 10 µm(c).
+  inputs:
+    new_size: 10 um
+  expect:
+    no_warnings: true
+    results:
+      size_old_scale:
+        value: 10.0800668
+        unit: um
+        rel_tol: 1.0e-07
+      size_new_scale:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: F-1303-B1
+  title: Smallest size of the old scale
+  kind: boundary
+  source: '1 µm: (4.14^2.25 + 1.24^2.25)^(1/2.25). Printed: 4.2.'
+  inputs:
+    old_size: 1 um
+  expect:
+    results:
+      size_new_scale:
+        value: 4.25993725
+        unit: um
+        rel_tol: 1.0e-06
+      size_ratio:
+        value: 4.25993725
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1303-R1
+  title: Below the old scale
+  kind: reject
+  source: 4 µm(c) lies below the end of the old scale at 4.26 µm(c).
+  inputs:
+    new_size: 4 um
+  expect_error: out_of_scope
+- id: F-1303-R2
+  title: Both sizes
+  kind: reject
+  source: Only one size may be given.
+  inputs:
+    new_size: 10 um
+    old_size: 10 um
+  expect_error: invalid_value

@@ -1,0 +1,118 @@
+calculation: mechanical/F-4407
+cases:
+- id: F-4407-P1
+  title: Printed axis with 18 Hz and valve with 65 Hz
+  kind: published
+  source: 'Power & Motion: f_n = 18 Hz, f_v = 65 Hz, damping 0.05. The axis limits; printed limit 1.8 Hz. The rule of Moog
+    asks for 3·18 = 54 Hz.'
+  inputs:
+    axis_frequency: 18 Hz
+    valve_frequency: 65 Hz
+    damping: 0.05
+  expect:
+    no_warnings: true
+    results:
+      bandwidth_limit:
+        value: 1.8
+        unit: Hz
+        rel_tol: 1.0e-06
+      limiting_frequency:
+        value: 18.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      needed_valve_frequency:
+        value: 54.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 3.61111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      fastest_axis:
+        value: 21.6666667
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-4407-V1
+  title: Valve too slow, bandwidth too high
+  kind: hand_calculation
+  source: 25 Hz over 15 Hz is 1.667. 2·0.1·15 = 3 Hz is the limit, 4 Hz wanted needs an axis of 20 Hz.
+  inputs:
+    axis_frequency: 15 Hz
+    valve_frequency: 25 Hz
+    damping: 0.1
+    wanted_bandwidth: 4 Hz
+  expect:
+    warnings:
+    - valve_too_slow
+    - bandwidth_out_of_reach
+    results:
+      frequency_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      bandwidth_limit:
+        value: 3.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      needed_axis_frequency:
+        value: 20.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      bandwidth_use:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4407-V2
+  title: Valve slower than the axis
+  kind: hand_calculation
+  source: With 20 Hz against 50 Hz the valve limits.
+  inputs:
+    axis_frequency: 50 Hz
+    valve_frequency: 20 Hz
+  expect:
+    warnings:
+    - valve_is_the_bottleneck
+    - valve_too_slow
+    results:
+      limiting_frequency:
+        value: 20.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_valve_frequency:
+        value: 150.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-4407-B1
+  title: Exactly three times
+  kind: boundary
+  source: 60 Hz for 20 Hz meets the rule exactly.
+  inputs:
+    axis_frequency: 20 Hz
+    valve_frequency: 60 Hz
+    wanted_bandwidth: 2 Hz
+  expect:
+    results:
+      frequency_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fastest_axis:
+        value: 20.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      bandwidth_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4407-R1
+  title: No damping
+  kind: reject
+  source: Without damping no closed loop is stable.
+  inputs:
+    axis_frequency: 20 Hz
+    damping: 0
+  expect_error: out_of_scope

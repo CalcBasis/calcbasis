@@ -1,0 +1,178 @@
+calculation: mechanical/F-1304
+cases:
+- id: F-1304-P1
+  title: Printed code 16/14/11
+  kind: published
+  source: 'Parker, Guide to contamination standards, suggested codes: 16/14/11. For flushing ISO 23309 asks for one code
+    less.'
+  inputs:
+    system: servo
+  expect:
+    no_warnings: true
+    results:
+      target_4:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_6:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_14:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_4:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_6:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_14:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1304-P2
+  title: Printed code 23/21/17
+  kind: published
+  source: 'Parker, Guide to contamination standards, suggested codes: 23/21/17. For flushing ISO 23309 asks for one code
+    less.'
+  inputs:
+    system: low_pressure
+  expect:
+    no_warnings: true
+    results:
+      target_4:
+        value: 23.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_6:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_14:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_4:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_6:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_14:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1304-P3
+  title: Printed code 15/13/9
+  kind: published
+  source: 'Parker, Guide to contamination standards, suggested codes: 15/13/9. For flushing ISO 23309 asks for one code
+    less.'
+  inputs:
+    system: silt_sensitive
+  expect:
+    no_warnings: true
+    results:
+      target_4:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_6:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_14:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_4:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_6:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flushing_14:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1304-V1
+  title: Measured oil against a stricter target
+  kind: hand_calculation
+  source: 'Proportional valves 17/15/12, one code stricter 16/14/11. Measured 19/17/13: 3, 3 and 2 codes above, so 2³ =
+    8 times fewer particles. Code 16 allows 640 per mL, code 14 160, code 11 20.'
+  inputs:
+    system: proportional
+    codes_stricter: 1
+    code_4: 19
+    code_6: 17
+    code_14: 13
+  expect:
+    warnings:
+    - dirtier_than_target
+    results:
+      target_4:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_6:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      target_14:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_4:
+        value: 640.0
+        unit: 1/mL
+        rel_tol: 1.0e-06
+      limit_6:
+        value: 160.0
+        unit: 1/mL
+        rel_tol: 1.0e-06
+      limit_14:
+        value: 20.0
+        unit: 1/mL
+        rel_tol: 1.0e-06
+      steps_above_target:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      particle_reduction:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1304-B1
+  title: Exactly on the target
+  kind: boundary
+  source: '18/16/13 is the suggestion for piston pumps: no code above, factor 1.'
+  inputs:
+    system: reliable
+    code_4: 18
+    code_6: 16
+    code_14: 13
+  expect:
+    results:
+      steps_above_target:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      particle_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1304-R1
+  title: Nothing left to count
+  kind: reject
+  source: Eight codes off 15/13/09 leave code 1 at 14 µm and code 0 for flushing; nine are refused.
+  inputs:
+    system: silt_sensitive
+    codes_stricter: 9
+  expect_error: out_of_scope

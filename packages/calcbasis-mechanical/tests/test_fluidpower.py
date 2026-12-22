@@ -1059,3 +1059,171 @@ def test_nitrogen_comes_close_to_the_ideal_gas_at_low_pressure():
     ]
     assert ratios[0] == pytest.approx(1.0, abs=0.01)
     assert ratios[0] > ratios[1] > ratios[2]
+
+
+def test_mean_exponent_gives_the_gas_volumes_of_the_real_gas_accumulator():
+    fast = _run(
+        "F-6003",
+        accumulator_volume="10 L",
+        precharge_pressure="180 bar",
+        minimum_pressure="220 bar",
+        maximum_pressure="330 bar",
+        gas_temperature="40 degC",
+        discharge="fast",
+    )
+    n = _run("F-6002", pressure="330 bar", gas_temperature="40 degC", end_pressure="220 bar")["mean_exponent"]
+    ratio = (331.01325 / 221.01325) ** (1.0 / n)
+    assert fast["gas_volume_low"] / fast["gas_volume_high"] == pytest.approx(ratio, rel=1e-6)
+
+
+def test_blend_does_not_depend_on_which_oil_is_named_first():
+    one = _run("F-1108", viscosity_a="22 mm**2/s", viscosity_b="150 mm**2/s", share_b=0.3)
+    other = _run("F-1108", viscosity_a="150 mm**2/s", viscosity_b="22 mm**2/s", share_b=0.7)
+    assert one["blend_viscosity"] == pytest.approx(other["blend_viscosity"])
+
+
+def test_oil_has_the_limit_viscosity_at_the_end_of_its_window():
+    oil = {"viscosity_1": "46 mm**2/s", "viscosity_2": "6.8 mm**2/s"}
+    window = _run("F-1107", **oil)
+    for key, viscosity in (("lowest_start_temperature", 1000.0), ("highest_temperature", 10.0)):
+        at_end = _run("F-1107", **oil, working_temperature=f"{window[key]} degC")
+        assert at_end["viscosity_at_work"] == pytest.approx(viscosity)
+
+
+def test_aftercooler_heat_does_not_depend_on_how_the_cooling_is_split():
+    air = {"intake_flow": "10 m**3/min", "intake_temperature": "25 degC", "pressure": "7 bar"}
+    dry = {**air, "relative_humidity": 0.0}
+    whole = _run("F-9309", **dry, inlet_temperature="170 degC", outlet_temperature="30 degC")["heat_load"]
+    first = _run("F-9309", **dry, inlet_temperature="170 degC", outlet_temperature="80 degC")["heat_load"]
+    second = _run("F-9309", **dry, inlet_temperature="80 degC", outlet_temperature="30 degC")["heat_load"]
+    assert first + second == pytest.approx(whole)
+
+
+def test_heaviest_load_on_the_guide_brings_the_load_factor_to_one():
+    guide = {
+        "offset_along": "50 mm",
+        "offset_height": "30 mm",
+        "mean_speed": "400 mm/s",
+        "allowed_mass": "40 kg",
+        "allowed_static_pitch_moment": "20 N*m",
+        "allowed_dynamic_pitch_moment": "15 N*m",
+    }
+    mass = _run("F-9109", mass="5 kg", **guide)["largest_mass"]
+    assert _run("F-9109", mass=f"{mass} kg", **guide)["load_factor_sum"] == pytest.approx(1.0)
+
+
+def test_each_nas_class_allows_twice_the_particles_of_the_one_below():
+    limits = [_run("F-1302", count_5_15=250.0 * 2**k)["limit_5_15"] for k in range(13)]
+    assert limits == [250.0 * 2**k for k in range(13)]
+    assert [_run("F-1302", count_5_15=limit + 1)["nas_class"] for limit in limits] == list(range(1, 14))
+
+
+def test_filter_reaches_the_allowed_drop_at_its_largest_flow():
+    curve = {
+        "kinematic_viscosity": "46 mm**2/s",
+        "housing_drop": "0.1 bar",
+        "housing_flow": "150 L/min",
+        "element_factor": "1.5 mbar/(L/min)",
+    }
+    first = _run("F-1307", flow="80 L/min", **curve)
+    at_limit = _run("F-1307", flow=f"{first['largest_flow']} L/min", **curve)
+    assert at_limit["used_share"] == pytest.approx(1.0)
+    assert at_limit["largest_element_factor"] == pytest.approx(1.5)
+
+
+def test_thickest_flushing_oil_needs_just_the_flow_at_hand():
+    pump = _run("F-1311", bore="50 mm", kinematic_viscosity="30 mm**2/s", available_flow="150 L/min")
+    oil = f"{pump['largest_viscosity']} mm**2/s"
+    assert _run("F-1311", bore="50 mm", kinematic_viscosity=oil)["flushing_flow"] == pytest.approx(150.0)
+
+
+def test_priority_valve_loses_what_the_loads_do_not_get():
+    for flow in (10, 20, 35, 90):
+        for second in (0, 60, 200):
+            out = _run(
+                "F-4208",
+                pump_flow=f"{flow} L/min",
+                priority_flow="20 L/min",
+                priority_pressure="90 bar",
+                other_pressure=f"{second} bar",
+            )
+            losses = out["priority_loss"] + out["other_loss"]
+            assert out["pump_power"] == pytest.approx(out["useful_power"] + losses)
+            assert min(out["priority_loss"], out["other_loss"]) >= 0.0
+
+
+def test_ramp_time_and_acceleration_of_a_proportional_valve_agree():
+    axis = {"speed": "250 mm/s", "full_speed": "700 mm/s", "overlap": 0.15}
+    for jump in ("yes", "no"):
+        wanted = _run("F-4411", acceleration="1.3 m/s**2", dead_band_compensated=jump, **axis)
+        ramp = f"{wanted['ramp_setting']} s"
+        back = _run("F-4411", ramp_time=ramp, dead_band_compensated=jump, **axis)
+        assert back["acceleration_used"] == pytest.approx(1.3)
+        assert back["total_time"] == pytest.approx(wanted["total_time"])
+
+
+def test_start_delay_of_an_air_cylinder_scales_with_volume_and_conductance():
+    cylinder = {"bore_diameter": "40 mm", "rod_diameter": "16 mm", "load": "200 N", "supply_pressure": "6 bar"}
+    small = _run("F-9213", **cylinder, sonic_conductance="1 L/(s*bar)", drive_volume="0.04 L", brake_volume="0.3 L")
+    large = _run("F-9213", **cylinder, sonic_conductance="2 L/(s*bar)", drive_volume="0.12 L", brake_volume="0.9 L")
+    assert large["pressure_time"] == pytest.approx(1.5 * small["pressure_time"], rel=1e-6)
+    heavy = {**cylinder, "load": "500 N"}
+    later = _run("F-9213", **heavy, sonic_conductance="1 L/(s*bar)", drive_volume="0.04 L", brake_volume="0.3 L")
+    assert later["pressure_time"] > small["pressure_time"]
+
+
+def test_dissolved_air_is_shared_between_oil_and_bubbles():
+    out = _run("F-1207", oil_volume="3 L", saturation_pressure="4 bar", pressure="-0.2 bar", allowed_share=0.1)
+    assert out["stays_dissolved"] + out["released_volume_normal"] == pytest.approx(out["dissolved_volume"])
+    limit = f"{out['least_pressure']} bar"
+    back = _run("F-1207", oil_volume="3 L", saturation_pressure="4 bar", pressure=limit)
+    assert back["gas_share"] == pytest.approx(0.1)
+
+
+def test_particle_sizes_survive_the_way_there_and_back():
+    last = 0.0
+    for size in (1, 3, 8, 14, 30, 75, 100):
+        new = _run("F-1303", old_size=f"{size} um")["size_new_scale"]
+        assert new > last
+        last = new
+        if size not in (1, 100):
+            assert _run("F-1303", new_size=f"{new} um")["size_old_scale"] == pytest.approx(size)
+
+
+def test_equal_throttle_stages_keep_out_of_cavitation():
+    first = _run("F-1414", inlet_pressure="180 bar", outlet_pressure="3 bar")
+    assert first["stages"] > 1
+    stage = _run("F-1414", inlet_pressure="180 bar", outlet_pressure=f"{first['first_stage_outlet_pressure']} bar")
+    assert stage["reserve"] >= 1.0
+    assert stage["stages"] == 1
+
+
+def test_pneumatic_coefficients_lead_back_to_the_same_valve():
+    valve = _run("F-9202", sonic_conductance="3.7 L/(s*bar)", critical_pressure_ratio=0.27)
+    units = {"effective_area": " mm**2", "kv": "", "cv": "", "nominal_flow": " L/min"}
+    for name, unit in units.items():
+        value = valve[f"{name}_result"]
+        given = {name: f"{value}{unit}" if unit else value}
+        back = _run("F-9202", critical_pressure_ratio=0.27, **given)
+        assert back["sonic_conductance_result"] == pytest.approx(3.7)
+
+
+def test_nominal_flow_agrees_with_the_iso_6358_flow():
+    valve = _run("F-9202", sonic_conductance="2 L/(s*bar)", critical_pressure_ratio=0.35)
+    flow = _run(
+        "F-9201",
+        sonic_conductance="2 L/(s*bar)",
+        critical_pressure_ratio=0.35,
+        inlet_pressure="6 bar",
+        outlet_pressure="5 bar",
+        atmospheric_pressure="1 bar",
+        air_temperature="20 degC",
+    )
+    assert valve["nominal_flow_result"] == pytest.approx(flow["flow_rate"])
+
+
+def test_regulator_spring_holds_the_new_balance():
+    parts = {"seat_diameter": "8 mm", "diaphragm_diameter": "50 mm"}
+    full = _run("F-9407", set_pressure="4 bar", inlet_pressure="150 bar", lowest_inlet_pressure="30 bar", **parts)
+    empty = _run("F-9407", set_pressure=f"{full['outlet_without_flow']} bar", inlet_pressure="30 bar", **parts)
+    assert empty["spring_force"] == pytest.approx(full["spring_force"])
