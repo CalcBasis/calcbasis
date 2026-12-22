@@ -2425,6 +2425,13 @@ PIPING = {
             "Use this for the rotational stiffness of a Eurocode 3 beam-to-column joint, welded or with a bolted end-plate of up to three tension rows: it gives the coefficients k1 to k5 and k10 of table 6.11, k_eq and z_eq, S_j,ini and S_j for the moment level. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7604": {
+        "group": "steel-composite",
+        "slug": "g-7604-en-composite-column",
+        "guidance": (
+            "Use this for a Eurocode 4 composite column (encased, partially encased or concrete filled tube) by the simplified method of 6.7.3: from the areas, second moments of area and materials it gives N_pl,Rd, λ̄, χ and the axial check, and with M_pl,Rd the second-order moment and the N-M check (6.45). It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

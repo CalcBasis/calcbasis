@@ -1131,6 +1131,18 @@ _PLANNED = (
         keywords=('joint rotational stiffness', 'Sj,ini component method', 'EN 1993-1-8 6.3', 'stiffness coefficients k1 k2 k3', 'keq zeq end plate', '欧标 节点 初始转动刚度', '组件法 刚度系数', '梁柱节点 刚度 欧标'),
         related=('mechanical/G-6501', 'mechanical/G-6308'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7604',
+        name='Composite column by the simplified method (EN 1994-1-1 6.7.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Encased, partially encased or concrete filled composite column by the simplified method of EN 1994-1-1 6.7.3: N_pl,Rd, δ, (EI)_eff with creep, N_cr, λ̄ and χ from the buckling curve of table 6.5 for the axial check (6.44); with M_pl,Rd also the second-order moment by (6.43) with the member imperfection, μ_d from the polygonal interaction curve and the check (6.45).'
+        ),
+        methods=('EN 1994-1-1:2004 incl. AC:2009 6.7.3 (6.27) to (6.45); tables 6.4 and 6.5',),
+        keywords=('composite column simplified method', 'EN 1994-1-1 6.7.3', 'concrete filled tube column eurocode', 'encased composite column', '欧标 组合柱 简化法', '钢管混凝土柱 欧标', '型钢混凝土柱 欧标'),
+        related=('mechanical/G-7601', 'mechanical/G-7602', 'mechanical/G-4109'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
