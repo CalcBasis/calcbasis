@@ -1,0 +1,208 @@
+calculation: mechanical/L-6001
+cases:
+- id: L-6001-V1
+  title: Three layers, stiff soil
+  kind: hand_calculation
+  source: '30/(5/150 + 10/300 + 15/500) = 310.3 m/s: D'
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      value:
+        value: 150.0
+        unit: m/s
+    - thickness:
+        value: 10.0
+        unit: m
+      value:
+        value: 300.0
+        unit: m/s
+    - thickness:
+        value: 15.0
+        unit: m
+      value:
+        value: 500.0
+        unit: m/s
+  expect:
+    warnings:
+    - class_d
+    results:
+      site_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 310.344828
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-6001-V2
+  title: Blow counts with a dense layer
+  kind: hand_calculation
+  source: '120 blows count as 100: 30/(10/20 + 20/100) = 42.86: D'
+  inputs:
+    method: blow_count
+    blow_count_layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      value: 20.0
+    - thickness:
+        value: 20.0
+        unit: m
+      value: 120.0
+  expect:
+    warnings:
+    - class_d
+    results:
+      site_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_blow_count:
+        value: 42.8571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V3
+  title: Clay over sand, strength method
+  kind: hand_calculation
+  source: 's_u = 10/(4/40 + 6/80) = 57.1 kPa: D; N = 12: E governs'
+  inputs:
+    method: shear_strength
+    strength_layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      value:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      value:
+        value: 80.0
+        unit: kPa
+    blow_count_layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      value: 12.0
+  expect:
+    warnings:
+    - class_e
+    results:
+      site_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 57.1428571
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_blow_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V4
+  title: Rock
+  kind: hand_calculation
+  source: '1000 m/s: B'
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      value:
+        value: 1000.0
+        unit: m/s
+  expect:
+    warnings:
+    - class_b
+    - rock
+    results:
+      site_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V5
+  title: Soft clay layer in firm soil
+  kind: hand_calculation
+  source: The mean gives D, the soft clay E
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      value:
+        value: 250.0
+        unit: m/s
+    soft_clay: 'yes'
+  expect:
+    warnings:
+    - class_e
+    results:
+      site_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V6
+  title: Mean velocity of exactly 370 m/s
+  kind: boundary
+  source: The softer class counts at the limit
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      value:
+        value: 370.0
+        unit: m/s
+  expect:
+    warnings:
+    - class_d
+    results:
+      site_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V7
+  title: Liquefiable soil
+  kind: hand_calculation
+  source: Class F whatever the mean
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      value:
+        value: 250.0
+        unit: m/s
+    special_soil: 'yes'
+  expect:
+    warnings:
+    - class_f
+    - site_specific
+    results:
+      site_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6001-V8
+  title: Profile of 12 m only
+  kind: reject
+  source: The rule covers the top 30 m
+  inputs:
+    method: shear_wave_velocity
+    velocity_layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      value:
+        value: 250.0
+        unit: m/s
+  expect_error: invalid_value

@@ -1,0 +1,118 @@
+calculation: mechanical/L-6210
+cases:
+- id: L-6210-V1
+  title: Collector of a braced frame
+  kind: hand_calculation
+  source: 2 x 200 = 400 > 260
+  inputs:
+    seismic_axial: &id001
+      value: 200.0
+      unit: kN
+    design_category: D
+    overstrength_factor: 2.0
+    diaphragm_axial:
+      value: 260.0
+      unit: kN
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      collector_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      special_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6210-V2
+  title: Limited by the diaphragm
+  kind: hand_calculation
+  source: 400 cut at 320 kN
+  inputs:
+    seismic_axial: *id001
+    design_category: D
+    overstrength_factor: 2.0
+    diaphragm_axial:
+      value: 260.0
+      unit: kN
+    capacity_limit:
+      value: 320.0
+      unit: kN
+  expect:
+    warnings: *id002
+    results:
+      collector_force:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6210-V3
+  title: Light-frame shear walls, irregular
+  kind: hand_calculation
+  source: 1.25 x 200 = 250 > 240
+  inputs:
+    seismic_axial: *id001
+    design_category: D
+    overstrength_factor: 2.0
+    diaphragm_axial:
+      value: 240.0
+      unit: kN
+    light_frame: 'yes'
+    irregular: 'yes'
+  expect:
+    warnings: *id002
+    results:
+      collector_force:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6210-V4
+  title: Category B
+  kind: boundary
+  source: Below category C the force of the analysis is enough
+  inputs:
+    seismic_axial: *id001
+    design_category: B
+    overstrength_factor: 2.0
+  expect:
+    warnings: *id002
+    results:
+      collector_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6210-V5
+  title: No diaphragm force given
+  kind: hand_calculation
+  source: The overstrength force remains
+  inputs:
+    seismic_axial: *id001
+    design_category: D
+    overstrength_factor: 2.0
+  expect:
+    warnings:
+    - diaphragm_force_missing
+    results:
+      collector_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6210-V6
+  title: No axial force
+  kind: reject
+  source: The force must be positive
+  inputs:
+    seismic_axial:
+      value: 0.0
+      unit: kN
+    design_category: D
+    overstrength_factor: 2.0
+  expect_error: out_of_scope

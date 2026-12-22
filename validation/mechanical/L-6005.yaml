@@ -1,0 +1,106 @@
+calculation: mechanical/L-6005
+cases:
+- id: L-6005-V1
+  title: Falling part, T = 1.2 s
+  kind: hand_calculation
+  source: 0.36/1.2 = 0.3
+  inputs:
+    period:
+      value: 1.2
+      unit: s
+    s_ds: 0.6
+    s_d1: 0.36
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      spectral_acceleration:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      t_0:
+        value: 0.12
+        unit: s
+        rel_tol: 1.0e-06
+      t_s:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+      peak_ground:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      branch:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6005-V2
+  title: Rising part, T = 0.06 s
+  kind: hand_calculation
+  source: 0.6 (0.4 + 0.6 x 0.5) = 0.42
+  inputs:
+    period:
+      value: 0.06
+      unit: s
+    s_ds: 0.6
+    s_d1: 0.36
+  expect:
+    warnings: *id001
+    results:
+      spectral_acceleration:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      branch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6005-V3
+  title: Flat part, T = 0.4 s
+  kind: hand_calculation
+  source: S_DS
+  inputs:
+    period:
+      value: 0.4
+      unit: s
+    s_ds: 0.6
+    s_d1: 0.36
+  expect:
+    warnings: *id001
+    results:
+      spectral_acceleration:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      branch:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6005-V4
+  title: Rigid structure, T = 0
+  kind: boundary
+  source: 0.4 S_DS
+  inputs:
+    period:
+      value: 0.0
+      unit: s
+    s_ds: 0.6
+    s_d1: 0.36
+  expect:
+    warnings: *id001
+    results:
+      spectral_acceleration:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6005-V5
+  title: Negative period
+  kind: reject
+  source: A period is not negative
+  inputs:
+    period:
+      value: -1.0
+      unit: s
+    s_ds: 0.6
+    s_d1: 0.36
+  expect_error: out_of_scope

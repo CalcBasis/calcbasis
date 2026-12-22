@@ -1,0 +1,127 @@
+calculation: mechanical/L-6109
+cases:
+- id: L-6109-V1
+  title: Special steel moment frame
+  kind: hand_calculation
+  source: 5.5 x 8 = 44 mm; 0.020 x 4000 = 80 mm
+  inputs:
+    upper_deflection: &id001
+      value: 18.0
+      unit: mm
+    lower_deflection: &id002
+      value: 10.0
+      unit: mm
+    deflection_factor: 5.5
+    storey_height: &id003
+      value: 4000.0
+      unit: mm
+    allowable_ratio: 0.02
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      design_drift:
+        value: 44.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_drift:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 0.011
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_design_deflection:
+        value: 99.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lower_design_deflection:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6109-V2
+  title: Hospital with P-delta effects
+  kind: hand_calculation
+  source: 5.5/1.5 x 8 x 1.15; 0.010 x 4000
+  inputs:
+    upper_deflection: *id001
+    lower_deflection: *id002
+    deflection_factor: 5.5
+    storey_height: *id003
+    allowable_ratio: 0.01
+    importance_factor: 1.5
+    second_order_factor: 1.15
+  expect:
+    warnings: *id004
+    results:
+      design_drift:
+        value: 33.7333333
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_drift:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6109-V3
+  title: Flexible storey
+  kind: hand_calculation
+  source: 5.5 x 20 = 110 mm > 80 mm
+  inputs:
+    upper_deflection:
+      value: 30.0
+      unit: mm
+    lower_deflection: *id002
+    deflection_factor: 5.5
+    storey_height: *id003
+    allowable_ratio: 0.02
+  expect:
+    warnings:
+    - drift_exceeded
+    results:
+      design_drift:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6109-V4
+  title: Drift equal to the limit
+  kind: boundary
+  source: 5 x 16 = 80 mm
+  inputs:
+    upper_deflection:
+      value: 16.0
+      unit: mm
+    lower_deflection:
+      value: 0.0
+      unit: mm
+    deflection_factor: 5.0
+    storey_height: *id003
+    allowable_ratio: 0.02
+  expect:
+    warnings: *id004
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6109-V5
+  title: Zero storey height
+  kind: reject
+  source: The storey needs a height
+  inputs:
+    upper_deflection: *id001
+    lower_deflection: *id002
+    deflection_factor: 5.5
+    storey_height:
+      value: 0.0
+      unit: mm
+    allowable_ratio: 0.02
+  expect_error: out_of_scope
