@@ -154,6 +154,34 @@ cases:
         value: 60.0
         unit: kN*m
         rel_tol: 1.0e-06
+- id: L-1218-B1
+  title: 'Single span: pattern equals full load'
+  kind: boundary
+  source: 'One span: max moment (g + q)L²/8 = 15 x 36/8 = 67.5 with or without patterns.'
+  inputs:
+    spans:
+    - length:
+        value: 6
+        unit: m
+    dead_load:
+      value: 5
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_span: 1
+  expect:
+    warnings:
+    - span_pattern
+    results:
+      span_moment:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment_all_loaded:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
 - id: L-1218-R1
   title: Support beyond the beam
   kind: reject

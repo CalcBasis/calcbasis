@@ -704,7 +704,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-1215`](#mechanicall-1215) | Forklift axle loads, classes FL1 to FL6 (EN 1991-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-1216`](#mechanicall-1216) | Rooftop helipad load (GB 55001) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/L-1217`](#mechanicall-1217) | Dynamic factor on live loads (GB 55001, GB 50009) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/L-1218`](#mechanicall-1218) | Pattern loading of imposed load on continuous beams | `open` | available | 1.0.0 | 7 |
+| [`mechanical/L-1218`](#mechanicall-1218) | Pattern loading of imposed load on continuous beams | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-1301`](#mechanicall-1301) | Active earth pressure on retaining walls (GB 50007) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-1303`](#mechanicall-1303) | Hydrostatic pressure, buoyancy and uplift check (GB 50007) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/L-2006`](#mechanicall-2006) | Velocity pressure exposure coefficient K_z (ASCE 7) | `open` | available | 1.1.0 | 10 |
@@ -45177,7 +45177,7 @@ When to use: Use this to find which spans of a continuous beam to load with impo
 
 - EN 1991-1-1:2002 (incorporating corrigenda), Actions on structures — densities, self-weight, imposed loads for buildings (CEN). Status: method_cited. Imposed load is a free action at the most unfavourable part of the influence area; the concentrated load is checked separately; for columns and walls, at all unfavourable locations. The three-moment equation (Clapeyron) is standard structural analysis, derived here, not quoted from the standard. Recommended values (underlined in the standard); a National Annex may set others.
 
-**Verification**: 7 cases (3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/L-1218.yaml`](validation/mechanical/L-1218.yaml).
+**Verification**: 8 cases (1 boundary, 3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/L-1218.yaml`](validation/mechanical/L-1218.yaml).
 
 Related: `mechanical/L-1107`, `mechanical/L-1206`
 
