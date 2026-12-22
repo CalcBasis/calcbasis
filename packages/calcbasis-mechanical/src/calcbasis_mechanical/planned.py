@@ -1719,6 +1719,54 @@ _PLANNED = (
         keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist', '空腹钢格栅梁', '钢搁栅 选型'),
         related=('mechanical/G-9206', 'mechanical/G-8001', 'mechanical/G-9003'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1101',
+        name='American structural steel strengths: A36, A992, A572, A500 and others',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Least yield and tensile strength of 59 ASTM and API structural steels by table 3.1 of AWS D1.1:2000, with the steel group, the matching weld metal and the tension strength of a member.'
+        ),
+        methods=('AWS D1.1:2000 table 3.1; AISC 360-16 D2',),
+        keywords=('ASTM A36 yield strength', 'ASTM A992 Fy Fu', 'A572 grade 50 yield strength', 'A500 grade B strength', 'structural steel Fy Fu table', 'matching filler metal group', '美标 钢材强度', 'A36 A992 屈服强度', 'A572 抗拉强度'),
+        related=('mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106', 'mechanical/G-1111'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6102',
+        name='Bolted flange plate moment connection to a column (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-16, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
+        ),
+        methods=('AISC 360-16 J2, J3, J4, J10 and F13.1',),
+        keywords=('flange plate moment connection', 'bolted flange plate connection AISC', 'BFP moment connection', 'beam to column flange plate', 'block shear flange plate', 'moment connection bolts beam flange', '美标 翼缘板 抗弯连接', '栓接 翼缘盖板 梁柱刚接', '翼缘板 块状撕裂'),
+        related=('mechanical/G-6103', 'mechanical/G-6101', 'mechanical/G-3012', 'mechanical/G-6001', 'mechanical/G-6006'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6103',
+        name='Welded flange moment connection to a column (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-16, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
+        ),
+        methods=('AISC 360-16 J2, J4 and J10',),
+        keywords=('directly welded flange moment connection', 'welded beam to column moment connection AISC', 'continuity plates', 'column stiffener moment connection', 'panel zone doubler plate', 'CJP flange weld', '美标 梁柱刚接', '翼缘 焊接 抗弯连接', '节点域 加劲肋'),
+        related=('mechanical/G-6102', 'mechanical/G-6101', 'mechanical/G-6001', 'mechanical/G-6006', 'mechanical/G-6009'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8107',
+        name='Floor vibration under sensitive equipment (GB 50868)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks a floor under microscopes, lithography, metrology or nano equipment against the root mean square limits of GB 50868-2013, from measured one-third octave velocities or from people walking.'
+        ),
+        methods=('GB 50868-2013',),
+        keywords=('vibration sensitive equipment floor', 'vibration criterion curve', 'electron microscope floor vibration', 'laboratory floor vibration', 'cleanroom floor vibration', 'one-third octave velocity limit', '精密设备 容许振动', '电子显微镜 楼盖振动', '微振动 楼板'),
+        related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

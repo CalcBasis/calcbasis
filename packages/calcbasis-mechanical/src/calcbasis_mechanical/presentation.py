@@ -2772,6 +2772,34 @@ PIPING = {
             "Use this to pick an open web steel joist (bar joist) for a roof or floor in the US system when the loads are not only uniform, such as rooftop units or snow drift. Enter the loads on the joist, or give a joist name to check it. The table is the KCS table of the 1994 SJI edition, so confirm the choice with the maker's current catalog. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1101": {
+        "group": "steel-sections",
+        "slug": "g-1101-us-steel-strength",
+        "guidance": (
+            "Use this to look up the yield and tensile strength of an American structural steel such as A36, A992, A572 or A500, and the weld metal that matches it. Add areas and a force to get the tension strength of a member. The values are those of table 3.1 in the welding code AWS D1.1 of the year 2000, so compare them with the current ASTM standard. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6102": {
+        "group": "steel-joints",
+        "slug": "g-6102-flange-plate-moment-connection",
+        "guidance": (
+            "Use this for a beam joined to a column by top and bottom plates that are bolted to the beam flanges and welded to the column. Enter the moment, the sections, the plates and the bolts. It checks bolts, plates, block shear, the beam at the holes, the weld, the column and the panel zone, and names the check that governs. The web plate that takes the shear is a separate check. For flanges welded straight to the column use mechanical/G-6103. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6103": {
+        "group": "steel-joints",
+        "slug": "g-6103-welded-flange-moment-connection",
+        "guidance": (
+            "Use this for a beam whose flanges are welded straight to the column flange. Enter the beam moment and both sections. It returns how far the flange, the welds, the column and the panel zone are used, and the stiffeners the column needs. Add stiffener or doubler sizes to check them. Opposite moment is positive under wind and negative under gravity load. For bolted flange plates use mechanical/G-6102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8107": {
+        "group": "steel-systems",
+        "slug": "g-8107-sensitive-equipment-floor",
+        "guidance": (
+            "Use this for a floor that carries microscopes, lithography, metrology or nano equipment. Enter velocities measured in one-third octave bands, or describe the floor and let the calculation put people walking on it. The limits are those of the Chinese standard GB 50868-2013; the maker's own limits go first. For the comfort of people use mechanical/G-8102. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
