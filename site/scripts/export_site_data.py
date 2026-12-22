@@ -105,7 +105,9 @@ def main() -> int:
         short_slug = short.lower()
         has_page = calc["availability"] == "available" or calc["id"] in closed_pages
         if has_page and calc["slug"] != short_slug:
-            redirects.append({"from": f"/calculations/{domain}/{short_slug}/", "to": f"/calculations/{domain}/{calc['slug']}/"})
+            redirects.append(
+                {"from": f"/calculations/{domain}/{short_slug}/", "to": f"/calculations/{domain}/{calc['slug']}/"}
+            )
         if calc["availability"] != "available":
             continue
         mine = by_calc.get(calc["id"], [])
