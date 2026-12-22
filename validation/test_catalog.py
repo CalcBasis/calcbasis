@@ -638,6 +638,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7309": "g-7309-en-sheeting-diaphragm",
         "mechanical/G-8204": "g-8204-en-crane-actions",
         "mechanical/G-1216": "g-1216-sectorial-properties",
+        "mechanical/G-3505": "g-3505-open-section-torsion",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

@@ -10848,6 +10848,419 @@
       ]
     },
     {
+      "id": "mechanical/G-3505",
+      "name": "Warping torsion of a thin-walled open-section beam: twist, bimoment and stresses",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Non-uniform torsion of a single-span I, channel or Z beam with fork, fixed (warping prevented) or free ends under a concentrated torque at any point and/or a uniform distributed torque, solved exactly by Vlasov theory: the largest twist, bimoment, warping and St Venant torques, values at a chosen point, and the warping normal, warping shear and St Venant shear stresses from ω, S_ω and t.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span L.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "left_end",
+          "description": "fork (twist prevented, warping free), fixed (twist and warping prevented) or free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fork",
+            "fixed",
+            "free"
+          ]
+        },
+        {
+          "name": "right_end",
+          "description": "fork, fixed or free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fork",
+            "fixed",
+            "free"
+          ]
+        },
+        {
+          "name": "concentrated_torque",
+          "description": "Concentrated torque T.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN*m",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "torque_position",
+          "description": "Distance a of T from the left end (a = L or 0 at a free end); default midspan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "distributed_torque",
+          "description": "Uniform distributed torque m_x over the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_x",
+          "unit": "kN*m/m",
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant I_w (in 10⁶ mm⁶, as in section tables).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant I_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_t",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "evaluation_position",
+          "description": "Point z from the left end for local values. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "sectorial_coordinate",
+          "description": "Largest |ω| of the section (normalised), for σ_w. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "sectorial_static_moment",
+          "description": "Largest S_ω, for τ_w. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_ω",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "S_\\omega"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness t for τ_t and τ_w. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "twist_max",
+          "description": "Largest twist |φ|.",
+          "unit": "rad",
+          "symbol": "φ_max",
+          "symbol_latex": "\\varphi_{max}"
+        },
+        {
+          "name": "bimoment_max",
+          "description": "Largest bimoment |B|.",
+          "unit": "kN*m**2",
+          "symbol": "B_max",
+          "symbol_latex": "B_{max}"
+        },
+        {
+          "name": "warping_normal_stress_max",
+          "description": "σ_w = B_max·ω/I_w.",
+          "unit": "MPa",
+          "symbol": "σ_w",
+          "symbol_latex": "\\sigma_w"
+        },
+        {
+          "name": "warping_shear_stress_max",
+          "description": "τ_w = T_w,max·S_ω/(I_w·t).",
+          "unit": "MPa",
+          "symbol": "τ_w",
+          "symbol_latex": "\\tau_w"
+        },
+        {
+          "name": "st_venant_shear_stress_max",
+          "description": "τ_t = T_t,max·t/I_t.",
+          "unit": "MPa",
+          "symbol": "τ_t",
+          "symbol_latex": "\\tau_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "warping_torque_max",
+          "description": "Largest warping torque |T_w|.",
+          "unit": "kN*m",
+          "symbol": "T_w,max",
+          "symbol_latex": "T_{w,max}"
+        },
+        {
+          "name": "st_venant_torque_max",
+          "description": "Largest St Venant torque |T_t|.",
+          "unit": "kN*m",
+          "symbol": "T_t,max",
+          "symbol_latex": "T_{t,max}"
+        },
+        {
+          "name": "torsion_parameter",
+          "description": "λL = L·√(GI_t/(EI_w)).",
+          "unit": "1",
+          "symbol": "λL",
+          "symbol_latex": "\\lambda L"
+        },
+        {
+          "name": "twist_at",
+          "description": "φ at z.",
+          "unit": "rad",
+          "symbol": "φ(z)",
+          "symbol_latex": "\\varphi(z)"
+        },
+        {
+          "name": "bimoment_at",
+          "description": "B at z.",
+          "unit": "kN*m**2",
+          "symbol": "B(z)",
+          "symbol_latex": "B(z)"
+        },
+        {
+          "name": "warping_torque_at",
+          "description": "T_w at z.",
+          "unit": "kN*m",
+          "symbol": "T_w(z)",
+          "symbol_latex": "T_w(z)"
+        },
+        {
+          "name": "st_venant_torque_at",
+          "description": "T_t at z.",
+          "unit": "kN*m",
+          "symbol": "T_t(z)",
+          "symbol_latex": "T_t(z)"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "EI_w·φ'''' − GI_t·φ'' = m_x; λ = √(GI_t/(EI_w))",
+          "latex": "E I_w \\varphi'''' - G I_t \\varphi'' = m_x, \\quad \\lambda = \\sqrt{\\frac{G I_t}{E I_w}}"
+        },
+        {
+          "text": "T_t = GI_t·φ'; T_w = −EI_w·φ'''; B = −EI_w·φ''",
+          "latex": "T_t = G I_t \\varphi', \\quad T_w = -E I_w \\varphi''', \\quad B = -E I_w \\varphi''"
+        },
+        {
+          "text": "σ_w = B·ω/I_w; τ_w = T_w·S_ω/(I_w·t); τ_t = T_t·t/I_t",
+          "latex": "\\sigma_w = \\frac{B \\omega}{I_w}, \\quad \\tau_w = \\frac{T_w S_\\omega}{I_w t}, \\quad \\tau_t = \\frac{T_t t}{I_t}"
+        },
+        {
+          "text": "fork: φ = φ'' = 0; fixed: φ = φ' = 0; free: B = T = 0",
+          "latex": "\\text{fork: } \\varphi = \\varphi'' = 0; \\ \\text{fixed: } \\varphi = \\varphi' = 0; \\ \\text{free: } B = T = 0"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic, small twist, doubly or singly symmetric or point symmetric section with the torque about the shear centre; distortion of the cross-section is ignored.",
+        "Maxima are taken over 401 points along the span and at the load point; signs are dropped."
+      ],
+      "limitations": [
+        "Single span with one concentrated torque and one uniform torque; continuous beams, partial warping restraint and second-order (bending-torsion) effects are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Non-uniform torsion of thin-walled open sections (Vlasov): EI_w·φ'''' − GI_t·φ'' = m_x (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Total torque T = GI_t·φ' − EI_w·φ''' (St Venant part T_t = GI_t·φ', warping part T_w = −EI_w·φ'''); bimoment B = −EI_w·φ''; warping normal stress σ_w = B·ω/I_w, warping shear stress τ_w = T_w·S_ω/(I_w·t), St Venant shear stress τ_t = G·t·φ'. Solved exactly on each segment with φ = C1 + C2·z + C3·e^(−λ(z − z0)) + C4·e^(−λ(z1 − z)) − m·z²/(2GI_t), λ = √(GI_t/(EI_w)); end conditions fork (φ = 0, φ'' = 0), fixed (φ = 0, φ' = 0, warping prevented) or free (B = 0, T = 0); at a concentrated torque φ, φ' and φ'' are continuous and T jumps by the applied torque. Checked against the limits of pure St Venant torsion (λL → ∞) and pure warping torsion (λL → 0) and against an independent finite difference solution."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.6(1) for E = 210 000 MPa and G ≈ 81 000 MPa; 6.2.7(4) to (7) for splitting the torque into St Venant and warping parts"
+        }
+      ],
+      "related": [
+        "mechanical/G-1216",
+        "mechanical/G-3309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "warping torsion bimoment",
+        "non-uniform torsion open section",
+        "torsion of I beam twist angle",
+        "warping normal stress",
+        "约束扭转 双力矩",
+        "翘曲正应力 扭转角"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3505-open-section-torsion",
+      "guidance": "Use this when an I, channel or Z beam carries a torque, for example from an eccentric load: it solves warping torsion exactly for fork, warping-fixed or free ends and gives the twist, the bimoment, the split between warping and St Venant torque, and with ω, S_ω and t the warping and shear stresses. It is part of the hosted service.",
+      "updated": "2026-12-22T10:38:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b2c11f94f7ec4511",
+      "featured_case": "G-3505-V1",
+      "featured_cases": [
+        {
+          "id": "G-3505-V1",
+          "title": "Fork-supported beam, torque at midspan",
+          "kind": "hand_calculation",
+          "source": "λ = √(GI_t/(EI_w)) = 7.847260e-04/mm, λL = 4.7084; φ(L/2) = T/(2GI_tλ)·(λL/2 − tanh(λL/2)) = 0.053696 rad; B(L/2) = T·tanh(λL/2)/(2λ) = 0.62577 kN·m².",
+          "inputs": {
+            "left_end": "fork",
+            "right_end": "fork",
+            "warping_constant": 125900,
+            "torsion_constant": "20.1 cm**4",
+            "span": "6 m",
+            "concentrated_torque": "1 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "twist_max": {
+                "value": 0.0536961,
+                "unit": "rad",
+                "rel_tol": 1e-05
+              },
+              "bimoment_max": {
+                "value": 0.625774,
+                "unit": "kN*m**2",
+                "rel_tol": 1e-05
+              },
+              "warping_torque_max": {
+                "value": 0.5,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "st_venant_torque_max": {
+                "value": 0.405877,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "torsion_parameter": {
+                "value": 4.70836,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-4106",
       "name": "Beam-column interaction factors k_ij, method 1, with checks (6.61) and (6.62) (EN 1993-1-1 Annex A)",
       "version": "1.0.0",
@@ -17401,7 +17814,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7307-en-sheeting-flange-stiffeners",
       "guidance": "Use this for the compression flange of a trapezoidal profiled sheet with intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: for one or two stiffeners it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs; for three or more equal stiffeners, the effective area of the whole flange. It is part of the hosted service.",
-      "updated": "2026-12-22T10:08:42+00:00",
+      "updated": "2026-12-22T10:29:57+00:00",
       "changes": [
         {
           "version": "1.1.0",
