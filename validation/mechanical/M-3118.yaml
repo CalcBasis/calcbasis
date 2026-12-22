@@ -1,0 +1,207 @@
+calculation: mechanical/M-3118
+cases:
+- id: M-3118-V1
+  title: Deep groove ball bearing of the NASA example
+  kind: published
+  source: NASA/TM-2005-213061, tables 2, 5 and 6, rounded there to two digits.
+  inputs:
+    bearing_type: deep_groove_ball
+    steel_life:
+      value: 3158.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      ring_life_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 0.02
+      life_factor:
+        value: 0.42
+        unit: '1'
+        rel_tol: 0.02
+      hybrid_life:
+        value: 1338.0
+        unit: h
+        rel_tol: 0.015
+- id: M-3118-V2
+  title: Angular contact ball bearing of the NASA example
+  kind: published
+  source: NASA/TM-2005-213061, tables 2, 5 and 6, rounded there to two digits.
+  inputs:
+    bearing_type: angular_contact_ball
+    steel_life:
+      value: 766.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      ring_life_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 0.02
+      life_factor:
+        value: 0.59
+        unit: '1'
+        rel_tol: 0.02
+      hybrid_life:
+        value: 451.0
+        unit: h
+        rel_tol: 0.015
+- id: M-3118-V3
+  title: Cylindrical roller bearing of the NASA example
+  kind: published
+  source: NASA/TM-2005-213061, tables 2, 5 and 6, rounded there to two digits.
+  inputs:
+    bearing_type: cylindrical_roller
+    steel_life:
+      value: 177.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      ring_life_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.02
+- id: M-3118-V4
+  title: Other ceramic data and ring lives
+  kind: hand_calculation
+  source: Lives of rings and rolling elements combined with Weibull's product law, step by step.
+  inputs:
+    bearing_type: deep_groove_ball
+    ring_life_ratio: 2.5
+    ceramic_modulus:
+      value: 320.0
+      unit: GPa
+    ceramic_poisson_ratio: 0.26
+    dynamic_load_rating:
+      value: 35.0
+      unit: kN
+    static_load_rating:
+      value: 19.0
+      unit: kN
+    steel_life:
+      value: 10000.0
+      unit: h
+    steel_pressure:
+      value: 2000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 1.12665918
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_life_factor:
+        value: 0.341874707
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.42269268
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_factor:
+        value: 0.750484238
+        unit: '1'
+        rel_tol: 1.0e-06
+      hybrid_load_rating:
+        value: 26.2669483
+        unit: kN
+        rel_tol: 1.0e-06
+      static_factor:
+        value: 0.699233656
+        unit: '1'
+        rel_tol: 1.0e-06
+      hybrid_static_rating:
+        value: 13.2854395
+        unit: kN
+        rel_tol: 1.0e-06
+      hybrid_life:
+        value: 4226.9268
+        unit: h
+        rel_tol: 1.0e-06
+      hybrid_pressure:
+        value: 2253.31835
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3118-V5
+  title: Roller bearing
+  kind: hand_calculation
+  source: Lives of rings and rolling elements combined with Weibull's product law, step by step.
+  inputs:
+    bearing_type: cylindrical_roller
+    dynamic_load_rating:
+      value: 80.0
+      unit: kN
+    static_load_rating:
+      value: 90.0
+      unit: kN
+    steel_pressure:
+      value: 1720.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 1.09050171
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_life_factor:
+        value: 0.5000221
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 0.6406316
+        unit: '1'
+        rel_tol: 1.0e-06
+      hybrid_load_rating:
+        value: 71.5718225
+        unit: kN
+        rel_tol: 1.0e-06
+      hybrid_static_rating:
+        value: 75.6815136
+        unit: kN
+        rel_tol: 1.0e-06
+      hybrid_pressure:
+        value: 1875.66294
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3118-B1
+  title: Rolling elements as stiff as steel
+  kind: boundary
+  source: The stress stays; only the rolling elements drop out of the life.
+  inputs:
+    bearing_type: angular_contact_ball
+    ring_life_ratio: 1.0
+    ceramic_modulus:
+      value: 210.0
+      unit: GPa
+    ceramic_poisson_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_life_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_factor:
+        value: 1.440923
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3118-R1
+  title: Unknown type
+  kind: reject
+  source: Only three types are covered.
+  inputs:
+    bearing_type: thrust_roller
+  expect_error: invalid_value

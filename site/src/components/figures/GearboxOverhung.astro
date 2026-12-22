@@ -1,0 +1,16 @@
+---
+/** Motor, gearbox and a wheel on the output shaft with the force that bends it. Slots: p, n1, n2, f, r, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A motor at the left drives a gearbox. A wheel sits on the output shaft at the right. A red arrow at the wheel pulls down across the shaft.">
+  <Defs />
+  <rect x="112" y="80" width="60" height="16" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><rect x="16" y="50" width="98" height="76" rx="6" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d="M30 50 V126 M44 50 V126 M58 50 V126 M72 50 V126 M86 50 V126" stroke="#14232b" stroke-width="0.8" /><rect x="132" y="70" width="18" height="36" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" />
+  <rect x="282" y="142" width="134" height="20" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><path d="M172 48 H282 V198 H172 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d="M164 198 H290 V210 H164 Z M22 126 H108 V138 H22 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <rect x="338" y="96" width="30" height="112" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="8.0" y1="88.0" x2="194.0" y2="88.0" stroke-dasharray="12 4 2 4" /><line x1="262.0" y1="152.0" x2="432.0" y2="152.0" stroke-dasharray="12 4 2 4" /><path d="M368 96 H414" stroke-dasharray="2 4" /><line x1="400.0" y1="152.0" x2="400.0" y2="96.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M158 66 A7 24 0 0 1 158 110" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="353.0" y1="208.0" x2="353.0" y2="246.0" marker-end="url(#af)" /><path d="M312 128 A8 26 0 0 1 312 178" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.p} x="65" y="42" anchor="middle" /><Sym s={l.n1} x="156" y="58" anchor="middle" /><Sym s={l.r} x="408" y="130" /><Sym s={l.n2} x="424" y="178" anchor="end" /></g><g class="sym load halo"><Sym s={l.f} x="363" y="240" /><Sym s={l.t} x="306" y="120" anchor="middle" /></g>
+</svg>

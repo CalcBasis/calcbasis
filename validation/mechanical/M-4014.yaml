@@ -1,0 +1,364 @@
+calculation: mechanical/M-4014
+cases:
+- id: M-4014-P1
+  title: Example of IS 3681
+  kind: published
+  source: 'IS 3681:1995, 7.5.3: theoretical backlash 30.07 and 89.1 µm, acceptance backlash 20.07 and 58.83 µm.'
+  inputs:
+    pinion_allowance:
+      value: -19.0
+      unit: um
+    gear_allowance:
+      value: -26.0
+      unit: um
+    pinion_tolerance:
+      value: 10.0
+      unit: um
+    gear_tolerance:
+      value: 12.0
+      unit: um
+    centre_lower_deviation:
+      value: -23.0
+      unit: um
+    centre_upper_deviation:
+      value: 23.0
+      unit: um
+    helix_angle:
+      value: 20.0
+      unit: deg
+    axis_error:
+      value: 40.0
+      unit: um
+    face_width:
+      value: 68.0
+      unit: mm
+    bearing_distance:
+      value: 340.0
+      unit: mm
+    pinion_tooth_error:
+      value: 14.0
+      unit: um
+    gear_tooth_error:
+      value: 14.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_backlash:
+        value: 30.07
+        unit: um
+        rel_tol: 0.0005
+      max_backlash:
+        value: 89.1
+        unit: um
+        rel_tol: 0.0005
+      min_acceptance_backlash:
+        value: 20.07
+        unit: um
+        rel_tol: 0.001
+      max_acceptance_backlash:
+        value: 58.83
+        unit: um
+        rel_tol: 0.001
+- id: M-4014-V1
+  title: Spur gears, theoretical backlash
+  kind: hand_calculation
+  source: Equations of IS 3681, 7.5, by hand with sin and cos instead of tan.
+  inputs:
+    pinion_allowance:
+      value: -50.0
+      unit: um
+    gear_allowance:
+      value: -70.0
+      unit: um
+    pinion_tolerance:
+      value: 30.0
+      unit: um
+    gear_tolerance:
+      value: 40.0
+      unit: um
+    centre_lower_deviation:
+      value: -30.0
+      unit: um
+    centre_upper_deviation:
+      value: 30.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_backlash:
+        value: 98.1617859
+        unit: um
+        rel_tol: 1.0e-06
+      max_backlash:
+        value: 211.838214
+        unit: um
+        rel_tol: 1.0e-06
+      min_normal_backlash:
+        value: 92.2419059
+        unit: um
+        rel_tol: 1.0e-06
+      max_normal_backlash:
+        value: 199.062807
+        unit: um
+        rel_tol: 1.0e-06
+      backlash_range:
+        value: 113.676428
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4014-V2
+  title: Large tooth errors, plus sign before the root
+  kind: hand_calculation
+  source: Equations of IS 3681, 7.5, by hand with sin and cos instead of tan.
+  inputs:
+    pinion_allowance:
+      value: -80.0
+      unit: um
+    gear_allowance:
+      value: -100.0
+      unit: um
+    pinion_tolerance:
+      value: 30.0
+      unit: um
+    gear_tolerance:
+      value: 40.0
+      unit: um
+    centre_lower_deviation:
+      value: -10.0
+      unit: um
+    centre_upper_deviation:
+      value: 10.0
+      unit: um
+    helix_angle:
+      value: 15.0
+      unit: deg
+    axis_error:
+      value: 30.0
+      unit: um
+    face_width:
+      value: 50.0
+      unit: mm
+    bearing_distance:
+      value: 100.0
+      unit: mm
+    pinion_tooth_error:
+      value: 30.0
+      unit: um
+    gear_tooth_error:
+      value: 36.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_backlash:
+        value: 178.813518
+        unit: um
+        rel_tol: 1.0e-06
+      max_backlash:
+        value: 266.355239
+        unit: um
+        rel_tol: 1.0e-06
+      min_normal_backlash:
+        value: 162.304269
+        unit: um
+        rel_tol: 1.0e-06
+      max_normal_backlash:
+        value: 241.763558
+        unit: um
+        rel_tol: 1.0e-06
+      backlash_range:
+        value: 87.5417212
+        unit: um
+        rel_tol: 1.0e-06
+      min_acceptance_backlash:
+        value: 136.572266
+        unit: um
+        rel_tol: 1.0e-06
+      max_acceptance_backlash:
+        value: 285.599743
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4014-B1
+  title: No centre distance error and no tolerance
+  kind: boundary
+  source: The backlash is the sum of the allowances.
+  inputs:
+    pinion_allowance:
+      value: -40.0
+      unit: um
+    gear_allowance:
+      value: -60.0
+      unit: um
+    pinion_tolerance:
+      value: 0.0
+      unit: um
+    gear_tolerance:
+      value: 0.0
+      unit: um
+    centre_lower_deviation:
+      value: 0.0
+      unit: um
+    centre_upper_deviation:
+      value: 0.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_backlash:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+      max_backlash:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+      backlash_range:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: M-4014-W1
+  title: Gears that can jam
+  kind: hand_calculation
+  source: Equations of IS 3681, 7.5, by hand with sin and cos instead of tan.
+  inputs:
+    pinion_allowance:
+      value: 0.0
+      unit: um
+    gear_allowance:
+      value: -10.0
+      unit: um
+    pinion_tolerance:
+      value: 20.0
+      unit: um
+    gear_tolerance:
+      value: 20.0
+      unit: um
+    centre_lower_deviation:
+      value: -30.0
+      unit: um
+    centre_upper_deviation:
+      value: 30.0
+      unit: um
+  expect:
+    warnings:
+    - no_backlash
+    results:
+      min_backlash:
+        value: -11.8382141
+        unit: um
+        rel_tol: 1.0e-06
+      max_backlash:
+        value: 71.8382141
+        unit: um
+        rel_tol: 1.0e-06
+      min_normal_backlash:
+        value: -11.1242824
+        unit: um
+        rel_tol: 1.0e-06
+      max_normal_backlash:
+        value: 67.5058396
+        unit: um
+        rel_tol: 1.0e-06
+      backlash_range:
+        value: 83.6764281
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4014-W2
+  title: Sign of the allowance forgotten
+  kind: hand_calculation
+  source: Equations of IS 3681, 7.5, by hand with sin and cos instead of tan.
+  inputs:
+    pinion_allowance:
+      value: 20.0
+      unit: um
+    gear_allowance:
+      value: 30.0
+      unit: um
+    pinion_tolerance:
+      value: 20.0
+      unit: um
+    gear_tolerance:
+      value: 20.0
+      unit: um
+    centre_lower_deviation:
+      value: -10.0
+      unit: um
+    centre_upper_deviation:
+      value: 10.0
+      unit: um
+  expect:
+    warnings:
+    - thick_teeth
+    - no_backlash
+    results:
+      min_backlash:
+        value: -57.2794047
+        unit: um
+        rel_tol: 1.0e-06
+      max_backlash:
+        value: -2.72059531
+        unit: um
+        rel_tol: 1.0e-06
+      min_normal_backlash:
+        value: -53.8250339
+        unit: um
+        rel_tol: 1.0e-06
+      max_normal_backlash:
+        value: -2.55652334
+        unit: um
+        rel_tol: 1.0e-06
+      backlash_range:
+        value: 54.5588094
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4014-R1
+  title: Deviations exchanged
+  kind: reject
+  source: Lower deviation above the upper one.
+  inputs:
+    pinion_allowance:
+      value: -20.0
+      unit: um
+    gear_allowance:
+      value: -30.0
+      unit: um
+    pinion_tolerance:
+      value: 20.0
+      unit: um
+    gear_tolerance:
+      value: 20.0
+      unit: um
+    centre_lower_deviation:
+      value: 10.0
+      unit: um
+    centre_upper_deviation:
+      value: -10.0
+      unit: um
+  expect_error: invalid_value
+- id: M-4014-R2
+  title: Only one tooth error
+  kind: reject
+  source: The acceptance backlash needs all errors.
+  inputs:
+    pinion_allowance:
+      value: -20.0
+      unit: um
+    gear_allowance:
+      value: -30.0
+      unit: um
+    pinion_tolerance:
+      value: 20.0
+      unit: um
+    gear_tolerance:
+      value: 20.0
+      unit: um
+    centre_lower_deviation:
+      value: -10.0
+      unit: um
+    centre_upper_deviation:
+      value: 10.0
+      unit: um
+    pinion_tooth_error:
+      value: 10.0
+      unit: um
+  expect_error: missing_input

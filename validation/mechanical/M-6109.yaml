@@ -1,0 +1,327 @@
+calculation: mechanical/M-6109
+cases:
+- id: M-6109-V1
+  title: V-belt pulley of 250 mm on a motor
+  kind: hand_calculation
+  source: Hand calculation with clauses 5.6 to 5.8 of ISO 254:1998.
+  inputs:
+    diameter:
+      value: 250.0
+      unit: mm
+    face_width:
+      value: 65.0
+      unit: mm
+    speed:
+      value: 1450.0
+      unit: rpm
+    equivalent_mass:
+      value: 9.0
+      unit: kg
+    measured_mass:
+      value: 12.0
+      unit: g
+  expect:
+    no_warnings: true
+    results:
+      limiting_speed:
+        value: 3118.18488
+        unit: rpm
+        rel_tol: 1.0e-06
+      balancing_planes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_mass:
+        value: 18.0
+        unit: g
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 2250.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 18.9804556
+        unit: m/s
+        rel_tol: 1.0e-06
+      grade_from_mass:
+        value: 10.5446976
+        unit: mm/s
+        rel_tol: 1.0e-06
+      quality_grade:
+        value: 10.5446976
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dynamic_unbalance:
+        value: 625.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6109-V2
+  title: Small light pulley
+  kind: hand_calculation
+  source: Hand calculation with clauses 5.6 to 5.8 of ISO 254:1998.
+  inputs:
+    diameter:
+      value: 100.0
+      unit: mm
+    face_width:
+      value: 40.0
+      unit: mm
+    speed:
+      value: 2900.0
+      unit: rpm
+    equivalent_mass:
+      value: 1.6
+      unit: kg
+    measured_mass:
+      value: 4.0
+      unit: g
+  expect:
+    no_warnings: true
+    results:
+      limiting_speed:
+        value: 6284.90254
+        unit: rpm
+        rel_tol: 1.0e-06
+      balancing_planes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_mass:
+        value: 5.0
+        unit: g
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 250.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 15.1843645
+        unit: m/s
+        rel_tol: 1.0e-06
+      grade_from_mass:
+        value: 47.451139
+        unit: mm/s
+        rel_tol: 1.0e-06
+      quality_grade:
+        value: 47.451139
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dynamic_unbalance:
+        value: 250.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6109-V3
+  title: Wide and fast pulley
+  kind: hand_calculation
+  source: Hand calculation with clauses 5.6 to 5.8 of ISO 254:1998.
+  inputs:
+    diameter:
+      value: 630.0
+      unit: mm
+    face_width:
+      value: 300.0
+      unit: mm
+    speed:
+      value: 1200.0
+      unit: rpm
+    equivalent_mass:
+      value: 120.0
+      unit: kg
+  expect:
+    warnings:
+    - dynamic_balancing
+    results:
+      limiting_speed:
+        value: 914.318782
+        unit: rpm
+        rel_tol: 1.0e-06
+      balancing_planes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_mass:
+        value: 240.0
+        unit: g
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 75600.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 39.5840674
+        unit: m/s
+        rel_tol: 1.0e-06
+      grade_from_mass:
+        value: 1.64933614
+        unit: mm/s
+        rel_tol: 1.0e-06
+      quality_grade:
+        value: 6.3
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dynamic_unbalance:
+        value: 6016.05685
+        unit: g*mm
+        rel_tol: 1.0e-06
+- id: M-6109-C1
+  title: Grade of a light pulley is 5 g at the rim
+  kind: cross_check
+  source: The unbalance of the grade G₂ has to equal 5 g at half the diameter.
+  inputs:
+    diameter:
+      value: 100.0
+      unit: mm
+    face_width:
+      value: 40.0
+      unit: mm
+    speed:
+      value: 2900.0
+      unit: rpm
+    equivalent_mass:
+      value: 1.6
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      dynamic_unbalance:
+        value: 250.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+- id: M-6109-B1
+  title: Just at the limiting speed
+  kind: boundary
+  source: √(1.58·10¹¹/(158·1000)) = 1000 r/min.
+  inputs:
+    diameter:
+      value: 1000.0
+      unit: mm
+    face_width:
+      value: 158.0
+      unit: mm
+    speed:
+      value: 1000.0
+      unit: rpm
+    equivalent_mass:
+      value: 200.0
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      limiting_speed:
+        value: 1000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      balancing_planes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_mass:
+        value: 400.0
+        unit: g
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 200000.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 52.3598776
+        unit: m/s
+        rel_tol: 1.0e-06
+      grade_from_mass:
+        value: 1.30899694
+        unit: mm/s
+        rel_tol: 1.0e-06
+      quality_grade:
+        value: 6.3
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dynamic_unbalance:
+        value: 12032.1137
+        unit: g*mm
+        rel_tol: 1.0e-06
+- id: M-6109-W1
+  title: Too much mass left
+  kind: hand_calculation
+  source: Hand calculation with clauses 5.6 to 5.8 of ISO 254:1998.
+  inputs:
+    diameter:
+      value: 250.0
+      unit: mm
+    face_width:
+      value: 65.0
+      unit: mm
+    speed:
+      value: 1450.0
+      unit: rpm
+    equivalent_mass:
+      value: 9.0
+      unit: kg
+    measured_mass:
+      value: 30.0
+      unit: g
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      limiting_speed:
+        value: 3118.18488
+        unit: rpm
+        rel_tol: 1.0e-06
+      balancing_planes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      residual_mass:
+        value: 18.0
+        unit: g
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 2250.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 18.9804556
+        unit: m/s
+        rel_tol: 1.0e-06
+      grade_from_mass:
+        value: 10.5446976
+        unit: mm/s
+        rel_tol: 1.0e-06
+      quality_grade:
+        value: 10.5446976
+        unit: mm/s
+        rel_tol: 1.0e-06
+      dynamic_unbalance:
+        value: 625.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 166.666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6109-R1
+  title: Pulley without mass
+  kind: reject
+  source: The mass has to be positive.
+  inputs:
+    diameter:
+      value: 250.0
+      unit: mm
+    face_width:
+      value: 65.0
+      unit: mm
+    speed:
+      value: 1450.0
+      unit: rpm
+    equivalent_mass:
+      value: 0.0
+      unit: kg
+  expect_error: out_of_scope

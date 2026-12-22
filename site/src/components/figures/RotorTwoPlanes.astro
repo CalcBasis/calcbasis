@@ -1,0 +1,15 @@
+---
+/** Rotor between two bearings with the two planes for the unbalance. Slots: a, b, m, ua, ub, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A stepped rotor lies in two bearings. Its centre of mass is marked nearer to the right bearing. Red arrows at both bearings show the unbalance that may remain, a short one at the left and a longer one at the right.">
+  <Defs />
+  <path d="M34 108 H120 V84 H190 V62 H330 V96 H350 V108 H412 V132 H350 V144 H330 V178 H190 V156 H120 V132 H34 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d="M54 150 H86 V134 H54 Z M54 106 H86 V90 H54 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><path d="M366 150 H398 V134 H366 Z M366 106 H398 V90 H366 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="265" cy="120" r="7" fill="#fff" stroke="#14232b" stroke-width="1.5" /><path d="M265 113 A7 7 0 0 1 272 120 H258 A7 7 0 0 0 265 127 Z" fill="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="16.0" y1="120.0" x2="432.0" y2="120.0" stroke-dasharray="12 4 2 4" /><path d="M70 152 V232 M265 130 V232 M382 152 V232" stroke-dasharray="2 4" /><line x1="70.0" y1="224.0" x2="265.0" y2="224.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="265.0" y1="224.0" x2="382.0" y2="224.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M40 96 A8 26 0 0 0 40 146" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="70.0" y1="88.0" x2="70.0" y2="56.0" marker-end="url(#af)" /><line x1="382.0" y1="88.0" x2="382.0" y2="34.0" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.a} x="168" y="216" anchor="middle" /><Sym s={l.b} x="324" y="216" anchor="middle" /><Sym s={l.m} x="280" y="112" /><Sym s={l.n} x="22" y="92" anchor="middle" /></g><g class="sym load halo"><Sym s={l.ua} x="80" y="64" /><Sym s={l.ub} x="392" y="44" /></g>
+</svg>

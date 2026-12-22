@@ -1,0 +1,244 @@
+calculation: mechanical/M-3507
+cases:
+- id: M-3507-V1
+  title: Torque alone
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    torque:
+      value: 60.0
+      unit: N*m
+    torque_rating:
+      value: 250.0
+      unit: N*m
+    static_torque_rating:
+      value: 400.0
+      unit: N*m
+    overload: 1.5
+    load_factor: 1.2
+    stroke:
+      value: 300.0
+      unit: mm
+    cycles_per_minute:
+      value: 30.0
+      unit: 1/min
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 2093.11235
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 3616.89815
+        unit: km
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 4.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 1938.06699
+        unit: h
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 18.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 4.44444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3507-V2
+  title: Torque and radial load
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled. The torque is turned into forces at the ball rows.
+  inputs:
+    torque:
+      value: 50.0
+      unit: N*m
+    radial_load:
+      value: 1.5
+      unit: kN
+    dynamic_load_rating:
+      value: 14.0
+      unit: kN
+    static_load_rating:
+      value: 20.0
+      unit: kN
+    ball_centre_diameter:
+      value: 25.0
+      unit: mm
+    loaded_rows: 3.0
+    contact_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 936.734873
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 936.734873
+        unit: km
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 2.6559235
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 5.27123617
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 3.79417643
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3507-V3
+  title: All three loads, two nuts
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    torque:
+      value: 20.0
+      unit: N*m
+    radial_load:
+      value: 0.8
+      unit: kN
+    tilting_moment:
+      value: 30.0
+      unit: N*m
+    moment_factor:
+      value: 110.0
+      unit: 1/m
+    dynamic_load_rating:
+      value: 12.0
+      unit: kN
+    ball_centre_diameter:
+      value: 20.0
+      unit: mm
+    loaded_rows: 2.0
+    contact_angle:
+      value: 30.0
+      unit: deg
+    contact_factor: 0.81
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 174.387942
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 328.141679
+        unit: km
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 1.87224982
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 6.40940108
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3507-B1
+  title: Radial load equal to the rating
+  kind: boundary
+  source: 50 km.
+  inputs:
+    radial_load:
+      value: 10.0
+      unit: kN
+    dynamic_load_rating:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 50.0
+        unit: km
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3507-W1
+  title: Overloaded at rest, short strokes
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    torque:
+      value: 300.0
+      unit: N*m
+    torque_rating:
+      value: 200.0
+      unit: N*m
+    static_torque_rating:
+      value: 350.0
+      unit: N*m
+    overload: 1.5
+    stroke:
+      value: 40.0
+      unit: mm
+    cycles_per_minute:
+      value: 10.0
+      unit: 1/min
+    carriage_length:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - static_rating_exceeded
+    - short_stroke
+    results:
+      life:
+        value: 14.8148148
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 14.8148148
+        unit: km
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 308.641975
+        unit: h
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 0.8
+        unit: m/min
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3507-R1
+  title: No load
+  kind: reject
+  source: At least one load is needed.
+  inputs:
+    torque_rating:
+      value: 200.0
+      unit: N*m
+  expect_error: missing_input
+- id: M-3507-R2
+  title: Groove data missing
+  kind: reject
+  source: Torque and radial load together need the ball circle, the rows and the contact angle.
+  inputs:
+    torque:
+      value: 50.0
+      unit: N*m
+    radial_load:
+      value: 1.0
+      unit: kN
+    dynamic_load_rating:
+      value: 14.0
+      unit: kN
+  expect_error: missing_input

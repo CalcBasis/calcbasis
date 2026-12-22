@@ -1,0 +1,526 @@
+calculation: mechanical/M-5505
+cases:
+- id: M-5505-V1
+  title: Contact spring held at one end
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: cantilever
+    length:
+      value: 40.0
+      unit: mm
+    width:
+      value: 8.0
+      unit: mm
+    thickness:
+      value: 0.5
+      unit: mm
+    deflection:
+      value: 3.0
+      unit: mm
+    tensile_strength:
+      value: 1500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      spring_force:
+        value: 2.4140625
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 0.8046875
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 289.6875
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 289.6875
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 25.75
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 9.375
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-5505-V2
+  title: Clip with a bend, working many times
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: cantilever
+    length:
+      value: 30.0
+      unit: mm
+    width:
+      value: 10.0
+      unit: mm
+    thickness:
+      value: 0.8
+      unit: mm
+    force:
+      value: 14.0
+      unit: N
+    bend_radius:
+      value: 6.0
+      unit: mm
+    tensile_strength:
+      value: 1500.0
+      unit: MPa
+    preload_force:
+      value: 6.0
+      unit: N
+    strip: hardened
+  expect:
+    no_warnings: true
+    results:
+      spring_force:
+        value: 14.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 1.43355583
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 9.76592593
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 393.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.04634775
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 411.999427
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 36.6221713
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 38.2282085
+        unit: N
+        rel_tol: 1.0e-06
+      stroke_stress:
+        value: 235.428244
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stroke_stress:
+        value: 675.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_utilization:
+        value: 34.8782584
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_inner_radius:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5505-V3
+  title: Bridge on two supports
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: two_supports
+    length:
+      value: 60.0
+      unit: mm
+    width:
+      value: 12.0
+      unit: mm
+    thickness:
+      value: 0.4
+      unit: mm
+    force:
+      value: 8.0
+      unit: N
+    tensile_strength:
+      value: 1700.0
+      unit: MPa
+    strip: hardened
+  expect:
+    no_warnings: true
+    results:
+      spring_force:
+        value: 8.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 2.73058252
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 2.92977778
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 375.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 375.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1275.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 29.4117647
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 27.2
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_inner_radius:
+        value: 2.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5505-V4
+  title: Copper beryllium strip, clamped and supported
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: clamped_and_supported
+    length:
+      value: 25.0
+      unit: mm
+    width:
+      value: 5.0
+      unit: mm
+    thickness:
+      value: 0.2
+      unit: mm
+    force:
+      value: 3.0
+      unit: N
+    elastic_modulus:
+      value: 127000.0
+      unit: MPa
+    strip: copper_alloy
+    bend_radius:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spring_force:
+        value: 3.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 1.00924274
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 2.97252571
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 421.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.07110345
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 451.871769
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_inner_radius:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5505-C1
+  title: Clamped and supported strip by finite elements
+  kind: cross_check
+  source: Own beam model with 16 elements, clamped at one end, supported at the other, force in the middle.
+  inputs:
+    loading: clamped_and_supported
+    length:
+      value: 50.0
+      unit: mm
+    width:
+      value: 10.0
+      unit: mm
+    thickness:
+      value: 0.6
+      unit: mm
+    force:
+      value: 20.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      spring_rate:
+        value: 32.5456457
+        unit: N/mm
+        rel_tol: 1.0e-07
+      straight_stress:
+        value: 312.5
+        unit: MPa
+        rel_tol: 1.0e-07
+      bending_stress:
+        value: 312.5
+        unit: MPa
+        rel_tol: 1.0e-07
+- id: M-5505-B1
+  title: Very wide bend
+  kind: boundary
+  source: With a large radius the factor goes to 1 + s/(3·R).
+  inputs:
+    loading: cantilever
+    length:
+      value: 40.0
+      unit: mm
+    width:
+      value: 8.0
+      unit: mm
+    thickness:
+      value: 0.5
+      unit: mm
+    force:
+      value: 2.0
+      unit: N
+    bend_radius:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bend_factor:
+        value: 1.00033333
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: M-5505-W1
+  title: Everything too much
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: cantilever
+    length:
+      value: 20.0
+      unit: mm
+    width:
+      value: 5.0
+      unit: mm
+    thickness:
+      value: 0.3
+      unit: mm
+    force:
+      value: 12.0
+      unit: N
+    bend_radius:
+      value: 0.6
+      unit: mm
+    tensile_strength:
+      value: 1400.0
+      unit: MPa
+    preload_force:
+      value: 1.0
+      unit: N
+    strip: hardened
+  expect:
+    warnings:
+    - overstressed
+    - fatigue
+    - bend_too_sharp
+    - large_deflection
+    results:
+      spring_force:
+        value: 12.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 13.8079827
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 0.8690625
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 3200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.19963097
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 3838.81911
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 1050.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 365.60182
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 3.28225937
+        unit: N
+        rel_tol: 1.0e-06
+      stroke_stress:
+        value: 3518.91752
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stroke_stress:
+        value: 630.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stroke_utilization:
+        value: 558.558337
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_inner_radius:
+        value: 2.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5505-W2
+  title: Strip above 3 mm
+  kind: hand_calculation
+  source: Hand calculation with beam tables, and the curved section integrated numerically.
+  inputs:
+    loading: two_supports
+    length:
+      value: 200.0
+      unit: mm
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    force:
+      value: 500.0
+      unit: N
+  expect:
+    warnings:
+    - thick_strip
+    results:
+      spring_force:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_deflection:
+        value: 1.89623786
+        unit: mm
+        rel_tol: 1.0e-06
+      spring_rate:
+        value: 263.68
+        unit: N/mm
+        rel_tol: 1.0e-06
+      straight_stress:
+        value: 234.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 234.375
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5505-R1
+  title: Force and deflection given
+  kind: reject
+  source: One of them follows from the other.
+  inputs:
+    loading: cantilever
+    length:
+      value: 40.0
+      unit: mm
+    width:
+      value: 8.0
+      unit: mm
+    thickness:
+      value: 0.5
+      unit: mm
+    force:
+      value: 2.0
+      unit: N
+    deflection:
+      value: 3.0
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-5505-R2
+  title: Radius smaller than half the thickness
+  kind: reject
+  source: The inside of the bend would lie beyond the centre.
+  inputs:
+    loading: cantilever
+    length:
+      value: 40.0
+      unit: mm
+    width:
+      value: 8.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    force:
+      value: 2.0
+      unit: N
+    bend_radius:
+      value: 0.4
+      unit: mm
+  expect_error: invalid_value
+- id: M-5505-R3
+  title: Smallest force above the largest
+  kind: reject
+  source: The cycle has no range.
+  inputs:
+    loading: cantilever
+    length:
+      value: 40.0
+      unit: mm
+    width:
+      value: 8.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    force:
+      value: 2.0
+      unit: N
+    preload_force:
+      value: 3.0
+      unit: N
+  expect_error: invalid_value

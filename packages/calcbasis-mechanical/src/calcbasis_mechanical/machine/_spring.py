@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from typing import NamedTuple
 
 from calcbasis import CalcError, Param, Source
 
@@ -128,3 +129,50 @@ def rectangle(side: float, other: float) -> tuple[float, float]:
         peak += 0.0 if x > 300.0 else 1.0 / (j**2 * math.cosh(x))
     constant = a * c**3 / 3.0 * (1.0 - 192.0 * c / (math.pi**5 * a) * twist)
     return constant, constant / (c * (1.0 - 8.0 / math.pi**2 * peak))
+
+
+GOODMAN = Source(
+    title="Goodman line of a spring wire",
+    license_status="own_derivation",
+    note="The line runs through the endurance point of the test and through the ultimate strength on the mean axis. In service the low "
+    "load of a spring is its preload and stays; only the high load grows. The safety that counts keeps the lowest stress and stretches the "
+    "stroke.",
+)
+
+
+class Fatigue(NamedTuple):
+    swing: float
+    mean: float
+    stroke_safety: float
+    load_safety: float
+    allowable: float  # amplitude that the wire endures at this mean stress
+
+
+def goodman(calc_id: str, first: float, last: float, strength: float, test_mean: float, test_swing: float) -> Fatigue:
+    """Safety of a wire that swings between two stresses; the test point is (test_mean, test_swing)."""
+    if test_mean >= strength:
+        raise CalcError(
+            "invalid_value",
+            f"{calc_id}: the mean stress of an endurance test is not below the ultimate strength.",
+            hint="Check the mean stress of the test and the strength; both have to be shear stresses or both bending stresses.",
+        )
+    if first >= strength:
+        raise CalcError(
+            "out_of_scope",
+            f"{calc_id}: the lowest load alone brings the wire to {first:.4g} MPa, its ultimate strength is {strength:g} MPa.",
+            hint="The wire would break at once. Use a thicker wire or a lower load.",
+        )
+    swing, mean = (last - first) / 2.0, (last + first) / 2.0
+    reversed_ = test_swing / (1.0 - test_mean / strength)
+    slope = 1.0 / reversed_ + 1.0 / strength
+    return Fatigue(
+        swing,
+        mean,
+        (1.0 - first / strength) / (swing * slope),
+        1.0 / (swing / reversed_ + mean / strength),
+        reversed_ * (1.0 - mean / strength),
+    )
+
+
+def test_mean(name: str, text: str, symbol: str) -> Param:
+    return Param(name, text, unit="MPa", symbol=symbol, default=0.0, default_reason="fully reversed test", hard_min=0.0)

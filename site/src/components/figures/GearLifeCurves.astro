@@ -1,0 +1,14 @@
+---
+/** Life factors for bending and contact over the load cycles. Slots: N, Y, Z. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Two lines fall from left to right. Both bend after some million load cycles and then fall more slowly.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="64.0" y1="214.0" x2="434.0" y2="214.0" marker-end="url(#ah)" /><line x1="64.0" y1="214.0" x2="64.0" y2="18.0" marker-end="url(#ah)" /><path d="M64 171.2 H430" stroke-dasharray="6 4" /><path d="M241 171.2 V214" stroke-dasharray="2 4" /></g>
+  <path d="M64.0 91.2 L210.2 166.3 L418.0 184.5" stroke="#14232b" stroke-width="2.2" fill="none" /><path d="M64.0 122.5 L241.0 171.2 L418.0 191.2" stroke="#b93a0a" stroke-width="2.4" fill="none" />
+  <g class="note"><text x="56" y="176.2" text-anchor="end">1</text><text x="64" y="234" text-anchor="middle">10<tspan dy="-6" font-size="80%">4</tspan></text><text x="241" y="234" text-anchor="middle">10<tspan dy="-6" font-size="80%">7</tspan></text><text x="359" y="234" text-anchor="middle">10<tspan dy="-6" font-size="80%">9</tspan></text></g>
+  <g class="sym halo"><Sym s={l.N} x="432" y="234" anchor="end" /><Sym s={l.Y} x="127" y="113.53398721691782" /></g><g class="sym load halo"><Sym s={l.Z} x="93.5" y="154.60200904468326" anchor="end" /></g>
+</svg>

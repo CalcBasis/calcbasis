@@ -1,0 +1,378 @@
+calculation: mechanical/M-1202
+cases:
+- id: M-1202-V1
+  title: d = 50 mm, r/d = 0.08, D/d = 1.24
+  kind: cross_check
+  source: Direct finite element run of this shape with a finer mesh (48 elements along the arc).
+  inputs:
+    small_diameter:
+      value: 50.0
+      unit: mm
+    large_diameter:
+      value: 62.0
+      unit: mm
+    notch_radius:
+      value: 4.0
+      unit: mm
+    axial_force:
+      value: 30.0
+      unit: kN
+    bending_moment:
+      value: 400.0
+      unit: N*m
+    torque:
+      value: 600.0
+      unit: N*m
+    yield_strength:
+      value: 900.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 2.58242
+        unit: '1'
+        rel_tol: 0.004
+      bending_factor:
+        value: 2.17546
+        unit: '1'
+        rel_tol: 0.004
+      torsion_factor:
+        value: 1.59909
+        unit: '1'
+        rel_tol: 0.004
+      radius_ratio:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 15.2788745
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_peak:
+        value: 39.4564712
+        unit: MPa
+        rel_tol: 0.004
+      bending_stress:
+        value: 32.5949323
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_peak:
+        value: 70.9089715
+        unit: MPa
+        rel_tol: 0.004
+      torsion_stress:
+        value: 24.4461993
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_peak:
+        value: 39.0916728
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_peak:
+        value: 129.479757
+        unit: MPa
+        rel_tol: 0.004
+      yield_safety:
+        value: 6.95089347
+        unit: '1'
+        rel_tol: 0.004
+- id: M-1202-V2
+  title: d = 40 mm, r/d = 0.03, D/d = 1.12
+  kind: cross_check
+  source: Direct finite element run of this shape with a finer mesh (48 elements along the arc).
+  inputs:
+    small_diameter:
+      value: 40.0
+      unit: mm
+    large_diameter:
+      value: 44.8
+      unit: mm
+    notch_radius:
+      value: 1.2
+      unit: mm
+    bending_moment:
+      value: 300.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 3.35042
+        unit: '1'
+        rel_tol: 0.004
+      bending_factor:
+        value: 2.95308
+        unit: '1'
+        rel_tol: 0.004
+      torsion_factor:
+        value: 1.98337
+        unit: '1'
+        rel_tol: 0.004
+      radius_ratio:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 47.7464829
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_peak:
+        value: 140.999184
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_peak:
+        value: 140.999184
+        unit: MPa
+        rel_tol: 0.004
+- id: M-1202-V3
+  title: d = 20 mm, r/d = 0.25, D/d = 1.6
+  kind: cross_check
+  source: Direct finite element run of this shape with a finer mesh (48 elements along the arc).
+  inputs:
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 32.0
+      unit: mm
+    notch_radius:
+      value: 5.0
+      unit: mm
+    torque:
+      value: 100.0
+      unit: N*m
+    yield_strength:
+      value: 300.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 1.77529
+        unit: '1'
+        rel_tol: 0.004
+      bending_factor:
+        value: 1.50239
+        unit: '1'
+        rel_tol: 0.004
+      torsion_factor:
+        value: 1.26886
+        unit: '1'
+        rel_tol: 0.004
+      radius_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 63.6619772
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_peak:
+        value: 80.7781364
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_peak:
+        value: 139.911836
+        unit: MPa
+        rel_tol: 0.004
+      yield_safety:
+        value: 2.14420744
+        unit: '1'
+        rel_tol: 0.004
+- id: M-1202-V4
+  title: d = 100 mm, r/d = 0.015, D/d = 1.04
+  kind: cross_check
+  source: Direct finite element run of this shape with a finer mesh (48 elements along the arc).
+  inputs:
+    small_diameter:
+      value: 100.0
+      unit: mm
+    large_diameter:
+      value: 104.0
+      unit: mm
+    notch_radius:
+      value: 1.5
+      unit: mm
+    axial_force:
+      value: -50.0
+      unit: kN
+    torque:
+      value: 900.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 3.20781
+        unit: '1'
+        rel_tol: 0.004
+      bending_factor:
+        value: 3.02846
+        unit: '1'
+        rel_tol: 0.004
+      torsion_factor:
+        value: 1.99118
+        unit: '1'
+        rel_tol: 0.004
+      radius_ratio:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: -6.36619772
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_peak:
+        value: -20.4215527
+        unit: MPa
+        rel_tol: 0.004
+      torsion_stress:
+        value: 4.58366236
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_peak:
+        value: 9.12689682
+        unit: MPa
+        rel_tol: 0.004
+      equivalent_peak:
+        value: 25.8251922
+        unit: MPa
+        rel_tol: 0.004
+- id: M-1202-V5
+  title: d = 30 mm, r/d = 0.4, D/d = 1.16
+  kind: cross_check
+  source: Direct finite element run of this shape with a finer mesh (48 elements along the arc).
+  inputs:
+    small_diameter:
+      value: 30.0
+      unit: mm
+    large_diameter:
+      value: 34.8
+      unit: mm
+    notch_radius:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 1.48448
+        unit: '1'
+        rel_tol: 0.004
+      bending_factor:
+        value: 1.33378
+        unit: '1'
+        rel_tol: 0.004
+      torsion_factor:
+        value: 1.16634
+        unit: '1'
+        rel_tol: 0.004
+      radius_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1202-B1
+  title: Shallow half-round groove
+  kind: boundary
+  source: Limit of a half-round notch in a half plane, 3.065 in tension and 2 in torsion, times the ratio of the
+    net to the full section or section modulus.
+  inputs:
+    small_diameter:
+      value: 100.0
+      unit: mm
+    large_diameter:
+      value: 102.0
+      unit: mm
+    notch_radius:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tension_factor:
+        value: 2.94598231
+        unit: '1'
+        rel_tol: 0.015
+      torsion_factor:
+        value: 1.88464467
+        unit: '1'
+        rel_tol: 0.02
+- id: M-1202-W1
+  title: Notch yields
+  kind: boundary
+  source: The equivalent peak is above the yield strength.
+  inputs:
+    small_diameter:
+      value: 20.0
+      unit: mm
+    large_diameter:
+      value: 30.0
+      unit: mm
+    notch_radius:
+      value: 1.0
+      unit: mm
+    torque:
+      value: 400.0
+      unit: N*m
+    yield_strength:
+      value: 300.0
+      unit: MPa
+  expect:
+    warnings:
+    - yields_at_notch
+    results:
+      torsion_stress:
+        value: 254.647909
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1202-R1
+  title: Sharp corner
+  kind: reject
+  source: r/d is below the range of the results.
+  inputs:
+    small_diameter:
+      value: 50.0
+      unit: mm
+    large_diameter:
+      value: 60.0
+      unit: mm
+    notch_radius:
+      value: 0.2
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1202-R2
+  title: Diameters exchanged
+  kind: reject
+  source: The large diameter has to be the larger one.
+  inputs:
+    small_diameter:
+      value: 60.0
+      unit: mm
+    large_diameter:
+      value: 50.0
+      unit: mm
+    notch_radius:
+      value: 2.0
+      unit: mm
+  expect_error: invalid_value

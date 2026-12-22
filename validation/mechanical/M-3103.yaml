@@ -1,0 +1,238 @@
+calculation: mechanical/M-3103
+cases:
+- id: M-3103-V1
+  title: Bearing 40 × 90 mm at 1500 rpm, VG 46 at 65 °C
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    bore:
+      value: 40.0
+      unit: mm
+    outside_diameter:
+      value: 90.0
+      unit: mm
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+    temperature:
+      value: 65.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      reference_viscosity:
+        value: 14.4115338
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_at_work:
+        value: 17.4081247
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 1.20793004
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 70.9712544
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_diameter_result:
+        value: 65.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3103-V2
+  title: Slow large bearing
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 120.0
+      unit: rpm
+    mean_diameter:
+      value: 300.0
+      unit: mm
+    viscosity:
+      value: 100.0
+      unit: mm**2/s
+    wanted_ratio: 2.0
+  expect:
+    no_warnings: true
+    results:
+      reference_viscosity:
+        value: 48.8575238
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 2.04676767
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_viscosity:
+        value: 97.7150476
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: M-3103-V3
+  title: Only the needed viscosity
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    mean_diameter:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      reference_viscosity:
+        value: 8.21583836
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      needed_viscosity:
+        value: 8.21583836
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: M-3103-B1
+  title: 1000 rpm and 100 mm
+  kind: boundary
+  source: 4500/√(1000·100) = 14.230.
+  inputs:
+    speed:
+      value: 1000.0
+      unit: rpm
+    mean_diameter:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      reference_viscosity:
+        value: 14.2302495
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: M-3103-W1
+  title: Oil with 5 mm²/s
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    viscosity:
+      value: 5.0
+      unit: mm**2/s
+  expect:
+    warnings:
+    - thin_film
+    results:
+      viscosity_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3103-W2
+  title: Oil with 12 mm²/s
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    viscosity:
+      value: 12.0
+      unit: mm**2/s
+  expect:
+    warnings:
+    - mixed_film
+    results:
+      viscosity_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3103-W3
+  title: Oil with 100 mm²/s
+  kind: hand_calculation
+  source: Written out with logarithms; oil line as in mechanical/F-1103 with natural logarithms.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    viscosity:
+      value: 100.0
+      unit: mm**2/s
+  expect:
+    warnings:
+    - thick_oil
+    results:
+      viscosity_ratio:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3103-R1
+  title: No size
+  kind: reject
+  source: Mean diameter, or bore and outside diameter.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+  expect_error: missing_input
+- id: M-3103-R2
+  title: Two viscosities
+  kind: reject
+  source: The working viscosity follows from the data sheet values.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    viscosity:
+      value: 20.0
+      unit: mm**2/s
+    viscosity_40:
+      value: 46.0
+      unit: mm**2/s
+    viscosity_100:
+      value: 6.8
+      unit: mm**2/s
+    temperature:
+      value: 60.0
+      unit: degC
+  expect_error: conflicting_inputs
+- id: M-3103-R3
+  title: Oil that gets thicker with heat
+  kind: reject
+  source: The two values are swapped.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    viscosity_40:
+      value: 6.8
+      unit: mm**2/s
+    viscosity_100:
+      value: 46.0
+      unit: mm**2/s
+    temperature:
+      value: 60.0
+      unit: degC
+  expect_error: conflicting_inputs
