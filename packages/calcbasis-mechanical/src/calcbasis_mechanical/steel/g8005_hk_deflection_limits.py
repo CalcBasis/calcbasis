@@ -77,7 +77,7 @@ register(
             "deflection limits Hong Kong steel code",
             "crane girder deflection span/600",
             "cladding deflection limit",
-            "层间位移角 限值 风荷载",
+            "楼层侧移 限值 风荷载",
             "香港 钢结构 挠度限值",
             "顶点位移 限值",
         ),
