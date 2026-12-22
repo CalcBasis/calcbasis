@@ -1,0 +1,128 @@
+calculation: mechanical/F-2307
+cases:
+- id: F-2307-P1
+  title: Relief valve 70 bar above the pressure override
+  kind: published
+  source: 'Danfoss applications manual: the high pressure relief valve is set 70 bar above the pressure override. For 350
+    bar that is 420 bar.'
+  inputs:
+    limiter_pressure: 350 bar
+  expect:
+    no_warnings: true
+    results:
+      relief_setting:
+        value: 420.0
+        unit: bar
+        rel_tol: 1.0e-06
+      distance_used:
+        value: 70.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2307-P2
+  title: Remote limiter
+  kind: published
+  source: 'Danfoss applications manual: internal limiters and relief valves 35 bar above the remote limiter. For 300 bar
+    that is 335 bar.'
+  inputs:
+    limiter_pressure: 300 bar
+    limiter: remote
+  expect:
+    no_warnings: true
+    results:
+      relief_setting:
+        value: 335.0
+        unit: bar
+        rel_tol: 1.0e-06
+      internal_limiter_setting:
+        value: 335.0
+        unit: bar
+        rel_tol: 1.0e-06
+      distance_used:
+        value: 35.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-2307-V1
+  title: 75 cm³ motor on a 150 L/min pump
+  kind: hand_calculation
+  source: 400 bar x 150 L/min / 600 = 100 kW over the relief valve against 330·10/600 = 5.5 kW with the pump cut back. Torque
+    330e5 Pa x 75e-6 m³ / 2π x 0.95 = 374.21306 N·m.
+  inputs:
+    limiter_pressure: 350 bar
+    charge_pressure: 20 bar
+    working_pressure: 200 bar
+    rated_pressure: 450 bar
+    pump_flow: 150 L/min
+    limiter_flow: 10 L/min
+    motor_displacement: 75 cm**3/rev
+    motor_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      relief_heat:
+        value: 100.0
+        unit: kW
+        rel_tol: 1.0e-06
+      limiter_heat:
+        value: 5.5
+        unit: kW
+        rel_tol: 1.0e-06
+      working_difference:
+        value: 330.0
+        unit: bar
+        rel_tol: 1.0e-06
+      reserve_to_limiter:
+        value: 150.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rated_pressure:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 374.21306
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2307-V2
+  title: Settings too high for the machine
+  kind: hand_calculation
+  source: 400 + 70 = 470 bar against 450 bar.
+  inputs:
+    limiter_pressure: 400 bar
+    rated_pressure: 450 bar
+  expect:
+    warnings:
+    - above_rated_pressure
+    results:
+      relief_setting:
+        value: 470.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rated_pressure:
+        value: 1.04444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2307-B1
+  title: Relief valve right at the rated pressure
+  kind: boundary
+  source: 380 + 70 = 450 bar is still allowed.
+  inputs:
+    limiter_pressure: 380 bar
+    rated_pressure: 450 bar
+  expect:
+    results:
+      relief_setting:
+        value: 450.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rated_pressure:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2307-R1
+  title: Limiter below the charge pressure
+  kind: reject
+  source: The loop could never work.
+  inputs:
+    limiter_pressure: 20 bar
+    charge_pressure: 25 bar
+  expect_error: out_of_scope

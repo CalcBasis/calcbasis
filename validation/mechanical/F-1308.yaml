@@ -1,0 +1,78 @@
+calculation: mechanical/F-1308
+cases:
+- id: F-1308-V1
+  title: 60 g element, 100 L/min with 0.02 mg/L
+  kind: hand_calculation
+  source: 6000 L/h carry 120 mg/h to the element; 60 g last 500 h or 31.25 days of 16 h. 1000 h need 120 g.
+  inputs:
+    dirt_capacity: 60 g
+    flow: 100 L/min
+    dirt_level: 0.02 mg/L
+    hours_per_day: 16
+    wanted_life: 1000 h
+  expect:
+    warnings:
+    - element_too_small
+    results:
+      element_life:
+        value: 500.0
+        unit: h
+        rel_tol: 1.0e-06
+      life_in_days:
+        value: 31.25
+        unit: day
+        rel_tol: 1.0e-06
+      dirt_per_hour:
+        value: 0.12
+        unit: g/h
+        rel_tol: 1.0e-06
+      capacity_needed:
+        value: 120.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: F-1308-V2
+  title: Element changed at 80 % of its capacity
+  kind: hand_calculation
+  source: '0.8 x 45 = 36 g; 98 % of 0.05 g/h are held: 36/0.049 h.'
+  inputs:
+    dirt_capacity: 45 g
+    dirt_rate: 0.05 g/h
+    held_share: 0.98
+    used_capacity_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      element_life:
+        value: 734.693878
+        unit: h
+        rel_tol: 1.0e-06
+      usable_capacity:
+        value: 36.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: F-1308-B1
+  title: Element that lasts just as long as wanted
+  kind: boundary
+  source: 60 g and 0.12 g/h give exactly 500 h.
+  inputs:
+    dirt_capacity: 60 g
+    dirt_rate: 0.12 g/h
+    wanted_life: 500 h
+  expect:
+    results:
+      element_life:
+        value: 500.0
+        unit: h
+        rel_tol: 1.0e-06
+      capacity_needed:
+        value: 60.0
+        unit: g
+        rel_tol: 1.0e-06
+- id: F-1308-R1
+  title: Flow without a dirt level
+  kind: reject
+  source: The flow alone says nothing about the dirt.
+  inputs:
+    dirt_capacity: 60 g
+    flow: 100 L/min
+  expect_error: missing_input

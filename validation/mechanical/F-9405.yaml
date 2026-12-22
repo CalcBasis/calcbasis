@@ -1,0 +1,104 @@
+calculation: mechanical/F-9405
+cases:
+- id: F-9405-V1
+  title: Filter and lubricator at 8 bar
+  kind: hand_calculation
+  source: 'Air at 1 bar outside. Filter: 0.2·0.5²·7/9 = 0.0388889 bar. Lubricator: 0.1·(2/3)²·7/(9 - 0.0388889) = 0.0347179
+    bar.'
+  inputs:
+    flow: 1000 L/min
+    inlet_pressure: 8 bar
+    units:
+    - &id001
+      rated_flow: 2000 L/min
+      rated_pressure: 6 bar
+      rated_drop: 0.2 bar
+    - rated_flow: 1500 L/min
+      rated_pressure: 6 bar
+      rated_drop: 0.1 bar
+    atmospheric_pressure: 1 bar
+    allowed_drop: 0.1 bar
+  expect:
+    no_warnings: true
+    results:
+      total_drop:
+        value: 0.0736068058
+        unit: bar
+        rel_tol: 1.0e-06
+      outlet_pressure:
+        value: 7.92639319
+        unit: bar
+        rel_tol: 1.0e-06
+      worst_unit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_drop:
+        value: 0.0388888889
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 1165.57712
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9405-V2
+  title: Lower pressure, larger drop
+  kind: hand_calculation
+  source: 'The same filter at 3 bar and 2000 L/min: 0.2·7/4 = 0.35 bar.'
+  inputs:
+    flow: 2000 L/min
+    inlet_pressure: 3 bar
+    units:
+    - *id001
+    atmospheric_pressure: 1 bar
+    allowed_drop: 0.2 bar
+  expect:
+    warnings:
+    - units_too_small
+    results:
+      total_drop:
+        value: 0.35
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_drop:
+        value: 1.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 1511.85789
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9405-B1
+  title: At the point of the curve
+  kind: boundary
+  source: 'Same flow and pressure as the curve: the drop of the curve.'
+  inputs:
+    flow: 2000 L/min
+    inlet_pressure: 6 bar
+    units:
+    - *id001
+    allowed_drop: 0.2 bar
+  expect:
+    results:
+      total_drop:
+        value: 0.2
+        unit: bar
+        rel_tol: 1.0e-06
+      outlet_pressure:
+        value: 5.8
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_drop:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9405-R1
+  title: Filter far too small
+  kind: reject
+  source: Five times the flow gives 5 bar of drop.
+  inputs:
+    flow: 10000 L/min
+    inlet_pressure: 6 bar
+    units:
+    - *id001
+  expect_error: out_of_scope

@@ -1,0 +1,140 @@
+calculation: mechanical/F-1414
+cases:
+- id: F-1414-V1
+  title: Throttle from 100 bar to the tank
+  kind: hand_calculation
+  source: 'σ = 1.01325/100. Each stage may divide the pressure by 1.65/0.65 = 2.53846: 101.01325/1.01325 = 99.692 needs
+    4.94, so 5 stages, each by 99.692^(1/5) = 2.510339.'
+  inputs:
+    inlet_pressure: 100 bar
+    outlet_pressure: 0 bar
+  expect:
+    warnings:
+    - cavitation_likely
+    results:
+      cavitation_index:
+        value: 0.0101325
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 0.0155884615
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_outlet_pressure:
+        value: 38.7798485
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_drop:
+        value: 1.55884615
+        unit: bar
+        rel_tol: 1.0e-06
+      stages:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_stage_outlet_pressure:
+        value: 39.2256405
+        unit: bar
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 151.619609
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-1414-V2
+  title: Water with its vapour pressure
+  kind: hand_calculation
+  source: 'p_v = 0.0234 bar, 10 to 5 bar: σ = (6.01325 - 0.0234)/5 = 1.19797.'
+  inputs:
+    inlet_pressure: 10 bar
+    outlet_pressure: 5 bar
+    vapour_pressure: 0.0234 bar
+    density: 998 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cavitation_index:
+        value: 1.19797
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_drop:
+        value: 9.21515385
+        unit: bar
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 31.6544469
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-1414-V3
+  title: The least outlet pressure is just enough
+  kind: hand_calculation
+  source: Put back as outlet pressure, 0.5·(50+1)/1.5 - 1 = 16 bar gives an index of 17/34 = 0.5.
+  inputs:
+    inlet_pressure: 50 bar
+    outlet_pressure: 16 bar
+    critical_index: 0.5
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      cavitation_index:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_outlet_pressure:
+        value: 16.0
+        unit: bar
+        rel_tol: 1.0e-06
+      stages:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1414-B1
+  title: Exactly two stages
+  kind: boundary
+  source: 'With σ_c = 1 a stage halves the pressure: 8 to 2 bar absolute needs two, with 4 bar between.'
+  inputs:
+    inlet_pressure: 7 bar
+    outlet_pressure: 1 bar
+    critical_index: 1
+    atmospheric_pressure: 1 bar
+  expect:
+    warnings:
+    - cavitation_likely
+    results:
+      stages:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_stage_outlet_pressure:
+        value: 3.0
+        unit: bar
+        rel_tol: 1.0e-06
+      cavitation_index:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1414-R1
+  title: Pressures swapped
+  kind: reject
+  source: The outlet pressure is higher than the inlet pressure.
+  inputs:
+    inlet_pressure: 5 bar
+    outlet_pressure: 50 bar
+  expect_error: out_of_scope
+- id: F-1414-R2
+  title: Outlet below the vapour pressure
+  kind: reject
+  source: -1 bar gauge is 0.01325 bar absolute, below 0.0234 bar.
+  inputs:
+    inlet_pressure: 5 bar
+    outlet_pressure: -1 bar
+    vapour_pressure: 0.0234 bar
+  expect_error: out_of_scope
