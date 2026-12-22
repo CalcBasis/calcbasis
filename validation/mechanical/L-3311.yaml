@@ -1,0 +1,243 @@
+calculation: mechanical/L-3311
+cases:
+- id: L-3311-V1
+  title: Centrally supported signboard
+  kind: hand_calculation
+  source: >-
+    b/d = 0.1: slope = -0.063 - 0.038 + 1.6 = 1.499; v = √(2 x 20000/(1.25 x 4 x 1.499)) = 73.0541 m/s; 2 x 30/v
+    = 0.821309.
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 20
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+  expect:
+    warnings:
+    - prone_to_flutter
+    results:
+      moment_slope_used:
+        value: 1.499
+        unit: '1'
+        rel_tol: 1.0e-06
+      divergence_velocity:
+        value: 73.0540297
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.821309929
+        unit: '1'
+        rel_tol: 1.0e-06
+      criteria_met:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3311-V2
+  title: Soft signboard
+  kind: hand_calculation
+  source: 'k = 5: v halves to 36.527 m/s; utilization 1.642618.'
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 5
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+  expect:
+    warnings:
+    - prone_to_flutter
+    - divergence
+    results:
+      divergence_velocity:
+        value: 36.5270149
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.64261986
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3311-V3
+  title: Torsion well above bending frequency
+  kind: hand_calculation
+  source: 'n_θ = 5 Hz is not below 2 x 2 Hz: two criteria only, not prone.'
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 20
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 5
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      criteria_met:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      divergence_velocity:
+        value: 73.0540297
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3311-V4
+  title: Cantilevered canopy with a given slope
+  kind: hand_calculation
+  source: 'Torsional centre at the downwind edge, slope 3.2: v = √(100000/(1.25 x 2.25 x 3.2)) = 105.409 m/s.'
+  inputs:
+    thickness:
+      value: 0.15
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    torsional_stiffness:
+      value: 50
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+    torsion_centre_ratio: 1.0
+    moment_slope: 3.2
+  expect:
+    results:
+      divergence_velocity:
+        value: 105.409255
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.569209979
+        unit: '1'
+        rel_tol: 1.0e-06
+      criteria_met:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3311-B1
+  title: End of Figure E.6
+  kind: boundary
+  source: 'b/d = 0.25: slope = -0.39375 - 0.095 + 1.6 = 1.11125; b/d is not below 0.25, so two criteria.'
+  inputs:
+    thickness:
+      value: 0.5
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 20
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      moment_slope_used:
+        value: 1.11125
+        unit: '1'
+        rel_tol: 1.0e-06
+      criteria_met:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3311-R1
+  title: Thick section
+  kind: reject
+  source: b/d = 0.5 is outside Figure E.6.
+  inputs:
+    thickness:
+      value: 1
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 20
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+  expect_error: out_of_scope
+- id: L-3311-R2
+  title: Off-centre axis without a slope
+  kind: reject
+  source: Figure E.6 is for the geometric centre.
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    depth:
+      value: 2
+      unit: m
+    torsional_stiffness:
+      value: 20
+      unit: kN*m/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+    torsional_frequency:
+      value: 3
+      unit: Hz
+    bending_frequency:
+      value: 2
+      unit: Hz
+    torsion_centre_ratio: 1.0
+  expect_error: missing_input

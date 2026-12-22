@@ -1,0 +1,141 @@
+calculation: mechanical/L-9205
+cases:
+- id: L-9205-V1
+  title: Rectangular pier
+  kind: hand_calculation
+  source: p = 1.44 x 1000 x 4 = 5.76 kN/m2; F = 0.5 x 5.76 x 3 x 2 = 17.28 kN at 2 m; M = 34.56 kNm.
+  inputs:
+    shape: rectangular
+    water_speed:
+      value: 2
+      unit: m/s
+    water_depth:
+      value: 3
+      unit: m
+    width:
+      value: 2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      current_force:
+        value: 17.28
+        unit: kN
+        rel_tol: 1.0e-06
+      surface_pressure:
+        value: 5.76
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      force_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      current_moment:
+        value: 34.56
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9205-V2
+  title: Round pile with debris
+  kind: hand_calculation
+  source: 0.5 x 0.7 x 1000 x 6 x 1 x 9 = 18.9 kN; debris 666 x 4 x 9 = 23.976 kN.
+  inputs:
+    shape: circular
+    water_speed:
+      value: 3
+      unit: m/s
+    water_depth:
+      value: 6
+      unit: m
+    width:
+      value: 1
+      unit: m
+    debris_area:
+      value: 4
+      unit: m^2
+  expect:
+    results:
+      current_force:
+        value: 18.9
+        unit: kN
+        rel_tol: 1.0e-06
+      debris_force:
+        value: 23.976
+        unit: kN
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9205-V3
+  title: Sea water
+  kind: hand_calculation
+  source: 0.5 x 0.7 x 1025 x 9 x 2 x 1 = 6.4575 kN.
+  inputs:
+    shape: circular
+    water_speed:
+      value: 1
+      unit: m/s
+    water_depth:
+      value: 9
+      unit: m
+    width:
+      value: 2
+      unit: m
+    water_density:
+      value: 1025
+      unit: kg/m^3
+  expect:
+    results:
+      current_force:
+        value: 6.4575
+        unit: kN
+        rel_tol: 1.0e-06
+      force_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9205-B1
+  title: Still water
+  kind: boundary
+  source: 'v = 0: no current force.'
+  inputs:
+    shape: rectangular
+    water_speed:
+      value: 0
+      unit: m/s
+    water_depth:
+      value: 3
+      unit: m
+    width:
+      value: 2
+      unit: m
+  expect:
+    results:
+      current_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      current_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: L-9205-R1
+  title: Negative depth
+  kind: reject
+  source: The depth must be positive.
+  inputs:
+    shape: rectangular
+    water_speed:
+      value: 2
+      unit: m/s
+    water_depth:
+      value: -1
+      unit: m
+    width:
+      value: 2
+      unit: m
+  expect_error: out_of_scope

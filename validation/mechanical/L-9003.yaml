@@ -1,0 +1,125 @@
+calculation: mechanical/L-9003
+cases:
+- id: L-9003-V1
+  title: Two-storey frame
+  kind: hand_calculation
+  source: >-
+    sum m d2 = 100 x 100 + 100 x 400 = 50000 t mm2; sum F d = 1000 x 10 + 1000 x 20 = 30000 kN mm; T = 2 pi sqrt(50000/30000/1000)
+    = 0.256510 s.
+  inputs:
+    method: rayleigh
+    levels:
+    - mass:
+        value: 100
+        unit: t
+      force:
+        value: 1000
+        unit: kN
+      displacement:
+        value: 10
+        unit: mm
+    - mass:
+        value: 100
+        unit: t
+      force:
+        value: 1000
+        unit: kN
+      displacement:
+        value: 20
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      period:
+        value: 0.256509966
+        unit: s
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 3.89848401
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-9003-V2
+  title: One mass gives the exact period
+  kind: hand_calculation
+  source: 'k = 100/10 kN/mm = 1e7 N/m, m = 100 t: omega = 10 rad/s; T = 0.628319 s.'
+  inputs:
+    method: rayleigh
+    levels:
+    - mass:
+        value: 100
+        unit: t
+      force:
+        value: 100
+        unit: kN
+      displacement:
+        value: 10
+        unit: mm
+  expect:
+    results:
+      period:
+        value: 0.628318531
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-9003-V3
+  title: Dunkerley with two parts
+  kind: hand_calculation
+  source: '1/f2 = 1/9 + 1/16 = 25/144: f = 2.4 Hz.'
+  inputs:
+    method: dunkerley
+    parts:
+    - frequency:
+        value: 3
+        unit: Hz
+    - frequency:
+        value: 4
+        unit: Hz
+  expect:
+    results:
+      natural_frequency:
+        value: 2.4
+        unit: Hz
+        rel_tol: 1.0e-06
+      period:
+        value: 0.416666667
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-9003-B1
+  title: Dunkerley with one part
+  kind: boundary
+  source: A single part gives its own frequency.
+  inputs:
+    method: dunkerley
+    parts:
+    - frequency:
+        value: 5
+        unit: Hz
+  expect:
+    results:
+      natural_frequency:
+        value: 5.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-9003-R1
+  title: Levels missing
+  kind: reject
+  source: The method needs the levels.
+  inputs:
+    method: rayleigh
+  expect_error: missing_input
+- id: L-9003-R2
+  title: No displacement
+  kind: reject
+  source: The forces must do work.
+  inputs:
+    method: rayleigh
+    levels:
+    - mass:
+        value: 100
+        unit: t
+      force:
+        value: 100
+        unit: kN
+      displacement:
+        value: 0
+        unit: mm
+  expect_error: invalid_value

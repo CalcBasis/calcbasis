@@ -1,0 +1,150 @@
+calculation: mechanical/L-9001
+cases:
+- id: L-9001-V1
+  title: Mass on a spring with damping
+  kind: hand_calculation
+  source: >-
+    omega = sqrt(400000/1000) = 20 rad/s; f = 3.183099 Hz; T = 0.314159 s; c_cr = 2 x 1000 x 20 = 40000; 0.6 x 40000
+    = 24000: zeta = 0.6, f_d = 0.8 f, decrement 2 pi x 0.6/0.8 = 4.712389.
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    stiffness:
+      value: 400000
+      unit: N/m
+    damping_coefficient:
+      value: 24000
+      unit: N*s/m
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 3.18309886
+        unit: Hz
+        rel_tol: 1.0e-06
+      period:
+        value: 0.314159265
+        unit: s
+        rel_tol: 1.0e-06
+      angular_frequency:
+        value: 20.0
+        unit: rad/s
+        rel_tol: 1.0e-06
+      critical_damping:
+        value: 40000.0
+        unit: N*s/m
+        rel_tol: 1.0e-06
+      damping_ratio_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      damped_frequency:
+        value: 2.54647909
+        unit: Hz
+        rel_tol: 1.0e-06
+      logarithmic_decrement:
+        value: 4.71238898
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9001-V2
+  title: From the static deflection
+  kind: hand_calculation
+  source: 'delta = 9.80665 mm: omega = sqrt(1000) = 31.62278 rad/s; f = 5.032921 Hz.'
+  inputs:
+    static_deflection:
+      value: 9.80665
+      unit: mm
+  expect:
+    results:
+      natural_frequency:
+        value: 5.03292121
+        unit: Hz
+        rel_tol: 1.0e-06
+      angular_frequency:
+        value: 31.6227766
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: L-9001-V3
+  title: Small damping ratio
+  kind: hand_calculation
+  source: 'zeta = 0.02: decrement = 2 pi x 0.02/sqrt(0.9996) = 0.125689.'
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    stiffness:
+      value: 400000
+      unit: N/m
+    damping_ratio: 0.02
+  expect:
+    results:
+      logarithmic_decrement:
+        value: 0.125688846
+        unit: '1'
+        rel_tol: 1.0e-06
+      damped_frequency:
+        value: 3.18246218
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-9001-B1
+  title: No damping
+  kind: boundary
+  source: 'zeta = 0: damped and natural frequency are equal.'
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    stiffness:
+      value: 400000
+      unit: N/m
+    damping_ratio: 0
+  expect:
+    results:
+      damped_frequency:
+        value: 3.18309886
+        unit: Hz
+        rel_tol: 1.0e-06
+      logarithmic_decrement:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-9001-R1
+  title: Stiffness and deflection together
+  kind: reject
+  source: Give one of them.
+  inputs:
+    mass:
+      value: 1
+      unit: kg
+    stiffness:
+      value: 1
+      unit: N/m
+    static_deflection:
+      value: 1
+      unit: mm
+  expect_error: conflicting_inputs
+- id: L-9001-R2
+  title: Overdamped
+  kind: reject
+  source: c = 50000 is above c_cr = 40000.
+  inputs:
+    mass:
+      value: 1000
+      unit: kg
+    stiffness:
+      value: 400000
+      unit: N/m
+    damping_coefficient:
+      value: 50000
+      unit: N*s/m
+  expect_error: out_of_scope
+- id: L-9001-R3
+  title: No mass
+  kind: reject
+  source: The stiffness needs the mass.
+  inputs:
+    stiffness:
+      value: 400000
+      unit: N/m
+  expect_error: missing_input

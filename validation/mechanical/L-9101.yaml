@@ -1,0 +1,197 @@
+calculation: mechanical/L-9101
+cases:
+- id: L-9101-V1
+  title: Column next to an urban road
+  kind: hand_calculation
+  source: 'Table 4.1: 500 and 250 kN; 0.5 m to 1.5 m high; area 0.5 m by the member width 0.4 m.'
+  inputs:
+    standard: en
+    traffic: urban_road
+    member_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_along:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_across:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      highest_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      area_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      area_width:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9101-V2
+  title: Column in a car park
+  kind: hand_calculation
+  source: 'Cars: 50 and 25 kN at 0.5 m; area 0.25 m by 1.5 m.'
+  inputs:
+    standard: en
+    traffic: courtyard_or_garage_cars
+  expect:
+    results:
+      force_along:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_across:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      highest_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      area_height:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+      area_width:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9101-V3
+  title: Beam above a main road
+  kind: hand_calculation
+  source: 'h = 5.4 m: r_F = (6 - 5.4)/(6 - 5) = 0.6; 0.6 x 500 = 300 kN.'
+  inputs:
+    standard: en
+    traffic: main_road
+    member: superstructure
+    clearance:
+      value: 5.4
+      unit: m
+  expect:
+    results:
+      force_along:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clearance_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9101-V4
+  title: GB 50009 with default data
+  kind: hand_calculation
+  source: 15 x 22.2/1 = 333 kN; across 166.5 kN; 1.5 m high.
+  inputs:
+    standard: gb
+  expect:
+    no_warnings: true
+    results:
+      force_along:
+        value: 333.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_across:
+        value: 166.5
+        unit: kN
+        rel_tol: 1.0e-06
+      highest_height:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9101-V5
+  title: GB 50009, small car in a garage
+  kind: hand_calculation
+  source: 2 x 5/1 = 10 kN at 0.5 m.
+  inputs:
+    standard: gb
+    vehicle_mass:
+      value: 2
+      unit: t
+    speed:
+      value: 5
+      unit: m/s
+    vehicle: small
+  expect:
+    results:
+      force_along:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_across:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9101-B1
+  title: Clearance of 6 m
+  kind: boundary
+  source: 'h = h_1: r_F = 0, no impact.'
+  inputs:
+    standard: en
+    traffic: rural_road
+    member: superstructure
+    clearance:
+      value: 6
+      unit: m
+  expect:
+    warnings:
+    - no_impact
+    results:
+      force_along:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      clearance_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-9101-B2
+  title: Low clearance
+  kind: boundary
+  source: 'h below h_0: the full 375 kN.'
+  inputs:
+    standard: en
+    traffic: rural_road
+    member: superstructure
+    clearance:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_along:
+        value: 375.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clearance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9101-R1
+  title: Traffic missing
+  kind: reject
+  source: The Eurocode force depends on the road.
+  inputs:
+    standard: en
+  expect_error: missing_input
+- id: L-9101-R2
+  title: GB 50009 on a superstructure
+  kind: reject
+  source: The clause covers no superstructure.
+  inputs:
+    standard: gb
+    member: superstructure
+  expect_error: out_of_scope

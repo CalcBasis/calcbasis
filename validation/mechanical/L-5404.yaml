@@ -1,0 +1,202 @@
+calculation: mechanical/L-5404
+cases:
+- id: L-5404-V1
+  title: Dark roof in summer
+  kind: hand_calculation
+  source: T_out = 36 + 42 = 78; T_in = 20; mean 49; 49 - 10 = 39 K.
+  inputs:
+    season: summer
+    air_temperature:
+      value: 36
+      unit: degC
+    surface: dark
+    orientation: south_west_or_horizontal
+  expect:
+    no_warnings: true
+    results:
+      mean_temperature:
+        value: 49.0
+        unit: degC
+        rel_tol: 1.0e-06
+      uniform_component:
+        value: 39.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      outer_environment:
+        value: 78.0
+        unit: degC
+        rel_tol: 1.0e-06
+      inner_environment:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5404-V2
+  title: Insulated concrete wall in winter
+  kind: hand_calculation
+  source: >-
+    R_tot = 0.13 + 0.2/1.6 + 0.1/0.04 + 0.04 = 2.795; T_in - T_out = 45; concrete faces 25 - 45 x 0.13/2.795 = 22.906977
+    and 25 - 45 x 0.255/2.795 = 20.894454; mean 21.900716 degC.
+  inputs:
+    season: winter
+    air_temperature:
+      value: -20
+      unit: degC
+    layers: &id001
+    - thickness:
+        value: 200
+        unit: mm
+      conductivity:
+        value: 1.6
+        unit: W/(m*K)
+    - thickness:
+        value: 100
+        unit: mm
+      conductivity:
+        value: 0.04
+        unit: W/(m*K)
+  expect:
+    results:
+      mean_temperature:
+        value: 21.9007156
+        unit: degC
+        rel_tol: 1.0e-06
+      layer_inner_face:
+        value: 22.9069767
+        unit: degC
+        rel_tol: 1.0e-06
+      layer_outer_face:
+        value: 20.8944544
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: -2.01252236
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      total_resistance:
+        value: 2.795
+        unit: m^2*K/W
+        rel_tol: 1.0e-06
+      uniform_component:
+        value: 11.9007156
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      inner_environment:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5404-V3
+  title: Insulation layer of the same wall
+  kind: hand_calculation
+  source: Outer face 25 - 45 x 2.755/2.795 = -19.355993 degC.
+  inputs:
+    season: winter
+    air_temperature:
+      value: -20
+      unit: degC
+    layers: *id001
+    layer_number: 2
+  expect:
+    results:
+      layer_inner_face:
+        value: 20.8944544
+        unit: degC
+        rel_tol: 1.0e-06
+      layer_outer_face:
+        value: -19.3559928
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5404-V4
+  title: Light wall facing north-east
+  kind: hand_calculation
+  source: 30 + 2 = 32; (24 + 32)/2 = 28; 28 - 15 = 13 K.
+  inputs:
+    season: summer
+    air_temperature:
+      value: 30
+      unit: degC
+    surface: light_coloured
+    orientation: north_east
+    inner_temperature:
+      value: 24
+      unit: degC
+    initial_temperature:
+      value: 15
+      unit: degC
+  expect:
+    results:
+      mean_temperature:
+        value: 28.0
+        unit: degC
+        rel_tol: 1.0e-06
+      uniform_component:
+        value: 13.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      outer_environment:
+        value: 32.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5404-V5
+  title: Basement wall in winter
+  kind: hand_calculation
+  source: 'Below 1 m: T_out = -3; (25 - 3)/2 = 11 degC.'
+  inputs:
+    season: winter
+    location: underground_more_than_1_m
+  expect:
+    results:
+      mean_temperature:
+        value: 11.0
+        unit: degC
+        rel_tol: 1.0e-06
+      outer_environment:
+        value: -3.0
+        unit: degC
+        rel_tol: 1.0e-06
+      uniform_component:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: L-5404-B1
+  title: Bright surface without solar effect
+  kind: boundary
+  source: 'North-east and bright: 0 K is added; 20 and 20 give 20 degC.'
+  inputs:
+    season: summer
+    air_temperature:
+      value: 20
+      unit: degC
+    surface: bright_light
+    orientation: north_east
+  expect:
+    results:
+      mean_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      outer_environment:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5404-R1
+  title: Surface missing in summer
+  kind: reject
+  source: The solar effect needs colour and orientation.
+  inputs:
+    season: summer
+    air_temperature:
+      value: 30
+      unit: degC
+  expect_error: missing_input
+- id: L-5404-R2
+  title: Layer number too large
+  kind: reject
+  source: The wall has two layers.
+  inputs:
+    season: winter
+    air_temperature:
+      value: -20
+      unit: degC
+    layers: *id001
+    layer_number: 3
+  expect_error: invalid_value
