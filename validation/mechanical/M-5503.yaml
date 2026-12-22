@@ -1,0 +1,266 @@
+calculation: mechanical/M-5503
+cases:
+- id: M-5503-V1
+  title: Buffer spring
+  kind: hand_calculation
+  source: Normal and friction force on one cone face resolved into axial and radial parts.
+  inputs:
+    force:
+      value: 300
+      unit: kN
+    outer_ring_area:
+      value: 400
+      unit: mm**2
+    inner_ring_area:
+      value: 320
+      unit: mm**2
+    outer_mean_diameter:
+      value: 190
+      unit: mm
+    inner_mean_diameter:
+      value: 166
+      unit: mm
+    cone_angle:
+      value: 14
+      unit: deg
+    friction_coefficient: 0.12
+    face_count: 16
+    allowable_tension:
+      value: 1000
+      unit: MPa
+    allowable_compression:
+      value: 1300
+      unit: MPa
+    available_travel:
+      value: 80
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_stress:
+        value: 627.056957
+        unit: MPa
+        rel_tol: 1.0e-06
+      inner_stress:
+        value: 783.821196
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 38.8236025
+        unit: mm
+        rel_tol: 1.0e-06
+      return_force:
+        value: 98.9478138
+        unit: kN
+        rel_tol: 1.0e-06
+      frictionless_force:
+        value: 196.466231
+        unit: kN
+        rel_tol: 1.0e-06
+      absorbed_share:
+        value: 67.0173954
+        unit: percent
+        rel_tol: 1.0e-06
+      energy:
+        value: 5823.54037
+        unit: J
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 7.72725818
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.627056957
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 478.425439
+        unit: kN
+        rel_tol: 1.0e-06
+      force_at_travel:
+        value: 618.180654
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-5503-B1
+  title: No friction
+  kind: boundary
+  source: Everything comes back.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    outer_ring_area:
+      value: 100
+      unit: mm**2
+    inner_ring_area:
+      value: 100
+      unit: mm**2
+    outer_mean_diameter:
+      value: 100
+      unit: mm
+    inner_mean_diameter:
+      value: 80
+      unit: mm
+    cone_angle:
+      value: 15
+      unit: deg
+    friction_coefficient: 0
+    face_count: 4
+  expect:
+    no_warnings: true
+    results:
+      outer_stress:
+        value: 593.974334
+        unit: MPa
+        rel_tol: 1.0e-06
+      inner_stress:
+        value: 593.974334
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.87391874
+        unit: mm
+        rel_tol: 1.0e-06
+      return_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frictionless_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      absorbed_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      energy:
+        value: 96.8479686
+        unit: J
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 12.9068272
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: M-5503-W1
+  title: Cone too flat
+  kind: hand_calculation
+  source: tan 8° = 0.141 is below the friction of 0.16.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    outer_ring_area:
+      value: 100
+      unit: mm**2
+    inner_ring_area:
+      value: 100
+      unit: mm**2
+    outer_mean_diameter:
+      value: 100
+      unit: mm
+    inner_mean_diameter:
+      value: 80
+      unit: mm
+    cone_angle:
+      value: 8
+      unit: deg
+    friction_coefficient: 0.16
+    face_count: 4
+    allowable_tension:
+      value: 300
+      unit: MPa
+    available_travel:
+      value: 0.2
+      unit: mm
+  expect:
+    warnings:
+    - rings_stick
+    - overloaded
+    - rings_touch
+    results:
+      outer_stress:
+        value: 517.653783
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.43683155
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-5503-R1
+  title: Inner ring larger
+  kind: reject
+  source: The rings are swapped.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    outer_ring_area:
+      value: 100
+      unit: mm**2
+    inner_ring_area:
+      value: 100
+      unit: mm**2
+    outer_mean_diameter:
+      value: 80
+      unit: mm
+    inner_mean_diameter:
+      value: 100
+      unit: mm
+    cone_angle:
+      value: 15
+      unit: deg
+    friction_coefficient: 0.1
+    face_count: 4
+  expect_error: invalid_value
+- id: M-5503-R2
+  title: Half a face
+  kind: reject
+  source: The number has to be whole.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    outer_ring_area:
+      value: 100
+      unit: mm**2
+    inner_ring_area:
+      value: 100
+      unit: mm**2
+    outer_mean_diameter:
+      value: 100
+      unit: mm
+    inner_mean_diameter:
+      value: 80
+      unit: mm
+    cone_angle:
+      value: 15
+      unit: deg
+    friction_coefficient: 0.1
+    face_count: 3.5
+  expect_error: invalid_value
+- id: M-5503-R3
+  title: Cone too steep
+  kind: reject
+  source: 60° and a friction angle of 45° leave no radial force.
+  inputs:
+    force:
+      value: 50
+      unit: kN
+    outer_ring_area:
+      value: 100
+      unit: mm**2
+    inner_ring_area:
+      value: 100
+      unit: mm**2
+    outer_mean_diameter:
+      value: 100
+      unit: mm
+    inner_mean_diameter:
+      value: 80
+      unit: mm
+    cone_angle:
+      value: 60
+      unit: deg
+    friction_coefficient: 1
+    face_count: 4
+  expect_error: out_of_scope
