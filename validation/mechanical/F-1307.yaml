@@ -1,0 +1,141 @@
+calculation: mechanical/F-1307
+cases:
+- id: F-1307-P1
+  title: Printed return filter for 120 L/min
+  kind: published
+  source: 'MP Filtri, Filter sizing, worked example: housing 0.03 bar, element factor 2.00, 46 mm²/s. Printed: 0.37 + 0.03
+    = 0.40 bar; clean return filters 0.4 to 0.6 bar.'
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 46 mm**2/s
+    housing_drop: 0.03 bar
+    housing_flow: 120 L/min
+    element_factor: 2.00 mbar/(L/min)
+    allowed_drop: 0.6 bar
+  expect:
+    no_warnings: true
+    results:
+      total_drop:
+        value: 0.4
+        unit: bar
+        rel_tol: 0.006
+      allowed_drop_used:
+        value: 0.6
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1307-V1
+  title: The same filter with bypass and cold start
+  kind: hand_calculation
+  source: '0.47 bar are left for the element: Y at most 2.554348. The drop 0.03·(Q/120)² + 0.002·Q·46/30 reaches 0.5 bar
+    at 148.13574 L/min (searched). The bypass of 1.75 bar opens at 30·1.72/0.24 = 215 mm²/s.'
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 46 mm**2/s
+    housing_drop: 0.03 bar
+    housing_flow: 120 L/min
+    element_factor: 2 mbar/(L/min)
+    bypass_pressure: 1.75 bar
+    cold_viscosity: 300 mm**2/s
+  expect:
+    warnings:
+    - bypass_open_in_the_cold
+    results:
+      largest_element_factor:
+        value: 2.55434783
+        unit: mbar/(L/min)
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 148.135736
+        unit: L/min
+        rel_tol: 1.0e-06
+      total_drop:
+        value: 0.398
+        unit: bar
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.796
+        unit: '1'
+        rel_tol: 1.0e-06
+      bypass_viscosity:
+        value: 215.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      reserve_for_dirt:
+        value: 1.352
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1307-V2
+  title: Suction filter that is too small
+  kind: hand_calculation
+  source: 'Twice the flow of the curve: 0.01·4·870/860 = 0.04046512 bar for the housing, 0.0395349 bar left, and 0.5·100·60/30/1000
+    = 0.1 bar for the element.'
+  inputs:
+    filter_type: suction
+    flow: 100 L/min
+    kinematic_viscosity: 60 mm**2/s
+    housing_drop: 0.01 bar
+    housing_flow: 50 L/min
+    element_factor: 0.5 mbar/(L/min)
+    density: 870 kg/m**3
+  expect:
+    warnings:
+    - filter_too_small
+    results:
+      housing_drop_at_flow:
+        value: 0.0404651163
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_element_factor:
+        value: 0.197674419
+        unit: mbar/(L/min)
+        rel_tol: 1.0e-06
+      total_drop:
+        value: 0.140465116
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1307-B1
+  title: Housing without a loss
+  kind: boundary
+  source: 'With no drop in the housing the element may take all of the 0.5 bar: Y = 0.5·1000/100 = 5, and with it the flow
+    is just reached.'
+  inputs:
+    flow: 100 L/min
+    kinematic_viscosity: 30 mm**2/s
+    housing_drop: 0 bar
+    housing_flow: 100 L/min
+    element_factor: 5 mbar/(L/min)
+  expect:
+    results:
+      largest_element_factor:
+        value: 5.0
+        unit: mbar/(L/min)
+        rel_tol: 1.0e-06
+      used_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 100.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1307-R1
+  title: Housing far too small
+  kind: reject
+  source: At three times the flow the housing alone takes 0.9 bar.
+  inputs:
+    flow: 150 L/min
+    kinematic_viscosity: 46 mm**2/s
+    housing_drop: 0.1 bar
+    housing_flow: 50 L/min
+  expect_error: out_of_scope
+- id: F-1307-R2
+  title: Pressure filter without a limit
+  kind: reject
+  source: There is no preset drop for a pressure filter.
+  inputs:
+    flow: 120 L/min
+    kinematic_viscosity: 46 mm**2/s
+    housing_drop: 0.03 bar
+    housing_flow: 120 L/min
+    filter_type: pressure
+  expect_error: missing_input

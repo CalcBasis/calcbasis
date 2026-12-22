@@ -1,0 +1,96 @@
+calculation: mechanical/F-2020
+cases:
+- id: F-2020-V1
+  title: Gear of 100 mm on the pump shaft
+  kind: hand_calculation
+  source: 3000 N along the pitch circle and 3000·tan 20° = 1091.9107 N across give 3192.53332 N, 127.70133 N·m at the flange.
+    118 N·m allow 2950 N.
+  inputs:
+    torque: 150 N*m
+    pitch_diameter: 100 mm
+    distance_from_flange: 40 mm
+    allowed_moment: 118 N*m
+  expect:
+    warnings:
+    - side_load_too_high
+    results:
+      tangential_force:
+        value: 3000.0
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 3192.53332
+        unit: N
+        rel_tol: 1.0e-06
+      moment_at_flange:
+        value: 127.701333
+        unit: N*m
+        rel_tol: 1.0e-06
+      allowed_force:
+        value: 2950.0
+        unit: N
+        rel_tol: 1.0e-06
+      use_of_limit:
+        value: 1.08221468
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_pitch_diameter:
+        value: 108.221468
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_distance:
+        value: 36.9612431
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-2020-V2
+  title: V-belt with twice the tangential force
+  kind: hand_calculation
+  source: 2 x 1500 N at 50 mm are 150 N·m, 60 % of 250 N·m.
+  inputs:
+    torque: 150 N*m
+    pitch_diameter: 200 mm
+    distance_from_flange: 50 mm
+    drive: belt
+    belt_factor: 2
+    allowed_moment: 250 N*m
+  expect:
+    warnings:
+    - ask_for_bearing_life
+    results:
+      side_force:
+        value: 3000.0
+        unit: N
+        rel_tol: 1.0e-06
+      moment_at_flange:
+        value: 150.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      use_of_limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2020-B1
+  title: Force along the pitch circle only
+  kind: boundary
+  source: At a pressure angle of 0 the side force is the tangential force.
+  inputs:
+    torque: 150 N*m
+    pitch_diameter: 100 mm
+    distance_from_flange: 40 mm
+    pressure_angle: 0 deg
+  expect:
+    results:
+      side_force:
+        value: 3000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-2020-R1
+  title: Belt without its factor
+  kind: reject
+  source: The pull on the shaft depends on the belt tension.
+  inputs:
+    torque: 150 N*m
+    pitch_diameter: 100 mm
+    distance_from_flange: 40 mm
+    drive: belt
+  expect_error: missing_input

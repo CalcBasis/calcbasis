@@ -1,0 +1,99 @@
+calculation: mechanical/F-5205
+cases:
+- id: F-5205-V1
+  title: Two couplings at 1.5 times the rated flow
+  kind: hand_calculation
+  source: '2 bar·1.5² = 4.5 bar each, 9 bar for both; 90 L/min·9 bar/600 = 1.35 kW. For 6 bar: 90·√(6/9) = 73.48 L/min,
+    or a size rated 60·√1.5.'
+  inputs:
+    flow: 90 L/min
+    rated_flow: 60 L/min
+    rated_drop: 2 bar
+    couplings: 2
+    allowed_drop: 6 bar
+    bore: 12 mm
+  expect:
+    warnings:
+    - coupling_too_small
+    results:
+      drop_of_one:
+        value: 4.5
+        unit: bar
+        rel_tol: 1.0e-06
+      total_drop:
+        value: 9.0
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 1.35
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 42.4264069
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 73.4846923
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 73.4846923
+        unit: L/min
+        rel_tol: 1.0e-06
+      velocity:
+        value: 13.2629119
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-5205-V2
+  title: Heavier fluid
+  kind: hand_calculation
+  source: 'Water glycol of 1080 against a curve for 870 kg/m³: 1080/870 times the drop.'
+  inputs:
+    flow: 40 L/min
+    rated_flow: 40 L/min
+    rated_drop: 1 bar
+    density: 1080 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      total_drop:
+        value: 1.24137931
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.0827586207
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-5205-B1
+  title: At the point of the curve
+  kind: boundary
+  source: 'Same flow, same oil: the drop of the curve, just the accepted one.'
+  inputs:
+    flow: 50 L/min
+    rated_flow: 50 L/min
+    rated_drop: 3 bar
+    allowed_drop: 3 bar
+  expect:
+    results:
+      total_drop:
+        value: 3.0
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 50.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 50.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-5205-R1
+  title: No coupling
+  kind: reject
+  source: At least one coupling.
+  inputs:
+    flow: 50 L/min
+    rated_flow: 50 L/min
+    rated_drop: 3 bar
+    couplings: 0
+  expect_error: out_of_scope

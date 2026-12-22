@@ -1,0 +1,98 @@
+calculation: mechanical/F-4207
+cases:
+- id: F-4207-V1
+  title: Two cylinders of 63 mm behind a gear divider
+  kind: hand_calculation
+  source: One gets 1.03, the other 0.97 of the mean flow. After 1000 mm the slow one stands at 941.74757 mm, 58.25243 mm
+    behind; that is 1.668337° over 2 m. 0.181587 L are missing and take 0.561610 s.
+  inputs:
+    stroke: 1000 mm
+    bore_diameter: 63 mm
+    outlet_flow: 20 L/min
+    allowed_lag: 20 mm
+    cylinder_distance: 2 m
+  expect:
+    warnings:
+    - lag_too_large
+    results:
+      error_used:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_at_end:
+        value: 58.2524272
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_stroke:
+        value: 343.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_error:
+        value: 0.0101010101
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt:
+        value: 1.66833745
+        unit: deg
+        rel_tol: 1.0e-06
+      missing_volume:
+        value: 0.181587105
+        unit: L
+        rel_tol: 1.0e-06
+      catch_up_time:
+        value: 0.561609605
+        unit: s
+        rel_tol: 1.0e-06
+      stroke_time:
+        value: 9.07935527
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-4207-V2
+  title: Spool divider over 300 mm
+  kind: hand_calculation
+  source: '±5 %: 300 − 300 x 0.95/1.05 = 28.571429 mm.'
+  inputs:
+    stroke: 300 mm
+    divider: spool
+    allowed_lag: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      lag_at_end:
+        value: 28.5714286
+        unit: mm
+        rel_tol: 1.0e-06
+      lag_share:
+        value: 0.0952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4207-B1
+  title: Error that just uses the allowed lag
+  kind: boundary
+  source: 20/(2 x 1000 − 20) = 1/99 gives exactly 20 mm after 1000 mm.
+  inputs:
+    stroke: 1000 mm
+    dividing_error: 0.010101010101010102
+    allowed_lag: 20 mm
+  expect:
+    results:
+      lag_at_end:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_error:
+        value: 0.0101010101
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_stroke:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4207-R1
+  title: Error of the whole flow
+  kind: reject
+  source: Then one cylinder would get nothing.
+  inputs:
+    stroke: 1000 mm
+    dividing_error: 1
+  expect_error: out_of_scope

@@ -1,0 +1,85 @@
+calculation: mechanical/F-1312
+cases:
+- id: F-1312-V1
+  title: 120 L/min on a cylinder of 1.96:1
+  kind: hand_calculation
+  source: While the piston comes back 120 x 0.96 = 115.2 L/min of oil more than drawn off flow into the tank; going out
+    120 x (1 − 1/1.96) = 58.77551 L/min are missing. With 20 L/min more and a reserve of 1.5 the breather needs 202.8 L/min.
+  inputs:
+    pump_flow: 120 L/min
+    area_ratio: 1.96
+    other_flow: 20 L/min
+    flow_reserve: 1.5
+    rated_air_flow: 990 L/min
+  expect:
+    no_warnings: true
+    results:
+      air_flow_in:
+        value: 78.7755102
+        unit: L/min
+        rel_tol: 1.0e-06
+      air_flow_out:
+        value: 135.2
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_air_flow:
+        value: 202.8
+        unit: L/min
+        rel_tol: 1.0e-06
+      use_of_breather:
+        value: 0.204848485
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1312-V2
+  title: Desiccant breather in humid air of 30 °C
+  kind: hand_calculation
+  source: 'Air of 30 °C and 70 % holds 21.18299 g/m³ of water. 1000 cycles of 4 L breathe 4 m³ a day: 84.73195 g, so 100
+    g of capacity last 1.18019 days.'
+  inputs:
+    pump_flow: 40 L/min
+    area_ratio: 2
+    volume_per_cycle: 4 L
+    cycles_per_day: 1000
+    air_temperature: 30 degC
+    relative_humidity: 0.7
+    water_capacity: 100 g
+  expect:
+    no_warnings: true
+    results:
+      air_per_day:
+        value: 4000.0
+        unit: L
+        rel_tol: 1.0e-06
+      water_per_day:
+        value: 84.731946
+        unit: g
+        rel_tol: 2.0e-06
+      breather_life:
+        value: 1.18019242
+        unit: day
+        rel_tol: 2.0e-06
+      needed_air_flow:
+        value: 40.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1312-B1
+  title: Through-rod cylinder
+  kind: boundary
+  source: With equal areas the oil level stays where it is.
+  inputs:
+    pump_flow: 120 L/min
+    area_ratio: 1
+  expect:
+    results:
+      needed_air_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-1312-R1
+  title: Area ratio below 1
+  kind: reject
+  source: The ring area cannot be larger than the piston area.
+  inputs:
+    pump_flow: 120 L/min
+    area_ratio: 0.8
+  expect_error: out_of_scope
