@@ -1,0 +1,18 @@
+---
+/** Row of radial face teeth, rolled out flat. Slots: F, Ft, phi, h, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const n = 5, x0 = 40, t = 68, y0 = 104, h = 59;
+const zig = Array.from({ length: n }, (_, i) => `L${x0 + i * t + t / 2} ${y0} L${x0 + (i + 1) * t} ${y0 + h}`).join(" ");
+const x1 = x0 + n * t;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Teeth of a face coupling rolled out flat. The clamping force pushes the halves together, the torque pushes along the row and loads one flank of each tooth.">
+  <Defs />
+  <path d={`M${x0} ${y0 + h} ${zig} V42 H${x0} Z`} fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d={`M${x0} ${y0 + h} ${zig} V226 H${x0} Z`} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="3.4">{Array.from({ length: n }, (_, i) => <line x1={x0 + i * t + 2} y1={y0 + h - 3} x2={x0 + i * t + t / 2 - 2} y2={y0 + 3} />)}</g>
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1="210" y1="6" x2="210" y2="38" marker-end="url(#af)" /><line x1="210" y1="260" x2="210" y2="230" marker-end="url(#af)" /><line x1="120" y1="68" x2="180" y2="68" marker-end="url(#af)" /><line x1="300" y1="204" x2="240" y2="204" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M196.5 133 A34 34 0 0 1 163.5 132" transform="translate(-4 -1)" /><path d={`M${x1 - t / 2} ${y0} H416 M${x1} ${y0 + h} H416`} stroke-dasharray="2 4" /><line x1="408" y1={y0} x2="408" y2={y0 + h} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.phi} x="176" y="124" anchor="middle" /><Sym s={l.h} x="402" y="138" anchor="end" /></g><g class="sym load halo"><Sym s={l.F} x="220" y="24" /><Sym s={l.Ft} x="150" y="60" anchor="middle" /><Sym s={l.p} x="50" y="128" anchor="middle" /></g>
+</svg>

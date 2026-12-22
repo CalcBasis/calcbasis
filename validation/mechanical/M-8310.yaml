@@ -1,0 +1,323 @@
+calculation: mechanical/M-8310
+cases:
+- id: M-8310-V1
+  title: M4 insert, housing screw on the insert
+  kind: hand_calculation
+  source: Forces and moments added up over the sheared cylinder; boss section integrated.
+  inputs:
+    insert_diameter:
+      value: 6.0
+      unit: mm
+    insert_length:
+      value: 7.0
+      unit: mm
+    boss_diameter:
+      value: 12.0
+      unit: mm
+    shear_strength:
+      value: 30.0
+      unit: MPa
+    bond_share:
+      value: 80.0
+      unit: percent
+    tensile_strength:
+      value: 45.0
+      unit: MPa
+    axial_load:
+      value: 300.0
+      unit: N
+    tightening_torque:
+      value: 1.5
+      unit: N*m
+    thread_diameter:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pull_out_force:
+        value: 3166.72539
+        unit: N
+        rel_tol: 1.0e-06
+      twist_out_torque:
+        value: 9.50017618
+        unit: N*m
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      boss_tear_force:
+        value: 3817.03507
+        unit: N
+        rel_tol: 1.0e-06
+      useful_length:
+        value: 8.4375
+        unit: mm
+        rel_tol: 1.0e-06
+      screw_preload:
+        value: 1875.0
+        unit: N
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.95961867
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 8.10915278
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 1.72644423
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_safety:
+        value: 12.7234502
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8310-V2
+  title: Part lies on the plastic
+  kind: hand_calculation
+  source: Forces and moments added up over the sheared cylinder; boss section integrated.
+  inputs:
+    insert_diameter:
+      value: 8.0
+      unit: mm
+    insert_length:
+      value: 12.0
+      unit: mm
+    boss_diameter:
+      value: 16.0
+      unit: mm
+    shear_strength:
+      value: 35.0
+      unit: MPa
+    tightening_torque:
+      value: 3.0
+      unit: N*m
+    thread_diameter:
+      value: 5.0
+      unit: mm
+    nut_factor: 0.16
+    thread_share:
+      value: 45.0
+      unit: percent
+    clamped_part: on_plastic
+    required_safety: 1.5
+  expect:
+    no_warnings: true
+    results:
+      pull_out_force:
+        value: 10555.7513
+        unit: N
+        rel_tol: 1.0e-06
+      twist_out_torque:
+        value: 42.2230053
+        unit: N*m
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      screw_preload:
+        value: 3750.0
+        unit: N
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 12.484236
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 2.8035356
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 6.42046422
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8310-V3
+  title: Strength only
+  kind: hand_calculation
+  source: Forces and moments added up over the sheared cylinder; boss section integrated.
+  inputs:
+    insert_diameter:
+      value: 5.0
+      unit: mm
+    insert_length:
+      value: 6.0
+      unit: mm
+    boss_diameter:
+      value: 10.0
+      unit: mm
+    shear_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pull_out_force:
+        value: 2356.19449
+        unit: N
+        rel_tol: 1.0e-06
+      twist_out_torque:
+        value: 5.89048623
+        unit: N*m
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8310-B1
+  title: Boss as strong as the insert
+  kind: boundary
+  source: At the useful length boss and insert fail together.
+  inputs:
+    insert_diameter:
+      value: 6.0
+      unit: mm
+    insert_length:
+      value: 6.75
+      unit: mm
+    boss_diameter:
+      value: 12.0
+      unit: mm
+    shear_strength:
+      value: 30.0
+      unit: MPa
+    tensile_strength:
+      value: 45.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      boss_tear_force:
+        value: 3817.03507
+        unit: N
+        rel_tol: 1.0e-06
+      pull_out_force:
+        value: 3817.03507
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8310-W1
+  title: Thin boss, too much load
+  kind: hand_calculation
+  source: Forces and moments added up over the sheared cylinder; boss section integrated.
+  inputs:
+    insert_diameter:
+      value: 6.0
+      unit: mm
+    insert_length:
+      value: 12.0
+      unit: mm
+    boss_diameter:
+      value: 8.0
+      unit: mm
+    shear_strength:
+      value: 30.0
+      unit: MPa
+    tensile_strength:
+      value: 45.0
+      unit: MPa
+    axial_load:
+      value: 1500.0
+      unit: N
+    torque:
+      value: 15.0
+      unit: N*m
+  expect:
+    warnings:
+    - boss_tears
+    - insert_fails
+    - thin_boss
+    results:
+      pull_out_force:
+        value: 6785.84013
+        unit: N
+        rel_tol: 1.0e-06
+      twist_out_torque:
+        value: 20.3575204
+        unit: N*m
+        rel_tol: 1.0e-06
+      wall_thickness:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      boss_tear_force:
+        value: 989.601686
+        unit: N
+        rel_tol: 1.0e-06
+      useful_length:
+        value: 1.75
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 23.0781443
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.29993121
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 18.4625154
+        unit: mm
+        rel_tol: 1.0e-06
+      boss_safety:
+        value: 0.659734457
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8310-R1
+  title: Boss thinner than the insert
+  kind: reject
+  source: There is no plastic around the insert.
+  inputs:
+    insert_diameter:
+      value: 6.0
+      unit: mm
+    insert_length:
+      value: 7.0
+      unit: mm
+    boss_diameter:
+      value: 5.0
+      unit: mm
+    shear_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: invalid_value
+- id: M-8310-R2
+  title: Tightening torque without a thread
+  kind: reject
+  source: The preload depends on the thread diameter.
+  inputs:
+    insert_diameter:
+      value: 6.0
+      unit: mm
+    insert_length:
+      value: 7.0
+      unit: mm
+    boss_diameter:
+      value: 12.0
+      unit: mm
+    shear_strength:
+      value: 30.0
+      unit: MPa
+    tightening_torque:
+      value: 1.5
+      unit: N*m
+  expect_error: missing_input

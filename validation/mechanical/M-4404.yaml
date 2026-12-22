@@ -1,0 +1,379 @@
+calculation: mechanical/M-4404
+cases:
+- id: M-4404-V1
+  title: Spur gears at 1500 rpm
+  kind: hand_calculation
+  source: Pitch circles and speeds by hand; film of two equal rollers with mechanical/M-1413.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 25
+    teeth_2: 75
+    face_width:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 400.0
+      unit: N*m
+    speed:
+      value: 1500.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 40.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20.0
+      unit: 1/GPa
+    roughness_1:
+      value: 0.4
+      unit: um
+    roughness_2:
+      value: 0.4
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.566795789
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.735162113
+        unit: um
+        rel_tol: 1.0e-06
+      entrainment_speed:
+        value: 2.68621992
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 7.85398163
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 12.8257554
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 170.268444
+        unit: N/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 691.589812
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      film_parameter:
+        value: 1.00196286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4404-V2
+  title: Helical gears with another centre distance
+  kind: hand_calculation
+  source: Pitch circles and speeds by hand; film of two equal rollers with mechanical/M-1413.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth_1: 21
+    teeth_2: 62
+    helix_angle:
+      value: 15.0
+      unit: deg
+    centre_distance:
+      value: 130.0
+      unit: mm
+    face_width:
+      value: 40.0
+      unit: mm
+    torque:
+      value: 250.0
+      unit: N*m
+    speed:
+      value: 3000.0
+      unit: rpm
+    load_factor: 1.3
+    dynamic_viscosity:
+      value: 25.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 18.0
+      unit: 1/GPa
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 0.410580375
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.542486386
+        unit: um
+        rel_tol: 1.0e-06
+      entrainment_speed:
+        value: 3.85522019
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 10.3331903
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 9.45046136
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 266.248335
+        unit: N/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 1007.4881
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 21.9063733
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4404-V3
+  title: Equal gears, 25°
+  kind: hand_calculation
+  source: Pitch circles and speeds by hand; film of two equal rollers with mechanical/M-1413.
+  inputs:
+    module:
+      value: 6.0
+      unit: mm
+    teeth_1: 40
+    teeth_2: 40
+    pressure_angle:
+      value: 25.0
+      unit: deg
+    face_width:
+      value: 80.0
+      unit: mm
+    torque:
+      value: 2000.0
+      unit: N*m
+    speed:
+      value: 600.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 100.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 22.0
+      unit: 1/GPa
+    roughness_1:
+      value: 0.6
+      unit: um
+    roughness_2:
+      value: 0.8
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      min_film_thickness:
+        value: 1.64662954
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 2.10692616
+        unit: um
+        rel_tol: 1.0e-06
+      entrainment_speed:
+        value: 3.18646662
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 7.53982237
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 25.3570957
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 229.8704
+        unit: N/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 571.498047
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 25.0
+        unit: deg
+        rel_tol: 1.0e-06
+      film_parameter:
+        value: 1.64662954
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4404-B1
+  title: Film as thick as the roughness
+  kind: boundary
+  source: Roughness h_min/√2 on both flanks gives Λ = 1.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 25
+    teeth_2: 75
+    face_width:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 400.0
+      unit: N*m
+    speed:
+      value: 1500.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 40.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20.0
+      unit: 1/GPa
+    roughness_1:
+      value: 0.400785145365
+      unit: um
+    roughness_2:
+      value: 0.400785145365
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      film_parameter:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4404-W1
+  title: Slow last stage
+  kind: hand_calculation
+  source: Pitch circles and speeds by hand; film of two equal rollers with mechanical/M-1413.
+  inputs:
+    module:
+      value: 10.0
+      unit: mm
+    teeth_1: 20
+    teeth_2: 80
+    face_width:
+      value: 150.0
+      unit: mm
+    torque:
+      value: 20000.0
+      unit: N*m
+    speed:
+      value: 10.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 80.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 22.0
+      unit: 1/GPa
+    roughness_1:
+      value: 0.8
+      unit: um
+    roughness_2:
+      value: 0.8
+      unit: um
+  expect:
+    warnings:
+    - teeth_touch
+    results:
+      min_film_thickness:
+        value: 0.0496301501
+        unit: um
+        rel_tol: 1.0e-06
+      central_film_thickness:
+        value: 0.070196207
+        unit: um
+        rel_tol: 1.0e-06
+      entrainment_speed:
+        value: 0.0358162657
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 0.104719755
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_radius:
+        value: 27.3616115
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1418.9037
+        unit: N/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 1366.87438
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_pressure_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      film_parameter:
+        value: 0.0438672696
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4404-R1
+  title: Base circles that overlap the centre distance
+  kind: reject
+  source: There is no line of action.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 25
+    teeth_2: 75
+    centre_distance:
+      value: 180.0
+      unit: mm
+    face_width:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 400.0
+      unit: N*m
+    speed:
+      value: 1500.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 40.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20.0
+      unit: 1/GPa
+  expect_error: invalid_value
+- id: M-4404-R2
+  title: Roughness of one flank only
+  kind: reject
+  source: The film ratio needs both.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 25
+    teeth_2: 75
+    face_width:
+      value: 50.0
+      unit: mm
+    torque:
+      value: 400.0
+      unit: N*m
+    speed:
+      value: 1500.0
+      unit: rpm
+    dynamic_viscosity:
+      value: 40.0
+      unit: mPa*s
+    pressure_viscosity_coefficient:
+      value: 20.0
+      unit: 1/GPa
+    roughness_1:
+      value: 0.4
+      unit: um
+  expect_error: missing_input

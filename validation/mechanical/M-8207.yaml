@@ -1,0 +1,385 @@
+calculation: mechanical/M-8207
+cases:
+- id: M-8207-V1
+  title: Gearbox output shaft
+  kind: hand_calculation
+  source: Balance of a half garter spring, friction work per turn, heat balance of the shaft at the lip.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    speed:
+      value: 1500.0
+      unit: rpm
+    lip_load:
+      value: 0.08
+      unit: N/mm
+    garter_force:
+      value: 1.5
+      unit: N
+    pressure:
+      value: 0.02
+      unit: MPa
+    friction_coefficient: 0.3
+    contact_width:
+      value: 0.2
+      unit: mm
+    oil_heat_transfer:
+      value: 1500.0
+      unit: W/(m**2*K)
+    air_heat_transfer:
+      value: 40.0
+      unit: W/(m**2*K)
+    oil_temperature:
+      value: 80.0
+      unit: degC
+    air_temperature:
+      value: 30.0
+      unit: degC
+    allowable_temperature:
+      value: 130.0
+      unit: degC
+    transmitted_power:
+      value: 20.0
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.2
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 31.4159265
+        unit: N
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 3.92699082
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 9.42477796
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.235619449
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 37.0110165
+        unit: W
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.235619449
+        unit: W/mm
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 6.9728893
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lip_temperature:
+        value: 79.9540888
+        unit: degC
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 12265.8194
+        unit: rpm
+        rel_tol: 1.0e-06
+      power_share:
+        value: 0.185055083
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8207-V2
+  title: Friction of the oil film
+  kind: hand_calculation
+  source: Balance of a half garter spring, friction work per turn, heat balance of the shaft at the lip.
+  inputs:
+    shaft_diameter:
+      value: 80.0
+      unit: mm
+    speed:
+      value: 3000.0
+      unit: rpm
+    lip_load:
+      value: 0.1
+      unit: N/mm
+    film_thickness:
+      value: 1.5
+      unit: um
+    contact_width:
+      value: 0.25
+      unit: mm
+    viscosity:
+      value: 15.0
+      unit: mPa*s
+    oil_heat_transfer:
+      value: 2000.0
+      unit: W/(m**2*K)
+    air_heat_transfer:
+      value: 60.0
+      unit: W/(m**2*K)
+    oil_temperature:
+      value: 70.0
+      unit: degC
+    allowable_temperature:
+      value: 150.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.1
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 25.1327412
+        unit: N
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 12.5663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 7.89568352
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.315827341
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 99.2200854
+        unit: W
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.394784176
+        unit: W/mm
+        rel_tol: 1.0e-06
+      friction_value:
+        value: 0.314159265
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 7.93139445
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lip_temperature:
+        value: 77.9313944
+        unit: degC
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 9527.77458
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-8207-V3
+  title: Friction only
+  kind: hand_calculation
+  source: Balance of a half garter spring, friction work per turn, heat balance of the shaft at the lip.
+  inputs:
+    shaft_diameter:
+      value: 20.0
+      unit: mm
+    speed:
+      value: 900.0
+      unit: rpm
+    lip_load:
+      value: 0.12
+      unit: N/mm
+    friction_coefficient: 0.4
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.12
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 7.53982237
+        unit: N
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 0.942477796
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 3.01592895
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.0301592895
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 2.84244607
+        unit: W
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 0.0452389342
+        unit: W/mm
+        rel_tol: 1.0e-06
+- id: M-8207-B1
+  title: Pressure at the limit of plain seals
+  kind: boundary
+  source: 0.05 MPa on 2 mm of lip adds 0.1 N/mm.
+  inputs:
+    shaft_diameter:
+      value: 31.8309886184
+      unit: mm
+    speed:
+      value: 600.0
+      unit: rpm
+    lip_load:
+      value: 0.1
+      unit: N/mm
+    pressure:
+      value: 0.05
+      unit: MPa
+    lip_length:
+      value: 2.0
+      unit: mm
+    friction_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.2
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 20.0
+        unit: N
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 1.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 10.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-8207-W1
+  title: Hot lip under pressure
+  kind: hand_calculation
+  source: Balance of a half garter spring, friction work per turn, heat balance of the shaft at the lip.
+  inputs:
+    shaft_diameter:
+      value: 60.0
+      unit: mm
+    speed:
+      value: 4000.0
+      unit: rpm
+    lip_load:
+      value: 0.15
+      unit: N/mm
+    pressure:
+      value: 0.1
+      unit: MPa
+    friction_coefficient: 0.4
+    oil_heat_transfer:
+      value: 800.0
+      unit: W/(m**2*K)
+    air_heat_transfer:
+      value: 40.0
+      unit: W/(m**2*K)
+    oil_temperature:
+      value: 90.0
+      unit: degC
+    allowable_temperature:
+      value: 120.0
+      unit: degC
+  expect:
+    warnings:
+    - lip_too_hot
+    - pressure_high
+    results:
+      line_load:
+        value: 0.45
+        unit: N/mm
+        rel_tol: 1.0e-06
+      radial_force:
+        value: 84.8230016
+        unit: N
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 12.5663706
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 33.9292007
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 1.01787602
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 426.36691
+        unit: W
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 2.26194671
+        unit: W/mm
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 79.5506272
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      lip_temperature:
+        value: 169.550627
+        unit: degC
+        rel_tol: 1.0e-06
+      allowable_speed:
+        value: 1508.47334
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-8207-R1
+  title: Film without viscosity
+  kind: reject
+  source: The friction of a film needs viscosity and width.
+  inputs:
+    shaft_diameter:
+      value: 60.0
+      unit: mm
+    speed:
+      value: 4000.0
+      unit: rpm
+    lip_load:
+      value: 0.15
+      unit: N/mm
+    film_thickness:
+      value: 1.0
+      unit: um
+  expect_error: missing_input
+- id: M-8207-R2
+  title: Two ways to give the friction
+  kind: reject
+  source: Coefficient or film, not both.
+  inputs:
+    shaft_diameter:
+      value: 60.0
+      unit: mm
+    speed:
+      value: 4000.0
+      unit: rpm
+    lip_load:
+      value: 0.15
+      unit: N/mm
+    film_thickness:
+      value: 1.0
+      unit: um
+    friction_coefficient: 0.3
+    contact_width:
+      value: 0.2
+      unit: mm
+    viscosity:
+      value: 10.0
+      unit: mPa*s
+  expect_error: conflicting_inputs

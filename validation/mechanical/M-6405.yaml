@@ -1,0 +1,316 @@
+calculation: mechanical/M-6405
+cases:
+- id: M-6405-V1
+  title: Hoist rope on its sheave
+  kind: hand_calculation
+  source: Stretch of the outer fibre; pressure over the groove added up.
+  inputs:
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_diameter:
+      value: 16
+      unit: mm
+    wire_diameter:
+      value: 1
+      unit: mm
+    sheave_diameter:
+      value: 400
+      unit: mm
+    fill_factor: 0.5
+    groove_contact:
+      value: 130
+      unit: deg
+    wire_strength:
+      value: 1770
+      unit: MPa
+    allowable_pressure:
+      value: 12
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_stress:
+        value: 248.679599
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 515.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 763.679599
+        unit: MPa
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 7.8125
+        unit: MPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_pull:
+        value: 51.7734469
+        unit: kN
+        rel_tol: 1.0e-06
+      metal_area_used:
+        value: 100.530965
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sheave_load:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      groove_pressure:
+        value: 10.2966338
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_share:
+        value: 43.14574
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_safety:
+        value: 7.11759232
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.8052813
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6405-V2
+  title: Deflection sheave
+  kind: hand_calculation
+  source: The rope turns by 60° only.
+  inputs:
+    rope_pull:
+      value: 40
+      unit: kN
+    rope_diameter:
+      value: 20
+      unit: mm
+    wire_diameter:
+      value: 1.2
+      unit: mm
+    sheave_diameter:
+      value: 500
+      unit: mm
+    metal_area:
+      value: 160
+      unit: mm**2
+    wrap_angle:
+      value: 60
+      unit: deg
+    wire_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tension_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 480.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 730.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_pull:
+        value: 76.8
+        unit: kN
+        rel_tol: 1.0e-06
+      metal_area_used:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sheave_load:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-6405-B1
+  title: Groove that holds half of the rope
+  kind: boundary
+  source: ω = 180° gives 4/π times the projected pressure.
+  inputs:
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_diameter:
+      value: 16
+      unit: mm
+    wire_diameter:
+      value: 1
+      unit: mm
+    sheave_diameter:
+      value: 400
+      unit: mm
+    metal_area:
+      value: 100
+      unit: mm**2
+    groove_contact:
+      value: 180
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      groove_pressure:
+        value: 9.94718394
+        unit: MPa
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 7.8125
+        unit: MPa
+        rel_tol: 1.0e-06
+      sheave_load:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-6405-W1
+  title: Small sheave with thick wires
+  kind: hand_calculation
+  source: The wires pass their strength at once.
+  inputs:
+    rope_pull:
+      value: 60
+      unit: kN
+    rope_diameter:
+      value: 16
+      unit: mm
+    wire_diameter:
+      value: 2
+      unit: mm
+    sheave_diameter:
+      value: 200
+      unit: mm
+    metal_area:
+      value: 105
+      unit: mm**2
+    wire_strength:
+      value: 1770
+      unit: MPa
+    allowable_pressure:
+      value: 12
+      unit: MPa
+  expect:
+    warnings:
+    - wire_breaks
+    - pressure_too_high
+    results:
+      tension_stress:
+        value: 571.428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2060.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_stress:
+        value: 2631.42857
+        unit: MPa
+        rel_tol: 1.0e-06
+      projected_pressure:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_pull:
+        value: 216.3
+        unit: kN
+        rel_tol: 1.0e-06
+      metal_area_used:
+        value: 105.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      sheave_load:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stress_share:
+        value: 148.668281
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_safety:
+        value: 3.0975
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 312.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6405-R1
+  title: Wire thicker than the rope
+  kind: reject
+  source: The sizes are swapped.
+  inputs:
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_diameter:
+      value: 1
+      unit: mm
+    wire_diameter:
+      value: 16
+      unit: mm
+    sheave_diameter:
+      value: 400
+      unit: mm
+    fill_factor: 0.5
+  expect_error: invalid_value
+- id: M-6405-R2
+  title: More metal than rope
+  kind: reject
+  source: 210 mm² do not fit into a circle of 16 mm.
+  inputs:
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_diameter:
+      value: 16
+      unit: mm
+    wire_diameter:
+      value: 1
+      unit: mm
+    sheave_diameter:
+      value: 400
+      unit: mm
+    metal_area:
+      value: 210
+      unit: mm**2
+  expect_error: invalid_value
+- id: M-6405-R3
+  title: Area and fill factor given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_diameter:
+      value: 16
+      unit: mm
+    wire_diameter:
+      value: 1
+      unit: mm
+    sheave_diameter:
+      value: 400
+      unit: mm
+    metal_area:
+      value: 100
+      unit: mm**2
+    fill_factor: 0.5
+  expect_error: conflicting_inputs

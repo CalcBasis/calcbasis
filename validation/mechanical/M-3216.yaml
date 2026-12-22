@@ -1,0 +1,240 @@
+calculation: mechanical/M-3216
+cases:
+- id: M-3216-V1
+  title: Spherical roller bearing, 100 mm
+  kind: hand_calculation
+  source: Cylinders solved as linear equations for 1 µm of interference.
+  inputs:
+    seat_diameter:
+      value: 98
+      unit: mm
+    inner_race:
+      value: 122
+      unit: mm
+    clearance_reduction:
+      value: 50
+      unit: um
+    clearance:
+      value: 110
+      unit: um
+    ring_width:
+      value: 46
+      unit: mm
+    friction: 0.12
+    nut_pitch:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_travel:
+        value: 0.746938776
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_loss:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+      interference:
+        value: 62.244898
+        unit: um
+        rel_tol: 1.0e-06
+      fit_pressure:
+        value: 23.2075433
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 107.633773
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 80.3278689
+        unit: percent
+        rel_tol: 1.0e-06
+      push_on_force:
+        value: 53.1353363
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: 25.7459877
+        unit: kN
+        rel_tol: 1.0e-06
+      nut_angle:
+        value: 134.44898
+        unit: deg
+        rel_tol: 1.0e-06
+      clearance_left:
+        value: 60.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3216-V2
+  title: Hollow shaft, taper 1:30, measured travel
+  kind: hand_calculation
+  source: Cylinders solved as linear equations for 1 µm of interference.
+  inputs:
+    seat_diameter:
+      value: 200
+      unit: mm
+    inner_race:
+      value: 250
+      unit: mm
+    taper: 30
+    drive_up:
+      value: 4
+      unit: mm
+    shaft_bore:
+      value: 80
+      unit: mm
+    settling:
+      value: 10
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      axial_travel:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_loss:
+        value: 92.3351159
+        unit: um
+        rel_tol: 1.0e-06
+      interference:
+        value: 123.333333
+        unit: um
+        rel_tol: 1.0e-06
+      fit_pressure:
+        value: 21.3986631
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 97.4827986
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 74.8663102
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3216-W1
+  title: Oiled seat, driven too far
+  kind: hand_calculation
+  source: Cylinders solved as linear equations for 1 µm of interference.
+  inputs:
+    seat_diameter:
+      value: 98
+      unit: mm
+    inner_race:
+      value: 122
+      unit: mm
+    drive_up:
+      value: 1.6
+      unit: mm
+    clearance:
+      value: 90
+      unit: um
+    ring_width:
+      value: 46
+      unit: mm
+    friction: 0.03
+    allowable_stress:
+      value: 150
+      unit: MPa
+  expect:
+    warnings:
+    - slides_back
+    - no_clearance
+    - stress_too_high
+    results:
+      axial_travel:
+        value: 1.6
+        unit: mm
+        rel_tol: 1.0e-06
+      clearance_loss:
+        value: 107.103825
+        unit: um
+        rel_tol: 1.0e-06
+      interference:
+        value: 133.333333
+        unit: um
+        rel_tol: 1.0e-06
+      fit_pressure:
+        value: 49.7123332
+        unit: MPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 230.559776
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 80.3278689
+        unit: percent
+        rel_tol: 1.0e-06
+      push_on_force:
+        value: 50.4562688
+        unit: kN
+        rel_tol: 1.0e-06
+      release_force:
+        value: -8.21381121
+        unit: kN
+        rel_tol: 1.0e-06
+      clearance_left:
+        value: -17.1038251
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3216-B1
+  title: Travel for a given loss and back
+  kind: boundary
+  source: The travel found for 50 µm gives 50 µm again.
+  inputs:
+    seat_diameter:
+      value: 98
+      unit: mm
+    inner_race:
+      value: 122
+      unit: mm
+    drive_up:
+      value: 0.74693877551
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clearance_loss:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-3216-R1
+  title: Travel only smooths the seat
+  kind: reject
+  source: 0.1 mm on 1:12 are 8 µm, less than the settling.
+  inputs:
+    seat_diameter:
+      value: 98
+      unit: mm
+    inner_race:
+      value: 122
+      unit: mm
+    drive_up:
+      value: 0.1
+      unit: mm
+    settling:
+      value: 10
+      unit: um
+  expect_error: invalid_value
+- id: M-3216-R2
+  title: Force without friction
+  kind: reject
+  source: The friction decides most of the force.
+  inputs:
+    seat_diameter:
+      value: 98
+      unit: mm
+    inner_race:
+      value: 122
+      unit: mm
+    drive_up:
+      value: 0.6
+      unit: mm
+    ring_width:
+      value: 46
+      unit: mm
+  expect_error: missing_input

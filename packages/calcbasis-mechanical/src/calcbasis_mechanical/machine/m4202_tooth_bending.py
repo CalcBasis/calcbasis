@@ -23,7 +23,7 @@ LEWIS = Source(
 class _Outline:
     """Half of one tooth of a spur gear with the module 1; the tooth stands upright on the y axis."""
 
-    def __init__(self, v, teeth: float):
+    def __init__(self, v, teeth: float, calc_id: str = CALC_ID):
         self.alpha = math.radians(v["pressure_angle"])
         x, dedendum, rho = v["profile_shift"], v["dedendum_coefficient"], v["root_radius_coefficient"]
         self.teeth, self.r, self.rho = teeth, teeth / 2.0, rho
@@ -34,13 +34,13 @@ class _Outline:
         if self.side < 0.0:
             raise CalcError(
                 "invalid_value",
-                f"{CALC_ID}: a rounding of {rho:g} does not fit on the tip of the rack.",
+                f"{calc_id}: a rounding of {rho:g} does not fit on the tip of the rack.",
                 hint="Give a smaller root_radius_coefficient or dedendum_coefficient.",
             )
         if self.depth <= 0.0:
             raise CalcError(
                 "out_of_scope",
-                f"{CALC_ID}: with this profile shift the tool does not reach below the reference circle.",
+                f"{calc_id}: with this profile shift the tool does not reach below the reference circle.",
                 hint="Give a smaller profile_shift.",
             )
 
@@ -70,6 +70,26 @@ def _least(function, low: float, high: float) -> tuple[float, float]:
         a, b = (a, d) if function(c) < function(d) else (c, b)
     place = (a + b) / 2.0
     return place, function(place)
+
+
+def weakest(tooth: _Outline, slope: float) -> tuple[float, float, float]:
+    """(chord, bending lever, load angle) of the weakest section; the load meets the flank where its pressure angle has the tangent slope."""
+    load_angle = slope - tooth.half_base
+    height = tooth.base / math.cos(load_angle)
+
+    def strength(point: tuple[float, float]) -> float:
+        lever = height - point[1]
+        return point[0] ** 2 / lever if lever > 1e-9 else math.inf
+
+    psi, least = _least(lambda p: strength(tooth.root(p)), tooth.alpha, math.pi / 2.0)
+    point = tooth.root(psi)
+    join = max(math.hypot(*tooth.root(tooth.alpha)), tooth.base)
+    top = tooth.base * math.hypot(1.0, slope)
+    if join < top:
+        radius, value = _least(lambda r: strength(tooth.flank(r)), join, top)
+        if value < least:
+            point = tooth.flank(radius)
+    return 2.0 * point[0], height - point[1], load_angle
 
 
 def _formula(v, ctx):
@@ -103,22 +123,7 @@ def _formula(v, ctx):
                 f"{CALC_ID}: the point of single contact lies below the base circle.",
                 hint="Check contact_ratio; mechanical/M-4007 calculates it.",
             )
-    load_angle = slope - tooth.half_base
-    height = tooth.base / math.cos(load_angle)
-
-    def strength(point: tuple[float, float]) -> float:
-        lever = height - point[1]
-        return point[0] ** 2 / lever if lever > 1e-9 else math.inf
-
-    psi, weakest = _least(lambda p: strength(tooth.root(p)), tooth.alpha, math.pi / 2.0)
-    point = tooth.root(psi)
-    join = max(math.hypot(*tooth.root(tooth.alpha)), tooth.base)
-    top = tooth.base * math.hypot(1.0, slope)
-    if join < top:
-        radius, value = _least(lambda r: strength(tooth.flank(r)), join, top)
-        if value < weakest:
-            point = tooth.flank(radius)
-    chord, lever = 2.0 * point[0], height - point[1]
+    chord, lever, load_angle = weakest(tooth, slope)
     lewis = chord**2 / (6.0 * lever)
     turn = math.cos(load_angle) / math.cos(tooth.alpha)
     stress = force * v["load_factor"] * turn / (v["face_width"] * m * lewis)
@@ -138,7 +143,8 @@ def _formula(v, ctx):
         out["required_width"] = v["face_width"] * out["utilization"]
         if out["utilization"] > 1.0 + 1e-9:
             ctx.warn("overloaded", "The bending stress is above the allowable stress.")
-    if tooth.depth > tooth.r * math.sin(tooth.alpha) ** 2 * (1.0 + 1e-9):
+    straight = tooth.depth + tooth.rho * math.sin(tooth.alpha)  # end of the straight flank of the tool
+    if straight > tooth.r * math.sin(tooth.alpha) ** 2 * (1.0 + 1e-9):
         ctx.warn(
             "undercut",
             "The tool cuts into the foot of the teeth. The weaker tooth is counted; positive profile shift avoids it.",
@@ -150,7 +156,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gear tooth bending stress (Lewis)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Nominal bending stress at the root of a spur or helical gear tooth with the Lewis form factor calculated from the real "
         "tooth outline, for the load at the tip or at the highest point of single tooth contact.",
         keywords=(

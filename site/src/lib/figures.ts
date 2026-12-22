@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
-  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
+  | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
@@ -645,6 +645,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { major: 'd', P: 'P' },
     caption: 'The limits of size are measured from this basic profile. The fundamental deviation moves the tolerance zone away from it and the tolerance grade sets its width.',
   },
+  'mechanical/M-3110': {
+    figure: 'swing-bearing', title: 'Bearing with a swinging lever',
+    labels: { th: 'θ', Dw: 'D_w' },
+    caption: 'The lever swings by θ to each side. Each ball rolls to and fro on a short piece of the races, which should reach to the next ball.',
+  },
   'mechanical/M-3113': {
     figure: 'load-zone', title: 'Load on the balls of a bearing',
     labels: { F: 'F_r', Q: 'Q_max', Q2: 'Q_2', psi: 'ψ_L' },
@@ -655,10 +660,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Q: 'Q', Dw: 'D_w', Dpw: 'D_pw', ri: 'r_i', re: 'r_e', ai: 'a_i', bi: 'b_i', ae: 'a_e', be: 'b_e' },
     caption: 'The contact areas are long, narrow ellipses across the running direction, drawn much too large.',
   },
+  'mechanical/M-3201': {
+    figure: 'rolling-bearing', title: 'Rolling bearing under load',
+    labels: { P: 'P', n: 'n' },
+    caption: 'The load P and the rolling elements make a friction torque that brakes the shaft. All of its power turns into heat.',
+  },
+  'mechanical/M-3212': {
+    figure: 'ring-fit', title: 'Inner ring on a shaft and its hoop stress',
+    labels: { d: 'd', Dr: 'D_r', st: 'σ_t', sr: 'σ_r', p: 'p' },
+    caption: 'The shaft stretches the ring. The red dashed circle shows the race after fitting, drawn much too large: the bearing loses this clearance.',
+  },
   'mechanical/M-3214': {
     figure: 'preload-curves', title: 'Preload diagram of two bearings',
     labels: { F0: 'F_0', FA: 'F_A', FB: 'F_B', Fa: 'F_a', s: 's_a', FL: 'F_L' },
     caption: 'Without outside force both bearings carry the preload F_0. The force F_a loads one and unloads the other; at F_L the second one is free.',
+  },
+  'mechanical/M-3215': {
+    figure: 'spring-preload', title: 'Shaft whose bearings are pushed together by springs',
+    labels: { F0: 'F_0', Fax: 'F_ax', ra: 'F_rA', rb: 'F_rB', l: 'l', s: 's' },
+    caption: 'The springs push the outer ring of bearing B along its seat. The force goes through the shaft to the fixed bearing A.',
+  },
+  'mechanical/M-3216': {
+    figure: 'taper-seat', title: 'Ring with a taper bore on its seat, upper half',
+    labels: { s: 's', Fa: 'F_a', d: 'd', F: 'F' },
+    caption: 'Pushed on by the travel s, the ring moves up the slope and grows (red, much too large). Its race comes closer to the rollers. d and F are diameters; half of each is drawn.',
   },
   'mechanical/M-3301': {
     figure: 'journal-bearing', title: 'Shaft in a plain bearing',
@@ -705,6 +730,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd', D: 'D', Dh: 'D_h', p: 'p' },
     caption: 'The dashed circle shows the smaller bore after pressing in, drawn much too small.',
   },
+  'mechanical/M-3410': {
+    figure: 'sliding-guide', title: 'Slide with the drive beside the guide',
+    labels: { e: 'e', L: 'L', Q: 'Q', Fp: 'F_p', p: 'p_max', W: 'W' },
+    caption: 'The drive force Q and the process force F_p do not lie on one line. The slide tilts and presses with opposite edges on both faces of the guide.',
+  },
   'mechanical/M-3503': {
     figure: 'linear-carriages', title: 'Table on four carriages',
     labels: { F: 'F_zj', V: 'V', H: 'H', xi: 'x_i', yi: 'y_i' },
@@ -719,6 +749,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'gear-tooth', title: 'Gear tooth and its circles',
     labels: { da: 'd_a', d: 'd', db: 'd_b', df: 'd_f', s: 's_n', sa: 's_an' },
     caption: 'The involute flank starts at the base circle d_b. Half a pitch of tooth and half a pitch of space meet on the reference circle d when there is no profile shift.',
+  },
+  'mechanical/M-4004': {
+    figure: 'internal-gears', title: 'Pinion inside a ring gear',
+    labels: { aw: 'a_w', da1: 'D_a1', da2: 'D_a2' },
+    caption: 'Both gears turn the same way. The tip circle of the ring gear is its smallest diameter.',
   },
   'mechanical/M-4005': {
     figure: 'gear-mesh', title: 'Gears at their working centre distance',
@@ -740,6 +775,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { min: 'x_min', max: 'x_max', sharp: 'x_sp' },
     caption: 'More profile shift gives a stronger foot and a thinner tip. Below x_min the cutter undercuts the foot, at x_sp the tooth ends in a point.',
   },
+  'mechanical/M-4010': {
+    figure: 'tip-fouling', title: 'Tips that cut into each other',
+    labels: { aw: 'a_w', da1: 'd_a1', da2: 'd_a2' },
+    caption: 'A pinion with 20 teeth in a ring gear with 23. In the mesh on the right the teeth fit, but at the red circles the tips run into the tips of the ring gear.',
+  },
   'mechanical/M-4011': {
     figure: 'contact-path', title: 'Start and end of contact',
     labels: { start: 'ζ_A1', end: 'ζ_E1', n: 'n_1' },
@@ -749,6 +789,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'gear-tooth', title: 'Tooth and space on any circle',
     labels: { dy: 'd_y', sy: 's_yt', ey: 'e_yt' },
     caption: 'The tooth gets thinner towards the tip. Tooth and space together always fill one pitch of the circle d_y.',
+  },
+  'mechanical/M-4013': {
+    figure: 'root-fillet', title: 'Foot of a tooth with 30° tangents',
+    labels: { s: 's_Fn', rF: 'ρ_F', df: 'd_f', dF: 'd_Ff' },
+    caption: 'A tooth of a gear with 18 teeth as the hob leaves it. The fillet (red) begins at the root circle and meets the involute at the diameter d_Ff. d_f and d_Ff are diameters.',
   },
   'mechanical/M-4018': {
     figure: 'rack-pinion', title: 'Pinion on a rack',
@@ -795,6 +840,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { a: 'a', alpha: 'α_wt', z1: 'z_1', z2: 'z_2' },
     caption: 'The flanks press on each other along the red line of action. The pressure is taken where it crosses the line of centres.',
   },
+  'mechanical/M-4204': {
+    figure: 'gear-size', title: 'Main sizes of a spur gear pair',
+    labels: { a: 'a', d1: 'd_1', d2: 'd_2', b: 'b' },
+    caption: 'The reference circles touch at the pitch point. Torque, ratio and allowable stresses give the centre distance and the width.',
+  },
+  'mechanical/M-4404': {
+    figure: 'tooth-film', title: 'Two flanks as rollers with oil between them',
+    labels: { h: 'h_min', u: 'u', w: 'w' },
+    caption: 'At the pitch point the flanks roll on each other like two cylinders and draw oil into the gap. The film is drawn far too thick; it is thinnest near the exit.',
+  },
+  'mechanical/M-4407': {
+    figure: 'sliding-path', title: 'Sliding speed along the path of contact',
+    labels: { vg: 'v_gmax', vm: 'v_g', e2: 'ε_2', e1: 'ε_1' },
+    caption: 'At the pitch point (black) the teeth only roll. The further away they touch, the faster they slide. The lengths are given in base pitches.',
+  },
   'mechanical/M-4412': {
     figure: 'gear-mesh', title: 'Two gears, one mesh frequency',
     labels: { z1: 'z_1', z2: 'z_2' },
@@ -809,6 +869,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bevel-forces', title: 'Forces on the pinion',
     labels: { Fa1: 'F_a1', Fr1: 'F_r1', Ft: 'F_t', dm1: 'd_m1', lA: 'l_A', lB: 'l_B', RA: 'R_A', RB: 'R_B' },
     caption: 'The force acts in the middle of the face width. F_t points into the page here. An overhung pinion has both bearings behind the teeth, so bearing A carries more than the tooth force itself.',
+  },
+  'mechanical/M-4505': {
+    figure: 'back-cones', title: 'Bevel gear pair and the spur gears that replace it',
+    labels: { b: 'b', Re: 'R_e', d1: 'd_m1' },
+    caption: 'Seen along the teeth in the middle of the width, each gear looks like a spur gear whose radius is the length of its back cone (red).',
   },
   'mechanical/M-4601': {
     figure: 'worm-gear', title: 'Worm and wheel',
@@ -830,6 +895,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P1: 'P_1', P2: 'P_2', Pv: 'P_v', A: 'A', T: 'θ', T0: 'θ_0', Pc: 'P_c' },
     caption: 'What goes in and does not come out turns into heat. The oil gets warmer until the housing gives off as much as the gears lose.',
   },
+  'mechanical/M-4610': {
+    figure: 'crossed-gears', title: 'Crossed helical gears seen from above',
+    labels: { z1: 'z_1', z2: 'z_2', S: 'Σ', d1: 'd_1', d2: 'd_2', n1: 'n_1', n2: 'n_2' },
+    caption: 'Gear 2 lies on top of gear 1. The teeth touch in one point between them and slide along each other.',
+  },
   'mechanical/M-4701': {
     figure: 'planetary-set', title: 'Planetary gear set',
     labels: { zs: 'z_s', zr: 'z_r', zp: 'z_p', ns: 'n_s', nr: 'n_r', nc: 'n_c' },
@@ -850,10 +920,40 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ns: 'n_s', nr: 'n_r', nc: 'n_c', zs: 'z_s', zr: 'z_r' },
     caption: 'Power is only lost where teeth roll on each other, which is the motion seen from the carrier. If the whole set turns as a block, there is no loss.',
   },
+  'mechanical/M-4705': {
+    figure: 'planet-share', title: 'Planets that share the torque unevenly',
+    labels: { F1: 'F_1', F2: 'F_2', F3: 'F_3', T: 'T' },
+    caption: 'Planet 1 sits a little too early and takes the most load (long arrow). The others follow only after it has given way.',
+  },
   'mechanical/M-4706': {
     figure: 'stepped-planets', title: 'Wolfrom gear, upper half',
     labels: { z1: 'z_1', zp1: 'z_p1', zp2: 'z_p2', z2: 'z_2', zs: 'z_s', n1: 'n_1', n2: 'n_2', nc: 'n_c' },
     caption: 'Ring gear 1 is held. The planets roll in it and turn ring gear 2 slowly, because their second step has other numbers of teeth.',
+  },
+  'mechanical/M-4707': {
+    figure: 'power-split', title: 'Input shaft with two paths into a planetary set',
+    labels: { P1: 'P_1', Pd: 'P_d', Pb: 'P_b', ib: 'i_b', zs: 'z_s', zr: 'z_r', T2: 'T_2' },
+    caption: 'Example with the sun as the direct member and the carrier as the output. The second path drives the ring gear with the ratio i_b.',
+  },
+  'mechanical/M-4709': {
+    figure: 'cycloid-disc', title: 'Cycloidal disc between the pins',
+    labels: { Dp: 'D_p', dp: 'd_p', e: 'e' },
+    caption: 'A disc with 11 waves among 12 pins. Its centre lies off the middle by the eccentricity e. In the ideal drive the disc touches every pin, but only one half of them (red) can push back.',
+  },
+  'mechanical/M-4710': {
+    figure: 'wave-gear', title: 'Flexible cup pressed to an ellipse',
+    labels: { w0: 'w_0', s: 's', dm: 'd_max', n1: 'n_1' },
+    caption: 'The elliptical generator presses the thin cup into the ring at two places. The deflection is drawn much larger than it is.',
+  },
+  'mechanical/M-4711': {
+    figure: 'two-stage-train', title: 'Two gear stages, pitch circles',
+    labels: { u1: 'u_1', u2: 'u_2' },
+    caption: 'Example with the least volume. The teeth mesh at the red points. The second stage carries the torque of the first one times u_1, so its gears are larger and its ratio is smaller.',
+  },
+  'mechanical/M-4804': {
+    figure: 'rack-axis', title: 'Slide driven by a pinion on a rack',
+    labels: { m: 'm', v: 'v', Fa: 'F_a', d: 'd', i: 'i' },
+    caption: 'Motor, gearbox and pinion travel with the slide. The rack holds back with the feed force F_a.',
   },
   'mechanical/M-5009': {
     figure: 'spring-group', title: 'Springs side by side and in a row',
@@ -900,6 +1000,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { v: 'v' },
     caption: 'The upper end suddenly moves with the speed v. The lower coils do not know yet: the stress runs down the wire as a wave.',
   },
+  'mechanical/M-5110': {
+    figure: 'wire-yield', title: 'Shear stress over the wire radius',
+    labels: { tS: 'τ_S', te: 'τ_e', tr: 'τ_r', d: 'd' },
+    caption: 'Red: while the spring is pressed, the outer part of the wire yields. Black: after release a stress against the load stays at the surface.',
+  },
   'mechanical/M-5112': {
     figure: 'rect-wire-spring', title: 'Section through the spring',
     labels: { b: 'b', h: 'h', D: 'D', F: 'F' },
@@ -914,6 +1019,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'nested-springs', title: 'Two springs, one inside the other',
     labels: { Da: 'D_a', Di: 'D_i', da: 'd_a', di: 'd_i', g: 'g', F: 'F' },
     caption: 'The inner spring is shorter by g and starts to work later. After that both push together and the set is stiffer.',
+  },
+  'mechanical/M-5115': {
+    figure: 'pitch-spring', title: 'Unequal gaps and the force over the travel',
+    labels: { F: 'F', F1: 'F_1', Fc: 'F_c', s1: 's_1', sc: 's_c' },
+    caption: 'The narrow gaps close first, at the force F_1. From then on fewer coils give way and the line gets steeper, until all coils lie on each other.',
   },
   'mechanical/M-5116': {
     figure: 'coil-spring', title: 'Wire of a spring',
@@ -945,6 +1055,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { phi: 'φ', D: 'D', Dd: 'D_d', Dn: 'D_iφ' },
     caption: 'Wound up by φ the spring has more and narrower coils. The dashed circle shows the new inner diameter; the hatched pin must stay smaller.',
   },
+  'mechanical/M-5305': {
+    figure: 'double-torsion', title: 'Double torsion spring on its rod',
+    labels: { F: 'F', D: 'D', R: 'R', d: 'd' },
+    caption: 'The force acts on the loop between the two coils. Each coil takes half of the moment.',
+  },
   'mechanical/M-5306': {
     figure: 'torsion-bar', title: 'Torsion bar with a lever',
     labels: { l: 'l', a: 'a', d: 'd', F: 'F', phi: 'φ' },
@@ -955,15 +1070,65 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { M: 'M_0', d: 'd_K', D: 'D_H' },
     caption: 'The arbor winds the strip up. In a clock spring the coils lie against the drum at the start and around the arbor at the end.',
   },
+  'mechanical/M-5308': {
+    figure: 'strip-spring', title: 'Strip pulled off its drum',
+    labels: { F: 'F', Ds: 'D_s', Dc: 'D_c', s: 's', t: 't', b: 'b' },
+    caption: 'Only the short piece at the drum (red) is being bent straight. It is the same at every length, so the force F does not change. Right: the section of the strip.',
+  },
+  'mechanical/M-5401': {
+    figure: 'disc-spring', title: 'Section of one disc',
+    labels: { De: 'D_e', Di: 'D_i', h0: 'h_0', F: 'F', s1: 'σ_I', s2: 'σ_II', s3: 'σ_III', s4: 'σ_IV' },
+    caption: 'The force presses the cone flat. The upper inner corner is pressed together hardest; the tension at the lower corners decides the fatigue life.',
+  },
+  'mechanical/M-5404': {
+    figure: 'disc-stack-loop', title: 'Stack of discs and its force over the travel',
+    labels: { F1: 'F_1', F2: 'F_2', D: 'D_e', L0: 'L_0', W: 'W_v' },
+    caption: 'Two discs lie in each other in every packet. Pressing takes more force than the stack gives back; the area between both lines is heat.',
+  },
+  'mechanical/M-5405': {
+    figure: 'disc-flats', title: 'Disc spring with ground faces, right half',
+    labels: { F: 'F', t: 't_r', l0: 'l_0', w: 'w_r', De: 'D_e', b: 'b_k' },
+    caption: 'The ground faces (red) move the forces towards each other, so the lever is shorter than the ring is wide. D_e is a diameter; half is drawn.',
+  },
+  'mechanical/M-5408': {
+    figure: 'finger-spring', title: 'Slotted disc from the front and in section',
+    labels: { F: 'F', De: 'D_e', Di: 'D_i', Df: 'D_f', h: 'h_0', bs: 'b_s' },
+    caption: 'The closed ring outside the slots is the spring. The fingers carry the force F to it like levers. The diameters are shown on the section.',
+  },
+  'mechanical/M-5409': {
+    figure: 'wavy-ring', title: 'Ring with three waves',
+    labels: { F: 'F', h: 'h', Dm: 'D_m', t: 't' },
+    caption: 'The crests press on one part, the troughs on the other. Between them the strip bends and twists.',
+  },
   'mechanical/M-5501': {
     figure: 'leaf-spring', title: 'Flat spring clamped at one end',
     labels: { L: 'L', t: 't', b: 'b', b1: 'b_1', F: 'F', s: 's' },
     caption: 'Side view above, plan below. A narrower free end makes the spring softer without more stress at the clamp.',
   },
+  'mechanical/M-5502': {
+    figure: 'leaf-pack', title: 'Leaf spring with full and graduated leaves',
+    labels: { F: 'F', L: 'L', e: 'e', cu: 'c_u' },
+    caption: 'The full leaves (red) reach to the eyes. Before clamping there is a gap c_u between them and the leaves below.',
+  },
   'mechanical/M-5503': {
     figure: 'ring-spring', title: 'Ring spring, section along the axis',
     labels: { F: 'F', Da: 'D_a', Di: 'D_i', Aa: 'A_a', Ai: 'A_i' },
     caption: 'The force pushes the cones into each other. The outer rings are stretched, the inner rings pressed together.',
+  },
+  'mechanical/M-5504': {
+    figure: 'wire-hook', title: 'Bent wire held at one end',
+    labels: { l1: 'l_j', r: 'r_j', a: 'α_j', Fx: 'F_x', Fy: 'F_y', d: 'd' },
+    caption: 'The wire is described from the clamp to the free end as straight pieces and bends. The forces act at the free end.',
+  },
+  'mechanical/M-5601': {
+    figure: 'rubber-block', title: 'Rubber pad pressed and sheared',
+    labels: { F: 'F', Fs: 'F_s', d: 'd', t: 't', fs: 'f_s' },
+    caption: 'Pressed, the rubber has to flow out sideways between the plates, which makes it stiff. Sheared, it only slants.',
+  },
+  'mechanical/M-5602': {
+    figure: 'rubber-bush', title: 'Rubber bush between two sleeves',
+    labels: { di: 'd_i', de: 'd_e', L: 'L', T: 'T', Fr: 'F_r', Fa: 'F_a' },
+    caption: 'Torque and axial force shear the rubber in rings. The radial force presses it on one side and pulls it on the other.',
   },
   'mechanical/M-5604': {
     figure: 'mounted-machine', title: 'Machine on mounts',
@@ -979,6 +1144,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'buffer-stop', title: 'Load running against a buffer',
     labels: { m: 'm', v: 'v', F: 'F_D', s: 's' },
     caption: 'The buffer takes the kinetic energy of the load and the work of the drive over the stroke.',
+  },
+  'mechanical/M-5607': {
+    figure: 'gas-spring-flap', title: 'Flap with a gas spring',
+    labels: { phi: 'φ', H: 'H', G: 'm', F: 'F_1' },
+    caption: 'The weight of the flap turns it down and the spring pushes it up. The hand force H at the edge makes up the difference; it is positive when you have to lift.',
   },
   'mechanical/M-6001': {
     figure: 'belt-drive', title: 'Open belt drive',
@@ -1015,15 +1185,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'l', F: 'F', f: 'f' },
     caption: 'The span between the points where the belt leaves the pulleys swings like a string. The tighter it is, the higher the frequency.',
   },
+  'mechanical/M-6010': {
+    figure: 'belt-stress-tour', title: 'Stress in the belt on its way round',
+    labels: { s1: 'σ_1', sm: 'σ_max', D: 'D_j', v: 'v' },
+    caption: 'The width of the band outside the belt shows its stress. It jumps up where the belt bends over a pulley, most at the small one.',
+  },
   'mechanical/M-6103': {
     figure: 'belt-drive', title: 'V-belt drive',
     labels: { d: 'd', D: 'D', C: 'C', beta: 'β', v: 'v' },
     caption: 'Pitch diameters, centre distance and arc of contact on the small pulley. These values lead to the rating and the factors in the tables.',
   },
+  'mechanical/M-6108': {
+    figure: 'cone-discs', title: 'Driver pulley at both ends of the range',
+    labels: { Da: 'D_1a', Db: 'D_1b', phi: 'φ', x: 'x_1' },
+    caption: 'Above the axis the discs are together and the belt runs outside. Below, the hatched disc has moved by x_1 and the belt runs near the shaft. D_1a and D_1b are diameters; half of each is drawn.',
+  },
   'mechanical/M-6202': {
     figure: 'belt-drive', title: 'Synchronous belt drive',
     labels: { d: 'd_1', D: 'd_2', C: 'C', beta: 'β', toothed: 'z_b' },
     caption: 'The pitch line of the belt runs on the pitch circles. The teeth on the arc β of the small pulley carry the load.',
+  },
+  'mechanical/M-6206': {
+    figure: 'belt-axis', title: 'Carriage on a toothed belt',
+    labels: { L1: 'L_1', m: 'm', d: 'd', F: 'F' },
+    caption: 'The belt stretch from the driving pulley to the carriage (red) and the long way round over the idler hold the carriage like two springs. Both ends of the belt are clamped in the carriage.',
   },
   'mechanical/M-6302': {
     figure: 'sprocket', title: 'Chain wheel with three rollers',
@@ -1045,10 +1230,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tight: 'F_1', shaft: 'F_s', v: 'v', sag: 'f/l', toothed: 'q' },
     caption: 'The lower span pulls, the upper one hangs through under its own weight. The sag keeps a small tension in the slack side.',
   },
+  'mechanical/M-6310': {
+    figure: 'chain-climb', title: 'Worn chain on the chain wheel',
+    labels: { h: 'h_g', p: 'p' },
+    caption: 'Black: a new chain in the gaps. Red: a worn chain has longer links and rides higher, drawn much too large. When it gets near the tips of the teeth it jumps.',
+  },
   'mechanical/M-6311': {
     figure: 'hanging-chain', title: 'Chain between two points',
     labels: { l: 'l', f: 'f', H: 'H', T: 'T', angle: 'θ', s: 's' },
     caption: 'The tension is smallest in the middle, where it is horizontal, and largest at the supports. The flatter the chain hangs, the larger both get.',
+  },
+  'mechanical/M-6313': {
+    figure: 'chain-conveyor', title: 'Loaded chain on its track',
+    labels: { qm: 'q_m', v: 'v', L: 'L', b: 'β', F1: 'F_1', Fv: 'F_v' },
+    caption: 'The upper strand carries the load to the driving wheel. The lower strand comes back empty on its own track.',
   },
   'mechanical/M-6403': {
     figure: 'rope-reeving', title: 'Tackle with four falls',
@@ -1059,6 +1254,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'capstan', title: 'Rope around a drum',
     labels: { S1: 'S_1', S2: 'S_2', D: 'D', n: 'n', T: 'T' },
     caption: 'The rope force falls from the load side to the hand side with every turn n.',
+  },
+  'mechanical/M-6405': {
+    figure: 'rope-sheave', title: 'Rope in the groove and around the sheave',
+    labels: { d: 'd', D: 'D', F: 'F', w: 'ω', p: 'p' },
+    caption: 'The groove holds the rope over the angle ω. The pressure is highest at the bottom and falls to both sides.',
   },
   'mechanical/M-6406': {
     figure: 'hanging-rope', title: 'Rope that stretches under a load',
@@ -1085,6 +1285,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd', s: 's', c: 'c', F: 'F' },
     caption: 'The left flange holds the pin, the right one pushes on the bush. The pin bends like a short cantilever.',
   },
+  'mechanical/M-7005': {
+    figure: 'spider-coupling', title: 'Jaws with the rubber star between them',
+    labels: { D: 'D', di: 'd_i', b: 'b', T: 'T' },
+    caption: 'The dark jaws belong to one hub, the light ones to the other. For this direction of torque only the red arms are squeezed.',
+  },
+  'mechanical/M-7006': {
+    figure: 'gear-coupling', title: 'Crowned hub tilted in its sleeve',
+    labels: { th: 'θ', d: 'd', s: 's', Rc: 'R_c' },
+    caption: 'In a tilted hub each tooth slides along the sleeve once per turn by the way s. The crowning lets it roll instead of pressing on its end.',
+  },
+  'mechanical/M-7008': {
+    figure: 'coupling-offset', title: 'Shaft end pushed aside by the coupling',
+    labels: { Fr: 'F_r', F1: 'F_1', F2: 'F_2', a: 'a', l: 'l', dr: 'Δ r' },
+    caption: 'The two shafts are offset by Δr. The coupling pushes with the force F_r on the free end, and the bearings hold against it.',
+  },
   'mechanical/M-7009': {
     figure: 'coupling-drive', title: 'Two inertias with an elastic coupling',
     labels: { J1: 'J_1', J2: 'J_2', C: 'C', T1: 'T_i', n: 'n' },
@@ -1100,10 +1315,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b1: 'β_1', b2: 'β_2', L: 'L', e: 'e', n: 'n' },
     caption: 'With equal angles and forks in line the second joint takes back the uneven motion of the first one.',
   },
+  'mechanical/M-7012': {
+    figure: 'cross-forces', title: 'Cross of a universal joint',
+    labels: { F: 'F_max', Dk: 'D_k', d: 'd', s: 's' },
+    caption: 'One yoke pushes on two opposite pins, the other yoke holds the other two. The needles sit in the caps on the pins.',
+  },
   'mechanical/M-7013': {
     figure: 'safety-coupling', title: 'Shear pin and ball detent',
     labels: { d: 'd', F: 'F', a: 'α' },
     caption: 'Left: the pin shears where the two flanges meet. Right: the torque pushes the ball up the flank against the spring.',
+  },
+  'mechanical/M-7014': {
+    figure: 'fluid-coupling', title: 'Fluid coupling, upper half',
+    labels: { nP: 'n_P', nT: 'n_T', D: 'D', M: 'M' },
+    caption: 'The pump on the left throws the oil outwards and the turbine on the right takes up its swing. The oil only circles while the turbine is slower. D is the outside diameter of the oil space; half of it is drawn.',
   },
   'mechanical/M-7101': {
     figure: 'disc-clutch', title: 'Clutch with one disc',
@@ -1125,6 +1350,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { n1: 'n_1', n2: 'n_2', ns: 'n_s', ts: 't_s' },
     caption: 'The driving side slows down, the driven side speeds up. The shaded area is the slip; multiplied by the clutch torque it is the heat.',
   },
+  'mechanical/M-7107': {
+    figure: 'lining-wear', title: 'Lining on its plate',
+    labels: { h: 'h', A: 'A' },
+    caption: 'The lining (red) may wear by the depth h, down to the dashed line. Then rivets or grooves come to the surface.',
+  },
   'mechanical/M-7108': {
     figure: 'centrifugal-clutch', title: 'Shoes thrown outwards',
     labels: { D: 'D', rg: 'r_g', Fn: 'F_n', n: 'n' },
@@ -1139,6 +1369,26 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'roller-freewheel', title: 'Rollers between flats and ring',
     labels: { D: 'D', d: 'd', c: 'c', al: 'α', T: 'T' },
     caption: 'When the ring turns with the arrow, it drags the rollers into the narrow side of the gap and locks. The other way it runs free. The angle α is drawn larger than usual.',
+  },
+  'mechanical/M-7111': {
+    figure: 'magnet-clutch', title: 'Magnetic clutch, upper half',
+    labels: { d1: 'd_1', d2: 'd_2', d3: 'd_3', d4: 'd_4', g: 'g_0', F: 'F_o' },
+    caption: 'The coil (red) drives the flux through both poles and the armature. The armature is pulled across the gap g_0. d_1 to d_4 are diameters; half of each is drawn.',
+  },
+  'mechanical/M-7112': {
+    figure: 'clutch-pedal', title: 'From the pedal to the pressure plate',
+    labels: { Fp: 'F_p', sp: 's_p', d1: 'd_1', d2: 'd_2', Fb: 'F_b', s: 's', Fo: 'F_o' },
+    caption: 'The foot presses oil from the small to the larger piston. This moves the release bearing, and the levers lift the plate off the linings.',
+  },
+  'mechanical/M-7113': {
+    figure: 'synchro-ring', title: 'Ring on its cone, and the pointed teeth',
+    labels: { Fs: 'F_s', al: 'α', dm: 'd_m', b: 'b', th: 'θ' },
+    caption: 'Left: the ring grips the cone and drags the gear to the new speed. Right: until then the points of the teeth lie on each other and the sleeve cannot pass.',
+  },
+  'mechanical/M-7114': {
+    figure: 'wet-discs', title: 'Open clutch with oil, upper half',
+    labels: { do: 'd_o', di: 'd_i', h: 'h', Q: 'Q', n1: 'n_1', n2: 'n_2' },
+    caption: 'The oil flows outwards through the gaps and is sheared between discs that turn at different speeds. The gaps are drawn much too wide. d_o and d_i are diameters; half of each is drawn.',
   },
   'mechanical/M-7201': {
     figure: 'block-brake', title: 'Block on a lever',
@@ -1174,6 +1424,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'hot-drum', title: 'Heat leaves the brake',
     labels: { P: 'P', Pc: 'P_c', Pr: 'P_r', Ts: 'T_s', Ta: 'T_a' },
     caption: 'The friction heat P leaves the surface in two ways: with the moving air and by radiation. In steady work both together equal P.',
+  },
+  'mechanical/M-7209': {
+    figure: 'hoist-drum', title: 'Brake, gearbox, drum and load',
+    labels: { TB: 'T_B', i: 'i', D: 'D', m: 'm', v: 'v', F: 'F' },
+    caption: 'The brake (red) sits on the fast shaft, where the torque is small. Here the load hangs on two falls of rope, so each carries half of it.',
   },
   'mechanical/M-7211': {
     figure: 'braking-vehicle', title: 'Forces on a braking vehicle',
@@ -1235,6 +1490,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', d: 'd', n: 'n', st: 'σ_t', sr: 'σ_r' },
     caption: 'Right: stresses from the centre to the edge. The hoop stress is highest at the bore. The radial stress is zero at both edges.',
   },
+  'mechanical/M-7312': {
+    figure: 'duty-cycle-heat', title: 'Load and temperature over several cycles',
+    labels: { x: 'x_j', h: 'h_max', t: 't_j' },
+    caption: 'Below, the load of each step; above, the temperature. After some time each cycle begins and ends at the same temperature.',
+  },
   'mechanical/M-7313': {
     figure: 'friction-wheels', title: 'Two wheels pressed together',
     labels: { FN: 'F_N', d1: 'd_1', d2: 'd_2', T1: 'T_1', T2: 'T_2', a: 'a' },
@@ -1289,6 +1549,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'eccentric-cam', title: 'Eccentric disc',
     labels: { e: 'e', D: 'D', Dr: 'D_r', phi: 'φ' },
     caption: 'The disc turns about the small circle, not about its own centre. The angle φ starts where the follower is lowest.',
+  },
+  'mechanical/M-8013': {
+    figure: 'dwell-vibration', title: 'Lift of the cam and motion of the follower',
+    labels: { h: 'h', th: 't_h', xr: 'x_r' },
+    caption: 'Dashed: the lift that the cam gives. Red: the end of a soft follower, with the error drawn larger than it is. After the stroke it swings on with the amplitude x_r.',
   },
   'mechanical/M-8101': {
     figure: 'mechanism-joints', title: 'Joints of a mechanism',
@@ -1345,15 +1610,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { t: 't', b: 'b', d2: 'd_2', d3: 'd_3' },
     caption: 'The round cord is squeezed to the depth t. The free room beside it takes up swelling and thermal expansion. The bottom of the groove has the diameter d_3.',
   },
+  'mechanical/M-8207': {
+    figure: 'lip-seal', title: 'Lip on the shaft, held by its spring',
+    labels: { w: 'w', Fg: 'F_g', p: 'p', d: 'd', q: 'P' },
+    caption: 'The garter spring pulls the lip on to the shaft. The heat of the narrow contact flows along the shaft to both sides. d is the diameter; half is drawn.',
+  },
   'mechanical/M-8208': {
     figure: 'face-seal', title: 'Mechanical seal, upper half',
     labels: { da: 'd_a', di: 'd_i', dh: 'd_h', p: 'p', Fs: 'F_s', pf: 'p_f' },
     caption: 'The rotating ring slides on the resting ring at the red line. Above d_h the fluid presses the faces together.',
   },
+  'mechanical/M-8209': {
+    figure: 'seal-film', title: 'Film between the two seal rings',
+    labels: { hi: 'h_i', dh: 'Δ h', p: 'p', Q: 'Q', L: 'L' },
+    caption: 'The gap is drawn far too wide. The fluid is under pressure outside and creeps inwards between the rings; its pressure falls on the way (red).',
+  },
   'mechanical/M-8210': {
     figure: 'stuffing-box', title: 'Packing around a shaft',
     labels: { F: 'F_0', d: 'd', D: 'D', L: 'L', p: 'p' },
     caption: 'The gland on the right presses the rings. Their pressure on the shaft falls towards the fluid on the left.',
+  },
+  'mechanical/M-8212': {
+    figure: 'labyrinth', title: 'Labyrinth seal, upper half',
+    labels: { Pu: 'P_u', Pd: 'P_d', W: 'W', c: 'δ', D: 'D' },
+    caption: 'In every gap the gas speeds up, and in the chamber behind it whirls and loses this speed. So each tooth takes a part of the pressure. D is a diameter; half of it is drawn.',
   },
   'mechanical/M-8301': {
     figure: 'bonded-lap', title: 'Glued lap joint and scarf joint',
@@ -1364,6 +1644,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bond-stress', title: 'Shear stress along the overlap',
     labels: { F: 'F', l: 'l', t1: 't_1', t2: 't_2', tau1: 'τ_1', tau2: 'τ_2', tm: 'τ_m', tmin: 'τ_min' },
     caption: 'The curve belongs to the glue line above it. The ends carry the most, the middle almost nothing.',
+  },
+  'mechanical/M-8303': {
+    figure: 'bonded-shaft', title: 'Shaft glued into a hub',
+    labels: { T: 'T', Fa: 'F_a', d: 'd', L: 'L' },
+    caption: 'The adhesive (red, drawn much too thick) fills the gap over the whole length and is loaded in shear.',
+  },
+  'mechanical/M-8305': {
+    figure: 'snap-hook', title: 'Snap hook behind the edge that holds it',
+    labels: { L: 'L', h: 'h', y: 'y', a1: 'α_1', W1: 'W_1' },
+    caption: 'Dashed: on the way in, the slope of the head slides over the edge and the hook bends up by the undercut y. The largest strain is at the root, or further out in a hook with a strong taper.',
+  },
+  'mechanical/M-8306': {
+    figure: 'annular-snap', title: 'Cap that snaps over a tube',
+    labels: { d: 'd', t: 't', c: 'c', W1: 'W_1', q: 'q' },
+    caption: 'The bead inside the cap has to stretch over the bead of the tube. The end of the wall is a distance c away, and the shorter it is, the easier the wall gives way.',
+  },
+  'mechanical/M-8307': {
+    figure: 'press-fit', title: 'Metal pin pressed into a plastic boss',
+    labels: { p: 'p_0', d: 'd', D: 'D', di: 'd_h', l: 'L', F: 'F_a', T: 'T' },
+    caption: 'The pin is larger than the hole by the interference and stretches the boss. With time the plastic creeps and the pressure fades, while the size stays the same.',
+  },
+  'mechanical/M-8308': {
+    figure: 'plastic-boss', title: 'Screw in a plastic boss',
+    labels: { TA: 'T_u', FV: 'F_V', D: 'D', d: 'd', db: 'd_b', le: 'l_e', dh: 'd_h' },
+    caption: 'The screw cuts its thread into the hole and stretches between head and thread. The boss is pressed apart by the flanks.',
+  },
+  'mechanical/M-8309': {
+    figure: 'film-hinge', title: 'Living hinge, flat and folded',
+    labels: { l: 'l', t: 't', g: 'g', r: 'r' },
+    caption: 'Left as moulded, right folded by half a turn. The outer face of the web gets longer, the inner one shorter; r is the radius of the middle of the web.',
+  },
+  'mechanical/M-8310': {
+    figure: 'plastic-insert', title: 'Metal insert in a plastic boss',
+    labels: { D: 'D', Db: 'D_b', L: 'L', d: 'd', F: 'F' },
+    caption: 'A pull on the screw shears the plastic along the red faces. If the boss is thin, it tears off below the insert instead.',
   },
   'mechanical/P-101': {
     figure: 'pipe-section', title: 'Pipe cross section',
@@ -2275,6 +2590,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Smax: 'S_max,t', Smin: 'S_min,t' },
     caption: 'Each part grows in proportion to its diameter, its expansion coefficient and its own temperature rise. A hole that grows more than the shaft moves the two zones apart; a shaft that grows more moves them together.',
   },
+  'mechanical/M-1015': {
+    figure: 'material-condition', title: 'Allowed tolerance over the size of a hole',
+    labels: { T: 'T', Tmax: 'T_max', dM: 'd_M', dL: 'd_L', da: 'd_a', tz: 't_z' },
+    caption: 'With the maximum material condition the tolerance starts with T at the smallest hole and grows by the same amount as the hole. The red point is a measured hole.',
+  },
+  'mechanical/M-1016': {
+    figure: 'hole-position', title: 'Clearance of the screw and zone of the hole axis',
+    labels: { F: 'F', H: 'H', T: 'T_1', x: 'x', y: 'y' },
+    caption: 'The hole axis may lie anywhere in the red zone, drawn much too large. The red point is a measured hole with the offsets x and y.',
+  },
+  'mechanical/M-1018': {
+    figure: 'cone-taper', title: 'Cone with its angle at the tip',
+    labels: { D: 'D', d: 'd', L: 'L', a: 'α' },
+    caption: 'The taper is the difference of the diameters over the length. The lathe slide is set to half of the angle.',
+  },
   'mechanical/M-1111': {
     figure: 'elastic-cube', title: 'Pull, shear and pressure',
     labels: { E: 'E', nu: 'ν', G: 'G', K: 'K' },
@@ -2289,6 +2619,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bell-overlap', title: 'Scatter of stress and strength',
     labels: { T: 'σ_m', S: 'S', sT: 's_σ', sS: 's_S', P: 'P_f' },
     caption: 'A part fails when its strength is below its stress. This can happen only where the two curves overlap.',
+  },
+  'mechanical/M-1212': {
+    figure: 'notch-hyperbola', title: 'Stress and strain at a notch',
+    labels: { se: 'σ_e', smax: 'σ_max', emax: 'ε_max' },
+    caption: 'The dashed straight line is the elastic calculation, the black curve the real material. The answer lies where the red curve, on which stress times strain stays the same, meets the black one.',
   },
   'mechanical/M-1213': {
     figure: 'curved-beam', title: 'Hook and the stress in its section',
@@ -2320,10 +2655,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { stress: 'σ_eq', limit: 'σ_f' },
     caption: 'Stress amplitude against cycles on logarithmic axes. Below the limit σ_f the line goes on or stops, depending on the choice made. The amplitude σ_eq, held constant, would do the same damage as the whole spectrum.',
   },
+  'mechanical/M-1307': {
+    figure: 'rainflow-history', title: 'Stress over time with its cycles',
+    labels: { sj: 'σ_j', dg: 'Δ σ', sm: 'σ_m' },
+    caption: 'The small swings (red) are closed loops: the stress comes back to where it left the larger swing. What is left without them is the largest cycle.',
+  },
   'mechanical/M-1308': {
     figure: 'load-steps', title: 'Load spectrum and its equivalent load',
     labels: { F: 'F_i', n: 'n_i', eq: 'F_eq', max: 'F_max' },
     caption: 'Each bar is one step with its load and its number of cycles. The dashed line does the same damage as all steps together.',
+  },
+  'mechanical/M-1309': {
+    figure: 'stress-element', title: 'Amplitudes on a small element',
+    labels: { sx: 'σ_xa', sy: 'σ_ya', txy: 'τ_a' },
+    caption: 'All amplitudes rise and fall together. The criterion uses them like an equivalent stress and adds the mean normal stresses.',
   },
   'mechanical/M-1315': {
     figure: 'life-curve', title: 'Share of parts that still run',
@@ -2370,10 +2715,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { h: 'h_min', rq1: 'Rq_1', rq2: 'Rq_2' },
     caption: 'The film has to be thicker than the peaks of both surfaces together. At three times the combined roughness they hardly ever touch.',
   },
+  'mechanical/M-1417': {
+    figure: 'stribeck-curve', title: 'Friction over the Hersey number',
+    labels: { mu: 'μ', H: 'H', Htr: 'H_tr' },
+    caption: 'Left of the lowest point the surfaces touch and friction rises steeply. Right of it the oil carries, and friction grows with the speed.',
+  },
   'mechanical/M-1418': {
     figure: 'wear-slider', title: 'Block that wears off on its track',
     labels: { F: 'F', v: 'v', h: 'h', A: 'A', s: 's' },
     caption: 'The red layer of the depth h is worn off after the way s.',
+  },
+  'mechanical/M-1419': {
+    figure: 'flash-contact', title: 'Sliding rollers and the temperature in their contact',
+    labels: { w: 'w', v1: 'v_1', v2: 'v_2', tc: 't_c', tM: 't_M', b: 'b' },
+    caption: 'A point of the surface runs through the contact from left to right. It heats up to t_c just behind the middle and cools down behind the contact.',
   },
   'mechanical/M-1421': {
     figure: 'oil-cooling', title: 'Oil that carries away the heat',
@@ -2470,6 +2825,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { J1: 'J_1', J2: 'J_2', k1: 'k_1', k2: 'k_2', n1: 'n_1', n2: 'n_2' },
     caption: 'Seen from the fast shaft, the inertia and the stiffness on the slow shaft shrink with the square of the speed ratio n_2/n_1.',
   },
+  'mechanical/M-2113': {
+    figure: 'two-plane-rotor', title: 'Rotor with two heavy spots and two balancing masses',
+    labels: { mA: 'm_A', mB: 'm_B', zA: 'z_A', zB: 'z_B', F1: 'F_1', F2: 'F_2' },
+    caption: 'Red: the heavy spots of the rotor. Dark: the masses in the two correction planes. Positions are measured from any fixed point on the axis, here from bearing 1.',
+  },
+  'mechanical/M-2115': {
+    figure: 'shaft-alignment', title: 'Machine to be moved, seen from the side',
+    labels: { y0: 'y_0', l1: 'l_1', l2: 'l_2', h1: 'h_1', h2: 'h_2' },
+    caption: 'The right machine lies too low and leans, drawn much too large. y_0 is measured at the coupling and counts upwards, so it is negative here. The shims h_1 and h_2 bring the shaft up into line.',
+  },
   'mechanical/M-2116': {
     figure: 'shaft-growth', title: 'Fixed and floating bearing',
     labels: { L: 'L', dL: 'Δ L', ts: 't_s', th: 't_h' },
@@ -2485,15 +2850,55 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd', D: 'D', b: 'b', h: 'h', t: 't', l: 'l' },
     caption: 'The slot in the shaft is t deep. The key is sheared at the shaft surface over the length l and the width b.',
   },
+  'mechanical/M-2209': {
+    figure: 'taper-key', title: 'Key with a slope between shaft and hub',
+    labels: { Fe: 'F_e', N: 'N', l: 'l', d: 'd', b: 'b', pm: 'p_max', T: 'T_R' },
+    caption: 'Left: driven in, the wedge presses hub and shaft apart. The slope is drawn much too steep. Right: under torque the pressure on the key moves to one edge until the hub starts to slip.',
+  },
+  'mechanical/M-2210': {
+    figure: 'sliding-key', title: 'Hub pushed along a feather key',
+    labels: { Fa: 'F_a', rf: 'r_f', l: 'l', d: 'd', t: 't', Ft: 'F_t' },
+    caption: 'Left: a fork pushes the hub beside the axis. Right: with one key the hub bears on the key and on the opposite side of the shaft (red).',
+  },
+  'mechanical/M-2306': {
+    figure: 'spline-pins', title: 'Pins in opposite spaces of a splined shaft',
+    labels: { M: 'M_p', Dp: 'D_p', d: 'd' },
+    caption: 'A spline with 12 teeth and 30° pressure angle. The two pins (red) touch the flanks near the pitch circle, and the micrometer reads across them.',
+  },
   'mechanical/M-2307': {
     figure: 'spline-section', title: 'Splined shaft in its hub',
     labels: { da: 'd_a', di: 'd_i', df: 'd_f', T: 'T', s: 's' },
     caption: 'The teeth touch between the diameters d_i and d_a. The pressure acts on one side of each tooth, drawn in red.',
   },
+  'mechanical/M-2314': {
+    figure: 'trilobe-shaft', title: 'Shaft of constant width',
+    labels: { d1: 'd_1', d2: 'd_2', d3: 'd_3', p: 'p_max' },
+    caption: 'The outline is as wide in every direction as a circle of the diameter d_1. Under torque one half of each side presses (red).',
+  },
+  'mechanical/M-2315': {
+    figure: 'square-profile', title: 'Four sides with corners on a circle',
+    labels: { d1: 'd_1', d2: 'd_2', p: 'p_max' },
+    caption: 'The corners lie on the circle d_1 and have play in the hub. Under torque the leading half of every side presses, hardest near the corner (red).',
+  },
+  'mechanical/M-2316': {
+    figure: 'flat-shaft', title: 'Square shaft end in its hub',
+    labels: { s: 's', T: 'T', p: 'p', L: 'L' },
+    caption: 'Each flat presses only with its leading half. The pressure p at the edge is the largest.',
+  },
+  'mechanical/M-2317': {
+    figure: 'face-teeth', title: 'Teeth of a face coupling, rolled out flat',
+    labels: { F: 'F_V', Ft: 'F_t', phi: 'φ', h: 'h', p: 'p' },
+    caption: 'The torque pushes along the row and presses on the red flanks. Because they lean, the halves want to move apart; the clamping force holds them.',
+  },
   'mechanical/M-2401': {
     figure: 'press-fit', title: 'Hub pressed on a shaft',
     labels: { p: 'p_max', d: 'd', D: 'D', di: 'd_i', l: 'l' },
     caption: 'Before joining, the shaft is larger than the bore of the hub by the interference. Together they press on each other with the pressure p, and friction over the length l carries torque and axial force.',
+  },
+  'mechanical/M-2403': {
+    figure: 'yield-ring', title: 'Hub with a yielded zone at the bore',
+    labels: { d: 'd', Dc: 'D_c', D: 'D', p: 'p' },
+    caption: 'The metal around the bore (red) has yielded up to the diameter D_c. The ring outside it is still elastic and keeps up the pressure p.',
   },
   'mechanical/M-2404': {
     figure: 'press-fit', title: 'Pressing a shaft into a hub',
@@ -2510,15 +2915,55 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p: 'p', d: 'd', D: 'D', di: 'd_i', l: 'l', th: 'Δ t_h', ts: 'Δ t_s' },
     caption: 'At speed the hub grows more than the shaft and the pressure p falls. A hub that is warmer than the shaft loses more of its grip.',
   },
+  'mechanical/M-2409': {
+    figure: 'layered-fit', title: 'Shaft, sleeve and hub',
+    labels: { d1: 'd_1', d2: 'd_2', d3: 'd_3', p1: 'p_1', p2: 'p_2' },
+    caption: 'The two press fits (red) act on each other: the outer pressure squeezes the sleeve and raises the pressure on the shaft.',
+  },
+  'mechanical/M-2412': {
+    figure: 'oil-taper', title: 'Hub pushed up a taper on oil, upper half',
+    labels: { po: 'p_o', Fp: 'F_p', a: 'a', d: 'd', D: 'D', l: 'l' },
+    caption: 'Oil (red) is pumped through the shaft into the joint until the hub floats. Then it is pushed up by the way a. d and D are diameters; half of each is drawn.',
+  },
   'mechanical/M-2413': {
     figure: 'taper-hub', title: 'Tapered shaft end in a hub',
     labels: { F: 'F_a', d: 'd_m', D: 'D', l: 'l', g: 'γ', p: 'p' },
     caption: 'The force presses the hub onto the cone and makes the pressure p. The angle is drawn much too large.',
   },
+  'mechanical/M-2414': {
+    figure: 'taper-rings', title: 'Three pairs of taper rings, upper half',
+    labels: { FV: 'F_V', d: 'd', D: 'D', l: 'l', p: 'p' },
+    caption: 'The clamping force pushes the cones over each other. The outer rings press on the hub, the inner ones on the shaft. Friction uses up a part of the force in every pair, so the pressure falls from left to right.',
+  },
+  'mechanical/M-2415': {
+    figure: 'shrink-disc', title: 'Shrink disc on a hollow hub, upper half',
+    labels: { FV: 'F_V', beta: 'β', l: 'l', d: 'd', D: 'D', pa: 'p_a' },
+    caption: 'The screws pull the two outer rings over the double cone. The inner ring presses on the hub with p_a, and the hub grips the shaft. d and D are diameters; half of each is drawn.',
+  },
   'mechanical/M-2503': {
     figure: 'cross-pin', title: 'Pin through hub and shaft',
     labels: { T: 'T', d: 'd', D: 'D', dp: 'd_p', p1: 'p_1', p2: 'p_2' },
     caption: 'The pin is cut at the two dashed lines. The red areas show the pressure on it: growing outwards in the shaft, even in the hub.',
+  },
+  'mechanical/M-2506': {
+    figure: 'ring-groove', title: 'Ring in its groove, upper half',
+    labels: { F: 'F', g: 'g', n: 'n', s: 's', d1: 'd_1', d2: 'd_2', h: 'h' },
+    caption: 'The part presses on the ring outside its chamfer, the wall of the groove holds against it. The distance h between the two forces tips the ring. d_1 and d_2 are diameters.',
+  },
+  'mechanical/M-2507': {
+    figure: 'ring-lift', title: 'Ring on a turning shaft',
+    labels: { n: 'n', b: 'b', d2: 'd_2', R: 'R' },
+    caption: 'Centrifugal force (red) bends the ring open. At the loosening speed it no longer grips the bottom of the groove.',
+  },
+  'mechanical/M-2508': {
+    figure: 'ring-pliers', title: 'Ring before and during fitting',
+    labels: { d3: 'd_3', d1: 'd_1', F: 'F', b: 'b' },
+    caption: 'The pliers pull at the ends. The bending is largest opposite the gap, and there the ring is widest, so it stays round. Dashed: the free ring.',
+  },
+  'mechanical/M-2511': {
+    figure: 'shaft-shoulder', title: 'Ring against a shaft shoulder, upper half',
+    labels: { Fa: 'F_a', d: 'd', D: 'D', r: 'r', c1: 'c_1', h: 'h', p: 'p' },
+    caption: 'The ring touches the shoulder only between its chamfer and the edge of the shoulder (red). d and D are diameters; half of each is drawn.',
   },
   'mechanical/M-3005': {
     figure: 'rolling-bearing', title: 'Rolling bearing under radial load',
@@ -2529,6 +2974,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'rolling-bearing', title: 'Rolling bearing under static load',
     labels: { P: 'P_0' },
     caption: 'The most heavily loaded rolling element at the bottom presses a small dent into the raceway. At P_0 = C_0 the dent is about 0.0001 of the diameter of the rolling element.',
+  },
+  'mechanical/M-3010': {
+    figure: 'bearing-clearance', title: 'Bearing between shaft and housing, upper half',
+    labels: { G: 'G_op', di: 'δ_i', de: 'δ_e', ti: 't_i', te: 't_e', d: 'd', D: 'D' },
+    caption: 'The fits push the races towards each other, and the warmer inner ring grows more than the outer one. What is left over the ball is the operating clearance. d and D are diameters; half of each is drawn.',
   },
   'mechanical/M-3011': {
     figure: 'ball-groove', title: 'Ball touching both grooves',

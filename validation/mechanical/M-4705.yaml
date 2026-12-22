@@ -1,0 +1,378 @@
+calculation: mechanical/M-4705
+cases:
+- id: M-4705-V1
+  title: Three planets, gears held in bearings
+  kind: hand_calculation
+  source: Every possible set of loaded planets tried; forces from the balance of force and moment.
+  inputs:
+    torque:
+      value: 500.0
+      unit: N*m
+    sun_diameter:
+      value: 80.0
+      unit: mm
+    mesh_stiffness:
+      value: 200.0
+      unit: N/um
+    allowable_force:
+      value: 8000.0
+      unit: N
+    planets:
+    - error:
+        value: 10.0
+        unit: um
+    - error:
+        value: -5.0
+        unit: um
+    - error:
+        value: 0.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      load_sharing_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 5833.33333
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_force:
+        value: 2833.33333
+        unit: N
+        rel_tol: 1.0e-06
+      even_force:
+        value: 4166.66667
+        unit: N
+        rel_tol: 1.0e-06
+      working_planets:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_stiffness:
+        value: 200.0
+        unit: N/um
+        rel_tol: 1.0e-06
+      even_deflection:
+        value: 20.8333333
+        unit: um
+        rel_tol: 1.0e-06
+      error_spread:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      force_1:
+        value: 5833.33333
+        unit: N
+        rel_tol: 1.0e-06
+      force_2:
+        value: 2833.33333
+        unit: N
+        rel_tol: 1.0e-06
+      force_3:
+        value: 3833.33333
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.9166667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4705-V2
+  title: Four planets, floating sun
+  kind: hand_calculation
+  source: Every possible set of loaded planets tried; forces from the balance of force and moment.
+  inputs:
+    torque:
+      value: 800.0
+      unit: N*m
+    sun_diameter:
+      value: 100.0
+      unit: mm
+    mesh_stiffness:
+      value: 300.0
+      unit: N/um
+    central_gear: floating
+    planets:
+    - error:
+        value: 15.0
+        unit: um
+    - error:
+        value: -10.0
+        unit: um
+    - error:
+        value: 5.0
+        unit: um
+    - error:
+        value: 0.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      load_sharing_factor:
+        value: 1.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 6250.0
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_force:
+        value: 1750.0
+        unit: N
+        rel_tol: 1.0e-06
+      even_force:
+        value: 4000.0
+        unit: N
+        rel_tol: 1.0e-06
+      working_planets:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_stiffness:
+        value: 300.0
+        unit: N/um
+        rel_tol: 1.0e-06
+      even_deflection:
+        value: 13.3333333
+        unit: um
+        rel_tol: 1.0e-06
+      error_spread:
+        value: 25.0
+        unit: um
+        rel_tol: 1.0e-06
+      force_1:
+        value: 6250.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_2:
+        value: 1750.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_3:
+        value: 6250.0
+        unit: N
+        rel_tol: 1.0e-06
+      central_shift:
+        value: 7.07106781
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4705-V3
+  title: Five planets on flexible pins
+  kind: hand_calculation
+  source: Every possible set of loaded planets tried; forces from the balance of force and moment.
+  inputs:
+    torque:
+      value: 3000.0
+      unit: N*m
+    sun_diameter:
+      value: 120.0
+      unit: mm
+    mesh_stiffness:
+      value: 400.0
+      unit: N/um
+    pin_stiffness:
+      value: 100.0
+      unit: N/um
+    planets:
+    - error:
+        value: 20.0
+        unit: um
+    - error:
+        value: 0.0
+        unit: um
+    - error:
+        value: -15.0
+        unit: um
+    - error:
+        value: 10.0
+        unit: um
+    - error:
+        value: 5.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      load_sharing_factor:
+        value: 1.128
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 11280.0
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_force:
+        value: 8480.0
+        unit: N
+        rel_tol: 1.0e-06
+      even_force:
+        value: 10000.0
+        unit: N
+        rel_tol: 1.0e-06
+      working_planets:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_stiffness:
+        value: 80.0
+        unit: N/um
+        rel_tol: 1.0e-06
+      even_deflection:
+        value: 125.0
+        unit: um
+        rel_tol: 1.0e-06
+      error_spread:
+        value: 35.0
+        unit: um
+        rel_tol: 1.0e-06
+      force_1:
+        value: 11280.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_2:
+        value: 9680.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_3:
+        value: 8480.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4705-B1
+  title: Three planets around a floating sun
+  kind: boundary
+  source: Three forces without a resultant are equal, whatever the errors are.
+  inputs:
+    torque:
+      value: 600.0
+      unit: N*m
+    sun_diameter:
+      value: 80.0
+      unit: mm
+    mesh_stiffness:
+      value: 250.0
+      unit: N/um
+    central_gear: floating
+    planets:
+    - error:
+        value: 30.0
+        unit: um
+    - error:
+        value: -20.0
+        unit: um
+    - error:
+        value: 5.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      load_sharing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 5000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-4705-W1
+  title: Low torque, one planet idle
+  kind: hand_calculation
+  source: Every possible set of loaded planets tried; forces from the balance of force and moment.
+  inputs:
+    torque:
+      value: 100.0
+      unit: N*m
+    sun_diameter:
+      value: 80.0
+      unit: mm
+    mesh_stiffness:
+      value: 200.0
+      unit: N/um
+    allowable_force:
+      value: 1000.0
+      unit: N
+    planets:
+    - error:
+        value: 40.0
+        unit: um
+    - error:
+        value: 0.0
+        unit: um
+    - error:
+        value: -60.0
+        unit: um
+  expect:
+    warnings:
+    - planet_unloaded
+    - overloaded
+    results:
+      load_sharing_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      smallest_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      even_force:
+        value: 833.333333
+        unit: N
+        rel_tol: 1.0e-06
+      working_planets:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      path_stiffness:
+        value: 200.0
+        unit: N/um
+        rel_tol: 1.0e-06
+      even_deflection:
+        value: 4.16666667
+        unit: um
+        rel_tol: 1.0e-06
+      error_spread:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+      force_1:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_2:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      force_3:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      utilization:
+        value: 250.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4705-R1
+  title: Two planets around a floating sun
+  kind: reject
+  source: Two planets do not hold it sideways.
+  inputs:
+    torque:
+      value: 100.0
+      unit: N*m
+    sun_diameter:
+      value: 80.0
+      unit: mm
+    mesh_stiffness:
+      value: 200.0
+      unit: N/um
+    central_gear: floating
+    planets:
+    - error:
+        value: 0.0
+        unit: um
+    - error:
+        value: 5.0
+        unit: um
+  expect_error: out_of_scope

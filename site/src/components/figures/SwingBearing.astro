@@ -1,0 +1,19 @@
+---
+/** Bearing whose inner ring swings with a lever. Slots: th, Dw, Dpw, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 140, cy = 142;
+const ball = Array.from({ length: 9 }, (_, i) => [cx + 81 * Math.cos((i * 2 * Math.PI) / 9 - Math.PI / 2), cy + 81 * Math.sin((i * 2 * Math.PI) / 9 - Math.PI / 2)]);
+const at = (r: number, d: number) => `${(cx + r * Math.cos((d * Math.PI) / 180)).toFixed(1)} ${(cy + r * Math.sin((d * Math.PI) / 180)).toFixed(1)}`;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Ball bearing with a lever on its inner ring. The lever swings by the same angle to both sides of the middle.">
+  <Defs />
+  <circle cx={cx} cy={cy} r="118" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="98" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="64" fill="#e6b8a5" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="44" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5">{ball.map(([x, y]) => <circle cx={x} cy={y} r="17" />)}</g>
+  <path d={`M${at(20, -90)} L${at(262, -2)} L${at(262, 2)} L${at(20, 90)} A20 20 0 0 1 ${at(20, -90)} Z`} fill="#e6b8a5" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><circle cx={cx} cy={cy} r="81" stroke-dasharray="12 4 2 4" /><path d={`M${cx} ${cy} L${at(268, -24)} M${cx} ${cy} L${at(268, 24)}`} stroke-dasharray="4 4" /><path d="M52 40 L89 80" /></g>
+  <g stroke="#b93a0a" stroke-width="2.2" fill="none"><path d={`M${at(232, -4)} A232 232 0 0 0 ${at(232, -23)}`} marker-end="url(#af)" /><path d={`M${at(232, 4)} A232 232 0 0 1 ${at(232, 23)}`} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.Dw} x="52" y="34" anchor="end" /></g><g class="sym load halo"><Sym s={l.th} x="380" y="98" /><Sym s={l.th} x="380" y="194" /></g>
+</svg>

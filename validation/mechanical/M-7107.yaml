@@ -1,0 +1,286 @@
+calculation: mechanical/M-7107
+cases:
+- id: M-7107-V1
+  title: Brake lining, work given
+  kind: hand_calculation
+  source: Wear of one operation as a thickness, then counted until the lining is gone.
+  inputs:
+    work_per_operation:
+      value: 25.0
+      unit: kJ
+    wear_rate:
+      value: 0.15
+      unit: cm**3/MJ
+    lining_area:
+      value: 200.0
+      unit: cm**2
+    wear_depth:
+      value: 3.0
+      unit: mm
+    operations_per_hour:
+      value: 60.0
+      unit: 1/h
+    wanted_life:
+      value: 500.0
+      unit: h
+  expect:
+    warnings:
+    - life_short
+    results:
+      operations:
+        value: 16000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_used:
+        value: 25.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_work:
+        value: 400.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      wear_volume:
+        value: 60.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      wear_per_thousand:
+        value: 187.5
+        unit: um
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 125.0
+        unit: J/cm**2
+        rel_tol: 1.0e-06
+      life:
+        value: 266.666667
+        unit: h
+        rel_tol: 1.0e-06
+      mean_power_per_area:
+        value: 2083.33333
+        unit: mW/cm**2
+        rel_tol: 1.0e-06
+      depth_needed:
+        value: 5.625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7107-V2
+  title: Clutch that accelerates a flywheel against a load
+  kind: hand_calculation
+  source: Wear of one operation as a thickness, then counted until the lining is gone.
+  inputs:
+    inertia:
+      value: 1.2
+      unit: kg*m**2
+    speed_difference:
+      value: 1450.0
+      unit: rpm
+    drive_share: 1.4
+    wear_rate:
+      value: 0.1
+      unit: cm**3/MJ
+    lining_area:
+      value: 350.0
+      unit: cm**2
+    wear_depth:
+      value: 2.5
+      unit: mm
+    operations_per_hour:
+      value: 20.0
+      unit: 1/h
+    wanted_life:
+      value: 2000.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      operations:
+        value: 45178.8869
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_used:
+        value: 19.3674537
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_work:
+        value: 875.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      wear_volume:
+        value: 87.5
+        unit: cm**3
+        rel_tol: 1.0e-06
+      wear_per_thousand:
+        value: 55.335582
+        unit: um
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 55.335582
+        unit: J/cm**2
+        rel_tol: 1.0e-06
+      life:
+        value: 2258.94434
+        unit: h
+        rel_tol: 1.0e-06
+      mean_power_per_area:
+        value: 307.4199
+        unit: mW/cm**2
+        rel_tol: 1.0e-06
+      depth_needed:
+        value: 2.21342328
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7107-V3
+  title: Operations only
+  kind: hand_calculation
+  source: Wear of one operation as a thickness, then counted until the lining is gone.
+  inputs:
+    work_per_operation:
+      value: 5.0
+      unit: kJ
+    wear_rate:
+      value: 0.2
+      unit: cm**3/MJ
+    lining_area:
+      value: 60.0
+      unit: cm**2
+    wear_depth:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      operations:
+        value: 9000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_used:
+        value: 5.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_work:
+        value: 45.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      wear_volume:
+        value: 9.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      wear_per_thousand:
+        value: 166.666667
+        unit: um
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 83.3333333
+        unit: J/cm**2
+        rel_tol: 1.0e-06
+- id: M-7107-B1
+  title: One operation wears it off
+  kind: boundary
+  source: The work of one operation takes exactly the whole volume.
+  inputs:
+    work_per_operation:
+      value: 1000.0
+      unit: kJ
+    wear_rate:
+      value: 10.0
+      unit: cm**3/MJ
+    lining_area:
+      value: 100.0
+      unit: cm**2
+    wear_depth:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      operations:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7107-W1
+  title: Too much work at once
+  kind: hand_calculation
+  source: Wear of one operation as a thickness, then counted until the lining is gone.
+  inputs:
+    work_per_operation:
+      value: 100.0
+      unit: kJ
+    wear_rate:
+      value: 0.15
+      unit: cm**3/MJ
+    lining_area:
+      value: 200.0
+      unit: cm**2
+    wear_depth:
+      value: 3.0
+      unit: mm
+    allowable_work_per_area:
+      value: 200.0
+      unit: J/cm**2
+  expect:
+    warnings:
+    - work_too_high
+    results:
+      operations:
+        value: 4000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      work_used:
+        value: 100.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_work:
+        value: 400.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      wear_volume:
+        value: 60.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      wear_per_thousand:
+        value: 750.0
+        unit: um
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 500.0
+        unit: J/cm**2
+        rel_tol: 1.0e-06
+- id: M-7107-R1
+  title: Inertia without a speed
+  kind: reject
+  source: The work depends on the speed.
+  inputs:
+    inertia:
+      value: 1.2
+      unit: kg*m**2
+    wear_rate:
+      value: 0.15
+      unit: cm**3/MJ
+    lining_area:
+      value: 200.0
+      unit: cm**2
+    wear_depth:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input
+- id: M-7107-R2
+  title: Life without operations per hour
+  kind: reject
+  source: Hours cannot be compared.
+  inputs:
+    work_per_operation:
+      value: 25.0
+      unit: kJ
+    wear_rate:
+      value: 0.15
+      unit: cm**3/MJ
+    lining_area:
+      value: 200.0
+      unit: cm**2
+    wear_depth:
+      value: 3.0
+      unit: mm
+    wanted_life:
+      value: 500.0
+      unit: h
+  expect_error: missing_input

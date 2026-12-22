@@ -1,0 +1,323 @@
+calculation: mechanical/M-2511
+cases:
+- id: M-2511-V1
+  title: Gear against a shoulder
+  kind: hand_calculation
+  source: Ring face cut into thin rings and summed up; needed width searched.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    shoulder_diameter:
+      value: 60.0
+      unit: mm
+    axial_force:
+      value: 12.0
+      unit: kN
+    corner_radius:
+      value: 1.6
+      unit: mm
+    part_chamfer:
+      value: 2.0
+      unit: mm
+    edge_chamfer:
+      value: 0.5
+      unit: mm
+    allowable_pressure:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      face_pressure:
+        value: 27.0422558
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_area:
+        value: 443.749962
+        unit: mm**2
+        rel_tol: 1.0e-06
+      covered_height:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      force_diameter:
+        value: 56.5368732
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_safety:
+        value: 3.69791635
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 44.3749962
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2511-V2
+  title: Narrow collar
+  kind: hand_calculation
+  source: Ring face cut into thin rings and summed up; needed width searched.
+  inputs:
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    shoulder_diameter:
+      value: 54.0
+      unit: mm
+    axial_force:
+      value: 20.0
+      unit: kN
+    corner_radius:
+      value: 1.0
+      unit: mm
+    part_chamfer:
+      value: 1.5
+      unit: mm
+    edge_chamfer:
+      value: 1.0
+      unit: mm
+    collar_width:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 350.0
+      unit: MPa
+    allowable_pressure:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      face_pressure:
+        value: 29.7833812
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_area:
+        value: 671.51543
+        unit: mm**2
+        rel_tol: 1.0e-06
+      covered_height:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-06
+      force_diameter:
+        value: 47.6421053
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_safety:
+        value: 4.02909258
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 80.5818516
+        unit: kN
+        rel_tol: 1.0e-06
+      root_shear:
+        value: 26.5258238
+        unit: MPa
+        rel_tol: 1.0e-06
+      root_bending:
+        value: 101.356569
+        unit: MPa
+        rel_tol: 1.0e-06
+      root_equivalent:
+        value: 111.283476
+        unit: MPa
+        rel_tol: 1.0e-06
+      lever:
+        value: 3.82105263
+        unit: mm
+        rel_tol: 1.0e-06
+      root_safety:
+        value: 3.14512102
+        unit: '1'
+        rel_tol: 1.0e-06
+      collar_width_needed:
+        value: 3.27719803
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2511-V3
+  title: Part smaller than the shoulder
+  kind: hand_calculation
+  source: Ring face cut into thin rings and summed up; needed width searched.
+  inputs:
+    shaft_diameter:
+      value: 30.0
+      unit: mm
+    shoulder_diameter:
+      value: 45.0
+      unit: mm
+    axial_force:
+      value: 5.0
+      unit: kN
+    part_chamfer:
+      value: 1.0
+      unit: mm
+    part_diameter:
+      value: 38.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      face_pressure:
+        value: 15.1576136
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_area:
+        value: 329.867229
+        unit: mm**2
+        rel_tol: 1.0e-06
+      covered_height:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      force_diameter:
+        value: 35.0857143
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2511-B1
+  title: Collar as wide as needed
+  kind: boundary
+  source: At the needed width the safety is 1.
+  inputs:
+    shaft_diameter:
+      value: 40.0
+      unit: mm
+    shoulder_diameter:
+      value: 54.0
+      unit: mm
+    axial_force:
+      value: 20.0
+      unit: kN
+    part_chamfer:
+      value: 1.5
+      unit: mm
+    collar_width:
+      value: 4.66477921824
+      unit: mm
+    yield_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      root_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2511-W1
+  title: Low shoulder, thin collar, large radius
+  kind: hand_calculation
+  source: Ring face cut into thin rings and summed up; needed width searched.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    shoulder_diameter:
+      value: 56.0
+      unit: mm
+    axial_force:
+      value: 40.0
+      unit: kN
+    corner_radius:
+      value: 2.0
+      unit: mm
+    part_chamfer:
+      value: 1.0
+      unit: mm
+    allowable_pressure:
+      value: 100.0
+      unit: MPa
+    collar_width:
+      value: 3.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    warnings:
+    - corner_touches
+    - pressure_too_high
+    - collar_yields
+    results:
+      face_pressure:
+        value: 231.498099
+        unit: MPa
+        rel_tol: 1.0e-06
+      face_area:
+        value: 172.787596
+        unit: mm**2
+        rel_tol: 1.0e-06
+      covered_height:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      force_diameter:
+        value: 55.0060606
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_safety:
+        value: 0.43196899
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 17.2787596
+        unit: kN
+        rel_tol: 1.0e-06
+      root_shear:
+        value: 84.8826363
+        unit: MPa
+        rel_tol: 1.0e-06
+      root_bending:
+        value: 424.927622
+        unit: MPa
+        rel_tol: 1.0e-06
+      root_equivalent:
+        value: 449.642824
+        unit: MPa
+        rel_tol: 1.0e-06
+      lever:
+        value: 2.5030303
+        unit: mm
+        rel_tol: 1.0e-06
+      root_safety:
+        value: 0.555996863
+        unit: '1'
+        rel_tol: 1.0e-06
+      collar_width_needed:
+        value: 4.11493006
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2511-R1
+  title: Chamfer eats the shoulder
+  kind: reject
+  source: 2.5 mm of height, 3 mm of chamfer.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    shoulder_diameter:
+      value: 55.0
+      unit: mm
+    axial_force:
+      value: 12.0
+      unit: kN
+    part_chamfer:
+      value: 3.0
+      unit: mm
+  expect_error: invalid_value
+- id: M-2511-R2
+  title: Shoulder below the shaft
+  kind: reject
+  source: The shoulder has to be larger than the shaft.
+  inputs:
+    shaft_diameter:
+      value: 50.0
+      unit: mm
+    shoulder_diameter:
+      value: 45.0
+      unit: mm
+    axial_force:
+      value: 12.0
+      unit: kN
+  expect_error: invalid_value

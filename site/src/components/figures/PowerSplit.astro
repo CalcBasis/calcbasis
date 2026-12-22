@@ -1,0 +1,15 @@
+---
+/** Planetary set with a second gear path from the input to the ring gear. Slots: P1, Pd, Pb, ib, zs, zr, T2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Upper half of the section: the input shaft drives the sun directly and, over two gear pairs above it, the ring gear. The carrier is the output.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="16" y="210" width="230" height="20" fill="#eef2f3" /><rect x="66" y="164" width="26" height="46" fill="#dfe8ec" /><rect x="66" y="78" width="26" height="86" fill="#dfe8ec" /><rect x="92" y="114" width="92" height="14" fill="#eef2f3" /><rect x="170" y="90" width="26" height="62" fill="#dfe8ec" /><path d="M170 152 H196 V196 H214 V46 H292 V70 H226 V206 H170 Z" fill="url(#hatch)" />
+    <rect x="238" y="70" width="48" height="82" fill="#eef2f3" /><rect x="238" y="152" width="48" height="78" fill="#e6b8a5" /><path d="M262 106 H320 V206 H424 V230 H306 V118 H262 Z" fill="#dfe8ec" /></g>
+  <line x1="8" y1="230" x2="434" y2="230" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1="14" y1="190" x2="54" y2="190" marker-end="url(#af)" /><line x1="106" y1="196" x2="156" y2="196" marker-end="url(#af)" /><line x1="106" y1="100" x2="156" y2="100" marker-end="url(#af)" /><line x1="350" y1="190" x2="400" y2="190" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.ib} x="130" y="146" anchor="middle" /><Sym s={l.zr} x="298" y="62" /><Sym s={l.zs} x="262" y="196" anchor="middle" /></g><g class="sym load halo"><Sym s={l.P1} x="32" y="180" anchor="middle" /><Sym s={l.Pd} x="130" y="186" anchor="middle" /><Sym s={l.Pb} x="130" y="90" anchor="middle" /><Sym s={l.T2} x="374" y="180" anchor="middle" /></g>
+</svg>

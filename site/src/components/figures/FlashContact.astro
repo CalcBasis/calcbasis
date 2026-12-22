@@ -1,0 +1,24 @@
+---
+/** Two rolling and sliding bodies and the temperature over the contact. Slots: w, v1, v2, tc, tM, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+/** Surface temperature at place x (−1 to 1) for heat spread like the Hertz pressure; zero before the contact. */
+const temp = (x: number) => { let s = 0; const n = 120; const top = Math.sqrt(x + 1); const from = x > 1 ? Math.sqrt(x - 1) : 0;
+  for (let i = 0; i < n; i++) { const u = from + ((i + 0.5) * (top - from)) / n; const y = x - u * u; s += Math.sqrt(Math.max(0, 1 - y * y)); } return x <= -1 ? 0 : (s * (top - from)) / n; };
+const xs = Array.from({ length: 71 }, (_, i) => -1.4 + (i * 3.2) / 70);
+const peak = Math.max(...xs.map(temp)); const px = (x: number) => 306 + 48 * x; const py = (t: number) => 190 - (120 * t) / peak;
+const line = "M" + xs.map((x) => `${px(x).toFixed(1)} ${py(temp(x)).toFixed(1)}`).join(" L");
+const best = xs.reduce((a, b) => (temp(b) > temp(a) ? b : a));
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Left: two rollers press on each other and slide. Right: the surface temperature jumps up inside the contact and falls slowly behind it.">
+  <Defs />
+  <circle cx="110" cy="76" r="54" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx="110" cy="184" r="54" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><line x1="96" y1="130" x2="124" y2="130" stroke="#b93a0a" stroke-width="4" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="110" y1="38" x2="110" y2="72" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1.6" fill="none"><path d="M66 100 A50 50 0 0 0 98 124" marker-end="url(#ah)" /><path d="M74 150 A50 50 0 0 1 90 138" marker-end="url(#ah)" /></g>
+  <rect x={px(-1)} y="48" width="96" height="142" fill="#f0d3c6" opacity="0.55" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230" y1="190" x2="426" y2="190" marker-end="url(#ah)" /><line x1="236" y1="200" x2="236" y2="40" marker-end="url(#ah)" /><path d={`M236 ${py(peak)} H${px(best)}`} stroke-dasharray="4 4" /><path d={`M306 190 V226 M${px(1)} 190 V226`} stroke-dasharray="2 4" /><line x1="306" y1="218" x2={px(1)} y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d={line} fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <g class="sym halo"><Sym s={l.tc} x="230" y="75" anchor="end" /><Sym s={l.tM} x="230" y="195" anchor="end" /><Sym s={l.b} x="330" y="213" anchor="middle" /><Sym s={l.v1} x="46" y="92" anchor="end" /><Sym s={l.v2} x="58" y="158" anchor="end" /></g><g class="sym load halo"><Sym s={l.w} x="120" y="52" /></g>
+</svg>

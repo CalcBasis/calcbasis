@@ -1,0 +1,341 @@
+calculation: mechanical/M-2414
+cases:
+- id: M-2414-V1
+  title: Two pairs on a shaft of 40 mm
+  kind: hand_calculation
+  source: Equilibrium of each ring solved as linear equations, pair by pair.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_bore:
+      value: 45
+      unit: mm
+    ring_width:
+      value: 6.6
+      unit: mm
+    ring_pairs: 2
+    cone_angle:
+      value: 16.7
+      unit: deg
+    friction: 0.12
+    clamping_force:
+      value: 60
+      unit: kN
+    clearance_force:
+      value: 13.8
+      unit: kN
+    torque:
+      value: 250
+      unit: N*m
+    axial_load:
+      value: 3
+      unit: kN
+    hub_diameter:
+      value: 75
+      unit: mm
+    hub_yield:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torque_capacity:
+        value: 312.888633
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 15.6444316
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 100.24149
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_pressure:
+        value: 89.1035464
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 56.948449
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_factor:
+        value: 1.56811256
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_on_ratio:
+        value: 0.568112556
+        unit: '1'
+        rel_tol: 1.0e-06
+      releases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.21699573
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_force:
+        value: 51.7623352
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 189.345036
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 246.297176
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2414-V2
+  title: Four pairs
+  kind: hand_calculation
+  source: Equilibrium of each ring solved as linear equations, pair by pair.
+  inputs:
+    shaft_diameter:
+      value: 60
+      unit: mm
+    hub_bore:
+      value: 68
+      unit: mm
+    ring_width:
+      value: 10.4
+      unit: mm
+    ring_pairs: 4
+    cone_angle:
+      value: 16.7
+      unit: deg
+    friction: 0.15
+    clamping_force:
+      value: 120
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      torque_capacity:
+        value: 1671.32271
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 55.710757
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 98.5374091
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_pressure:
+        value: 86.9447728
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 13.6230135
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_factor:
+        value: 1.92270298
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_on_ratio:
+        value: 0.517079535
+        unit: '1'
+        rel_tol: 1.0e-06
+      releases:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-2414-W1
+  title: Five pairs, thin hub, too much load
+  kind: hand_calculation
+  source: Equilibrium of each ring solved as linear equations, pair by pair.
+  inputs:
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hub_bore:
+      value: 35
+      unit: mm
+    ring_width:
+      value: 5.3
+      unit: mm
+    ring_pairs: 5
+    cone_angle:
+      value: 16.7
+      unit: deg
+    friction: 0.12
+    clamping_force:
+      value: 70
+      unit: kN
+    torque:
+      value: 900
+      unit: N*m
+    hub_diameter:
+      value: 42
+      unit: mm
+    hub_yield:
+      value: 235
+      unit: MPa
+  expect:
+    warnings:
+    - many_rings
+    - slips
+    - hub_yields
+    results:
+      torque_capacity:
+        value: 493.930716
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 32.9287144
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 252.179848
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_pressure:
+        value: 216.154156
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 26.2692656
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_factor:
+        value: 2.1783926
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_on_ratio:
+        value: 0.568112556
+        unit: '1'
+        rel_tol: 1.0e-06
+      releases:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.548811907
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_force:
+        value: 127.548253
+        unit: kN
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 1198.67304
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 1320.09009
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2414-B1
+  title: Nothing left after one pair
+  kind: boundary
+  source: β so small that the rings hand on almost only what friction leaves; one pair, slim cone locks.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_bore:
+      value: 45
+      unit: mm
+    ring_width:
+      value: 6.6
+      unit: mm
+    ring_pairs: 1
+    cone_angle:
+      value: 5
+      unit: deg
+    friction: 0.12
+    clamping_force:
+      value: 30
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      torque_capacity:
+        value: 218.386887
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 10.9193444
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_pressure:
+        value: 109.713865
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_pressure:
+        value: 97.523436
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_pressure:
+        value: 109.713865
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pass_on_ratio:
+        value: 0.27204371
+        unit: '1'
+        rel_tol: 1.0e-06
+      releases:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-2414-R1
+  title: Force only closes the gap
+  kind: reject
+  source: 15 kN are needed before the rings touch.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_bore:
+      value: 45
+      unit: mm
+    ring_width:
+      value: 6.6
+      unit: mm
+    ring_pairs: 2
+    cone_angle:
+      value: 16.7
+      unit: deg
+    friction: 0.12
+    clamping_force:
+      value: 12
+      unit: kN
+    clearance_force:
+      value: 15
+      unit: kN
+  expect_error: invalid_value
+- id: M-2414-R2
+  title: Hub smaller than its bore
+  kind: reject
+  source: Outside and bore swapped.
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hub_bore:
+      value: 45
+      unit: mm
+    ring_width:
+      value: 6.6
+      unit: mm
+    ring_pairs: 2
+    cone_angle:
+      value: 16.7
+      unit: deg
+    friction: 0.12
+    clamping_force:
+      value: 60
+      unit: kN
+    hub_diameter:
+      value: 42
+      unit: mm
+  expect_error: invalid_value
