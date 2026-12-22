@@ -136,7 +136,8 @@ register(
         formulas=(
             "ω = √(c/m), f_0 = ω/(2π), ΔF = F_H − F_G",
             "v_k = s_k(D)·ΔF/√(c·m)",
-            "s_k: s = max z′ after the first swing, z″ + 2D·z′ + z = 0, z′(0) = s, z″(0) = −1",
+            "z″ + 2D·z′ + z = 0, z′(0) = s, z″(0) = −1",
+            "s_k: s = max z′ after the first swing",
             "s_k ≈ 1/√(4π·D) for a small damping",
             "s_j = ΔF/c·[1 + e^(−π·D/√(1 − D²))], s_H = F_H/c",
             "t_H = s_j/v, c_w = c·(v_k/v)²",

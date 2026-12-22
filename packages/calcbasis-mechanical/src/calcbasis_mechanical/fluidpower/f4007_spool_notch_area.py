@@ -155,7 +155,8 @@ register(
         formulas=(
             "V: h_x = x·tan β, b_x = 2·h_x·tan(θ/2), A_1 = b_x·h_x·cos β/2",
             "U: r = b/2, b_x = 2·√[x·(b − x)] up to x = r, then b",
-            "U: A_s = r²·arccos(1 − x/r) − (r − x)·√[x·(b − x)] up to x = r, then π·r²/2 + b·(x − r)",
+            "U: A_s = r²·arccos(1 − x/r) − (r − x)·√[x·(b − x)] up to x = r",
+            "U: A_s = π·r²/2 + b·(x − r) beyond",
             "U: A_1 = A_s·b_x·h/√[A_s² + (b_x·h)²]",
             "disc: k = R − h, l = √(R² − k²), h_x = √[R² − (l − x)²] − k",
             "disc: A_1 = b·{R − √[k² + (l − x)²]}",

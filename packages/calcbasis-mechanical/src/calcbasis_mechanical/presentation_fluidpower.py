@@ -1487,7 +1487,8 @@ FLUID_POWER = {
         "formulas_latex": [
             r"\omega = \sqrt{\frac{c}{m}}, \quad f_0 = \frac{\omega}{2\pi}, \quad \Delta F = F_H - F_G",
             r"v_k = s_k(D)\, \frac{\Delta F}{\sqrt{c\, m}}",
-            r"s_k: \ s = \max z' \ \text{after the first swing}, \quad z'' + 2 D z' + z = 0, \ z'(0) = s, \ z''(0) = -1",
+            r"z'' + 2 D z' + z = 0, \quad z'(0) = s, \quad z''(0) = -1",
+            r"s_k: \ s = \max z' \ \text{after the first swing}",
             r"s_k \approx \frac{1}{\sqrt{4 \pi D}} \quad \text{for a small damping}",
             r"s_j = \frac{\Delta F}{c} \left[ 1 + e^{-\pi D / \sqrt{1 - D^2}} \right], \quad s_H = \frac{F_H}{c}",
             r"t_H = \frac{s_j}{v}, \quad c_w = c \left( \frac{v_k}{v} \right)^2",
@@ -1891,7 +1892,8 @@ FLUID_POWER = {
         "formulas_latex": [
             r"\text{V:} \ h_x = x \tan\beta, \quad b_x = 2 h_x \tan\frac{\theta}{2}, \quad A_1 = \frac{b_x h_x \cos\beta}{2}",
             r"\text{U:} \ r = \frac{b}{2}, \quad b_x = 2 \sqrt{x (b - x)} \ (x \le r), \ \text{then} \ b",
-            r"\text{U:} \ A_s = r^2 \arccos\left( 1 - \frac{x}{r} \right) - (r - x) \sqrt{x (b - x)} \ (x \le r), \ \text{then} \ \frac{\pi r^2}{2} + b (x - r)",
+            r"\text{U:} \ A_s = r^2 \arccos\left( 1 - \frac{x}{r} \right) - (r - x) \sqrt{x (b - x)} \quad (x \le r)",
+            r"\text{U:} \ A_s = \frac{\pi r^2}{2} + b (x - r) \quad (x > r)",
             r"\text{U:} \ A_1 = \frac{A_s\, b_x h}{\sqrt{A_s^2 + (b_x h)^2}}",
             r"\text{disc:} \ k = R - h, \quad l = \sqrt{R^2 - k^2}, \quad h_x = \sqrt{R^2 - (l - x)^2} - k",
             r"\text{disc:} \ A_1 = b \left\{ R - \sqrt{k^2 + (l - x)^2} \right\}",
