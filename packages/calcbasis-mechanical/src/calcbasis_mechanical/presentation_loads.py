@@ -44,6 +44,17 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "η_r S_E": r"\eta_r S_E",
+    "N_cr,1": r"N_{cr,1}",
+    "V_m,max": r"V_{m,max}",
+    "θ_i/0.1": r"\theta_i / 0.1",
+    "δ_max/δ_avg": r"\delta_{max} / \delta_{avg}",
+    "K_i/K_i+1": r"K_i / K_{i+1}",
+    "K_i/K_avg3": r"K_i / \bar K_3",
+    "Δb/B": r"\Delta b / B",
+    "V_ui/V_ui+1": r"V_{ui} / V_{ui+1}",
+    "V_min/V_0": r"V_{min} / V_0",
+    "V_avg/V_0": r"\bar V / V_0",
     "η_t S_E": r"\eta_t S_E",
     "η_t,2": r"\eta_{t,2}",
     "R/γ_RE": r"R / \gamma_{RE}",
@@ -637,6 +648,99 @@ LOADS = {
         "formulas_latex": [
             r"F = \gamma\, \eta\, \zeta_1 \zeta_2\, \alpha_{max} G",
             r"\zeta_1 = 2.0\ \text{or}\ 1.0, \quad \zeta_2 = 1 + z/H",
+        ],
+    },
+    "mechanical/L-8002": {
+        "group": "seismic-gb",
+        "slug": "l-8002-gb-site-class",
+        "featured_case": "L-8002-V1",
+        "guidance": (
+            "Use this to classify a site for the seismic action from the shear-wave velocities of the soil "
+            "layers and the overburden thickness. List the layers from the surface down to the computing "
+            "depth; feed the class to mechanical/L-8004 for Tg."
+        ),
+        "formulas_latex": [
+            r"v_{se} = d_0 / t, \quad t = \sum d_i / v_{si}, \quad d_0 = \min(d_{ov}, 20\ \text{m})",
+            r"\text{class I}_0 \ldots \text{IV from } v_{se},\ d_{ov}\ \text{(GB 55002 Table 3.1.3)}",
+        ],
+    },
+    "mechanical/L-8008": {
+        "group": "seismic-gb",
+        "slug": "l-8008-gb-liquefaction-index",
+        "featured_case": "L-8008-V1",
+        "guidance": (
+            "Use this to check saturated sand and silt for liquefaction by the standard penetration test and "
+            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid- "
+            "depth of the soil it represents."
+        ),
+        "formulas_latex": [
+            r"N_{cr} = N_0 \beta \left[\ln(0.6 d_s + 1.5) - 0.1 d_w\right] \sqrt{3/\rho_c}",
+            r"I_{lE} = \sum \left(1 - N_i / N_{cri}\right) d_i W_i",
+        ],
+    },
+    "mechanical/L-8102": {
+        "group": "seismic-gb",
+        "slug": "l-8102-gb-roof-projection-factor",
+        "featured_case": "L-8102-V1",
+        "guidance": (
+            "Use this for penthouses, parapets and chimneys on the roof when the base shear method of "
+            "mechanical/L-8101 is used: their seismic effects are tripled locally, not passed down."
+        ),
+        "formulas_latex": [
+            r"S_{E,roof} = 3\, S_E\ \text{(base shear method)}",
+        ],
+    },
+    "mechanical/L-8104": {
+        "group": "seismic-gb",
+        "slug": "l-8104-gb-storey-shear-distribution",
+        "featured_case": "L-8104-V1",
+        "guidance": (
+            "Use this to share a storey seismic shear among frames or walls: by stiffness for rigid concrete "
+            "floors, by tributary gravity for timber floors, and the mean of the two for precast floors."
+        ),
+        "formulas_latex": [
+            r"V_m = V\, K_m / \sum K\ \text{(rigid)}, \quad V\, G_m / \sum G\ \text{(flexible)}, \quad \text{mean (semi-rigid)}",
+        ],
+    },
+    "mechanical/L-8111": {
+        "group": "seismic-gb",
+        "slug": "l-8111-gb-gravity-second-order",
+        "featured_case": "L-8111-V1",
+        "guidance": (
+            "Use this to decide whether a storey needs gravity second-order (P-delta) effects under the "
+            "earthquake. Give the gravity above the storey, the mean storey drift, the storey shear and the "
+            "height."
+        ),
+        "formulas_latex": [
+            r"\theta_i = \frac{M_a}{M_0} = \frac{\sum G_i \Delta u_i}{V_i h_i} > 0.1",
+        ],
+    },
+    "mechanical/L-8112": {
+        "group": "seismic-gb",
+        "slug": "l-8112-gb-regularity-check",
+        "featured_case": "L-8112-V1",
+        "guidance": (
+            "Use this to classify a concrete or steel building as regular or irregular in plan and "
+            "elevation. Give whichever ratios you have; each is checked against its limit in Tables 3.4.3-1 "
+            "and 3.4.3-2."
+        ),
+        "formulas_latex": [
+            r"\delta_{max}/\delta_{avg} > 1.2; \quad b/B > 0.30; \quad b_e/b < 0.50\ \text{or}\ A_o/A > 0.30",
+            r"K_i/K_{i+1} < 0.70\ \text{or}\ K_i/\bar K_3 < 0.80; \quad \Delta b/B > 0.25; \quad V_{ui}/V_{ui+1} < 0.80",
+        ],
+    },
+    "mechanical/L-8117": {
+        "group": "seismic-gb",
+        "slug": "l-8117-gb-time-history-rules",
+        "featured_case": "L-8117-V1",
+        "guidance": (
+            "Use this when planning or checking an elastic time-history analysis: whether it is required, "
+            "the peak acceleration to scale records to, how many must be real records, and whether the base "
+            "shears pass."
+        ),
+        "formulas_latex": [
+            r"H > 100,\ 80,\ 60\ \text{m}\ \Rightarrow\ \text{time history required}",
+            r"n_{real} \ge 2n/3, \quad V_k \ge 0.65 V_0, \quad \bar V \ge 0.80 V_0",
         ],
     },
 }

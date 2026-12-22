@@ -1,0 +1,105 @@
+calculation: mechanical/L-8111
+cases:
+- id: L-8111-V1
+  title: Frame storey well below the limit
+  kind: hand_calculation
+  source: θ = 10000 x 10/(500 x 4000) = 0.05; Ma = 100 kN·m, M0 = 2000 kN·m.
+  inputs:
+    gravity_above:
+      value: 10000
+      unit: kN
+    storey_drift:
+      value: 10
+      unit: mm
+    storey_shear:
+      value: 500
+      unit: kN
+    storey_height:
+      value: 4000
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stability_coefficient:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      additional_moment:
+        value: 100.0
+        unit: kN·m
+        rel_tol: 1.0e-06
+      initial_moment:
+        value: 2000.0
+        unit: kN·m
+        rel_tol: 1.0e-06
+- id: L-8111-V2
+  title: Steel frame storey needing P-delta
+  kind: hand_calculation
+  source: θ = 60000 x 12/(2000 x 3300) = 0.109091 > 0.1.
+  inputs:
+    gravity_above:
+      value: 60000
+      unit: kN
+    storey_drift:
+      value: 12
+      unit: mm
+    storey_shear:
+      value: 2000
+      unit: kN
+    storey_height:
+      value: 3300
+      unit: mm
+  expect:
+    warnings:
+    - second_order_required
+    results:
+      stability_coefficient:
+        value: 0.109090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8111-B1
+  title: Exactly 0.1
+  kind: boundary
+  source: θ = 50000 x 8/(1000 x 4000) = 0.1, not above 0.1.
+  inputs:
+    gravity_above:
+      value: 50000
+      unit: kN
+    storey_drift:
+      value: 8
+      unit: mm
+    storey_shear:
+      value: 1000
+      unit: kN
+    storey_height:
+      value: 4000
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stability_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      threshold_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8111-R1
+  title: Zero shear
+  kind: reject
+  source: The storey shear must be positive.
+  inputs:
+    gravity_above:
+      value: 50000
+      unit: kN
+    storey_drift:
+      value: 8
+      unit: mm
+    storey_shear:
+      value: 0
+      unit: kN
+    storey_height:
+      value: 4000
+      unit: mm
+  expect_error: out_of_scope

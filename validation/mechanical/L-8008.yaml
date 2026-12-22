@@ -1,0 +1,224 @@
+calculation: mechanical/L-8008
+cases:
+- id: L-8008-V1
+  title: Silty sand borehole at 0.20g
+  kind: hand_calculation
+  source: >-
+    N0 = 12, β = 0.80, dw = 2 m. Ncr at 3 m = 9.6 x (ln 3.3 − 0.2) = 9.5417; at 5 m 12.5191; at 7 m (ρc = 5) 11.4551.
+    All three liquefy; W = 10, 10, 8.6667; I_lE = 15.1630, moderate (6 < I ≤ 18).
+  inputs:
+    design_acceleration: 0.20g
+    design_group: '1'
+    water_depth:
+      value: 2
+      unit: m
+    points:
+    - depth:
+        value: 3
+        unit: m
+      blow_count: 6
+      clay_content: 3
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 3
+        unit: m
+    - depth:
+        value: 5
+        unit: m
+      blow_count: 10
+      clay_content: 3
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 5
+        unit: m
+    - depth:
+        value: 7
+        unit: m
+      blow_count: 9
+      clay_content: 5
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 7
+        unit: m
+  expect:
+    warnings:
+    - liquefaction
+    - points
+    results:
+      liquefaction_index:
+        value: 15.1629813
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefaction_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefied_points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_blow_count_first:
+        value: 9.5416557
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8008-V2
+  title: Dense sand at 0.10g, group 2
+  kind: hand_calculation
+  source: 'Ncr = 7 x 0.95 x (ln 3.9 − 0.15) = 8.0530 < N = 15: no liquefaction, I_lE = 0.'
+  inputs:
+    design_acceleration: 0.10g
+    design_group: '2'
+    water_depth:
+      value: 1.5
+      unit: m
+    points:
+    - depth:
+        value: 4
+        unit: m
+      blow_count: 15
+      clay_content: 3
+      thickness:
+        value: 1.5
+        unit: m
+      mid_depth:
+        value: 4
+        unit: m
+  expect:
+    warnings:
+    - points
+    results:
+      liquefaction_index:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      liquefaction_grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      critical_blow_count_first:
+        value: 8.05299408
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8008-V3
+  title: Loose sand at 0.40g, group 3, water at the surface
+  kind: hand_calculation
+  source: >-
+    N0 = 19, β = 1.05, dw = 0: Ncr = 32.5033 and 43.1583; W = 9.3333, 5.3333; I_lE = 37.5884 > 18: severe.
+  inputs:
+    design_acceleration: 0.40g
+    design_group: '3'
+    water_depth:
+      value: 0
+      unit: m
+    points:
+    - depth:
+        value: 6
+        unit: m
+      blow_count: 4
+      clay_content: 3
+      thickness:
+        value: 3
+        unit: m
+      mid_depth:
+        value: 6
+        unit: m
+    - depth:
+        value: 12
+        unit: m
+      blow_count: 8
+      clay_content: 3
+      thickness:
+        value: 3
+        unit: m
+      mid_depth:
+        value: 12
+        unit: m
+  expect:
+    warnings:
+    - liquefaction
+    results:
+      liquefaction_index:
+        value: 37.588375
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefaction_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8008-B1
+  title: 15 m check depth
+  kind: boundary
+  source: 'With the 15 m check the point at 17 m takes Ni = Ncri: only the 4 m point counts, I_lE = 11.0277.'
+  inputs:
+    design_acceleration: 0.20g
+    design_group: '1'
+    water_depth:
+      value: 2
+      unit: m
+    points:
+    - depth:
+        value: 4
+        unit: m
+      blow_count: 5
+      clay_content: 3
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 4
+        unit: m
+    - depth:
+        value: 17
+        unit: m
+      blow_count: 2
+      clay_content: 3
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 17
+        unit: m
+    check_depth: '15'
+  expect:
+    results:
+      liquefaction_index:
+        value: 11.0276684
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefied_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefaction_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8008-R1
+  title: Point below 20 m
+  kind: reject
+  source: Expression (4.3.4) covers 20 m.
+  inputs:
+    design_acceleration: 0.20g
+    design_group: '1'
+    water_depth:
+      value: 2
+      unit: m
+    points:
+    - depth:
+        value: 22
+        unit: m
+      blow_count: 10
+      clay_content: 3
+      thickness:
+        value: 2
+        unit: m
+      mid_depth:
+        value: 22
+        unit: m
+  expect_error: out_of_scope
