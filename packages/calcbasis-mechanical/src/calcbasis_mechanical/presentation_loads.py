@@ -70,6 +70,49 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "K_FI": r"K_{FI}",
+    "K_FI γ_F": r"K_{FI} \gamma_F",
+    "β_50": r"\beta_{50}",
+    "P_f,50": r"P_{f,50}",
+    "P_f,1": r"P_{f,1}",
+    "t_tot": r"t_{tot}",
+    "g_max": r"g_{max}",
+    "ΣG": r"\sum G",
+    "ΣQ": r"\sum Q",
+    "ΣQ_red": r"\sum Q_{red}",
+    "z_P": r"z_P",
+    "σ_max": r"\sigma_{max}",
+    "p_he": r"p_{he}",
+    "p_we": r"p_{we}",
+    "n_z,e": r"n_{z,e}",
+    "p_hf": r"p_{hf}",
+    "p_wf": r"p_{wf}",
+    "p_vf": r"p_{vf}",
+    "n_z,f": r"n_{z,f}",
+    "C_op": r"C_{op}",
+    "h_c/d_c": r"h_c / d_c",
+    "P_AE": r"P_{AE}",
+    "ΔP_AE": r"\Delta P_{AE}",
+    "K_AE": r"K_{AE}",
+    "P_AE,h": r"P_{AE,h}",
+    "h_AE": r"h_{AE}",
+    "β_min": r"\beta_{min}",
+    "η_used": r"\eta_{used}",
+    "w_0,used": r"w_{0,used}",
+    "type": r"\text{type}",
+    "v_s,30": r"v_{s,30}",
+    "N_SPT": r"N_{SPT}",
+    "plan": r"\text{plan}",
+    "elev": r"\text{elev}",
+    "u_plan": r"u_{plan}",
+    "u_elev": r"u_{elev}",
+    "A_r/A": r"A_r / A",
+    "e_ox": r"e_{ox}",
+    "e_oy": r"e_{oy}",
+    "ΔL/L": r"\Delta L / L",
+    "ΣΔL/L": r"\sum \Delta L / L",
+    "α_u/α_1": r"\alpha_u / \alpha_1",
+    "(α_u/α_1)_used": r"(\alpha_u / \alpha_1)_{used}",
     "v_b,exe": r"v_{b,exe}",
     "T_max,p": r"T_{max,p}",
     "T_min,p": r"T_{min,p}",
@@ -300,6 +343,17 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-1002": {
+        "group": "load-basis",
+        "slug": "l-1002-en-consequence-class",
+        "featured_case": "L-1002-V1",
+        "guidance": ("Use this to choose the consequences class of a structure and the factor on its partial factors."),
+        "formulas_latex": [
+            r"K_{FI} = 0.9,\ 1.0,\ 1.1\ \text{for CC1, CC2, CC3}",
+            r"\beta_{50} = 3.3,\ 3.8,\ 4.3; \quad \beta_1 = 4.2,\ 4.7,\ 5.2",
+            r"P_f = \Phi(-\beta)",
+        ],
+    },
     "mechanical/L-1003": {
         "group": "load-basis",
         "slug": "l-1003-gb-importance-life-factors",
@@ -368,6 +422,18 @@ LOADS = {
             r"v_{b,exe} = c_{prob}\, v_b \ge v_{min}\ \text{for}\ \le 3\ \text{months}",
         ],
     },
+    "mechanical/L-1102": {
+        "group": "load-basis",
+        "slug": "l-1102-layered-dead-load",
+        "featured_case": "L-1102-V1",
+        "guidance": ("Use this for the dead load of a floor, roof or wall that is built up of several layers."),
+        "formulas_latex": [
+            r"g = \sum t_i \gamma_i + g_a",
+            r"g_p = \dfrac{g}{\cos\alpha}",
+            r"G = g_p A",
+            r"G_w = g h_w",
+        ],
+    },
     "mechanical/L-1107": {
         "group": "load-basis",
         "slug": "l-1107-tributary-load-transfer",
@@ -378,6 +444,17 @@ LOADS = {
         "formulas_latex": [
             r"p = q l_x/2, \quad W_y = p(2l_y - l_x)/2, \quad W_x = p\,l_x/2",
             r"q_{e,x} = \tfrac{5}{8}p, \quad q_{e,y} = (1 - 2\alpha^2 + \alpha^3)p, \ \alpha = l_x/(2l_y)",
+        ],
+    },
+    "mechanical/L-1108": {
+        "group": "load-basis",
+        "slug": "l-1108-column-load-takedown",
+        "featured_case": "L-1108-V1",
+        "guidance": ("Use this for the axial load of a column or footing that carries several floors."),
+        "formulas_latex": [
+            r"\sum Q_{red} = \sum Q - (1 - \alpha_n) \sum s_i Q_i",
+            r"N_k = \sum G + \sum Q_{red}",
+            r"N_d = \gamma_G \sum G + \gamma_Q \sum Q_{red}",
         ],
     },
     "mechanical/L-1202": {
@@ -464,6 +541,19 @@ LOADS = {
             r"k_q = 1 + \dfrac{2q}{\gamma h}\dfrac{\sin\alpha\cos\beta}{\sin(\alpha+\beta)}, \ \eta = \dfrac{2c}{\gamma h}; \quad E_a = \tfrac12\psi_a\gamma h^2 k_a",
         ],
     },
+    "mechanical/L-1302": {
+        "group": "load-basis",
+        "slug": "l-1302-surcharge-wall-pressure",
+        "featured_case": "L-1302-V1",
+        "guidance": ("Use this for a basement or retaining wall with traffic, storage or a strip footing beside it."),
+        "formulas_latex": [
+            r"\text{uniform: } \sigma_h = K q, \quad P_q = K q H",
+            r"\text{strip: } \sigma_h = m \dfrac{q}{\pi} [\beta - \sin\beta \cos(\theta_1 + \theta_2)], \quad \beta = \theta_2 - \theta_1, \quad \tan\theta_1 = \dfrac{a}{z}, \quad \tan\theta_2 = \dfrac{a + b}{z}",
+            r"\text{strip: } P_q = m \dfrac{q H}{\pi} \left[\arctan\dfrac{a + b}{H} - \arctan\dfrac{a}{H}\right]",
+            r"m = 2\ \text{(rigid wall)},\ 1\ \text{(flexible wall)}",
+            r"M_q = P_q (H - z_P)",
+        ],
+    },
     "mechanical/L-1303": {
         "group": "load-basis",
         "slug": "l-1303-hydrostatic-uplift",
@@ -474,6 +564,36 @@ LOADS = {
         "formulas_latex": [
             r"p_w = \gamma_w h_w, \quad N_{w,k} = p_w A, \quad F_w = \gamma_w h_w^2/2",
             r"G_k/N_{w,k} \ge k_w = 1.05; \quad \Delta G = \max(0,\ k_w N_{w,k} - G_k)",
+        ],
+    },
+    "mechanical/L-1304": {
+        "group": "load-basis",
+        "slug": "l-1304-en-silo-wall-pressure",
+        "featured_case": "L-1304-V1",
+        "guidance": ("Use this for the wall of a silo or bin for grain, cement, coal or another bulk solid."),
+        "formulas_latex": [
+            r"z_o = \dfrac{A / U}{K \mu}, \quad \dfrac{A}{U} = \dfrac{d_c}{4}",
+            r"p_{ho} = \gamma K z_o",
+            r"\text{slender: } Y = 1 - e^{-z / z_o}, \quad z_V = z_o Y",
+            r"\text{squat: } Y = 1 - \left[\dfrac{z - h_o}{z_o - h_o} + 1\right]^n, \quad n = -(1 + \tan\varphi_r)\left(1 - \dfrac{h_o}{z_o}\right), \quad h_o = \dfrac{d_c \tan\varphi_r}{6}\ \text{or}\ \dfrac{d_c \tan\varphi_r}{4}",
+            r"\text{squat: } z_V = h_o - \dfrac{1}{n + 1} \left[z_o - h_o - \dfrac{(z + z_o - 2 h_o)^{n+1}}{(z_o - h_o)^n}\right]",
+            r"p_{hf} = p_{ho} Y, \quad p_{wf} = \mu p_{hf}, \quad p_{vf} = \gamma z_V, \quad n_{z,f} = \mu p_{ho} (z - z_V)",
+            r"p_{he} = C_h p_{hf}, \quad p_{we} = C_w p_{wf}, \quad n_{z,e} = C_w n_{z,f}",
+            r"\text{class 2, 3: } C_h = 1 + 0.15 C_S, \quad C_w = 1 + 0.10 C_S, \quad C_S = \dfrac{h_c}{d_c} - 1, \quad 0 \le C_S \le 1",
+        ],
+    },
+    "mechanical/L-1309": {
+        "group": "load-basis",
+        "slug": "l-1309-seismic-active-pressure",
+        "featured_case": "L-1309-V1",
+        "guidance": ("Use this for a retaining wall that can move, in a seismic area."),
+        "formulas_latex": [
+            r"\tan\psi = \dfrac{k_h}{1 - k_v}",
+            r"K_{AE} = \dfrac{\cos^2(\varphi - \theta - \psi)}{\cos\psi \cos^2\theta \cos(\delta + \theta + \psi) \left[1 + \sqrt{\dfrac{\sin(\varphi + \delta) \sin(\varphi - \beta - \psi)}{\cos(\delta + \theta + \psi) \cos(\beta - \theta)}}\right]^2}",
+            r"P_{AE} = \tfrac{1}{2} \gamma H^2 (1 - k_v) K_{AE}",
+            r"P_A = \tfrac{1}{2} \gamma H^2 K_A, \quad K_A = K_{AE}(\psi = 0)",
+            r"\Delta P_{AE} = P_{AE} - P_A",
+            r"h_{AE} = \dfrac{P_A H / 3 + \Delta P_{AE}\, \eta_h H}{P_{AE}}",
         ],
     },
     "mechanical/L-2006": {
@@ -969,6 +1089,19 @@ LOADS = {
             r"\beta_{gz} \ge 1 + \frac{0.7}{\sqrt{\mu_z}}",
         ],
     },
+    "mechanical/L-4007": {
+        "group": "wind-gb",
+        "slug": "l-4007-gb-wind-factor-limits",
+        "featured_case": "L-4007-V1",
+        "guidance": (
+            "Use this after the gust or vibration factor, to check it against the lower limits of the general code."
+        ),
+        "formulas_latex": [
+            r"\beta_{min} = 1.2\ \text{(main structure)}, \quad 1 + \dfrac{0.7}{\sqrt{\mu_z}}\ \text{(cladding)}",
+            r"\beta_{used} = \max(\beta,\ \beta_{min})",
+            r"w_k = \beta_{used}\, \mu_s \mu_z\, \eta\, \lambda_d\, w_0, \quad w_0 \ge 0.30\ \text{kN/m}^2",
+        ],
+    },
     "mechanical/L-4201": {
         "group": "wind-gb",
         "slug": "l-4201-gb-along-wind-factor",
@@ -1293,6 +1426,18 @@ LOADS = {
             r"\delta = \delta_0 + \dfrac{\sigma L}{E}",
         ],
     },
+    "mechanical/L-7001": {
+        "group": "seismic-eurocode",
+        "slug": "l-7001-en-ground-type",
+        "featured_case": "L-7001-V1",
+        "guidance": ("Use this first, before the elastic or design response spectrum of Eurocode 8."),
+        "formulas_latex": [
+            r"v_{s,30} = \dfrac{30}{\sum h_i / v_i}",
+            r"\text{A: } v_{s,30} > 800; \quad \text{B: } 360 \text{ to } 800; \quad \text{C: } 180 \text{ to } 360; \quad \text{D: } < 180\ \text{m/s}",
+            r"N_{SPT}\text{: B} > 50,\ \text{C } 15 \text{ to } 50,\ \text{D} < 15; \quad c_u\text{: B} > 250,\ \text{C } 70 \text{ to } 250,\ \text{D} < 70\ \text{kPa}",
+            r"\text{E: } 5 \text{ to } 20\ \text{m with } v_s \le 360\ \text{m/s on } v_s > 800\ \text{m/s}",
+        ],
+    },
     "mechanical/L-7002": {
         "group": "seismic-eurocode",
         "slug": "l-7002-en-design-ground-acceleration",
@@ -1356,6 +1501,18 @@ LOADS = {
             r"\text{very low: } a_g \le 0.04\, g\ \text{or}\ a_g S \le 0.05\, g",
         ],
     },
+    "mechanical/L-7101": {
+        "group": "seismic-eurocode",
+        "slug": "l-7101-en-structural-regularity",
+        "featured_case": "L-7101-V1",
+        "guidance": ("Use this before the analysis: it decides the model, the method and a factor on q."),
+        "formulas_latex": [
+            r"\lambda = \dfrac{L_{max}}{L_{min}} \le 4, \quad \dfrac{A_r}{A} \le 0.05",
+            r"e_{ox} \le 0.30\, r_x, \quad r_x \ge l_s\ \text{(same for } y)",
+            r"\dfrac{\Delta L}{L} \le 0.20\ \text{(gradual)},\ 0.50\ \text{(single, lowest 15 \%)},\ 0.10\ \text{each and } 0.30\ \text{in total (unsymmetric)}",
+            r"k_q = 1.0\ \text{(regular in elevation)},\ 0.8\ \text{(not regular)}",
+        ],
+    },
     "mechanical/L-7102": {
         "group": "seismic-eurocode",
         "slug": "l-7102-en-seismic-mass",
@@ -1412,6 +1569,20 @@ LOADS = {
             r"\delta = 1 + 0.6\, \dfrac{x}{L_e}, \quad 1.2\ \text{for two planar models}",
             r"e_{ai} = \pm 0.05\, L_i",
             r"M_{ai} = e_{ai} F_i",
+        ],
+    },
+    "mechanical/L-7107": {
+        "group": "seismic-eurocode",
+        "slug": "l-7107-en-behaviour-factor",
+        "featured_case": "L-7107-V1",
+        "guidance": ("Use this for the behaviour factor that the design spectrum needs."),
+        "formulas_latex": [
+            r"\text{concrete: } q = q_o k_w \ge 1.5, \quad \text{steel: } q = q_o",
+            r"q_o = \text{table value} \times \dfrac{\alpha_u}{\alpha_1}\ \text{where the table says so}",
+            r"\text{not regular in elevation: } q_o \to 0.8\, q_o",
+            r"\text{not regular in plan: } \dfrac{\alpha_u}{\alpha_1} \to \dfrac{1}{2}\left(1 + \dfrac{\alpha_u}{\alpha_1}\right)",
+            r"k_w = \dfrac{1 + \alpha_o}{3}, \quad 0.5 \le k_w \le 1",
+            r"\text{DCL: } q = 1.5",
         ],
     },
     "mechanical/L-7108": {

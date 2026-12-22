@@ -587,3 +587,83 @@ def test_hard_impact_force_matches_a_mass_on_a_spring():
         },
     )["results"]
     assert abs(result["dynamic_force"]["value"] * 1000.0 / peak - 1.0) < 1e-3
+
+
+def test_strip_surcharge_force_and_moment_are_the_integral_of_the_pressure():
+    common = {"load": "strip", "surcharge": "15 kPa", "wall_height": "4 m", "strip_distance": "0.8 m"}
+    total = _run("L-1302", **common, strip_width="1.7 m")
+    n = 200
+    force = first = peak = 0.0
+    for i in range(n):
+        z = (i + 0.5) * 4.0 / n
+        p = _run("L-1302", **common, strip_width="1.7 m", depth=f"{z} m")["pressure_at_depth"]
+        force += p * 4.0 / n
+        first += p * z * 4.0 / n
+        peak = max(peak, p)
+    assert total["wall_force"] == pytest.approx(force, rel=1e-3)
+    assert total["force_depth"] == pytest.approx(first / force, rel=1e-3)
+    assert total["largest_pressure"] == pytest.approx(peak, rel=1e-3)
+    assert total["largest_pressure"] >= peak
+
+
+def test_line_load_limit_of_the_strip_is_the_doubled_flamant_solution():
+    narrow = _run(
+        "L-1302",
+        load="strip",
+        surcharge="1000 kPa",
+        wall_height="5 m",
+        strip_distance="1.999 m",
+        strip_width="0.002 m",
+        depth="1.5 m",
+    )
+    line = 2.0 * 2.0 * 2.0 * 2.0**2 * 1.5 / (math.pi * (2.0**2 + 1.5**2) ** 2)
+    assert narrow["pressure_at_depth"] == pytest.approx(line, rel=1e-5)
+
+
+def test_mononobe_okabe_is_the_largest_wedge_force():
+    phi, delta, theta, beta = (math.radians(a) for a in (33.0, 15.0, 8.0, 6.0))
+    kh, kv, gamma, height = 0.18, 0.06, 18.5, 5.0
+    psi = math.atan2(kh, 1.0 - kv)
+    best = 0.0
+    for i in range(1, 9000):
+        rho = math.radians(90.0 * i / 9000)  # slip plane from the horizontal, through the foot
+        if rho <= max(phi - psi, beta):
+            continue
+        # wall top at x = -H tan θ, plane x = z/tan ρ, ground z = H + (x - x_top) tan β
+        top = (-height * math.tan(theta), height)
+        s = (height - top[0] * math.tan(beta)) / (math.sin(rho) - math.cos(rho) * math.tan(beta))
+        if s <= 0.0:
+            continue
+        end = (s * math.cos(rho), s * math.sin(rho))
+        area = 0.5 * abs(top[0] * end[1] - top[1] * end[0])
+        weight = gamma * area * (1.0 - kv) / math.cos(psi)
+        push = math.sin(rho - phi + psi) / math.cos(rho - phi - delta - theta)
+        best = max(best, weight * push)
+    result = _run(
+        "L-1309",
+        wall_height="5 m",
+        unit_weight="18.5 kN/m^3",
+        friction_angle="33 deg",
+        wall_friction="15 deg",
+        wall_batter="8 deg",
+        backfill_slope="6 deg",
+        horizontal_coefficient=kh,
+        vertical_coefficient=kv,
+    )
+    assert result["seismic_force"] == pytest.approx(best, rel=1e-5)
+
+
+@pytest.mark.parametrize("height", [4.5, 7.0, 12.0])
+def test_silo_wall_friction_and_vertical_pressure_carry_the_weight(height):
+    r = _run(
+        "L-1304",
+        diameter="5 m",
+        solid_height=f"{height} m",
+        unit_weight="9 kN/m^3",
+        wall_friction=0.4,
+        lateral_pressure_ratio=0.5,
+        repose_angle="30 deg",
+    )
+    area, perimeter = math.pi * 25.0 / 4.0, math.pi * 5.0
+    carried = r["vertical_pressure_filling"] * area + r["wall_force_filling"] * perimeter
+    assert carried == pytest.approx(9.0 * area * height)
