@@ -6071,7 +6071,7 @@ Related: `mechanical/F-7105`, `mechanical/F-7207`, `mechanical/F-1201`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-1213
 
@@ -7524,7 +7524,7 @@ Related: `mechanical/F-2002`, `mechanical/F-2203`, `mechanical/F-2008`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-2011
 
@@ -8753,7 +8753,7 @@ Related: `mechanical/F-2202`, `mechanical/F-2203`, `mechanical/F-8002`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-2206
 
@@ -11838,7 +11838,7 @@ Related: `mechanical/F-4002`, `mechanical/F-1306`, `mechanical/F-1402`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-4006
 
@@ -13458,7 +13458,7 @@ Related: `mechanical/F-4502`, `mechanical/F-4302`, `mechanical/F-4109`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-4502
 
@@ -13529,7 +13529,7 @@ Related: `mechanical/F-4501`, `mechanical/F-1401`, `mechanical/F-8201`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-5002
 
@@ -14038,7 +14038,7 @@ Related: `mechanical/F-6101`, `mechanical/F-6102`, `mechanical/F-6005`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-6004
 
@@ -14821,7 +14821,7 @@ Related: `mechanical/F-6101`, `mechanical/F-6102`, `mechanical/F-6003`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-6115
 
@@ -15549,7 +15549,7 @@ Related: `mechanical/F-7105`, `mechanical/F-7101`, `mechanical/F-7206`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-7204
 
@@ -15621,7 +15621,7 @@ Related: `mechanical/F-7105`, `mechanical/F-7202`, `mechanical/F-4005`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-7206
 
@@ -15812,7 +15812,7 @@ Related: `mechanical/F-7207`, `mechanical/F-7105`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-8001
 
@@ -17605,7 +17605,7 @@ Related: `mechanical/F-8401`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-9001
 
@@ -19082,7 +19082,7 @@ Related: `mechanical/F-9201`, `mechanical/F-9206`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-9215
 
@@ -19416,7 +19416,7 @@ Related: `mechanical/F-9003`, `mechanical/F-9004`, `mechanical/F-9302`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-9307
 
@@ -19813,7 +19813,7 @@ Related: `mechanical/F-9103`, `mechanical/F-9210`, `mechanical/F-3013`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#486](https://github.com/CalcBasis/calcbasis/pull/486))
 
 ## mechanical/F-9501
 
