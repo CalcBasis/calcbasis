@@ -1244,6 +1244,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-3108": "g-3108-semi-compact-moment-capacity",
+        "mechanical/G-8005": "g-8005-hk-drift-limits",
         "mechanical/G-3014": "g-3014-moment-length-curve",
         "mechanical/G-1311": "g-1311-european-hollow-sections",
         "mechanical/G-1320": "g-1320-plate-grating-mass",

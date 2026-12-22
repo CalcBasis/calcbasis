@@ -8579,4 +8579,32 @@ STEEL = {
             r"BF = \frac{0.90 (M_p - 0.7 F_y S_x)}{L_r - L_p} \text{ (LRFD, } 1/1.67 \text{ for ASD)}",
         ],
     },
+    "mechanical/G-3108": {
+        "group": "steel-beams",
+        "slug": "g-3108-semi-compact-moment-capacity",
+        "featured_case": "G-3108-V1",
+        "guidance": (
+            "Use this for the class and the moment capacity of an I section or a tube by the Hong Kong steel code. A class 3 section gets more than its elastic capacity, through the effective plastic modulus. Shear must be low, and the beam must be restrained against lateral-torsional buckling."
+        ),
+        "formulas_latex": [
+            r"M_c = p_y S \le 1.2 p_y Z \text{ (class 1, 2)}",
+            r"M_c = p_y S_{eff}, \quad S_{eff} = Z + k (S - Z) \text{ (class 3)}",
+            r"k = \min\left(\frac{(\beta_{3w}/(d/t))^2 - 1}{(\beta_{3w}/\beta_{2w})^2 - 1}, \frac{\beta_{3f}/(b/T) - 1}{\beta_{3f}/\beta_{2f} - 1}\right) \text{ (I, major axis)}",
+            r"k = \min\left(\frac{\beta_{3w}/(d/t) - 1}{\beta_{3w}/\beta_{2w} - 1}, \frac{\beta_{3f}/(b/t) - 1}{\beta_{3f}/\beta_{2f} - 1}\right) \text{ (rectangular tube)}",
+            r"k = 1.45 \left(\varepsilon \sqrt{\frac{140}{D/t}} - 1\right) \text{ (circular tube)}",
+            r"M_c = \left(\frac{\beta_3}{\beta}\right)^2 p_y Z \text{ (class 4)}",
+        ],
+    },
+    "mechanical/G-8005": {
+        "group": "steel-systems",
+        "slug": "g-8005-hk-drift-limits",
+        "featured_case": "G-8005-V1",
+        "guidance": (
+            "Use this for the drift limit of a building or a storey under wind, or the deflection limit of a beam, truss, crane girder, composite slab, deck or cladding, by the Hong Kong steel code. Enter your deflection to get the ratio to the limit. For the Chinese limits use mechanical/G-8001 and G-8002, for the US limits mechanical/G-8004."
+        ),
+        "formulas_latex": [
+            r"\delta_{lim} = \min\left(\frac{L}{n}, \delta_{max}\right)",
+            r"U = \frac{\delta - \delta_0}{\delta_{lim}}",
+        ],
+    },
 }
