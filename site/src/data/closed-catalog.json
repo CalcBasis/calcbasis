@@ -1741,7 +1741,7 @@
             "hard_max": 1000000000.0,
             "unit": "N"
           },
-          "symbol_latex": "F_{y}"
+          "symbol_latex": "F_y"
         },
         {
           "name": "force_z",
@@ -3855,7 +3855,7 @@
             "unit": "MPa",
             "reason": "Structural steels have tensile strengths of roughly 300 to 800 MPa; check the unit."
           },
-          "symbol_latex": "F_{u}"
+          "symbol_latex": "F_u"
         },
         {
           "name": "hole_width",
@@ -8911,7 +8911,7 @@
           "description": "A_g = π/4·(G_OD² − G_ID²).",
           "unit": "mm**2",
           "symbol": "A_g",
-          "symbol_latex": "A_{g}"
+          "symbol_latex": "A_g"
         },
         {
           "name": "bolt_area",
@@ -17271,6 +17271,1467 @@
               "inertia_tee": {
                 "value": 2223860.0,
                 "unit": "mm**4",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6402",
+      "name": "Welded HSS truss connections: T, Y, cross and K, gapped or overlapped (AISC 360 K3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Available axial strength of the branches of welded hollow-section truss connections by AISC 360-16 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "round_ty: T or Y; round_x: cross; round_k_gap, round_k_overlap; rect_k_gap, rect_k_overlap: rectangular or square sections.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round_ty",
+            "round_x",
+            "round_k_gap",
+            "round_k_overlap",
+            "rect_k_gap",
+            "rect_k_overlap"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "lrfd: design strength φP_n; asd: allowable strength P_n/Ω. Forces must match the method.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "lrfd",
+            "asd"
+          ],
+          "default": {
+            "value": "lrfd",
+            "reason": "load and resistance factor design"
+          }
+        },
+        {
+          "name": "chord_width",
+          "description": "Chord diameter D, or chord width B across the truss plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "chord_height",
+          "description": "Rectangular only. Chord depth H in the plane of the truss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "chord_thickness",
+          "description": "Design wall thickness t of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "chord_yield",
+          "description": "Yield stress F_y of the chord, at most 360 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "chord_tensile",
+          "description": "Tensile strength F_u of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "a500_grade_c",
+          "description": "yes only when every section with F_y/F_u above 0.8 is ASTM A500 Grade C, which the tables accept.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the limit F_y/F_u ≤ 0.8 is enforced"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "AISC 360-16 symbols list, 200 000 MPa",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "branch_load",
+          "description": "T, Y and cross only. Sense of the branch force, for the wall slenderness limit.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "compression",
+            "tension"
+          ],
+          "default": {
+            "value": "compression",
+            "reason": "the stricter slenderness limit"
+          }
+        },
+        {
+          "name": "branch1_width",
+          "description": "Branch 1: the only branch, or the compression branch of a K-connection. Diameter D_b, or width B_b across the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_b1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_{b1}"
+        },
+        {
+          "name": "branch1_height",
+          "description": "Rectangular only. Depth H_b of branch 1 in the plane of the truss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_b1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{b1}"
+        },
+        {
+          "name": "branch1_thickness",
+          "description": "Design wall thickness t_b of branch 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{b1}"
+        },
+        {
+          "name": "branch1_angle",
+          "description": "Acute angle θ between branch 1 and the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_1"
+        },
+        {
+          "name": "branch1_yield",
+          "description": "Yield stress F_yb of branch 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb1}"
+        },
+        {
+          "name": "branch1_tensile",
+          "description": "Tensile strength F_ub of branch 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ub1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ub1}"
+        },
+        {
+          "name": "branch1_area",
+          "description": "Optional, overlapped rectangular only. Area A_b of branch 1 for (K3-13); without it square corners are used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{b1}"
+        },
+        {
+          "name": "branch1_force",
+          "description": "Optional. Required axial force P_r in branch 1, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r1}"
+        },
+        {
+          "name": "branch2_width",
+          "description": "Branch 2: the tension branch of a K-connection. Diameter D_b, or width B_b across the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_b2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_{b2}"
+        },
+        {
+          "name": "branch2_height",
+          "description": "Rectangular only. Depth H_b of branch 2 in the plane of the truss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_b2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{b2}"
+        },
+        {
+          "name": "branch2_thickness",
+          "description": "Design wall thickness t_b of branch 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{b2}"
+        },
+        {
+          "name": "branch2_angle",
+          "description": "Acute angle θ between branch 2 and the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_2"
+        },
+        {
+          "name": "branch2_yield",
+          "description": "Yield stress F_yb of branch 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yb2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb2}"
+        },
+        {
+          "name": "branch2_tensile",
+          "description": "Tensile strength F_ub of branch 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ub2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ub2}"
+        },
+        {
+          "name": "branch2_area",
+          "description": "Optional, overlapped rectangular only. Area A_b of branch 2 for (K3-13); without it square corners are used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b2",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{b2}"
+        },
+        {
+          "name": "branch2_force",
+          "description": "Optional. Required axial force P_r in branch 2, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r2}"
+        },
+        {
+          "name": "gap",
+          "description": "Gapped K only. Gap g between the branch toes, without welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "overlap",
+          "description": "Overlapped K only. Overlap O_v = l_ov/l_p in percent, 25 to 100.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "O_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 25.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "O_v"
+        },
+        {
+          "name": "overlapping_branch",
+          "description": "Overlapped K only. Which branch lies on the other one.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "branch1",
+            "branch2"
+          ],
+          "default": {
+            "value": "branch1",
+            "reason": "the compression branch overlaps"
+          }
+        },
+        {
+          "name": "chord_surface",
+          "description": "Stress at the connecting surface of the chord. Not used for overlapped rectangular K.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "compression",
+            "tension"
+          ],
+          "default": {
+            "value": "compression",
+            "reason": "the case that lowers the strength"
+          }
+        },
+        {
+          "name": "chord_axial",
+          "description": "Required chord axial force P_ro, compression positive, on the side of the joint with the lower compression stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ro",
+          "unit": "kN",
+          "symbol_latex": "P_{ro}"
+        },
+        {
+          "name": "chord_moment",
+          "description": "Required chord moment M_ro on the same side, positive when it compresses the connecting surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ro",
+          "unit": "kN*m",
+          "symbol_latex": "M_{ro}"
+        },
+        {
+          "name": "chord_area",
+          "description": "Gross area A_g of the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "chord_modulus",
+          "description": "Elastic section modulus S of the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "end_distance",
+          "description": "Optional, round only. Distance l_end from the near side of the branch to the chord end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_end",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{end}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "branch1_strength",
+          "description": "Available axial strength of branch 1.",
+          "unit": "kN",
+          "symbol": "P_c1",
+          "symbol_latex": "P_{c1}"
+        },
+        {
+          "name": "branch2_strength",
+          "description": "Available axial strength of branch 2 (K only).",
+          "unit": "kN",
+          "symbol": "P_c2",
+          "symbol_latex": "P_{c2}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest P_r/P_c of the branches.",
+          "unit": "1",
+          "symbol": "P_r/P_c",
+          "symbol_latex": "P_r/P_c"
+        },
+        {
+          "name": "branch1_state",
+          "description": "Governing limit state of branch 1: 1 chord plastification, 2 punching, 3 chord side wall shear, 4 uneven load in the branch.",
+          "unit": "1",
+          "symbol": "LS_1",
+          "symbol_latex": "LS_1"
+        },
+        {
+          "name": "branch2_state",
+          "description": "Governing limit state of branch 2, same numbers.",
+          "unit": "1",
+          "symbol": "LS_2",
+          "symbol_latex": "LS_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "branch1_plastification",
+          "description": "Branch 1, chord plastification.",
+          "unit": "kN",
+          "symbol": "P_c1,pl",
+          "symbol_latex": "P_{c1,pl}"
+        },
+        {
+          "name": "branch1_punching",
+          "description": "Branch 1, punching shear.",
+          "unit": "kN",
+          "symbol": "P_c1,ps",
+          "symbol_latex": "P_{c1,ps}"
+        },
+        {
+          "name": "branch1_gap_shear",
+          "description": "Branch 1, shear of the chord side walls in the gap.",
+          "unit": "kN",
+          "symbol": "P_c1,v",
+          "symbol_latex": "P_{c1,v}"
+        },
+        {
+          "name": "branch1_branch_yield",
+          "description": "Branch 1, local yielding from uneven load.",
+          "unit": "kN",
+          "symbol": "P_c1,by",
+          "symbol_latex": "P_{c1,by}"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "Chord stress factor Q_f.",
+          "unit": "1",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "gap_factor",
+          "description": "Gap factor Q_g (K3-6).",
+          "unit": "1",
+          "symbol": "Q_g",
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "width_ratio",
+          "description": "β of branch 1 (round) or β_eff (rectangular).",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Noding eccentricity e, positive away from the branches.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "effective_width_chord",
+          "description": "Effective width B_ei on the chord.",
+          "unit": "mm",
+          "symbol": "B_ei",
+          "symbol_latex": "B_{ei}"
+        },
+        {
+          "name": "effective_width_overlapped",
+          "description": "Effective width B_ej on the overlapped branch.",
+          "unit": "mm",
+          "symbol": "B_ej",
+          "symbol_latex": "B_{ej}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Punching: P_n = 0.6F_y·t·π·D_b(1 + sinθ)/(2sin²θ)",
+          "latex": "P_n = 0.6 F_y t \\pi D_b \\frac{1 + \\sin\\theta}{2 \\sin^2\\theta}"
+        },
+        {
+          "text": "T, Y: P_n·sinθ = F_y·t²(3.1 + 15.6β²)γ^0.2·Q_f",
+          "latex": "P_n \\sin\\theta = F_y t^2 (3.1 + 15.6 \\beta^2) \\gamma^{0.2} Q_f"
+        },
+        {
+          "text": "Cross: P_n·sinθ = F_y·t²·5.7/(1 − 0.81β)·Q_f",
+          "latex": "P_n \\sin\\theta = F_y t^2 \\frac{5.7}{1 - 0.81 \\beta} Q_f"
+        },
+        {
+          "text": "Round K: P_n·sinθ = F_y·t²(2.0 + 11.33β)Q_g·Q_f",
+          "latex": "P_n \\sin\\theta = F_y t^2 (2.0 + 11.33 \\beta) Q_g Q_f"
+        },
+        {
+          "text": "Q_g = γ^0.2[1 + 0.024γ^1.2/(exp(0.5g/t − 1.33) + 1)]",
+          "latex": "Q_g = \\gamma^{0.2} \\left[ 1 + \\frac{0.024 \\gamma^{1.2}}{\\exp(0.5 g/t - 1.33) + 1} \\right]"
+        },
+        {
+          "text": "Gapped rect. K: P_n·sinθ = F_y·t²·9.8β_eff·γ^0.5·Q_f",
+          "latex": "P_n \\sin\\theta = F_y t^2 \\, 9.8 \\beta_{eff} \\gamma^{0.5} Q_f"
+        },
+        {
+          "text": "P_n·sinθ = 0.6F_y·t·B(2η + β + β_eop); V_n = 0.6F_y·A_w·C_v2",
+          "latex": "P_n \\sin\\theta = 0.6 F_y t B (2\\eta + \\beta + \\beta_{eop}), \\quad V_n = 0.6 F_y A_w C_{v2}"
+        },
+        {
+          "text": "P_n = F_yb·t_b(2H_b + B_b + B_e − 4t_b)",
+          "latex": "P_n = F_{yb} t_b (2 H_b + B_b + B_e - 4 t_b)"
+        },
+        {
+          "text": "Overlap: P_ni = F_ybi·t_bi(k(2H_bi − 4t_bi) + B_1 + B_ej)",
+          "latex": "P_{ni} = F_{ybi} t_{bi} \\left[ k (2 H_{bi} - 4 t_{bi}) + B_1 + B_{ej} \\right]"
+        },
+        {
+          "text": "B_e = (10t/B)(F_y·t/(F_yb·t_b))B_b ≤ B_b",
+          "latex": "B_e = \\frac{10 t}{B} \\frac{F_y t}{F_{yb} t_b} B_b \\le B_b"
+        },
+        {
+          "text": "Q_f = 1 − 0.3U(1 + U); rect. K: 1.3 − 0.4U/β_eff ≤ 1",
+          "latex": "Q_f = 1 - 0.3 U (1 + U), \\quad Q_f = 1.3 - 0.4 \\frac{U}{\\beta_{eff}} \\le 1"
+        },
+        {
+          "text": "e = (l_b1/2 + l_b2/2 + g)/(cotθ1 + cotθ2) − H/2",
+          "latex": "e = \\frac{l_{b1}/2 + l_{b2}/2 + g}{\\cot\\theta_1 + \\cot\\theta_2} - \\frac{H}{2}"
+        }
+      ],
+      "assumptions": [
+        "In a K-connection branch 1 is the compression branch and branch 2 the tension branch.",
+        "For an overlapped round K the overlap length enters (K3-6) as a negative gap g = −O_v·l_p, the sign convention of EN 1993-1-8 1.5; AISC 360 does not state it.",
+        "In (K3-10) to (K3-12) k = O_v/50 below 50% and 1 from there on, and B_1 is B_ei below 80% and B_bi from there on. B_ei and B_ej come from (K1-1) with the wall the branch lands on: the chord face for B_ei, the overlapped branch for B_ej.",
+        "The clear side wall depth in G4 is H − 3t, as for an unknown corner radius.",
+        "The end distance limit of a round K-connection uses the smaller branch, which asks for more length.",
+        "Both strengths are for branch axial load only; the moment from an eccentricity within the limits is left out for the connection (K3)."
+      ],
+      "limitations": [
+        "Rectangular T, Y and cross connections are not covered: AISC 360-16 sends them to Chapter J.",
+        "Connections outside tables K3.1A and K3.2A are refused, not extrapolated.",
+        "Branch moments (K4), welds (K5), multiplanar and KT connections, and round branches on rectangular chords are not covered. The branch members and the chord must be checked separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "K1.1, K1.2a (K1-1); K3 with tables K3.1, K3.1A, K3.2, K3.2A; K2 (K2-3), (K2-4); G4 (G4-1); G1(a); G2.2 (G2-9) to (G2-11); Commentary K1, K3 and figure C-K2.1",
+          "note": "Read from the AISC free PDF on 2026-12-22 (specification pages 16.1-150 to 16.1-157, 16.1-72, 16.1-74, commentary pages 16.1-464 to 16.1-474), tables checked on the page images. Round: punching (K3-1), T and Y (K3-2), cross (K3-3), K (K3-4) to (K3-6), chord stress (K2-3), (K2-4). Rectangular gapped K: (K3-7) to (K3-9), chord side wall shear by G4, (K3-15) to (K3-17). Rectangular overlapped K: (K3-10) to (K3-13). Method cited; text not reproduced."
+        },
+        {
+          "title": "EN 1993-1-8:2005 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "1.5 (definition of g)",
+          "note": "Read on 2026-12-22 (PDF page 17): negative values of the gap g represent an overlap."
+        },
+        {
+          "title": "Noding eccentricity from gap, branch angles and branch depths",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Branch centre-lines that meet at a depth H/2 + e below the connecting face are (H/2 + e)(cot θ1 + cot θ2) apart on that face; this distance is also half of each footprint plus the gap (negative for an overlap)."
+        }
+      ],
+      "related": [
+        "mechanical/G-6401",
+        "mechanical/G-6404",
+        "mechanical/G-6405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "HSS truss connection",
+        "AISC 360 K3",
+        "HSS K-connection gap overlap",
+        "chord plastification",
+        "round HSS T Y cross connection",
+        "美标 HSS 桁架节点",
+        "空心型钢 K 形节点 美标",
+        "钢管桁架 相贯节点 AISC"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6402-aisc-hss-truss-connections",
+      "guidance": "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service.",
+      "updated": "2026-12-22T15:29:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f98ea92859ec9028",
+      "featured_case": "G-6402-V1",
+      "featured_cases": [
+        {
+          "id": "G-6402-V1",
+          "title": "Round Y-connection at 45°, chord in compression, LRFD",
+          "kind": "hand_calculation",
+          "source": "β = 100/200 = 0.5, γ = 200/16 = 12.5, U = 844.375e3/(350·4825) = 0.5, Q_f = 1 − 0.3·0.5·1.5 = 0.775. Plastification: 350·8²·(3.1 + 15.6·0.25)·12.5^0.2·0.775/sin45°·0.90 = 256.323 kN. Punching: 0.6·350·8·π·100·(1 + sin45°)/(2sin²45°)·0.95 = 855.940 kN. 200 kN/256.323 = 0.78027.",
+          "inputs": {
+            "connection": "round_ty",
+            "chord_width": "200 mm",
+            "chord_thickness": "8 mm",
+            "chord_yield": "350 MPa",
+            "chord_tensile": "450 MPa",
+            "branch1_width": "100 mm",
+            "branch1_thickness": "5 mm",
+            "branch1_angle": "45 deg",
+            "branch1_yield": "350 MPa",
+            "branch1_tensile": "450 MPa",
+            "branch1_force": "200 kN",
+            "chord_axial": "844.375 kN",
+            "chord_moment": "0 kN*m",
+            "chord_area": "4825 mm**2",
+            "chord_modulus": "222000 mm**3",
+            "end_distance": "300 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "branch1_strength": {
+                "value": 256.323,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "utilisation": {
+                "value": 0.780266,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "branch1_state": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "branch1_plastification": {
+                "value": 256.323,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "branch1_punching": {
+                "value": 855.94,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "chord_stress_factor": {
+                "value": 0.775,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "width_ratio": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6403",
+      "name": "Welded HSS moment connections: T, Y and cross, bending with axial force (AISC 360 K4)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Available flexural strength of welded hollow-section moment connections by AISC 360-16 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T-connections out of plane by chord distortional failure. Limits of tables K4.1A and K4.2A enforced.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "round_ty: T or Y; round_x: cross; rect_t: rectangular T, or cross with unbalanced moments, bent out of plane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round_ty",
+            "round_x",
+            "rect_t"
+          ]
+        },
+        {
+          "name": "method",
+          "description": "lrfd: design strength φM_n; asd: allowable strength M_n/Ω. Loads must match the method.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "lrfd",
+            "asd"
+          ],
+          "default": {
+            "value": "lrfd",
+            "reason": "load and resistance factor design"
+          }
+        },
+        {
+          "name": "chord_width",
+          "description": "Chord diameter D, or chord width B across the plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "chord_height",
+          "description": "Rectangular only. Chord depth H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "chord_thickness",
+          "description": "Design wall thickness t of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "chord_yield",
+          "description": "Yield stress F_y of the chord, at most 360 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "chord_tensile",
+          "description": "Tensile strength F_u of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "branch_width",
+          "description": "Branch diameter D_b, or width B_b across the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_b"
+        },
+        {
+          "name": "branch_height",
+          "description": "Rectangular only. Branch depth H_b along the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "branch_thickness",
+          "description": "Design wall thickness t_b of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "branch_yield",
+          "description": "Yield stress F_yb of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "branch_tensile",
+          "description": "Tensile strength F_ub of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ub}"
+        },
+        {
+          "name": "branch_angle",
+          "description": "Acute angle θ between branch and chord; 90° for rectangular sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "T or cross-connection",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required axial force P_r in the branch, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "in_plane_moment",
+          "description": "Required in-plane moment M_r-ip, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r-ip",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no in-plane moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r-ip}"
+        },
+        {
+          "name": "out_of_plane_moment",
+          "description": "Required out-of-plane moment M_r-op, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r-op",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no out-of-plane moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r-op}"
+        },
+        {
+          "name": "a500_grade_c",
+          "description": "yes only when every section with F_y/F_u above 0.8 is ASTM A500 Grade C, which the tables accept.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the limit F_y/F_u ≤ 0.8 is enforced"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "AISC 360-16 symbols list, 200 000 MPa",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "chord_surface",
+          "description": "Round only. Stress at the connecting surface of the chord.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "compression",
+            "tension"
+          ],
+          "default": {
+            "value": "compression",
+            "reason": "the case that lowers the strength"
+          }
+        },
+        {
+          "name": "chord_axial",
+          "description": "Round only. Required chord axial force P_ro, compression positive, on the side of the joint with the lower compression stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ro",
+          "unit": "kN",
+          "symbol_latex": "P_{ro}"
+        },
+        {
+          "name": "chord_moment",
+          "description": "Round only. Required chord moment M_ro on the same side, positive when it compresses the connecting surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ro",
+          "unit": "kN*m",
+          "symbol_latex": "M_{ro}"
+        },
+        {
+          "name": "chord_area",
+          "description": "Round only. Gross area A_g of the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "chord_modulus",
+          "description": "Round only. Elastic section modulus S of the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Rectangular only. Available axial strength of the connection by Chapter J.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c,J",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{c,J}"
+        },
+        {
+          "name": "in_plane_strength",
+          "description": "Rectangular only. Available in-plane flexural strength by Chapter J.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c-ip,J",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{c-ip,J}"
+        },
+        {
+          "name": "other_out_of_plane_strength",
+          "description": "Rectangular only. Lowest available out-of-plane strength of the Chapter J limit states.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c-op,J",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{c-op,J}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction",
+          "description": "Interaction sum of axial force and moments.",
+          "unit": "1",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "in_plane_strength_available",
+          "description": "Available in-plane flexural strength (round).",
+          "unit": "kN*m",
+          "symbol": "M_c-ip",
+          "symbol_latex": "M_{c-ip}"
+        },
+        {
+          "name": "out_of_plane_strength",
+          "description": "Available out-of-plane flexural strength.",
+          "unit": "kN*m",
+          "symbol": "M_c-op",
+          "symbol_latex": "M_{c-op}"
+        },
+        {
+          "name": "axial_strength_available",
+          "description": "Available axial strength, table K3.1 (round).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "in_plane_plastification",
+          "description": "In plane, chord plastification.",
+          "unit": "kN*m",
+          "symbol": "M_ip,pl",
+          "symbol_latex": "M_{ip,pl}"
+        },
+        {
+          "name": "in_plane_punching",
+          "description": "In plane, punching shear.",
+          "unit": "kN*m",
+          "symbol": "M_ip,ps",
+          "symbol_latex": "M_{ip,ps}"
+        },
+        {
+          "name": "out_of_plane_plastification",
+          "description": "Out of plane, chord plastification.",
+          "unit": "kN*m",
+          "symbol": "M_op,pl",
+          "symbol_latex": "M_{op,pl}"
+        },
+        {
+          "name": "out_of_plane_punching",
+          "description": "Out of plane, punching shear.",
+          "unit": "kN*m",
+          "symbol": "M_op,ps",
+          "symbol_latex": "M_{op,ps}"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "Chord stress factor Q_f (round).",
+          "unit": "1",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "P_r/P_c.",
+          "unit": "1",
+          "symbol": "P_r/P_c",
+          "symbol_latex": "P_r/P_c"
+        },
+        {
+          "name": "in_plane_ratio",
+          "description": "M_r-ip/M_c-ip.",
+          "unit": "1",
+          "symbol": "r_ip",
+          "symbol_latex": "r_{ip}"
+        },
+        {
+          "name": "out_of_plane_ratio",
+          "description": "M_r-op/M_c-op.",
+          "unit": "1",
+          "symbol": "r_op",
+          "symbol_latex": "r_{op}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "In plane: M_n·sinθ = 5.39F_y·t²·γ^0.5·β·D_b·Q_f",
+          "latex": "M_n \\sin\\theta = 5.39 F_y t^2 \\gamma^{0.5} \\beta D_b Q_f"
+        },
+        {
+          "text": "Punching: M_n = 0.6F_y·t·D_b²(1 + 3sinθ)/(4sin²θ)",
+          "latex": "M_n = 0.6 F_y t D_b^2 \\frac{1 + 3\\sin\\theta}{4\\sin^2\\theta}"
+        },
+        {
+          "text": "Out of plane: M_n = F_y·t²·D_b/sinθ·3.0/(1 − 0.81β)·Q_f",
+          "latex": "M_n = \\frac{F_y t^2 D_b}{\\sin\\theta} \\frac{3.0}{1 - 0.81\\beta} Q_f"
+        },
+        {
+          "text": "Punching: M_n = 0.6F_y·t·D_b²(3 + sinθ)/(4sin²θ)",
+          "latex": "M_n = 0.6 F_y t D_b^2 \\frac{3 + \\sin\\theta}{4\\sin^2\\theta}"
+        },
+        {
+          "text": "Rect. T: M_n = 2F_y·t[H_b·t + √(BHt(B + H))]",
+          "latex": "M_n = 2 F_y t \\left[ H_b t + \\sqrt{B H t (B + H)} \\right]"
+        },
+        {
+          "text": "Round: P_r/P_c + (M_r-ip/M_c-ip)² + M_r-op/M_c-op ≤ 1",
+          "latex": "\\frac{P_r}{P_c} + \\left( \\frac{M_{r-ip}}{M_{c-ip}} \\right)^2 + \\frac{M_{r-op}}{M_{c-op}} \\le 1"
+        },
+        {
+          "text": "Rect.: P_r/P_c + M_r-ip/M_c-ip + M_r-op/M_c-op ≤ 1",
+          "latex": "\\frac{P_r}{P_c} + \\frac{M_{r-ip}}{M_{c-ip}} + \\frac{M_{r-op}}{M_{c-op}} \\le 1"
+        },
+        {
+          "text": "Q_f = 1 − 0.3U(1 + U), U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|",
+          "latex": "Q_f = 1 - 0.3 U (1 + U), \\quad U = \\left| \\frac{P_{ro}}{F_c A_g} + \\frac{M_{ro}}{F_c S} \\right|"
+        }
+      ],
+      "assumptions": [
+        "β = D_b/D and γ = D/(2t). Punching is checked only when D_b < D − 2t.",
+        "φ and Ω are 0.90 and 1.67 for plastification, 0.95 and 1.58 for punching, 1.00 and 1.50 for chord distortional failure.",
+        "Loads are entered as magnitudes, so the interaction sum has no relief from opposite signs."
+      ],
+      "limitations": [
+        "For rectangular sections only chord distortional failure (K4-7) is calculated; the axial, in-plane and other out-of-plane strengths come from Chapter J and are entered by the user.",
+        "K-connections with branch moments are not covered by AISC 360-16. Balanced rectangular cross-connections do not have the distortional failure.",
+        "The end distance limit of table K3.1A for the axial strength is not checked here; see G-6402. Welds and the members are checked separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "K4 with tables K4.1, K4.1A, K4.2, K4.2A; K3 table K3.1 (K3-1) to (K3-3); K2 (K2-3), (K2-4); Commentary K4",
+          "note": "Read from the AISC free PDF on 2026-12-22 (specification pages 16.1-154, 16.1-157 to 16.1-162, commentary pages 16.1-474 and 16.1-475), tables checked on the page images. Round T, Y and cross: in-plane (K4-1), (K4-2), out-of-plane (K4-3), (K4-4), interaction (K4-5), (K4-6), axial strength from table K3.1. Rectangular T out of plane: chord distortional failure (K4-7), interaction (K4-8), (K4-9). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-6402",
+        "mechanical/G-6401",
+        "mechanical/G-6407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "HSS moment connection",
+        "AISC 360 K4",
+        "Vierendeel girder HSS joint",
+        "in-plane out-of-plane bending branch",
+        "chord distortional failure",
+        "美标 HSS 抗弯节点",
+        "空心型钢 支管受弯 美标",
+        "空腹桁架 钢管节点 AISC"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6403-aisc-hss-moment-connections",
+      "guidance": "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service.",
+      "updated": "2026-12-22T15:31:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "956cc147fc868450",
+      "featured_case": "G-6403-V1",
+      "featured_cases": [
+        {
+          "id": "G-6403-V1",
+          "title": "Round T-connection with axial force and both moments, LRFD",
+          "kind": "hand_calculation",
+          "source": "β = 0.5, γ = 12.5, F_y·t² = 22400 N, Q_f = 1. In plane 0.9·5.39·22400·√12.5·0.5·100 = 19.20898 kN·m, punching 0.95·0.6·350·8·100² = 15.96 kN·m, which governs; out of plane 0.9·22400·100·3/0.595 = 10.16471 kN·m; axial 0.9·22400·7·12.5^0.2 = 233.8679 kN. 50/233.8679 + (5/15.96)² + 2/10.16471 = 0.508702.",
+          "inputs": {
+            "connection": "round_ty",
+            "chord_width": "200 mm",
+            "chord_thickness": "8 mm",
+            "branch_width": "100 mm",
+            "branch_thickness": "5 mm",
+            "chord_yield": "350 MPa",
+            "chord_tensile": "450 MPa",
+            "branch_yield": "350 MPa",
+            "branch_tensile": "450 MPa",
+            "chord_surface": "tension",
+            "axial_force": "50 kN",
+            "in_plane_moment": "5 kN*m",
+            "out_of_plane_moment": "2 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "interaction": {
+                "value": 0.508702,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "in_plane_strength_available": {
+                "value": 15.96,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "out_of_plane_strength": {
+                "value": 10.1647,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "axial_strength_available": {
+                "value": 233.868,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "in_plane_plastification": {
+                "value": 19.209,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "in_plane_punching": {
+                "value": 15.96,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "out_of_plane_plastification": {
+                "value": 10.1647,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "out_of_plane_punching": {
+                "value": 15.96,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "chord_stress_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_ratio": {
+                "value": 0.213796,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "in_plane_ratio": {
+                "value": 0.313283,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "out_of_plane_ratio": {
+                "value": 0.196759,
+                "unit": "1",
                 "rel_tol": 1e-05
               }
             }
@@ -26041,7 +27502,7 @@
       "group": "steel-plates",
       "slug": "g-9412-plate-panel-pressure",
       "guidance": "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service.",
-      "updated": "2026-12-22T14:36:26+00:00",
+      "updated": "2026-12-22T14:57:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30835,7 +32296,7 @@
                 "hard_max": 60.0,
                 "unit": "deg"
               },
-              "symbol_latex": "\\theta_{1}"
+              "symbol_latex": "\\theta_1"
             },
             {
               "name": "inclination_end",
@@ -30850,7 +32311,7 @@
                 "hard_max": 60.0,
                 "unit": "deg"
               },
-              "symbol_latex": "\\theta_{2}"
+              "symbol_latex": "\\theta_2"
             }
           ],
           "min_rows": 1,
@@ -31362,7 +32823,7 @@
           "description": "Pressure at the throat when the flow is critical.",
           "unit": "kPa",
           "symbol": "P_c",
-          "symbol_latex": "P_{c}"
+          "symbol_latex": "P_c"
         },
         {
           "name": "flow_is_critical",
@@ -32302,7 +33763,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "P_{c}"
+          "symbol_latex": "P_c"
         },
         {
           "name": "allowable_working_pressure",
@@ -51230,7 +52691,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{b}"
+          "symbol_latex": "t_b"
         },
         {
           "name": "kinematic_viscosity",

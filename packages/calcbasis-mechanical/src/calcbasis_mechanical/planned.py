@@ -1383,6 +1383,30 @@ _PLANNED = (
         keywords=('bin wall plate panel', 'plate hydrostatic pressure', 'out-of-plane loaded plate', '料仓壁板 侧压力', '加劲板区格 面外荷载'),
         related=('mechanical/G-9406',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-6402',
+        name='Welded HSS truss connections: T, Y, cross and K, gapped or overlapped (AISC 360 K3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Available axial strength of the branches of welded hollow-section truss connections by AISC 360-16 Section K3, LRFD or ASD: round T, Y, cross, gapped K and overlapped K (chord plastification, punching), and rectangular gapped K (plastification, punching, chord side wall shear, uneven load) and overlapped K, with the chord stress factor and every limit of tables K3.1A and K3.2A.'
+        ),
+        methods=('AISC 360-16 Section K3, tables K3.1 to K3.2A',),
+        keywords=('HSS truss connection', 'AISC 360 K3', 'HSS K-connection gap overlap', 'chord plastification', 'round HSS T Y cross connection', '美标 HSS 桁架节点', '空心型钢 K 形节点 美标', '钢管桁架 相贯节点 AISC'),
+        related=('mechanical/G-6401', 'mechanical/G-6404', 'mechanical/G-6405'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6403',
+        name='Welded HSS moment connections: T, Y and cross, bending with axial force (AISC 360 K4)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Available flexural strength of welded hollow-section moment connections by AISC 360-16 Section K4, LRFD or ASD: round T, Y and cross-connections in and out of plane (chord plastification, punching) with the axial strength of table K3.1 and the interaction of axial force and both moments; rectangular T-connections out of plane by chord distortional failure. Limits of tables K4.1A and K4.2A enforced.'
+        ),
+        methods=('AISC 360-16 Section K4, tables K4.1 to K4.2A',),
+        keywords=('HSS moment connection', 'AISC 360 K4', 'Vierendeel girder HSS joint', 'in-plane out-of-plane bending branch', 'chord distortional failure', '美标 HSS 抗弯节点', '空心型钢 支管受弯 美标', '空腹桁架 钢管节点 AISC'),
+        related=('mechanical/G-6402', 'mechanical/G-6401', 'mechanical/G-6407'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

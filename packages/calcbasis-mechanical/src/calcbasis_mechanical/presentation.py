@@ -2574,6 +2574,20 @@ PIPING = {
             "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service."
         ),
     },
+    "mechanical/G-6402": {
+        "group": "steel-joints",
+        "slug": "g-6402-aisc-hss-truss-connections",
+        "guidance": (
+            "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6403": {
+        "group": "steel-joints",
+        "slug": "g-6403-aisc-hss-moment-connections",
+        "guidance": (
+            "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
