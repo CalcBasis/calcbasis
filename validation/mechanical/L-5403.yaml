@@ -1,0 +1,136 @@
+calculation: mechanical/L-5403
+cases:
+- id: L-5403-V1
+  title: Return period of 100 years at 300 m
+  kind: hand_calculation
+  source: >-
+    p = 0.01: ln(-ln 0.99) = -4.600149; r_max = 1.038608, r_min = 1.110623; 38 r_max - 3 = 36.467118; -24 r_min
+    - 1.5 = -28.154959 degC.
+  inputs:
+    max_shade_temperature:
+      value: 38
+      unit: degC
+    min_shade_temperature:
+      value: -24
+      unit: degC
+    return_period:
+      value: 100
+      unit: year
+    altitude:
+      value: 300
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_ratio:
+        value: 1.03860836
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_ratio:
+        value: 1.11062328
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_max_temperature:
+        value: 36.4671176
+        unit: degC
+        rel_tol: 1.0e-06
+      design_min_temperature:
+        value: -28.1549587
+        unit: degC
+        rel_tol: 1.0e-06
+      annual_probability:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5403-V2
+  title: Construction phase, 10 years
+  kind: hand_calculation
+  source: 'p = 0.1: r_max = 0.781 + 0.056 x 2.250367 = 0.907021; x 35 = 31.745720 degC.'
+  inputs:
+    max_shade_temperature:
+      value: 35
+      unit: degC
+    return_period:
+      value: 10
+      unit: year
+  expect:
+    results:
+      design_max_temperature:
+        value: 31.74572
+        unit: degC
+        rel_tol: 1.0e-06
+      max_ratio:
+        value: 0.90702057
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5403-V3
+  title: Altitude only
+  kind: hand_calculation
+  source: '1000 m: 36 - 10 = 26 and -20 - 5 = -25 degC.'
+  inputs:
+    max_shade_temperature:
+      value: 36
+      unit: degC
+    min_shade_temperature:
+      value: -20
+      unit: degC
+    altitude:
+      value: 1000
+      unit: m
+  expect:
+    results:
+      design_max_temperature:
+        value: 26.0
+        unit: degC
+        rel_tol: 1.0e-06
+      design_min_temperature:
+        value: -25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      max_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5403-B1
+  title: Characteristic value at sea level
+  kind: boundary
+  source: 'R = 50 years, no altitude: the map value; a minimum above zero is allowed.'
+  inputs:
+    min_shade_temperature:
+      value: 2
+      unit: degC
+  expect:
+    results:
+      design_min_temperature:
+        value: 2.0
+        unit: degC
+        rel_tol: 1.0e-06
+      annual_probability:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5403-R1
+  title: Positive minimum with another return period
+  kind: reject
+  source: Expression (A.2) needs a negative minimum.
+  inputs:
+    min_shade_temperature:
+      value: 2
+      unit: degC
+    return_period:
+      value: 100
+      unit: year
+  expect_error: out_of_scope
+- id: L-5403-R2
+  title: No temperature
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    return_period:
+      value: 100
+      unit: year
+  expect_error: missing_input

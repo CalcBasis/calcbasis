@@ -1,0 +1,176 @@
+calculation: mechanical/L-9010
+cases:
+- id: L-9010-V1
+  title: Two separated modes
+  kind: hand_calculation
+  source: >-
+    Equal-damping form of the coefficient at r = 0.5: 8 x 0.0025 x 1.5 x 0.353553/(0.5625 + 0.01 x 0.5 x 2.25) =
+    0.0184872; SRSS = 50; CQC = sqrt(2500 + 2 x 0.0184872 x 1200) = 50.4418.
+  inputs:
+    modes:
+    - response: 30
+      period:
+        value: 1
+        unit: s
+    - response: 40
+      period:
+        value: 0.5
+        unit: s
+    damping_ratio: 0.05
+  expect:
+    no_warnings: true
+    results:
+      srss_response:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cqc_response:
+        value: 50.4417236
+        unit: '1'
+        rel_tol: 1.0e-06
+      absolute_sum:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      closest_period_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_correlation:
+        value: 0.0184864518
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9010-V2
+  title: Close modes with opposite signs
+  kind: hand_calculation
+  source: 'r = 0.95: rho = 0.790; the modes partly cancel: CQC = sqrt(2500 - 2400 rho).'
+  inputs:
+    modes:
+    - response: 30
+      period:
+        value: 1
+        unit: s
+    - response: -40
+      period:
+        value: 0.95
+        unit: s
+    damping_ratio: 0.05
+  expect:
+    warnings:
+    - modes_not_independent
+    results:
+      srss_response:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cqc_response:
+        value: 24.5076456
+        unit: '1'
+        rel_tol: 1.0e-06
+      absolute_sum:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9010-V3
+  title: Three modes with 2 percent damping
+  kind: hand_calculation
+  source: >-
+    Coefficients at r = 0.4, 0.2 and 0.5; CQC2 = 100^2 + 50^2 + 20^2 + 2(rho12 x 5000 - rho13 x 2000 - rho23 x 1000).
+  inputs:
+    modes:
+    - response: 100
+      period:
+        value: 2
+        unit: s
+    - response: 50
+      period:
+        value: 0.8
+        unit: s
+    - response: -20
+      period:
+        value: 0.4
+        unit: s
+    damping_ratio: 0.02
+  expect:
+    results:
+      srss_response:
+        value: 113.578167
+        unit: '1'
+        rel_tol: 1.0e-06
+      cqc_response:
+        value: 113.615708
+        unit: '1'
+        rel_tol: 1.0e-06
+      absolute_sum:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9010-B1
+  title: Equal periods
+  kind: boundary
+  source: 'rho = 1: the responses add with their signs: 30 + 40 = 70.'
+  inputs:
+    modes:
+    - response: 30
+      period:
+        value: 1
+        unit: s
+    - response: 40
+      period:
+        value: 1
+        unit: s
+    damping_ratio: 0.05
+  expect:
+    warnings:
+    - modes_not_independent
+    results:
+      cqc_response:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_correlation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9010-B2
+  title: One mode
+  kind: boundary
+  source: All rules give the response of the mode.
+  inputs:
+    modes:
+    - response: -30
+      period:
+        value: 1
+        unit: s
+    damping_ratio: 0.05
+  expect:
+    no_warnings: true
+    results:
+      cqc_response:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      srss_response:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      absolute_sum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_correlation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-9010-R1
+  title: Zero damping
+  kind: reject
+  source: The coefficient needs damping above zero.
+  inputs:
+    modes:
+    - response: 1
+      period:
+        value: 1
+        unit: s
+    damping_ratio: 0
+  expect_error: out_of_scope

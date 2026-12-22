@@ -1,0 +1,185 @@
+calculation: mechanical/L-9107
+cases:
+- id: L-9107-V1
+  title: Example of Figure A.2
+  kind: published
+  source: 'EN 1991-1-7 Figure A.2: 0.8 (3 + 0.5 x 5) x 2.5 x 6 = 66 kN, less than 75 kN.'
+  inputs:
+    construction: framed
+    permanent_load: &id001
+      value: 3
+      unit: kN/m^2
+    imposed_load: &id002
+      value: 5
+      unit: kN/m^2
+    combination_factor: 0.5
+    tie_spacing:
+      value: 2.5
+      unit: m
+    span:
+      value: 6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      internal_tie_force:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter_tie_force:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      accidental_floor_load:
+        value: 5.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9107-V2
+  title: Larger bay
+  kind: hand_calculation
+  source: 5.5 x 3 x 9 = 148.5; 0.8 x = 118.8; 0.4 x = 59.4, so 75 kN.
+  inputs:
+    construction: framed
+    permanent_load: *id001
+    imposed_load: *id002
+    combination_factor: 0.5
+    tie_spacing:
+      value: 3
+      unit: m
+    span:
+      value: 9
+      unit: m
+  expect:
+    results:
+      internal_tie_force:
+        value: 118.8
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter_tie_force:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9107-V3
+  title: Floor ties of a wall building
+  kind: hand_calculation
+  source: 'F_t = 20 + 24 = 44; load 6 + 0.6 x 5 = 9; z = min(12.5, 7.5) = 7.5: 44 x 1.2 x 1.5 = 79.2 kN/m.'
+  inputs:
+    construction: wall_floor
+    permanent_load:
+      value: 6
+      unit: kN/m^2
+    imposed_load: *id002
+    combination_factor: 0.6
+    storeys: 6
+    span:
+      value: 7.5
+      unit: m
+    storey_height:
+      value: 2.5
+      unit: m
+  expect:
+    results:
+      internal_tie_per_metre:
+        value: 79.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      perimeter_tie_per_metre:
+        value: 44.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      tie_length:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-06
+      accidental_floor_load:
+        value: 9.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9107-V4
+  title: Vertical ties of a masonry wall
+  kind: hand_calculation
+  source: 't = 200 mm, H = 3 m: 34 x 200000/8000 x 15^2 = 191250 N per metre.'
+  inputs:
+    construction: wall_vertical
+    wall_thickness:
+      value: 200
+      unit: mm
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    results:
+      vertical_tie_force:
+        value: 191.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9107-B1
+  title: Ten storeys
+  kind: boundary
+  source: '20 + 4 x 10 = 60 kN/m, the limit; light load 5.5/7.5 x 5/5 below 1: 60 kN/m.'
+  inputs:
+    construction: wall_floor
+    permanent_load: *id001
+    imposed_load: *id002
+    combination_factor: 0.5
+    storeys: 10
+    span:
+      value: 5
+      unit: m
+    storey_height:
+      value: 3
+      unit: m
+  expect:
+    results:
+      internal_tie_per_metre:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      perimeter_tie_per_metre:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9107-B2
+  title: Least vertical tie force
+  kind: boundary
+  source: 't = 300 mm, H = 2.4 m: 34 x 300000/8000 x 64 = 81.6 kN/m, so 100 kN/m.'
+  inputs:
+    construction: wall_vertical
+    wall_thickness:
+      value: 300
+      unit: mm
+    storey_height:
+      value: 2.4
+      unit: m
+  expect:
+    results:
+      vertical_tie_force:
+        value: 100.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9107-R1
+  title: Slender wall
+  kind: reject
+  source: H/t = 3000/140 = 21.4 is above 20.
+  inputs:
+    construction: wall_vertical
+    wall_thickness:
+      value: 140
+      unit: mm
+    storey_height:
+      value: 3
+      unit: m
+  expect_error: out_of_scope
+- id: L-9107-R2
+  title: Span missing
+  kind: reject
+  source: The frame rule needs the span.
+  inputs:
+    construction: framed
+    permanent_load: *id001
+    imposed_load: *id002
+    combination_factor: 0.5
+    tie_spacing:
+      value: 3
+      unit: m
+  expect_error: missing_input
