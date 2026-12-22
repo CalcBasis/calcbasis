@@ -204,6 +204,11 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "f_Σ": r"f_{\Sigma}",
+    "j_Σ": r"j_{\Sigma}",
+    "ΔS_zul": r"\Delta S_{zul}",
+    "Δj": r"\Delta j",
+    "Δσ": r"\Delta \sigma",
     "ΔR_m": r"\Delta R_m",
     "E_ε": r"E_{\varepsilon}",
     "ΔHRC": r"\Delta HRC",
@@ -549,6 +554,23 @@ MACHINE = {
             r"\text{fixed: } T_{max} = \frac{H - F}{2} \text{ or } H - F - T_2, \quad H_{req} = F + T + T_2",
             r"s = H - H_{req}, \quad H_v = H - T, \quad t_{xy} = \frac{T}{2 \sqrt{2}}",
             r"P = 2 \sqrt{x^2 + y^2}, \quad B = H_a - H, \quad T_a = T + B, \quad U = \frac{P}{T_a}",
+        ],
+    },
+    "mechanical/M-1017": {
+        "group": "fits-tolerances",
+        "slug": "m-1017-limit-gauges",
+        "featured_case": "M-1017-P1",
+        "guidance": (
+            "Use this to order or to check the gauges for a hole or a shaft. The GO gauge must pass, the NO "
+            "GO gauge must not. A new GO gauge lies a little inside the tolerance, so that it can wear for a "
+            "while. That costs the workshop part of the tolerance, and the result shows how much. If too "
+            "little is left, measure the parts instead."
+        ),
+        "formulas_latex": [
+            r"\text{hole: } GO = K + z, \quad GO_w = K - y + \alpha, \quad NG = G - \alpha",
+            r"\text{shaft: } GO = G - z, \quad GO_w = G + y - \alpha, \quad NG = K + \alpha",
+            r"GO_{min}, GO_{max} = GO \mp \frac{H}{2}, \quad NG_{min}, NG_{max} = NG \mp \frac{H}{2}",
+            r"T_1 = |NG - GO| - H, \quad T_2 = |NG - GO_w| + \frac{H}{2}, \quad q = \frac{T_1}{G - K}",
         ],
     },
     "mechanical/M-1018": {
@@ -1059,6 +1081,26 @@ MACHINE = {
             r"\sigma_v(z_h) = \frac{R_c}{S}",
         ],
     },
+    "mechanical/M-1406": {
+        "group": "contact-lubrication",
+        "slug": "m-1406-crane-wheel",
+        "featured_case": "M-1406-V1",
+        "guidance": (
+            "Use this to size the wheels of a crane or trolley. Take the largest and the smallest load of the "
+            "wheel as the trolley moves. A harder wheel and a wider rail allow a smaller wheel. Look up the "
+            "two factors in the standard, then check the speed factor with the wheel speed in the result. A "
+            "driven wheel slips when its drive force is above the traction limit."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2 P_{max} + P_{min}}{3}",
+            r"a = B - 2 r \text{ flat head}, \quad a = B - \frac{4 r}{3} \text{ convex head}",
+            r"D = \frac{P C_{df} C_{sf}}{1.5 a C_{bh} C_{sp}}, \quad P \text{ in N}, \; a, D \text{ in mm}",
+            r"\text{M1 to M8: } C_{df} = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5",
+            r"C_{sf} = 1.25 \text{ cast or forged}, \; 1.12 \text{ mild steel}",
+            r"p_0 = \sqrt{\frac{P_{max} E}{2 \pi (1 - \nu^2) (D_w/2) a}}, \quad n = \frac{v}{\pi D_w}",
+            r"F_t = \mu P_{min}, \quad \mu = 0.15 \text{ dry}, \; 0.1 \text{ damp}",
+        ],
+    },
     "mechanical/M-1409": {
         "group": "contact-lubrication",
         "slug": "m-1409-viscosity-index",
@@ -1429,6 +1471,24 @@ MACHINE = {
             r"\sigma_{m,x} = \frac{(R_e - \sigma_D) R_m}{R_m - \sigma_D}, \quad \sigma_{a,x} = R_e - \sigma_{m,x}",
         ],
     },
+    "mechanical/M-2018": {
+        "group": "shafts",
+        "slug": "m-2018-shaft-end-torque",
+        "featured_case": "M-2018-V2",
+        "guidance": (
+            "Use this for the end of a motor or gearbox shaft that carries a coupling, a pulley or a gear. A "
+            "coupling loads the shaft with torque only. A belt or a gear also bends it, so the same shaft may "
+            "pass much less torque. If you do not know the bending moment, keep the most careful choice. The "
+            "keyway and changing loads need a check of their own."
+        ),
+        "formulas_latex": [
+            r"T_a = 9.80665 \frac{\pi}{4} 10^{-3} d_1^3, \quad T \text{ in N·m}, \; d_1 \text{ in mm}",
+            r"T_b = 58.8399 \cdot 10^{-5} d_1^{3.5} \le T_a",
+            r"T_c = 27.45862 \cdot 10^{-5} d_1^{3.5} \le T_a",
+            r"\tau = \frac{16 T}{\pi d_1^3}",
+            r"d_2 = d_1 - \frac{l_2}{20}, \quad d_3 = d_1 - \frac{l_2}{10}",
+        ],
+    },
     "mechanical/M-2101": {
         "group": "shafts",
         "slug": "m-2101-shaft-deflection-slope",
@@ -1618,6 +1678,23 @@ MACHINE = {
             r"\omega = 2 \pi n, \quad U = \frac{\max(U_A, U_B)}{U_{zul}}",
         ],
     },
+    "mechanical/M-2114": {
+        "group": "shaft-vibration",
+        "slug": "m-2114-shaft-vibration-zones",
+        "featured_case": "M-2114-V1",
+        "guidance": (
+            "Use this to judge the shaft vibration that the probes beside a bearing show. Zone A is normal "
+            "for a new machine, and zone B is fine for long running. In zone C plan a repair. In zone D the "
+            "machine can be damaged. Watch changes too: a jump of a quarter of the zone B limit needs a look, "
+            "even if the value itself is still small."
+        ),
+        "formulas_latex": [
+            r"S_{AB} = \frac{4800}{\sqrt{n}}, \; S_{BC} = \frac{9000}{\sqrt{n}}, \; S_{CD} = \frac{13200}{\sqrt{n}}, \quad n \text{ in r/min}, S \text{ in } \mu \text{m}",
+            r"\text{zone } 1: S_{pp} \le S_{AB}, \; 2: S_{pp} \le S_{BC}, \; 3: S_{pp} \le S_{CD}, \; 4: \text{above}",
+            r"\Delta S = |S_{pp} - S_0|, \quad \Delta S_{zul} = 0.25 S_{BC}",
+            r"S_{al} = S_0 + 0.25 S_{BC}",
+        ],
+    },
     "mechanical/M-2115": {
         "group": "shafts",
         "slug": "m-2115-shaft-alignment",
@@ -1654,6 +1731,25 @@ MACHINE = {
             r"\Delta L = \Delta L_s - \Delta L_h",
             r"s_r = s - |\Delta L|",
             r"F = \frac{\max(|\Delta L| - s,\, 0)}{\frac{L}{E A} + \frac{1}{k}}, \quad A = \frac{\pi (d^2 - d_i^2)}{4}",
+        ],
+    },
+    "mechanical/M-2204": {
+        "group": "shafts",
+        "slug": "m-2204-tangential-keys",
+        "featured_case": "M-2204-V1",
+        "guidance": (
+            "Use this for large shafts with heavy shocks and changes of direction, such as in rolling mills. "
+            "Two pairs of wedges sit tight between shaft and hub, and each pair takes the torque in one "
+            "direction. For shafts up to 630 mm read the key height from the table of the standard. The "
+            "widths follow from it. For everyday drives a parallel key is cheaper."
+        ),
+        "formulas_latex": [
+            r"\text{large shaft: } t = 0.068 d \text{ rounded down}; \quad \text{severe shocks: } t = 0.1 d",
+            r"t_1 = t, \quad b = \sqrt{t (d - t)}",
+            r"t_2 = t + 0.3 \; (t \le 10), \; t + 0.4 \; (t \le 45), \; t + 0.5 \text{ above, in mm}",
+            r"b_2 = \sqrt{t_2 (d - t_2)}",
+            r"l_{k1} = 1.1 l, \quad l_{k2} = 1.15 l",
+            r"F = \frac{2 T}{d - t}, \quad p = \frac{F}{(t - s) l}, \quad T_{zul} = T \frac{p_{zul}}{p}",
         ],
     },
     "mechanical/M-2205": {
@@ -1727,6 +1823,24 @@ MACHINE = {
             r"p_b = \frac{N}{d l}, \quad p_e = p_b + \frac{6 F_a r_f}{d l^2}",
             r"r_{max} = \frac{l}{2 \mu_s}",
             r"T_{zul} = \frac{T p_{zul}}{p}, \quad l_{req} = \frac{l p}{p_{zul}}",
+        ],
+    },
+    "mechanical/M-2301": {
+        "group": "shafts",
+        "slug": "m-2301-involute-spline-dimensions",
+        "featured_case": "M-2301-P1",
+        "guidance": (
+            "Use this to find the sizes of a toothed shaft joint from its outer diameter and the tooth size. "
+            "The number of teeth follows by itself, because the profile shift may only lie within a narrow "
+            "band. Many small teeth weaken the shaft less than a few large ones. Check the pressure on the "
+            "flanks next, and use the measurement over pins to inspect the parts."
+        ),
+        "formulas_latex": [
+            r"xm = \frac{d_1 - m z - 1.1 m}{2}, \quad -0.05 m \le xm \le 0.45 m",
+            r"z = \left\lceil \frac{d_1}{m} - 2 \right\rceil \text{ if not given}",
+            r"d_0 = m z, \quad d_b = d_0 \cos 30^{\circ}",
+            r"d_2 = d_1 - 2 m, \quad d_3 = d_1 - 0.2 m, \quad d_4 = d_1 - 2.2 m",
+            r"s_0 = \frac{\pi m}{2} + 2 xm \tan 30^{\circ}, \quad h = \frac{d_3 - d_2}{2} = 0.9 m",
         ],
     },
     "mechanical/M-2306": {
@@ -2864,6 +2978,25 @@ MACHINE = {
             r"T_f = \frac{\mu F d_m}{2}, \quad P_f = \mu F v",
         ],
     },
+    "mechanical/M-3407": {
+        "group": "plain-bearings",
+        "slug": "m-3407-sintered-bearing",
+        "featured_case": "M-3407-V1",
+        "guidance": (
+            "Use this for small bushings that hold their oil in the pores of the metal and need no grease "
+            "nipple. Bronze suits fast and light work, iron suits slow and heavy work. The faster the shaft "
+            "turns, the less pressure the oil film stands. If the load is too high, make the bearing longer "
+            "first. Heat drives the oil out, so keep it cool."
+        ),
+        "formulas_latex": [
+            r"p = \frac{F}{d L}, \quad v = \frac{\pi d n}{60000}, \quad pv = p v",
+            r"\text{copper base: } p_{zul} = 14, 3.5, 2.5, 1.75 \text{ MPa up to } v = 0.25, 0.5, 0.75, 1 \text{ m/s}",
+            r"\text{iron base: } p_{zul} = 21.6, 4.9, 2.9, 2.2 \text{ MPa up to } v = 0.25, 0.5, 0.75, 1 \text{ m/s}",
+            r"v > 1 \text{ m/s}: \; p_{zul} = \frac{1.77}{v}",
+            r"\text{slow and intermittent: } 21 \text{ or } 49 \text{ MPa}; \quad \text{static: } 35 \text{ or } 100 \text{ MPa}",
+            r"F_{zul} = p_{zul} d L, \quad L_{req} = \frac{F}{d p_{zul}}",
+        ],
+    },
     "mechanical/M-3409": {
         "group": "plain-bearings",
         "slug": "m-3409-bush-bore-shrink",
@@ -3156,6 +3289,26 @@ MACHINE = {
             r"\rho(\psi) = \rho_f + \frac{h^2}{\sin \psi (h + r \sin^2 \psi)}, \quad \rho_0 = \rho_f + \frac{h^2}{h + r}",
             r"s_{Fn}, \rho_F, d_{Fn}: \text{ point of the fillet with a tangent at } 30^\circ",
             r"q_s = \frac{s_{Fn}}{2 \rho_F}, \quad c_F = \frac{d_{Nf} - d_{Ff}}{2}",
+        ],
+    },
+    "mechanical/M-4014": {
+        "group": "gear-measurement",
+        "slug": "m-4014-gear-backlash",
+        "featured_case": "M-4014-P1",
+        "guidance": (
+            "Use this to see whether two gears will turn freely and how much play they will have. The teeth "
+            "are made a little thinner than half the pitch, and the bores are never quite at the right "
+            "distance. Both decide the play. If the smallest value is not above zero, the gears can jam. Add "
+            "the errors of axes and teeth to compare with what the inspector will measure."
+        ),
+        "formulas_latex": [
+            r"S_e = \frac{A_1 + A_2}{\cos \beta}, \quad S_i = \frac{A_1 - T_1 + A_2 - T_2}{\cos \beta}",
+            r"j_{ai} = 2 A_{ai} \frac{\tan \alpha}{\cos \beta}, \quad j_{ae} = 2 A_{ae} \frac{\tan \alpha}{\cos \beta}",
+            r"j_{min} = -S_e + j_{ai}, \quad j_{max} = -S_i + j_{ae}, \quad \Delta j = j_{max} - j_{min}",
+            r"j_n = j \cos \alpha \cos \beta",
+            r"j_{\Sigma} = f_{\Sigma} \frac{b}{L_G}, \quad j_{a,min} = -S_e - \sqrt{j_{ai}^2 + j_{\Sigma}^2 + j_{F1}^2 + j_{F2}^2}",
+            r"j_{a,max} = -S_i \pm \sqrt{|P|}, \quad P = -j_{ae}^2 + j_{\Sigma}^2 + \frac{j_{F1}^2 + j_{F2}^2}{4}",
+            r"\text{sign before the root} = \text{sign of } P",
         ],
     },
     "mechanical/M-4016": {
@@ -3706,6 +3859,28 @@ MACHINE = {
             r"A_{req} = \frac{P_v - P_c}{k (\theta_{max} - \theta_0)}, \quad P_k = P_v - k A (\theta_{max} - \theta_0)",
             r"P_{th} = \frac{k A (\theta_{max} - \theta_0) + P_c}{1 - \eta}",
             r"\theta_t = \theta - (\theta - \theta_0) e^{-t/\tau}, \quad \tau = \frac{C}{k A}",
+        ],
+    },
+    "mechanical/M-4608": {
+        "group": "gear-measurement",
+        "slug": "m-4608-worm-gear-tolerances",
+        "featured_case": "M-4608-V3",
+        "guidance": (
+            "Use this to write the tolerances on the drawing of a worm and its wheel, or to judge measured "
+            "errors. Choose the class by the use: B for precise drives, C for ordinary industry, D for rough "
+            "work. The bronze wheel grows more than the iron housing when it gets warm and uses up play. So "
+            "check the backlash that is left at the working temperature."
+        ),
+        "formulas_latex": [
+            r"f_z = \begin{cases} 5 + 1.6 \sqrt{p_z} & \text{A} \\ 8 + 2.5 \sqrt{p_z} & \text{B} \\ 13 + 4 \sqrt{p_z} & \text{C} \\ 20 + 6 \sqrt{p_z} & \text{D} \end{cases} \quad \text{lengths in mm, results in } \mu \text{m}",
+            r"q = \sqrt{\frac{d_1}{z_1}}: \quad f_s = 5 + 1.5 q, \; 8 + 2.4 q, \; 13 + 3.8 q, \; 20 + 6 q",
+            r"T_s = 0.8 p_x + 20, \; 1.1 p_x + 33, \; 2 p_x + 51, \; 3.2 p_x + 81",
+            r"f_f = 0.25 m + 3, \; 0.4 m + 4, \; m + 6, \; 2.5 m + 15",
+            r"f_p = 3 + \sqrt{p_c}, \; 6 + 2.5 \sqrt{p_c}, \; 16 + 6.5 \sqrt{p_c}, \; 41 + 16 \sqrt{p_c}",
+            r"a < 150: \; F_r = 25, 50, 75, 100; \quad a \ge 150: \; F_r = 50, 75, 100, 150",
+            r"j_{min} = 0.25 m (z_2 + c) + k, \; \text{1 to 5: } c = 7, 7, 15, 15, 15; \; k = 13, 13, 25, 40, 40",
+            r"j_{max} = 0.25 m (z_2 + c) + k, \quad c = 20, 40, 50, 65, 80; \; k = 50, 50, 65, 100, 150",
+            r"j_u = j_{min} - 0.0035 m (z_2 + 7) (t_u - 20)",
         ],
     },
     "mechanical/M-4610": {
@@ -4484,6 +4659,25 @@ MACHINE = {
             r"\sigma_{IV, III} = \frac{E' \varphi}{D_e} \left[ (D_e - D_c) \left( \beta - \frac{\varphi}{2} \right) \mp t_r \right], \quad \sigma_{OM} = -\frac{E' \varphi t_r}{D_c}",
         ],
     },
+    "mechanical/M-5407": {
+        "group": "springs",
+        "slug": "m-5407-disc-spring-guide",
+        "featured_case": "M-5407-V1",
+        "guidance": (
+            "Use this after you have chosen the disc springs. A stack needs a rod inside or a tube outside, "
+            "or it slides apart. Leave the small gap shown here, because the discs spread when they are "
+            "pressed. For a spring that works many times, press it together a little when you install it. "
+            "Otherwise the upper inner edge can crack."
+        ),
+        "formulas_latex": [
+            r"\text{mandrel: } D_g = D_i - c; \quad \text{sleeve: } D_g = D_e + c",
+            r"c = 0.2, 0.3, 0.4, 0.5 \text{ mm up to } 16, 20, 26, 31.5 \text{ mm}",
+            r"c = 0.6, 0.8, 1, 1.6 \text{ mm up to } 50, 80, 140, 250 \text{ mm}",
+            r"L_0 = i (h_0 + n t), \quad L_c = i n t",
+            r"s_a = 0.15 i h_0, \quad s_b = 0.20 i h_0, \quad q = \frac{s_1}{i h_0}",
+            r"L_1 = L_0 - s_1, \text{ or } L_0 - s_a \text{ if } s_1 \text{ is not given}",
+        ],
+    },
     "mechanical/M-5408": {
         "group": "springs",
         "slug": "m-5408-slotted-disc-spring",
@@ -5089,6 +5283,23 @@ MACHINE = {
             r"c = \sqrt{\frac{F}{q}}",
         ],
     },
+    "mechanical/M-6009": {
+        "group": "belt-drives",
+        "slug": "m-6009-pulley-crown",
+        "featured_case": "M-6009-V1",
+        "guidance": (
+            "Use this when a flat belt wanders off its pulley. A belt climbs to the largest diameter, so a "
+            "slightly raised middle keeps it in place. Less than one percent of the diameter is enough. More "
+            "crown does not help. It stretches the middle of the belt and wears it out. Line up the shafts "
+            "first, because a crown cannot cure crooked shafts."
+        ),
+        "formulas_latex": [
+            r"h_r = 0.003 D \ge 0.3 \text{ mm}, \quad h = \min(h_r, h_{max})",
+            r"D_e = D - 2 h, \quad R = \frac{B^2}{8 h} + \frac{h}{2}",
+            r"B_f = 0.4 B, \quad e = \frac{B - b}{2}",
+            r"\varepsilon = \frac{2 h}{D}, \quad \Delta \sigma = E_b \varepsilon",
+        ],
+    },
     "mechanical/M-6010": {
         "group": "belt-drives",
         "slug": "m-6010-belt-bending-life",
@@ -5163,6 +5374,26 @@ MACHINE = {
             r"F_{pw} = \frac{2 (F_w + \Delta F) f}{a}, \quad F_{pn} = \frac{2 (k_n F_0 + \Delta F) f}{a}",
             r"F_s = 2 z F_0 \sin \frac{\beta}{2}, \quad F_z = z F_0, \quad f_1 = \frac{1}{2 l} \sqrt{\frac{F_0}{q}}",
             r"p = \frac{F_0}{F_w}, \quad c = \frac{2 \Delta F f}{a F_p}",
+        ],
+    },
+    "mechanical/M-6105": {
+        "group": "belt-drives",
+        "slug": "m-6105-centre-distance-adjustment",
+        "featured_case": "M-6105-V1",
+        "guidance": (
+            "Use this to find out how long the slots of a motor slide must be. The motor has to move in far "
+            "enough to lift the belt over the rims without a lever. It has to move out far enough to tighten "
+            "the belt after it has stretched. Give the machine at least these values. A belt forced over the "
+            "rim can break inside where you cannot see it."
+        ),
+        "formulas_latex": [
+            r"\text{V-belt: } i = 2 w + 0.009 L; \quad \text{joined: } i = 5.1 w + 0.009 L; \quad s = 0.02 L",
+            r"\text{V-ribbed: } i = 5.1 w + 0.009 L, \quad s = (0.009 + c) L",
+            r"\text{synchronous: } i = f w, \quad s = 0.005 L",
+            r"f = \begin{cases} 2.5, 1.8, 1.5, 2 & \text{flange large or both, } w < 4, < 7, < 17, \ge 17 \text{ mm} \\ 1.3 & \text{small only} \\ 0.9 & \text{none} \end{cases}",
+            r"\text{flat: } i = 2 \delta + 0.01 L, \quad s = 1.5 \delta + (0.01 + c) L + 0.003 (d + D)",
+            r"c = 0.016 \text{ low}, \; 0.011 \text{ middle}, \; 0.005 \text{ high modulus}",
+            r"E_{min} = E - i_r, \quad E_{max} = E + s_r, \quad l = i_r + s_r",
         ],
     },
     "mechanical/M-6108": {
@@ -5371,6 +5602,27 @@ MACHINE = {
             r"F_s = 2 F_0 + F_r + F_c, \quad F_{max} = F_1 + F_p, \quad S = \frac{n F_B}{F_{max}}",
             r"R_w = \frac{p}{2 \sin(\pi / z)}, \quad \omega = \frac{2 \pi v}{z p}, \quad F_p = (2 q_c + q_m) L \omega^2 R_w \sin \frac{\pi}{z}",
             r"T = \frac{P}{\omega}, \quad Q_m = q_m v, \quad P_h = g q_m L v \sin \beta",
+        ],
+    },
+    "mechanical/M-6314": {
+        "group": "ropes-hoists",
+        "slug": "m-6314-chain-sling",
+        "featured_case": "M-6314-V1",
+        "guidance": (
+            "Use this to check what a chain or a chain sling may lift. The flatter the legs hang, the more "
+            "each one pulls, so a wide sling lifts less than a steep one. Legs that lean more than 60° are "
+            "not allowed. Heat weakens the chain, and acid can crack hard chain without warning. Look at the "
+            "links before each use and scrap a chain that is worn or stretched."
+        ),
+        "formulas_latex": [
+            r"m_1 = \frac{\sigma_w}{g} \frac{\pi d^2}{2}, \quad \sigma_w = 100 \text{ (M4)}, 157.5 \text{ (S6)}, 200 \text{ (T8) MPa}",
+            r"F_e = 2 \sigma_w \frac{\pi d^2}{2}, \quad F_m = 4 \sigma_w \frac{\pi d^2}{2}",
+            r"m_n = k_n m_1, \quad m_{zul} = k_T m_n, \quad d_{req} = d \sqrt{\frac{m}{m_{zul}}}",
+            r"\text{uniform load: } k_n = \begin{cases} 1.4 \; (\beta \le 45^{\circ}), \; 1 \; (\beta \le 60^{\circ}) & \text{2 legs} \\ 2.1 \; (\beta \le 45^{\circ}), \; 1.5 \; (\beta \le 60^{\circ}) & \text{3, 4 legs} \end{cases}",
+            r"\text{trigonometric: } k_n = 2 \cos \beta \text{ (2 legs)}, \; 3 \cos \beta \text{ (3, 4 legs)}",
+            r"\text{M4: } k_T = 1, 1, 0.85, 0.75, 0.5 \text{ up to } 200, 300, 350, 400, 475 \text{ °C}",
+            r"\text{S6, T8: } k_T = 1, 0.9, 0.75, 0.75 \text{ up to } 200, 300, 350, 400 \text{ °C}",
+            r"\text{acid: M4 only, } k_T \le 0.5; \quad s_{min} = 0.8 d, \quad d_{min} = 0.9 d",
         ],
     },
     "mechanical/M-6401": {

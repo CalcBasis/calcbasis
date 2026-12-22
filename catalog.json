@@ -519,7 +519,7 @@
     }
   },
   "counts": {
-    "available": 1851,
+    "available": 1864,
     "hosted": 127,
     "planned": 0
   },
@@ -270353,6 +270353,288 @@
       "featured_case": "M-1016-V1"
     },
     {
+      "id": "mechanical/M-1017",
+      "name": "Limit gauges: GO and NO GO sizes with wear limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limits of size of the GO and NO GO gauge for a hole or a shaft, the wear limit of the GO gauge, and what they leave of the tolerance of the part.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "part",
+          "description": "Feature to be checked: hole with a plug gauge, shaft with a gap gauge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hole",
+            "shaft"
+          ]
+        },
+        {
+          "name": "upper_limit",
+          "description": "Upper limit of size of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "lower_limit",
+          "description": "Lower limit of size of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "gauge_tolerance",
+          "description": "Manufacturing tolerance of the gauge (H for holes, H_1 for shafts).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "go_offset",
+          "description": "Distance of the middle of the new GO gauge from the GO limit, into the tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "wear_margin",
+          "description": "How far the GO gauge may wear beyond the GO limit; zero from grade IT9 on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "part of grade IT9 or coarser",
+            "unit": "um"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "safety_zone",
+          "description": "Safety zone for the uncertainty of measuring large gauges, above 180 mm only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "part of up to 180 mm",
+            "unit": "um"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "go_low",
+          "description": "Smallest size of the new GO gauge.",
+          "unit": "mm",
+          "symbol": "GO_min",
+          "symbol_latex": "\\mathrm{GO}_{\\min}"
+        },
+        {
+          "name": "go_high",
+          "description": "Largest size of the new GO gauge.",
+          "unit": "mm",
+          "symbol": "GO_max",
+          "symbol_latex": "\\mathrm{GO}_{\\max}"
+        },
+        {
+          "name": "wear_limit",
+          "description": "Size at which the GO gauge is worn out.",
+          "unit": "mm",
+          "symbol": "GO_w",
+          "symbol_latex": "\\mathrm{GO}_{w}"
+        },
+        {
+          "name": "nogo_low",
+          "description": "Smallest size of the NO GO gauge.",
+          "unit": "mm",
+          "symbol": "NG_min",
+          "symbol_latex": "\\mathrm{NG}_{\\min}"
+        },
+        {
+          "name": "nogo_high",
+          "description": "Largest size of the NO GO gauge.",
+          "unit": "mm",
+          "symbol": "NG_max",
+          "symbol_latex": "\\mathrm{NG}_{\\max}"
+        },
+        {
+          "name": "tolerance_left",
+          "description": "Tolerance left to the workshop with the tightest new gauges.",
+          "unit": "mm",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "tolerance_widest",
+          "description": "Range of parts that the loosest worn gauges may let pass.",
+          "unit": "mm",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "share_left",
+          "description": "Share of the tolerance left with the tightest new gauges.",
+          "unit": "percent",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "go_size",
+          "description": "Middle size of the new GO gauge.",
+          "unit": "mm",
+          "symbol": "GO",
+          "symbol_latex": "\\mathrm{GO}"
+        },
+        {
+          "name": "nogo_size",
+          "description": "Middle size of the NO GO gauge.",
+          "unit": "mm",
+          "symbol": "NG",
+          "symbol_latex": "\\mathrm{NG}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "hole: GO = K + z, GO_w = K − y + α, NG = G − α",
+          "latex": "\\text{hole: } GO = K + z, \\quad GO_w = K - y + \\alpha, \\quad NG = G - \\alpha"
+        },
+        {
+          "text": "shaft: GO = G − z, GO_w = G + y − α, NG = K + α",
+          "latex": "\\text{shaft: } GO = G - z, \\quad GO_w = G + y - \\alpha, \\quad NG = K + \\alpha"
+        },
+        {
+          "text": "GO_min, GO_max = GO ∓ H/2; NG_min, NG_max = NG ∓ H/2",
+          "latex": "GO_{min}, GO_{max} = GO \\mp \\frac{H}{2}, \\quad NG_{min}, NG_{max} = NG \\mp \\frac{H}{2}"
+        },
+        {
+          "text": "T_1 = |NG − GO| − H, T_2 = |NG − GO_w| + H/2, q = T_1/(G − K)",
+          "latex": "T_1 = |NG - GO| - H, \\quad T_2 = |NG - GO_w| + \\frac{H}{2}, \\quad q = \\frac{T_1}{G - K}"
+        }
+      ],
+      "assumptions": [
+        "Gauge and part have 20 °C when they are used.",
+        "Gauges of the tightest and loosest size are taken as perfect in form."
+      ],
+      "limitations": [
+        "Take H, z, y and α from table 2 of the standard for the size range and the grade of the part.",
+        "ISO 1938-1:2015 and GB/T 1957 were not read. Their values can differ; their tables fit the same formulas.",
+        "A GO gauge should be as long as the fit, a NO GO gauge should touch at two points only (Taylor's principle)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3455:1971, Gauging practice for plain workpieces (first revision)",
+          "license_status": "cite_only",
+          "publisher": "Indian Standards Institution, 1971",
+          "section": "10 and 11, table of formulae and sample calculations of 11.2",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3455.1971.pdf",
+          "note": "Follows ISO/R 1938. Tables 2 and 3 with the values of H, z, y and α are not reproduced; the values are inputs. Both sample calculations are verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/M-1003",
+        "mechanical/M-1015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1017.yaml"
+      },
+      "name_zh": "光滑极限量规的尺寸与磨损极限",
+      "keywords": [
+        "limit gauge",
+        "plug gauge size",
+        "gap gauge",
+        "snap gauge",
+        "GO NO GO gauge",
+        "gauge wear limit",
+        "ISO 1938",
+        "GB/T 1957",
+        "光滑极限量规",
+        "塞规尺寸",
+        "卡规尺寸",
+        "通规止规",
+        "量规磨损极限",
+        "go and no-go gauge size",
+        "塞规通端止端做多大"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1017-limit-gauges",
+      "guidance": "Use this to order or to check the gauges for a hole or a shaft. The GO gauge must pass, the NO GO gauge must not. A new GO gauge lies a little inside the tolerance, so that it can wear for a while. That costs the workshop part of the tolerance, and the result shows how much. If too little is left, measure the parts instead.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1017-P1"
+    },
+    {
       "id": "mechanical/M-1018",
       "name": "Cone and taper: angle, diameters and axial shift",
       "version": "1.0.0",
@@ -270792,7 +271074,7 @@
       "group": "fits-tolerances",
       "slug": "m-1101-turned-surface-roughness",
       "guidance": "Use this to choose a feed for a wanted surface. The round nose of the tool leaves small ridges, like the thread of a fine screw. Half the feed gives a quarter of the roughness, while a nose twice as large only halves it. Real surfaces are rougher, most of all at small feeds. The same shape appears between the passes of a ball end mill.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -270986,7 +271268,7 @@
       "group": "machine-fatigue",
       "slug": "m-1102-strength-from-hardness",
       "guidance": "Use this when you can test the hardness of a part but cannot cut a tensile specimen from it. The scatter between steels is large, so design with the cautious lower values. If you know how much the steel hardens when stretched, choose that group for a closer estimate. For a new part, order the steel with a certificate instead.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -278298,6 +278580,375 @@
       "featured_case": "M-1404-X3"
     },
     {
+      "id": "mechanical/M-1406",
+      "name": "Crane wheel diameter on a rail",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least tread diameter of a crane or trolley wheel for its loads, rail and duty by IS 3177, the next standard size, the contact pressure and the grip of a driven wheel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "largest_load",
+          "description": "Largest static load of the wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "smallest_load",
+          "description": "Smallest static load of the wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_min",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{min}"
+        },
+        {
+          "name": "rail_width",
+          "description": "Width of the rail head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Radius of the rounded corners of the rail head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "square corners",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "rail_head",
+          "description": "Shape of the running surface of the rail.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flat",
+            "convex"
+          ],
+          "default": {
+            "value": "flat",
+            "reason": "flat bar or flat rail head"
+          }
+        },
+        {
+          "name": "mechanism_class",
+          "description": "Class of the travel drive.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ]
+        },
+        {
+          "name": "wheel_material",
+          "description": "Wheel material: cast or forged, or mild steel Fe 310 or Fe 410.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cast_or_forged",
+            "mild_steel"
+          ],
+          "default": {
+            "value": "cast_or_forged",
+            "reason": "usual wheel, larger safety factor"
+          }
+        },
+        {
+          "name": "hardness_factor",
+          "description": "Factor for the hardness of the wheel, table 9 of the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_bh",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\mathrm{bh}}"
+        },
+        {
+          "name": "speed_factor",
+          "description": "Factor for the speed of the wheel, table 10; 1 at 31.5 turns a minute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_sp",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\mathrm{sp}}"
+        },
+        {
+          "name": "wheel_diameter",
+          "description": "Tread diameter of the chosen wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        },
+        {
+          "name": "travel_speed",
+          "description": "Travel speed, to find the speed of the wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "rail_state",
+          "description": "State of the rail for the grip of a driven wheel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "damp"
+          ],
+          "default": {
+            "value": "damp",
+            "reason": "smaller friction"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_diameter",
+          "description": "Least tread diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "standard_diameter",
+          "description": "Next standard diameter.",
+          "unit": "mm",
+          "symbol": "D_N",
+          "symbol_latex": "D_{N}"
+        },
+        {
+          "name": "reserve",
+          "description": "Chosen diameter over the least one.",
+          "unit": "1",
+          "symbol": "D_w/D",
+          "symbol_latex": "D_{\\mathrm{w/D}}"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Hertz pressure on a flat rail under the largest load, for information.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "wheel_speed",
+          "description": "Speed of the wheel. Check the speed factor with it.",
+          "unit": "rpm",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "traction_limit",
+          "description": "Drive force that the least loaded wheel can pass on without slipping.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_load",
+          "description": "Mean wheel load.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "useful_width",
+          "description": "Useful width of the rail.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "duty_factor",
+          "description": "Factor for the class of the drive.",
+          "unit": "1",
+          "symbol": "C_df",
+          "symbol_latex": "C_{\\mathrm{df}}"
+        },
+        {
+          "name": "material_factor",
+          "description": "Safety factor for the material.",
+          "unit": "1",
+          "symbol": "C_sf",
+          "symbol_latex": "C_{sf}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P = (2·P_max + P_min)/3",
+          "latex": "P = \\frac{2 P_{max} + P_{min}}{3}"
+        },
+        {
+          "text": "a = B − 2·r for a flat head, a = B − 4·r/3 for a convex head",
+          "latex": "a = B - 2 r \\text{ flat head}, \\quad a = B - \\frac{4 r}{3} \\text{ convex head}"
+        },
+        {
+          "text": "D = P·C_df·C_sf/(1.5·a·C_bh·C_sp), P in N, a and D in mm",
+          "latex": "D = \\frac{P C_{df} C_{sf}}{1.5 a C_{bh} C_{sp}}, \\quad P \\text{ in N}, \\; a, D \\text{ in mm}"
+        },
+        {
+          "text": "M1 to M8: C_df = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5",
+          "latex": "\\text{M1 to M8: } C_{df} = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5"
+        },
+        {
+          "text": "C_sf = 1.25 cast or forged, 1.12 mild steel",
+          "latex": "C_{sf} = 1.25 \\text{ cast or forged}, \\; 1.12 \\text{ mild steel}"
+        },
+        {
+          "text": "p_0 = √(P_max·E/(2·π·(1 − ν²)·(D_w/2)·a)), n = v/(π·D_w)",
+          "latex": "p_0 = \\sqrt{\\frac{P_{max} E}{2 \\pi (1 - \\nu^2) (D_w/2) a}}, \\quad n = \\frac{v}{\\pi D_w}"
+        },
+        {
+          "text": "F_t = μ·P_min, μ = 0.15 on dry and 0.1 on damp rails",
+          "latex": "F_t = \\mu P_{min}, \\quad \\mu = 0.15 \\text{ dry}, \\; 0.1 \\text{ damp}"
+        }
+      ],
+      "assumptions": [
+        "The rail is straight and well aligned, and the wheel runs without skew.",
+        "Without wheel_diameter the pressure and the speed are for the next standard diameter."
+      ],
+      "limitations": [
+        "The formula has the form of IS 3177 and goes only with the factors of that standard. ISO 16881-1 and DIN 15070 use others.",
+        "The first formula printed in 8.6.6, D = 1.5·W/a, does not fit newtons and is not used.",
+        "The standard also sets the hardness of the wheel to that of the rail, the travel length and the number of wheels (8.6.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3177:1999, Code of practice for electric overhead travelling cranes and gantry cranes other than steel work cranes (second revision), with amendments 1 and 2",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 1999",
+          "section": "7.4.3 and 8.6",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.3177.1999.pdf",
+          "note": "Read for the wheel diameter with the mean load (amendment 2), the useful rail width, the standard diameters and the friction of driven wheels. Tables 9 and 10 with C_bh and C_sp are not reproduced; their values are inputs."
+        },
+        {
+          "title": "Hertz line contact of a cylinder on a flat rail",
+          "license_status": "own_derivation",
+          "note": "p_0 = √(P·E/(2·π·(1 − ν²)·R·a)) for a wheel and a rail of steel, E = 206000 MPa and ν = 0.3. For information; the standard limits the diameter, not this pressure."
+        }
+      ],
+      "related": [
+        "mechanical/M-7308",
+        "mechanical/M-1402",
+        "mechanical/M-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 10,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1406.yaml"
+      },
+      "name_zh": "起重机车轮直径与轨道",
+      "keywords": [
+        "crane wheel diameter",
+        "track wheel",
+        "wheel load on rail",
+        "trolley wheel",
+        "end truck wheel selection",
+        "rail width wheel",
+        "wheel slip crane drive",
+        "车轮直径",
+        "起重机车轮",
+        "车轮踏面 轨道",
+        "轮压",
+        "行车轮选型",
+        "wheels of an overhead crane how large",
+        "行车车轮要多大"
+      ],
+      "group": "contact-lubrication",
+      "slug": "m-1406-crane-wheel",
+      "guidance": "Use this to size the wheels of a crane or trolley. Take the largest and the smallest load of the wheel as the trolley moves. A harder wheel and a wider rail allow a smaller wheel. Look up the two factors in the standard, then check the speed factor with the wheel speed in the result. A driven wheel slips when its drive force is above the traction limit.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1406-V1"
+    },
+    {
       "id": "mechanical/M-1409",
       "name": "Viscosity index of an oil",
       "version": "1.0.0",
@@ -278474,7 +279125,7 @@
       "group": "contact-lubrication",
       "slug": "m-1409-viscosity-index",
       "guidance": "Use this to compare how strongly oils thin out when they get warm. A high index means a small change. Ordinary mineral oils lie near 100, multigrade and synthetic oils well above. Up to 70 mm²/s at 100 °C you need two numbers from the table of the standard. Above that they follow from the equations.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -284494,6 +285145,237 @@
       "featured_case": "M-2010-V2"
     },
     {
+      "id": "mechanical/M-2018",
+      "name": "Shaft end torque and size (ISO 775)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque that a cylindrical or 1:10 conical shaft end transmits by ISO/R 775 for three kinds of loading, or the diameter for a torque, with the diameters of the cone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loading",
+          "description": "What acts on the shaft end: torque only, torque with a known bending moment, or with an unknown one.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "torque_only",
+            "known_bending",
+            "unknown_bending"
+          ],
+          "default": {
+            "value": "unknown_bending",
+            "reason": "belt, chain or gear of unknown pull, smallest torque"
+          }
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the shaft end; for a cone at its thick end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "torque",
+          "description": "Torque to be transmitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "cone_length",
+          "description": "Length of the 1:10 cone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_torque",
+          "description": "Torque for the chosen loading.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "required_diameter",
+          "description": "Least diameter for the torque.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{req}"
+        },
+        {
+          "name": "utilization",
+          "description": "Torque over the allowable torque.",
+          "unit": "1",
+          "symbol": "T/T_zul",
+          "symbol_latex": "\\mathrm{T/T}_{\\mathrm{zul}}"
+        },
+        {
+          "name": "pure_torque",
+          "description": "Torque without any bending.",
+          "unit": "N*m",
+          "symbol": "T_a",
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "known_bending_torque",
+          "description": "Torque with a bending moment of known size.",
+          "unit": "N*m",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "unknown_bending_torque",
+          "description": "Torque with a bending moment of unknown size.",
+          "unit": "N*m",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the solid shaft at the torque.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "cone_middle",
+          "description": "Diameter in the middle of the cone, where the key depth is measured.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "cone_end",
+          "description": "Diameter at the thin end of the cone.",
+          "unit": "mm",
+          "symbol": "d_3",
+          "symbol_latex": "d_{3}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_a = 9.80665·(π/4)·10⁻³·d_1³, T in N·m, d_1 in mm",
+          "latex": "T_a = 9.80665 \\frac{\\pi}{4} 10^{-3} d_1^3, \\quad T \\text{ in N·m}, \\; d_1 \\text{ in mm}"
+        },
+        {
+          "text": "T_b = 58.8399·10⁻⁵·d_1^3.5, at most T_a",
+          "latex": "T_b = 58.8399 \\cdot 10^{-5} d_1^{3.5} \\le T_a"
+        },
+        {
+          "text": "T_c = 27.45862·10⁻⁵·d_1^3.5, at most T_a",
+          "latex": "T_c = 27.45862 \\cdot 10^{-5} d_1^{3.5} \\le T_a"
+        },
+        {
+          "text": "τ = 16·T/(π·d_1³)",
+          "latex": "\\tau = \\frac{16 T}{\\pi d_1^3}"
+        },
+        {
+          "text": "d_2 = d_1 − l_2/20, d_3 = d_1 − l_2/10",
+          "latex": "d_2 = d_1 - \\frac{l_2}{20}, \\quad d_3 = d_1 - \\frac{l_2}{10}"
+        }
+      ],
+      "assumptions": [
+        "Steel with a tensile strength of 490 to 590 MPa (50 to 60 kgf/mm²), solid shaft.",
+        "The limit T_a for large diameters is ours: bending cannot raise the torque."
+      ],
+      "limitations": [
+        "Values for a first choice. Check notches, keyway and changing loads with a shaft calculation.",
+        "The bending moment itself is not checked, also when it is known.",
+        "Choose the next standard diameter from the table of the standard. ISO 775:1984 and GB/T 1569 were not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO/R 775:1969, Cylindrical and 1/10 conical shaft ends (as IS 3688:1990)",
+          "license_status": "cite_only",
+          "publisher": "ISO, 1969; Bureau of Indian Standards, 1990",
+          "section": "2.1 (formulas a, b and c), 2.2 and 3",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3688.1990.pdf",
+          "note": "Read in the identical Indian Standard. The formulas are used as printed, in N·m. The table of torques in 2.2 holds the same values rounded to preferred numbers. Lengths, tolerances and keys of the table of dimensions are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/M-2001",
+        "mechanical/M-2205",
+        "mechanical/M-2413"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-2018.yaml"
+      },
+      "name_zh": "轴伸转矩与直径（ISO 775）",
+      "keywords": [
+        "shaft end torque",
+        "ISO 775",
+        "cylindrical shaft end",
+        "conical shaft end 1:10",
+        "shaft extension size",
+        "motor shaft diameter for torque",
+        "轴伸",
+        "圆柱形轴伸",
+        "圆锥形轴伸",
+        "轴伸转矩",
+        "GB/T 1569",
+        "GB/T 1570",
+        "torque that a motor shaft end can take",
+        "电机轴伸能传多大扭矩"
+      ],
+      "group": "shafts",
+      "slug": "m-2018-shaft-end-torque",
+      "guidance": "Use this for the end of a motor or gearbox shaft that carries a coupling, a pulley or a gear. A coupling loads the shaft with torque only. A belt or a gear also bends it, so the same shaft may pass much less torque. If you do not know the bending moment, keep the most careful choice. The keyway and changing loads need a check of their own.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2018-V2"
+    },
+    {
       "id": "mechanical/M-2101",
       "name": "Stepped shaft on two bearings: deflection and slope",
       "version": "1.0.0",
@@ -287155,6 +288037,208 @@
       "featured_case": "M-2113-V1"
     },
     {
+      "id": "mechanical/M-2114",
+      "name": "Shaft vibration limits: evaluation zones A to D (ISO 7919-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limits of the relative shaft vibration of turbines, compressors, motors and pumps with fluid-film bearings, the zone of a measured value, and the alarm value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "speed",
+          "description": "Speed of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "vibration",
+          "description": "Largest measured displacement of the shaft against the bearing, peak to peak.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_pp",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "S_{\\mathrm{pp}}"
+        },
+        {
+          "name": "baseline",
+          "description": "Usual value of this machine in steady running, peak to peak.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_0",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "S_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "limit_ab",
+          "description": "Limit between the zones A and B.",
+          "unit": "um",
+          "symbol": "S_AB",
+          "symbol_latex": "S_{\\mathrm{AB}}"
+        },
+        {
+          "name": "limit_bc",
+          "description": "Limit between the zones B and C.",
+          "unit": "um",
+          "symbol": "S_BC",
+          "symbol_latex": "S_{\\mathrm{BC}}"
+        },
+        {
+          "name": "limit_cd",
+          "description": "Limit between the zones C and D.",
+          "unit": "um",
+          "symbol": "S_CD",
+          "symbol_latex": "S_{\\mathrm{CD}}"
+        },
+        {
+          "name": "zone",
+          "description": "Zone of the measured value: 1 is A, 2 is B, 3 is C, 4 is D.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "Measured value over the limit of zone B.",
+          "unit": "1",
+          "symbol": "S_pp/S_BC",
+          "symbol_latex": "S_{\\mathrm{pp/S_BC}}"
+        },
+        {
+          "name": "alarm",
+          "description": "Recommended alarm value.",
+          "unit": "um",
+          "symbol": "S_al",
+          "symbol_latex": "S_{\\mathrm{al}}"
+        },
+        {
+          "name": "change",
+          "description": "Change from the usual value.",
+          "unit": "um",
+          "symbol": "ΔS",
+          "symbol_latex": "\\Delta S"
+        },
+        {
+          "name": "significant_change",
+          "description": "Change that calls for an inspection.",
+          "unit": "um",
+          "symbol": "ΔS_zul",
+          "symbol_latex": "\\Delta S_{zul}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_AB = 4800/√n, S_BC = 9000/√n, S_CD = 13200/√n, n in r/min, S in µm",
+          "latex": "S_{AB} = \\frac{4800}{\\sqrt{n}}, \\; S_{BC} = \\frac{9000}{\\sqrt{n}}, \\; S_{CD} = \\frac{13200}{\\sqrt{n}}, \\quad n \\text{ in r/min}, S \\text{ in } \\mu \\text{m}"
+        },
+        {
+          "text": "zone 1 up to S_AB, 2 up to S_BC, 3 up to S_CD, 4 above",
+          "latex": "\\text{zone } 1: S_{pp} \\le S_{AB}, \\; 2: S_{pp} \\le S_{BC}, \\; 3: S_{pp} \\le S_{CD}, \\; 4: \\text{above}"
+        },
+        {
+          "text": "ΔS = |S_pp − S_0|, ΔS_zul = 0.25·S_BC",
+          "latex": "\\Delta S = |S_{pp} - S_0|, \\quad \\Delta S_{zul} = 0.25 S_{BC}"
+        },
+        {
+          "text": "S_al = S_0 + 0.25·S_BC",
+          "latex": "S_{al} = S_0 + 0.25 S_{BC}"
+        }
+      ],
+      "assumptions": [
+        "Coupled industrial machine with fluid-film bearings, in steady running at its rated speed.",
+        "The value is the larger one of two probes at right angles close to the bearing."
+      ],
+      "limitations": [
+        "Not for large steam turbine sets on land, gas turbine sets and hydraulic machines. They have their own parts of the standard.",
+        "Run-up and run-down through critical speeds may shake more.",
+        "Small bearing clearances can ask for lower limits. Compare the value with the clearance of the bearing.",
+        "ISO 7919-3 has been replaced by ISO 20816-3. Use that standard where the contract names it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 7919-3:1996, Mechanical vibration of non-reciprocating machines — Measurements on rotating shafts and evaluation criteria, Part 3: Coupled industrial machines (as IS 14773 (Part 3):2000)",
+          "license_status": "cite_only",
+          "publisher": "ISO, 1996; Bureau of Indian Standards, 2000",
+          "section": "Annex A",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.14773.3.2000.pdf",
+          "note": "Read in the identical Indian Standard: zone limits of A.2.2, change of vibration of A.3, setting of alarms of A.4.1. ISO 20816-3 has replaced this standard and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-2107",
+        "mechanical/M-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-2114.yaml"
+      },
+      "name_zh": "轴振动限值与评定区域（ISO 7919-3）",
+      "keywords": [
+        "shaft vibration limit",
+        "ISO 7919-3",
+        "relative shaft displacement peak to peak",
+        "vibration zone A B C D",
+        "vibration alarm setting",
+        "proximity probe limit",
+        "ISO 20816-3",
+        "轴振动限值",
+        "轴振动评定区域",
+        "轴振 报警值",
+        "峰峰值 微米",
+        "GB/T 11348.3",
+        "microns of shaft vibration acceptable",
+        "压缩机轴振多少微米能继续开"
+      ],
+      "group": "shaft-vibration",
+      "slug": "m-2114-shaft-vibration-zones",
+      "guidance": "Use this to judge the shaft vibration that the probes beside a bearing show. Zone A is normal for a new machine, and zone B is fine for long running. In zone C plan a repair. In zone D the machine can be damaged. Watch changes too: a jump of a quarter of the zone B limit needs a look, even if the value itself is still small.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2114-V1"
+    },
+    {
       "id": "mechanical/M-2115",
       "name": "Shaft alignment: shims from dial readings and thermal growth",
       "version": "1.0.0",
@@ -287825,6 +288909,302 @@
         }
       ],
       "featured_case": "M-2116-V1"
+    },
+    {
+      "id": "mechanical/M-2204",
+      "name": "Tangential keys: keyway size and pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Width and depth of tangential keys and their keyways by ISO 3117 for a shaft diameter, and the pressure on the keys under a torque.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "proportion",
+          "description": "Where the key height comes from: given from the table, the rule for shafts above 630 mm, or the rule for severe shocks.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "given",
+            "large_shaft",
+            "severe_shocks"
+          ],
+          "default": {
+            "value": "given",
+            "reason": "height from the table of the standard"
+          }
+        },
+        {
+          "name": "key_height",
+          "description": "Height of the key from the table, with the proportion given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hub_length",
+          "description": "Length of the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "torque",
+          "description": "Torque in one direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "chamfer",
+          "description": "Chamfer of the key edges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable pressure of the weakest part, often the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_zul",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{zul}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "key_height_result",
+          "description": "Height of the key, also depth of the keyway in the hub.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "key_width",
+          "description": "Width of the key and largest width of the keyway in the hub.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "shaft_depth",
+          "description": "Depth of the keyway in the shaft.",
+          "unit": "mm",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "shaft_width",
+          "description": "Least width of the keyway in the shaft.",
+          "unit": "mm",
+          "symbol": "b_2",
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "key_length_low",
+          "description": "Key length, lower value.",
+          "unit": "mm",
+          "symbol": "l_k1",
+          "symbol_latex": "l_{\\mathrm{k1}}"
+        },
+        {
+          "name": "key_length_high",
+          "description": "Key length, upper value.",
+          "unit": "mm",
+          "symbol": "l_k2",
+          "symbol_latex": "l_{\\mathrm{k2}}"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure on the narrow side of the keys.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over the allowable pressure.",
+          "unit": "1",
+          "symbol": "p/p_zul",
+          "symbol_latex": "\\mathrm{p/p}_{\\mathrm{zul}}"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Torque at the allowable pressure.",
+          "unit": "N*m",
+          "symbol": "T_zul",
+          "symbol_latex": "T_{zul}"
+        },
+        {
+          "name": "key_force",
+          "description": "Force through one pair of keys.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_ratio",
+          "description": "Key height over shaft diameter.",
+          "unit": "1",
+          "symbol": "t/d",
+          "symbol_latex": "\\mathrm{t/d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "large shaft: t = 0.068·d, rounded down to a whole mm; severe shocks: t = 0.1·d",
+          "latex": "\\text{large shaft: } t = 0.068 d \\text{ rounded down}; \\quad \\text{severe shocks: } t = 0.1 d"
+        },
+        {
+          "text": "t_1 = t, b = √(t·(d − t))",
+          "latex": "t_1 = t, \\quad b = \\sqrt{t (d - t)}"
+        },
+        {
+          "text": "t_2 = t + 0.3 mm up to t = 10 mm, t + 0.4 mm up to 45 mm, t + 0.5 mm above",
+          "latex": "t_2 = t + 0.3 \\; (t \\le 10), \\; t + 0.4 \\; (t \\le 45), \\; t + 0.5 \\text{ above, in mm}"
+        },
+        {
+          "text": "b_2 = √(t_2·(d − t_2))",
+          "latex": "b_2 = \\sqrt{t_2 (d - t_2)}"
+        },
+        {
+          "text": "l_k1 = 1.1·l, l_k2 = 1.15·l",
+          "latex": "l_{k1} = 1.1 l, \\quad l_{k2} = 1.15 l"
+        },
+        {
+          "text": "F = 2·T/(d − t), p = F/((t − s)·l), T_zul = T·p_zul/p",
+          "latex": "F = \\frac{2 T}{d - t}, \\quad p = \\frac{F}{(t - s) l}, \\quad T_{zul} = T \\frac{p_{zul}}{p}"
+        }
+      ],
+      "assumptions": [
+        "Two pairs of keys at 120°, each a pair of wedges with a taper of 1:100. Each pair works for one direction.",
+        "The pressure is even over the hub length and the height without the chamfer."
+      ],
+      "limitations": [
+        "For shafts up to 630 mm take the height of the next larger diameter in the table.",
+        "The force from driving the keys in and the burst stress in the hub are not covered.",
+        "The pairs may also sit 180° apart, to make the keyways easier to cut, if maker and buyer agree."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 3117:1977, Tangential keys and keyways (as IS 2291:1990)",
+          "license_status": "cite_only",
+          "publisher": "ISO, 1977; Bureau of Indian Standards, 1990",
+          "section": "Notes 1 to 4 to the table and the note on severe shocks",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.2291.1990.pdf",
+          "note": "Read in the identical Indian Standard. The table of key heights for shafts of 60 to 630 mm is not reproduced; the height is an input there. Rows of the table are verification cases."
+        },
+        {
+          "title": "Pressure on a pair of tangential keys",
+          "license_status": "own_derivation",
+          "note": "A pair of keys passes the force F through its narrow side between the wall of the shaft and the wall of the hub. The force acts in the middle of the height t, so its arm is (d − t)/2, and T = p·(t − s)·l·(d − t)/2 with the chamfer s taken off. One pair works for each direction of rotation. Friction between hub and shaft is left out."
+        }
+      ],
+      "related": [
+        "mechanical/M-2205",
+        "mechanical/M-2209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-2204.yaml"
+      },
+      "name_zh": "切向键键槽尺寸与压力",
+      "keywords": [
+        "tangential key",
+        "tangential keyway",
+        "ISO 3117",
+        "DIN 271",
+        "key for heavy shock torque",
+        "keys at 120 degrees",
+        "Kennedy key",
+        "切向键",
+        "切向键键槽尺寸",
+        "切向键宽度",
+        "GB/T 1974",
+        "重载冲击 键连接",
+        "keyways for a pair of tangential keys",
+        "切向键的键槽开多宽"
+      ],
+      "group": "shafts",
+      "slug": "m-2204-tangential-keys",
+      "guidance": "Use this for large shafts with heavy shocks and changes of direction, such as in rolling mills. Two pairs of wedges sit tight between shaft and hub, and each pair takes the torque in one direction. For shafts up to 630 mm read the key height from the table of the standard. The widths follow from it. For everyday drives a parallel key is cheaper.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2204-V1"
     },
     {
       "id": "mechanical/M-2205",
@@ -289131,6 +290511,227 @@
         }
       ],
       "featured_case": "M-2210-V1"
+    },
+    {
+      "id": "mechanical/M-2301",
+      "name": "Involute spline dimensions, 30° (DIN 5480 system)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of teeth, profile shift, tip and root diameters and tooth thickness of an involute splined shaft and hub with 30° pressure angle, from the reference diameter and the module.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_diameter",
+          "description": "Reference diameter: the major diameter of the splined hub.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "module",
+          "description": "Module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth. Leave out to get the number that fits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tooth_count",
+          "description": "Number of teeth.",
+          "unit": "1",
+          "symbol": "z_1",
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "profile_shift",
+          "description": "Profile shift, positive away from the axis.",
+          "unit": "mm",
+          "symbol": "xm",
+          "symbol_latex": "\\mathrm{xm}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Pitch diameter.",
+          "unit": "mm",
+          "symbol": "d_0",
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "base_diameter",
+          "description": "Base circle diameter.",
+          "unit": "mm",
+          "symbol": "d_b",
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "hub_minor_diameter",
+          "description": "Minor diameter of the hub.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "shaft_major_diameter",
+          "description": "Major diameter of the shaft.",
+          "unit": "mm",
+          "symbol": "d_3",
+          "symbol_latex": "d_{3}"
+        },
+        {
+          "name": "shaft_minor_diameter",
+          "description": "Minor diameter of the shaft.",
+          "unit": "mm",
+          "symbol": "d_4",
+          "symbol_latex": "d_{4}"
+        },
+        {
+          "name": "tooth_width",
+          "description": "Tooth thickness of the shaft and space width of the hub on the pitch circle.",
+          "unit": "mm",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "contact_height",
+          "description": "Height over which the flanks overlap.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shift_factor",
+          "description": "Profile shift over module.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "xm = (d_1 − m·z − 1.1·m)/2, −0.05·m ≤ xm ≤ 0.45·m",
+          "latex": "xm = \\frac{d_1 - m z - 1.1 m}{2}, \\quad -0.05 m \\le xm \\le 0.45 m"
+        },
+        {
+          "text": "z = d_1/m − 2 rounded up, if it is not given",
+          "latex": "z = \\left\\lceil \\frac{d_1}{m} - 2 \\right\\rceil \\text{ if not given}"
+        },
+        {
+          "text": "d_0 = m·z, d_b = d_0·cos 30°",
+          "latex": "d_0 = m z, \\quad d_b = d_0 \\cos 30^{\\circ}"
+        },
+        {
+          "text": "d_2 = d_1 − 2·m, d_3 = d_1 − 0.2·m, d_4 = d_1 − 2.2·m",
+          "latex": "d_2 = d_1 - 2 m, \\quad d_3 = d_1 - 0.2 m, \\quad d_4 = d_1 - 2.2 m"
+        },
+        {
+          "text": "s_0 = π·m/2 + 2·xm·tan 30°, h = (d_3 − d_2)/2 = 0.9·m",
+          "latex": "s_0 = \\frac{\\pi m}{2} + 2 xm \\tan 30^{\\circ}, \\quad h = \\frac{d_3 - d_2}{2} = 0.9 m"
+        }
+      ],
+      "assumptions": [
+        "Basic sizes without tolerances. The fit comes from smaller teeth or wider spaces."
+      ],
+      "limitations": [
+        "The source is the Indian edition of a DIN 5480 draft of 1964. Compare with the current DIN 5480 before making parts.",
+        "Not for splines by ISO 4156 or ANSI B92.1. They have other tooth heights and no profile shift.",
+        "Tolerances, form circles and root radii are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3665:1966, Dimensions for involute sided splines",
+          "license_status": "cite_only",
+          "publisher": "Indian Standards Institution, 1966",
+          "section": "5.2 to 5.8, figure 4 and tables 1 to 11",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3665.1966.pdf",
+          "note": "Based on the draft standard DIN 5480-1964, sheets 1 to 14. The tables of sizes are not reproduced; rows of table 3 are verification cases. The current DIN 5480-1 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-2306",
+        "mechanical/M-2307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-2301.yaml"
+      },
+      "name_zh": "渐开线花键尺寸（30°）",
+      "keywords": [
+        "involute spline",
+        "DIN 5480",
+        "splined shaft dimensions",
+        "spline number of teeth",
+        "spline profile shift",
+        "30 degree involute spline",
+        "渐开线花键",
+        "渐开线花键尺寸",
+        "花键齿数",
+        "花键大径小径",
+        "花键变位",
+        "teeth of an involute spline with some module",
+        "某模数渐开线花键的齿数和大径小径"
+      ],
+      "group": "shafts",
+      "slug": "m-2301-involute-spline-dimensions",
+      "guidance": "Use this to find the sizes of a toothed shaft joint from its outer diameter and the tooth size. The number of teeth follows by itself, because the profile shift may only lie within a narrow band. Many small teeth weaken the shaft less than a few large ones. Check the pressure on the flanks next, and use the measurement over pins to inspect the parts.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2301-P1"
     },
     {
       "id": "mechanical/M-2306",
@@ -304062,7 +305663,7 @@
       "group": "rolling-bearings",
       "slug": "m-3203-skf-bearing-friction",
       "guidance": "Use this for a closer look at the friction of a deep groove ball bearing than one fixed coefficient gives. The model splits the moment into rolling and sliding. Rolling friction grows with speed and with thicker oil. Sliding friction grows fast with the load. Rubbing seals often cost more than the balls, so add their moment when the bearing has them.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -304590,7 +306191,7 @@
       "group": "rolling-bearings",
       "slug": "m-3209-bearing-grease-quantity",
       "guidance": "Use this to find out how much grease to press into a bearing. Too little lets it run dry, too much makes it churn and get hot. For the first fill, pack the bearing and leave part of the housing empty: the faster it runs, the more room it needs. For a refill a small amount is enough.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -309479,6 +311080,276 @@
         }
       ],
       "featured_case": "M-3404-V1"
+    },
+    {
+      "id": "mechanical/M-3407",
+      "name": "Sintered oil-impregnated bearing: pressure and speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure, sliding speed and pv value of a self-lubricating sintered bronze or iron bearing, with the pressure allowed at this speed and the load it can carry.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Radial load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "bore",
+          "description": "Bore of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft; zero for a static load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "material",
+          "description": "Material: copper base (sintered bronze) or iron base.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "copper_base",
+            "iron_base"
+          ],
+          "default": {
+            "value": "copper_base",
+            "reason": "usual sintered bronze, smaller pressure"
+          }
+        },
+        {
+          "name": "running",
+          "description": "Way of running.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "continuous",
+            "slow_intermittent",
+            "static"
+          ],
+          "default": {
+            "value": "continuous",
+            "reason": "hardest case for the oil film"
+          }
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature around the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "default": {
+            "value": 20.0,
+            "reason": "room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure",
+          "description": "Mean pressure on the projected area.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Guide value of the pressure at this speed.",
+          "unit": "MPa",
+          "symbol": "p_zul",
+          "symbol_latex": "p_{\\mathrm{zul}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over its guide value.",
+          "unit": "1",
+          "symbol": "p/p_zul",
+          "symbol_latex": "\\mathrm{p/p}_{\\mathrm{zul}}"
+        },
+        {
+          "name": "allowable_load",
+          "description": "Load at the guide value.",
+          "unit": "N",
+          "symbol": "F_zul",
+          "symbol_latex": "F_{\\mathrm{zul}}"
+        },
+        {
+          "name": "required_length",
+          "description": "Least length for the load.",
+          "unit": "mm",
+          "symbol": "L_req",
+          "symbol_latex": "L_{req}"
+        },
+        {
+          "name": "sliding_speed",
+          "description": "Sliding speed.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pv_value",
+          "description": "Pressure times speed.",
+          "unit": "MPa*m/s",
+          "symbol": "pv",
+          "symbol_latex": "\\mathrm{pv}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_ratio",
+          "description": "Length over bore.",
+          "unit": "1",
+          "symbol": "L/d",
+          "symbol_latex": "L/d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = F/(d·L), v = π·d·n/60000, pv = p·v",
+          "latex": "p = \\frac{F}{d L}, \\quad v = \\frac{\\pi d n}{60000}, \\quad pv = p v"
+        },
+        {
+          "text": "copper base: p_zul = 14, 3.5, 2.5, 1.75 MPa up to v = 0.25, 0.5, 0.75, 1 m/s",
+          "latex": "\\text{copper base: } p_{zul} = 14, 3.5, 2.5, 1.75 \\text{ MPa up to } v = 0.25, 0.5, 0.75, 1 \\text{ m/s}"
+        },
+        {
+          "text": "iron base: p_zul = 21.6, 4.9, 2.9, 2.2 MPa up to v = 0.25, 0.5, 0.75, 1 m/s",
+          "latex": "\\text{iron base: } p_{zul} = 21.6, 4.9, 2.9, 2.2 \\text{ MPa up to } v = 0.25, 0.5, 0.75, 1 \\text{ m/s}"
+        },
+        {
+          "text": "above 1 m/s: p_zul = 1.77/v, v in m/s",
+          "latex": "v > 1 \\text{ m/s}: \\; p_{zul} = \\frac{1.77}{v}"
+        },
+        {
+          "text": "slow and intermittent: 21 or 49 MPa; static: 35 or 100 MPa",
+          "latex": "\\text{slow and intermittent: } 21 \\text{ or } 49 \\text{ MPa}; \\quad \\text{static: } 35 \\text{ or } 100 \\text{ MPa}"
+        },
+        {
+          "text": "F_zul = p_zul·d·L, L_req = F/(d·p_zul)",
+          "latex": "F_{zul} = p_{zul} d L, \\quad L_{req} = \\frac{F}{d p_{zul}}"
+        }
+      ],
+      "assumptions": [
+        "Lowest density range of the material, ground shaft, rigid housing, steady load.",
+        "Continuous running below 0.125 m/s takes the value of the step up to 0.25 m/s; the table has a gap there."
+      ],
+      "limitations": [
+        "A general guide. The data of the maker go first.",
+        "Take less for stop and start, swinging motion, shock, high speed, great heat or cold and rough shafts.",
+        "The warning for a length above twice the bore is ours. Fits: H7/f7 or H8/f8 by A-6 of the standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3980:1982, Porous metal powder oil-impregnated bearings (first revision)",
+          "license_status": "cite_only",
+          "publisher": "Indian Standards Institution, 1982",
+          "section": "Appendix A, A-3 to A-6 and table 7",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3980.1982.pdf",
+          "note": "Permissible pressures against speed for the lowest density range, given there as a general guide."
+        }
+      ],
+      "related": [
+        "mechanical/M-3404",
+        "mechanical/M-3409",
+        "mechanical/M-1418"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 12,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-3407.yaml"
+      },
+      "name_zh": "烧结含油轴承的压力与速度",
+      "keywords": [
+        "sintered bearing",
+        "oil impregnated bearing",
+        "oilite bushing",
+        "porous bronze bearing",
+        "self-lubricating bushing",
+        "pv value sintered bronze",
+        "powder metal bearing",
+        "含油轴承",
+        "粉末冶金轴承",
+        "烧结轴承",
+        "自润滑铜套",
+        "铜套 pv 值",
+        "oilite bushing carry a load",
+        "含油铜套能受多大力"
+      ],
+      "group": "plain-bearings",
+      "slug": "m-3407-sintered-bearing",
+      "guidance": "Use this for small bushings that hold their oil in the pores of the metal and need no grease nipple. Bronze suits fast and light work, iron suits slow and heavy work. The faster the shaft turns, the less pressure the oil film stands. If the load is too high, make the bearing longer first. Heat drives the oil out, so keep it cool.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-3407-V1"
     },
     {
       "id": "mechanical/M-3409",
@@ -315184,6 +317055,385 @@
       "featured_case": "M-4013-V1"
     },
     {
+      "id": "mechanical/M-4014",
+      "name": "Gear backlash from tooth thickness and centre distance tolerances",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest and largest backlash of a spur or helical gear pair from the tooth thickness allowances, their tolerances and the centre distance, and the backlash to expect when the gears are inspected.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pinion_allowance",
+          "description": "Upper tooth thickness allowance of the pinion, negative for thinner teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_1",
+          "unit": "um",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "gear_allowance",
+          "description": "Upper tooth thickness allowance of the gear, negative for thinner teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_2",
+          "unit": "um",
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "pinion_tolerance",
+          "description": "Tooth thickness tolerance of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "gear_tolerance",
+          "description": "Tooth thickness tolerance of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_2",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "centre_lower_deviation",
+          "description": "Lower deviation of the centre distance, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ai",
+          "unit": "um",
+          "symbol_latex": "A_{\\mathrm{ai}}"
+        },
+        {
+          "name": "centre_upper_deviation",
+          "description": "Upper deviation of the centre distance, with its sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ae",
+          "unit": "um",
+          "symbol_latex": "A_{\\mathrm{ae}}"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gears",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual pressure angle",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "axis_error",
+          "description": "Error of parallelism of the bore axes over the bearing distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_Σ",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "f_{\\Sigma}"
+        },
+        {
+          "name": "face_width",
+          "description": "Face width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "bearing_distance",
+          "description": "Distance of the bearings over which the axis error counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_G"
+        },
+        {
+          "name": "pinion_tooth_error",
+          "description": "Change of backlash from tooth errors of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j_F1",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "j_{\\mathrm{F1}}"
+        },
+        {
+          "name": "gear_tooth_error",
+          "description": "Change of backlash from tooth errors of the gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j_F2",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "symbol_latex": "j_{\\mathrm{F2}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_backlash",
+          "description": "Smallest backlash along the pitch circle.",
+          "unit": "um",
+          "symbol": "j_min",
+          "symbol_latex": "j_{\\min}"
+        },
+        {
+          "name": "max_backlash",
+          "description": "Largest backlash along the pitch circle.",
+          "unit": "um",
+          "symbol": "j_max",
+          "symbol_latex": "j_{max}"
+        },
+        {
+          "name": "min_normal_backlash",
+          "description": "Smallest backlash at right angles to the flanks, as a feeler gauge finds it.",
+          "unit": "um",
+          "symbol": "j_n,min",
+          "symbol_latex": "j_{n,\\min}"
+        },
+        {
+          "name": "max_normal_backlash",
+          "description": "Largest backlash at right angles to the flanks.",
+          "unit": "um",
+          "symbol": "j_n,max",
+          "symbol_latex": "j_{n,\\max}"
+        },
+        {
+          "name": "min_acceptance_backlash",
+          "description": "Smallest backlash to expect at inspection.",
+          "unit": "um",
+          "symbol": "j_a,min",
+          "symbol_latex": "j_{a,\\min}"
+        },
+        {
+          "name": "max_acceptance_backlash",
+          "description": "Largest backlash to expect at inspection.",
+          "unit": "um",
+          "symbol": "j_a,max",
+          "symbol_latex": "j_{a,\\max}"
+        },
+        {
+          "name": "backlash_range",
+          "description": "Largest minus smallest backlash.",
+          "unit": "um",
+          "symbol": "Δj",
+          "symbol_latex": "\\Delta j"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness_upper",
+          "description": "Sum of the upper allowances in the transverse section.",
+          "unit": "um",
+          "symbol": "S_e",
+          "symbol_latex": "S_{e}"
+        },
+        {
+          "name": "thickness_lower",
+          "description": "Sum of the lower allowances in the transverse section.",
+          "unit": "um",
+          "symbol": "S_i",
+          "symbol_latex": "S_{i}"
+        },
+        {
+          "name": "centre_effect_low",
+          "description": "Change from the lower centre distance deviation.",
+          "unit": "um",
+          "symbol": "j_ai",
+          "symbol_latex": "j_{\\mathrm{ai}}"
+        },
+        {
+          "name": "centre_effect_high",
+          "description": "Change from the upper centre distance deviation.",
+          "unit": "um",
+          "symbol": "j_ae",
+          "symbol_latex": "j_{\\mathrm{ae}}"
+        },
+        {
+          "name": "skew_effect",
+          "description": "Change from the skew of the axes.",
+          "unit": "um",
+          "symbol": "j_Σ",
+          "symbol_latex": "j_{\\Sigma}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_e = (A_1 + A_2)/cos β, S_i = (A_1 − T_1 + A_2 − T_2)/cos β",
+          "latex": "S_e = \\frac{A_1 + A_2}{\\cos \\beta}, \\quad S_i = \\frac{A_1 - T_1 + A_2 - T_2}{\\cos \\beta}"
+        },
+        {
+          "text": "j_ai = 2·A_ai·tan α/cos β, j_ae = 2·A_ae·tan α/cos β",
+          "latex": "j_{ai} = 2 A_{ai} \\frac{\\tan \\alpha}{\\cos \\beta}, \\quad j_{ae} = 2 A_{ae} \\frac{\\tan \\alpha}{\\cos \\beta}"
+        },
+        {
+          "text": "j_min = −S_e + j_ai, j_max = −S_i + j_ae, Δj = j_max − j_min",
+          "latex": "j_{min} = -S_e + j_{ai}, \\quad j_{max} = -S_i + j_{ae}, \\quad \\Delta j = j_{max} - j_{min}"
+        },
+        {
+          "text": "j_n = j·cos α·cos β",
+          "latex": "j_n = j \\cos \\alpha \\cos \\beta"
+        },
+        {
+          "text": "j_Σ = f_Σ·b/L_G, j_a,min = −S_e − √(j_ai² + j_Σ² + j_F1² + j_F2²)",
+          "latex": "j_{\\Sigma} = f_{\\Sigma} \\frac{b}{L_G}, \\quad j_{a,min} = -S_e - \\sqrt{j_{ai}^2 + j_{\\Sigma}^2 + j_{F1}^2 + j_{F2}^2}"
+        },
+        {
+          "text": "j_a,max = −S_i ± √|P|, P = −j_ae² + j_Σ² + (j_F1/2)² + (j_F2/2)²",
+          "latex": "j_{a,max} = -S_i \\pm \\sqrt{|P|}, \\quad P = -j_{ae}^2 + j_{\\Sigma}^2 + \\frac{j_{F1}^2 + j_{F2}^2}{4}"
+        },
+        {
+          "text": "the sign before the root is that of P",
+          "latex": "\\text{sign before the root} = \\text{sign of } P"
+        }
+      ],
+      "assumptions": [
+        "External gear pair at 20 °C, at rest and without load.",
+        "The pitch cylinders are used for the working cylinders."
+      ],
+      "limitations": [
+        "Heat, swelling, bending and bearing clearance change the backlash in service and are not covered.",
+        "Take allowances and tolerances from the tables of the standard you use.",
+        "Internal gear pairs react to the centre distance in the opposite way and are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3681:1995, General plan for spur and helical gears — Tooth thickness allowances, tolerances and backlash (second revision)",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 1995",
+          "section": "7.5, with the example of 7.5.3",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3681.1995.pdf",
+          "note": "Same system of allowance series and tolerance series as DIN 3967, which was not read. The tables 7 to 11 are not reproduced; their values are inputs. The example is a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/M-4005",
+        "mechanical/M-4103",
+        "mechanical/M-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-4014.yaml"
+      },
+      "name_zh": "齿轮副侧隙（齿厚与中心距公差）",
+      "keywords": [
+        "gear backlash",
+        "tooth thickness allowance",
+        "tooth thickness tolerance",
+        "DIN 3967",
+        "centre distance tolerance gear",
+        "circumferential backlash",
+        "acceptance backlash",
+        "齿轮侧隙",
+        "齿厚偏差",
+        "齿厚公差",
+        "最小侧隙",
+        "法向侧隙",
+        "中心距偏差 侧隙",
+        "play between two gears",
+        "一对齿轮装好以后的侧隙"
+      ],
+      "group": "gear-measurement",
+      "slug": "m-4014-gear-backlash",
+      "guidance": "Use this to see whether two gears will turn freely and how much play they will have. The teeth are made a little thinner than half the pitch, and the bores are never quite at the right distance. Both decide the play. If the smallest value is not above zero, the gears can jam. Add the errors of axes and teeth to compare with what the inspector will measure.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4014-P1"
+    },
+    {
       "id": "mechanical/M-4016",
       "name": "Tip shortening of a gear pair to keep the tip clearance",
       "version": "1.0.0",
@@ -319450,7 +321700,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4303-pitting-geometry-factor",
       "guidance": "Use this when you rate gears against pitting by the AGMA method. The factor tells how gently the tooth flanks curve where they touch. A larger gear ratio and a larger pressure angle raise it and lower the stress. Helical teeth share the load between more teeth, which raises it again.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -319671,7 +321921,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4305-agma-dynamic-factor",
       "guidance": "Use this to see what gear quality costs or saves. Teeth are never perfect, so they knock against each other, and harder the faster they turn. The factor turns this into extra load. If the speed is above the limit for your quality, order better gears. The quality number here grows with better quality; newer papers count the other way.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -319963,7 +322213,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4306-agma-load-distribution",
       "guidance": "Use this to judge how unevenly the load lies across the teeth. Shafts bend and housings are never quite true, so one end of the teeth carries more. Wide faces make it worse. Crowning, an accurate housing and a pinion in the middle between its bearings help. A factor above about 1.5 is a sign to change the design.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -320179,7 +322429,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4307-size-rim-factors",
       "guidance": "Use this when you want a light gear with a thin rim, or when the teeth are large. If the rim is thin, it bends together with the tooth, and a crack may run through the rim instead of through the tooth. Keep the rim at least 1.2 times as thick as the teeth are deep, and no factor is needed.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -320583,7 +322833,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4308-agma-allowable-stress",
       "guidance": "Use this to find what stress the steel of a gear may bear. Harder steel bears more, above all against pitting. Many load cycles lower the limit slowly, and a higher reliability lowers it too. A hard pinion smooths a softer gear while running and makes it a little stronger. Compare the results with the stresses of the gear pair.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -321179,7 +323429,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4309-agma-gear-check",
       "guidance": "Use this for a first check of a spur gear pair in the way American textbooks do it. Each gear can fail in two ways: a tooth breaks off at its root, or the flanks become pitted. The smallest reserve decides and is named in the result. Pitting usually comes first in soft steel. A harder gear or a wider face helps then.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -322469,7 +324719,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4411-oil-jet-depth",
       "guidance": "Use this to set the oil jets of a fast gearbox. Oil sprayed into the gap where the teeth part has only a moment before the next tooth cuts it off. A faster jet gets deeper. At larger ratios the teeth of the big gear shield the pinion completely, whatever the pressure. Then give the pinion a jet of its own, aimed straight at it.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -325913,6 +328163,366 @@
         }
       ],
       "featured_case": "M-4605-V1"
+    },
+    {
+      "id": "mechanical/M-4608",
+      "name": "Worm gear tolerances and backlash (IS 11863)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible errors of axial pitch, starts, thread thickness and profile of a worm, of pitch and run-out of the wheel, and the backlash cold and warm, for four accuracy classes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "module",
+          "description": "Axial module of the worm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "starts",
+          "description": "Number of starts of the worm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "wheel_teeth",
+          "description": "Number of teeth of the wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "worm_diameter",
+          "description": "Reference diameter of the worm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "accuracy_class",
+          "description": "Accuracy class: A master, B precision, C semi-precision, D coarse gears.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "default": {
+            "value": "C",
+            "reason": "usual industrial gears"
+          }
+        },
+        {
+          "name": "backlash_grade",
+          "description": "Backlash grade: 1 timing gears, 2 machine tools, 3 industry, 4 axle gears, 5 for about 120 °C.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": {
+            "value": "3",
+            "reason": "industrial applications"
+          }
+        },
+        {
+          "name": "axial_span",
+          "description": "Axial distance of the two points where the pitch is measured; one axial pitch if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{z}"
+        },
+        {
+          "name": "wheel_arc",
+          "description": "Arc of the wheel's pitch circle that is measured; one pitch if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Centre distance, if the wheel has a profile shift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "working_temperature",
+          "description": "Working temperature of a bronze wheel in an iron or steel housing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_u",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "workshop temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{u}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_error",
+          "description": "Permissible error (plus or minus) of the axial distance of the threads.",
+          "unit": "um",
+          "symbol": "f_z",
+          "symbol_latex": "f_{z}"
+        },
+        {
+          "name": "start_error",
+          "description": "Permissible error (plus or minus) between neighbouring starts.",
+          "unit": "um",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "thread_thickness_tolerance",
+          "description": "How much thinner than designed the thread may be.",
+          "unit": "um",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "profile_error",
+          "description": "How far the flank may fall back from its tangent at mid-depth.",
+          "unit": "um",
+          "symbol": "f_f",
+          "symbol_latex": "f_{f}"
+        },
+        {
+          "name": "wheel_pitch_error",
+          "description": "Permissible pitch error of the wheel over the measured arc.",
+          "unit": "um",
+          "symbol": "f_p",
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "wheel_runout",
+          "description": "Permissible run-out of the wheel with a ball check.",
+          "unit": "um",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "min_backlash",
+          "description": "Smallest normal backlash at 20 °C.",
+          "unit": "um",
+          "symbol": "j_min",
+          "symbol_latex": "j_{\\min}"
+        },
+        {
+          "name": "max_backlash",
+          "description": "Largest normal backlash at 20 °C.",
+          "unit": "um",
+          "symbol": "j_max",
+          "symbol_latex": "j_{max}"
+        },
+        {
+          "name": "warm_backlash",
+          "description": "Smallest backlash left at the working temperature.",
+          "unit": "um",
+          "symbol": "j_u",
+          "symbol_latex": "j_{u}"
+        },
+        {
+          "name": "axial_pitch",
+          "description": "Axial pitch.",
+          "unit": "mm",
+          "symbol": "p_x",
+          "symbol_latex": "p_{x}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lead_angle",
+          "description": "Lead angle of the worm.",
+          "unit": "deg",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "centre_distance_used",
+          "description": "Centre distance for the run-out.",
+          "unit": "mm",
+          "symbol": "a_1",
+          "symbol_latex": "a_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "classes A, B, C, D: f_z = 5 + 1.6·√p_z, 8 + 2.5·√p_z, 13 + 4·√p_z, 20 + 6·√p_z",
+          "latex": "f_z = \\begin{cases} 5 + 1.6 \\sqrt{p_z} & \\text{A} \\\\ 8 + 2.5 \\sqrt{p_z} & \\text{B} \\\\ 13 + 4 \\sqrt{p_z} & \\text{C} \\\\ 20 + 6 \\sqrt{p_z} & \\text{D} \\end{cases} \\quad \\text{lengths in mm, results in } \\mu \\text{m}"
+        },
+        {
+          "text": "f_s = 5 + 1.5·q, 8 + 2.4·q, 13 + 3.8·q, 20 + 6·q, q = √(d_1/z_1)",
+          "latex": "q = \\sqrt{\\frac{d_1}{z_1}}: \\quad f_s = 5 + 1.5 q, \\; 8 + 2.4 q, \\; 13 + 3.8 q, \\; 20 + 6 q"
+        },
+        {
+          "text": "T_s = 0.8·p_x + 20, 1.1·p_x + 33, 2·p_x + 51, 3.2·p_x + 81",
+          "latex": "T_s = 0.8 p_x + 20, \\; 1.1 p_x + 33, \\; 2 p_x + 51, \\; 3.2 p_x + 81"
+        },
+        {
+          "text": "f_f = 0.25·m + 3, 0.4·m + 4, m + 6, 2.5·m + 15",
+          "latex": "f_f = 0.25 m + 3, \\; 0.4 m + 4, \\; m + 6, \\; 2.5 m + 15"
+        },
+        {
+          "text": "f_p = 3 + √p_c, 6 + 2.5·√p_c, 16 + 6.5·√p_c, 41 + 16·√p_c",
+          "latex": "f_p = 3 + \\sqrt{p_c}, \\; 6 + 2.5 \\sqrt{p_c}, \\; 16 + 6.5 \\sqrt{p_c}, \\; 41 + 16 \\sqrt{p_c}"
+        },
+        {
+          "text": "F_r = 25, 50, 75, 100 below a = 150 mm, else 50, 75, 100, 150",
+          "latex": "a < 150: \\; F_r = 25, 50, 75, 100; \\quad a \\ge 150: \\; F_r = 50, 75, 100, 150"
+        },
+        {
+          "text": "j_min = 0.25·m·(z_2 + c) + k; 1 to 5: c = 7, 7, 15, 15, 15, k = 13, 13, 25, 40, 40",
+          "latex": "j_{min} = 0.25 m (z_2 + c) + k, \\; \\text{1 to 5: } c = 7, 7, 15, 15, 15; \\; k = 13, 13, 25, 40, 40"
+        },
+        {
+          "text": "j_max = 0.25·m·(z_2 + c) + k; c = 20, 40, 50, 65, 80, k = 50, 50, 65, 100, 150",
+          "latex": "j_{max} = 0.25 m (z_2 + c) + k, \\quad c = 20, 40, 50, 65, 80; \\; k = 50, 50, 65, 100, 150"
+        },
+        {
+          "text": "j_u = j_min − 0.0035·m·(z_2 + 7)·(t_u − 20)",
+          "latex": "j_u = j_{min} - 0.0035 m (z_2 + 7) (t_u - 20)"
+        }
+      ],
+      "assumptions": [
+        "Lengths in mm and results in µm, machine-cut worm gears."
+      ],
+      "limitations": [
+        "The run-out of the worm's tip diameter follows from IT7 and is not listed here.",
+        "DIN 3974 and ISO 10828 were not read. Their classes do not match the classes A to D.",
+        "The loss of backlash by heat holds for a bronze wheel in an iron or steel housing."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 11863:1986, Tolerances for worm gears",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 1986",
+          "section": "4.1, 4.2 and 5",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.11863.1986.pdf",
+          "note": "Derived from BS 721:1963. Classes A for master gears, B for precision, C for semi-precision and D for coarse gears."
+        }
+      ],
+      "related": [
+        "mechanical/M-4601",
+        "mechanical/M-4602",
+        "mechanical/M-4603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-4608.yaml"
+      },
+      "name_zh": "蜗杆蜗轮公差与侧隙",
+      "keywords": [
+        "worm gear tolerance",
+        "worm gear accuracy class",
+        "worm lead error",
+        "worm wheel run-out",
+        "worm gear backlash",
+        "BS 721 tolerance",
+        "DIN 3974",
+        "蜗杆精度",
+        "蜗轮公差",
+        "蜗杆蜗轮侧隙",
+        "蜗轮齿圈跳动",
+        "蜗杆轴向齿距偏差",
+        "tolerances on the drawing of a worm wheel",
+        "蜗轮图纸上标的公差"
+      ],
+      "group": "gear-measurement",
+      "slug": "m-4608-worm-gear-tolerances",
+      "guidance": "Use this to write the tolerances on the drawing of a worm and its wheel, or to judge measured errors. Choose the class by the use: B for precise drives, C for ordinary industry, D for rough work. The bronze wheel grows more than the iron housing when it gets warm and uses up play. So check the backlash that is left at the working temperature.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4608-V3"
     },
     {
       "id": "mechanical/M-4610",
@@ -330280,7 +332890,7 @@
       "group": "springs",
       "slug": "m-5001-spring-wire-strength",
       "guidance": "Use this to look up the strength of ordinary spring wire without the table. Thin wire is stronger than thick wire of the same grade, because it was drawn further. Take S grades for springs that rest most of the time and D grades for springs that work all day. The lowest strength is the one to design with.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -330508,7 +333118,7 @@
       "group": "springs",
       "slug": "m-5004-wire-strength-formula",
       "guidance": "Use this for a first design of a coil spring in one of the wires that textbooks and shops name most often. Compare the shear stress of the spring with the torsional yield strength. If the safety is below 1, the spring stays shorter after its first full stroke. Once the wire is bought, replace the estimate by the value on its certificate.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -339813,6 +342423,310 @@
       "featured_case": "M-5405-V1"
     },
     {
+      "id": "mechanical/M-5407",
+      "name": "Disc spring stack: guide clearance and initial deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of the mandrel or sleeve that guides a stack of disc springs, the least initial deflection against cracks, and the free and installed length of the stack.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "guide",
+          "description": "Guide of the stack: mandrel inside or sleeve outside.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mandrel",
+            "sleeve"
+          ],
+          "default": {
+            "value": "mandrel",
+            "reason": "preferred by the standard"
+          }
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inner diameter of the disc, needed for a mandrel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outer diameter of the disc, needed for a sleeve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_e"
+        },
+        {
+          "name": "cone_height",
+          "description": "Height of the free cone of one disc, without the thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of one disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "parallel",
+          "description": "Discs in the same direction in one pack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "single discs",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "series",
+          "description": "Number of packs in alternating direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "one pack",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "initial_deflection",
+          "description": "Initial deflection of the whole stack, if it is chosen already.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_diameter",
+          "description": "Diameter of the mandrel, or bore of the sleeve.",
+          "unit": "mm",
+          "symbol": "D_g",
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "clearance",
+          "description": "Clearance on the diameter between spring and guide.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "initial_deflection_low",
+          "description": "Least initial deflection of the stack, 15 percent of its travel to flat.",
+          "unit": "mm",
+          "symbol": "s_a",
+          "symbol_latex": "s_{a}"
+        },
+        {
+          "name": "initial_deflection_high",
+          "description": "Initial deflection of the stack at 20 percent of its travel to flat.",
+          "unit": "mm",
+          "symbol": "s_b",
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "free_length",
+          "description": "Free length of the stack.",
+          "unit": "mm",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "installed_length",
+          "description": "Length at the chosen or least initial deflection.",
+          "unit": "mm",
+          "symbol": "L_1",
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "flat_length",
+          "description": "Length of the stack pressed flat.",
+          "unit": "mm",
+          "symbol": "L_c",
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "deflection_share",
+          "description": "Chosen initial deflection over the travel to flat.",
+          "unit": "percent",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Free length over outer diameter.",
+          "unit": "1",
+          "symbol": "L_0/D_e",
+          "symbol_latex": "L_{\\mathrm{0/D_e}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "mandrel: D_g = D_i − c; sleeve: D_g = D_e + c",
+          "latex": "\\text{mandrel: } D_g = D_i - c; \\quad \\text{sleeve: } D_g = D_e + c"
+        },
+        {
+          "text": "c = 0.2, 0.3, 0.4, 0.5 mm up to 16, 20, 26, 31.5 mm of the guided diameter",
+          "latex": "c = 0.2, 0.3, 0.4, 0.5 \\text{ mm up to } 16, 20, 26, 31.5 \\text{ mm}"
+        },
+        {
+          "text": "c = 0.6, 0.8, 1, 1.6 mm up to 50, 80, 140, 250 mm",
+          "latex": "c = 0.6, 0.8, 1, 1.6 \\text{ mm up to } 50, 80, 140, 250 \\text{ mm}"
+        },
+        {
+          "text": "L_0 = i·(h_0 + n·t), L_c = i·n·t",
+          "latex": "L_0 = i (h_0 + n t), \\quad L_c = i n t"
+        },
+        {
+          "text": "s_a = 0.15·i·h_0, s_b = 0.20·i·h_0, q = s_1/(i·h_0)",
+          "latex": "s_a = 0.15 i h_0, \\quad s_b = 0.20 i h_0, \\quad q = \\frac{s_1}{i h_0}"
+        },
+        {
+          "text": "L_1 = L_0 − s_1, or L_0 − s_a if s_1 is not given",
+          "latex": "L_1 = L_0 - s_1, \\text{ or } L_0 - s_a \\text{ if } s_1 \\text{ is not given}"
+        }
+      ],
+      "assumptions": [
+        "All discs are alike and take the same deflection."
+      ],
+      "limitations": [
+        "The initial deflection matters for springs that work many times. It keeps the upper inner edge from cracking.",
+        "The warning for a stack longer than three diameters is a rule of thumb of ours, not from the standard.",
+        "Guides should be hard and smooth. Friction on the guide is not covered; see M-5404 for friction between the discs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 12511 (Part 2):2004, Disc springs — Specification (first revision)",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 2004",
+          "section": "10 with table 9, and 13.1",
+          "url": "https://law.resource.org/pub/in/bis/S13/is.12511.2.2004.pdf",
+          "note": "Clearance between spring and guide, and the least initial deflection against cracks. Same content as DIN 2093, which was not read."
+        },
+        {
+          "title": "Length of a stack of cones",
+          "license_status": "own_derivation",
+          "note": "n discs in the same direction have the height h_0 + n·t, i such packs one on the other i times that. Every pack takes the same deflection."
+        }
+      ],
+      "related": [
+        "mechanical/M-5401",
+        "mechanical/M-5404",
+        "mechanical/M-5405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-5407.yaml"
+      },
+      "name_zh": "碟簧组导向间隙与预压量",
+      "keywords": [
+        "disc spring guide clearance",
+        "Belleville washer mandrel diameter",
+        "disc spring sleeve",
+        "disc spring preload deflection",
+        "disc spring stack length",
+        "DIN 2093 clearance",
+        "EN 16983",
+        "碟簧导向间隙",
+        "碟形弹簧芯轴直径",
+        "碟簧导套",
+        "碟簧预压量",
+        "碟簧组高度",
+        "rod inside a stack of disc springs",
+        "碟簧组里面的导杆多粗"
+      ],
+      "group": "springs",
+      "slug": "m-5407-disc-spring-guide",
+      "guidance": "Use this after you have chosen the disc springs. A stack needs a rod inside or a tube outside, or it slides apart. Leave the small gap shown here, because the discs spread when they are pressed. For a spring that works many times, press it together a little when you install it. Otherwise the upper inner edge can crack.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-5407-V1"
+    },
+    {
       "id": "mechanical/M-5408",
       "name": "Slotted disc spring and diaphragm spring",
       "version": "1.0.0",
@@ -346187,6 +349101,244 @@
       "featured_case": "M-6007-V1"
     },
     {
+      "id": "mechanical/M-6009",
+      "name": "Flat belt pulley crown",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height of the crown that keeps a flat belt in the middle of its pulley, the radius of the arc, the widest flat middle part and the extra stress in the belt.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pulley_diameter",
+          "description": "Diameter of the pulley in the middle of its rim.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pulley_width",
+          "description": "Width of the rim.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "crown_limit",
+          "description": "Upper limit of the crown for this width, table 4 of the standard, from 400 mm diameter on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\max}"
+        },
+        {
+          "name": "belt_width",
+          "description": "Width of the belt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "belt_modulus",
+          "description": "Modulus of elasticity of the belt in its length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "crown_height",
+          "description": "Height of the crown on the radius.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "edge_diameter",
+          "description": "Diameter at the edges of the rim.",
+          "unit": "mm",
+          "symbol": "D_e",
+          "symbol_latex": "D_e"
+        },
+        {
+          "name": "arc_radius",
+          "description": "Radius of the arc over the whole width.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "flat_width",
+          "description": "Widest flat part allowed in the middle.",
+          "unit": "mm",
+          "symbol": "B_f",
+          "symbol_latex": "B_{f}"
+        },
+        {
+          "name": "extra_strain",
+          "description": "Extra stretch of the belt over the middle.",
+          "unit": "percent",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "extra_stress",
+          "description": "Extra stress in the belt over the middle.",
+          "unit": "MPa",
+          "symbol": "Δσ",
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "rim_margin",
+          "description": "Rim that stands out on each side of the belt.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rule_height",
+          "description": "Height by the rule without the limit.",
+          "unit": "mm",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_r = 0.003·D, at least 0.3 mm; h = min(h_r, h_max)",
+          "latex": "h_r = 0.003 D \\ge 0.3 \\text{ mm}, \\quad h = \\min(h_r, h_{max})"
+        },
+        {
+          "text": "D_e = D − 2·h, R = B²/(8·h) + h/2",
+          "latex": "D_e = D - 2 h, \\quad R = \\frac{B^2}{8 h} + \\frac{h}{2}"
+        },
+        {
+          "text": "B_f = 0.4·B, e = (B − b)/2",
+          "latex": "B_f = 0.4 B, \\quad e = \\frac{B - b}{2}"
+        },
+        {
+          "text": "ε = 2·h/D, Δσ = E_b·ε",
+          "latex": "\\varepsilon = \\frac{2 h}{D}, \\quad \\Delta \\sigma = E_b \\varepsilon"
+        }
+      ],
+      "assumptions": [
+        "The rim has an even arc. If a flat middle part is used, the arc touches it without a kink.",
+        "The extra stretch is for a belt that lies on the whole width of the rim."
+      ],
+      "limitations": [
+        "The standard rounds the height to steps of 0.1 to 1 mm.",
+        "Crown one pulley of a drive, usually the larger one. Modern belts with a stiff core need less; follow the belt maker.",
+        "ISO 22 and GB/T 11358 were not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 1691:1980, Cast iron and mild steel flat pulleys (first revision)",
+          "license_status": "cite_only",
+          "publisher": "Indian Standards Institution, 1980",
+          "section": "3.2 and 3.3, tables 2 to 4",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.1691.1980.pdf",
+          "note": "Rule h = 0.003·D from the note to 3.3.2 with its least value of 0.3 mm from table 3, and the flat middle part of 3.3.1.3. Table 4 with the upper limits for narrow wide-diameter pulleys is not reproduced; its value is an input."
+        },
+        {
+          "title": "Circular arc over the width of the rim and stretch of the belt over the crown",
+          "license_status": "own_derivation",
+          "note": "An arc with the height h over the width B has the radius B²/(8·h) + h/2. The middle of the belt runs on the diameter D, the edges of the rim on D − 2·h, so the middle is stretched by 2·h/D more, half of the belt thickness left out."
+        }
+      ],
+      "related": [
+        "mechanical/M-6001",
+        "mechanical/M-6004",
+        "mechanical/M-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6009.yaml"
+      },
+      "name_zh": "平带轮鼓形高度",
+      "keywords": [
+        "crowned pulley",
+        "pulley crown height",
+        "flat belt tracking",
+        "flat pulley width",
+        "belt runs off the pulley",
+        "ISO 22 pulley",
+        "平带轮鼓形",
+        "带轮中凸高度",
+        "平带跑偏",
+        "平带轮宽度",
+        "带轮轮冠",
+        "crown that keeps a flat belt on its pulley",
+        "平带跑偏轮子中间凸起多少"
+      ],
+      "group": "belt-drives",
+      "slug": "m-6009-pulley-crown",
+      "guidance": "Use this when a flat belt wanders off its pulley. A belt climbs to the largest diameter, so a slightly raised middle keeps it in place. Less than one percent of the diameter is enough. More crown does not help. It stretches the middle of the belt and wears it out. Line up the shafts first, because a crown cannot cure crooked shafts.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6009-V1"
+    },
+    {
       "id": "mechanical/M-6010",
       "name": "Belt stress and bending life",
       "version": "1.0.0",
@@ -347690,6 +350842,335 @@
         }
       ],
       "featured_case": "M-6104-V1"
+    },
+    {
+      "id": "mechanical/M-6105",
+      "name": "Centre distance adjustment for fitting and tensioning a belt",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How far the pulleys of a V-belt, V-ribbed, synchronous or flat belt drive must move together to fit the belt and apart to tighten it, by ISO 155, with the limits of the centre distance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "belt_type",
+          "description": "Kind of belt.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "v_belt",
+            "joined_v_belt",
+            "v_ribbed",
+            "synchronous",
+            "flat"
+          ]
+        },
+        {
+          "name": "belt_length",
+          "description": "Length of the belt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Nominal centre distance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "groove_size",
+          "description": "V-belt: datum width of the groove; joined: effective width; V-ribbed: groove pitch; synchronous: belt pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "belt_fibre",
+          "description": "Tension member of a flat or V-ribbed belt: low such as polyamide, middle such as polyester, high such as aramid, glass or steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "low_modulus",
+            "middle_modulus",
+            "high_modulus"
+          ]
+        },
+        {
+          "name": "flanges",
+          "description": "Flanges of a synchronous drive on the side where the belt is put on.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "large_or_both",
+            "small_only",
+            "none"
+          ]
+        },
+        {
+          "name": "small_diameter",
+          "description": "Diameter of the small flat pulley.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "large_diameter",
+          "description": "Diameter of the large flat pulley.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pulley_tolerances",
+          "description": "Sum of the diameter tolerances (plus or minus) of both flat pulleys.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "actual_slack_off",
+          "description": "Way inwards that your slide has.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{a}"
+        },
+        {
+          "name": "actual_take_up",
+          "description": "Way outwards that your slide has.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slack_off_rounded",
+          "description": "Way to move together, rounded to whole mm.",
+          "unit": "mm",
+          "symbol": "i_r",
+          "symbol_latex": "i_{r}"
+        },
+        {
+          "name": "take_up_rounded",
+          "description": "Way to move apart, rounded to whole mm.",
+          "unit": "mm",
+          "symbol": "s_r",
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "smallest_centre",
+          "description": "Smallest centre distance that must be possible.",
+          "unit": "mm",
+          "symbol": "E_min",
+          "symbol_latex": "E_{min}"
+        },
+        {
+          "name": "largest_centre",
+          "description": "Largest centre distance that must be possible.",
+          "unit": "mm",
+          "symbol": "E_max",
+          "symbol_latex": "E_{max}"
+        },
+        {
+          "name": "slot_length",
+          "description": "Whole way of the slide.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "slack_off",
+          "description": "Way to move together.",
+          "unit": "mm",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "take_up",
+          "description": "Way to move apart.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slack_fitting",
+          "description": "Part of the way that lifts the belt over the rims.",
+          "unit": "mm",
+          "symbol": "i_1",
+          "symbol_latex": "i_{1}"
+        },
+        {
+          "name": "take_wear",
+          "description": "Part of the way for stretch and wear.",
+          "unit": "mm",
+          "symbol": "s_4",
+          "symbol_latex": "s_{4}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V-belt: i = 2·w + 0.009·L, joined V-belts: i = 5.1·w + 0.009·L; s = 0.02·L",
+          "latex": "\\text{V-belt: } i = 2 w + 0.009 L; \\quad \\text{joined: } i = 5.1 w + 0.009 L; \\quad s = 0.02 L"
+        },
+        {
+          "text": "V-ribbed: i = 5.1·w + 0.009·L, s = (0.009 + c)·L",
+          "latex": "\\text{V-ribbed: } i = 5.1 w + 0.009 L, \\quad s = (0.009 + c) L"
+        },
+        {
+          "text": "synchronous: i = f·w, s = 0.005·L",
+          "latex": "\\text{synchronous: } i = f w, \\quad s = 0.005 L"
+        },
+        {
+          "text": "flange large or both: f = 2.5, 1.8, 1.5, 2 for w < 4, 7, 17, ≥ 17 mm; small 1.3; none 0.9",
+          "latex": "f = \\begin{cases} 2.5, 1.8, 1.5, 2 & \\text{flange large or both, } w < 4, < 7, < 17, \\ge 17 \\text{ mm} \\\\ 1.3 & \\text{small only} \\\\ 0.9 & \\text{none} \\end{cases}"
+        },
+        {
+          "text": "flat: i = 2·δ + 0.01·L, s = 1.5·δ + (0.01 + c)·L + 0.003·(d + D)",
+          "latex": "\\text{flat: } i = 2 \\delta + 0.01 L, \\quad s = 1.5 \\delta + (0.01 + c) L + 0.003 (d + D)"
+        },
+        {
+          "text": "c = 0.016 low, 0.011 middle, 0.005 high modulus of the tension member",
+          "latex": "c = 0.016 \\text{ low}, \\; 0.011 \\text{ middle}, \\; 0.005 \\text{ high modulus}"
+        },
+        {
+          "text": "E_min = E − i_r, E_max = E + s_r, l = i_r + s_r",
+          "latex": "E_{min} = E - i_r, \\quad E_{max} = E + s_r, \\quad l = i_r + s_r"
+        }
+      ],
+      "assumptions": [
+        "Two pulleys, one of them on a slide. Flat pulleys are crowned.",
+        "The table gives f for the pitches MXL to XXH. The limits between them are ours, half way between two pitches."
+      ],
+      "limitations": [
+        "The standard calls these values least values for machine builders and largest values for belt makers.",
+        "Agree the value with the belt maker for V-ribbed pulleys with flanges and for high flanges of synchronous pulleys.",
+        "Drives with a tensioning pulley are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 155:1998, Belt drives — Pulleys — Limiting values for adjustment of centres (as IS 15146:2002)",
+          "license_status": "cite_only",
+          "publisher": "ISO, 1998; Bureau of Indian Standards, 2002",
+          "section": "4 and 5, tables 1, 6 and 7",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.15146.2002.pdf",
+          "note": "Read in the identical Indian Standard. The tables 2 to 5 with pulley tolerances, groove widths and groove pitches are not reproduced; their values are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/M-6001",
+        "mechanical/M-6005",
+        "mechanical/M-6104",
+        "mechanical/M-6202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 14,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-6105.yaml"
+      },
+      "name_zh": "带传动中心距调整量（ISO 155）",
+      "keywords": [
+        "belt take-up allowance",
+        "centre distance adjustment belt",
+        "belt installation allowance",
+        "motor slide rail length",
+        "ISO 155",
+        "tensioning travel V-belt",
+        "带传动中心距调整量",
+        "V 带安装余量",
+        "张紧行程",
+        "电机滑轨 调整量",
+        "中心距调整范围",
+        "slots of the motor slide for a belt",
+        "装皮带电机滑轨留多长"
+      ],
+      "group": "belt-drives",
+      "slug": "m-6105-centre-distance-adjustment",
+      "guidance": "Use this to find out how long the slots of a motor slide must be. The motor has to move in far enough to lift the belt over the rims without a lever. It has to move out far enough to tighten the belt after it has stretched. Give the machine at least these values. A belt forced over the rim can break inside where you cannot see it.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6105-V1"
     },
     {
       "id": "mechanical/M-6108",
@@ -351333,6 +354814,352 @@
       "featured_case": "M-6313-V1"
     },
     {
+      "id": "mechanical/M-6314",
+      "name": "Lifting chain and chain sling: working load limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Working load limit of a short link lifting chain of grade M4, S6 or T8 and of slings with one to four legs, with leg angle, heat, acid and wear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Grade of the chain: M4 (40), S6 (63) or T8 (80).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "M4",
+            "S6",
+            "T8"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal diameter of the chain steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "legs",
+          "description": "Number of legs of the sling.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": {
+            "value": "1",
+            "reason": "single chain"
+          }
+        },
+        {
+          "name": "leg_angle",
+          "description": "Largest angle between a leg and the vertical.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 60.0,
+            "reason": "largest allowed angle",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "method",
+          "description": "Rating method: uniform load with fixed factors, or trigonometric with the real angle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform_load",
+            "trigonometric"
+          ],
+          "default": {
+            "value": "uniform_load",
+            "reason": "usual marking of slings"
+          }
+        },
+        {
+          "name": "temperature",
+          "description": "Highest temperature of the chain in service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "default": {
+            "value": 20.0,
+            "reason": "room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "acid",
+          "description": "Whether the chain is used in acid or acid fumes.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "dry workshop"
+          }
+        },
+        {
+          "name": "load",
+          "description": "Mass to be lifted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "worn_thickness",
+          "description": "Thickness left where the links touch, at the most worn link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_w"
+        },
+        {
+          "name": "worn_diameter",
+          "description": "Mean diameter of a link worn at several points of one cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "working_load",
+          "description": "Mass that the sling may lift under these conditions.",
+          "unit": "t",
+          "symbol": "m_zul",
+          "symbol_latex": "m_{\\mathrm{zul}}"
+        },
+        {
+          "name": "single_limit",
+          "description": "Working load limit of one chain.",
+          "unit": "t",
+          "symbol": "m_1",
+          "symbol_latex": "m_1"
+        },
+        {
+          "name": "sling_limit",
+          "description": "Working load limit of the sling without heat and acid.",
+          "unit": "t",
+          "symbol": "m_n",
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "Load over the working load.",
+          "unit": "1",
+          "symbol": "m/m_zul",
+          "symbol_latex": "\\mathrm{m/m}_{\\mathrm{zul}}"
+        },
+        {
+          "name": "required_diameter",
+          "description": "Least diameter of this grade for the load.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{req}"
+        },
+        {
+          "name": "proof_force",
+          "description": "Proof force of one chain.",
+          "unit": "kN",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "breaking_force",
+          "description": "Least breaking force of one chain.",
+          "unit": "kN",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "smallest_worn_thickness",
+          "description": "Thickness at the contact point at which the chain must be scrapped.",
+          "unit": "mm",
+          "symbol": "s_min",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "smallest_worn_diameter",
+          "description": "Mean diameter at which the chain must be scrapped.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "leg_factor",
+          "description": "Factor for the legs.",
+          "unit": "1",
+          "symbol": "k_n",
+          "symbol_latex": "k_n"
+        },
+        {
+          "name": "heat_factor",
+          "description": "Share left by heat or acid.",
+          "unit": "1",
+          "symbol": "k_T",
+          "symbol_latex": "k_T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m_1 = σ_w·(π·d²/2)/g, σ_w = 100 (M4), 157.5 (S6), 200 (T8) MPa",
+          "latex": "m_1 = \\frac{\\sigma_w}{g} \\frac{\\pi d^2}{2}, \\quad \\sigma_w = 100 \\text{ (M4)}, 157.5 \\text{ (S6)}, 200 \\text{ (T8) MPa}"
+        },
+        {
+          "text": "F_e = 2·σ_w·(π·d²/2), F_m = 4·σ_w·(π·d²/2)",
+          "latex": "F_e = 2 \\sigma_w \\frac{\\pi d^2}{2}, \\quad F_m = 4 \\sigma_w \\frac{\\pi d^2}{2}"
+        },
+        {
+          "text": "m_n = k_n·m_1, m_zul = k_T·m_n, d_req = d·√(m/m_zul)",
+          "latex": "m_n = k_n m_1, \\quad m_{zul} = k_T m_n, \\quad d_{req} = d \\sqrt{\\frac{m}{m_{zul}}}"
+        },
+        {
+          "text": "uniform load: 2 legs k_n = 1.4 up to 45°, 1 up to 60°; 3 or 4 legs 2.1 and 1.5",
+          "latex": "\\text{uniform load: } k_n = \\begin{cases} 1.4 \\; (\\beta \\le 45^{\\circ}), \\; 1 \\; (\\beta \\le 60^{\\circ}) & \\text{2 legs} \\\\ 2.1 \\; (\\beta \\le 45^{\\circ}), \\; 1.5 \\; (\\beta \\le 60^{\\circ}) & \\text{3, 4 legs} \\end{cases}"
+        },
+        {
+          "text": "trigonometric: 2 legs k_n = 2·cos β, 3 or 4 legs k_n = 3·cos β",
+          "latex": "\\text{trigonometric: } k_n = 2 \\cos \\beta \\text{ (2 legs)}, \\; 3 \\cos \\beta \\text{ (3, 4 legs)}"
+        },
+        {
+          "text": "M4: k_T = 1, 1, 0.85, 0.75, 0.5 up to 200, 300, 350, 400, 475 °C",
+          "latex": "\\text{M4: } k_T = 1, 1, 0.85, 0.75, 0.5 \\text{ up to } 200, 300, 350, 400, 475 \\text{ °C}"
+        },
+        {
+          "text": "S6, T8: k_T = 1, 0.9, 0.75, 0.75 up to 200, 300, 350, 400 °C",
+          "latex": "\\text{S6, T8: } k_T = 1, 0.9, 0.75, 0.75 \\text{ up to } 200, 300, 350, 400 \\text{ °C}"
+        },
+        {
+          "text": "acid: only M4, k_T at most 0.5; s_min = 0.8·d, d_min = 0.9·d",
+          "latex": "\\text{acid: M4 only, } k_T \\le 0.5; \\quad s_{min} = 0.8 d, \\quad d_{min} = 0.9 d"
+        }
+      ],
+      "assumptions": [
+        "Legs of equal length, load hanging evenly and at rest, no knots, twists or sharp edges.",
+        "Four legs count as three, because one of them may hang loose."
+      ],
+      "limitations": [
+        "The marked load on the tag of the sling goes first. Tables round the value to preferred numbers.",
+        "EN 818 and ASME B30.9 have other limits, above all for heat. Use the standard that holds where you work.",
+        "Calibrated hoist chain, leaf chain and hooks are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 8324:1988, Code of practice for safe use and maintenance of non-calibrated round steel link lifting chains and chain slings (first revision)",
+          "license_status": "cite_only",
+          "publisher": "Bureau of Indian Standards, 1988",
+          "section": "3.2, 3.3 and 6.3, tables 1 to 3",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.8324.1988.pdf",
+          "note": "Mean stresses of the grades, factors of the uniform load method, trigonometric method, reduction for heat and acid, and the wear limit. EN 818 was not read; it uses the same grades but other rules for heat."
+        }
+      ],
+      "related": [
+        "mechanical/G-9306",
+        "mechanical/M-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 13,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-6314.yaml"
+      },
+      "name_zh": "起重圆环链与链条吊索",
+      "keywords": [
+        "chain sling",
+        "lifting chain working load limit",
+        "grade 80 chain",
+        "grade 8 chain sling WLL",
+        "sling angle factor",
+        "round link chain",
+        "EN 818",
+        "chain sling wear limit",
+        "起重链条",
+        "吊链 额定载荷",
+        "链条吊索具",
+        "80 级链条",
+        "圆环链选型",
+        "多肢吊链夹角",
+        "what a two-leg chain sling can lift",
+        "双肢吊链能吊多重"
+      ],
+      "group": "ropes-hoists",
+      "slug": "m-6314-chain-sling",
+      "guidance": "Use this to check what a chain or a chain sling may lift. The flatter the legs hang, the more each one pulls, so a wide sling lifts less than a steep one. Legs that lean more than 60° are not allowed. Heat weakens the chain, and acid can crack hard chain without warning. Look at the links before each use and scrap a chain that is worn or stretched.",
+      "updated": "2026-12-22T21:34:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 505,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/505"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6314-V1"
+    },
+    {
       "id": "mechanical/M-6401",
       "name": "Crane rope selection by ISO 4308-1",
       "version": "1.0.0",
@@ -351608,7 +355435,7 @@
       "group": "ropes-hoists",
       "slug": "m-6401-crane-rope-selection",
       "guidance": "Use this to choose the rope of a crane or hoist. Start with the largest pull in one rope and the class of the drive, which says how often and how hard it works. The rope must be thick enough and strong enough. A rope that is far too thick is no gain, because it wears faster on the same drum. Then size the drum and the sheaves.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -351885,7 +355712,7 @@
       "group": "ropes-hoists",
       "slug": "m-6402-drum-sheave-diameter",
       "guidance": "Use this after the rope is chosen. A rope that is bent over a small wheel breaks wire by wire. That is why the standard asks for larger wheels the harder the drive works. Sheaves need more than drums, because the rope bends twice as it runs over them. Diameters are measured to the middle of the rope; take off one rope diameter to get the bottom of the groove.",
-      "updated": "2026-12-22T21:07:14+00:00",
+      "updated": "2026-12-22T21:08:09+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -1,0 +1,341 @@
+calculation: mechanical/M-2114
+cases:
+- id: M-2114-V1
+  title: Compressor in zone B
+  kind: hand_calculation
+  source: Zone limits of ISO 7919-3, A.2.2, worked with the speed in turns per second by hand.
+  inputs:
+    speed:
+      value: 8000.0
+      unit: rpm
+    vibration:
+      value: 70.0
+      unit: um
+    baseline:
+      value: 60.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      limit_ab:
+        value: 53.6656315
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 100.623059
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 147.580487
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 25.1557647
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.695665593
+        unit: '1'
+        rel_tol: 1.0e-06
+      alarm:
+        value: 85.1557647
+        unit: um
+        rel_tol: 1.0e-06
+      change:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2114-V2
+  title: New machine in zone A
+  kind: hand_calculation
+  source: Zone limits of ISO 7919-3, A.2.2, worked with the speed in turns per second by hand.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vibration:
+      value: 50.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      limit_ab:
+        value: 87.6356092
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 164.316767
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 240.997925
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 41.0791918
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.30429031
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2114-V3
+  title: Limits only
+  kind: hand_calculation
+  source: Zone limits of ISO 7919-3, A.2.2, worked with the speed in turns per second by hand.
+  inputs:
+    speed:
+      value: 12000.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      limit_ab:
+        value: 43.8178046
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 82.1583836
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 120.498963
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 20.5395959
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2114-B1
+  title: Lowest speed
+  kind: boundary
+  source: 4800, 9000 and 13200 over the root of 1000.
+  inputs:
+    speed:
+      value: 1000.0
+      unit: rpm
+    vibration:
+      value: 150.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      limit_ab:
+        value: 151.789328
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 284.604989
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 417.420651
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 71.1512474
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.527046277
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2114-B2
+  title: Value on the limit of zone A
+  kind: boundary
+  source: 4800/√3600 = 80 µm belongs to zone A.
+  inputs:
+    speed:
+      value: 3600.0
+      unit: rpm
+    vibration:
+      value: 80.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      limit_ab:
+        value: 80.0
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 150.0
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 220.0
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 37.5
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2114-W1
+  title: Zone C
+  kind: hand_calculation
+  source: Zone limits of ISO 7919-3, A.2.2, worked with the speed in turns per second by hand.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vibration:
+      value: 200.0
+      unit: um
+  expect:
+    warnings:
+    - zone_c
+    results:
+      limit_ab:
+        value: 87.6356092
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 164.316767
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 240.997925
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 41.0791918
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.21716124
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2114-W2
+  title: Zone D after a jump
+  kind: hand_calculation
+  source: Zone limits of ISO 7919-3, A.2.2, worked with the speed in turns per second by hand.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vibration:
+      value: 260.0
+      unit: um
+    baseline:
+      value: 90.0
+      unit: um
+  expect:
+    warnings:
+    - zone_d
+    - large_change
+    results:
+      limit_ab:
+        value: 87.6356092
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 164.316767
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 240.997925
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 41.0791918
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.58230961
+        unit: '1'
+        rel_tol: 1.0e-06
+      alarm:
+        value: 131.079192
+        unit: um
+        rel_tol: 1.0e-06
+      change:
+        value: 170.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2114-W3
+  title: Vibration suddenly smaller
+  kind: hand_calculation
+  source: A fall counts as much as a rise.
+  inputs:
+    speed:
+      value: 6000.0
+      unit: rpm
+    vibration:
+      value: 40.0
+      unit: um
+    baseline:
+      value: 80.0
+      unit: um
+  expect:
+    warnings:
+    - large_change
+    results:
+      limit_ab:
+        value: 61.9677335
+        unit: um
+        rel_tol: 1.0e-06
+      limit_bc:
+        value: 116.1895
+        unit: um
+        rel_tol: 1.0e-06
+      limit_cd:
+        value: 170.411267
+        unit: um
+        rel_tol: 1.0e-06
+      significant_change:
+        value: 29.0473751
+        unit: um
+        rel_tol: 1.0e-06
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.344265186
+        unit: '1'
+        rel_tol: 1.0e-06
+      alarm:
+        value: 109.047375
+        unit: um
+        rel_tol: 1.0e-06
+      change:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2114-R1
+  title: Too slow
+  kind: reject
+  source: The limits start at 1000 r/min.
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+  expect_error: out_of_scope
