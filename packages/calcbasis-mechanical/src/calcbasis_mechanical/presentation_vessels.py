@@ -2041,8 +2041,9 @@ VESSELS = {
             r"\text{ring, type 1:}\quad t_{rc} = \max\left(2t_{rj},\ "
             r"0.707\,j\sqrt{\dfrac{P_2}{\varphi[\sigma]_c^t}}\right)",
             r"\text{ring, types 2 to 5:}\quad t_{rc} = 1.414\sqrt{\dfrac{P_2 "
-            r"R_s\,j}{\varphi[\sigma]_c^t}};\quad j_{max} = \dfrac{2[\sigma]_c^t\,t_s^2}{P_2 R_j} - \dfrac{t_s"
-            r" + t_j}{2}",
+            r"R_s\,j}{\varphi[\sigma]_c^t}};\quad j \le \dfrac{2[\sigma]_c^t\,t_s^2}{P_2 R_j} - \dfrac{t_s"
+            r" + t_j}{2},\quad R_j = R_s + j",
+            r"j_{max}:\quad \left(j + \dfrac{t_s + t_j}{2}\right)(R_s + j) = \dfrac{2[\sigma]_c^t\,t_s^2}{P_2}",
         ],
     },
     "mechanical/V-2503": {

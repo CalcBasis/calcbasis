@@ -112,6 +112,11 @@
       "name_zh": "雪荷载（国标 GB 50009）",
       "description": "Roof snow distribution coefficients and the characteristic roof snow load of the Chinese load code from the basic snow pressure."
     },
+    "seismic-gb": {
+      "name": "Seismic action to GB 50011 and GB 55002",
+      "name_zh": "地震作用（国标 GB 50011、GB 55002）",
+      "description": "Seismic influence coefficients, the design response curve, gravity representative values, the base shear method and the minimum seismic shear of the Chinese seismic codes."
+    },
     "wind-gb": {
       "name": "Wind loads to GB 50009",
       "name_zh": "风荷载（国标 GB 50009）",
@@ -254,11 +259,23 @@
     }
   },
   "counts": {
-    "available": 972,
+    "available": 978,
     "hosted": 99,
     "planned": 0
   },
   "engine_changes": [
+    {
+      "date": "2026-12-22",
+      "summary": "A frequency given as an angular frequency in rad/s is converted to Hz with the factor 2π, and convert_units does the same both ways: 10 rad/s is 1.59 Hz. Affects frequency inputs given in rad/s or deg/s (G-8110, G-8111, G-9403, G-9505, L-4201, P-507, P-628, P-629, V-6306, V-6307, V-8402 and V-8404 to V-8407); frequencies given in Hz, 1/s or rpm were always right.",
+      "reason": "The unit library takes a radian as a pure number, so 10 rad/s was read as 10 Hz without an error.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 461,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/461"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "summary": "A displacement can be given per revolution (cm3/rev, cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet per minute, and cm3, in3 and ft3 are accepted.",
@@ -1604,7 +1621,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -1951,7 +1968,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2372,7 +2389,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2410,7 +2427,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3947,7 +3964,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3991,7 +4008,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -8645,7 +8662,7 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -8686,7 +8703,7 @@
       "group": "bolted-joints",
       "slug": "b-300-vdi-variable-cone-resiliences",
       "guidance": "Use this for the bolt and clamped-part stiffness of a single bolted joint by VDI 2230, with the cone angle that depends on grip and part width and the flexibility of head, nut and engaged thread. It is part of the hosted service. For several clamped materials use mechanical/B-04.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -8758,7 +8775,7 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -8798,7 +8815,7 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -8853,7 +8870,7 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -8931,7 +8948,7 @@
       "group": "bolted-joints",
       "slug": "b-34-bolt-group-compression-zone",
       "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -8986,7 +9003,7 @@
       "group": "bolted-joints",
       "slug": "b-35-bolt-circle-external-loads",
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -9059,7 +9076,7 @@
       "group": "bolted-joints",
       "slug": "b-400-ec3-t-stub-tension",
       "guidance": "Use this for the tension resistance of an end plate, column flange or base plate bolt row by the Eurocode T-stub: it compares flange yielding, bolt failure with prying and bolt failure. It is part of the hosted service. The effective lengths come from EN 1993-1-8 tables 6.4 to 6.6.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -15442,7 +15459,7 @@
       "group": "bolted-joints",
       "slug": "b-800-asme-flange-stresses",
       "guidance": "Use this to check a pressure flange by ASME VIII-1 Appendix 2: hub, radial and tangential stress for operating and seating, the five stress limits and the rigidity index. It is part of the hosted service. Get the bolt loads and G from mechanical/B-33 first.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15481,7 +15498,7 @@
       "group": "bolted-joints",
       "slug": "b-801-pcc1-assembly-bolt-stress",
       "guidance": "Use this to choose the assembly bolt stress and torque of a gasketed flange so that the gasket is seated, not crushed and still tight in operation, in the way of ASME PCC-1 Appendix O. It is part of the hosted service. The gasket data come from the gasket maker.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -15536,7 +15553,7 @@
       "group": "bolted-joints",
       "slug": "b-950-base-plate-anchor-tension",
       "guidance": "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -22242,7 +22259,7 @@
       "group": "steel-sections",
       "slug": "g-1102-en-steel-strength",
       "guidance": "Use this to get f_y and f_u of a hot-rolled European steel grade (EN 10025, S235 to S460) for the thickness of the flange or plate, before a Eurocode 3 resistance check. It also gives ε for the section classification. For hollow sections use mechanical/G-1103. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22283,7 +22300,7 @@
       "group": "steel-sections",
       "slug": "g-1103-en-hollow-section-strength",
       "guidance": "Use this to get f_y and f_u of a hot-finished (EN 10210) or cold-formed (EN 10219) hollow section grade for its wall thickness, before a Eurocode 3 check of an RHS, SHS or CHS member. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50148,7 +50165,7 @@
       "group": "steel-beams",
       "slug": "g-3206-gb-rolled-beam-stability",
       "guidance": "Use this for a simply supported hot-rolled ordinary I-beam (I10 to I63) designed to GB 50017: it reads the overall stability factor from table C.0.2 for the loading and the unbraced length and gives the value to use in M/(φ_b W f). For welded or H sections use mechanical/G-3205. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62978,7 +62995,7 @@
       "group": "steel-combined",
       "slug": "g-4106-en-interaction-method-1",
       "guidance": "Use this for a Eurocode 3 beam-column check by method 1 (Annex A): with χ, λ̄ and the elastic critical forces of the member it gives k_yy, k_yz, k_zy, k_zz and the ratios of (6.61) and (6.62). For method 2 use mechanical/G-4107. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63586,7 +63603,7 @@
       "group": "steel-combined",
       "slug": "g-4109-en-general-method",
       "guidance": "Use this for out-of-plane buckling of a tapered or non-standard member or a plane frame to Eurocode 3 when the member rules of 6.3.1 to 6.3.3 do not apply: with the load amplifiers α_ult,k and α_cr,op from an analysis it gives λ̄_op, χ_op and the check (6.63). It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -75700,7 +75717,7 @@
       "group": "steel-plates",
       "slug": "g-5006-en-class4-effective-section",
       "guidance": "Use this for a Eurocode 3 class 4 I-section, welded or rolled, with equal or unequal flanges: it gives A_eff and the centroid shift e_N for axial compression and I_eff and W_eff for major-axis bending by EN 1993-1-5 4.3 and 4.4, with the ρ of each flange and the web. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -75738,7 +75755,7 @@
       "group": "steel-plates",
       "slug": "g-5007-en-stiffened-plate-buckling",
       "guidance": "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -76013,7 +76030,7 @@
       "group": "steel-plates",
       "slug": "g-5009-en-reduced-stress-method",
       "guidance": "Use this for a Eurocode 3 plate panel or web under longitudinal, transverse and shear stress together by the reduced stress method of EN 1993-1-5 section 10: from the stresses at the critical point and α_cr it gives α_ult,k, λ̄_p, ρ and the check ρ·α_ult,k/γ_M1 ≥ 1. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -99225,7 +99242,7 @@
       "group": "steel-joints",
       "slug": "g-6503-en-joint-initial-stiffness",
       "guidance": "Use this for the rotational stiffness of a Eurocode 3 beam-to-column joint, welded or with a bolted end-plate of up to three tension rows: it gives the coefficients k1 to k5 and k10 of table 6.11, k_eq and z_eq, S_j,ini and S_j for the moment level. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -100987,7 +101004,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7004-en-edge-stiffener-distortional",
       "guidance": "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101025,7 +101042,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7005-en-intermediate-stiffener-distortional",
       "guidance": "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101064,7 +101081,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7006-en-lipped-channel-section",
       "guidance": "Use this for the effective section of a cold-formed lipped C section (purlin, stud) to Eurocode 3 Part 1-3: from h, b, c and t it gives A_eff and e_N for compression and I_eff and W_eff for major-axis bending, with local buckling of each element and distortional buckling of the lips (t_red). It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -106863,7 +106880,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7307-en-sheeting-flange-stiffeners",
       "guidance": "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -108009,7 +108026,7 @@
       "group": "steel-stainless",
       "slug": "g-7401-en-stainless-material",
       "guidance": "Use this for a stainless steel member to Eurocode 3: it gives f_y, f_u, E and G of the EN 10088 grade for the product form and thickness, the nonlinear stress-strain curve of annex C, and the secant modulus to use for deflections at the service stresses. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -115453,7 +115470,7 @@
       "group": "steel-composite",
       "slug": "g-7604-en-composite-column",
       "guidance": "Use this for a Eurocode 4 composite column (encased, partially encased or concrete filled tube) by the simplified method of 6.7.3: from the areas, second moments of area and materials it gives N_pl,Rd, λ̄, χ and the axial check, and with M_pl,Rd the second-order moment and the N-M check (6.45). It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -125245,7 +125262,7 @@
       "group": "steel-fire",
       "slug": "g-8409-en-fire-beam-column",
       "guidance": "Use this for a steel column or beam-column in fire to Eurocode 3 Part 1-2, class 1, 2 or 3 section at a uniform temperature: it checks axial compression with bending by (4.21a) to (4.21d), with flexural and lateral-torsional buckling. For members in pure compression or bending use mechanical/G-8408. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -127755,7 +127772,7 @@
       "group": "steel-fire",
       "slug": "g-8417-gb-high-temperature-steel",
       "guidance": "Use this for steel that works for a long time at a raised temperature, such as flues, furnace supports or members near hot processes: it gives the design strength and elastic modulus at the steel temperature to GB 50017, the free thermal expansion and the 150 °C limit for high-strength bolts. Check the members with these values afterwards. For fire use the GB 51249 calculations. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -145474,6 +145491,1374 @@
       "featured_case": "L-5203-V3"
     },
     {
+      "id": "mechanical/L-8003",
+      "name": "Maximum horizontal seismic influence coefficient αmax (GB 55002)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum value αmax of the horizontal seismic influence coefficient from the design basic seismic acceleration (intensity 6 to 9) and the earthquake level (frequent, fortification or rare), by GB 55002-2021 Table 4.2.2-1, which replaces GB 50011 Table 5.1.4-1. The values are minimums; a site safety evaluation may give higher ones.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_acceleration",
+          "description": "Design basic seismic acceleration of the site: 0.05g (intensity 6), 0.10g or 0.15g (7), 0.20g or 0.30g (8), 0.40g (9).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0.05g",
+            "0.10g",
+            "0.15g",
+            "0.20g",
+            "0.30g",
+            "0.40g"
+          ]
+        },
+        {
+          "name": "earthquake_level",
+          "description": "Earthquake level: frequent (minor, for strength checks), fortification (design earthquake) or rare (major, for deformation checks).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "frequent",
+            "fortification",
+            "rare"
+          ],
+          "default": {
+            "value": "frequent",
+            "reason": "the frequent earthquake is the level of the ordinary member strength check"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "alpha_max",
+          "description": "Maximum horizontal seismic influence coefficient (least value).",
+          "unit": "1",
+          "symbol": "α_max",
+          "symbol_latex": "\\alpha_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "intensity",
+          "description": "Seismic fortification intensity of the acceleration.",
+          "unit": "1",
+          "symbol": "I",
+          "symbol_latex": "I"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α_max = 0.04, 0.08, 0.12, 0.16, 0.24, 0.32 (frequent; 0.05g to 0.40g)",
+          "latex": "\\alpha_{max} = 0.04,\\ 0.08,\\ 0.12,\\ 0.16,\\ 0.24,\\ 0.32 \\quad \\text{(frequent; 0.05g to 0.40g)}"
+        },
+        {
+          "text": "α_max = 0.12, 0.23, 0.34, 0.45, 0.68, 0.90 (fortification)",
+          "latex": "\\alpha_{max} = 0.12,\\ 0.23,\\ 0.34,\\ 0.45,\\ 0.68,\\ 0.90 \\quad \\text{(fortification)}"
+        },
+        {
+          "text": "α_max = 0.28, 0.50, 0.72, 0.90, 1.20, 1.40 (rare)",
+          "latex": "\\alpha_{max} = 0.28,\\ 0.50,\\ 0.72,\\ 0.90,\\ 1.20,\\ 1.40 \\quad \\text{(rare)}"
+        }
+      ],
+      "assumptions": [
+        "Damping ratio 0.05; the damping adjustment is applied on the curve in mechanical/L-8005."
+      ],
+      "limitations": [
+        "The design basic acceleration of a town comes from GB 18306 or the town list of GB 50011 appendix A; it is an input here.",
+        "Where a site safety evaluation gives a larger value it governs; this returns the code minimum."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.2.2, Tables 4.2.2-1 and 4.2.2-2",
+          "note": "αmax not less than 0.04, 0.08, 0.12, 0.16, 0.24, 0.32 (frequent), 0.12, 0.23, 0.34, 0.45, 0.68, 0.90 (fortification) and 0.28, 0.50, 0.72, 0.90, 1.20, 1.40 (rare) for 0.05g to 0.40g; Tg 0.20, 0.25, 0.35, 0.45, 0.65 s (group 1), 0.25, 0.30, 0.40, 0.55, 0.75 s (group 2) and 0.30, 0.35, 0.45, 0.65, 0.90 s (group 3) for site classes I0, I1, II, III and IV, plus 0.05 s for rare earthquakes; damping ratio 0.05 unless a code says otherwise. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8004",
+        "mechanical/L-8005",
+        "mechanical/L-8101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8003.yaml"
+      },
+      "name_zh": "水平地震影响系数最大值 αmax（GB 55002）",
+      "keywords": [
+        "GB 55002",
+        "GB 50011",
+        "seismic influence coefficient",
+        "alpha max",
+        "maximum seismic coefficient",
+        "frequent earthquake",
+        "rare earthquake",
+        "地震影响系数最大值",
+        "αmax",
+        "多遇地震",
+        "设防地震",
+        "罕遇地震",
+        "设防烈度",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8003-gb-seismic-alpha-max",
+      "guidance": "Use this for αmax from the design basic acceleration of the site (intensity 6 to 9) and the earthquake level. Frequent is for member strength checks, rare for deformation checks of weak storeys. The acceleration of a town comes from GB 18306 and is an input. Go on to mechanical/L-8005 for α at the structural period.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8003-V1"
+    },
+    {
+      "id": "mechanical/L-8004",
+      "name": "Characteristic period Tg of the seismic response spectrum (GB 55002)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic period Tg of the design response spectrum from the design seismic group and the site class, by GB 55002-2021 Table 4.2.2-2 (the same values as GB 50011 Table 5.1.4-2), with 0.05 s added for rare earthquakes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_group",
+          "description": "Design seismic group of the site: 1, 2 or 3 (Tg of site class II 0.35, 0.40 or 0.45 s in GB 18306).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "site_class",
+          "description": "Site class from the equivalent shear wave velocity and the overburden thickness: I0, I1, II, III or IV.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I0",
+            "I1",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "earthquake_level",
+          "description": "Earthquake level: frequent and fortification use the table, rare adds 0.05 s.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "frequent",
+            "fortification",
+            "rare"
+          ],
+          "default": {
+            "value": "frequent",
+            "reason": "the frequent earthquake is the level of the ordinary member strength check"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "characteristic_period",
+          "description": "Characteristic period for the earthquake level.",
+          "unit": "s",
+          "symbol": "T_g",
+          "symbol_latex": "T_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_period",
+          "description": "Period of Table 4.2.2-2, before the rare-earthquake increment.",
+          "unit": "s",
+          "symbol": "T_g,0",
+          "symbol_latex": "T_{g,0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_g = 0.20, 0.25, 0.35, 0.45, 0.65 s (group 1; site I0, I1, II, III, IV)",
+          "latex": "T_g = 0.20,\\ 0.25,\\ 0.35,\\ 0.45,\\ 0.65\\ \\text{s} \\quad \\text{(group 1; I}_0\\text{, I}_1\\text{, II, III, IV)}"
+        },
+        {
+          "text": "T_g = 0.25, 0.30, 0.40, 0.55, 0.75 s (group 2); 0.30, 0.35, 0.45, 0.65, 0.90 s (group 3)",
+          "latex": "T_g = 0.25 \\ldots 0.75\\ \\text{s (group 2)}, \\quad 0.30 \\ldots 0.90\\ \\text{s (group 3)}"
+        },
+        {
+          "text": "T_g,rare = T_g + 0.05 s",
+          "latex": "T_{g,rare} = T_g + 0.05\\ \\text{s}"
+        }
+      ],
+      "assumptions": [
+        "The site class and the design group are known."
+      ],
+      "limitations": [
+        "Where the shear wave velocity and overburden thickness lie within ±15 % of a site class boundary the code asks for interpolation of Tg; that is not done here.",
+        "Site classification itself (equivalent shear wave velocity, overburden thickness) is not part of this calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.2.2, Tables 4.2.2-1 and 4.2.2-2",
+          "note": "αmax not less than 0.04, 0.08, 0.12, 0.16, 0.24, 0.32 (frequent), 0.12, 0.23, 0.34, 0.45, 0.68, 0.90 (fortification) and 0.28, 0.50, 0.72, 0.90, 1.20, 1.40 (rare) for 0.05g to 0.40g; Tg 0.20, 0.25, 0.35, 0.45, 0.65 s (group 1), 0.25, 0.30, 0.40, 0.55, 0.75 s (group 2) and 0.30, 0.35, 0.45, 0.65, 0.90 s (group 3) for site classes I0, I1, II, III and IV, plus 0.05 s for rare earthquakes; damping ratio 0.05 unless a code says otherwise. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8003",
+        "mechanical/L-8005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8004.yaml"
+      },
+      "name_zh": "特征周期 Tg（设计地震分组与场地类别，GB 55002）",
+      "keywords": [
+        "GB 55002",
+        "GB 50011",
+        "characteristic period",
+        "Tg",
+        "site class",
+        "design seismic group",
+        "response spectrum",
+        "特征周期",
+        "场地类别",
+        "设计地震分组",
+        "反应谱",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8004-gb-characteristic-period",
+      "guidance": "Use this for the characteristic period Tg from the design seismic group and the site class. For rare earthquakes 0.05 s is added. Site classification is not done here; give the class from the geotechnical report.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8004-V1"
+    },
+    {
+      "id": "mechanical/L-8005",
+      "name": "Seismic influence coefficient α(T) with damping adjustment (GB 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal seismic influence coefficient α for a structural period up to 6 s from the design response curve of GB/T 50011-2010 (2024 edition) 5.1.5: rising line, plateau η2αmax to Tg, curved decay (Tg/T)^γ to 5Tg and the straight tail. The damping adjustment γ, η1, η2 follows the damping ratio. αmax and Tg can be given or taken from GB 55002 Tables 4.2.2-1 and 4.2.2-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "period",
+          "description": "Natural period of the structure (or mode).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "s",
+            "reason": "the code curve ends at 6 s; longer periods need special study"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Damping ratio of the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.02,
+            "soft_max": 0.3,
+            "unit": "1",
+            "reason": "the commentary to 5.1.5 calibrates the adjustment for damping ratios 0.02 to 0.30"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "GB 55002 4.2.2 and GB 50011 5.1.5 take 0.05 unless a code says otherwise",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "alpha_max",
+          "description": "Maximum seismic influence coefficient, if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{\\max}"
+        },
+        {
+          "name": "design_acceleration",
+          "description": "Design basic seismic acceleration, for αmax from the table (when alpha_max is not given).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "0.05g",
+            "0.10g",
+            "0.15g",
+            "0.20g",
+            "0.30g",
+            "0.40g"
+          ]
+        },
+        {
+          "name": "earthquake_level",
+          "description": "Earthquake level for the tables: frequent, fortification or rare (rare adds 0.05 s to Tg).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "frequent",
+            "fortification",
+            "rare"
+          ],
+          "default": {
+            "value": "frequent",
+            "reason": "the frequent earthquake is the level of the ordinary member strength check"
+          }
+        },
+        {
+          "name": "characteristic_period",
+          "description": "Characteristic period, if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_g",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_g"
+        },
+        {
+          "name": "design_group",
+          "description": "Design seismic group, for Tg from the table.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "site_class",
+          "description": "Site class, for Tg from the table.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I0",
+            "I1",
+            "II",
+            "III",
+            "IV"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seismic_coefficient",
+          "description": "Horizontal seismic influence coefficient at the period.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "alpha_max",
+          "description": "Maximum seismic influence coefficient used.",
+          "unit": "1",
+          "symbol": "α_max",
+          "symbol_latex": "\\alpha_{\\max}"
+        },
+        {
+          "name": "characteristic_period",
+          "description": "Characteristic period used.",
+          "unit": "s",
+          "symbol": "T_g",
+          "symbol_latex": "T_g"
+        },
+        {
+          "name": "decay_exponent",
+          "description": "Decay exponent of the curved part.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "slope_factor",
+          "description": "Slope adjustment factor of the straight tail.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "η_{1}"
+        },
+        {
+          "name": "damping_factor",
+          "description": "Damping adjustment factor.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "η_{2}"
+        },
+        {
+          "name": "spectral_ratio",
+          "description": "α over αmax.",
+          "unit": "1",
+          "symbol": "α/α_max",
+          "symbol_latex": "\\mathrm{\\alpha/\\alpha}_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α = [0.45 + 10 (η_2 − 0.45) T] α_max (T < 0.1 s); α = η_2 α_max (0.1 s ≤ T ≤ T_g)",
+          "latex": "\\alpha = [0.45 + 10 (\\eta_2 - 0.45) T]\\, \\alpha_{max}\\ (T < 0.1\\ \\text{s}); \\quad \\alpha = \\eta_2 \\alpha_{max}\\ (0.1\\ \\text{s} \\le T \\le T_g)"
+        },
+        {
+          "text": "α = (T_g/T)^γ η_2 α_max (T_g < T ≤ 5T_g); α = [η_2 0.2^γ − η_1 (T − 5T_g)] α_max (5T_g < T ≤ 6 s)",
+          "latex": "\\alpha = \\left( \\frac{T_g}{T} \\right)^{\\gamma} \\eta_2 \\alpha_{max}\\ (T \\le 5 T_g); \\quad \\alpha = [\\eta_2 0.2^{\\gamma} - \\eta_1 (T - 5 T_g)]\\, \\alpha_{max}\\ (T \\le 6\\ \\text{s})"
+        },
+        {
+          "text": "γ = 0.9 + (0.05 − ζ)/(0.3 + 6ζ)",
+          "latex": "\\gamma = 0.9 + \\frac{0.05 - \\zeta}{0.3 + 6 \\zeta}"
+        },
+        {
+          "text": "η_1 = 0.02 + (0.05 − ζ)/(4 + 32ζ) ≥ 0, η_2 = 1 + (0.05 − ζ)/(0.08 + 1.6ζ) ≥ 0.55",
+          "latex": "\\eta_1 = 0.02 + \\frac{0.05 - \\zeta}{4 + 32 \\zeta} \\ge 0, \\quad \\eta_2 = 1 + \\frac{0.05 - \\zeta}{0.08 + 1.6 \\zeta} \\ge 0.55"
+        }
+      ],
+      "assumptions": [
+        "Horizontal action; the vertical coefficient (0.65 of the horizontal αmax in GB 50011 5.3) is not returned."
+      ],
+      "limitations": [
+        "Periods above 6 s need special study (note to GB 50011 5.1.4) and are refused.",
+        "Masonry and confined-masonry buildings by the base shear method take αmax directly (5.2.1).",
+        "Interpolation of Tg near site class boundaries is not done."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.1.4 note, 5.1.5, expressions (5.1.5-1) to (5.1.5-3), Figure 5.1.5",
+          "note": "Curve: rising line from 0.45αmax at T = 0 to η2αmax at 0.1 s, plateau η2αmax to Tg, (Tg/T)^γ η2αmax to 5Tg, [η2 0.2^γ − η1(T − 5Tg)]αmax to 6 s; γ = 0.9 + (0.05 − ζ)/(0.3 + 6ζ), η1 = 0.02 + (0.05 − ζ)/(4 + 32ζ) not below 0, η2 = 1 + (0.05 − ζ)/(0.08 + 1.6ζ) not below 0.55; periods above 6 s need special study. Read from the formula images of a public full-text copy (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.2.2, Tables 4.2.2-1 and 4.2.2-2",
+          "note": "αmax not less than 0.04, 0.08, 0.12, 0.16, 0.24, 0.32 (frequent), 0.12, 0.23, 0.34, 0.45, 0.68, 0.90 (fortification) and 0.28, 0.50, 0.72, 0.90, 1.20, 1.40 (rare) for 0.05g to 0.40g; Tg 0.20, 0.25, 0.35, 0.45, 0.65 s (group 1), 0.25, 0.30, 0.40, 0.55, 0.75 s (group 2) and 0.30, 0.35, 0.45, 0.65, 0.90 s (group 3) for site classes I0, I1, II, III and IV, plus 0.05 s for rare earthquakes; damping ratio 0.05 unless a code says otherwise. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8003",
+        "mechanical/L-8004",
+        "mechanical/L-8101",
+        "mechanical/L-4204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-8005.yaml"
+      },
+      "name_zh": "地震影响系数曲线 α(T) 与阻尼调整（GB 50011）",
+      "keywords": [
+        "GB 50011",
+        "GB 55002",
+        "seismic influence coefficient",
+        "response spectrum",
+        "design spectrum",
+        "damping adjustment",
+        "alpha T",
+        "地震影响系数",
+        "地震影响系数曲线",
+        "结构自振周期 地震影响系数",
+        "按周期查地震影响系数",
+        "反应谱",
+        "阻尼调整系数",
+        "衰减指数",
+        "阻尼比",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8005-gb-seismic-coefficient-curve",
+      "guidance": "Use this for the seismic influence coefficient α at a period up to 6 s, for any damping ratio. Give αmax and Tg if known, or the design acceleration, group and site class to take them from the tables. The result times the gravity load gives the base shear in mechanical/L-8101; for modal analysis run it for each mode period.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8005-V1"
+    },
+    {
+      "id": "mechanical/L-8006",
+      "name": "Gravity load representative value GE for seismic action (GB 55002)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Representative value of gravity load GE of a storey, mass point or whole structure for seismic calculations: self-weight plus the variable loads times their combination value coefficients of GB 55002-2021 Table 4.1.3 (snow and roof dust 0.5, floor live load 1.0, 0.8 or 0.5, hard-hook crane 0.3; roof live load and soft-hook cranes not included).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_load",
+          "description": "Characteristic self-weight of the structure and its components.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "snow_load",
+          "description": "Characteristic snow load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "S_k"
+        },
+        {
+          "name": "roof_dust_load",
+          "description": "Characteristic roof dust load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_ash",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{ash}}"
+        },
+        {
+          "name": "floor_live_load_actual",
+          "description": "Floor live load taken by the actual condition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_act",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{act}}"
+        },
+        {
+          "name": "floor_live_load_storage",
+          "description": "Floor live load of book stacks and archives taken as equivalent uniform load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_lib",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{lib}}"
+        },
+        {
+          "name": "floor_live_load_other",
+          "description": "Other floor live load taken as equivalent uniform load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_fl",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{fl}}"
+        },
+        {
+          "name": "hard_hook_crane_load",
+          "description": "Suspended weight of hard-hook cranes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_hh",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{hh}}"
+        },
+        {
+          "name": "roof_live_load",
+          "description": "Roof live load (not included; for the record only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "soft_hook_crane_load",
+          "description": "Suspended weight of soft-hook cranes (not included).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_sh",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{sh}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gravity_representative_value",
+          "description": "Gravity load representative value.",
+          "unit": "kN",
+          "symbol": "G_E",
+          "symbol_latex": "G_{E}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "variable_part",
+          "description": "Sum of the combination values of the variable loads.",
+          "unit": "kN",
+          "symbol": "ΣψQ",
+          "symbol_latex": "\\sum \\psi Q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G_E = G_k + Σ ψ_E,i Q_k,i",
+          "latex": "G_E = G_k + \\sum \\psi_{E,i}\\, Q_{k,i}"
+        },
+        {
+          "text": "ψ_E = 0.5 snow, roof dust; 1.0, 0.8, 0.5 floor live load; 0.3 hard-hook crane; 0 roof live load, soft-hook crane",
+          "latex": "\\psi_E = 0.5\\ \\text{snow, dust}; \\ 1.0,\\ 0.8,\\ 0.5\\ \\text{floor}; \\ 0.3\\ \\text{hard-hook crane}; \\ 0\\ \\text{roof live, soft-hook crane}"
+        }
+      ],
+      "assumptions": [
+        "Loads are given as forces of the same storey, mass point or structure."
+      ],
+      "limitations": [
+        "For hard-hook cranes with a heavy suspended weight the code asks for the actual value; 0.3 is the ordinary case.",
+        "Fire-engine floor loads are not part of GE (commentary to 4.1.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.1.3, Table 4.1.3",
+          "note": "GE = self-weight plus combination values of variable loads: snow 0.5, roof dust 0.5, roof live load not included, floor live load by actual condition 1.0, equivalent uniform floor live load 0.8 for book stacks and archives and 0.5 for other civil buildings and municipal works, suspended weight 0.3 for hard-hook cranes and not included for soft-hook cranes. Read from a public full-text copy with commentary (yuanlin8.com building code library); GB 50011 Table 5.1.3 has the same values."
+        }
+      ],
+      "related": [
+        "mechanical/L-8101",
+        "mechanical/L-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8006.yaml"
+      },
+      "name_zh": "重力荷载代表值 GE 与组合值系数（GB 55002）",
+      "keywords": [
+        "GB 55002",
+        "GB 50011",
+        "gravity load representative value",
+        "seismic weight",
+        "seismic mass",
+        "combination value coefficient",
+        "重力荷载代表值",
+        "组合值系数",
+        "计算地震作用时楼面活荷载",
+        "地震作用 活荷载取值",
+        "活荷载组合值系数",
+        "地震质量",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8006-gb-gravity-representative-value",
+      "guidance": "Use this for the gravity load representative value G_E of a storey or of the whole building for seismic calculations. Give the self-weight and each variable load that applies; roof live load and soft-hook crane loads are left out by the code. Use the result per storey in mechanical/L-8101 and summed in mechanical/L-8103.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8006-V1"
+    },
+    {
+      "id": "mechanical/L-8101",
+      "name": "Base shear method for horizontal seismic action (GB 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Total horizontal seismic action F_Ek = α1 G_eq of a regular building and its distribution to the storeys in proportion to G_i H_i, with the additional top force δn F_Ek of multi-storey reinforced concrete and steel buildings, by GB/T 50011-2010 (2024 edition) 5.2.1, and the ×3 factor for a small structure on the roof (5.2.4). α1 can be given or read from the response curve.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "storeys",
+          "description": "Mass points listed from the base upwards.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "gravity",
+              "description": "Gravity load representative value of the mass point (L-8006).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "height",
+              "description": "Height of the mass point above the base.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "structure_type",
+          "description": "rc_steel_multistorey (δn of Table 5.2.1), masonry (α1 = αmax, δn = 0) or other (δn = 0).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rc_steel_multistorey",
+            "masonry",
+            "other"
+          ]
+        },
+        {
+          "name": "alpha_1",
+          "description": "Seismic influence coefficient at the fundamental period, if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "fundamental_period",
+          "description": "Fundamental period of the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "s",
+            "reason": "the code curve ends at 6 s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "characteristic_period",
+          "description": "Characteristic period of the site (L-8004).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_g",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_g"
+        },
+        {
+          "name": "alpha_max",
+          "description": "Maximum seismic influence coefficient (L-8003).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{\\max}"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Damping ratio, for α1 from the curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.02,
+            "soft_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "GB 55002 4.2.2 takes 0.05 unless a code says otherwise",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "storey",
+          "description": "Storey (row, from 1 at the base) whose force and shear are wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "roof_projection",
+          "description": "Whether the top row is a small structure on the roof (penthouse, parapet, chimney).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "no small structure on the roof"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Total horizontal seismic action (base shear).",
+          "unit": "kN",
+          "symbol": "F_Ek",
+          "symbol_latex": "F_{\\mathrm{Ek}}"
+        },
+        {
+          "name": "storey_shear",
+          "description": "Seismic shear of the storey asked for (the base without it).",
+          "unit": "kN",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "storey_force",
+          "description": "Seismic force at the storey asked for (with ΔF_n at the top).",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "roof_projection_force",
+          "description": "Force on the roof projection ×3.",
+          "unit": "kN",
+          "symbol": "3F_n",
+          "symbol_latex": "3 F_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_additional_force",
+          "description": "Additional seismic action at the top.",
+          "unit": "kN",
+          "symbol": "ΔF_n",
+          "symbol_latex": "\\Delta F_n"
+        },
+        {
+          "name": "top_factor",
+          "description": "Top additional seismic action factor.",
+          "unit": "1",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_n"
+        },
+        {
+          "name": "seismic_coefficient",
+          "description": "Seismic influence coefficient used.",
+          "unit": "1",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "equivalent_weight",
+          "description": "Equivalent total gravity load.",
+          "unit": "kN",
+          "symbol": "G_eq",
+          "symbol_latex": "G_{\\mathrm{eq}}"
+        },
+        {
+          "name": "total_weight",
+          "description": "Total gravity representative value.",
+          "unit": "kN",
+          "symbol": "G_E",
+          "symbol_latex": "G_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_Ek = α_1 G_eq, G_eq = G_E (one mass), 0.85 Σ G_i (several)",
+          "latex": "F_{Ek} = \\alpha_1 G_{eq}, \\quad G_{eq} = 0.85 \\sum G_i"
+        },
+        {
+          "text": "F_i = G_i H_i / Σ G_j H_j · F_Ek (1 − δ_n), ΔF_n = δ_n F_Ek",
+          "latex": "F_i = \\frac{G_i H_i}{\\sum G_j H_j} F_{Ek} (1 - \\delta_n), \\quad \\Delta F_n = \\delta_n F_{Ek}"
+        },
+        {
+          "text": "δ_n = 0.08T_1 + 0.07, 0.08T_1 + 0.01, 0.08T_1 − 0.02 (T_g ≤ 0.35, ≤ 0.55, > 0.55 s; T_1 > 1.4T_g), else 0",
+          "latex": "\\delta_n = 0.08 T_1 + 0.07,\\ 0.08 T_1 + 0.01,\\ 0.08 T_1 - 0.02 \\quad (T_1 > 1.4 T_g)"
+        },
+        {
+          "text": "V_i = Σ_{j ≥ i} F_j + ΔF_n; roof projection: 3 F_n",
+          "latex": "V_i = \\sum_{j \\ge i} F_j + \\Delta F_n; \\quad \\text{roof projection: } 3 F_n"
+        }
+      ],
+      "assumptions": [
+        "A building no higher than 40 m, deforming mainly in shear, with mass and stiffness evenly distributed over the height (GB 50011 5.1.2), so that the base shear method applies.",
+        "One horizontal degree of freedom per storey."
+      ],
+      "limitations": [
+        "Single-storey mill buildings have their own distribution in chapter 9; δn = 0 is taken for 'other'.",
+        "The minimum shear check of GB 55002 4.2.3 is mechanical/L-8103.",
+        "Torsional amplification of edge frames (GB 50011 5.2.3) is not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.2.1, expressions (5.2.1-1) to (5.2.1-3), Table 5.2.1; 5.2.4",
+          "note": "F_Ek = α1 G_eq, G_eq the total gravity representative value for a single mass and 85 % of it for several; F_i = G_i H_i / Σ G_j H_j · F_Ek (1 − δn); ΔF_n = δn F_Ek; α1 = αmax for multi-storey masonry and masonry with a bottom frame; δn for multi-storey reinforced concrete and steel buildings 0.08T1 + 0.07, 0.08T1 + 0.01 and 0.08T1 − 0.02 for Tg ≤ 0.35 s, 0.35 to 0.55 s and > 0.55 s when T1 > 1.4Tg, else 0, and 0 for other buildings; effects on penthouses, parapets and chimneys on the roof ×3, not carried down (5.2.4). Read from the formula images of a public full-text copy (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.1.4 note, 5.1.5, expressions (5.1.5-1) to (5.1.5-3), Figure 5.1.5",
+          "note": "Curve: rising line from 0.45αmax at T = 0 to η2αmax at 0.1 s, plateau η2αmax to Tg, (Tg/T)^γ η2αmax to 5Tg, [η2 0.2^γ − η1(T − 5Tg)]αmax to 6 s; γ = 0.9 + (0.05 − ζ)/(0.3 + 6ζ), η1 = 0.02 + (0.05 − ζ)/(4 + 32ζ) not below 0, η2 = 1 + (0.05 − ζ)/(0.08 + 1.6ζ) not below 0.55; periods above 6 s need special study. Read from the formula images of a public full-text copy (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8005",
+        "mechanical/L-8006",
+        "mechanical/L-8103",
+        "mechanical/L-4204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-8101.yaml"
+      },
+      "name_zh": "底部剪力法水平地震作用与楼层剪力（GB 50011）",
+      "keywords": [
+        "GB 50011",
+        "base shear method",
+        "equivalent lateral force",
+        "seismic base shear",
+        "storey seismic force",
+        "top additional seismic action",
+        "底部剪力法",
+        "水平地震作用标准值",
+        "顶部附加地震作用系数",
+        "楼层地震剪力",
+        "各层地震力",
+        "楼层水平地震力",
+        "框架地震作用",
+        "等效总重力荷载",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8101-gb-base-shear-method",
+      "guidance": "Use this for regular buildings up to about 40 m that deform mainly in shear. List the storey gravity loads and heights from the base, choose the structure type and give α1, or T1, Tg and αmax to read it from the curve. Ask for a storey number to get its force and shear; the forces of all storeys are listed in the notes. Check the result against the minimum shear with mechanical/L-8103.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8101-V1"
+    },
+    {
+      "id": "mechanical/L-8103",
+      "name": "Minimum seismic shear coefficient λ (GB 55002)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum seismic shear coefficient λ (shear-to-weight ratio) for the frequent earthquake by GB 55002-2021 4.2.3: the base value λ0 of the intensity, reduced for fundamental periods above 3.5 s unless the structure is torsionally irregular, ×1.15 for a weak storey. With the storey shear and the gravity load above it, the shear is checked and the factor needed to raise it is returned.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_acceleration",
+          "description": "Design basic seismic acceleration: 0.05g (6), 0.10g (7), 0.15g (7), 0.20g (8), 0.30g (8), 0.40g (9).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0.05g",
+            "0.10g",
+            "0.15g",
+            "0.20g",
+            "0.30g",
+            "0.40g"
+          ]
+        },
+        {
+          "name": "fundamental_period",
+          "description": "Fundamental period in the direction considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "torsionally_irregular",
+          "description": "Whether the structure is torsionally irregular (then λ0 applies at any period).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "a regular structure is the ordinary case"
+          }
+        },
+        {
+          "name": "weak_storey",
+          "description": "Whether the storey is the weak storey of a vertically irregular structure (×1.15).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "an ordinary storey"
+          }
+        },
+        {
+          "name": "gravity_above",
+          "description": "Gravity load representative value of the storey and all above (total for the base).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣG_j",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\sum G_j"
+        },
+        {
+          "name": "storey_shear",
+          "description": "Horizontal seismic shear of the storey from the analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ek",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ek}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_shear_coefficient",
+          "description": "Minimum seismic shear coefficient.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "minimum_storey_shear",
+          "description": "Least storey shear λ ΣG_j.",
+          "unit": "kN",
+          "symbol": "V_min",
+          "symbol_latex": "V_{\\min}"
+        },
+        {
+          "name": "shear_coefficient",
+          "description": "Storey shear over the gravity load above.",
+          "unit": "1",
+          "symbol": "V_Ek/ΣG_j",
+          "symbol_latex": "V_{Ek} / \\sum G_j"
+        },
+        {
+          "name": "shear_adjustment_factor",
+          "description": "Factor to raise the storey shear to the minimum (1 if met).",
+          "unit": "1",
+          "symbol": "k_V",
+          "symbol_latex": "k_{V}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "base_coefficient",
+          "description": "Base value λ0 of Table 4.2.3.",
+          "unit": "1",
+          "symbol": "λ_0",
+          "symbol_latex": "λ_{0}"
+        },
+        {
+          "name": "period_factor",
+          "description": "Period factor on λ0.",
+          "unit": "1",
+          "symbol": "k_T",
+          "symbol_latex": "k_T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_Ek,i ≥ λ Σ G_j",
+          "latex": "V_{Ek,i} \\ge \\lambda \\sum G_j"
+        },
+        {
+          "text": "λ_0 = 0.008, 0.016, 0.024, 0.032, 0.048, 0.064 (0.05g to 0.40g)",
+          "latex": "\\lambda_0 = 0.008,\\ 0.016,\\ 0.024,\\ 0.032,\\ 0.048,\\ 0.064"
+        },
+        {
+          "text": "λ = λ_0 (T_1 < 3.5 s or torsionally irregular); (9.5 − T_1)/6 · λ_0 (3.5 to 5 s); 0.75 λ_0 (T_1 > 5 s)",
+          "latex": "\\lambda = \\lambda_0\\ (T_1 < 3.5\\ \\text{s}), \\quad \\frac{9.5 - T_1}{6} \\lambda_0, \\quad 0.75 \\lambda_0\\ (T_1 > 5\\ \\text{s})"
+        },
+        {
+          "text": "λ × 1.15 for the weak storey of a vertically irregular structure",
+          "latex": "\\lambda \\times 1.15 \\ \\text{(weak storey)}"
+        }
+      ],
+      "assumptions": [
+        "Frequent (minor) earthquake, building structure."
+      ],
+      "limitations": [
+        "Municipal works check the base shear only (4.2.3-2) with the same λ.",
+        "When the base shear falls well short, the code asks for the layout to be reviewed rather than for scaling alone; that judgement is the designer's."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.2.3, expressions (4.2.3-1) and (4.2.3-2), Table 4.2.3",
+          "note": "V_Eki ≥ λ ΣG_j; λ0 = 0.008, 0.016, 0.024, 0.032, 0.048, 0.064 for intensity 6, 7, 7 (0.15g), 8, 8 (0.30g), 9; λ = λ0 for torsionally irregular structures or T1 < 3.5 s, 0.75λ0 for T1 > 5 s and (9.5 − T1)/6 λ0 between; ×1.15 for the weak storey of a vertically irregular structure. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8101",
+        "mechanical/L-8006",
+        "mechanical/L-8003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-8103.yaml"
+      },
+      "name_zh": "最小地震剪力系数 λ（剪重比）校核（GB 55002）",
+      "keywords": [
+        "GB 55002",
+        "GB 50011",
+        "minimum seismic shear",
+        "shear weight ratio",
+        "minimum shear coefficient",
+        "base shear check",
+        "剪重比",
+        "最小地震剪力系数",
+        "楼层最小地震剪力",
+        "地震剪力调整",
+        "抗震"
+      ],
+      "group": "seismic-gb",
+      "slug": "l-8103-gb-minimum-seismic-shear",
+      "guidance": "Use this to check the shear-to-weight ratio of each storey under the frequent earthquake. Give the design acceleration and fundamental period; add the storey shear and the gravity load of the storey and everything above to get the ratio and the factor needed to raise all storey shears.",
+      "updated": "2026-12-22T07:35:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 452,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/452"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-8103-V1"
+    },
+    {
       "id": "mechanical/M-1003",
       "name": "Fit of a hole and a shaft: clearance, interference and type of fit",
       "version": "1.0.0",
@@ -159980,7 +161365,7 @@
       "group": "pressure-design",
       "slug": "p-216-pressure-area-branch-reinforcement",
       "guidance": "Use this to check a fabricated right-angle branch the European way: instead of replacing the removed area as mechanical/P-214 does, it balances pressure against metal in the cut section, and tells you how much metal is missing. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -164360,7 +165745,7 @@
       "group": "pressure-design",
       "slug": "p-237-effective-area-corrosion",
       "guidance": "Use this when a corroded area failed the simple B31G check or when you have its depth profile: the effective area method uses the real shape of the metal loss and is less conservative than mechanical/P-236. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -170286,7 +171671,7 @@
       "group": "liquid-flow",
       "slug": "p-323-pipe-network-analysis",
       "guidance": "Use this when pipes form loops or several sources feed one system, as in ring mains, cooling water and fire water networks: it finds the flow in every pipe and the pressure at every node. For pipes simply in series or in parallel, mechanical/P-321 is enough. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -181987,7 +183372,7 @@
       "group": "gas-steam-flow",
       "slug": "p-426-beggs-brill-two-phase",
       "guidance": "Use this for gas-liquid flow in a flowline, riser or well at any inclination when the static head matters: it gives the liquid holdup, the horizontal flow pattern and the pressure drop by the Beggs-Brill correlation. For friction alone in a horizontal line, mechanical/P-424 is simpler. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -184541,7 +185926,7 @@
       "group": "surge",
       "slug": "p-508-water-hammer-characteristics",
       "guidance": "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -184599,7 +185984,7 @@
       "group": "surge",
       "slug": "p-509-surge-tank-air-vessel",
       "guidance": "Use this to size an open surge tank on a tunnel or penstock, or an air vessel at a pump station: it gives the level or head swings and the gas volume after the flow stops. It treats the liquid as a rigid column; for fast events use mechanical/P-508. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -188564,7 +189949,7 @@
       "group": "pipe-stress",
       "slug": "p-625-beam-element-stress-analysis",
       "guidance": "Use this when the hand methods (guided cantilever, expansion loop formulas) no longer fit the layout: it solves a small three-dimensional system with anchors and supports for thermal expansion and weight. It is a screening tool, not a full code stress analysis. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191773,7 +193158,7 @@
       "group": "pipe-supports",
       "slug": "p-710-saddle-support-stress",
       "guidance": "Use this for large thin pipe resting on saddles or piers, where the wall at the saddle horns, not the span, usually decides the spacing. For small process pipe on shoes use the span calculations instead. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -193907,7 +195292,7 @@
       "group": "pipe-supports",
       "slug": "p-720-upheaval-buckling",
       "guidance": "Use this at preliminary design of a hot buried or trenched pipeline to see how much cover an overbend of given height needs, before detailed analysis of the surveyed profile. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -193948,7 +195333,7 @@
       "group": "pipe-supports",
       "slug": "p-721-hdd-pullback-force",
       "guidance": "Use this to estimate the rig pull for a directionally drilled crossing and to compare path and ballast options: it adds friction, fluid drag and submerged weight segment by segment with the capstan effect in curves. It is a flexible-pipe estimate, not the PRCI or ASTM F1962 procedure. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -199430,7 +200815,7 @@
       "group": "pressure-relief",
       "slug": "p-904-relief-valve-two-phase",
       "guidance": "Use this to size a relief valve when liquid and vapour flow together or the liquid flashes in the valve, for example a runaway reaction, a flashing liquid or a subcooled liquid near saturation. For gas alone use mechanical/P-901, for a liquid that does not flash P-903. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -209050,7 +210435,7 @@
       "group": "vessel-basics",
       "slug": "v-1110-gb-plate-allowable-stress",
       "guidance": "Use this to get the allowable stress of a plate, pipe, forging or stud at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate, pipe and forgings say whether the part may deform slightly. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -209503,10 +210888,10 @@
     {
       "id": "mechanical/V-1118",
       "name": "Thickness tolerances of hot-rolled steel plate (EN 10029)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Lower and upper thickness limits of a hot-rolled steel plate by EN 10029 tolerance class A, B, C or D, the smallest and largest thickness that may be delivered, and the largest thickness difference within one plate.",
+      "summary": "Lower and upper thickness limits of a hot-rolled steel plate by EN 10029 tolerance class A, B, C or D (2010 edition), and the smallest and largest thickness that may be delivered.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -209519,7 +210904,7 @@
           "range": {
             "hard_min": 3.0,
             "hard_min_exclusive": false,
-            "hard_max": 250.0,
+            "hard_max": 400.0,
             "unit": "mm"
           },
           "symbol_latex": "t_n"
@@ -209535,21 +210920,6 @@
             "C",
             "D"
           ]
-        },
-        {
-          "name": "plate_width",
-          "description": "Plate width, for the thickness difference within the plate (optional).",
-          "kind": "quantity",
-          "required": false,
-          "symbol": "w",
-          "unit": "mm",
-          "range": {
-            "hard_min": 600.0,
-            "hard_min_exclusive": false,
-            "hard_max": 5500.0,
-            "unit": "mm"
-          },
-          "symbol_latex": "w"
         }
       ],
       "outputs": [
@@ -209580,13 +210950,6 @@
           "unit": "mm",
           "symbol": "c_+",
           "symbol_latex": "c_{+}"
-        },
-        {
-          "name": "thickness_difference",
-          "description": "Largest thickness difference within one plate.",
-          "unit": "mm",
-          "symbol": "Δt",
-          "symbol_latex": "\\Delta t"
         }
       ],
       "intermediates": [],
@@ -209597,18 +210960,18 @@
         }
       ],
       "assumptions": [
-        "The class is the one agreed in the order; the standard itself has no default class."
+        "The class is the one agreed in the order; if none is named, the 2010 edition applies class A, but no default is assumed here."
       ],
       "limitations": [
-        "Hot-rolled plate of 3 mm to 250 mm only; strip, sheet and clad plate follow other standards.",
-        "EN 10029 only; GB/T 709 and ASME SA-20 are not included."
+        "Hot-rolled plate of 3 mm to 400 mm only; strip, sheet and clad plate follow other standards.",
+        "EN 10029:2010 only (the 1991 edition had other values); GB/T 709 and ASME SA-20 are not included."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "EN 10029, Hot-rolled steel plates 3 mm thick or above: tolerances on dimensions and shape",
+          "title": "EN 10029:2010, Hot-rolled steel plates 3 mm thick or above: tolerances on dimensions and shape, clause 6.1 and table 1",
           "license_status": "method_cited",
-          "note": "Lower and upper limits on the nominal thickness for classes A, B, C and D in eight thickness ranges from 3 mm to 250 mm, and the largest thickness difference within one plate by plate width, restated in this project's own table. The standard was not read: the values were taken from a supplier's public reproduction of its tables (Zhejiang Guanyu, tubingchina.com), which does not say which edition it follows. Each range is taken to include its lower bound. GB/T 709 and ASME SA-20 tolerances were not read and are not included."
+          "note": "Lower and upper limits on the nominal thickness for classes A, B, C and D in nine thickness ranges from 3 mm to 400 mm, restated in this project's own table; if the order names no class, class A applies (6.1). Read on 2026-12-22 in the public preview of SIST EN 10029:2011 (the Slovenian adoption of EN 10029:2010, standards.iteh.ai), whose table 1 also agrees with the values quoted in issue 460. Each range includes its lower bound; the last range includes 400 mm. Version 1.0.0 used the withdrawn 1991 edition (taken from a supplier's reproduction that named no edition), with a table of the thickness difference within one plate that the 2010 edition no longer contains. GB/T 709 and ASME SA-20 tolerances were not read and are not included."
         }
       ],
       "related": [
@@ -209617,14 +210980,14 @@
         "mechanical/V-1004"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 8,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 1,
-          "published": 2,
+          "published": 3,
           "reject": 2
         },
         "file": "validation/mechanical/V-1118.yaml"
@@ -209645,8 +211008,24 @@
       "group": "vessel-basics",
       "slug": "v-1118-plate-thickness-tolerance",
       "guidance": "Use this to get the minus and plus thickness tolerance of an EN 10029 plate for the class ordered, so that the minus tolerance can be taken into the thickness chain of a shell or head.",
-      "updated": "2026-12-17T19:01:25+00:00",
+      "updated": "2026-12-22T07:35:28+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-22",
+          "kind": "correction",
+          "summary": "Thickness tolerances follow table 1 of EN 10029:2010 (nine ranges, 3 mm to 400 mm). The input plate_width and the output thickness_difference are removed, because the 2010 edition has no table of the thickness difference within a plate.",
+          "reason": "Version 1.0.0 reproduced the withdrawn 1991 edition from a supplier's table that named no edition. Reported in issue 460.",
+          "effect_on_results": "Most plus tolerances are smaller and the class A and D minus tolerances differ: for example 20 mm class B +1.3 mm instead of +1.6 mm, class D ±0.8 mm instead of ±0.95 mm, 10 mm class C +1.4 mm instead of +1.7 mm. Plates from 250 mm to 400 mm are now accepted.",
+          "erratum": "E-0016",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 462,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/462"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -209912,7 +211291,7 @@
       "group": "vessel-basics",
       "slug": "v-1208-fracture-gb-minimum-allowable-temperature",
       "guidance": "Use this to check a carbon or low-alloy steel vessel component against low-temperature brittle fracture to GB/T 150.3 annex F: it gives the minimum allowable temperature for the steel grade, heat treatment condition and governing thickness, and lowers it for a load case with a low stress ratio. Run it for each component; the vessel takes the highest result. For the low-stress rule of annex E use the low-temperature low-stress calculation. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211264,7 +212643,7 @@
     {
       "id": "mechanical/V-1309",
       "name": "MAWP of a vessel component (ASME VIII-1)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Maximum allowable working pressure of one component by ASME VIII-1 UG-98: the pressure a cylinder, sphere, ellipsoidal or torispherical head or conical shell allows in the corroded condition at design temperature, less the static head down to the component.",
@@ -211496,14 +212875,14 @@
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 4,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/V-1309.yaml"
       },
@@ -211525,8 +212904,23 @@
       "group": "vessel-basics",
       "slug": "v-1309-component-mawp",
       "guidance": "Use this to rate an existing or chosen component: what pressure at the top of the vessel does its thickness allow, corroded and at design temperature. Run it for each shell course and head; the lowest value, together with flanges and nozzles, is the MAWP of the vessel.",
-      "updated": "2026-12-17T02:20:08+00:00",
+      "updated": "2026-12-22T07:35:28+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-22",
+          "kind": "change",
+          "summary": "For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value).",
+          "reason": "Found while checking issue 457: such heads cannot be built but were calculated.",
+          "effect_on_results": "No change for any possible geometry; impossible inputs are refused.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 462,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/462"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -217319,7 +218713,7 @@
     {
       "id": "mechanical/V-2108",
       "name": "Ellipsoidal and torispherical heads, internal pressure (GB/T 150.3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Thickness of an ellipsoidal or torispherical head under internal pressure by GB/T 150.3-2024: strength with the shape factor K or M, the judgement whether the knuckle may buckle, the thickness against buckling and the maximum allowable working pressure.",
@@ -217577,14 +218971,14 @@
         "mechanical/V-3105"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 11,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 5,
-          "reject": 2
+          "reject": 4
         },
         "file": "validation/mechanical/V-2108.yaml"
       },
@@ -217605,8 +218999,23 @@
       "group": "vessel-shells",
       "slug": "v-2108-gb-formed-heads",
       "guidance": "Use this to size an ellipsoidal or torispherical head of a GB/T 150 vessel for internal pressure, including the 2024 edition's check whether a thin head may buckle in the knuckle.",
-      "updated": "2026-12-17T19:43:58+00:00",
+      "updated": "2026-12-22T07:35:28+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-22",
+          "kind": "change",
+          "summary": "For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value).",
+          "reason": "Found while checking issue 457: such heads cannot be built but were calculated.",
+          "effect_on_results": "No change for any possible geometry; impossible inputs are refused.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 462,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/462"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -217626,7 +219035,7 @@
     {
       "id": "mechanical/V-2109",
       "name": "Spherical cap head and its reinforced edge (GB/T 150.3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Thickness of a spherical cap head used as an end head or as an intermediate head between two chambers, by GB/T 150.3-2024 clause 7.5: the cap as a sphere, the reinforced edge δ_r = Q·δ with Q from the figures of the standard, and the minimum reinforced length.",
@@ -217816,14 +219225,14 @@
         "mechanical/V-2103"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/V-2109.yaml"
       },
@@ -217843,8 +219252,23 @@
       "group": "vessel-shells",
       "slug": "v-2109-gb-spherical-cap-head",
       "guidance": "Use this for a spherical cap head welded straight to the cylinder, as an end head or between two chambers, to get the cap thickness and the thickness and length of the reinforced edge once Q is read from the standard.",
-      "updated": "2026-12-17T19:43:58+00:00",
+      "updated": "2026-12-22T07:35:28+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-22",
+          "kind": "change",
+          "summary": "A crown radius below half the inside diameter is refused (invalid_value): such a spherical cap cannot exist.",
+          "reason": "It was accepted with only a chart-range warning. Reported in issue 457.",
+          "effect_on_results": "No change for any possible geometry; impossible inputs are refused.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 462,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/462"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -217893,7 +219317,7 @@
       "group": "vessel-shells",
       "slug": "v-2112-gb-flanged-cap-head",
       "guidance": "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -217934,7 +219358,7 @@
       "group": "vessel-shells",
       "slug": "v-2113-gb-head-thinning",
       "guidance": "Use this when ordering or checking a formed head to GB/T 25198: it gives the typical loss of thickness in forming and the plate thickness that still leaves the minimum thickness the design needs. Confirm the figure with the head manufacturer. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -219920,7 +221344,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2305-gb-cover-large-opening",
       "guidance": "Use this for a welded flat cover with one central opening larger than half its diameter, with or without a nozzle, to GB/T 150.3: it gives the stresses where the cover meets the shell and at the opening and compares them with their limits. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220857,7 +222281,7 @@
       "group": "vessel-shells",
       "slug": "v-2313-gb-stiffened-flat-cover",
       "guidance": "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220900,7 +222324,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-gb-noncircular-vessel",
       "guidance": "Use this to check an unreinforced rectangular, rounded-rectangular, obround or elliptical vessel or header box under internal pressure to GB/T 150.3 annex A: it gives the membrane and total stresses at the annex's points and compares them with the limits. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220944,7 +222368,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-stayed-gb-stayed-vessel",
       "guidance": "Use this for a rectangular vessel or header box divided by one or two stay plates, or an obround vessel with one stay plate, to GB/T 150.3 annex A: it gives the stresses of the side plates at the annex's points and the tension in the stay plate. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220990,7 +222414,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-stiffened-gb-rectangular-vessel",
       "guidance": "Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -221744,7 +223168,7 @@
     {
       "id": "mechanical/V-2502",
       "name": "Jacket closure thickness (GB/T 150.3 annex G)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Required thickness of the closure that joins a full jacket to the inner vessel, to GB/T 150.3-2024 annex G table G.2: a radiused (flanged) closure, a knuckle closure and a flat ring closure, with the largest jacket space the inner shell allows for a ring closure and the corner radius and weld throat of the radiused kinds.",
@@ -221919,7 +223343,7 @@
         },
         {
           "name": "allowable_jacket_space",
-          "description": "Largest jacket space the inner shell allows with a ring closure (types 2 to 5).",
+          "description": "Largest jacket space the inner shell allows with a ring closure (types 2 to 5): the width at which the standard's limit, evaluated with R_j = R_s + j, equals j. Independent of the jacket_space entered.",
           "unit": "mm",
           "symbol": "j_max",
           "symbol_latex": "j_{max}"
@@ -221939,7 +223363,15 @@
           "symbol_latex": "Y_{min}"
         }
       ],
-      "intermediates": [],
+      "intermediates": [
+        {
+          "name": "space_limit_at_design",
+          "description": "Right-hand side of the standard's limit evaluated at the jacket space entered; the jacket space passes when it is not above this value (same verdict as j ≤ j_max).",
+          "unit": "mm",
+          "symbol": "j_lim",
+          "symbol_latex": "j_{\\mathrm{lim}}"
+        }
+      ],
       "formulas": [
         {
           "text": "radiused:   t_rc = t_rj (at most 16 mm);   r ≥ 3·t_c;   Y ≥ 0.7·t_c (type 1) or 0.83·t_c (types 2, 4)",
@@ -221954,8 +223386,12 @@
           "latex": "\\text{ring, type 1:}\\quad t_{rc} = \\max\\left(2t_{rj},\\ 0.707\\,j\\sqrt{\\dfrac{P_2}{\\varphi[\\sigma]_c^t}}\\right)"
         },
         {
-          "text": "ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j_max = 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j",
-          "latex": "\\text{ring, types 2 to 5:}\\quad t_{rc} = 1.414\\sqrt{\\dfrac{P_2 R_s\\,j}{\\varphi[\\sigma]_c^t}};\\quad j_{max} = \\dfrac{2[\\sigma]_c^t\\,t_s^2}{P_2 R_j} - \\dfrac{t_s + t_j}{2}"
+          "text": "ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j ≤ 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j",
+          "latex": "\\text{ring, types 2 to 5:}\\quad t_{rc} = 1.414\\sqrt{\\dfrac{P_2 R_s\\,j}{\\varphi[\\sigma]_c^t}};\\quad j \\le \\dfrac{2[\\sigma]_c^t\\,t_s^2}{P_2 R_j} - \\dfrac{t_s + t_j}{2},\\quad R_j = R_s + j"
+        },
+        {
+          "text": "j_max solves (j + (t_s + t_j)/2)·(R_s + j) = 2·[σ]_c^t·t_s²/P_2",
+          "latex": "j_{max}:\\quad \\left(j + \\dfrac{t_s + t_j}{2}\\right)(R_s + j) = \\dfrac{2[\\sigma]_c^t\\,t_s^2}{P_2}"
         }
       ],
       "assumptions": [
@@ -221974,7 +223410,7 @@
           "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex G (jacketed vessels), clause G.4.3.3 and table G.2",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "Read from the standard: table G.2, sketches 1, 2, 4, 5 and 6, with their thickness formulas, the limit on the jacket space and the weld throat of sketch 1. In the formula for the jacket space the standard prints a stress symbol it does not define; it is taken here as the allowable stress of the closure material, which is our reading. The verification cases are separate arithmetic on these formulas; no published worked example was found to compare with. ASME VIII-1 appendix 9, which has comparable closure rules, was not read and is not covered. The standard's text is not reproduced here."
+          "note": "Read from the standard: table G.2, sketches 1, 2, 4, 5 and 6, with their thickness formulas, the limit on the jacket space and the weld throat of sketch 1. In the formula for the jacket space the standard prints a stress symbol it does not define; it is taken here as the allowable stress of the closure material, which is our reading. The standard gives the formula as the allowed width of the jacket space with R_j, the jacket inside radius, which itself contains the space; from version 1.1.0 the largest space is found by solving the formula with R_j = R_s + j (rechecked on 2026-12-22 against sketch 5 of table G.2, 2024 edition). The verification cases are separate arithmetic on these formulas; no published worked example was found to compare with. ASME VIII-1 appendix 9, which has comparable closure rules, was not read and is not covered. The standard's text is not reproduced here."
         }
       ],
       "related": [
@@ -221983,13 +223419,13 @@
         "mechanical/V-2508"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 11,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 7,
+          "hand_calculation": 8,
           "reject": 2
         },
         "file": "validation/mechanical/V-2502.yaml"
@@ -222010,8 +223446,24 @@
       "group": "vessel-shells",
       "slug": "v-2502-gb-jacket-closure",
       "guidance": "Use this to size the closure that seals a full jacket to the inner vessel under GB/T 150.3 annex G: it gives the required closure thickness for a radiused, knuckle or flat ring closure and, for a ring closure, the largest jacket space the inner shell allows.",
-      "updated": "2026-12-18T13:25:11+00:00",
+      "updated": "2026-12-22T07:35:28+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-22",
+          "kind": "correction",
+          "summary": "allowable_jacket_space for ring closures (types 2 to 5) is now the largest jacket space: the formula of table G.2 is solved with R_j = R_s + j, so the value no longer depends on the jacket_space entered. The formula's value at the space entered is reported as the new intermediate space_limit_at_design.",
+          "reason": "The output was the right-hand side of the standard's limit evaluated at the space entered, labelled as the largest space. Reported in issue 456.",
+          "effect_on_results": "allowable_jacket_space is lower when the space entered is below the largest space (about 8 % in the case of issue 456: 103.98 mm instead of 113.17 mm) and higher when it is above. The pass or fail verdict and the warning are unchanged.",
+          "erratum": "E-0015",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 462,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/462"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -222623,7 +224075,7 @@
       "group": "vessel-shells",
       "slug": "v-2506-gb-half-pipe-jacket",
       "guidance": "Use this for a vessel with a half-pipe (limpet coil) jacket designed to GB/T 150.3 annex G: it gives the largest jacket pressure the inner shell allows under the half pipe and the required thickness of the half pipe itself. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223230,7 +224682,7 @@
       "group": "vessel-shells",
       "slug": "v-2606-gb-ribbon-wound-cylinder",
       "guidance": "Use this for a flat steel ribbon wound high-pressure cylinder designed to GB/T 150.3 annex B: it gives the wall thickness, the inner shell's share, the number of ribbon layers, the winding angle and lead, and the gap between ribbons in each layer. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223272,7 +224724,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-gb-double-cone-seal",
       "guidance": "Use this for a high-pressure closure with a double-cone sealing ring designed to GB/T 150.3 annex C: it checks the ring's proportions and gives the main bolt loads for seating and operation, and can check the flat cover's section at the ring. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223316,7 +224768,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-casale-seal-closure-parts",
       "guidance": "Use this for a high-pressure closure with a Casale seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the press ring, the cover and its interrupted thread, the vessel end and the threaded sleeve, each when its dimensions are given. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223358,7 +224810,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-wood-seal-closure-parts",
       "guidance": "Use this for a high-pressure closure with a Wood seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the restraining ring, the four-segment ring, the cover and the vessel end, each when its dimensions are given. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223832,7 +225284,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3009-gb-external-pressure-cylinder",
       "guidance": "Use this to check a cylinder under vacuum or external pressure to GB/T 150.3 when you do not want to read the A and B charts by hand: give the size, the design length, the material and the temperature. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -225657,7 +227109,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3206-gb-stiffening-ring",
       "guidance": "Use this to size a stiffening ring for external pressure to GB/T 150.3: it gives the moment of inertia the ring and shell section must have, with A read from the material's B chart for you. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -228272,7 +229724,7 @@
       "group": "vessel-openings",
       "slug": "v-4013-gb-multiple-openings",
       "guidance": "Use this when two or more nozzles sit close together in a vessel shell or a flat cover designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -228324,7 +229776,7 @@
       "group": "vessel-openings",
       "slug": "v-4014-gb-nozzle-analysis-method",
       "guidance": "Use this for a large radial nozzle in a cylinder that the equal-area method of GB/T 150.3 does not cover: it gives the parameters to read the stress factor charts with, checks the range of the analysis method and compares the two equivalent stresses with their limits. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -228611,7 +230063,7 @@
       "group": "vessel-flanges",
       "slug": "v-5001-gb-flange-stress",
       "guidance": "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments under internal or external pressure, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -228663,7 +230115,7 @@
       "group": "vessel-flanges",
       "slug": "v-5002-gb-reverse-fullface-flange",
       "guidance": "Use this for two special vessel flanges to GB/T 150.3: a reverse flange, whose ring points inward from the shell, checked for stresses and rigidity, or a full-face flange with a soft gasket, for which it gives the bolt area and the flange thickness needed. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -230185,7 +231637,7 @@
       "group": "vessel-supports",
       "slug": "v-6105-anchor-bolts-neutral-axis",
       "guidance": "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -232046,7 +233498,7 @@
       "group": "vessel-supports",
       "slug": "v-6307-en-vortex-shedding-amplitude",
       "guidance": "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -233231,7 +234683,7 @@
       "group": "vessel-supports",
       "slug": "v-6405-housner-liquid-sloshing",
       "guidance": "Use this for the earthquake response of the liquid in an upright tank or vessel standing on the ground: it splits the liquid into the part that moves with the tank and the part that sloshes, and gives the sloshing period, the two horizontal forces, the overturning moments on the wall and on the foundation, and the wave height for the freeboard, by Housner's model. Run it once for the period, read the spectral velocity from your design spectrum, then run it again. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -234005,7 +235457,7 @@
       "group": "vessel-supports",
       "slug": "v-6602-upending-lug-loads",
       "guidance": "Use this when a column or vertical vessel is turned from horizontal to vertical with a main crane on the top lugs or trunnions and a tail crane on a tail lug: it gives the load on each at any angle, split along and across the vessel axis, and the largest values over the whole lift. The lugs, their welds and the shell still have to be checked for these loads. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -236399,7 +237851,7 @@
       "group": "vessel-stress",
       "slug": "v-7108-shell-junction-edge-loads",
       "guidance": "Use this where a pressurised cylinder changes wall thickness or meets a hemispherical, part-spherical or flat head and you need the local bending: it gives the edge shear and moment that restore continuity and the axial and hoop stresses on both surfaces at the edge of the cylinder. For a thickness change, run it once from each side to get both cylinders. Cones and ellipsoidal heads are not covered. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -237682,7 +239134,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8105-gb-u-tube-tubesheet",
       "guidance": "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -237740,7 +239192,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8105-floating-gb-floating-head-tubesheet",
       "guidance": "Use this to check the stationary tubesheet of a floating-head or stuffing-box heat exchanger to GB/T 151: it gives the radial bending stress at the thickness you enter, the thickness that just meets the limit, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -237793,7 +239245,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8106-gb-fixed-tubesheet",
       "guidance": "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -238276,7 +239728,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8113-gb-tubesheet-holes",
       "guidance": "Use this for the tubesheet drawing of an exchanger to GB/T 151: it gives the tube hole diameter with its deviations for the tube material and bundle grade, and the ligament width to hold after drilling. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -238317,7 +239769,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8302-gb-baffle-thickness",
       "guidance": "Use this when fixing the baffle and support plate thickness of a shell-and-tube exchanger built to GB/T 151: it returns the minimum the standard asks for the diameter and the tube span. It is a rule minimum, not a strength check. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -238360,7 +239812,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8303-gb-unsupported-span",
       "guidance": "Use this when laying out baffles for an exchanger to GB/T 151: it gives the longest tube span the standard allows without support and the smallest usual baffle spacing. Check flow-induced vibration separately. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -238403,7 +239855,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8304-gb-baffle-clearances",
       "guidance": "Use this for the baffle drawing of a steel tube bundle to GB/T 151, or to get the shell-to-baffle and tube-to-baffle clearances that a shell-side leakage calculation needs. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -238444,7 +239896,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8305-gb-tie-rods",
       "guidance": "Use this to pick the diameter and number of tie rods of a tube bundle to GB/T 151, or to change to another rod size while keeping the total cross-section. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -239388,7 +240840,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8309-gb-floating-head-cover",
       "guidance": "Use this to check the floating head cover of a floating-head heat exchanger to GB/T 151: it gives the head thickness under tube-side pressure, the bolt area, and the flange thickness needed at bolt-up, under tube-side pressure and under shell-side pressure, including the radial thrust of the spherical cap on the flange. Its bolt loads feed the hook ring calculation. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -239431,7 +240883,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8310-gb-hook-ring",
       "guidance": "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243198,7 +244650,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8408-gb-tube-vibration-check",
       "guidance": "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262080,7 +263532,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262128,7 +263580,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267170,7 +268622,7 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267207,7 +268659,7 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -267263,7 +268715,7 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267302,7 +268754,7 @@
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267347,7 +268799,7 @@
       "group": "welds",
       "slug": "w-34-effective-notch-stress-fatigue",
       "guidance": "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267393,7 +268845,7 @@
       "group": "welds",
       "slug": "w-35-post-weld-improvement-fatigue",
       "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267431,7 +268883,7 @@
       "group": "welds",
       "slug": "w-36-aisc-fatigue-stress-range",
       "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -267487,7 +268939,7 @@
       "group": "welds",
       "slug": "w-37-combined-normal-shear-fatigue",
       "guidance": "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267532,7 +268984,7 @@
       "group": "welds",
       "slug": "w-38-fatigue-crack-growth-life",
       "guidance": "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267570,7 +269022,7 @@
       "group": "welds",
       "slug": "w-39-weld-toe-crack-growth",
       "guidance": "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267852,7 +269304,7 @@
       "group": "welds",
       "slug": "w-600-bs7608-fatigue-check",
       "guidance": "Use this for the fatigue life of a welded steel joint designed to BS 7608, with the joint class constants and a stress spectrum. It is part of the hosted service. The class constants are given with the class, not looked up.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267893,7 +269345,7 @@
       "group": "welds",
       "slug": "w-601-dnv-fatigue-check",
       "guidance": "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -267949,7 +269401,7 @@
       "group": "welds",
       "slug": "w-602-gb50017-fatigue-check",
       "guidance": "Use this for the fatigue check of steel members and connections to GB 50017-2017 chapter 16, for constant or variable amplitude. It is part of the hosted service. The category constants C and β are inputs.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267987,7 +269439,7 @@
       "group": "welds",
       "slug": "w-603-fillet-weld-root-fatigue",
       "guidance": "Use this when the load of a cruciform or T joint passes through fillet welds, to see whether the weld root or the toe fails first in fatigue and how large the throat must be. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -268744,7 +270196,7 @@
       "group": "welds",
       "slug": "w-660-failure-assessment-diagram",
       "guidance": "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -269219,7 +270671,7 @@
       "group": "welds",
       "slug": "w-900-nozzle-weld-strength-paths",
       "guidance": "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service.",
-      "updated": "2026-12-22T07:06:18+00:00",
+      "updated": "2026-12-22T07:15:55+00:00",
       "changes": [
         {
           "version": "1.1.0",

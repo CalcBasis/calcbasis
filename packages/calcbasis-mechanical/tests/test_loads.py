@@ -242,3 +242,35 @@ def test_slope_coefficient_hits_the_tabulated_points():
 def test_period_feeds_the_along_wind_factor():
     f1 = _run("L-4204", structure_type="concrete_chimney", height="100 m", diameter="7 m")["natural_frequency"]
     assert f1 == pytest.approx(1 / (0.41 + 0.10e-2 * 100**2 / 7))
+
+
+# --- batch 4: GB seismic action ------------------------------------------------------------------------
+
+
+def test_seismic_curve_is_continuous_at_the_breaks():
+    for zeta in (0.02, 0.05, 0.1, 0.2):
+        common = {"alpha_max": 0.16, "characteristic_period": "0.4 s", "damping_ratio": zeta}
+        for t in (0.1, 0.4, 2.0):
+            lo = _run("L-8005", period=f"{t - 1e-9} s", **common)["seismic_coefficient"]
+            hi = _run("L-8005", period=f"{t + 1e-9} s", **common)["seismic_coefficient"]
+            assert lo == pytest.approx(hi, rel=1e-6)
+
+
+def test_more_damping_gives_less_on_the_plateau():
+    values = [_run("L-8005", period="0.3 s", alpha_max=0.08, characteristic_period="0.4 s", damping_ratio=z)
+              ["seismic_coefficient"] for z in (0.02, 0.05, 0.1, 0.2)]  # fmt: skip
+    assert values == sorted(values, reverse=True)
+
+
+def test_base_shear_forces_add_up():
+    rows = [{"gravity": "3000 kN", "height": f"{3 * i} m"} for i in range(1, 6)]
+    out = _run("L-8101", storeys=rows, structure_type="rc_steel_multistorey", fundamental_period="0.8 s",
+               characteristic_period="0.45 s", alpha_max=0.08)  # fmt: skip
+    assert out["storey_shear"] == pytest.approx(out["base_shear"])
+    assert out["top_factor"] == pytest.approx(0.08 * 0.8 + 0.01)
+
+
+def test_minimum_shear_factor_is_continuous():
+    lam = [_run("L-8103", design_acceleration="0.20g", fundamental_period=f"{t} s")["minimum_shear_coefficient"]
+           for t in (3.5, 4.25, 5.0, 5.5)]  # fmt: skip
+    assert lam == pytest.approx([0.032, 0.032 * 5.25 / 6, 0.024, 0.024])

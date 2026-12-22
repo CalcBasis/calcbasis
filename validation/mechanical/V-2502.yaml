@@ -98,7 +98,7 @@ cases:
     title: Ring closure on a type 2 jacket with too wide a jacket space
     kind: hand_calculation
     source: >-
-      t_rc = 1.414 x sqrt(0.6 x 808 x 50/(0.85 x 137)) = 20.4007 mm. Jacket radius 808 + 50 = 858 mm: j_max = 2 x 137 x 8^2/(0.6 x 858) - (8 + 6)/2 = 27.0637 mm, below the 50 mm space, which is flagged.
+      t_rc = 1.414 x sqrt(0.6 x 808 x 50/(0.85 x 137)) = 20.4007 mm. Jacket radius 808 + 50 = 858 mm: limit at the design space 2 x 137 x 8^2/(0.6 x 858) - (8 + 6)/2 = 27.0637 mm, below the 50 mm space, which is flagged. Largest space: (j + 7)(808 + j) = 2 x 137 x 64/0.6 = 29226.67, solved by bisection, j_max = 27.9617 mm.
     inputs:
       closure_type: ring
       jacket_type: "2"
@@ -113,12 +113,13 @@ cases:
       warnings: [jacket_space_above_limit]
       results:
         required_closure_thickness: {value: 20.40074234, unit: mm, rel_tol: 1.0e-6}
-        allowable_jacket_space: {value: 27.06371406, unit: mm, rel_tol: 1.0e-6}
+        allowable_jacket_space: {value: 27.96172813, unit: mm, rel_tol: 1.0e-6}
+        space_limit_at_design: {value: 27.06371406, unit: mm, rel_tol: 1.0e-6}
   - id: V-2502-V7
     title: The same with a 12 mm inner shell and an 18 mm closure
     kind: hand_calculation
     source: >-
-      j_max = 2 x 137 x 12^2/(0.6 x 858) - 9 = 67.6434 mm, above 50 mm. The closure needs 20.4007 mm, more than the 18 mm provided: ratio 1.1334, which is flagged.
+      limit at the design space 2 x 137 x 12^2/(0.6 x 858) - 9 = 67.6434 mm, above 50 mm; largest space from (j + 9)(808 + j) = 65760 by bisection, 66.2212 mm. The closure needs 20.4007 mm, more than the 18 mm provided: ratio 1.1334, which is flagged.
     inputs:
       closure_type: ring
       jacket_type: "2"
@@ -135,7 +136,28 @@ cases:
       results:
         required_closure_thickness: {value: 20.40074234, unit: mm, rel_tol: 1.0e-6}
         thickness_ratio: {value: 1.133374574, unit: "1", rel_tol: 1.0e-6}
-        allowable_jacket_space: {value: 67.64335664, unit: mm, rel_tol: 1.0e-6}
+        allowable_jacket_space: {value: 66.22123399, unit: mm, rel_tol: 1.0e-6}
+        space_limit_at_design: {value: 67.64335664, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V8
+    title: The largest jacket space does not depend on the space entered (issue 456)
+    kind: hand_calculation
+    source: >-
+      Case from issue 456: P_2 = 1 MPa, [σ] = 138 MPa, R_s = 500 mm, t_s = 16 mm, t_j = 10 mm. (j + 13)(500 + j) = 2 x 138 x 16^2/1 = 70656, solved by bisection, j_max = 103.983 mm, the same for a 20 mm or a 60 mm space. At 60 mm the limit evaluated at the design radius is 70656/560 - 13 = 113.171 mm.
+    inputs:
+      closure_type: ring
+      jacket_type: "5"
+      jacket_pressure: {value: 1, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 60, unit: mm}
+      inner_outside_radius: {value: 500, unit: mm}
+      inner_shell_thickness: {value: 16, unit: mm}
+      jacket_shell_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        allowable_jacket_space: {value: 103.9833561, unit: mm, rel_tol: 1.0e-6}
+        space_limit_at_design: {value: 113.1714286, unit: mm, rel_tol: 1.0e-6}
   - id: V-2502-B1
     title: Radiused closure at the 16 mm limit
     kind: boundary

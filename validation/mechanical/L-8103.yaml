@@ -1,0 +1,144 @@
+calculation: mechanical/L-8103
+cases:
+- id: L-8103-V1
+  title: Intensity 8, short period, shear too low
+  kind: hand_calculation
+  source: >-
+    0.20g: λ0 = 0.032; T1 = 1.2 s < 3.5 s: λ = 0.032. ΣG = 100000 kN: V_min = 3200 kN; V = 2800 kN gives 0.028 <
+    0.032, factor 3200/2800 = 1.142857.
+  inputs:
+    design_acceleration: 0.20g
+    fundamental_period:
+      value: 1.2
+      unit: s
+    gravity_above:
+      value: 100000
+      unit: kN
+    storey_shear:
+      value: 2800
+      unit: kN
+  expect:
+    warnings:
+    - below_minimum_shear
+    results:
+      minimum_shear_coefficient:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_storey_shear:
+        value: 3200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_coefficient:
+        value: 0.028
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_adjustment_factor:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-V2
+  title: Intensity 7, period between 3.5 and 5 s
+  kind: hand_calculation
+  source: '0.10g: λ0 = 0.016; T1 = 4.0 s: λ = (9.5 − 4)/6 x 0.016 = 0.014667.'
+  inputs:
+    design_acceleration: 0.10g
+    fundamental_period:
+      value: 4.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      minimum_shear_coefficient:
+        value: 0.0146666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_factor:
+        value: 0.916666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-V3
+  title: Intensity 9, long period, weak storey
+  kind: hand_calculation
+  source: '0.40g: λ0 = 0.064; T1 = 6 s > 5 s: 0.75 x 0.064 = 0.048; weak storey x1.15 = 0.0552.'
+  inputs:
+    design_acceleration: 0.40g
+    fundamental_period:
+      value: 6.0
+      unit: s
+    weak_storey: 'yes'
+  expect:
+    results:
+      minimum_shear_coefficient:
+        value: 0.0552
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-V4
+  title: Torsionally irregular, long period
+  kind: hand_calculation
+  source: >-
+    Torsionally irregular: λ0 at any period; 0.30g gives 0.048. With ΣG = 50000 kN and V = 3000 kN the check passes
+    (0.06 > 0.048), factor 1.
+  inputs:
+    design_acceleration: 0.30g
+    fundamental_period:
+      value: 6.0
+      unit: s
+    torsionally_irregular: 'yes'
+    gravity_above:
+      value: 50000
+      unit: kN
+    storey_shear:
+      value: 3000
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      minimum_shear_coefficient:
+        value: 0.048
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_adjustment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-B1
+  title: Period of 5 s
+  kind: boundary
+  source: 'At T1 = 5 s, (9.5 − 5)/6 = 0.75, the same as above 5 s: 0.15g gives 0.75 x 0.024 = 0.018.'
+  inputs:
+    design_acceleration: 0.15g
+    fundamental_period:
+      value: 5.0
+      unit: s
+  expect:
+    results:
+      minimum_shear_coefficient:
+        value: 0.018
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-B2
+  title: Period of 3.5 s
+  kind: boundary
+  source: 'At T1 = 3.5 s the factor is 1: 0.05g gives λ = 0.008.'
+  inputs:
+    design_acceleration: 0.05g
+    fundamental_period:
+      value: 3.5
+      unit: s
+  expect:
+    results:
+      minimum_shear_coefficient:
+        value: 0.008
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8103-R1
+  title: Zero period
+  kind: reject
+  source: The period must be positive.
+  inputs:
+    design_acceleration: 0.05g
+    fundamental_period:
+      value: 0
+      unit: s
+  expect_error: out_of_scope

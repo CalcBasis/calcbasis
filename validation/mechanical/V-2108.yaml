@@ -193,3 +193,31 @@ cases:
       inside_diameter: {value: 1000, unit: mm}
       crown_radius: {value: 1000, unit: mm}
     expect_error: missing_input
+  - id: V-2108-R3
+    title: Torispherical crown radius smaller than half the inside diameter
+    kind: reject
+    source: >-
+      Geometry: the crown sphere must reach the knuckle, so L >= D_i/2 = 500 mm; 400 mm is impossible.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 1000, unit: mm}
+      crown_radius: {value: 400, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect_error: invalid_value
+  - id: V-2108-R4
+    title: Torispherical knuckle radius not less than half the inside diameter
+    kind: reject
+    source: >-
+      Geometry: the knuckle centre lies inside the cylinder, so r < D_i/2 = 500 mm; 600 mm is impossible.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 1000, unit: mm}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 600, unit: mm}
+    expect_error: invalid_value

@@ -290,6 +290,18 @@ def test_other_ways_to_write_a_speed():
     assert units.convert(50.0, "Hz", "1/min") == pytest.approx(3000.0)
 
 
+def test_angular_frequency_and_frequency_differ_by_two_pi():
+    assert units.convert(10.0, "rad/s", "Hz") == pytest.approx(1.59154943092)
+    assert units.convert(10.0, "Hz", "rad/s") == pytest.approx(62.8318530718)
+    assert units.convert(1.0, "kHz", "rad/s") == pytest.approx(6283.18530718)
+    assert units.convert(360.0, "deg/s", "Hz") == pytest.approx(1.0)
+    assert units.to_canonical("10 rad/s", "Hz", param="frequency")[0] == pytest.approx(1.59154943092)
+    # Whole cycles on both sides, or 1/s next to rad/s: nothing to convert.
+    assert units.convert(10.0, "1/s", "Hz") == pytest.approx(10.0)
+    assert units.convert(600.0, "1/min", "Hz") == pytest.approx(10.0)
+    assert units.convert(10.0, "1/s", "rad/s") == pytest.approx(10.0)
+
+
 def test_offset_temperatures_and_hydrogen_alias_convert():
     assert units.convert(100.0, "degC", "degF") == pytest.approx(212.0)
     assert units.convert(5.0, "ml/100g", "cm**3/kg") == pytest.approx(50.0)

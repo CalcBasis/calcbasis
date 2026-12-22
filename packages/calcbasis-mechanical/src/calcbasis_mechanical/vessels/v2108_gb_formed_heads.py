@@ -63,6 +63,14 @@ def _formula(v, ctx):
         empirical = (0.0015 if ratio <= 2.0 else 0.003) * di
     else:
         crown, knuckle = _need(v, "crown_radius", shape), _need(v, "knuckle_radius", shape)
+        if crown < 0.5 * di * (1.0 - 1.0e-9) or knuckle >= 0.5 * di:
+            raise CalcError(
+                "invalid_value",
+                f"{CALC_ID}: a torispherical head with a crown radius of {crown:g} mm and a knuckle radius of "
+                f"{knuckle:g} mm cannot close a {di:g} mm diameter: the crown radius must be at least half the "
+                "inside diameter and the knuckle radius less than half of it. No result is returned.",
+                hint="Check the radii and the diameter, and their units.",
+            )
         parameter = crown / knuckle
         if not 1.0 <= parameter <= 10.0:
             raise CalcError(
@@ -146,7 +154,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Ellipsoidal and torispherical heads, internal pressure (GB/T 150.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Thickness of an ellipsoidal or torispherical head under internal pressure by GB/T 150.3-2024: "
             "strength with the shape factor K or M, the judgement whether the knuckle may buckle, the thickness "
