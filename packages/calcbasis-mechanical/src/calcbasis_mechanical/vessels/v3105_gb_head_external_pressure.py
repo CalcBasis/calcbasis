@@ -82,7 +82,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Formed heads under external pressure (GB/T 150.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Allowable external pressure of an ellipsoidal, torispherical, spherical cap or hemispherical head "
             "with pressure on the convex side by GB/T 150.3-2024: the equivalent spherical radius, factor A "

@@ -340,3 +340,21 @@ def test_dust_slope_factor_is_continuous():
     from calcbasis_mechanical.loads.l1211_gb_roof_dust_load import slope_factor
 
     assert [slope_factor(a) for a in (0, 25, 30, 40, 45, 60)] == pytest.approx([1, 1, 0.75, 0.25, 0, 0])
+
+
+def test_en_area_factor_floor_and_cap():
+    from calcbasis_mechanical.loads.l1206_en_imposed_load_reduction import area_factor, storey_factor
+
+    assert area_factor(0.7, 5.0, "A") == 1.0
+    assert area_factor(0.7, 1000.0, "C") == 0.6
+    assert area_factor(0.7, 1000.0, "A") == pytest.approx(0.51)
+    assert storey_factor(0.7, 2) == 1.0
+    assert storey_factor(0.7, 3) == pytest.approx(0.9)
+
+
+def test_gb_car_park_two_way_meets_one_way_at_3_m():
+    from calcbasis_mechanical.loads.l1214_vehicle_traffic_area_load import gb_value
+
+    assert gb_value("car", "two_way", 3.0) == gb_value("car", "one_way", None)
+    assert gb_value("fire_truck", "two_way", 3.0) == pytest.approx(35.0)
+    assert gb_value("fire_truck", "two_way", 6.0) == pytest.approx(20.0)

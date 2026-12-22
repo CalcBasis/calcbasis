@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Param, Source, register
+from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/V-3003"
 
@@ -32,6 +32,13 @@ CLASSICAL = Source(
 
 def evaluate(radius: float, t: float, e_mod: float, factor_b: float | None, ctx, what: str) -> dict:
     """Shared with the head calculation (V-3101): radius and t in mm, E and B in MPa."""
+    if t >= radius:
+        raise CalcError(
+            "invalid_value",
+            f"The thickness ({t:g} mm) is not less than the outside radius ({radius:g} mm): no such {what} "
+            "exists. No result is returned.",
+            hint="Check the units, and whether a diameter was given as the radius.",
+        )
     ratio = radius / t
     factor_a = 0.125 / ratio
     elastic = 0.0625 * e_mod / ratio**2
@@ -97,7 +104,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Spherical shell under external pressure (ASME VIII-1 UG-28(d))",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Factor A and the allowable external pressure of a spherical shell or hemispherical head by the "
             "ASME VIII-1 rule, from the chart factor B or, in the elastic range, from 0.0625·E/(R_o/t)², with "

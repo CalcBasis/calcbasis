@@ -1,0 +1,190 @@
+calculation: mechanical/L-1214
+cases:
+- id: L-1214-V1
+  title: Car park one-way slab, cars
+  kind: published
+  source: 'GB 55001 Table 4.2.3: one-way, cars 4.0 kN/m², ψc 0.7, ψf 0.7, ψq 0.6.'
+  inputs:
+    standard: GB
+    gb_vehicle: car
+    gb_floor: one_way
+    short_span:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      distributed_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      combination_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequent_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1214-V2
+  title: Fire truck on a 4 m two-way slab
+  kind: hand_calculation
+  source: 'Table 4.2.3: 50.0 − 5.0 x 4 = 30.0 kN/m²; ψf 0.5, ψq 0.0.'
+  inputs:
+    standard: GB
+    gb_vehicle: fire_truck
+    gb_floor: two_way
+    short_span:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - fire_truck
+    results:
+      distributed_load:
+        value: 30.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      frequent_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-1214-V3
+  title: Cars on a 5 m two-way slab
+  kind: hand_calculation
+  source: 5.5 − 0.5 x 5 = 3.0 kN/m².
+  inputs:
+    standard: GB
+    gb_vehicle: car
+    gb_floor: two_way
+    short_span:
+      value: 5
+      unit: m
+  expect:
+    results:
+      distributed_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1214-V4
+  title: Fire truck on a flat slab
+  kind: published
+  source: 'Two-way L ≥ 6 m and flat slabs: 20.0 kN/m².'
+  inputs:
+    standard: GB
+    gb_vehicle: fire_truck
+    gb_floor: two_way_large
+  expect:
+    results:
+      distributed_load:
+        value: 20.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1214-V5
+  title: EN category F car park
+  kind: published
+  source: 'EN 1991-1-1 Table 6.8: F qk 2.5 kN/m², Qk 20 kN; 100 mm squares.'
+  inputs:
+    standard: EN
+    en_category: F
+  expect:
+    warnings:
+    - axle
+    results:
+      distributed_load:
+        value: 2.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      axle_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_side:
+        value: 0.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1214-V6
+  title: EN category G lane
+  kind: published
+  source: 'Table 6.8: G qk 5.0 kN/m², Qk 90 kN; 200 mm squares.'
+  inputs:
+    standard: EN
+    en_category: G
+  expect:
+    results:
+      distributed_load:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      axle_load:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_side:
+        value: 0.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1214-B1
+  title: Two-way slab at the 3 m lower edge
+  kind: boundary
+  source: 'L = 3 m: 5.5 − 1.5 = 4.0, matching the one-way value.'
+  inputs:
+    standard: GB
+    gb_vehicle: car
+    gb_floor: two_way
+    short_span:
+      value: 3
+      unit: m
+  expect:
+    results:
+      distributed_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1214-R1
+  title: Two-way row at 6 m
+  kind: reject
+  source: The two_way row covers 3 m ≤ L < 6 m; use two_way_large.
+  inputs:
+    standard: GB
+    gb_vehicle: car
+    gb_floor: two_way
+    short_span:
+      value: 6
+      unit: m
+  expect_error: out_of_scope
+- id: L-1214-R2
+  title: One-way slab under 2 m
+  kind: reject
+  source: Table 4.2.3 one-way floors start at 2 m.
+  inputs:
+    standard: GB
+    gb_vehicle: car
+    gb_floor: one_way
+    short_span:
+      value: 1.5
+      unit: m
+  expect_error: out_of_scope
+- id: L-1214-R3
+  title: EN without a category
+  kind: reject
+  source: EN needs category F or G.
+  inputs:
+    standard: EN
+  expect_error: missing_input

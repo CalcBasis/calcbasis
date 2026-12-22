@@ -1,0 +1,141 @@
+calculation: mechanical/L-1202
+cases:
+- id: L-1202-V1
+  title: Office floor, category B
+  kind: published
+  source: 'EN 1991-1-1 Table 6.2 (recommended): B qk 3.0 kN/m², Qk 4.5 kN.'
+  inputs:
+    category: B
+  expect:
+    warnings:
+    - separate
+    results:
+      distributed_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 4.5
+        unit: kN
+        rel_tol: 1.0e-06
+      total_distributed:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1202-V2
+  title: Dwelling floor with light partitions
+  kind: published
+  source: 'Table 6.2: A floors 2.0/2.0; 6.3.1.2(8): partitions ≤ 1.0 kN/m add 0.5 kN/m²; 2.0 + 0.5 = 2.5.'
+  inputs:
+    category: A_floor
+    movable_partitions: up_to_1
+  expect:
+    warnings:
+    - lateral_distribution
+    - separate
+    results:
+      distributed_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      partition_allowance:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_distributed:
+        value: 2.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1202-V3
+  title: Assembly hall with fixed seats, 3 kN/m partitions
+  kind: published
+  source: 'Table 6.2: C2 4.0/4.0; partitions ≤ 3.0 kN/m: 1.2; 4.0 + 1.2 = 5.2.'
+  inputs:
+    category: C2
+    movable_partitions: up_to_3
+  expect:
+    results:
+      distributed_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_distributed:
+        value: 5.2
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1202-V4
+  title: Crowd area, category C5
+  kind: published
+  source: 'Table 6.2: C5 5.0 kN/m², 4.5 kN.'
+  inputs:
+    category: C5
+  expect:
+    results:
+      distributed_load:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 4.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1202-V5
+  title: Storage area E1
+  kind: published
+  source: 'Table 6.4: E1 7.5 kN/m², 7.0 kN.'
+  inputs:
+    category: E1
+  expect:
+    results:
+      distributed_load:
+        value: 7.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1202-B1
+  title: Balcony of a dwelling
+  kind: boundary
+  source: 'Table 6.2: balconies 2.5 kN/m², 2.0 kN; heavier than the floor 2.0.'
+  inputs:
+    category: A_balcony
+  expect:
+    results:
+      distributed_load:
+        value: 2.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1202-B2
+  title: Department store D2 with 2 kN/m partitions
+  kind: boundary
+  source: 'Table 6.2: D2 5.0/7.0; ≤ 2.0 kN/m: 0.8; 5.8.'
+  inputs:
+    category: D2
+    movable_partitions: up_to_2
+  expect:
+    results:
+      concentrated_load:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_distributed:
+        value: 5.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1202-R1
+  title: Industrial category E2
+  kind: reject
+  source: E2 has no value in Table 6.4; only E1 is offered.
+  inputs:
+    category: E2
+  expect_error: invalid_value

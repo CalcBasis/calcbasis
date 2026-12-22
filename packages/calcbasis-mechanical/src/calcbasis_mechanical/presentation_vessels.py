@@ -1828,7 +1828,7 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"\delta_c = \dfrac{p_c D_{iL}}{2[\sigma]^t\phi - p_c}\cdot\dfrac{1}{\cos\alpha}",
-            r"\delta_r = Q\,\delta,\quad \delta = \dfrac{p_c D_i}{2[\sigma]^t\phi - p_c}",
+            r"\delta_r = \max(Q\,\delta,\ \delta_c,\ 0.0015\,D_i),\quad \delta = \dfrac{p_c D_i}{2[\sigma]^t\phi - p_c}",
             r"\delta_r = \max\left[\dfrac{K p_c D_{iL}}{2[\sigma]^t\phi - 0.5 p_c},\ \dfrac{f p_c "
             r"D_{iL}}{[\sigma]^t\phi - 0.5 p_c}\right]",
             r"f = \dfrac{1 - \dfrac{2r}{D_{iL}}(1 - \cos\alpha)}{2\cos\alpha},\quad K = \dfrac{f}{4}\left(3 + "
@@ -2087,7 +2087,7 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"F = \frac{\alpha_i\,(T_i - T_0) - \alpha_o\,(T_o - T_0)}{\dfrac{1}{E_i A_i} + \dfrac{1}{E_o A_o}}",
-            r"\sigma_i = -\frac{F}{A_i},\qquad \sigma_o = \frac{F}{A_o},\qquad A = \pi\,(D - t)\,t",
+            r"\sigma_i = -\frac{F}{A_i},\qquad \sigma_o = \frac{F}{A_o},\qquad A = \pi\,(D - t)\,t,\qquad \text{output } |F|",
             r"\Delta_f = \left[\alpha_i\,(T_i - T_0) - \alpha_o\,(T_o - T_0)\right] L",
         ],
     },
@@ -3625,7 +3625,7 @@ VESSELS = {
             r"\quad (Re \ge 2300)",
             r"Nu = \left[3.66 + \frac{0.0668\,Gz}{1 + 0.04\,Gz^{2/3}}\right]\varphi,\quad "
             r"Gz = Re\,Pr\,\frac{d_i}{L}\quad (Re < 2300)",
-            r"\varphi = \left(\frac{\mu}{\mu_w}\right)^{0.14}",
+            r"\varphi = \left(\frac{\mu}{\mu_w}\right)^{0.14};\ \text{without } L \text{ the entry factor is } 1",
             r"h_i = \frac{Nu\,k}{d_i},\qquad h_{io} = h_i\,\frac{d_i}{d_o}",
         ],
     },
@@ -4125,8 +4125,10 @@ VESSELS = {
             r"A_a = \frac{\pi\,(D_2^2 - D_1^2)}{4},\qquad G = \frac{\dot m}{n\,A_a},\qquad v = \frac{G}{\rho}",
             r"D_e = \frac{D_2^2 - D_1^2}{D_1}\ \text{(heated perimeter) or}\ D_2 - D_1\ \text{(hydraulic)},"
             r"\qquad D_h = D_2 - D_1",
-            r"Re = \frac{G\,D_e}{\mu},\qquad Nu \text{ by Gnielinski } (Re \ge 2300) \text{ or Hausen, with } "
-            r"\left(\frac{\mu}{\mu_w}\right)^{0.14},\qquad h_o = \frac{Nu\,k}{D_e}",
+            r"Re = \frac{G\,D_e}{\mu};\ Re \ge 2300:\ Nu_{\text{Gnielinski}},\ f = (0.790\ln Re - 1.64)^{-2},"
+            r"\ \times\left[1 + \left(\frac{D_e}{L}\right)^{2/3}\right]\left(\frac{\mu}{\mu_w}\right)^{0.14}",
+            r"Re < 2300:\ Nu = \left[3.66 + \frac{0.0668\,Gz}{1 + 0.04\,Gz^{2/3}}\right]"
+            r"\left(\frac{\mu}{\mu_w}\right)^{0.14},\ Gz = \frac{Re\,Pr\,D_e}{L},\quad h_o = \frac{Nu\,k}{D_e}",
             r"\Delta P_f = f\,\frac{2\,L\,N_h/n}{D_h}\,\frac{\rho v^2}{2}\left(\frac{\mu}{\mu_w}\right)^{-m},"
             r"\quad f = f\!\left(\frac{G\,D_h}{\mu},\frac{\varepsilon}{D_h}\right),\quad m = 0.14\ (0.25 "
             r"\text{ laminar})",

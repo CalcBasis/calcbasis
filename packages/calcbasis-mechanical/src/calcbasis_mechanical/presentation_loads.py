@@ -91,6 +91,12 @@ LOAD_SYMBOLS = {
     "φ_1(z)": r"\varphi_1(z)",
     "B(H)/B(0)": r"B(H)/B(0)",
     "β_gz,50009": r"\beta_{gz,50009}",
+    "Q_{k,dyn}": r"Q_{k,dyn}",
+    "Q_{k,dyn}/2": r"Q_{k,dyn}/2",
+    "φ Q_k": r"\varphi Q_k",
+    "0.3 Q_k": r"0.3\, Q_k",
+    "q_k + q_p": r"q_k + q_p",
+    "α q_k": r"\alpha q_k",
 }
 
 LOADS = {
@@ -146,6 +152,66 @@ LOADS = {
             r"x_R = x_{10} + (x_{100} - x_{10}) \left( \frac{\ln R}{\ln 10} - 1 \right)",
             r"c_{prob} = \left( \frac{1 - K \ln(-\ln(1 - p))}{1 - K \ln(-\ln 0.98)} \right)^{n}",
             r"p = \frac{1}{R}",
+        ],
+    },
+    "mechanical/L-1202": {
+        "group": "load-basis",
+        "slug": "l-1202-en-floor-imposed-load",
+        "featured_case": "L-1202-V1",
+        "guidance": (
+            "Use this for the recommended imposed floor loads of EN 1991-1-1 by use category, with the uniform allowance for light movable partitions. Check the National Annex of the project country."
+        ),
+        "formulas_latex": [
+            r"q_k,\ Q_k\ \text{from Tables 6.2, 6.4 (recommended values)}",
+            r"q_p = 0.5,\ 0.8,\ 1.2\ \text{kN/m}^2\ \text{for partitions} \le 1,\ \le 2,\ \le 3\ \text{kN/m}",
+        ],
+    },
+    "mechanical/L-1206": {
+        "group": "load-basis",
+        "slug": "l-1206-en-imposed-load-reduction",
+        "featured_case": "L-1206-V1",
+        "guidance": (
+            "Use this to reduce EN 1991-1-1 imposed loads for floor members with a large loaded area (αA) or for columns and walls under several storeys (αn). Give ψ0 from EN 1990 or its National Annex."
+        ),
+        "formulas_latex": [
+            r"\alpha_A = \tfrac{5}{7}\psi_0 + A_0/A \le 1.0, \quad A_0 = 10\ \text{m}^2,\ \ge 0.6\ \text{for C, D}",
+            r"\alpha_n = \dfrac{2 + (n-2)\psi_0}{n}, \quad n > 2",
+        ],
+    },
+    "mechanical/L-1210": {
+        "group": "load-basis",
+        "slug": "l-1210-en-roof-imposed-load",
+        "featured_case": "L-1210-V1",
+        "guidance": (
+            "Use this for roofs accessible only for maintenance (category H) and for helicopter landing roofs (category K) under EN 1991-1-1."
+        ),
+        "formulas_latex": [
+            r"\text{H: } q_k = 0.4\ \text{kN/m}^2\ (A = 10\ \text{m}^2),\ Q_k = 1.0\ \text{kN};\ 1.5\ \text{kN on 50 mm square}",
+            r"\text{K: } Q_k = 20\ \text{kN (HC1, 0.2 m)},\ 60\ \text{kN (HC2, 0.3 m)};\ \varphi = 1.40",
+        ],
+    },
+    "mechanical/L-1214": {
+        "group": "load-basis",
+        "slug": "l-1214-vehicle-traffic-area-load",
+        "featured_case": "L-1214-V1",
+        "guidance": (
+            "Use this for car park floors and vehicle lanes: GB 55001 Table 4.2.3 for cars and fire trucks by floor system and span, or EN 1991-1-1 categories F and G with the axle load."
+        ),
+        "formulas_latex": [
+            r"\text{GB: car } 4.0,\ 5.5 - 0.5L,\ 2.5;\ \text{fire truck } 35.0,\ 50.0 - 5.0L,\ 20.0\ \text{kN/m}^2",
+            r"\text{EN: F } q_k = 2.5,\ Q_k = 20\ \text{kN};\ \text{G } q_k = 5.0,\ Q_k = 90\ \text{kN};\ 1.80\ \text{m apart}",
+        ],
+    },
+    "mechanical/L-1215": {
+        "group": "load-basis",
+        "slug": "l-1215-en-forklift-load",
+        "featured_case": "L-1215-V1",
+        "guidance": (
+            "Use this for floors carrying forklifts: pick the class FL1 to FL6 and the tyre type to get the dynamic axle load, the wheel load and the horizontal braking load."
+        ),
+        "formulas_latex": [
+            r"Q_{k,dyn} = \varphi Q_k, \quad \varphi = 1.40\ \text{(pneumatic)},\ 2.00\ \text{(solid)}",
+            r"H = 0.30\, Q_k",
         ],
     },
     "mechanical/L-2006": {

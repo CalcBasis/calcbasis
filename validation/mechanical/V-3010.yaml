@@ -88,3 +88,13 @@ cases:
       effective_thickness: {value: 0, unit: mm}
       elastic_modulus: {value: 200000, unit: MPa}
     expect_error: out_of_scope
+  - id: V-3010-R2
+    title: Effective thickness not less than the outside radius
+    kind: reject
+    source: >-
+      R_o = 1000 mm and δ_e = 1200 mm describe no sphere (report of 2026-12-22).
+    inputs:
+      outside_radius: {value: 1000, unit: mm}
+      effective_thickness: {value: 1200, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: invalid_value

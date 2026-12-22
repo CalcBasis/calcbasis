@@ -124,3 +124,14 @@ cases:
       mean_radius: {value: 2000, unit: mm}
       thickness: {value: 1, unit: mm}
     expect_error: out_of_scope
+  - id: V-3305-R2
+    title: Thickness more than twice the mean radius
+    kind: reject
+    source: >-
+      r = 100 mm and t = 250 mm would give a negative inside radius.
+    inputs:
+      load_case: axial_compression
+      mean_radius: {value: 100, unit: mm}
+      thickness: {value: 250, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect_error: invalid_value

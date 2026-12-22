@@ -143,10 +143,22 @@ register(
         ),
         outputs=(
             Output("required_thickness", "Required plate thickness, before corrosion allowance.", "mm", "t_r"),
-            Output("allowable_pressure", "Pressure the chosen plate allows at this pitch.", "MPa", "P_max"),
+            Output(
+                "allowable_pressure",
+                "Pressure the chosen plate allows at this pitch, with C for the chosen thickness (for welded "
+                "stays 2.2 above 11 mm, so it can differ from the C of the required thickness).",
+                "MPa",
+                "P_max",
+            ),
             Output("maximum_pitch", "Largest pitch for the chosen plate at the design pressure.", "mm", "p_max"),
             Output("thickness_ratio", "Chosen thickness over the required one.", "1", "t/t_r"),
-            Output("stay_factor", "Factor C used for the required thickness.", "1", "C", intermediate=True),
+            Output(
+                "stay_factor",
+                "Factor C used for the required thickness; the chosen plate uses C for its own thickness.",
+                "1",
+                "C",
+                intermediate=True,
+            ),
         ),
         formulas=("t_r = p·√(P/(S·C))", "P_max = t²·S·C/p², p_max = t·√(S·C/P)"),
         assumptions=("Stays of equal size on a regular pattern; the plate is flat between them.",),
