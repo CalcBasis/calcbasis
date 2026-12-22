@@ -50,7 +50,11 @@ def _formula(v, ctx):
     if alpha1 is None:
         if kind == "masonry":
             if amax is None:
-                raise CalcError("missing_input", f"{CALC_ID}: masonry takes α1 = αmax; give alpha_max or alpha_1.")
+                raise CalcError(
+                    "missing_input",
+                    f"{CALC_ID}: masonry takes α1 = αmax; give alpha_max or alpha_1.",
+                    hint="mechanical/L-8003 gives αmax from the design acceleration.",
+                )
             alpha1 = amax
         else:
             if None in (t1, tg, amax):
@@ -62,7 +66,8 @@ def _formula(v, ctx):
     if kind == "rc_steel_multistorey":
         if t1 is None or tg is None:
             raise CalcError("missing_input", f"{CALC_ID}: δn of Table 5.2.1 needs fundamental_period and "
-                            "characteristic_period.")  # fmt: skip
+                            "characteristic_period.",
+                            hint="mechanical/L-4204 estimates T1 and mechanical/L-8004 gives Tg.")  # fmt: skip
         delta = top_factor(t1, tg)
     total = sum(r["gravity"] for r in rows)
     geq = total if len(rows) == 1 else EQUIVALENT * total
@@ -91,7 +96,11 @@ def _formula(v, ctx):
     }
     if v["roof_projection"] == "yes":
         if n < 2:
-            raise CalcError("invalid_value", f"{CALC_ID}: a roof projection needs at least two storeys.")
+            raise CalcError(
+                "invalid_value",
+                f"{CALC_ID}: a roof projection needs at least two storeys.",
+                hint="List the building storeys and the roof structure as the last row, or set roof_projection to no.",
+            )
         out["roof_projection_force"] = ROOF_PROJECTION * forces[-1]
         ctx.warn("roof_projection", "The top row is a small structure on the roof: its seismic effects are ×3 "
                  "(5.2.4); the increase is for the projection and its connections and is not carried down.")  # fmt: skip
