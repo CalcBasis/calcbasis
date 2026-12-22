@@ -1,0 +1,28 @@
+---
+/** A lying three-phase separator with an oil weir and a water weir. Slots: Ho (oil weir), Hw (water weir), Hi (interface), s (oil layer), co (crest over the oil weir), L (effective length), hl (liquid level), D (diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Section along a lying separator: oil floats on water, runs over the first weir into a bucket, and the water passes below the bucket and over a second weir.">
+  <Defs />
+  <path d="M60 60 H400 A22 80 0 0 1 400 220 H60 A22 80 0 0 1 60 60 Z" fill="#fff" />
+  <clipPath id="tp-c"><path d="M60 60 H400 A22 80 0 0 1 400 220 H60 A22 80 0 0 1 60 60 Z" /></clipPath>
+  <g clip-path="url(#tp-c)" fill="#cfe3ee"><rect x="30" y="160" width="240" height="60" /><rect x="268" y="192" width="67" height="28" /><rect x="314" y="136" width="21" height="84" /><rect x="335" y="170" width="95" height="50" /></g>
+  <path d="M39 114 H270 V160 H40 Z" fill="#f1dfb5" /><rect x="271" y="166" width="42" height="26" fill="#f1dfb5" />
+  <path d="M60 60 H400 A22 80 0 0 1 400 220 H60 A22 80 0 0 1 60 60 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M270 120 V192 H314 V84" stroke="#14232b" stroke-width="2.5" fill="none" /><path d="M335 142 V220" stroke="#14232b" stroke-width="2.5" />
+  <path d="M40 160 H270" stroke="#2f6f8f" stroke-width="1.5" /><path d="M39 114 H268" stroke="#a07a1c" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M264 115 C276 115 282 130 283 156" marker-end="url(#ah)" /><path d="M240 206 H322" marker-end="url(#ah)" /><path d="M324 202 V146" marker-end="url(#ah)" /><path d="M328 137 C346 136 350 150 350 164" marker-end="url(#ah)" /><line x1="292" y1="196" x2="292" y2="246" marker-end="url(#ah)" /><line x1="376" y1="214" x2="376" y2="246" marker-end="url(#ah)" /><line x1="80" y1="26" x2="80" y2="56" marker-end="url(#ah)" /><line x1="230" y1="58" x2="230" y2="26" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.Ho && <line x1="254" y1="122" x2="254" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.Hi && <line x1="120" y1="162" x2="120" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.s && <line x1="160" y1="116" x2="160" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.hl && <line x1="200" y1="116" x2="200" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.Hw && <line x1="394" y1="144" x2="394" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.Hw && <line x1="337" y1="142" x2="400" y2="142" />}
+    {l.L && <><line x1="62" y1="220" x2="62" y2="262" /><line x1="270" y1="194" x2="270" y2="262" /><line x1="64" y1="256" x2="268" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.Ho} x={248} y={186} anchor="end" /><Sym s={l.Hi} x={128} y={194} /><Sym s={l.s} x={168} y={142} /><Sym s={l.hl} x={208} y={186} /><Sym s={l.Hw} x={390} y={192} anchor="end" /><Sym s={l.L} x={166} y={250} anchor="middle" /></g>
+  <g class="note"><text x="50" y="140">oil</text><text x="50" y="196">water</text><text x="88" y="38">inlet</text><text x="238" y="38">gas</text><text x="292" y="262" text-anchor="middle">oil</text><text x="376" y="262" text-anchor="middle">water</text></g>
+</svg>

@@ -1,0 +1,103 @@
+calculation: mechanical/S-5102
+cases:
+- id: S-5102-V1
+  title: 180 m³/h through 80 mm
+  kind: hand_calculation
+  source: 'u = 9.947184 m/s; the jet at 30° meets the far wall after 11.547005 m; 9.34 x 100 x 8/(u x 0.08 x z) = 813.1625
+    s. Fossett and Prosser: 1130.9734 s.'
+  inputs:
+    tank_diameter: 10 m
+    liquid_height: 8 m
+    nozzle_diameter: 80 mm
+    jet_flow: 180 m**3/h
+    wanted_time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      mixing_time:
+        value: 13.5527088
+        unit: min
+        rel_tol: 1.0e-06
+      comparison_time:
+        value: 18.8495559
+        unit: min
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 9.94718394
+        unit: m/s
+        rel_tol: 1.0e-06
+      jet_path:
+        value: 11547.0054
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_flow:
+        value: 81.3162531
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 209.43951
+        unit: min
+        rel_tol: 1.0e-06
+      jet_power:
+        value: 2.47366171
+        unit: kW
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 795774.715
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5102-V2
+  title: Steep jet in a shallow tank
+  kind: hand_calculation
+  source: At 45° the jet reaches the surface after 4.242641 m; the level is 0.3 of the diameter.
+  inputs:
+    tank_diameter: 10 m
+    liquid_height: 3 m
+    nozzle_diameter: 80 mm
+    nozzle_angle: 45 deg
+    jet_flow: 180 m**3/h
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      mixing_time:
+        value: 13.8321755
+        unit: min
+        rel_tol: 1.0e-06
+      jet_path:
+        value: 4242.64069
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-5102-B1
+  title: Level jet
+  kind: boundary
+  source: At 0° the jet runs along the diameter and the constant is 13.8.
+  inputs:
+    tank_diameter: 10 m
+    liquid_height: 8 m
+    nozzle_diameter: 80 mm
+    nozzle_angle: 0 deg
+    wanted_time: 20 min
+  expect:
+    results:
+      jet_path:
+        value: 10000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mixing_time:
+        value: 20.0
+        unit: min
+        rel_tol: 1.0e-06
+      needed_flow:
+        value: 208.099097
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-5102-R1
+  title: Neither flow nor time
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    tank_diameter: 10 m
+    liquid_height: 8 m
+    nozzle_diameter: 80 mm
+  expect_error: missing_input

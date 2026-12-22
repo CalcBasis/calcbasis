@@ -188,3 +188,80 @@ def test_air_cushion_tank_is_larger_than_a_diaphragm_tank():
     # p·V of the gas: the plain tank has already lost the share p_a/p_1 of its air space when cold
     ratio = (1.5 + 1.01325) / 1.01325
     assert cushion["tank_volume"] / diaphragm["tank_volume"] == pytest.approx(ratio, rel=1e-9)
+
+
+def test_transfer_units_and_ideal_stages_agree():
+    duty = {
+        "gas_flow": "100 kmol/h",
+        "liquid_flow": "180 kmol/h",
+        "equilibrium_slope": 1.2,
+        "inlet": 0.02,
+        "outlet": 0.0008,
+        "other_inlet": 0.0001,
+    }
+    stages = _run("S-4108", **duty)["ideal_stages"]
+    assert _run("S-4107", own_film_height="0.6 m", **duty)["ideal_stages"] == pytest.approx(stages, rel=1e-9)
+
+
+def test_shortcut_and_stepped_column_have_the_same_minimum():
+    stepped = _run("S-4012", relative_volatility=2.5, feed=0.5, distillate=0.95, bottoms=0.05, reflux_factor=1.4)
+    shortcut = _run(
+        "S-4011",
+        components=[{"volatility": 2.5, "feed_share": 0.5}, {"volatility": 1, "feed_share": 0.5}],
+        light_key=1,
+        heavy_key=2,
+        light_recovery=0.95,
+        heavy_recovery=0.95,
+        reflux_factor=1.4,
+    )
+    for name in ("minimum_reflux", "minimum_stages", "distillate_share"):
+        assert shortcut[name] == pytest.approx(stepped[name], rel=1e-6)
+    # Gilliland's correlation is only a fit: it comes within two stages of the exact count
+    assert abs(shortcut["ideal_stages"] - stepped["stages_exact"]) < 2
+
+
+def test_filter_volume_and_time_are_inverse():
+    cake = {
+        "filter_area": "12 m**2",
+        "pressure_drop": "3 bar",
+        "viscosity": "1.1 mPa*s",
+        "solids_per_filtrate": "60 kg/m**3",
+        "cake_resistance": "5e10 m/kg",
+        "medium_resistance": "4e10 1/m",
+    }
+    minutes = _run("S-6201", filtrate_volume="6 m**3", **cake)["time"]
+    assert _run("S-6201", filtration_time=f"{minutes} min", **cake)["volume"] == pytest.approx(6, rel=1e-9)
+
+
+def test_standard_cyclone_matches_the_cut_size_calculation():
+    gas = {"gas_flow": "9000 m**3/h", "body_diameter": "1 m", "particle_density": "1500 kg/m**3"}
+    air = {"gas_density": "1.2 kg/m**3", "gas_viscosity": "0.018 mPa*s"}
+    cut = _run("S-6001", **gas, **air)["cut_diameter"]
+    assert _run("S-6003", **gas)["cut_diameter"] == pytest.approx(cut, rel=1e-9)
+
+
+def test_filtration_test_feeds_the_filter_calculation():
+    cake = {
+        "filter_area": "0.05 m**2",
+        "pressure_drop": "2 bar",
+        "viscosity": "1 mPa*s",
+        "solids_per_filtrate": "40 kg/m**3",
+    }
+    known = {"cake_resistance": "2e11 m/kg", "medium_resistance": "3e10 1/m"}
+    readings = [
+        {
+            "time": f"{_run('S-6201', filtrate_volume=f'{volume} L', **cake, **known)['time']} min",
+            "filtrate": f"{volume} L",
+        }
+        for volume in (0.5, 1, 2, 4)
+    ]
+    found = _run("S-6202", readings=readings, **cake)
+    assert found["cake_resistance"] == pytest.approx(2e11, rel=1e-6)
+    assert found["medium_resistance"] == pytest.approx(3e10, rel=1e-6)
+
+
+def test_flash_tank_matches_the_flash_steam_calculation():
+    tank = _run("S-2304", water_flow="1000 kg/h", inlet_pressure="800 kPa", tank_pressure="120 kPa")
+    flash = _run("P-415", condensate_flow="1000 kg/h", upstream_pressure="800 kPa", flash_pressure="120 kPa")
+    assert tank["steam_flow"] == pytest.approx(flash["flash_steam_flow"], rel=1e-9)
+    assert tank["steam_volume_flow"] == pytest.approx(flash["flash_steam_volume_flow"], rel=1e-9)

@@ -1,0 +1,24 @@
+---
+/** A column with packing. Slots: D (diameter), H (height of the packing), ug (gas velocity), B (liquid load), dp (pressure loss), Z1, Z2 (contents at the bottom and the top). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="Section through a packed column: liquid is spread over the packing at the top and runs down, gas flows up through the packing.">
+  <Defs />
+  <path d="M150 20 V304 M290 20 V304" stroke="#14232b" stroke-width="2" fill="none" />
+  <rect x="152" y="90" width="136" height="140" fill="#eef4f7" />
+  <g fill="#e7dcc0" stroke="#8a6a1c" stroke-width="1.2">{[0, 1, 2, 3, 4, 5, 6].flatMap((r) => [0, 1, 2, 3, 4, 5].map((i) => { const x = 164 + (r % 2 ? 11 : 0) + i * 20; const y = 100 + r * 20; return <rect x={x - 7} y={y - 5} width="14" height="10" rx="3" transform={`rotate(${(i * 47 + r * 31) % 180} ${x} ${y})`} />; }))}</g>
+  <line x1="150" y1="231" x2="290" y2="231" stroke="#14232b" stroke-width="3" stroke-dasharray="6 4" />
+  <path d="M100 56 H270 M180 56 V64 M210 56 V64 M240 56 V64 M269 56 V64" stroke="#14232b" stroke-width="3" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{[180, 210, 240, 269].map((x) => <line x1={x} y1="67" x2={x} y2="88" marker-end="url(#ah)" />)}<line x1="60" y1="56" x2="96" y2="56" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{[180, 220, 260].map((x) => <line x1={x} y1="280" x2={x} y2="240" marker-end="url(#af)" />)}<line x1="220" y1="46" x2="220" y2="14" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.H && <><line x1="290" y1="90" x2="336" y2="90" /><line x1="290" y1="231" x2="336" y2="231" /><line x1="328" y1="92" x2="328" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.dp && <><path d="M150 90 H104 M150 231 H104" /><line x1="112" y1="92" x2="112" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <line x1="152" y1="294" x2="288" y2="294" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.H} x={334} y={166} /><Sym s={l.dp} x={106} y={166} anchor="end" /><Sym s={l.D} x={298} y={299} /><Sym s={l.B} x={298} y={80} /><Sym s={l.ug} x={228} y={264} /><Sym s={l.Z2} x={208} y={34} anchor="end" /><Sym s={l.Z1} x={208} y={266} anchor="end" /></g>
+  <g class="note"><text x="60" y="46">liquid</text><text x="298" y="264">gas</text><text x="298" y="34">distributor</text></g>
+</svg>

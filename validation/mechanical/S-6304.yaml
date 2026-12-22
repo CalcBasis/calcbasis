@@ -1,0 +1,134 @@
+calculation: mechanical/S-6304
+cases:
+- id: S-6304-V1
+  title: Dryer with 1 m of diameter
+  kind: hand_calculation
+  source: 0.1 m/s through 1 m; 5.654867 kg/h for 8 h load 452.38934 kg, a layer of 822.85714 mm; with 300 mm more 1122.85714
+    mm.
+  inputs:
+    fluid_flow: 282.743338823 m**3/h
+    inlet_content: 20 g/m**3
+    adsorption_time: 8 h
+    capacity: 0.1 kg/kg
+    bulk_density: 700 kg/m**3
+    velocity: 0.1 m/s
+    unused_length: 300 mm
+    regeneration_time: 10 h
+  expect:
+    no_warnings: true
+    results:
+      bed_diameter_used:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      removed:
+        value: 5.65486678
+        unit: kg/h
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 1122.85714
+        unit: mm
+        rel_tol: 1.0e-06
+      bed_mass:
+        value: 617.322956
+        unit: kg
+        rel_tol: 1.0e-06
+      used_share:
+        value: 0.732824427
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_time:
+        value: 11.2285714
+        unit: s
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.12285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      beds:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6304-V2
+  title: Given diameter, part of the content stays
+  kind: hand_calculation
+  source: In 0.5 m the velocity is four times as high; half the content is taken out, so the loaded layer is twice as high.
+  inputs:
+    fluid_flow: 282.743338823 m**3/h
+    inlet_content: 20 g/m**3
+    adsorption_time: 8 h
+    capacity: 0.1 kg/kg
+    bulk_density: 700 kg/m**3
+    unused_length: 300 mm
+    bed_diameter: 500 mm
+    outlet_content: 10 g/m**3
+  expect:
+    no_warnings: true
+    results:
+      velocity_used:
+        value: 0.4
+        unit: m/s
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 1945.71429
+        unit: mm
+        rel_tol: 1.0e-06
+      removed:
+        value: 2.82743339
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: S-6304-B1
+  title: Regeneration as long as adsorption
+  kind: boundary
+  source: Two beds take turns; without an unused length the whole bed is loaded.
+  inputs:
+    fluid_flow: 282.743338823 m**3/h
+    inlet_content: 20 g/m**3
+    adsorption_time: 8 h
+    capacity: 0.1 kg/kg
+    bulk_density: 700 kg/m**3
+    velocity: 0.1 m/s
+    unused_length: 0 mm
+    regeneration_time: 8 h
+  expect:
+    warnings:
+    - flat_bed
+    results:
+      beds:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 822.857143
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6304-R1
+  title: Outlet above inlet
+  kind: reject
+  source: The bed would give the substance off.
+  inputs:
+    fluid_flow: 282.743338823 m**3/h
+    inlet_content: 20 g/m**3
+    adsorption_time: 8 h
+    capacity: 0.1 kg/kg
+    bulk_density: 700 kg/m**3
+    velocity: 0.1 m/s
+    unused_length: 300 mm
+    outlet_content: 30 g/m**3
+  expect_error: out_of_scope
+- id: S-6304-R2
+  title: Neither velocity nor diameter
+  kind: reject
+  source: The cross-section is unknown.
+  inputs:
+    fluid_flow: 282.743338823 m**3/h
+    inlet_content: 20 g/m**3
+    adsorption_time: 8 h
+    capacity: 0.1 kg/kg
+    bulk_density: 700 kg/m**3
+    unused_length: 300 mm
+  expect_error: out_of_scope

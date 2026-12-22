@@ -1,0 +1,23 @@
+---
+/** A drum with a dip leg in liquid. Slots: d (leg), D (drum), hs (submergence at rest), ps (pressure in the leg). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section through an upright drum: a vertical pipe from above ends below the surface of the liquid.">
+  <Defs />
+  <clipPath id="sd-c"><path d="M130 100 A80 26 0 0 1 290 100 V220 A80 26 0 0 1 130 220 Z" /></clipPath>
+  <rect x="120" y="150" width="180" height="110" fill="#cfe3ee" clip-path="url(#sd-c)" /><path d="M130 100 A80 26 0 0 1 290 100 V220 A80 26 0 0 1 130 220 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="190" y="24" width="40" height="180" fill="#fff" /><rect x="190" y="150" width="40" height="54" fill="#cfe3ee" />
+  <path d="M190 24 V204 M230 24 V204" stroke="#14232b" stroke-width="2.5" /><path d="M130 150 H190 M190 150 H230 M230 150 H290" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M262 78 V46 H320" stroke="#14232b" stroke-width="2.5" fill="none" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="286" y1="36" x2="326" y2="36" marker-end="url(#ah)" /></g>
+  <line x1="210" y1="34" x2="210" y2="80" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.hs && <><line x1="230" y1="204" x2="276" y2="204" /><line x1="250" y1="152" x2="250" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="166" y1="124" x2="188" y2="124" marker-end="url(#ah)" /><line x1="254" y1="124" x2="232" y2="124" marker-end="url(#ah)" /></>}
+    {l.D && <line x1="132" y1="222" x2="288" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.ps} x={182} y={46} anchor="end" /><Sym s={l.hs} x={256} y={184} /><Sym s={l.d} x={162} y={129} anchor="end" /><Sym s={l.D} x={210} y={238} anchor="middle" /></g>
+  <g class="note"><text x="304" y="184">liquid</text><text x="150" y="22" text-anchor="end">gas</text></g>
+</svg>
