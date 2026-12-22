@@ -180,7 +180,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-4110`](#mechanicalf-4110) | Pressure intensification on the rod side of a cylinder | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-4203`](#mechanicalf-4203) | Cylinder speed control: meter-in, meter-out and bleed-off | `open` | available | 1.0.0 | 8 |
 | [`mechanical/F-4206`](#mechanicalf-4206) | Pressure-compensated flow control valve: flow, regulated drop and least pressure difference | `open` | available | 1.0.0 | 4 |
-| [`mechanical/F-4302`](#mechanicalf-4302) | Check valve: cracking pressure, lift and pressure drop at a flow | `open` | available | 1.0.0 | 4 |
+| [`mechanical/F-4302`](#mechanicalf-4302) | Check valve: cracking pressure, spring, lift and loss at a flow | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-4303`](#mechanicalf-4303) | Steady flow force on a valve spool | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-4305`](#mechanicalf-4305) | Force on a valve spool and reserve of its solenoid | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-4402`](#mechanicalf-4402) | Servo valve flow under load | `open` | available | 1.0.0 | 5 |
@@ -11188,7 +11188,7 @@ Related: `mechanical/F-4203`, `mechanical/F-4303`, `mechanical/F-1401`, `mechani
 
 ## mechanical/F-4302
 
-**Check valve: cracking pressure, lift and pressure drop at a flow**
+**Check valve: cracking pressure, spring, lift and loss at a flow**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 

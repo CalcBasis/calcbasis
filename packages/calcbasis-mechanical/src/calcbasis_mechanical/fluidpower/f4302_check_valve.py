@@ -79,7 +79,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Check valve: cracking pressure, lift and pressure drop at a flow",
+        name="Check valve: cracking pressure, spring, lift and loss at a flow",
         version="1.0.0",
         summary=(
             "Cracking pressure of a spring-loaded check valve from its spring and seat, and the lift, the "
