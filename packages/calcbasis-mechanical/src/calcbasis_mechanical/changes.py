@@ -6,6 +6,30 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/S-2003": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-2103": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-2307": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-3101": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-3102": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-3103": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-3104": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/S-4009": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/B-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
     ],

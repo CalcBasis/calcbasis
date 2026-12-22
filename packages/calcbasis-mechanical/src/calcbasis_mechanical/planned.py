@@ -1551,6 +1551,102 @@ _PLANNED = (
         keywords=('lattice tower leg force', 'square lattice tower bracing', 'telecom tower panel check', 'Eiffel effect least brace force', 'GB 50135 high-rising structures', '格构塔', '钢塔架 塔柱', '斜杆最小内力', '通信塔 电视塔 高耸结构设计标准'),
         related=('mechanical/G-2302',),
     ),
+    PlannedCalculation(
+        id="mechanical/S-2003",
+        name="Complete size of a vertical gas-liquid separator",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Diameter, height, levels and inlet nozzle of an upright separator from the flows, the pressure and the liquid times. The diameter follows from the gas and grows in steps until the vessel is not too slender."
+        ),
+        methods=("Souders-Brown velocity, level and height rules, steps of the diameter",),
+        keywords=("vertical separator sizing", "two-phase separator design", "complete separator sizing", "Svrcek Monnery vertical separator", "knock-out drum sizing", "separator diameter and height", "立式气液分离器设计", "立式分离器定径", "两相分离器尺寸", "分离器直径和高度", "分液罐设计",),
+        related=("mechanical/S-2001", "mechanical/S-1005", "mechanical/S-2101", "mechanical/S-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-2103",
+        name="Complete size of a horizontal gas-liquid separator",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Diameter, length and levels of a lying separator from the flows, the pressure and the liquid times. The liquid level is placed so that the time of the liquid and the fall of the droplets in the gas need the shortest drum, and the smallest drum that is not too slender is taken."
+        ),
+        methods=("Settling in the gas space against liquid time, best level",),
+        keywords=("horizontal separator sizing", "horizontal two-phase separator design", "horizontal drum sizing", "Svrcek Monnery horizontal separator", "separator diameter and length", "reflux drum sizing", "卧式气液分离器设计", "卧式分离器定径", "卧式两相分离器尺寸", "分离器直径和长度", "回流罐尺寸",),
+        related=("mechanical/S-2101", "mechanical/S-2102", "mechanical/S-1005", "mechanical/S-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-2307",
+        name="Slug catcher: slug volume and storage bottles",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Length and volume of the largest slug from a two-phase pipeline, the volume that a finger-type slug catcher has to store while its outlet runs, and the number and length of its bottles."
+        ),
+        methods=("Brill slug length and volume balance",),
+        keywords=("slug catcher sizing", "finger-type slug catcher", "slug length", "slug volume", "Brill slug length", "multiple pipe slug catcher", "pipeline liquid slug", "段塞流捕集器", "指状段塞流捕集器", "段塞长度", "段塞体积", "液塞捕集器",),
+        related=("mechanical/S-2101", "mechanical/P-331", "mechanical/S-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-3101",
+        name="Horizontal three-phase separator with a weir",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Diameter, length, weir height and interface level of a lying gas, oil and water separator with one weir: the water leaves in front of the weir, the oil flows over it. The levels are placed so that times and droplets need the shortest drum."
+        ),
+        methods=("Settling and residence times in both layers, best levels",),
+        keywords=("three-phase separator", "horizontal three-phase separator", "three-phase separator with weir", "overflow weir separator", "production separator sizing", "free water separator", "卧式三相分离器", "溢流堰三相分离器", "三相分离器定径", "油水界面高度", "堰板高度", "油气水分离",),
+        related=("mechanical/S-3001", "mechanical/S-3002", "mechanical/S-3004", "mechanical/S-2101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-3102",
+        name="Horizontal separator with a water boot",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Diameter, length and levels of a lying separator for gas, oil and little water, with diameter and water height of the boot below it. Water droplets must fall to the bottom of the drum, and in the boot the water must sink slower than the oil droplets rise."
+        ),
+        methods=("Settling of water droplets, sinking velocity in the boot",),
+        keywords=("three-phase separator", "water boot sizing", "separator with boot", "reflux drum with boot", "overhead drum water boot", "horizontal three-phase separator", "boot diameter", "集液包尺寸", "分水包", "带水包回流罐", "卧式三相分离器", "集液包直径", "油气水分离",),
+        related=("mechanical/S-3001", "mechanical/S-3002", "mechanical/S-2101", "mechanical/S-2102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-3103",
+        name="Three-phase separator with oil bucket and water weir",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size of a lying gas, oil and water separator in which two weirs set the interface without an interface controller: oil flows into a bucket, water passes below it and over its own weir. With the heights of both weirs and how far the interface moves for an error in them."
+        ),
+        methods=("Settling times and balance of the liquid columns",),
+        keywords=("three-phase separator", "bucket and weir separator", "oil bucket water weir", "interface without level control", "weir height difference", "horizontal three-phase separator", "桶堰式三相分离器", "油槽水堰", "油堰水堰高度差", "卧式三相分离器", "三相分离器定径", "油气水分离",),
+        related=("mechanical/S-3001", "mechanical/S-3002", "mechanical/S-3004", "mechanical/S-2101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-3104",
+        name="Vertical three-phase separator",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Diameter, height and levels of an upright gas, oil and water separator. The cross-section is set by the gas, by the oil droplets that rise against the water or by the water droplets that fall against the oil; the times of the liquids set the layers."
+        ),
+        methods=("Gas velocity and droplet velocities against the cross-section",),
+        keywords=("three-phase separator", "vertical three-phase separator", "vertical oil water gas separator", "upright three-phase separator sizing", "three-phase separator diameter", "立式三相分离器", "立式油气水分离器", "三相分离器定径", "油水界面高度", "三相分离器高度", "油气水分离",),
+        related=("mechanical/S-3001", "mechanical/S-3002", "mechanical/S-2001", "mechanical/S-1005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/S-4009",
+        name="Operating range of a sieve tray (performance diagram)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How far vapour and liquid can rise and fall together on a sieve tray before it floods, backs up in the downcomer, carries bubbles down or weeps. With the limit that comes first and the turndown ratio."
+        ),
+        methods=("Flooding, downcomer and weeping limits along constant liquid-to-vapour ratio",),
+        keywords=("tray performance diagram", "operating range of a tray", "sieve tray turndown", "tray operating window", "turndown ratio", "distillation tray hydraulics", "负荷性能图", "塔板操作弹性", "筛板塔操作范围", "塔板负荷性能图", "漏液线液泛线",),
+        related=("mechanical/S-4001", "mechanical/S-4003", "mechanical/S-4004", "mechanical/S-4005",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

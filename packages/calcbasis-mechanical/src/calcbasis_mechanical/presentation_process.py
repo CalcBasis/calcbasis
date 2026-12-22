@@ -106,6 +106,80 @@ PROCESS_SYMBOLS = {
 }
 
 PROCESS = {
+    "mechanical/S-2003": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2003-vertical-separator-design",
+        "guidance": (
+            "Use this for a first complete size of an upright separator or knock-out drum. When the height "
+            "comes out far below three diameters, the horizontal drum of mechanical/S-2103 is often cheaper. "
+            "The gas velocity alone is in mechanical/S-1003. It is part of the hosted service."
+        ),
+    },
+    "mechanical/S-2103": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2103-horizontal-separator-design",
+        "guidance": (
+            "Use this for reflux drums, flash drums and separators with much liquid. It weighs the room for "
+            "liquid against the room for gas, which is tedious by hand. To check a drum you have, take "
+            "mechanical/S-2101 and mechanical/S-2102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/S-2307": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2307-slug-catcher",
+        "guidance": (
+            "Use this at the end of a two-phase pipeline to see how much liquid may arrive at once and how "
+            "many bottles hold it. A flow simulation or a pigging study gives a better slug: enter it as "
+            "slug_length. It is part of the hosted service."
+        ),
+    },
+    "mechanical/S-3101": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3101-three-phase-separator-weir",
+        "guidance": (
+            "Use this for the common production separator with one weir and an interface controller. The "
+            "droplet sizes decide much, so take them from a sample or from operation. With little water "
+            "compare mechanical/S-3102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/S-3102": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3102-separator-water-boot",
+        "guidance": (
+            "Use this for reflux drums and gas separators in which only a little water settles out. When the "
+            "boot becomes wide, a drum with a weir as in mechanical/S-3101 fits better. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/S-3103": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3103-bucket-and-weir-separator",
+        "guidance": (
+            "Use this when the interface should hold itself without a controller. A small difference between "
+            "the densities makes the interface sensitive to the height of the weirs; interface_shift shows "
+            "by how much. With an interface controller take mechanical/S-3101. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/S-3104": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3104-vertical-three-phase-separator",
+        "guidance": (
+            "Use this where the ground is scarce, sand has to be drained or gas prevails. When a liquid sets "
+            "the diameter, a horizontal drum such as mechanical/S-3101 is usually smaller. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/S-4009": {
+        "group": "tray-columns",
+        "slug": "s-4009-tray-operating-range",
+        "guidance": (
+            "Use this after the tray is laid out, to see how far the column can be turned up and down. Run "
+            "it once for each ratio of liquid to vapour to draw the performance diagram. The single limits "
+            "are explained in mechanical/S-4001, mechanical/S-4003 and mechanical/S-4005. It is part of the "
+            "hosted service."
+        ),
+    },
     "mechanical/S-1001": {
         "group": "separation-basics",
         "slug": "s-1001-terminal-velocity",

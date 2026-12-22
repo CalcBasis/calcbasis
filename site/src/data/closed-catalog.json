@@ -69672,6 +69672,4753 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/S-2003",
+      "name": "Complete size of a vertical gas-liquid separator",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Diameter, height, levels and inlet nozzle of an upright separator from the flows, the pressure and the liquid times. The diameter follows from the gas and grows in steps until the vessel is not too slender.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "holdup_time",
+          "description": "Time from the normal to the low level with the inlet shut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "surge_time",
+          "description": "Time from the normal to the high level with the outlet shut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the mesh pad; not used without a mist eliminator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{p}"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level above the lower head seam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest height over diameter, 2 to 10.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "upper end of the usual 3 to 5",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Height between the head seams.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "ratio",
+          "description": "Height over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "nozzle_size",
+          "description": "Least size of the inlet nozzle.",
+          "unit": "mm",
+          "symbol": "d_n",
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level above the lower head seam.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "normal_level",
+          "description": "Normal level above the lower head seam.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_{n}"
+        },
+        {
+          "name": "high_level",
+          "description": "High level above the lower head seam.",
+          "unit": "mm",
+          "symbol": "h_h",
+          "symbol_latex": "h_{h}"
+        },
+        {
+          "name": "nozzle_height",
+          "description": "Middle of the inlet nozzle above the lower head seam.",
+          "unit": "mm",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "gas_load",
+          "description": "Gas velocity over the design velocity.",
+          "unit": "1",
+          "symbol": "x_l",
+          "symbol_latex": "x_{l}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume between the head seams.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gas_diameter",
+          "description": "Least diameter for the gas.",
+          "unit": "mm",
+          "symbol": "D_g",
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "needed_height",
+          "description": "Height before rounding.",
+          "unit": "mm",
+          "symbol": "H_n",
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_l − ρ_g)/ρ_g], K = K_g or from the curve over p, half of it without a mesh pad",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_l - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)\\ \\text{(half without a mesh pad)}"
+        },
+        {
+          "text": "D_g = √[4·Q_g/(π·v_d)], D = next step ≥ D_g with H_n ≤ x_g·D",
+          "latex": "D_g = \\sqrt{\\frac{4 Q_g}{\\pi v_d}}, \\quad D \\ge D_g \\ \\text{with} \\ H_n \\le x_g D"
+        },
+        {
+          "text": "d_n = √[4·(Q_g + Q_l)/(π·v_n)], v_n = 60/√ρ_m (ft/s, lb/ft³)",
+          "latex": "d_n = \\sqrt{\\frac{4 (Q_g + Q_l)}{\\pi v_n}}, \\quad v_n = \\frac{60}{\\sqrt{\\rho_m}}\\ \\text{(ft/s, lb/ft}^3\\text{)}"
+        },
+        {
+          "text": "h_n = h_1 + max[4·Q_l·t_h/(π·D²), 12 in], h_h = h_n + max[4·Q_l·t_s/(π·D²), 6 in]",
+          "latex": "\\begin{gathered} h_n = h_1 + \\max \\left( \\frac{4 Q_l t_h}{\\pi D^2}, 12\\ \\text{in} \\right) \\\\ h_h = h_n + \\max \\left( \\frac{4 Q_l t_s}{\\pi D^2}, 6\\ \\text{in} \\right) \\end{gathered}"
+        },
+        {
+          "text": "h_i = h_h + 12 in + d_n",
+          "latex": "h_i = h_h + 12\\ \\text{in} + d_n"
+        },
+        {
+          "text": "H_n = h_i + 24 in + d_n/2 + s_p + 12 in, without a mesh pad H_n = h_i + 36 in + d_n/2",
+          "latex": "\\begin{gathered} H_n = h_i + 24\\ \\text{in} + \\frac{d_n}{2} + s_p + 12\\ \\text{in} \\\\ \\text{without a mesh pad:} \\quad H_n = h_i + 36\\ \\text{in} + \\frac{d_n}{2} \\end{gathered}"
+        },
+        {
+          "text": "x_D = H/D, x_l = 4·Q_g/(π·D²·v_d), V = π·D²·H/4",
+          "latex": "x_D = \\frac{H}{D}, \\quad x_l = \\frac{4 Q_g}{\\pi D^2 v_d}, \\quad V = \\frac{\\pi D^2 H}{4}"
+        }
+      ],
+      "assumptions": [
+        "The liquid in the lower head is left out.",
+        "The inlet has a deflector or another device that turns the feed away from the liquid."
+      ],
+      "limitations": [
+        "For sizing before the design by a pressure vessel code. Foaming liquids and slugs need more room.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "liquid_heavier",
+          "severity": "hard",
+          "description": "The liquid must be denser than the gas",
+          "hint": "Check whether the two densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        }
+      ],
+      "related": [
+        "mechanical/S-2001",
+        "mechanical/S-1005",
+        "mechanical/S-2101",
+        "mechanical/S-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "vertical separator sizing",
+        "two-phase separator design",
+        "complete separator sizing",
+        "Svrcek Monnery vertical separator",
+        "knock-out drum sizing",
+        "separator diameter and height",
+        "立式气液分离器设计",
+        "立式分离器定径",
+        "两相分离器尺寸",
+        "分离器直径和高度",
+        "分液罐设计"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2003-vertical-separator-design",
+      "guidance": "Use this for a first complete size of an upright separator or knock-out drum. When the height comes out far below three diameters, the horizontal drum of mechanical/S-2103 is often cheaper. The gas velocity alone is in mechanical/S-1003. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "38cefd2860f18ce1",
+      "featured_case": "S-2003-P1",
+      "featured_cases": [
+        {
+          "id": "S-2003-P1",
+          "title": "Example 1 of the course, heights and nozzle",
+          "kind": "published",
+          "source": "Laurance Reid course 2018, example 1: 12 MMSCFD at 600 psig in 35 in. Printed: nozzle 3.99 in, hold-up 12 in, surge at least 6 in, inlet 15.99 in and gas space 38.00 in without a mist eliminator; with 12 in of low level that is 83.99 in. The K value is set so that the diameter is the printed one.",
+          "inputs": {
+            "gas_flow": "340.481763422 m**3/h",
+            "gas_density": "38.6044967312 kg/m**3",
+            "liquid_flow": "0.331307105126 m**3/h",
+            "liquid_density": "499.776057268 kg/m**3",
+            "pressure": "4238.18 kPa",
+            "holdup_time": "3 min",
+            "surge_time": "3 min",
+            "mist_eliminator": "no",
+            "k_factor": ".0600 m/s",
+            "low_level": "304.8 mm",
+            "size_step": "25.4 mm",
+            "largest_ratio": 5
+          },
+          "expect": {
+            "warnings": [
+              "stout"
+            ],
+            "results": {
+              "nozzle_size": {
+                "value": 101.346,
+                "unit": "mm",
+                "rel_tol": 0.002
+              },
+              "needed_height": {
+                "value": 2133.346,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "diameter": {
+                "value": 889.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "normal_level": {
+                "value": 609.6,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "S-2003-V1",
+          "title": "Gas sets the diameter",
+          "kind": "hand_calculation",
+          "source": "K from the curve at 130.5 psia is 0.096912 m/s, 75 % of the allowable velocity 0.723196 m/s, so at least 1712.98 mm; the levels were added up by hand rules in a separate program.",
+          "inputs": {
+            "gas_flow": "6000 m**3/h",
+            "gas_density": "8 kg/m**3",
+            "liquid_flow": "30 m**3/h",
+            "liquid_density": "800 kg/m**3",
+            "pressure": "900 kPa",
+            "holdup_time": "5 min",
+            "surge_time": "3 min"
+          },
+          "expect": {
+            "warnings": [
+              "stout"
+            ],
+            "results": {
+              "diameter": {
+                "value": 1800.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "height": {
+                "value": 3750.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "ratio": {
+                "value": 2.08333333,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "nozzle_size": {
+                "value": 317.305749,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "normal_level": {
+                "value": 1282.43792,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "high_level": {
+                "value": 1871.90067,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "nozzle_height": {
+                "value": 2494.00642,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "needed_height": {
+                "value": 3717.0593,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "gas_diameter": {
+                "value": 1712.97667,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "design_velocity": {
+                "value": 0.723195929,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              },
+              "k_value": {
+                "value": 0.0969119008,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              },
+              "volume": {
+                "value": 9.54258769,
+                "unit": "m**3",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-2103",
+      "name": "Complete size of a horizontal gas-liquid separator",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Diameter, length and levels of a lying separator from the flows, the pressure and the liquid times. The liquid level is placed so that the time of the liquid and the fall of the droplets in the gas need the shortest drum, and the smallest drum that is not too slender is taken.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "holdup_time",
+          "description": "Time from the normal to the low level with the inlet shut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "surge_time",
+          "description": "Time from the normal to the high level with the outlet shut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "least_layer",
+          "description": "Least thickness of a liquid layer, for the level instruments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{l}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest length over diameter, 1.5 to 8. Otherwise the usual value for the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length between the head seams.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level above the lowest point inside.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "normal_level",
+          "description": "Normal level above the lowest point inside.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_{n}"
+        },
+        {
+          "name": "high_level",
+          "description": "High level above the lowest point inside.",
+          "unit": "mm",
+          "symbol": "h_h",
+          "symbol_latex": "h_{h}"
+        },
+        {
+          "name": "gas_height",
+          "description": "Height of the gas space above the high level.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_{g}"
+        },
+        {
+          "name": "nozzle_size",
+          "description": "Least size of the inlet nozzle.",
+          "unit": "mm",
+          "symbol": "d_n",
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "stored_time",
+          "description": "Real time between the low and the high level.",
+          "unit": "min",
+          "symbol": "t_r",
+          "symbol_latex": "t_{r}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume between the head seams.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "liquid_length",
+          "description": "Length for the liquid times.",
+          "unit": "mm",
+          "symbol": "L_l",
+          "symbol_latex": "L_{l}"
+        },
+        {
+          "name": "gas_length",
+          "description": "Length for the fall of the droplets in the gas.",
+          "unit": "mm",
+          "symbol": "L_g",
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_l − ρ_g)/ρ_g], K = K_g or from the curve over p",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_l - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)"
+        },
+        {
+          "text": "A(h) = D²/4·arccos(1 − 2·h/D) − (D/2 − h)·√[h·(D − h)]",
+          "latex": "A(h) = \\frac{D^2}{4} \\arccos \\left( 1 - \\frac{2 h}{D} \\right) - \\left( \\frac{D}{2} - h \\right) \\sqrt{h (D - h)}"
+        },
+        {
+          "text": "h_1 = 0.5·D + 7 in (D in ft, result in in), h_g = D − h_h ≥ max(0.2·D, 12 in), with a mesh pad 24 in",
+          "latex": "\\begin{gathered} h_1 = 0.5 D + 7\\ \\text{in} \\quad (D\\ \\text{in ft, result in in}) \\\\ h_g = D - h_h \\ge \\max (0.2 D, 12\\ \\text{in}), \\ \\text{with a mesh pad}\\ 24\\ \\text{in} \\end{gathered}"
+        },
+        {
+          "text": "L_l = Q_l·(t_h + t_s)/[A(h_h) − A(h_1)]",
+          "latex": "L_l = \\frac{Q_l (t_h + t_s)}{A(h_h) - A(h_1)}"
+        },
+        {
+          "text": "L_g = Q_g·h_g/[A(h_g)·v_d]",
+          "latex": "L_g = \\frac{Q_g h_g}{A(h_g) v_d}"
+        },
+        {
+          "text": "h_h from min max(L_l, L_g), D = least step with max(L_l, L_g) ≤ x_g·D, L ≥ 1.5·D",
+          "latex": "\\min_{h_h} \\max (L_l, L_g) \\le x_g D, \\quad L \\ge 1.5 D"
+        },
+        {
+          "text": "A(h_n) = A(h_1) + t_h/(t_h + t_s)·[A(h_h) − A(h_1)]",
+          "latex": "A(h_n) = A(h_1) + \\frac{t_h}{t_h + t_s} [A(h_h) - A(h_1)]"
+        },
+        {
+          "text": "d_n = √[4·(Q_g + Q_l)/(π·v_n)], v_n = 60/√ρ_m (ft/s, lb/ft³), t_r = L·[A(h_h) − A(h_1)]/Q_l",
+          "latex": "d_n = \\sqrt{\\frac{4 (Q_g + Q_l)}{\\pi v_n}}, \\quad v_n = \\frac{60}{\\sqrt{\\rho_m}}\\ \\text{(ft/s, lb/ft}^3\\text{)}, \\quad t_r = \\frac{L [A(h_h) - A(h_1)]}{Q_l}"
+        },
+        {
+          "text": "x_D = L/D, V = π·D²·L/4",
+          "latex": "x_D = \\frac{L}{D}, \\quad V = \\frac{\\pi D^2 L}{4}"
+        }
+      ],
+      "assumptions": [
+        "The heads are left out: they add volume and length.",
+        "Droplets reach the liquid when they fall with the design velocity through the height of the gas space.",
+        "At least one layer of least_layer lies between the low and the high level."
+      ],
+      "limitations": [
+        "For sizing before the design by a pressure vessel code. Foaming liquids and slugs need more room.",
+        "The drum with the least diameter is not always the cheapest; try other values of largest_ratio.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "liquid_heavier",
+          "severity": "hard",
+          "description": "The liquid must be denser than the gas",
+          "hint": "Check whether the two densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        },
+        {
+          "title": "CalcBasis derivation: droplets that settle while the liquids flow through the vessel",
+          "license_status": "own_derivation",
+          "note": "Each droplet must cross its layer in the time in which the layer passes the settling section; the levels follow from the areas of circular segments."
+        }
+      ],
+      "related": [
+        "mechanical/S-2101",
+        "mechanical/S-2102",
+        "mechanical/S-1005",
+        "mechanical/S-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "horizontal separator sizing",
+        "horizontal two-phase separator design",
+        "horizontal drum sizing",
+        "Svrcek Monnery horizontal separator",
+        "separator diameter and length",
+        "reflux drum sizing",
+        "卧式气液分离器设计",
+        "卧式分离器定径",
+        "卧式两相分离器尺寸",
+        "分离器直径和长度",
+        "回流罐尺寸"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2103-horizontal-separator-design",
+      "guidance": "Use this for reflux drums, flash drums and separators with much liquid. It weighs the room for liquid against the room for gas, which is tedious by hand. To check a drum you have, take mechanical/S-2101 and mechanical/S-2102. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2f51f0639e5eb3d7",
+      "featured_case": "S-2103-V4",
+      "featured_cases": [
+        {
+          "id": "S-2103-V4",
+          "title": "Lengths by hand for the chosen drum",
+          "kind": "hand_calculation",
+          "source": "With 1650 mm and 24 in of gas space the low level is 246.55 mm. Areas by numerical integration of the circle: 1.420453 and 0.200005 m²; 4 m³ need 3.277486 m, and 3.3 m hold the flow for 8.05495 min.",
+          "inputs": {
+            "gas_flow": "6000 m**3/h",
+            "gas_density": "8 kg/m**3",
+            "liquid_flow": "30 m**3/h",
+            "liquid_density": "800 kg/m**3",
+            "pressure": "900 kPa",
+            "holdup_time": "5 min",
+            "surge_time": "3 min"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "liquid_length": {
+                "value": 3277.48607,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "stored_time": {
+                "value": 8.05495414,
+                "unit": "min",
+                "rel_tol": 1e-05
+              },
+              "diameter": {
+                "value": 1650.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "length": {
+                "value": 3300.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-2307",
+      "name": "Slug catcher: slug volume and storage bottles",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Length and volume of the largest slug from a two-phase pipeline, the volume that a finger-type slug catcher has to store while its outlet runs, and the number and length of its bottles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipe_diameter",
+          "description": "Inside diameter of the pipeline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "mixture_velocity",
+          "description": "Velocity of gas and liquid together in the pipeline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the slug catcher.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "bottle_diameter",
+          "description": "Inside diameter of a bottle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "drain_flow",
+          "description": "Liquid flow that the outlet takes while the slug arrives.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_d",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing drained, on the safe side",
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "slug_length",
+          "description": "Largest slug from a flow simulation or from operation. Otherwise the formula of Brill is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "length_factor",
+          "description": "Largest over mean slug length, 1 to 10.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.7,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{L}"
+        },
+        {
+          "name": "slug_holdup",
+          "description": "Share of liquid in the slug, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "slug without gas, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{H}"
+        },
+        {
+          "name": "margin",
+          "description": "Margin on the volume, 1 to 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.15,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{m}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Largest gas velocity in a bottle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value in the source",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Gas in the fullest bottle over the average, 1 to 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{d}"
+        },
+        {
+          "name": "bottles",
+          "description": "Number of bottles, if it is chosen. Otherwise the least number for the gas is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 200,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "bottle_slope",
+          "description": "Slope of the storage part in percent, for example 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "usual slope is 1 to 1.5 %",
+            "unit": "1"
+          },
+          "symbol_latex": "i_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slug_length",
+          "description": "Largest slug.",
+          "unit": "m",
+          "symbol": "L_m",
+          "symbol_latex": "L_{m}"
+        },
+        {
+          "name": "slug_volume",
+          "description": "Liquid in the largest slug.",
+          "unit": "m**3",
+          "symbol": "V_s",
+          "symbol_latex": "V_{s}"
+        },
+        {
+          "name": "storage_volume",
+          "description": "Volume to be stored, with margin.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "bottles_for_gas",
+          "description": "Least number of bottles for the gas.",
+          "unit": "1",
+          "symbol": "n_m",
+          "symbol_latex": "n_{m}"
+        },
+        {
+          "name": "bottles_used",
+          "description": "Number of bottles used.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "storage_length",
+          "description": "Length of the storage part of each bottle.",
+          "unit": "m",
+          "symbol": "L_b",
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "total_length",
+          "description": "Storage length of all bottles together.",
+          "unit": "m",
+          "symbol": "L_t",
+          "symbol_latex": "L_{t}"
+        },
+        {
+          "name": "bottle_drop",
+          "description": "Fall of the storage part from end to end.",
+          "unit": "mm",
+          "symbol": "h_z",
+          "symbol_latex": "h_{z}"
+        },
+        {
+          "name": "gas_velocity_used",
+          "description": "Gas velocity in the fullest bottle.",
+          "unit": "m/s",
+          "symbol": "v_b",
+          "symbol_latex": "v_{b}"
+        },
+        {
+          "name": "arrival_time",
+          "description": "Time in which the slug arrives.",
+          "unit": "s",
+          "symbol": "t_a",
+          "symbol_latex": "t_{a}"
+        },
+        {
+          "name": "liquid_rate",
+          "description": "Liquid flow while the slug arrives.",
+          "unit": "m**3/h",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_slug_length",
+          "description": "Mean slug length.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "drained_volume",
+          "description": "Liquid drained while the slug arrives.",
+          "unit": "m**3",
+          "symbol": "V_d",
+          "symbol_latex": "V_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ln L_0 = −3.781 + 5.441·√(ln d + 3.673) + 0.059·ln v_m (m, m/s)",
+          "latex": "\\ln L_0 = -3.781 + 5.441 \\sqrt{\\ln d + 3.673} + 0.059 \\ln v_m \\quad \\text{(m, m/s)}"
+        },
+        {
+          "text": "L_m = max(x_L·L_0, 32·d) or L_g",
+          "latex": "L_m = \\max (x_L L_0, 32 d) \\ \\text{or} \\ L_g"
+        },
+        {
+          "text": "V_s = π·d²/4·L_m·x_H, t_a = L_m/v_m, Q_s = V_s/t_a",
+          "latex": "V_s = \\frac{\\pi d^2}{4} L_m x_H, \\quad t_a = \\frac{L_m}{v_m}, \\quad Q_s = \\frac{V_s}{t_a}"
+        },
+        {
+          "text": "V_d = min(Q_d·t_a, V_s), V = x_m·(V_s − V_d)",
+          "latex": "V_d = \\min (Q_d t_a, V_s), \\quad V = x_m (V_s - V_d)"
+        },
+        {
+          "text": "n_m = next whole number ≥ 4·x_d·Q_g/(π·D_b²·v_g), n = n_g or n_m",
+          "latex": "n_m = \\left\\lceil \\frac{4 x_d Q_g}{\\pi D_b^2 v_g} \\right\\rceil, \\quad n = n_g \\ \\text{or} \\ n_m"
+        },
+        {
+          "text": "L_b = 4·V/(π·D_b²·n), L_t = n·L_b, h_z = L_b·i_b/100, v_b = 4·x_d·Q_g/(π·D_b²·n)",
+          "latex": "L_b = \\frac{4 V}{\\pi D_b^2 n}, \\quad L_t = n L_b, \\quad h_z = \\frac{L_b i_b}{100}, \\quad v_b = \\frac{4 x_d Q_g}{\\pi D_b^2 n}"
+        }
+      ],
+      "assumptions": [
+        "One slug arrives into empty bottles, and the outlet runs evenly meanwhile.",
+        "All bottles fill alike."
+      ],
+      "limitations": [
+        "Only the storage part is sized. The part in front of it, where gas and liquid separate, and the splitter and gas risers come on top; the source gives them a slope of 2.5 to 5 %.",
+        "The slug formula rests on large pipelines at moderate velocities. Liquid swept out by a pig or during start-up is often more and is not covered: give slug_length for it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A new approach for sizing finger-type (multiple-pipe) slug catchers",
+          "license_status": "method_cited",
+          "publisher": "Gas Processing & LNG",
+          "year": 2015,
+          "url": "https://www.gasprocessingnews.com/articles/2015/06/a-new-approach-for-sizing-finger-type-multiple-pipe-slug-catchers",
+          "note": "Read for the slug length attributed to Brill, the largest slug of 4.7 times the mean, the gas velocity of 1 m/s in a bottle, the distribution factor of 1.2 and the margin of 1.15. The article of Brill was not read."
+        },
+        {
+          "title": "CalcBasis derivation: volume balance while a slug arrives",
+          "license_status": "own_derivation",
+          "note": "The slug enters with the velocity of the mixture and the liquid outlet runs at the same time."
+        }
+      ],
+      "related": [
+        "mechanical/S-2101",
+        "mechanical/P-331",
+        "mechanical/S-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "slug catcher sizing",
+        "finger-type slug catcher",
+        "slug length",
+        "slug volume",
+        "Brill slug length",
+        "multiple pipe slug catcher",
+        "pipeline liquid slug",
+        "段塞流捕集器",
+        "指状段塞流捕集器",
+        "段塞长度",
+        "段塞体积",
+        "液塞捕集器"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2307-slug-catcher",
+      "guidance": "Use this at the end of a two-phase pipeline to see how much liquid may arrive at once and how many bottles hold it. A flow simulation or a pigging study gives a better slug: enter it as slug_length. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "04f5860c4ec27bde",
+      "featured_case": "S-2307-V3",
+      "featured_cases": [
+        {
+          "id": "S-2307-V3",
+          "title": "Slug length known",
+          "kind": "hand_calculation",
+          "source": "500 m in 500 mm with 90 % liquid are 88.357293 m³. At 2.5 m/s it arrives in 200 s, in which 360 m³/h take 20 m³. With 10 % margin 75.193023 m³ go into 4 bottles of 1 m, 23.934683 m each.",
+          "inputs": {
+            "pipe_diameter": "500 mm",
+            "mixture_velocity": "2.5 m/s",
+            "gas_flow": "9000 m**3/h",
+            "bottle_diameter": "1000 mm",
+            "slug_length": "500 m",
+            "slug_holdup": 0.9,
+            "drain_flow": "360 m**3/h",
+            "margin": 1.1,
+            "bottles": 4
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "slug_volume": {
+                "value": 88.3572934,
+                "unit": "m**3",
+                "rel_tol": 1e-06
+              },
+              "arrival_time": {
+                "value": 200.0,
+                "unit": "s",
+                "rel_tol": 1e-06
+              },
+              "drained_volume": {
+                "value": 20.0,
+                "unit": "m**3",
+                "rel_tol": 1e-06
+              },
+              "storage_volume": {
+                "value": 75.1930227,
+                "unit": "m**3",
+                "rel_tol": 1e-06
+              },
+              "storage_length": {
+                "value": 23.9346825,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "bottles_for_gas": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "mean_slug_length": {
+                "value": 106.382979,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "gas_velocity_used": {
+                "value": 0.954929659,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-3101",
+      "name": "Horizontal three-phase separator with a weir",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Diameter, length, weir height and interface level of a lying gas, oil and water separator with one weir: the water leaves in front of the weir, the oil flows over it. The levels are placed so that times and droplets need the shortest drum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Flow of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_o",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "oil_viscosity",
+          "description": "Dynamic viscosity of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_o",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{o}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{w}"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "water_viscosity",
+          "description": "Dynamic viscosity of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{w}"
+        },
+        {
+          "name": "oil_droplet",
+          "description": "Smallest oil droplet that must rise out of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "water_droplet",
+          "description": "Smallest water droplet that must fall out of the oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "oil_time",
+          "description": "Least time of the oil in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "water_time",
+          "description": "Least time of the water in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "oil_surge_time",
+          "description": "Time in which the oil flow fills its compartment from the low level to the weir.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "lower end of the usual 5 to 10 min",
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "least_layer",
+          "description": "Least thickness of a liquid layer, for the level instruments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{l}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest length over diameter, 1.5 to 8. Otherwise the usual value for the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length between the head seams.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "weir_height",
+          "description": "Height of the weir, equal to the oil level.",
+          "unit": "mm",
+          "symbol": "h_w",
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "interface_height",
+          "description": "Level between water and oil.",
+          "unit": "mm",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "weir_position",
+          "description": "Weir from the head seam at the inlet.",
+          "unit": "mm",
+          "symbol": "l_w",
+          "symbol_latex": "l_{w}"
+        },
+        {
+          "name": "compartment_length",
+          "description": "Length of the oil compartment behind the weir.",
+          "unit": "mm",
+          "symbol": "L_c",
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level in the oil compartment.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "settling_length",
+          "description": "Length of the settling section that is needed.",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "needed_length",
+          "description": "Whole length that is needed before rounding.",
+          "unit": "mm",
+          "symbol": "L_n",
+          "symbol_latex": "L_{n}"
+        },
+        {
+          "name": "governing",
+          "description": "What sets the settling length: 1 time of the oil, 2 time of the water, 3 oil droplets in the water, 4 water droplets in the oil, 5 droplets in the gas.",
+          "unit": "1",
+          "symbol": "i_g",
+          "symbol_latex": "i_{g}"
+        },
+        {
+          "name": "gas_height",
+          "description": "Height of the gas space.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_{g}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rise_velocity",
+          "description": "Rise of the oil droplets in the water.",
+          "unit": "mm/s",
+          "symbol": "w_o",
+          "symbol_latex": "w_{o}"
+        },
+        {
+          "name": "fall_velocity",
+          "description": "Fall of the water droplets in the oil.",
+          "unit": "mm/s",
+          "symbol": "w_w",
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_o − ρ_g)/ρ_g], K = K_g or from the curve over p",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_o - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)"
+        },
+        {
+          "text": "w_o = g·d_o²·(ρ_w − ρ_o)/(18·μ_w), w_w = g·d_w²·(ρ_w − ρ_o)/(18·μ_o)",
+          "latex": "w_o = \\frac{g d_o^2 (\\rho_w - \\rho_o)}{18 \\mu_w}, \\quad w_w = \\frac{g d_w^2 (\\rho_w - \\rho_o)}{18 \\mu_o}"
+        },
+        {
+          "text": "A(h) = D²/4·arccos(1 − 2·h/D) − (D/2 − h)·√[h·(D − h)]",
+          "latex": "A(h) = \\frac{D^2}{4} \\arccos \\left( 1 - \\frac{2 h}{D} \\right) - \\left( \\frac{D}{2} - h \\right) \\sqrt{h (D - h)}"
+        },
+        {
+          "text": "L_s = max{Q_o·t_o/[A(h_w) − A(h_i)], Q_w·t_w/A(h_i), Q_w·h_i/[A(h_i)·w_o], Q_o·(h_w − h_i)/([A(h_w) − A(h_i)]·w_w), Q_g·h_g/[A(h_g)·v_d]}",
+          "latex": "\\begin{gathered} L_s = \\max \\left\\{ \\frac{Q_o t_o}{A(h_w) - A(h_i)}, \\frac{Q_w t_w}{A(h_i)}, \\frac{Q_w h_i}{A(h_i) w_o}, \\right. \\\\ \\left. \\frac{Q_o (h_w - h_i)}{[A(h_w) - A(h_i)] w_w}, \\frac{Q_g h_g}{A(h_g) v_d} \\right\\} \\end{gathered}"
+        },
+        {
+          "text": "L_c = max{Q_o·t_s/[A(h_w) − A(h_1)], s}, h_1 = 0.5·D + 7 in (D in ft, result in in)",
+          "latex": "L_c = \\max \\left[ \\frac{Q_o t_s}{A(h_w) - A(h_1)}, s \\right], \\quad h_1 = 0.5 D + 7\\ \\text{in} \\quad (D\\ \\text{in ft, result in in})"
+        },
+        {
+          "text": "L_n = L_s + L_c, h_w and h_i from min L_n, D = least step with L_n ≤ x_g·D, L ≥ 1.5·D",
+          "latex": "L_n = L_s + L_c, \\quad \\min_{h_w, h_i} L_n \\le x_g D, \\quad L \\ge 1.5 D"
+        },
+        {
+          "text": "h_g = D − h_w ≥ max(0.2·D, 12 in), with a mesh pad 24 in; x_D = L/D, l_w = L − L_c",
+          "latex": "h_g = D - h_w \\ge \\max (0.2 D, 12\\ \\text{in}), \\ \\text{with a mesh pad}\\ 24\\ \\text{in}, \\quad x_D = \\frac{L}{D}, \\quad l_w = L - L_c"
+        }
+      ],
+      "assumptions": [
+        "The heads and the height of the oil over the crest of the weir are left out.",
+        "Droplets fall and rise by Stokes' law in still liquid, without crowding; above a Reynolds number of 1 they are slower and a warning is given.",
+        "Both liquids fill their layers evenly over the settling length; the gas passes the settling length only."
+      ],
+      "limitations": [
+        "Emulsions, foam, sand and slugs are not covered; the times come from tests or experience.",
+        "For sizing before the design by a pressure vessel code.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "densities_rise",
+          "severity": "hard",
+          "description": "The densities must rise from the gas over the light to the heavy liquid",
+          "hint": "Check whether two of the densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: droplets that settle while the liquids flow through the vessel",
+          "license_status": "own_derivation",
+          "note": "Each droplet must cross its layer in the time in which the layer passes the settling section; the levels follow from the areas of circular segments."
+        },
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3002",
+        "mechanical/S-3004",
+        "mechanical/S-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "three-phase separator",
+        "horizontal three-phase separator",
+        "three-phase separator with weir",
+        "overflow weir separator",
+        "oil water interface level",
+        "production separator sizing",
+        "free water separator",
+        "卧式三相分离器",
+        "溢流堰三相分离器",
+        "三相分离器定径",
+        "油水界面高度",
+        "堰板高度",
+        "油气水分离"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3101-three-phase-separator-weir",
+      "guidance": "Use this for the common production separator with one weir and an interface controller. The droplet sizes decide much, so take them from a sample or from operation. With little water compare mechanical/S-3102. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "394981921f519735",
+      "featured_case": "S-3101-V4",
+      "featured_cases": [
+        {
+          "id": "S-3101-V4",
+          "title": "Settling section by hand",
+          "kind": "hand_calculation",
+          "source": "At the levels 1490.40 and 576.98 mm in 2100 mm the circle, integrated numerically, gives 0.773165 m² of water and 1.855597 m² of oil. 8 m³ of oil need 4.31128 m, 3.3333 m³ of water 4.31128 m. Stokes: 1.712272 and 2.157463 mm/s.",
+          "inputs": {
+            "gas_flow": "4000 m**3/h",
+            "gas_density": "25 kg/m**3",
+            "oil_flow": "60 m**3/h",
+            "oil_density": "830 kg/m**3",
+            "oil_viscosity": "5 mPa*s",
+            "water_flow": "25 m**3/h",
+            "water_density": "1050 kg/m**3",
+            "water_viscosity": "0.7 mPa*s",
+            "oil_droplet": "100 um",
+            "water_droplet": "300 um",
+            "oil_time": "8 min",
+            "water_time": "8 min",
+            "pressure": "3000 kPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "settling_length": {
+                "value": 4311.28195,
+                "unit": "mm",
+                "rel_tol": 5e-05
+              },
+              "rise_velocity": {
+                "value": 1.71227222,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              },
+              "fall_velocity": {
+                "value": 2.157463,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-3102",
+      "name": "Horizontal separator with a water boot",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Diameter, length and levels of a lying separator for gas, oil and little water, with diameter and water height of the boot below it. Water droplets must fall to the bottom of the drum, and in the boot the water must sink slower than the oil droplets rise.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Flow of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_o",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "oil_viscosity",
+          "description": "Dynamic viscosity of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_o",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{o}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{w}"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "water_viscosity",
+          "description": "Dynamic viscosity of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{w}"
+        },
+        {
+          "name": "oil_droplet",
+          "description": "Smallest oil droplet that must rise out of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "water_droplet",
+          "description": "Smallest water droplet that must fall out of the oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "oil_time",
+          "description": "Least time of the oil in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "water_time",
+          "description": "Least time of the water in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "surge_time",
+          "description": "Time from the normal to the high level with the oil outlet shut.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "lower end of the usual 5 to 10 min",
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "boot_step",
+          "description": "Step of the diameter of the boot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 50.0,
+            "reason": "about 2 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{b}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "least_layer",
+          "description": "Least thickness of a liquid layer, for the level instruments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{l}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest length over diameter, 1.5 to 8. Otherwise the usual value for the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length between the head seams.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "boot_diameter",
+          "description": "Inside diameter of the boot.",
+          "unit": "mm",
+          "symbol": "D_b",
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "boot_water_height",
+          "description": "Height of the water in the boot.",
+          "unit": "mm",
+          "symbol": "h_b",
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level above the lowest point of the drum.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "normal_level",
+          "description": "Normal level above the lowest point of the drum.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_{n}"
+        },
+        {
+          "name": "high_level",
+          "description": "High level above the lowest point of the drum.",
+          "unit": "mm",
+          "symbol": "h_h",
+          "symbol_latex": "h_{h}"
+        },
+        {
+          "name": "gas_height",
+          "description": "Height of the gas space above the high level.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_{g}"
+        },
+        {
+          "name": "governing",
+          "description": "What sets the length: 1 time of the oil, 2 water droplets in the oil, 3 droplets in the gas.",
+          "unit": "1",
+          "symbol": "i_g",
+          "symbol_latex": "i_{g}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "oil_length",
+          "description": "Length for the oil times.",
+          "unit": "mm",
+          "symbol": "L_o",
+          "symbol_latex": "L_{o}"
+        },
+        {
+          "name": "droplet_length",
+          "description": "Length for the fall of the water droplets.",
+          "unit": "mm",
+          "symbol": "L_w",
+          "symbol_latex": "L_{w}"
+        },
+        {
+          "name": "gas_length",
+          "description": "Length for the fall of the droplets in the gas.",
+          "unit": "mm",
+          "symbol": "L_g",
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "least_boot",
+          "description": "Diameter of the boot before rounding.",
+          "unit": "mm",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        },
+        {
+          "name": "rise_velocity",
+          "description": "Rise of the oil droplets in the water.",
+          "unit": "mm/s",
+          "symbol": "w_o",
+          "symbol_latex": "w_{o}"
+        },
+        {
+          "name": "fall_velocity",
+          "description": "Fall of the water droplets in the oil.",
+          "unit": "mm/s",
+          "symbol": "w_w",
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_o − ρ_g)/ρ_g], K = K_g or from the curve over p",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_o - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)"
+        },
+        {
+          "text": "w_o = g·d_o²·(ρ_w − ρ_o)/(18·μ_w), w_w = g·d_w²·(ρ_w − ρ_o)/(18·μ_o)",
+          "latex": "w_o = \\frac{g d_o^2 (\\rho_w - \\rho_o)}{18 \\mu_w}, \\quad w_w = \\frac{g d_w^2 (\\rho_w - \\rho_o)}{18 \\mu_o}"
+        },
+        {
+          "text": "A(h) = D²/4·arccos(1 − 2·h/D) − (D/2 − h)·√[h·(D − h)]",
+          "latex": "A(h) = \\frac{D^2}{4} \\arccos \\left( 1 - \\frac{2 h}{D} \\right) - \\left( \\frac{D}{2} - h \\right) \\sqrt{h (D - h)}"
+        },
+        {
+          "text": "h_1 = 0.5·D + 7 in (D in ft, result in in), h_g = D − h_h ≥ max(0.2·D, 12 in), with a mesh pad 24 in",
+          "latex": "h_1 = 0.5 D + 7\\ \\text{in} \\quad (D\\ \\text{in ft, result in in}), \\quad h_g = D - h_h"
+        },
+        {
+          "text": "L_o = Q_o·(t_o + t_s)/[A(h_h) − A(h_1)]",
+          "latex": "L_o = \\frac{Q_o (t_o + t_s)}{A(h_h) - A(h_1)}"
+        },
+        {
+          "text": "L_w = max over h = h_1, h_h of Q_o·h/[A(h)·w_w], L_g = Q_g·h_g/[A(h_g)·v_d]",
+          "latex": "L_w = \\max_{h = h_1, h_h} \\frac{Q_o h}{A(h) w_w}, \\quad L_g = \\frac{Q_g h_g}{A(h_g) v_d}"
+        },
+        {
+          "text": "h_h from min max(L_o, L_w, L_g), D = least step with this length ≤ x_g·D, L ≥ 1.5·D",
+          "latex": "\\min_{h_h} \\max (L_o, L_w, L_g) \\le x_g D, \\quad L \\ge 1.5 D"
+        },
+        {
+          "text": "A(h_n) = A(h_1) + t_o/(t_o + t_s)·[A(h_h) − A(h_1)]",
+          "latex": "A(h_n) = A(h_1) + \\frac{t_o}{t_o + t_s} [A(h_h) - A(h_1)]"
+        },
+        {
+          "text": "D_n = √[4·Q_w/(π·w_o)], h_b = max[4·Q_w·t_w/(π·D_b²), s_l], x_D = L/D",
+          "latex": "D_n = \\sqrt{\\frac{4 Q_w}{\\pi w_o}}, \\quad h_b = \\max \\left( \\frac{4 Q_w t_w}{\\pi D_b^2}, s_l \\right), \\quad x_D = \\frac{L}{D}"
+        }
+      ],
+      "assumptions": [
+        "oil_time is the time from the normal to the low level of the oil, water_time the time of the water in the boot.",
+        "The interface stays in the boot; the drum holds oil only.",
+        "Droplets fall and rise by Stokes' law in still liquid, without crowding; above a Reynolds number of 1 they are slower and a warning is given."
+      ],
+      "limitations": [
+        "Room between the water in the boot and the drum, for the interface to move, is to be added to the height of the boot.",
+        "For sizing before the design by a pressure vessel code. Emulsions and foam are not covered.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "densities_rise",
+          "severity": "hard",
+          "description": "The densities must rise from the gas over the light to the heavy liquid",
+          "hint": "Check whether two of the densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: droplets that settle while the liquids flow through the vessel",
+          "license_status": "own_derivation",
+          "note": "Each droplet must cross its layer in the time in which the layer passes the settling section; the levels follow from the areas of circular segments."
+        },
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3002",
+        "mechanical/S-2101",
+        "mechanical/S-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "three-phase separator",
+        "water boot sizing",
+        "separator with boot",
+        "reflux drum with boot",
+        "overhead drum water boot",
+        "horizontal three-phase separator",
+        "boot diameter",
+        "集液包尺寸",
+        "分水包",
+        "带水包回流罐",
+        "卧式三相分离器",
+        "集液包直径",
+        "油气水分离"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3102-separator-water-boot",
+      "guidance": "Use this for reflux drums and gas separators in which only a little water settles out. When the boot becomes wide, a drum with a weir as in mechanical/S-3101 fits better. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a3f217ff9dd4a6ee",
+      "featured_case": "S-3102-V4",
+      "featured_cases": [
+        {
+          "id": "S-3102-V4",
+          "title": "Boot by hand",
+          "kind": "hand_calculation",
+          "source": "Oil droplets of 100 µm rise at 1.712272 mm/s. 1 m³/h of water sinks that fast in 454.4827 mm; the next step is 500 mm. 8 min of water fill 679.0611 mm.",
+          "inputs": {
+            "gas_flow": "4000 m**3/h",
+            "gas_density": "25 kg/m**3",
+            "oil_flow": "60 m**3/h",
+            "oil_density": "830 kg/m**3",
+            "oil_viscosity": "5 mPa*s",
+            "water_flow": "1 m**3/h",
+            "water_density": "1050 kg/m**3",
+            "water_viscosity": "0.7 mPa*s",
+            "oil_droplet": "100 um",
+            "water_droplet": "300 um",
+            "oil_time": "8 min",
+            "water_time": "8 min",
+            "pressure": "3000 kPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "rise_velocity": {
+                "value": 1.71227222,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              },
+              "least_boot": {
+                "value": 454.482749,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "boot_diameter": {
+                "value": 500.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "boot_water_height": {
+                "value": 679.061091,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-3103",
+      "name": "Three-phase separator with oil bucket and water weir",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Size of a lying gas, oil and water separator in which two weirs set the interface without an interface controller: oil flows into a bucket, water passes below it and over its own weir. With the heights of both weirs and how far the interface moves for an error in them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Flow of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_o",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "oil_viscosity",
+          "description": "Dynamic viscosity of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_o",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{o}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{w}"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "water_viscosity",
+          "description": "Dynamic viscosity of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{w}"
+        },
+        {
+          "name": "oil_droplet",
+          "description": "Smallest oil droplet that must rise out of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "water_droplet",
+          "description": "Smallest water droplet that must fall out of the oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "oil_time",
+          "description": "Least time of the oil in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "water_time",
+          "description": "Least time of the water in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "oil_surge_time",
+          "description": "Time in which the oil flow fills its compartment from the low level to the weir.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "lower end of the usual 5 to 10 min",
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "water_surge_time",
+          "description": "Time in which the water flow fills its compartment from the low level to the weir.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_u",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "lower end of the usual 5 to 10 min",
+            "unit": "min"
+          },
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "least_layer",
+          "description": "Least thickness of a liquid layer, for the level instruments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{l}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest length over diameter, 1.5 to 8. Otherwise the usual value for the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length between the head seams.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "oil_weir_height",
+          "description": "Height of the edge of the oil bucket, equal to the oil level.",
+          "unit": "mm",
+          "symbol": "h_w",
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "water_weir_height",
+          "description": "Height of the water weir.",
+          "unit": "mm",
+          "symbol": "h_u",
+          "symbol_latex": "h_u"
+        },
+        {
+          "name": "weir_difference",
+          "description": "Oil weir above water weir.",
+          "unit": "mm",
+          "symbol": "Δh",
+          "symbol_latex": "\\Delta h"
+        },
+        {
+          "name": "interface_height",
+          "description": "Level between water and oil.",
+          "unit": "mm",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "interface_shift",
+          "description": "Movement of the interface for a change in the height of the water weir.",
+          "unit": "1",
+          "symbol": "x_h",
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "bucket_length",
+          "description": "Length of the oil bucket.",
+          "unit": "mm",
+          "symbol": "L_c",
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "water_compartment_length",
+          "description": "Length of the water compartment.",
+          "unit": "mm",
+          "symbol": "L_u",
+          "symbol_latex": "L_{u}"
+        },
+        {
+          "name": "low_level",
+          "description": "Low level in both compartments.",
+          "unit": "mm",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "settling_length",
+          "description": "Length of the settling section that is needed.",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "needed_length",
+          "description": "Whole length that is needed before rounding.",
+          "unit": "mm",
+          "symbol": "L_n",
+          "symbol_latex": "L_{n}"
+        },
+        {
+          "name": "governing",
+          "description": "What sets the settling length: 1 time of the oil, 2 time of the water, 3 oil droplets in the water, 4 water droplets in the oil, 5 droplets in the gas.",
+          "unit": "1",
+          "symbol": "i_g",
+          "symbol_latex": "i_{g}"
+        },
+        {
+          "name": "gas_height",
+          "description": "Height of the gas space.",
+          "unit": "mm",
+          "symbol": "h_g",
+          "symbol_latex": "h_{g}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rise_velocity",
+          "description": "Rise of the oil droplets in the water.",
+          "unit": "mm/s",
+          "symbol": "w_o",
+          "symbol_latex": "w_{o}"
+        },
+        {
+          "name": "fall_velocity",
+          "description": "Fall of the water droplets in the oil.",
+          "unit": "mm/s",
+          "symbol": "w_w",
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_o − ρ_g)/ρ_g], K = K_g or from the curve over p",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_o - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)"
+        },
+        {
+          "text": "w_o = g·d_o²·(ρ_w − ρ_o)/(18·μ_w), w_w = g·d_w²·(ρ_w − ρ_o)/(18·μ_o)",
+          "latex": "w_o = \\frac{g d_o^2 (\\rho_w - \\rho_o)}{18 \\mu_w}, \\quad w_w = \\frac{g d_w^2 (\\rho_w - \\rho_o)}{18 \\mu_o}"
+        },
+        {
+          "text": "A(h) = D²/4·arccos(1 − 2·h/D) − (D/2 − h)·√[h·(D − h)]",
+          "latex": "A(h) = \\frac{D^2}{4} \\arccos \\left( 1 - \\frac{2 h}{D} \\right) - \\left( \\frac{D}{2} - h \\right) \\sqrt{h (D - h)}"
+        },
+        {
+          "text": "L_s = max{Q_o·t_o/[A(h_w) − A(h_i)], Q_w·t_w/A(h_i), Q_w·h_i/[A(h_i)·w_o], Q_o·(h_w − h_i)/([A(h_w) − A(h_i)]·w_w), Q_g·h_g/[A(h_g)·v_d]}",
+          "latex": "\\begin{gathered} L_s = \\max \\left\\{ \\frac{Q_o t_o}{A(h_w) - A(h_i)}, \\frac{Q_w t_w}{A(h_i)}, \\frac{Q_w h_i}{A(h_i) w_o}, \\right. \\\\ \\left. \\frac{Q_o (h_w - h_i)}{[A(h_w) - A(h_i)] w_w}, \\frac{Q_g h_g}{A(h_g) v_d} \\right\\} \\end{gathered}"
+        },
+        {
+          "text": "h_u = h_i + (h_w − h_i)·ρ_o/ρ_w, Δh = h_w − h_u, x_h = 1/(1 − ρ_o/ρ_w)",
+          "latex": "h_u = h_i + (h_w - h_i) \\frac{\\rho_o}{\\rho_w}, \\quad \\Delta h = h_w - h_u, \\quad x_h = \\frac{1}{1 - \\rho_o / \\rho_w}"
+        },
+        {
+          "text": "L_c = max{Q_o·t_s/[A(h_w) − A(h_1)], s}, L_u = max{Q_w·t_u/[A(h_u) − A(h_1)], s}",
+          "latex": "L_c = \\max \\left[ \\frac{Q_o t_s}{A(h_w) - A(h_1)}, s \\right], \\quad L_u = \\max \\left[ \\frac{Q_w t_u}{A(h_u) - A(h_1)}, s \\right]"
+        },
+        {
+          "text": "h_1 = 0.5·D + 7 in (D in ft, result in in)",
+          "latex": "h_1 = 0.5 D + 7\\ \\text{in} \\quad (D\\ \\text{in ft, result in in})"
+        },
+        {
+          "text": "L_n = L_s + L_c + L_u + s, h_w and h_i from min L_n, D = least step with L_n ≤ x_g·D, L ≥ 1.5·D",
+          "latex": "L_n = L_s + L_c + L_u + s, \\quad \\min_{h_w, h_i} L_n \\le x_g D, \\quad L \\ge 1.5 D"
+        },
+        {
+          "text": "h_g = D − h_w ≥ max(0.2·D, 12 in), with a mesh pad 24 in; x_D = L/D",
+          "latex": "h_g = D - h_w \\ge \\max (0.2 D, 12\\ \\text{in}), \\ \\text{with a mesh pad}\\ 24\\ \\text{in}, \\quad x_D = \\frac{L}{D}"
+        }
+      ],
+      "assumptions": [
+        "The heads, the height of the liquids over the crests and the loss of the water below the bucket are left out.",
+        "Bucket and water compartment are counted over the full width; one step of length lies between them.",
+        "Droplets fall and rise by Stokes' law in still liquid, without crowding; above a Reynolds number of 1 they are slower and a warning is given."
+      ],
+      "limitations": [
+        "Emulsions, foam, sand and slugs are not covered. If the densities change in operation, the interface moves; make the water weir adjustable.",
+        "For sizing before the design by a pressure vessel code.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "densities_rise",
+          "severity": "hard",
+          "description": "The densities must rise from the gas over the light to the heavy liquid",
+          "hint": "Check whether two of the densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: droplets that settle while the liquids flow through the vessel",
+          "license_status": "own_derivation",
+          "note": "Each droplet must cross its layer in the time in which the layer passes the settling section; the levels follow from the areas of circular segments."
+        },
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3002",
+        "mechanical/S-3004",
+        "mechanical/S-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "three-phase separator",
+        "bucket and weir separator",
+        "oil bucket water weir",
+        "interface without level control",
+        "weir height difference",
+        "horizontal three-phase separator",
+        "桶堰式三相分离器",
+        "油槽水堰",
+        "油堰水堰高度差",
+        "卧式三相分离器",
+        "三相分离器定径",
+        "油气水分离"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3103-bucket-and-weir-separator",
+      "guidance": "Use this when the interface should hold itself without a controller. A small difference between the densities makes the interface sensitive to the height of the weirs; interface_shift shows by how much. With an interface controller take mechanical/S-3101. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3d413ff0183ddb68",
+      "featured_case": "S-3103-V4",
+      "featured_cases": [
+        {
+          "id": "S-3103-V4",
+          "title": "Settling section by hand",
+          "kind": "hand_calculation",
+          "source": "At the levels 1490.40 and 576.98 mm in 2100 mm the circle, integrated numerically, gives 0.773165 m² of water and 1.855597 m² of oil. 8 m³ of oil need 4.31128 m, 3.3333 m³ of water 4.31128 m. Stokes: 1.712272 and 2.157463 mm/s.",
+          "inputs": {
+            "gas_flow": "4000 m**3/h",
+            "gas_density": "25 kg/m**3",
+            "oil_flow": "60 m**3/h",
+            "oil_density": "830 kg/m**3",
+            "oil_viscosity": "5 mPa*s",
+            "water_flow": "25 m**3/h",
+            "water_density": "1050 kg/m**3",
+            "water_viscosity": "0.7 mPa*s",
+            "oil_droplet": "100 um",
+            "water_droplet": "300 um",
+            "oil_time": "8 min",
+            "water_time": "8 min",
+            "pressure": "3000 kPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "settling_length": {
+                "value": 4311.28195,
+                "unit": "mm",
+                "rel_tol": 5e-05
+              },
+              "rise_velocity": {
+                "value": 1.71227222,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              },
+              "fall_velocity": {
+                "value": 2.157463,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-3104",
+      "name": "Vertical three-phase separator",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Diameter, height and levels of an upright gas, oil and water separator. The cross-section is set by the gas, by the oil droplets that rise against the water or by the water droplets that fall against the oil; the times of the liquids set the layers.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the conditions in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_g"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at these conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "oil_flow",
+          "description": "Flow of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_o",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{o}"
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "oil_viscosity",
+          "description": "Dynamic viscosity of the light liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_o",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{o}"
+        },
+        {
+          "name": "water_flow",
+          "description": "Flow of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{w}"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "water_viscosity",
+          "description": "Dynamic viscosity of the heavy liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{w}"
+        },
+        {
+          "name": "oil_droplet",
+          "description": "Smallest oil droplet that must rise out of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "water_droplet",
+          "description": "Smallest water droplet that must fall out of the oil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "oil_time",
+          "description": "Least time of the oil in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "water_time",
+          "description": "Least time of the water in the settling section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure in the vessel; it sets the usual K value and the usual shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "oil_surge_time",
+          "description": "Time in which the oil flow fills its compartment from the low level to the weir.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "lower end of the usual 5 to 10 min",
+            "unit": "min"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "mist_eliminator",
+          "description": "Whether a mesh pad sits in front of the gas outlet.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "usual for separators"
+          }
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the mesh pad; not used without a mist eliminator.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{p}"
+        },
+        {
+          "name": "k_factor",
+          "description": "Souders-Brown value, if you have your own. Otherwise the curve for mesh pads over the pressure is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "K_{g}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Design velocity over the allowable velocity of the gas, up to 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "value in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{v}"
+        },
+        {
+          "name": "least_layer",
+          "description": "Least thickness of a liquid layer, for the level instruments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "12 in, rounded",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{l}"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest height over diameter, 1.5 to 10.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "upper end of the usual 3 to 5",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "size_step",
+          "description": "Step of diameter and length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 150.0,
+            "reason": "about 6 in",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Height between the head seams.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "ratio",
+          "description": "Height over diameter.",
+          "unit": "1",
+          "symbol": "x_D",
+          "symbol_latex": "x_{D}"
+        },
+        {
+          "name": "interface_height",
+          "description": "Level between water and oil above the lower head seam.",
+          "unit": "mm",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "oil_level",
+          "description": "Normal level of the oil.",
+          "unit": "mm",
+          "symbol": "h_n",
+          "symbol_latex": "h_{n}"
+        },
+        {
+          "name": "high_level",
+          "description": "High level of the oil.",
+          "unit": "mm",
+          "symbol": "h_h",
+          "symbol_latex": "h_{h}"
+        },
+        {
+          "name": "nozzle_height",
+          "description": "Middle of the inlet nozzle.",
+          "unit": "mm",
+          "symbol": "h_e",
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "nozzle_size",
+          "description": "Least size of the inlet nozzle.",
+          "unit": "mm",
+          "symbol": "d_n",
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "governing",
+          "description": "What sets the least diameter: 1 gas, 2 oil droplets in the water, 3 water droplets in the oil.",
+          "unit": "1",
+          "symbol": "i_g",
+          "symbol_latex": "i_{g}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume between the head seams.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "least_diameter",
+          "description": "Least diameter for gas and droplets.",
+          "unit": "mm",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        },
+        {
+          "name": "needed_height",
+          "description": "Height before rounding.",
+          "unit": "mm",
+          "symbol": "H_n",
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "rise_velocity",
+          "description": "Rise of the oil droplets in the water.",
+          "unit": "mm/s",
+          "symbol": "w_o",
+          "symbol_latex": "w_{o}"
+        },
+        {
+          "name": "fall_velocity",
+          "description": "Fall of the water droplets in the oil.",
+          "unit": "mm/s",
+          "symbol": "w_w",
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "design_velocity",
+          "description": "Design velocity of the gas.",
+          "unit": "m/s",
+          "symbol": "v_d",
+          "symbol_latex": "v_{d}"
+        },
+        {
+          "name": "k_value",
+          "description": "K value used.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_d = x_v·K·√[(ρ_o − ρ_g)/ρ_g], K = K_g or from the curve over p, half of it without a mesh pad",
+          "latex": "v_d = x_v K \\sqrt{\\frac{\\rho_o - \\rho_g}{\\rho_g}}, \\quad K = K_g \\ \\text{or} \\ K(p)\\ \\text{(half without a mesh pad)}"
+        },
+        {
+          "text": "w_o = g·d_o²·(ρ_w − ρ_o)/(18·μ_w), w_w = g·d_w²·(ρ_w − ρ_o)/(18·μ_o)",
+          "latex": "w_o = \\frac{g d_o^2 (\\rho_w - \\rho_o)}{18 \\mu_w}, \\quad w_w = \\frac{g d_w^2 (\\rho_w - \\rho_o)}{18 \\mu_o}"
+        },
+        {
+          "text": "D_n = √(4/π·max[Q_g/v_d, Q_w/w_o, Q_o/w_w]), D = next step ≥ D_n with H_n ≤ x_g·D, A = π·D²/4",
+          "latex": "D_n = \\sqrt{\\frac{4}{\\pi} \\max \\left( \\frac{Q_g}{v_d}, \\frac{Q_w}{w_o}, \\frac{Q_o}{w_w} \\right)}, \\quad H_n \\le x_g D, \\quad A = \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "h_i = max(Q_w·t_w/A, s_l), h_n = h_i + max(Q_o·t_o/A, s_l), h_h = h_n + max(Q_o·t_s/A, 6 in)",
+          "latex": "\\begin{gathered} h_i = \\max \\left( \\frac{Q_w t_w}{A}, s_l \\right), \\quad h_n = h_i + \\max \\left( \\frac{Q_o t_o}{A}, s_l \\right) \\\\ h_h = h_n + \\max \\left( \\frac{Q_o t_s}{A}, 6\\ \\text{in} \\right) \\end{gathered}"
+        },
+        {
+          "text": "d_n = √[4·(Q_g + Q_o + Q_w)/(π·v_n)], v_n = 60/√ρ_m (ft/s, lb/ft³), h_e = h_h + 12 in + d_n",
+          "latex": "\\begin{gathered} d_n = \\sqrt{\\frac{4 (Q_g + Q_o + Q_w)}{\\pi v_n}}, \\quad v_n = \\frac{60}{\\sqrt{\\rho_m}}\\ \\text{(ft/s, lb/ft}^3\\text{)} \\\\ h_e = h_h + 12\\ \\text{in} + d_n \\end{gathered}"
+        },
+        {
+          "text": "H_n = h_e + 24 in + d_n/2 + s_p + 12 in, without a mesh pad H_n = h_e + 36 in + d_n/2",
+          "latex": "\\begin{gathered} H_n = h_e + 24\\ \\text{in} + \\frac{d_n}{2} + s_p + 12\\ \\text{in} \\\\ \\text{without a mesh pad:} \\quad H_n = h_e + 36\\ \\text{in} + \\frac{d_n}{2} \\end{gathered}"
+        },
+        {
+          "text": "x_D = H/D, V = A·H",
+          "latex": "x_D = \\frac{H}{D}, \\quad V = A H"
+        }
+      ],
+      "assumptions": [
+        "The feed enters above the liquid; its liquids are led to the interface by a downcomer, whose area is not taken off.",
+        "The oil rises and the water sinks evenly over the whole cross-section; the lower head is left out.",
+        "Droplets fall and rise by Stokes' law in still liquid, without crowding; above a Reynolds number of 1 they are slower and a warning is given."
+      ],
+      "limitations": [
+        "Emulsions, foam, sand and slugs are not covered; the times come from tests or experience.",
+        "For sizing before the design by a pressure vessel code.",
+        "The original articles of Svrcek and Monnery were not read; the rules are those that later sources restate."
+      ],
+      "applicability_checks": [
+        {
+          "id": "densities_rise",
+          "severity": "hard",
+          "description": "The densities must rise from the gas over the light to the heavy liquid",
+          "hint": "Check whether two of the densities were swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: droplets that settle while the liquids flow through the vessel",
+          "license_status": "own_derivation",
+          "note": "Each droplet must cross its layer in the time in which the layer passes the settling section; the levels follow from the areas of circular segments."
+        },
+        {
+          "title": "BioSTEAM 2.56.2, source code of the flash unit and of the flash vessel design",
+          "license_status": "method_cited",
+          "publisher": "BioSTEAM Development Group",
+          "year": 2023,
+          "section": "Vertical and horizontal vessel design",
+          "url": "https://pypi.org/project/biosteam/2.56.2/",
+          "note": "Read for the K value over the pressure, the 75 % of the allowable velocity, the low level, the least gas height and the ratio of length to diameter. The code names Chemical Engineering Progress, October 1993, as its source, which was not read."
+        },
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Separator sizing methods, equations 22 to 35 and example 1",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for the height rules that it attributes to Svrcek and Monnery and for the least level steps of 12 in."
+        },
+        {
+          "title": "Computer program enhances guidelines for gas-liquid separator designs",
+          "license_status": "method_cited",
+          "publisher": "Oil & Gas Journal",
+          "section": "Rules for vertical and horizontal separators",
+          "url": "https://www.ogj.com/home/article/17222980/computer-program-enhances-guidelines-for-gasliquid-separator-designs",
+          "note": "Read for the height over the diameter of 3 to 5 and the least gas space of 20 % of the diameter or 12 in in horizontal drums."
+        }
+      ],
+      "related": [
+        "mechanical/S-3001",
+        "mechanical/S-3002",
+        "mechanical/S-2001",
+        "mechanical/S-1005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "three-phase separator",
+        "vertical three-phase separator",
+        "vertical oil water gas separator",
+        "upright three-phase separator sizing",
+        "oil water interface level",
+        "three-phase separator diameter",
+        "立式三相分离器",
+        "立式油气水分离器",
+        "三相分离器定径",
+        "油水界面高度",
+        "三相分离器高度",
+        "油气水分离"
+      ],
+      "group": "liquid-liquid-separators",
+      "slug": "s-3104-vertical-three-phase-separator",
+      "guidance": "Use this where the ground is scarce, sand has to be drained or gas prevails. When a liquid sets the diameter, a horizontal drum such as mechanical/S-3101 is usually smaller. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "36a747e9b32087dd",
+      "featured_case": "S-3104-V1",
+      "featured_cases": [
+        {
+          "id": "S-3104-V1",
+          "title": "Mostly gas",
+          "kind": "hand_calculation",
+          "source": "Three cross-sections, from gas velocity, rise and fall, give at least 1938.373 mm; the heights were added up in a separate program.",
+          "inputs": {
+            "gas_flow": "4000 m**3/h",
+            "gas_density": "25 kg/m**3",
+            "oil_flow": "5 m**3/h",
+            "oil_density": "830 kg/m**3",
+            "oil_viscosity": "5 mPa*s",
+            "water_flow": "4 m**3/h",
+            "water_density": "1050 kg/m**3",
+            "water_viscosity": "0.7 mPa*s",
+            "oil_droplet": "150 um",
+            "water_droplet": "400 um",
+            "oil_time": "8 min",
+            "water_time": "8 min",
+            "pressure": "3000 kPa"
+          },
+          "expect": {
+            "warnings": [
+              "stout"
+            ],
+            "results": {
+              "diameter": {
+                "value": 1950.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "height": {
+                "value": 2700.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "interface_height": {
+                "value": 300.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "oil_level": {
+                "value": 600.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "high_level": {
+                "value": 752.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "nozzle_height": {
+                "value": 1374.54505,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "nozzle_size": {
+                "value": 317.345053,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "governing": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "least_diameter": {
+                "value": 1938.37294,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "needed_height": {
+                "value": 2597.61758,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "volume": {
+                "value": 8.06348659,
+                "unit": "m**3",
+                "rel_tol": 1e-06
+              },
+              "rise_velocity": {
+                "value": 3.8526125,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              },
+              "fall_velocity": {
+                "value": 3.83548978,
+                "unit": "mm/s",
+                "rel_tol": 1e-06
+              },
+              "design_velocity": {
+                "value": 0.376524233,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/S-4009",
+      "name": "Operating range of a sieve tray (performance diagram)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "How far vapour and liquid can rise and fall together on a sieve tray before it floods, backs up in the downcomer, carries bubbles down or weeps. With the limit that comes first and the turndown ratio.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_flow",
+          "description": "Vapour flow at the operating point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_v",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{v}"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow at the operating point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{v}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "capacity_factor",
+          "description": "Capacity factor from Fair's chart for the flow parameter and the tray spacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_sb",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "C_{\\mathrm{sb}}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "the value the chart is drawn for",
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "net_area",
+          "description": "Cross-section of the column less one downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_n",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{n}"
+        },
+        {
+          "name": "hole_area",
+          "description": "Area of all holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_h",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{h}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 25.4,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "orifice_coefficient",
+          "description": "Orifice coefficient of the holes from the chart, up to 1. Example: 0.88 for 15 % hole area and a plate as thick as the holes are wide.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{0}"
+        },
+        {
+          "name": "weir_length",
+          "description": "Length of the outlet weir and of the apron.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{w}"
+        },
+        {
+          "name": "weir_height",
+          "description": "Height of the outlet weir.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "downcomer_area",
+          "description": "Cross-section of the downcomer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "apron_clearance",
+          "description": "Gap between the apron and the tray below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "tray_spacing",
+          "description": "Distance between the trays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{t}"
+        },
+        {
+          "name": "weep_constant",
+          "description": "Constant from the weep-point chart for the depth of clear liquid, for example 30.2 at 55 mm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 30.2,
+            "reason": "about 55 mm of clear liquid",
+            "unit": "1"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "least_residence",
+          "description": "Least time of the liquid in the downcomer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "s"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "value in the source",
+            "unit": "s"
+          },
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upper_limit",
+          "description": "Upper limit as a multiple of the given flows.",
+          "unit": "1",
+          "symbol": "x_u",
+          "symbol_latex": "x_{u}"
+        },
+        {
+          "name": "lower_limit",
+          "description": "Lower limit as a multiple of the given flows.",
+          "unit": "1",
+          "symbol": "x_w",
+          "symbol_latex": "x_{w}"
+        },
+        {
+          "name": "turndown",
+          "description": "Upper over lower limit.",
+          "unit": "1",
+          "symbol": "x_T",
+          "symbol_latex": "x_{T}"
+        },
+        {
+          "name": "governing",
+          "description": "What sets the upper limit: 1 flooding, 2 downcomer backup, 3 downcomer residence time.",
+          "unit": "1",
+          "symbol": "i_g",
+          "symbol_latex": "i_{g}"
+        },
+        {
+          "name": "largest_vapor_flow",
+          "description": "Vapour flow at the upper limit.",
+          "unit": "m**3/h",
+          "symbol": "Q_u",
+          "symbol_latex": "Q_{u}"
+        },
+        {
+          "name": "largest_liquid_flow",
+          "description": "Liquid flow at the upper limit.",
+          "unit": "m**3/h",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_{m}"
+        },
+        {
+          "name": "least_vapor_flow",
+          "description": "Vapour flow at which weeping starts.",
+          "unit": "m**3/h",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_{w}"
+        },
+        {
+          "name": "flooding_limit",
+          "description": "Multiple at which the tray floods.",
+          "unit": "1",
+          "symbol": "x_f",
+          "symbol_latex": "x_{f}"
+        },
+        {
+          "name": "backup_limit",
+          "description": "Multiple at which the downcomer backs up, at most 50.",
+          "unit": "1",
+          "symbol": "x_b",
+          "symbol_latex": "x_{b}"
+        },
+        {
+          "name": "residence_limit",
+          "description": "Multiple at which the residence time is too short; equal to backup_limit if that comes first.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "backup",
+          "description": "Clear liquid in the downcomer at the given flows.",
+          "unit": "mm",
+          "symbol": "h_b",
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "residence_time",
+          "description": "Residence time in the downcomer at the given flows.",
+          "unit": "s",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tray_head",
+          "description": "Pressure drop of the tray at the given flows, as liquid.",
+          "unit": "mm",
+          "symbol": "h_t",
+          "symbol_latex": "h_{t}"
+        },
+        {
+          "name": "flooding_velocity",
+          "description": "Flooding velocity in the net area.",
+          "unit": "m/s",
+          "symbol": "u_f",
+          "symbol_latex": "u_{f}"
+        },
+        {
+          "name": "weep_velocity",
+          "description": "Hole velocity at which weeping starts.",
+          "unit": "m/s",
+          "symbol": "u_w",
+          "symbol_latex": "u_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "u_f = C_sb·(σ/20)^0.2·√[(ρ_l − ρ_v)/ρ_v], x_f = u_f·A_n/Q_v",
+          "latex": "u_f = C_{sb} \\left( \\frac{\\sigma}{20} \\right)^{0.2} \\sqrt{\\frac{\\rho_l - \\rho_v}{\\rho_v}}, \\quad x_f = \\frac{u_f A_n}{Q_v}"
+        },
+        {
+          "text": "h_t(x) = 1000/(2·g)·[x·Q_v/(A_h·C_0)]²·ρ_v/ρ_l + h_w + 750·(x·Q_l/l_w)^(2/3) + 12500/ρ_l",
+          "latex": "h_t(x) = \\frac{1000}{2 g} \\left( \\frac{x Q_v}{A_h C_0} \\right)^2 \\frac{\\rho_v}{\\rho_l} + h_w + 750 \\left( \\frac{x Q_l}{l_w} \\right)^{2/3} + \\frac{12500}{\\rho_l}"
+        },
+        {
+          "text": "h_b(x) = h_t(x) + h_w + 750·(x·Q_l/l_w)^(2/3) + 166·(x·Q_l/A_m)², A_m = min(h_a·l_w, A_d)",
+          "latex": "\\begin{gathered} h_b(x) = h_t(x) + h_w + 750 \\left( \\frac{x Q_l}{l_w} \\right)^{2/3} + 166 \\left( \\frac{x Q_l}{A_m} \\right)^2 \\\\ A_m = \\min (h_a l_w, A_d) \\end{gathered}"
+        },
+        {
+          "text": "h_b(x_b) = (l_t + h_w)/2",
+          "latex": "h_b(x_b) = \\frac{l_t + h_w}{2}"
+        },
+        {
+          "text": "A_d·h_b(x_r)/(x_r·Q_l) = t_m, h_b(1)·A_d/Q_l = t_d",
+          "latex": "\\frac{A_d h_b(x_r)}{x_r Q_l} = t_m, \\quad t_d = \\frac{A_d h_b(1)}{Q_l}"
+        },
+        {
+          "text": "u_w = [K_2 − 0.9·(25.4 − d_h)]/√ρ_v, x_w = u_w·A_h/Q_v",
+          "latex": "u_w = \\frac{K_2 - 0.9 (25.4 - d_h)}{\\sqrt{\\rho_v}}, \\quad x_w = \\frac{u_w A_h}{Q_v}"
+        },
+        {
+          "text": "x_u = min(x_f, x_b, x_r), x_T = x_u/x_w, Q_u = x_u·Q_v, Q_m = x_u·Q_l, Q_w = x_w·Q_v",
+          "latex": "\\begin{gathered} x_u = \\min (x_f, x_b, x_r), \\quad x_T = \\frac{x_u}{x_w} \\\\ Q_u = x_u Q_v, \\quad Q_m = x_u Q_l, \\quad Q_w = x_w Q_v \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "Vapour and liquid change together, as with a constant reflux ratio, so the flow parameter and the capacity factor stay the same.",
+        "The weep constant is kept; at low flow the weir crest and with it the constant fall a little."
+      ],
+      "limitations": [
+        "Entrainment before flooding and the least liquid flow for an even weir crest are not checked.",
+        "Limits at another ratio of liquid to vapour need another capacity factor: run the calculation again for each line of the diagram.",
+        "The charts are not included; read the factors from them."
+      ],
+      "applicability_checks": [
+        {
+          "id": "liquid_heavier",
+          "severity": "hard",
+          "description": "The liquid must be denser than the vapour",
+          "hint": "Check whether the two densities were swapped."
+        },
+        {
+          "id": "weep_constant_fits",
+          "severity": "hard",
+          "description": "The weep constant must be larger than 0.9 times 25.4 mm less the hole diameter",
+          "hint": "Read the constant again from the weep-point chart; it is near 30 for usual trays."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 7: process design of mass transfer columns",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 7.1 to 7.14 and the acetone-water design example",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod7.pdf",
+          "note": "Read for the equations of sieve trays and the numbers of the example, which are used as verification cases. The charts for the capacity factor, the orifice coefficient and the weep constant are inputs here."
+        },
+        {
+          "title": "CalcBasis derivation: limits of a sieve tray along a line of constant liquid-to-vapour ratio",
+          "license_status": "own_derivation",
+          "note": "Both flows are scaled by the same factor until flooding, downcomer backup, downcomer residence time or weeping is reached."
+        }
+      ],
+      "related": [
+        "mechanical/S-4001",
+        "mechanical/S-4003",
+        "mechanical/S-4004",
+        "mechanical/S-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "tray performance diagram",
+        "operating range of a tray",
+        "sieve tray turndown",
+        "tray operating window",
+        "turndown ratio",
+        "weeping and flooding limits",
+        "distillation tray hydraulics",
+        "负荷性能图",
+        "塔板操作弹性",
+        "筛板塔操作范围",
+        "塔板负荷性能图",
+        "漏液线液泛线"
+      ],
+      "group": "tray-columns",
+      "slug": "s-4009-tray-operating-range",
+      "guidance": "Use this after the tray is laid out, to see how far the column can be turned up and down. Run it once for each ratio of liquid to vapour to draw the performance diagram. The single limits are explained in mechanical/S-4001, mechanical/S-4003 and mechanical/S-4005. It is part of the hosted service.",
+      "updated": "2026-12-22T21:39:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "96f6883b6206790b",
+      "featured_case": "S-4009-P1",
+      "featured_cases": [
+        {
+          "id": "S-4009-P1",
+          "title": "Top tray of the acetone column",
+          "kind": "published",
+          "source": "NPTEL course 103103027, module 7, design example (acetone and water), top section. Printed: flooding at 2.26 m/s, tray 122 mm, backup about 198 mm, weep point 12.6 m/s against 10 m/s at 70 % load, so the lower limit is 0.7 x 12.6/10 = 0.88.",
+          "inputs": {
+            "vapor_flow": "25128 m**3/h",
+            "liquid_flow": "43.64516129 m**3/h",
+            "vapor_density": "2.08 kg/m**3",
+            "liquid_density": "744 kg/m**3",
+            "capacity_factor": "0.12 m/s",
+            "net_area": "3.92 m**2",
+            "hole_area": "0.489 m**2",
+            "hole_diameter": "12 mm",
+            "orifice_coefficient": 0.88,
+            "weir_length": "1.752 m",
+            "weir_height": "40 mm",
+            "downcomer_area": "0.452 m**2",
+            "apron_clearance": "30 mm",
+            "tray_spacing": "600 mm",
+            "weep_constant": 30.3
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flooding_velocity": {
+                "value": 2.26,
+                "unit": "m/s",
+                "rel_tol": 0.005
+              },
+              "tray_head": {
+                "value": 122.0,
+                "unit": "mm",
+                "rel_tol": 0.006
+              },
+              "backup": {
+                "value": 198.0,
+                "unit": "mm",
+                "rel_tol": 0.006
+              },
+              "weep_velocity": {
+                "value": 12.6,
+                "unit": "m/s",
+                "rel_tol": 0.005
+              },
+              "lower_limit": {
+                "value": 0.882,
+                "unit": "1",
+                "rel_tol": 0.006
+              }
+            }
+          }
+        },
+        {
+          "id": "S-4009-V4",
+          "title": "Flooding and weeping by hand",
+          "kind": "hand_calculation",
+          "source": "Flooding at 0.1 x √249 = 1.577973 m/s in 2 m² against 1 m³/s; weeping at (30.2 - 18.36)/2 = 5.9200 m/s in 0.1 m².",
+          "inputs": {
+            "vapor_flow": "3600 m**3/h",
+            "liquid_flow": "3.6 m**3/h",
+            "vapor_density": "4 kg/m**3",
+            "liquid_density": "1000 kg/m**3",
+            "capacity_factor": "0.1 m/s",
+            "net_area": "2 m**2",
+            "hole_area": "0.1 m**2",
+            "hole_diameter": "5 mm",
+            "orifice_coefficient": 0.8,
+            "weir_length": "1.2 m",
+            "weir_height": "40 mm",
+            "downcomer_area": "0.2 m**2",
+            "apron_clearance": "40 mm",
+            "tray_spacing": "900 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flooding_limit": {
+                "value": 3.15594677,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "lower_limit": {
+                "value": 0.592,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
