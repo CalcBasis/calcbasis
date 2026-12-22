@@ -1,0 +1,254 @@
+calculation: mechanical/L-8101
+cases:
+- id: L-8101-V1
+  title: Three-storey concrete frame from the curve
+  kind: hand_calculation
+  source: >-
+    T1 = 0.6 s, Tg = 0.35 s, αmax = 0.08: α1 = (0.35/0.6)^0.9 x 0.08 = 0.049251. G_eq = 0.85 x 14000 = 11900 kN,
+    F_Ek = 586.0870 kN. T1 > 1.4Tg = 0.49 s, Tg ≤ 0.35: δn = 0.08 x 0.6 + 0.07 = 0.118, ΔFn = 69.1583 kN. ΣGH =
+    108000; F3 = 4000 x 12/108000 x F_Ek x 0.882 = 229.7461 kN; V2 = F2 + F3 + ΔFn = 490.3594 kN.
+  inputs:
+    storeys:
+    - gravity:
+        value: 5000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+    - gravity:
+        value: 5000
+        unit: kN
+      height:
+        value: 8
+        unit: m
+    - gravity:
+        value: 4000
+        unit: kN
+      height:
+        value: 12
+        unit: m
+    structure_type: rc_steel_multistorey
+    fundamental_period:
+      value: 0.6
+      unit: s
+    characteristic_period:
+      value: 0.35
+      unit: s
+    alpha_max: 0.08
+    storey: 2
+  expect:
+    warnings:
+    - storey_forces
+    results:
+      base_shear:
+        value: 586.086966
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 490.359428
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 191.455075
+        unit: kN
+        rel_tol: 1.0e-06
+      top_factor:
+        value: 0.118
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_additional_force:
+        value: 69.1582619
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0492510055
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8101-V2
+  title: Four-storey masonry building
+  kind: hand_calculation
+  source: >-
+    Masonry: α1 = αmax = 0.16, δn = 0. G_eq = 0.85 x 12000 = 10200 kN, F_Ek = 1632 kN. ΣGH = 3000 x 30 = 90000;
+    top storey F4 = 3000 x 12/90000 x 1632 = 652.8 kN.
+  inputs:
+    storeys:
+    - gravity:
+        value: 3000
+        unit: kN
+      height:
+        value: 3
+        unit: m
+    - gravity:
+        value: 3000
+        unit: kN
+      height:
+        value: 6
+        unit: m
+    - gravity:
+        value: 3000
+        unit: kN
+      height:
+        value: 9
+        unit: m
+    - gravity:
+        value: 3000
+        unit: kN
+      height:
+        value: 12
+        unit: m
+    structure_type: masonry
+    alpha_max: 0.16
+    storey: 4
+  expect:
+    results:
+      base_shear:
+        value: 1632.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_force:
+        value: 652.8
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 652.8
+        unit: kN
+        rel_tol: 1.0e-06
+      top_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-8101-V3
+  title: Single mass with α1 given
+  kind: hand_calculation
+  source: 'One mass: G_eq = G_E = 2000 kN; F_Ek = 0.10 x 2000 = 200 kN.'
+  inputs:
+    storeys:
+    - gravity:
+        value: 2000
+        unit: kN
+      height:
+        value: 6
+        unit: m
+    structure_type: other
+    alpha_1: 0.1
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_weight:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8101-V4
+  title: Penthouse on the roof
+  kind: hand_calculation
+  source: >-
+    α1 = 0.12, G_eq = 0.85 x 8300 = 7055 kN, F_Ek = 846.60 kN; ΣGH = 63900; penthouse F3 = 300 x 13/63900 x F_Ek
+    = 51.6704 kN, effects x3 = 155.0113 kN (5.2.4).
+  inputs:
+    storeys:
+    - gravity:
+        value: 4000
+        unit: kN
+      height:
+        value: 5
+        unit: m
+    - gravity:
+        value: 4000
+        unit: kN
+      height:
+        value: 10
+        unit: m
+    - gravity:
+        value: 300
+        unit: kN
+      height:
+        value: 13
+        unit: m
+    structure_type: other
+    alpha_1: 0.12
+    roof_projection: 'yes'
+  expect:
+    warnings:
+    - roof_projection
+    - storey_forces
+    results:
+      base_shear:
+        value: 846.6
+        unit: kN
+        rel_tol: 1.0e-06
+      roof_projection_force:
+        value: 155.011268
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8101-B1
+  title: Period not above 1.4Tg gives no top force
+  kind: boundary
+  source: >-
+    T1 = 0.4 s ≤ 1.4 x 0.35 = 0.49 s: δn = 0. α1 = (0.35/0.4)^0.9 x 0.08 = 0.070941; one storey of 1000 kN: F_Ek
+    = 1000 α1 = 70.9410 kN.
+  inputs:
+    storeys:
+    - gravity:
+        value: 1000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+    structure_type: rc_steel_multistorey
+    fundamental_period:
+      value: 0.4
+      unit: s
+    characteristic_period:
+      value: 0.35
+      unit: s
+    alpha_max: 0.08
+  expect:
+    results:
+      base_shear:
+        value: 70.9409883
+        unit: kN
+        rel_tol: 1.0e-06
+      top_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-8101-R1
+  title: Heights not rising
+  kind: reject
+  source: Mass points must be listed from the base upwards.
+  inputs:
+    storeys:
+    - gravity:
+        value: 1000
+        unit: kN
+      height:
+        value: 8
+        unit: m
+    - gravity:
+        value: 1000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+    structure_type: other
+    alpha_1: 0.1
+  expect_error: invalid_value
+- id: L-8101-R2
+  title: Concrete frame without periods
+  kind: reject
+  source: δn needs T1 and Tg.
+  inputs:
+    storeys:
+    - gravity:
+        value: 1000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+    structure_type: rc_steel_multistorey
+    alpha_1: 0.1
+  expect_error: missing_input

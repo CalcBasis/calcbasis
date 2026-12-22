@@ -1,0 +1,101 @@
+calculation: mechanical/L-8006
+cases:
+- id: L-8006-V1
+  title: Office storey with snow and roof live load
+  kind: hand_calculation
+  source: >-
+    G_E = 10000 + 0.5 x 300 (snow) + 0.5 x 2000 (floor, equivalent uniform) = 11150 kN; the roof live load of 500
+    kN is not included.
+  inputs:
+    dead_load:
+      value: 10000
+      unit: kN
+    snow_load:
+      value: 300
+      unit: kN
+    floor_live_load_other:
+      value: 2000
+      unit: kN
+    roof_live_load:
+      value: 500
+      unit: kN
+  expect:
+    warnings:
+    - not_included
+    results:
+      gravity_representative_value:
+        value: 11150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      variable_part:
+        value: 1150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8006-V2
+  title: Archive with a hard-hook crane
+  kind: hand_calculation
+  source: G_E = 5000 + 0.8 x 1000 (archive) + 0.3 x 200 (hard-hook crane) = 5860 kN.
+  inputs:
+    dead_load:
+      value: 5000
+      unit: kN
+    floor_live_load_storage:
+      value: 1000
+      unit: kN
+    hard_hook_crane_load:
+      value: 200
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      gravity_representative_value:
+        value: 5860.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8006-V3
+  title: Floor load by actual condition and roof dust
+  kind: hand_calculation
+  source: G_E = 2000 + 1.0 x 400 + 0.5 x 100 = 2450 kN.
+  inputs:
+    dead_load:
+      value: 2000
+      unit: kN
+    floor_live_load_actual:
+      value: 400
+      unit: kN
+    roof_dust_load:
+      value: 100
+      unit: kN
+  expect:
+    results:
+      gravity_representative_value:
+        value: 2450.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8006-B1
+  title: Self-weight only
+  kind: boundary
+  source: Without variable loads G_E = G_k = 800 kN.
+  inputs:
+    dead_load:
+      value: 800
+      unit: kN
+  expect:
+    results:
+      gravity_representative_value:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      variable_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-8006-R1
+  title: Negative self-weight
+  kind: reject
+  source: A load cannot be negative.
+  inputs:
+    dead_load:
+      value: -10
+      unit: kN
+  expect_error: out_of_scope
