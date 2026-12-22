@@ -1767,6 +1767,102 @@ _PLANNED = (
         keywords=('vibration sensitive equipment floor', 'vibration criterion curve', 'electron microscope floor vibration', 'laboratory floor vibration', 'cleanroom floor vibration', 'one-third octave velocity limit', '精密设备 容许振动', '电子显微镜 楼盖振动', '微振动 楼板'),
         related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1301',
+        name='American wide flange shapes W and HP: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 287 W shapes from W4X13 to W44X408 and nine HP shapes, calculated from the metric nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; AISC 360-16 G2.1',),
+        keywords=('W shape properties', 'wide flange beam dimensions', 'W12X26 section properties', 'AISC W shapes table', 'HP bearing pile dimensions', '美标 H 型钢', 'W 型钢 截面特性', 'W12x26 惯性矩', '宽翼缘 型钢表'),
+        related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-3001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1307',
+        name='European I beams IPE and IPN: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of IPE 80 to IPE 600 and IPN 80 to IPN 600, calculated from the nominal dimensions with the fillets and the sloped flanges of IPN.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('IPE dimensions', 'IPE 300 section properties', 'IPN beam table', 'INP profile', 'European I beam', '欧标 工字钢 IPE', 'IPE 型钢 截面特性', 'IPE300 惯性矩', 'IPN 尺寸'),
+        related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1309', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1308',
+        name='European wide flange sections HEA, HEB, HEM and HD: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of HEA, HEB and HEM 100 to 1000 and of 38 HD columns, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('HEA dimensions', 'HEB 200 section properties', 'HEM column table', 'HD column section', 'wide flange column H section', '欧标 H 型钢 HEA HEB', 'HEB 截面特性', 'HEB300 惯性矩', 'HEM HD 柱 型钢表'),
+        related=('mechanical/G-1201', 'mechanical/G-1307', 'mechanical/G-1301', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1309',
+        name='European channels UPE and UPN: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid and section properties of UPE 80 to UPE 400 with parallel flanges and UPN 50 to UPN 400 with sloped flanges.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('UPN dimensions', 'UPE 200 section properties', 'European channel table', 'UNP profile', 'C channel steel dimensions', '欧标 槽钢 UPN UPE', 'UPN 截面特性', '槽钢 尺寸表'),
+        related=('mechanical/G-1204', 'mechanical/G-1212', 'mechanical/G-1307', 'mechanical/G-1312'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1310',
+        name='European equal and unequal angles: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid, principal axes and section properties of 125 hot-rolled angles from L20x20x3 to L250x250x35, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('angle section properties', 'L100x100x10 dimensions', 'equal angle table', 'unequal angle L150x100x12', 'minor principal axis radius of gyration angle', 'EN 10056', '欧标 角钢', '等边角钢 截面特性', '不等边角钢 尺寸表'),
+        related=('mechanical/G-1204', 'mechanical/G-1205', 'mechanical/G-1214', 'mechanical/G-1309'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1312',
+        name='British sections UB, UC and PFC: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 110 universal beams, 62 universal columns and 12 parallel flange channels, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('universal beam dimensions', 'UB 457x191x67 section properties', 'universal column table', 'UC 203x203x46', 'PFC channel dimensions', '英标 型钢 UB UC', 'UB 截面特性', 'UC PFC 尺寸表'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1308', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1318',
+        name='Lightest rolled I or H section for a required section modulus or inertia',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W, HP, IPE, HE, HD, UB or UC shape with at least the required plastic or elastic modulus, second moment, area or radius of gyration, within a limit on depth and width.'
+        ),
+        methods=('search over nominal shape tables',),
+        keywords=('lightest beam selection', 'select steel section by section modulus', 'beam size for required inertia', 'most economical W shape', 'steel beam selection table', '选型钢 最轻', '按截面模量选梁', '型钢 选型 惯性矩'),
+        related=('mechanical/G-1301', 'mechanical/G-1307', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-1319'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1319',
+        name='Equivalent steel section of another standard: W, IPE, HEA, HEB, UB and UC',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the nearest shape of another series for a rolled I or H shape, for example a European section for a W shape, and gives the ratios of area, second moments, plastic modulus and shear area.'
+        ),
+        methods=('search over nominal shape tables',),
+        keywords=('equivalent steel section', 'W shape to HEB equivalent', 'convert UB to IPE', 'substitute steel profile', 'metric equivalent of W beam', '型钢 替换', '等效 型钢 代换', '买不到 用哪个 型钢 代替', '美标 欧标 H 型钢 对照'),
+        related=('mechanical/G-1318', 'mechanical/G-1301', 'mechanical/G-1307', 'mechanical/G-1308', 'mechanical/G-1312'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

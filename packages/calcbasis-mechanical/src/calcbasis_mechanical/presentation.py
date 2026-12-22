@@ -2800,6 +2800,62 @@ PIPING = {
             "Use this for a floor that carries microscopes, lithography, metrology or nano equipment. Enter velocities measured in one-third octave bands, or describe the floor and let the calculation put people walking on it. The limits are those of the Chinese standard GB 50868-2013; the maker's own limits go first. For the comfort of people use mechanical/G-8102. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1301": {
+        "group": "steel-sections",
+        "slug": "g-1301-us-wide-flange-shapes",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American W or HP shape in metric units: area, mass, second moments, elastic and plastic moduli, torsion and warping constants. The values feed the member checks of AISC 360, such as bending and compression. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1307": {
+        "group": "steel-sections",
+        "slug": "g-1307-ipe-ipn-beams",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a European IPE or IPN beam: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1308": {
+        "group": "steel-sections",
+        "slug": "g-1308-hea-heb-hem-hd",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a European HEA, HEB, HEM or HD section: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1309": {
+        "group": "steel-sections",
+        "slug": "g-1309-upe-upn-channels",
+        "guidance": (
+            "Use this to get the dimensions, centroid and section properties of a European UPE or UPN channel. The sloped flanges of UPN are taken into account. For the shear centre, use the calculation for thin-walled open sections. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1310": {
+        "group": "steel-sections",
+        "slug": "g-1310-european-steel-angles",
+        "guidance": (
+            "Use this to get the dimensions, centroid, principal axes and radii of gyration of a European equal or unequal angle. The least radius of gyration is the one for buckling of a single angle. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1312": {
+        "group": "steel-sections",
+        "slug": "g-1312-ub-uc-pfc",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a British universal beam, universal column or parallel flange channel: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1318": {
+        "group": "steel-sections",
+        "slug": "g-1318-lightest-steel-section",
+        "guidance": (
+            "Use this to pick the lightest rolled I or H shape for a beam or column: give the required section modulus, inertia, area or radius of gyration, and a limit on depth or width if there is one. The note names the shape and the next three. Check the chosen member with the design code afterwards. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1319": {
+        "group": "steel-sections",
+        "slug": "g-1319-equivalent-steel-section",
+        "guidance": (
+            "Use this when a shape is not available and you look for the nearest one of another series, such as a European section for an American W shape. The ratios show where the replacement is weaker. Check the member and the connections again with the new shape. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
