@@ -1,0 +1,160 @@
+calculation: mechanical/F-9208
+cases:
+- id: F-9208-V1
+  title: Plastic tube of 4 mm bore and 5 m
+  kind: hand_calculation
+  source: 'k = 2.35·10⁻³·250^0.31 = 0.01301455. The open bore has 0.2·12.566371 = 2.5132741 L/(s·bar), so C = 2.5132741/√(1
+    + 0.01301455·1250) = 0.6048065; b = 4.8·C/16 = 0.1814419. At 6 bar into the open the ratio 0.144 is below b: 60·C·7.01325.'
+  inputs:
+    inside_diameter: 4 mm
+    length: 5 m
+    inlet_pressure: 6 bar
+    outlet_pressure: 0 bar
+  expect:
+    no_warnings: true
+    results:
+      conductance:
+        value: 0.604806473
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.181441942
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 254.49954
+        unit: L/min
+        rel_tol: 1.0e-06
+      share_of_open_bore:
+        value: 0.24064485
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_coefficient:
+        value: 0.0130145533
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9208-V2
+  title: Steel tube, 1 bar of loss, warm air, wanted conductance
+  kind: hand_calculation
+  source: k = 0.01612684, C = 1.5639934, b = 0.1172995. Pressure ratio 6.01325/7.01325 = 0.8574128, exponent 0.5682700,
+    air at 40 °C. For C = 2 the length is ((10.053096/2)² - 1)·0.008/k = 12.037664 m.
+  inputs:
+    inside_diameter: 8 mm
+    length: 20 m
+    material: steel
+    inlet_pressure: 6 bar
+    outlet_pressure: 5 bar
+    air_temperature: 40 degC
+    wanted_conductance: 2 L/(s*bar)
+  expect:
+    warnings:
+    - tube_too_narrow
+    results:
+      conductance:
+        value: 1.56399342
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.117299506
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow:
+        value: 319.402484
+        unit: L/min
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 12.0376642
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-9208-X1
+  title: Theory of choked flow with friction
+  kind: cross_check
+  source: 'Adiabatic flow of air with friction in a smooth tube, 6 mm bore, 1 m, 5 bar absolute, integrated numerically:
+    C = 3.4393 L/(s·bar) with the density 1.185 kg/m³. The fitted formula lies 4 % below.'
+  inputs:
+    inside_diameter: 6 mm
+    length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      conductance:
+        value: 3.43931163
+        unit: L/(s*bar)
+        rel_tol: 0.05
+- id: F-9208-X2
+  title: Theory for a longer tube
+  kind: cross_check
+  source: 'The same theory for 8 mm bore and 10 m: C = 2.8845 L/(s·bar). The fitted formula lies 7 % below.'
+  inputs:
+    inside_diameter: 8 mm
+    length: 10 m
+  expect:
+    no_warnings: true
+    results:
+      conductance:
+        value: 2.88447012
+        unit: L/(s*bar)
+        rel_tol: 0.08
+- id: F-9208-B1
+  title: Stub of 50 mm
+  kind: boundary
+  source: 'Hardly any length: C is close to that of the open bore, 0.2·28.274334 = 5.654867 L/(s·bar), and b lies above
+    an ideal nozzle.'
+  inputs:
+    inside_diameter: 6 mm
+    length: 50 mm
+  expect:
+    warnings:
+    - tube_very_short
+    results:
+      conductance:
+        value: 5.40241022
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.720321363
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9208-B2
+  title: No pressure drop
+  kind: boundary
+  source: 'Equal pressures at both ends: no flow.'
+  inputs:
+    inside_diameter: 6 mm
+    length: 2 m
+    inlet_pressure: 6 bar
+    outlet_pressure: 6 bar
+  expect:
+    results:
+      flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-9208-R1
+  title: Bore too small for the wanted conductance
+  kind: reject
+  source: 4 mm pass at most 2.51 L/(s·bar) without any length.
+  inputs:
+    inside_diameter: 4 mm
+    length: 1 m
+    wanted_conductance: 3 L/(s*bar)
+  expect_error: out_of_scope
+- id: F-9208-R2
+  title: Outlet pressure missing
+  kind: reject
+  source: The flow needs both pressures.
+  inputs:
+    inside_diameter: 4 mm
+    length: 1 m
+    inlet_pressure: 6 bar
+  expect_error: missing_input
+- id: F-9208-R3
+  title: Pressures swapped
+  kind: reject
+  source: The outlet lies above the inlet.
+  inputs:
+    inside_diameter: 4 mm
+    length: 1 m
+    inlet_pressure: 5 bar
+    outlet_pressure: 6 bar
+  expect_error: out_of_scope

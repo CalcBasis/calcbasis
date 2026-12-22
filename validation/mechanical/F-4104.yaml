@@ -1,0 +1,114 @@
+calculation: mechanical/F-4104
+cases:
+- id: F-4104-P1
+  title: Reseat at 90 % of the cracking pressure
+  kind: published
+  source: 'HydraForce: pilot-operated spool valves reseat at 90 % of the cracking pressure. 210 bar at full flow with 10
+    bar of rise: 200 bar and 180 bar.'
+  inputs:
+    full_flow_pressure: 210 bar
+    pressure_rise: 10 bar
+  expect:
+    no_warnings: true
+    results:
+      cracking_pressure:
+        value: 200.0
+        unit: bar
+        rel_tol: 1.0e-06
+      reseat_pressure:
+        value: 180.0
+        unit: bar
+        rel_tol: 1.0e-06
+      closing_band:
+        value: 30.0
+        unit: bar
+        rel_tol: 1.0e-06
+      cracking_share:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4104-V1
+  title: Valve that stays open after a peak
+  kind: hand_calculation
+  source: 170 bar cracking, 0.8·170 = 136 bar reseating, work at 150 bar. Lowest setting 150/0.8 + 30 = 217.5 bar. 200 bar·60
+    L/min/600 = 20 kW.
+  inputs:
+    full_flow_pressure: 200 bar
+    pressure_rise: 30 bar
+    reseat_ratio: 0.8
+    working_pressure: 150 bar
+    flow: 60 L/min
+    weakest_rating: 250 bar
+  expect:
+    warnings:
+    - valve_stays_open
+    results:
+      margin_to_cracking:
+        value: 20.0
+        unit: bar
+        rel_tol: 1.0e-06
+      margin_to_reseat:
+        value: -14.0
+        unit: bar
+        rel_tol: 1.0e-06
+      least_full_flow_pressure:
+        value: 217.5
+        unit: bar
+        rel_tol: 1.0e-06
+      heat_at_full_flow:
+        value: 20.0
+        unit: kW
+        rel_tol: 1.0e-06
+      use_of_rating:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4104-V2
+  title: Valve open at work, hose too weak
+  kind: hand_calculation
+  source: Cracking at 170 bar below the 175 bar of work; the setting of 200 bar is above the rating of 180 bar.
+  inputs:
+    full_flow_pressure: 200 bar
+    pressure_rise: 30 bar
+    working_pressure: 175 bar
+    weakest_rating: 180 bar
+  expect:
+    warnings:
+    - valve_open_at_work
+    - part_overloaded
+    results:
+      margin_to_cracking:
+        value: -5.0
+        unit: bar
+        rel_tol: 1.0e-06
+      use_of_rating:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4104-B1
+  title: Working pressure just at reseating
+  kind: boundary
+  source: 'Setting 200 bar, cracking 190 bar, reseating 171 bar: at 171 bar of work the margin is 0 and the lowest setting
+    is 200 bar.'
+  inputs:
+    full_flow_pressure: 200 bar
+    pressure_rise: 10 bar
+    working_pressure: 171 bar
+  expect:
+    results:
+      margin_to_reseat:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      least_full_flow_pressure:
+        value: 200.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4104-R1
+  title: Rise larger than the setting
+  kind: reject
+  source: The valve would open below zero.
+  inputs:
+    full_flow_pressure: 20 bar
+    pressure_rise: 30 bar
+  expect_error: out_of_scope

@@ -1,0 +1,108 @@
+calculation: mechanical/F-5007
+cases:
+- id: F-5007-V1
+  title: Straight tube 20 x 2 of E235
+  kind: hand_calculation
+  source: 'Wall 1.8 mm after 10 % of tolerance. The pressure at which the three Lamé stresses at the bore reach 235/1.5
+    MPa is searched: 296.319252 bar.'
+  inputs:
+    outside_diameter: 20 mm
+    wall: 2 mm
+    yield_strength: 235 MPa
+    safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      allowed_pressure:
+        value: 296.319252
+        unit: bar
+        rel_tol: 1.0e-07
+      allowed_pressure_straight:
+        value: 296.319252
+        unit: bar
+        rel_tol: 1.0e-07
+      least_wall:
+        value: 1.8
+        unit: mm
+        rel_tol: 1.0e-06
+      inside_diameter:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-5007-V2
+  title: The same tube bent to two diameters at 250 bar
+  kind: hand_calculation
+  source: 'R = 40 mm: the outside keeps 40/50 of the wall, 1.44 mm. Search: 241.744410 bar allowed; for 250 bar 1.493479
+    mm must be left, which is 2.074277 mm nominal.'
+  inputs:
+    outside_diameter: 20 mm
+    wall: 2 mm
+    yield_strength: 235 MPa
+    safety_factor: 1.5
+    bend_radius: 40 mm
+    pressure: 250 bar
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      wall_in_bend:
+        value: 1.44
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_pressure:
+        value: 241.74441
+        unit: bar
+        rel_tol: 1.0e-07
+      use:
+        value: 1.03415008
+        unit: '1'
+        rel_tol: 1.0e-07
+      needed_wall:
+        value: 2.07427705
+        unit: mm
+        rel_tol: 1.0e-07
+- id: F-5007-P1
+  title: Factor for a bend of two diameters
+  kind: cross_check
+  source: HANSA-FLEX raises the wall by 1.2 for a bend of two diameters. A wall of 1.8 mm without tolerance keeps 1.8/1.25
+    = 1.44 mm here, against 1.5 mm.
+  inputs:
+    outside_diameter: 15 mm
+    wall: 1.8 mm
+    yield_strength: 235 MPa
+    safety_factor: 2
+    wall_tolerance: 0
+    bend_radius: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      wall_in_bend:
+        value: 1.5
+        unit: mm
+        rel_tol: 0.041
+- id: F-5007-B1
+  title: 'No tolerance, no safety: first yield'
+  kind: boundary
+  source: 'With S = 1 and the full wall of 5 mm on 20 mm: 235/√3·(1 - 0.25) MPa.'
+  inputs:
+    outside_diameter: 20 mm
+    wall: 5 mm
+    yield_strength: 235 MPa
+    safety_factor: 1
+    wall_tolerance: 0
+  expect:
+    results:
+      allowed_pressure:
+        value: 1017.57985
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-5007-R1
+  title: Wall fills the tube
+  kind: reject
+  source: 10 mm of wall on 20 mm leave no bore.
+  inputs:
+    outside_diameter: 20 mm
+    wall: 10 mm
+    yield_strength: 235 MPa
+    safety_factor: 1.5
+  expect_error: out_of_scope
