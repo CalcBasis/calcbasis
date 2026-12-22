@@ -15,9 +15,13 @@ BREE = Source(
     note="With X = primary membrane stress over yield strength, the largest cyclic secondary thermal stress "
     "range without ratcheting is S_Q = Y·S_y: for a linear temperature variation through the wall Y = 1/X for "
     "X below 0.5 and 4·(1 − X) from 0.5 to 1; for a parabolic variation Y = 1/(0.1224 + 0.9944·X²) for X below "
-    "0.615 and 5.2·(1 − X) from 0.615 to 1. The expressions are restated from memory; the parabolic formula "
-    "reproduces the tabulated values also remembered from NB-3222.5 (4.65, 3.55 and 2.70 at X = 0.3, 0.4 and "
-    "0.5) within 1.5 %. Neither code nor the paper was read.",
+    "0.615 and 5.2·(1 − X) from 0.615 to 1. First restated from memory; checked on 2026-12-22 against the text of "
+    "NB-3222.5(a) quoted in Sandia report SAND94-0187 (1994, section 2.4; OSTI 10180104): linear case 1/X and "
+    "4·(1 − X), parabolic case 5.2·(1 − X) above 0.615 and the values 4.65, 3.55 and 2.70 at X = 0.3, 0.4 and "
+    "0.5 below it. The formula 1/(0.1224 + 0.9944·X²) is our own fit through those values (within 1.5 %); the "
+    "code gives only the three values. The linear boundaries also agree with Table 1 of Chen et al., The Bree "
+    "problem with different yield stresses on-load and off-load (2014). The paper and the current code were "
+    "not read.",
 )
 
 

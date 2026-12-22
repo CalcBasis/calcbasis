@@ -15,8 +15,9 @@ U1 = Source(
     "included, with design pressure not above 2 MPa (300 psi) and design temperature not above 99 °C (210 °F). "
     "Above 20 MPa (3000 psi) additions to the rules may be needed (U-1(d)). Small vessels may be exempt from "
     "inspection by an Authorized Inspector (U-1(j)): at most 0.14 m³ (5 ft³) and 1.7 MPa (250 psi), 0.08 m³ "
-    "(3 ft³) and 2.4 MPa (350 psi), or 0.04 m³ (1.5 ft³) and 4.1 MPa (600 psi). The code text was not read; "
-    "the limits are restated from memory, and the other exclusions (fired heaters, piping components, rotating "
+    "(3 ft³) and 2.4 MPa (350 psi), or 0.04 m³ (1.5 ft³) and 4.1 MPa (600 psi). First restated from memory; "
+    "checked on 2026-12-22 against U-1(c)(2)(f), (h), (i), U-1(d) and U-1(j) in the text of ASME VIII-1, 2010 edition, as incorporated by reference and reproduced in Appendix C of the Wisconsin Administrative Code, chapter SPS 341 (docs.legis.wisconsin.gov), which give "
+    "the same limits. The other exclusions (fired heaters, piping components, rotating "
     "machinery casings, hot water storage tanks, vessels for human occupancy) are judged by service, not "
     "numbers. Jurisdictions may regulate vessels the Code leaves out.",
 )
