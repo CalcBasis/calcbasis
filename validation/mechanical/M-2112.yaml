@@ -1,0 +1,384 @@
+calculation: mechanical/M-2112
+cases:
+- id: M-2112-P1
+  title: Turbine rotor of ISO 1940-1, annex A
+  kind: published
+  source: 'ISO 1940-1:2003, annex A: 3600 kg, 3000 r/min, G 2.5, L_A = 1500 mm, L_B = 900 mm. Printed: 28.6, 10.7
+    and 17.9 (all ×10³ g·mm).'
+  inputs:
+    mass:
+      value: 3600.0
+      unit: kg
+    speed:
+      value: 3000.0
+      unit: rpm
+    quality_grade:
+      value: 2.5
+      unit: mm/s
+    distance_a:
+      value: 1500.0
+      unit: mm
+    distance_b:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      permissible_unbalance:
+        value: 28600.0
+        unit: g*mm
+        rel_tol: 0.003
+      unbalance_a:
+        value: 10700.0
+        unit: g*mm
+        rel_tol: 0.005
+      unbalance_b:
+        value: 17900.0
+        unit: g*mm
+        rel_tol: 0.002
+- id: M-2112-V1
+  title: Pump rotor of 25 kg, G 6.3
+  kind: hand_calculation
+  source: 'Hand calculation: e = v/ω, moments about the bearings.'
+  inputs:
+    mass:
+      value: 25.0
+      unit: kg
+    speed:
+      value: 2950.0
+      unit: rpm
+    quality_grade:
+      value: 6.3
+      unit: mm/s
+    distance_a:
+      value: 180.0
+      unit: mm
+    distance_b:
+      value: 220.0
+      unit: mm
+    residual_a:
+      value: 200.0
+      unit: g*mm
+    residual_b:
+      value: 210.0
+      unit: g*mm
+    correction_radius:
+      value: 90.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      permissible_eccentricity:
+        value: 20.393413
+        unit: um
+        rel_tol: 1.0e-06
+      permissible_unbalance:
+        value: 509.835326
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 48.6554162
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 19.8458867
+        unit: percent
+        rel_tol: 1.0e-06
+      unbalance_a:
+        value: 280.409429
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_b:
+        value: 229.425897
+        unit: g*mm
+        rel_tol: 1.0e-06
+      share_a:
+        value: 55.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_b:
+        value: 45.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.532823
+        unit: percent
+        rel_tol: 1.0e-06
+      equivalent_mass:
+        value: 5.66483696
+        unit: g
+        rel_tol: 1.0e-06
+- id: M-2112-V2
+  title: Overhung fan wheel
+  kind: hand_calculation
+  source: 'Hand calculation: e = v/ω, moments about the bearings.'
+  inputs:
+    mass:
+      value: 60.0
+      unit: kg
+    speed:
+      value: 1480.0
+      unit: rpm
+    quality_grade:
+      value: 6.3
+      unit: mm/s
+    distance_a:
+      value: 500.0
+      unit: mm
+    distance_b:
+      value: 130.0
+      unit: mm
+    arrangement: overhung
+  expect:
+    warnings:
+    - share_limited
+    results:
+      permissible_eccentricity:
+        value: 40.6490328
+        unit: um
+        rel_tol: 1.0e-06
+      permissible_unbalance:
+        value: 2438.94197
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 58.5844198
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 9.95658045
+        unit: percent
+        rel_tol: 1.0e-06
+      unbalance_a:
+        value: 856.925556
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_b:
+        value: 3170.62456
+        unit: g*mm
+        rel_tol: 1.0e-06
+      share_a:
+        value: 35.1351351
+        unit: percent
+        rel_tol: 1.0e-06
+      share_b:
+        value: 130.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2112-V3
+  title: Only the whole rotor
+  kind: hand_calculation
+  source: 'Hand calculation: e = v/ω, moments about the bearings.'
+  inputs:
+    mass:
+      value: 2.0
+      unit: kg
+    speed:
+      value: 24000.0
+      unit: rpm
+    quality_grade:
+      value: 1.0
+      unit: mm/s
+    correction_radius:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      permissible_eccentricity:
+        value: 0.397887358
+        unit: um
+        rel_tol: 1.0e-06
+      permissible_unbalance:
+        value: 0.795774715
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 5.02654825
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 25.6282637
+        unit: percent
+        rel_tol: 1.0e-06
+      equivalent_mass:
+        value: 0.0397887358
+        unit: g
+        rel_tol: 1.0e-06
+- id: M-2112-B1
+  title: Mass close to one bearing
+  kind: boundary
+  source: The share of the near bearing stops at 0.7 and the other one at 0.3.
+  inputs:
+    mass:
+      value: 100.0
+      unit: kg
+    speed:
+      value: 1500.0
+      unit: rpm
+    quality_grade:
+      value: 6.3
+      unit: mm/s
+    distance_a:
+      value: 950.0
+      unit: mm
+    distance_b:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - share_limited
+    results:
+      permissible_eccentricity:
+        value: 40.1070457
+        unit: um
+        rel_tol: 1.0e-06
+      permissible_unbalance:
+        value: 4010.70457
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 98.9601686
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 10.0911288
+        unit: percent
+        rel_tol: 1.0e-06
+      unbalance_a:
+        value: 1203.21137
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_b:
+        value: 2807.4932
+        unit: g*mm
+        rel_tol: 1.0e-06
+      share_a:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_b:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2112-W1
+  title: Too much unbalance left
+  kind: hand_calculation
+  source: 'Hand calculation: e = v/ω, moments about the bearings.'
+  inputs:
+    mass:
+      value: 25.0
+      unit: kg
+    speed:
+      value: 2950.0
+      unit: rpm
+    quality_grade:
+      value: 2.5
+      unit: mm/s
+    distance_a:
+      value: 180.0
+      unit: mm
+    distance_b:
+      value: 220.0
+      unit: mm
+    residual_a:
+      value: 200.0
+      unit: g*mm
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      permissible_eccentricity:
+        value: 8.09262423
+        unit: um
+        rel_tol: 1.0e-06
+      permissible_unbalance:
+        value: 202.315606
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_force:
+        value: 19.3077049
+        unit: N
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 7.87535187
+        unit: percent
+        rel_tol: 1.0e-06
+      unbalance_a:
+        value: 111.273583
+        unit: g*mm
+        rel_tol: 1.0e-06
+      unbalance_b:
+        value: 91.0420225
+        unit: g*mm
+        rel_tol: 1.0e-06
+      share_a:
+        value: 55.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_b:
+        value: 45.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 179.73718
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2112-R1
+  title: Only one bearing distance
+  kind: reject
+  source: Both distances are needed.
+  inputs:
+    mass:
+      value: 25.0
+      unit: kg
+    speed:
+      value: 2950.0
+      unit: rpm
+    quality_grade:
+      value: 2.5
+      unit: mm/s
+    distance_a:
+      value: 180.0
+      unit: mm
+  expect_error: missing_input
+- id: M-2112-R2
+  title: Overhung mass equally far from both bearings
+  kind: reject
+  source: The bearing distance would be zero.
+  inputs:
+    mass:
+      value: 25.0
+      unit: kg
+    speed:
+      value: 2950.0
+      unit: rpm
+    quality_grade:
+      value: 2.5
+      unit: mm/s
+    distance_a:
+      value: 180.0
+      unit: mm
+    distance_b:
+      value: 180.0
+      unit: mm
+    arrangement: overhung
+  expect_error: invalid_value
+- id: M-2112-R3
+  title: Residual unbalance without bearing distances
+  kind: reject
+  source: No share to compare with.
+  inputs:
+    mass:
+      value: 25.0
+      unit: kg
+    speed:
+      value: 2950.0
+      unit: rpm
+    quality_grade:
+      value: 2.5
+      unit: mm/s
+    residual_a:
+      value: 100.0
+      unit: g*mm
+  expect_error: missing_input

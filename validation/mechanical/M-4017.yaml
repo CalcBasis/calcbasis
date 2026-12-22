@@ -1,0 +1,298 @@
+calculation: mechanical/M-4017
+cases:
+- id: M-4017-V1
+  title: Case-hardened pair, usual industry gear
+  kind: hand_calculation
+  source: Hand calculation with equations D.1 to D.10 of ISO 9083:2001.
+  inputs:
+    face_width:
+      value: 80.0
+      unit: mm
+    normal_module:
+      value: 5.0
+      unit: mm
+    helix_slope_deviation:
+      value: 14.0
+      unit: um
+    mesh_deflection:
+      value: 20.0
+      unit: um
+    hardening: surface_hardened
+  expect:
+    no_warnings: true
+    results:
+      crowning:
+        value: 17.0
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 20.5
+        unit: um
+        rel_tol: 1.0e-06
+      relief_width:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unrelieved_width:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crowning_rule:
+        value: 17.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4017-V2
+  title: Through-hardened pair with the load method
+  kind: hand_calculation
+  source: Hand calculation with equations D.1 to D.10 of ISO 9083:2001.
+  inputs:
+    face_width:
+      value: 120.0
+      unit: mm
+    normal_module:
+      value: 8.0
+      unit: mm
+    helix_slope_deviation:
+      value: 20.0
+      unit: um
+    mesh_deflection:
+      value: 12.0
+      unit: um
+    hardening: through_hardened
+    duty: constant_load_fast
+    tangential_force:
+      value: 36000.0
+      unit: N
+    mesh_stiffness:
+      value: 20.0
+      unit: N/(mm*um)
+  expect:
+    no_warnings: true
+    results:
+      crowning:
+        value: 16.0
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 42.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_width:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unrelieved_width:
+        value: 104.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_deflection:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_by_load_min:
+        value: 45.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_by_load_max:
+        value: 60.0
+        unit: um
+        rel_tol: 1.0e-06
+      unrelieved_by_load:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4017-V3
+  title: Precise turbine gear
+  kind: hand_calculation
+  source: Hand calculation with equations D.1 to D.10 of ISO 9083:2001.
+  inputs:
+    face_width:
+      value: 200.0
+      unit: mm
+    normal_module:
+      value: 6.0
+      unit: mm
+    helix_slope_deviation:
+      value: 8.0
+      unit: um
+    mesh_deflection:
+      value: 16.0
+      unit: um
+    hardening: surface_hardened
+    duty: constant_load_fast
+    precision: high_speed_precision
+    tangential_force:
+      value: 60000.0
+      unit: N
+    mesh_stiffness:
+      value: 20.0
+      unit: N/(mm*um)
+  expect:
+    no_warnings: true
+    results:
+      crowning:
+        value: 7.8
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 9.1
+        unit: um
+        rel_tol: 1.0e-06
+      relief_width:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_deflection:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_by_load_min:
+        value: 30.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_by_load_max:
+        value: 45.0
+        unit: um
+        rel_tol: 1.0e-06
+      unrelieved_by_load:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4017-V4
+  title: Helix already corrected for bending
+  kind: hand_calculation
+  source: Hand calculation with equations D.1 to D.10 of ISO 9083:2001.
+  inputs:
+    face_width:
+      value: 100.0
+      unit: mm
+    normal_module:
+      value: 20.0
+      unit: mm
+    helix_slope_deviation:
+      value: 30.0
+      unit: um
+    hardening: through_hardened
+    stiff_or_corrected: 'yes'
+    duty: constant_load_fast
+  expect:
+    no_warnings: true
+    results:
+      crowning:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      relief_width:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4017-B1
+  title: Rule below 10 µm
+  kind: boundary
+  source: The annex sets a least value of 10 µm.
+  inputs:
+    face_width:
+      value: 30.0
+      unit: mm
+    normal_module:
+      value: 2.0
+      unit: mm
+    helix_slope_deviation:
+      value: 8.0
+      unit: um
+    mesh_deflection:
+      value: 4.0
+      unit: um
+    hardening: surface_hardened
+  expect:
+    warnings:
+    - crowning_limited
+    results:
+      crowning:
+        value: 10.0
+        unit: um
+        rel_tol: 1.0e-06
+      crowning_rule:
+        value: 6.0
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 8.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4017-B2
+  title: Rule above 40 µm
+  kind: boundary
+  source: The annex sets a largest value of 40 µm.
+  inputs:
+    face_width:
+      value: 300.0
+      unit: mm
+    normal_module:
+      value: 10.0
+      unit: mm
+    helix_slope_deviation:
+      value: 30.0
+      unit: um
+    mesh_deflection:
+      value: 70.0
+      unit: um
+    hardening: through_hardened
+  expect:
+    warnings:
+    - crowning_limited
+    results:
+      crowning:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+      crowning_rule:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+      end_relief:
+        value: 115.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4017-R1
+  title: Deflection forgotten
+  kind: reject
+  source: Without it the rule cannot be used unless the helix is corrected.
+  inputs:
+    face_width:
+      value: 80.0
+      unit: mm
+    normal_module:
+      value: 5.0
+      unit: mm
+    helix_slope_deviation:
+      value: 14.0
+      unit: um
+    hardening: surface_hardened
+  expect_error: missing_input
+- id: M-4017-R2
+  title: Force without stiffness
+  kind: reject
+  source: Both are needed for the deflection of the teeth.
+  inputs:
+    face_width:
+      value: 80.0
+      unit: mm
+    normal_module:
+      value: 5.0
+      unit: mm
+    helix_slope_deviation:
+      value: 14.0
+      unit: um
+    mesh_deflection:
+      value: 20.0
+      unit: um
+    hardening: surface_hardened
+    tangential_force:
+      value: 9000.0
+      unit: N
+  expect_error: missing_input

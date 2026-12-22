@@ -204,6 +204,12 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "η_h": r"\eta_h",
+    "η_q": r"\eta_q",
+    "ψ_m": r"\psi_m",
+    "ψ_max": r"\psi_{max}",
+    "ψ_min": r"\psi_{min}",
+    "ψ_n": r"\psi_n",
     "f_Σ": r"f_{\Sigma}",
     "j_Σ": r"j_{\Sigma}",
     "ΔS_zul": r"\Delta S_{zul}",
@@ -1660,6 +1666,24 @@ MACHINE = {
             r"W = \frac{J_{ref}}{2} \left( \frac{2 \pi n_{ref}}{60} \right)^2",
         ],
     },
+    "mechanical/M-2112": {
+        "group": "shaft-vibration",
+        "slug": "m-2112-balance-tolerance",
+        "featured_case": "M-2112-P1",
+        "guidance": (
+            "Use this to write the balance requirement of a rotor on the drawing, or to judge the report of "
+            "the balancing shop. The grade G says how careful to be: G 6.3 fits pumps, fans and motors, G 2.5 "
+            "fits turbines and machine tools. The faster the rotor turns, the less unbalance may stay. The "
+            "two bearing planes share the total amount by their distance to the centre of mass."
+        ),
+        "formulas_latex": [
+            r"\Omega = \frac{\pi n}{30}, \quad e_{per} = \frac{1000 G}{\Omega}, \quad U_{per} = e_{per} m",
+            r"\text{between: } L = L_A + L_B, \; 0.3 \le k \le 0.7",
+            r"\text{overhung: } L = |L_A - L_B|, \; 0.3 \le k \le 1.3",
+            r"k_A = \frac{L_B}{L}, \quad k_B = \frac{L_A}{L}, \quad U_A = k_A U_{per}, \quad U_B = k_B U_{per}",
+            r"F_u = U_{per} \Omega^2, \quad q = \frac{F_u}{m g}, \quad \eta = \max\left(\frac{U_{rA}}{U_A}, \frac{U_{rB}}{U_B}\right), \quad m_u = \frac{U_{per}}{r}",
+        ],
+    },
     "mechanical/M-2113": {
         "group": "shaft-vibration",
         "slug": "m-2113-two-plane-balancing",
@@ -2885,6 +2909,24 @@ MACHINE = {
             r"F^*: \text{ film force from the Reynolds equation}",
         ],
     },
+    "mechanical/M-3308": {
+        "group": "plain-bearings",
+        "slug": "m-3308-bearing-clearance",
+        "featured_case": "M-3308-V1",
+        "guidance": (
+            "Use this to put the tolerance of the shaft on the drawing once you know how much clearance the "
+            "oil film needs. The bore keeps its nominal size, and the shaft is made smaller. Then check the "
+            "clearance at the working temperature. A hot shaft in a cooler bearing grows into the gap, and "
+            "the bearing can seize when the machine starts."
+        ),
+        "formulas_latex": [
+            r"S_m = \psi_m D, \quad e_s = -\left(S_m - \frac{T_B + T_S}{2}\right) \text{ rounded to } 1 \; \mu \text{m}, \quad e_i = e_s - T_S",
+            r"S_{min} = -e_s, \quad S_{max} = T_B - e_i, \quad \psi_{min} = \frac{S_{min}}{D}, \quad \psi_{max} = \frac{S_{max}}{D}",
+            r"10^3 \psi_n = 0.56, 0.8, 1.12, 1.32, 1.6, 1.9, 2.24, 3.15",
+            r"\Delta S = D \left(\alpha_B (t_B - 20) - \alpha_S (t_S - 20)\right)",
+            r"S_{wmin} = S_{min} + \Delta S, \; S_{wmax} = S_{max} + \Delta S",
+        ],
+    },
     "mechanical/M-3313": {
         "group": "plain-bearings",
         "slug": "m-3313-inclined-pad",
@@ -3328,6 +3370,27 @@ MACHINE = {
             r"k = x_1 + x_2 - \frac{a - (d_1 + d_2) / 2}{m_n}",
             r"\varepsilon_{\alpha} = \frac{1}{p_{bt}} \left[ \frac{\sqrt{d_{a1}^2 - d_{b1}^2} + \sqrt{d_{a2}^2 - d_{b2}^2}}{2} - a \sin \alpha_{wt} \right]",
             r"\cos \alpha_{wt} = \frac{d_{b1} + d_{b2}}{2 a}, \quad \mathrm{inv} \, \alpha_{wt} = \mathrm{inv} \, \alpha_t + \frac{2 (x_1 + x_2) \tan \alpha_n}{z_1 + z_2}",
+        ],
+    },
+    "mechanical/M-4017": {
+        "group": "cylindrical-gears",
+        "slug": "m-4017-gear-crowning",
+        "featured_case": "M-4017-V1",
+        "guidance": (
+            "Use this to choose how much to take off the teeth so that they do not carry on their ends. "
+            "Shafts bend and teeth are never quite straight, so the load wanders to one end. A slightly "
+            "barrel-shaped tooth, or thinner ends, keeps it in the middle. These are guide values for gears "
+            "of ordinary size. Too much relief makes the remaining width carry too much."
+        ),
+        "formulas_latex": [
+            r"C_0 = 0.5 (f_{sh} + f_{H\beta}), \; 10 \le C_{\beta} \le 40 \; \mu \text{m}",
+            r"\text{stiff: } C_0 = 0.5 f_{H\beta}, \; 10 \le C_{\beta} \le 25 \; \mu \text{m}",
+            r"C_I = f_{sh} + 1.5 f_{H\beta} \text{ through hardened, half of it surface hardened}",
+            r"\text{stiff: } C_I = C_{\beta}",
+            r"\text{high-speed precision gears: } C_{\beta} \text{ and } C_I \text{ times } 0.65",
+            r"\text{constant load and fast: } b_I = \min(0.1 b, m_n); \; \text{else } 0.2 b; \; b_{red} = b - 2 b_I",
+            r"\delta = \frac{F_m}{b c_{\gamma}}, \quad \text{usual: } C = 3 \delta \text{ to } 4 \delta, \; b_{red2} = 0.75 b",
+            r"\text{precise: } C = 2 \delta \text{ to } 3 \delta, \; b_{red2} = 0.85 b",
         ],
     },
     "mechanical/M-4018": {
@@ -4090,6 +4153,24 @@ MACHINE = {
             r"a_j = \frac{d_j (1 + u_j)}{d_1 (1 + u_1)}, \quad D_j = \frac{d_j u_j}{d_1 u_1}",
         ],
     },
+    "mechanical/M-4712": {
+        "group": "gear-trains",
+        "slug": "m-4712-gearbox-selection",
+        "featured_case": "M-4712-V1",
+        "guidance": (
+            "Use this before you open the catalogue. Multiply the power of the machine by a service factor "
+            "for shocks and running hours, and look for a gearbox with at least that rating. A gearbox stands "
+            "twice its rating for a moment, so a high starting peak or a strong brake can decide instead. A "
+            "small pulley on the output shaft bends it, so check that force as well."
+        ),
+        "formulas_latex": [
+            r"i = \frac{n_1}{n_2}, \quad T_1 = \frac{30 P}{\pi n_1}, \quad T_2 = \frac{30 P}{\pi n_2}, \quad P_e = S P",
+            r"P_{req} = \max\left(P_e, \frac{P_p}{2}, \frac{\pi n_1 T_b}{30}\right), \quad \text{the brake counts only if } T_b > T_1",
+            r"\eta = \frac{P_{req}}{P_r}, \quad S_r = \frac{P_r}{P}",
+            r"F_q = \frac{K T_2}{r}, \quad \eta_q = \frac{F_q}{F_{zul}}",
+            r"K = 1 \text{ sprocket}, \; 1.25 \text{ spur pinion}, \; 1.5 \text{ V-belt pulley}, \; 3 \text{ flat belt pulley}",
+        ],
+    },
     "mechanical/M-4804": {
         "group": "cylindrical-gears",
         "slug": "m-4804-rack-drive",
@@ -4791,6 +4872,26 @@ MACHINE = {
             r"\sigma_b = \frac{32 \sqrt{(k_b M_z)^2 + M_q^2}}{\pi d^3}, \quad \tau = \frac{16 T}{\pi d^3}, \quad \sigma_v = \sqrt{\sigma_b^2 + 3 \tau^2}",
         ],
     },
+    "mechanical/M-5505": {
+        "group": "springs",
+        "slug": "m-5505-flat-strip-spring",
+        "featured_case": "M-5505-V2",
+        "guidance": (
+            "Use this for clips, contact springs and small brackets cut from thin spring strip. The stress is "
+            "highest at the clamp, and a sharp bend makes it higher still. Keep the inner radius of a bend "
+            "above the value in the result, or the strip cracks while it is being bent. For a spring that "
+            "works many times, the change of stress counts most."
+        ),
+        "formulas_latex": [
+            r"\text{cantilever: } \sigma_b = \frac{6 F l}{b s^2}, \quad c = \frac{E b s^3}{4 l^3}",
+            r"\text{two supports: } \sigma_b = \frac{3 F l}{2 b s^2}, \quad c = \frac{4 E b s^3}{l^3}",
+            r"\text{clamped and supported: } \sigma_b = \frac{9 F l}{8 b s^2}, \quad c = \frac{64 E b s^3}{7 l^3}",
+            r"F = c f, \quad \sigma_k = k \sigma_b, \quad e = R - \frac{s}{\ln \frac{2 R + s}{2 R - s}}, \quad k = \frac{s (s/2 - e)}{6 e (R - s/2)}",
+            r"\sigma_{zul} = 0.75 R_m, \quad \eta = \frac{\sigma_k}{\sigma_{zul}}, \quad F_{zul} = \frac{F}{\eta}",
+            r"\sigma_h = \sigma_k \left(1 - \frac{F_1}{F}\right), \quad \sigma_{hzul} = 0.6 \sigma_{zul}",
+            r"r_{min} = 2 s \text{ soft}, \; s \text{ copper alloy}; \; \text{hardened: } 8 s, 7 s, 6 s \text{ for } s \le 0.25, 0.5, 3 \text{ mm}",
+        ],
+    },
     "mechanical/M-5601": {
         "group": "isolation-buffers",
         "slug": "m-5601-rubber-block-spring",
@@ -5412,6 +5513,23 @@ MACHINE = {
             r"x_1 = (D_{1b} - D_{1a}) \tan \frac{\varphi}{2}, \quad x_2 = (D_{2a} - D_{2b}) \tan \frac{\varphi}{2}",
             r"\Delta x = x_1 - x_2, \quad R = \frac{i_{max}}{i_{min}}, \quad \beta = 180^\circ - 2 \gamma",
             r"n_a = \frac{n_1}{i_{max}}, \quad n_b = \frac{n_1}{i_{min}}, \quad v = \pi D_{1b} n_1, \quad b_r = b_u - \max(x_1, x_2)",
+        ],
+    },
+    "mechanical/M-6109": {
+        "group": "belt-drives",
+        "slug": "m-6109-pulley-balancing",
+        "featured_case": "M-6109-V1",
+        "guidance": (
+            "Use this to decide how to balance a belt pulley. A narrow or slow pulley only needs its heavy "
+            "side corrected in one plane. A wide pulley at high speed must be balanced in two planes on a "
+            "machine. The result also gives the mass that may stay out of balance at the outside diameter. If "
+            "the shop measures more than that, take material off the heavy side."
+        ),
+        "formulas_latex": [
+            r"n_1 = \sqrt{\frac{1.58 \cdot 10^{11}}{l d}}, \quad k = 1 \text{ if } n \le n_1, \text{ else } 2, \quad l, d \text{ in mm}, \; n \text{ in r/min}",
+            r"m_{zul} = \max(5 \text{ g}, 0.002 M), \quad U_s = \frac{m_{zul} d}{2}, \quad \eta = \frac{m_r}{m_{zul}}",
+            r"v = \frac{\pi d n}{60000}, \quad G_2 = \frac{5 v}{M}, \quad G = \max(6.3, G_2)",
+            r"U_{per} = \frac{1000 G M}{\Omega}, \quad \Omega = \frac{\pi n}{30}",
         ],
     },
     "mechanical/M-6202": {
