@@ -1,0 +1,192 @@
+calculation: mechanical/L-3312
+cases:
+- id: L-3312-V1
+  title: Tower behind a tower
+  kind: hand_calculation
+  source: 'h/d = 5 > 4; a/b = 4 < 25; 0.4 Hz < 1 Hz: check needed.'
+  inputs:
+    structure: building
+    height:
+      value: 100
+      unit: m
+    width:
+      value: 20
+      unit: m
+    distance:
+      value: 80
+      unit: m
+    upstream_width:
+      value: 20
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+  expect:
+    warnings:
+    - specialist_needed
+    results:
+      buffeting_check:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_distance:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_distance:
+        value: 500.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3312-V2
+  title: Stiff chimney
+  kind: hand_calculation
+  source: 'h/d = 10 > 6.5; 1.5 Hz > 1 Hz: negligible.'
+  inputs:
+    structure: chimney
+    height:
+      value: 30
+      unit: m
+    width:
+      value: 3
+      unit: m
+    distance:
+      value: 20
+      unit: m
+    upstream_width:
+      value: 3
+      unit: m
+    natural_frequency:
+      value: 1.5
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      buffeting_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3312-V3
+  title: Chimneys far apart
+  kind: hand_calculation
+  source: 'a/b = 100/3 = 33.33 > 25: negligible.'
+  inputs:
+    structure: chimney
+    height:
+      value: 60
+      unit: m
+    width:
+      value: 3
+      unit: m
+    distance:
+      value: 100
+      unit: m
+    upstream_width:
+      value: 3
+      unit: m
+    natural_frequency:
+      value: 0.5
+      unit: Hz
+  expect:
+    results:
+      buffeting_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      relative_distance:
+        value: 33.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3312-B1
+  title: Distance of exactly 25 widths
+  kind: boundary
+  source: 'Not larger than 25: the check stays.'
+  inputs:
+    structure: building
+    height:
+      value: 100
+      unit: m
+    width:
+      value: 20
+      unit: m
+    distance:
+      value: 500
+      unit: m
+    upstream_width:
+      value: 20
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+  expect:
+    results:
+      buffeting_check:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_distance:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3312-B2
+  title: Slenderness of exactly 4
+  kind: boundary
+  source: 'h/d is not above 4: the clause does not apply.'
+  inputs:
+    structure: building
+    height:
+      value: 80
+      unit: m
+    width:
+      value: 20
+      unit: m
+    distance:
+      value: 50
+      unit: m
+    upstream_width:
+      value: 20
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+  expect:
+    warnings:
+    - not_slender
+    results:
+      buffeting_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-3312-R1
+  title: No upstream width
+  kind: reject
+  source: The width must be positive.
+  inputs:
+    structure: building
+    height:
+      value: 80
+      unit: m
+    width:
+      value: 20
+      unit: m
+    distance:
+      value: 50
+      unit: m
+    upstream_width:
+      value: 0
+      unit: m
+    natural_frequency:
+      value: 0.4
+      unit: Hz
+  expect_error: out_of_scope

@@ -709,3 +709,65 @@ def test_piston_force_matches_the_exact_slider_crank_motion():
         angle = 2.0 * math.pi * i / 40
         series = r["primary_force"] * math.cos(angle) + r["secondary_force"] * math.cos(2.0 * angle)
         assert series == pytest.approx(force, abs=0.01 * r["primary_force"])
+
+
+def test_hong_kong_pressure_and_size_factor_match_the_tables_of_the_code():
+    from calcbasis_mechanical.loads.l4307_hk_along_wind_load import reference_pressure, size_factor
+
+    table = {5: 1.77, 10: 1.98, 20: 2.21, 30: 2.36, 50: 2.56, 75: 2.73, 100: 2.86, 150: 3.05, 200: 3.20, 400: 3.57}
+    for height, pressure in table.items():
+        assert reference_pressure(height) == pytest.approx(pressure, abs=0.0055)
+    # Appendix C1: the corner and edge zone lines meet the overall curve at a half-perimeter of 15 m.
+    assert size_factor(15.0) == pytest.approx(1.3 - math.log(15.0) / 9.0, abs=0.01)
+    assert size_factor(15.0) == pytest.approx(1.5 - math.log(15.0) / 5.4, abs=0.01)
+
+
+def test_sheltered_hong_kong_base_shear_is_the_sum_of_the_line_loads():
+    building = dict(
+        building_height="120 m",
+        breadth="30 m",
+        depth="25 m",
+        height_reduction="35 m",
+        natural_frequency="0.4 Hz",
+        damping_ratio=0.02,
+    )
+    n = 240
+    step = 120.0 / n
+    loads = [
+        (z, _run("L-4307", **building, check_height=f"{z} m")["line_load"])
+        for z in ((i + 0.5) * step for i in range(n))
+    ]
+    r = _run("L-4307", **building)
+    assert r["base_shear"] == pytest.approx(sum(w for _, w in loads) * step, rel=1e-4)
+    assert r["base_moment"] == pytest.approx(sum(z * w for z, w in loads) * step, rel=1e-4)
+
+
+def test_effective_slab_width_has_no_large_jump_between_its_formulas():
+    from calcbasis_mechanical.loads.l1204_gb_equivalent_uniform_load import slab_width
+
+    span = 3.0
+    assert slab_width(2.0, 0.6 * span, span) == pytest.approx(slab_width(2.0, 0.6 * span + 1e-9, span), rel=1e-6)
+    assert slab_width(1.0, 2.2 * span, span) == pytest.approx(slab_width(1.0, 2.2 * span + 1e-9, span), rel=2e-3)
+    assert slab_width(1.0, 1.0, span) == pytest.approx(slab_width(1.0, 1.0 + 1e-9, span), rel=0.11)
+
+
+@pytest.mark.parametrize("load", ["20 MJ/m^2", "120 MJ/m^2", "900 MJ/m^2"])
+def test_heat_release_curve_burns_the_whole_fire_load(load):
+    r = _run(
+        "L-9110",
+        fire_load_density=load,
+        floor_area="250 m^2",
+        occupancy_risk="office_residence_hotel",
+        growth_rate="fast",
+        heat_release_density="250 kW/m^2",
+    )
+    top, t1, t2, t3 = (r[k] for k in ("peak_heat_release", "growth_end", "decay_start", "fire_end"))
+
+    def rate(t):
+        return (t / 150.0) ** 2 if t < t1 else top if t < t2 else top * (t3 - t) / (t3 - t2)
+
+    n = 20000
+    step = t3 / n
+    burnt = [rate((i + 0.5) * step) * step for i in range(n)]
+    assert sum(burnt) == pytest.approx(r["fire_energy"], rel=1e-3)
+    assert sum(burnt[: round(t2 / step)]) == pytest.approx(0.7 * r["fire_energy"], rel=1e-3)

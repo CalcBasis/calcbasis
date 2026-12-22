@@ -70,6 +70,58 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "b_tx": r"b_{tx}",
+    "b_ty": r"b_{ty}",
+    "b_cx": r"b_{cx}",
+    "b_cy": r"b_{cy}",
+    "b'": r"b'",
+    "q_eM": r"q_{eM}",
+    "q_eV": r"q_{eV}",
+    "s_b": r"s_b",
+    "M_max": r"M_{max}",
+    "V_max": r"V_{max}",
+    "F_n": r"F_n",
+    "μ_d": r"\mu_d",
+    "q_o": r"q_o",
+    "q_min": r"q_{min}",
+    "q_max": r"q_{max}",
+    "x_A": r"x_A",
+    "x_lim": r"x_{lim}",
+    "i_s": r"i_s",
+    "i_w": r"i_w",
+    "(h/d)_lim": r"(h/d)_{lim}",
+    "a/b_u": r"a/b_u",
+    "25 b_u": r"25 b_u",
+    "b_u": r"b_u",
+    "ΣA_i/A_0": r"\sum A_i/A_0",
+    "h_m": r"h_m",
+    "H_G": r"H_G",
+    "S_θ": r"S_\theta",
+    "ξ_x": r"\xi_x",
+    "N_x,used": r"N_{x,used}",
+    "S_q,z": r"S_{q,z}",
+    "ΔT_z": r"\Delta T_z",
+    "H_d": r"H_d",
+    "S_t": r"S_t",
+    "μ_r,m": r"\mu_{r,m}",
+    "s_max": r"s_{max}",
+    "s_full": r"s_{full}",
+    "s_un": r"s_{un}",
+    "s_half": r"s_{half}",
+    "R_full": r"R_{full}",
+    "R_half": r"R_{half}",
+    "V_mid": r"V_{mid}",
+    "q_f,k": r"q_{f,k}",
+    "q_f,d": r"q_{f,d}",
+    "δ_q1": r"\delta_{q1}",
+    "δ_q2": r"\delta_{q2}",
+    "δ_n": r"\delta_n",
+    "RHR_f": r"RHR_f",
+    "A_fi": r"A_{fi}",
+    "h_eq": r"h_{eq}",
+    "Q_max": r"Q_{max}",
+    "Q_fuel": r"Q_{fuel}",
+    "Q_vent": r"Q_{vent}",
     "ψ_0,used": r"\psi_{0,used}",
     "ψ_1,used": r"\psi_{1,used}",
     "ψ_2,used": r"\psi_{2,used}",
@@ -509,6 +561,23 @@ LOADS = {
             r"q_p = 0.5,\ 0.8,\ 1.2\ \text{kN/m}^2\ \text{for partitions} \le 1,\ \le 2,\ \le 3\ \text{kN/m}",
         ],
     },
+    "mechanical/L-1204": {
+        "group": "load-basis",
+        "slug": "l-1204-gb-equivalent-load",
+        "featured_case": "L-1204-V1",
+        "guidance": (
+            "Use this to turn a machine or a stack of goods into a uniform live load for a floor slab or secondary beam."
+        ),
+        "formulas_latex": [
+            r"b_{cx} = b_{tx} + 2 s + h, \quad b_{cy} = b_{ty} + 2 s + h",
+            r"b_{cx} \ge b_{cy}\text{: } b = b_{cy} + 0.7 l\ (b_{cy} \le 0.6 l),\ \text{else } 0.6 b_{cy} + 0.94 l",
+            r"b_{cx} < b_{cy}\text{: } b = \tfrac{2}{3} b_{cy} + 0.73 l\ (b_{cy} \le 2.2 l),\ \text{else } b_{cy}",
+            r"\text{free edge: } b' = \dfrac{b}{2} + d; \quad \text{second load: } b' = \dfrac{b}{2} + \dfrac{e}{2}; \quad \text{cantilever: } b = b_{cy} + 2 x",
+            r"F_n = \mu_d F - q_o b_{tx} b_{ty}, \quad M = \dfrac{F_n l}{4}\left(1 - \dfrac{b_{cx}}{2 l}\right); \quad \text{cantilever: } M = F_n x",
+            r"q_e = \dfrac{8 M}{b' l^2}; \quad \text{cantilever: } q_e = \dfrac{2 M}{b' l^2}",
+            r"\text{secondary beam: } q_e = \max\left(\dfrac{8 M_{max}}{s_b l^2},\ \dfrac{2 V_{max}}{s_b l}\right)",
+        ],
+    },
     "mechanical/L-1206": {
         "group": "load-basis",
         "slug": "l-1206-en-imposed-load-reduction",
@@ -750,6 +819,19 @@ LOADS = {
             r"I_v = \frac{k_I}{c_o \ln(z/z_0)}",
             r"q_p = (1 + 7 I_v)\, \frac{\rho\, v_m^2}{2}",
             r"c_e = \frac{q_p}{q_b}, \quad q_b = \frac{\rho\, v_b^2}{2}",
+        ],
+    },
+    "mechanical/L-3006": {
+        "group": "wind-eurocode",
+        "slug": "l-3006-en-terrain-transition",
+        "featured_case": "L-3006-V1",
+        "guidance": (
+            "Use this before the wind pressure when the terrain changes upwind, for example near a coast or at the edge of a town."
+        ),
+        "formulas_latex": [
+            r"\text{procedure 1: } x_{lim} = 2\ \text{km (category 0)},\ 1\ \text{km (I to III)}",
+            r"\text{procedure 2: } x_{lim} = x_A\ \text{of Table A.1}",
+            r"x < x_{lim}\text{: smoother upwind category}; \quad x \ge x_{lim}\text{: category of the site}",
         ],
     },
     "mechanical/L-3007": {
@@ -1056,6 +1138,16 @@ LOADS = {
             r"\text{prone if } b/d < 0.25,\ x_t \ge d/4,\ n_\theta < 2\, n_b",
         ],
     },
+    "mechanical/L-3312": {
+        "group": "wind-eurocode",
+        "slug": "l-3312-en-wake-buffeting",
+        "featured_case": "L-3312-V1",
+        "guidance": ("Use this for a slender building or chimney that stands behind or beside another one."),
+        "formulas_latex": [
+            r"\text{clause applies: } \dfrac{h}{d} > 4\ \text{(buildings)}, \quad \dfrac{h}{d} > 6.5\ \text{(chimneys)}",
+            r"\text{negligible: } a > 25 b_u \ \text{or}\ n_1 > 1\ \text{Hz}",
+        ],
+    },
     "mechanical/L-4001": {
         "group": "wind-gb",
         "slug": "l-4001-gb-basic-wind-pressure",
@@ -1072,6 +1164,17 @@ LOADS = {
             r"\rho = \frac{0.001276}{1 + 0.00366\, t} \cdot \frac{p - 0.378\, p_{vap}}{100000} \quad (\text{t/m}^3)",
             r"\rho = 0.00125\, e^{-0.0001 z} \quad (\text{t/m}^3)",
             r"w_{0,d} = \max(w_0,\ 0.3\ \text{kN/m}^2)",
+        ],
+    },
+    "mechanical/L-4002": {
+        "group": "wind-gb",
+        "slug": "l-4002-gb-roughness-category",
+        "featured_case": "L-4002-V1",
+        "guidance": ("Use this first for a wind load to GB 50009, before the height factor and the gust factors."),
+        "formulas_latex": [
+            r"h_m = \dfrac{\sum h_i A_i}{\sum A_i}, \quad A_0 = \dfrac{\pi (2000\ \text{m})^2}{2}",
+            r"\text{city: } h_m \ge 18\ \text{m: D}; \quad 9 < h_m < 18\ \text{m: C}; \quad h_m \le 9\ \text{m: B}",
+            r"\text{sea, coast, lake shore, desert: A}; \quad \text{open country: B}",
         ],
     },
     "mechanical/L-4003": {
@@ -1284,6 +1387,23 @@ LOADS = {
             r"a_{L,z} = \dfrac{2.8\, g\, w_R\, \mu_H B}{m}\, \varphi_{L1}(z) \sqrt{\dfrac{\pi\, S_{F_L} C_{sm}}{4(\zeta_1 + \zeta_{a1})}}",
         ],
     },
+    "mechanical/L-4307": {
+        "group": "wind-gb",
+        "slug": "l-4307-hk-along-wind-load",
+        "featured_case": "L-4307-V1",
+        "guidance": (
+            "Use this for the overall wind load of a building in Hong Kong. Take the damping ratio from Appendix C2 of the code."
+        ),
+        "formulas_latex": [
+            r"Q_z = S_t S_\theta \cdot 3.7 \left(\dfrac{Z_e}{500}\right)^{0.16}, \quad Z_e = \max(Z - H_d,\ 0.25 Z) \ge 2.5\ \text{m}",
+            r"C_f = 1.1 + \dfrac{0.055 H_e/D}{\exp\left(\left|\ln\left[0.6 \dfrac{B}{D}\left(1 - 0.011 \dfrac{H_e}{D}\right)\right]\right|^{1.7 - 0.0013 (H_e/D)^2}\right)}; \quad \text{circular plan: } 0.75",
+            r"S_s(L) = \exp(0.17 - 0.07 L^{0.32})",
+            r"H < 50\ \text{m: } S_q = 1.1 S_s\left(\dfrac{H}{1.5} + 2 B\right)",
+            r"S_{q,h} = 0.5 + \sqrt{(S_s(B) - 0.5)^2 + \dfrac{0.25}{B^{0.5} H N_x^2 \xi_x}}, \quad S_{q,z} = S_{q,h} - 1.2\left[S_{q,h} - \left(\dfrac{10}{H}\right)^{0.14}\right]\left(1 - \dfrac{Z}{H}\right)",
+            r"W_z = Q_z C_f S_{q,z} B, \quad V_b = \int_0^H W_z\,dZ, \quad M_b = \int_0^H W_z Z\,dZ",
+            r"\Delta T_z = e W_z, \quad e = 0.05 B\ (B/D \le 1)\ \text{to}\ 0.20 B\ (B/D = 6)",
+        ],
+    },
     "mechanical/L-5101": {
         "group": "snow-eurocode",
         "slug": "l-5101-en-ground-snow-load",
@@ -1442,6 +1562,33 @@ LOADS = {
             r"\mu_r = 1.0\ (\alpha \le 25^\circ) \ \ldots\ 0\ (\alpha \ge 60^\circ)",
             r"\text{duopitch, non-uniform: } 0.75\,\mu_r,\ 1.25\,\mu_r",
             r"\mu_r = \frac{l}{8 f},\ 0.4 \le \mu_r \le 1.0; \quad \mu_{r,m} = 0.2 + 10 \frac{f}{l} \le 2.0",
+        ],
+    },
+    "mechanical/L-5204": {
+        "group": "snow-gb",
+        "slug": "l-5204-gb-snow-load-cases",
+        "featured_case": "L-5204-V1",
+        "guidance": (
+            "Use this after the roof snow coefficients, to see which snow distributions each member must carry."
+        ),
+        "formulas_latex": [
+            r"\text{slab, purlin: } s = \mu_{r,m} s_0",
+            r"\text{truss, arch: } s = \mu_r s_0\ \text{(full span)}, \quad \mu_{r,m} s_0\ \text{(uneven)}, \quad \mu_r s_0\ \text{on half of the span}",
+            r"\text{frame, column: } s = \mu_r s_0\ \text{(full span)}",
+            r"R_{full} = \dfrac{\mu_r s_0 b L}{2}, \quad R_{half} = \dfrac{3 \mu_r s_0 b L}{8}, \quad V_{mid} = \dfrac{\mu_r s_0 b L}{8}",
+        ],
+    },
+    "mechanical/L-5206": {
+        "group": "snow-gb",
+        "slug": "l-5206-gb-mountain-snow-pressure",
+        "featured_case": "L-5206-V1",
+        "guidance": (
+            "Use this for a mountain site without snow measurements, or to get a snow pressure from snow depth and density."
+        ),
+        "formulas_latex": [
+            r"\text{mountain site without data: } s = 1.2 s_0",
+            r"s = h \rho g, \quad g = 9.8\ \text{m/s}^2",
+            r"s_k = \mu_r s",
         ],
     },
     "mechanical/L-5402": {
@@ -2098,6 +2245,22 @@ LOADS = {
             r"F = K m g, \quad \delta = K \delta_{st}\ \text{or}\ s",
         ],
     },
+    "mechanical/L-9110": {
+        "group": "load-accidental",
+        "slug": "l-9110-en-fire-load-density",
+        "featured_case": "L-9110-V1",
+        "guidance": (
+            "Use this for the design fire of a compartment. The fire load goes into the parametric temperature curve."
+        ),
+        "formulas_latex": [
+            r"q_{f,d} = q_{f,k}\, m\, \delta_{q1} \delta_{q2} \delta_n, \quad \delta_n = \prod \delta_{ni}",
+            r"\text{growth: } Q = \left(\dfrac{t}{t_\alpha}\right)^2\ \text{MW}, \quad t_\alpha = 600,\ 300,\ 150,\ 75\ \text{s}",
+            r"Q_{max} = \min\left(RHR_f A_{fi},\ 0.10\, m H_u A_v \sqrt{h_{eq}}\right), \quad H_u = 17.5\ \text{MJ/kg}",
+            r"E = q_{f,d} A_{fi}, \quad t_1 = t_\alpha \sqrt{Q_{max}}",
+            r"t_2 = t_1 + \dfrac{0.7 E - Q_{max} t_1/3}{Q_{max}}, \quad t_3 = t_2 + \dfrac{0.6 E}{Q_{max}}",
+            r"\text{no plateau: } t_1 = t_2 = (2.1 E t_\alpha^2)^{1/3}, \quad Q_{max} = \left(\dfrac{t_1}{t_\alpha}\right)^2",
+        ],
+    },
     "mechanical/L-9201": {
         "group": "load-accidental",
         "slug": "l-9201-en-construction-loads",
@@ -2293,7 +2456,8 @@ LOADS = {
         ),
         "formulas_latex": [
             r"q_h = 1.0\ \text{kN/m}\ (1.5\ \text{schools}), \quad q_v = 1.2\ \text{kN/m}\ \text{separately}",
-            r"F = q_h s, \quad M = q_h s h",
+            r"\text{EN 1991-1-1: } q_h = 0.5\ \text{(A, B, C1)},\ 1.0\ \text{(C2 to C4, D)},\ 3.0\ \text{(C5)},\ 2.0\ \text{kN/m (E)}",
+            r"F = q_h s, \quad M = q_h s h \quad (\text{EN 1991-1-1: } h \le 1.2\ \text{m})",
         ],
     },
     "mechanical/L-1216": {

@@ -409,7 +409,7 @@
     }
   },
   "counts": {
-    "available": 1475,
+    "available": 1483,
     "hosted": 113,
     "planned": 0
   },
@@ -42887,7 +42887,7 @@
           "description": "Share of the round holes that is open.",
           "unit": "1",
           "symbol": "x_A",
-          "symbol_latex": "x_{A}"
+          "symbol_latex": "x_A"
         }
       ],
       "intermediates": [
@@ -43421,7 +43421,7 @@
           "description": "That area over the bore of the seat.",
           "unit": "1",
           "symbol": "x_A",
-          "symbol_latex": "x_{A}"
+          "symbol_latex": "x_A"
         },
         {
           "name": "equivalent_diameter",
@@ -56757,7 +56757,7 @@
           "description": "Dwell time over rise time; above 1 the bubbles get out.",
           "unit": "1",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "smallest_bubble",
@@ -203030,7 +203030,7 @@
       "group": "load-basis",
       "slug": "l-1008-representative-values",
       "guidance": "Use this to reduce a characteristic variable load before a load combination.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -203547,7 +203547,7 @@
       "group": "load-basis",
       "slug": "l-1104-equipment-weights",
       "guidance": "Use this for the loads of a vessel, tank or pipe on its support, structure or foundation.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -204184,6 +204184,406 @@
         }
       ],
       "featured_case": "L-1202-V1"
+    },
+    {
+      "id": "mechanical/L-1204",
+      "name": "Equivalent uniform live load of equipment on a floor (GB 50009 Annex C)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Uniform live load that gives the same moment as a machine or stacked goods on a one-way slab, a cantilever slab or a secondary beam, with the effective width of GB 50009-2012 Annex C, free edges and neighbouring loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "one_way_slab (simply supported), cantilever_slab, or secondary_beam (from its largest moment and shear).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one_way_slab",
+            "cantilever_slab",
+            "secondary_beam"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span of the slab or beam; length of a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "load",
+          "description": "Weight of the equipment on this contact area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "contact_parallel",
+          "description": "Contact width parallel to the slab span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_tx",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_{tx}"
+        },
+        {
+          "name": "contact_across",
+          "description": "Contact width across the slab span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_ty",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_{ty}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Slab thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bedding_thickness",
+          "description": "Thickness of the screed or bedding under the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No screed, on the safe side.",
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor on the equipment load (mechanical/L-1217).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Static load.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_d"
+        },
+        {
+          "name": "operating_load",
+          "description": "Uniform operating load of the floor; its part under the equipment is deducted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_o",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Nothing deducted.",
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_o"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the load centre to the free edge of the slab.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "load_spacing",
+          "description": "Centre distance to an equal load beside it, across the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "support_distance",
+          "description": "Cantilever: distance from the load centre to the support. Default: load at the tip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "beam_spacing",
+          "description": "Secondary beam: spacing of the beams.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "max_moment",
+          "description": "Secondary beam: largest moment of the simply supported beam from the local loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_max",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "max_shear",
+          "description": "Secondary beam: largest shear of the simply supported beam from the local loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_load",
+          "description": "Equivalent uniform live load.",
+          "unit": "kN/m^2",
+          "symbol": "q_e",
+          "symbol_latex": "q_{e}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the slab, after reductions.",
+          "unit": "m",
+          "symbol": "b'",
+          "symbol_latex": "b'"
+        },
+        {
+          "name": "full_width",
+          "description": "Effective width without a free edge or a second load.",
+          "unit": "m",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "maximum_moment",
+          "description": "Largest moment of the slab strip.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "net_load",
+          "description": "Load with the dynamic factor, less the operating load under it.",
+          "unit": "kN",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "loaded_length",
+          "description": "Loaded length along the span at the slab mid-plane.",
+          "unit": "m",
+          "symbol": "b_cx",
+          "symbol_latex": "b_{cx}"
+        },
+        {
+          "name": "loaded_width",
+          "description": "Loaded width across the span at the slab mid-plane.",
+          "unit": "m",
+          "symbol": "b_cy",
+          "symbol_latex": "b_{cy}"
+        },
+        {
+          "name": "moment_equivalent",
+          "description": "Secondary beam: uniform load with the same moment.",
+          "unit": "kN/m^2",
+          "symbol": "q_eM",
+          "symbol_latex": "q_{eM}"
+        },
+        {
+          "name": "shear_equivalent",
+          "description": "Secondary beam: uniform load with the same shear.",
+          "unit": "kN/m^2",
+          "symbol": "q_eV",
+          "symbol_latex": "q_{eV}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b_cx = b_tx + 2 s + h, b_cy = b_ty + 2 s + h",
+          "latex": "b_{cx} = b_{tx} + 2 s + h, \\quad b_{cy} = b_{ty} + 2 s + h"
+        },
+        {
+          "text": "b_cx ≥ b_cy: b = b_cy + 0.7 l (b_cy ≤ 0.6 l), else 0.6 b_cy + 0.94 l",
+          "latex": "b_{cx} \\ge b_{cy}\\text{: } b = b_{cy} + 0.7 l\\ (b_{cy} \\le 0.6 l),\\ \\text{else } 0.6 b_{cy} + 0.94 l"
+        },
+        {
+          "text": "b_cx < b_cy: b = 2/3 b_cy + 0.73 l (b_cy ≤ 2.2 l), else b_cy",
+          "latex": "b_{cx} < b_{cy}\\text{: } b = \\tfrac{2}{3} b_{cy} + 0.73 l\\ (b_{cy} \\le 2.2 l),\\ \\text{else } b_{cy}"
+        },
+        {
+          "text": "free edge d < b/2: b' = b/2 + d; second load e < b: b' = b/2 + e/2; cantilever: b = b_cy + 2 x",
+          "latex": "\\text{free edge: } b' = \\dfrac{b}{2} + d; \\quad \\text{second load: } b' = \\dfrac{b}{2} + \\dfrac{e}{2}; \\quad \\text{cantilever: } b = b_{cy} + 2 x"
+        },
+        {
+          "text": "F_n = μ_d F − q_o b_tx b_ty, M = F_n l/4 (1 − b_cx/(2 l)); cantilever: M = F_n x",
+          "latex": "F_n = \\mu_d F - q_o b_{tx} b_{ty}, \\quad M = \\dfrac{F_n l}{4}\\left(1 - \\dfrac{b_{cx}}{2 l}\\right); \\quad \\text{cantilever: } M = F_n x"
+        },
+        {
+          "text": "q_e = 8 M/(b' l²); cantilever: q_e = 2 M/(b' l²)",
+          "latex": "q_e = \\dfrac{8 M}{b' l^2}; \\quad \\text{cantilever: } q_e = \\dfrac{2 M}{b' l^2}"
+        },
+        {
+          "text": "secondary beam: q_e = max(8 M_max/(s_b l²), 2 V_max/(s_b l))",
+          "latex": "\\text{secondary beam: } q_e = \\max\\left(\\dfrac{8 M_{max}}{s_b l^2},\\ \\dfrac{2 V_{max}}{s_b l}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The load stands at midspan of the one-way slab, spread evenly over b_cx.",
+        "A free edge and a second load on the other side reduce the two halves of the width separately.",
+        "Continuous slabs and beams are taken as single spans, as C.0.2 allows."
+      ],
+      "limitations": [
+        "For the cantilever the code gives only the effective width; q_e there equates the support moment.",
+        "Two-way slabs (C.0.6) are not covered: compare the largest moment of a slab on four edges.",
+        "For a secondary beam, include the load from the adjoining slabs in the moment and shear (C.0.7).",
+        "GB 55001-2021 sets least live loads that also apply."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Annex C, C.0.1 to C.0.7, formulas (C.0.4-1), (C.0.5-1) to (C.0.5-7), (C.0.7-1), (C.0.7-2)",
+          "note": "Effective width of one-way and cantilever slabs, and uniform loads that match the largest moment and shear. Read from a public full-text copy (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-1217",
+        "mechanical/L-1202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-1204.yaml"
+      },
+      "name_zh": "设备等效均布活荷载与有效分布宽度（GB 50009 附录 C）",
+      "keywords": [
+        "GB 50009",
+        "equivalent uniform load",
+        "equipment load on floor",
+        "effective width",
+        "industrial floor live load",
+        "Annex C",
+        "等效均布活荷载",
+        "设备荷载等效",
+        "有效分布宽度",
+        "工业建筑楼面活荷载",
+        "局部荷载"
+      ],
+      "group": "load-basis",
+      "slug": "l-1204-gb-equivalent-load",
+      "guidance": "Use this to turn a machine or a stack of goods into a uniform live load for a floor slab or secondary beam.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1204-V1"
     },
     {
       "id": "mechanical/L-1206",
@@ -205238,22 +205638,26 @@
     },
     {
       "id": "mechanical/L-1213",
-      "name": "Railing and balustrade live loads (GB 55001)",
-      "version": "1.0.0",
+      "name": "Railing and balustrade live loads (GB 55001, EN 1991-1-1)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Horizontal load at the top of railings on stairs, stands, balconies and accessible roofs (1.0 kN/m, 1.5 kN/m at primary and secondary schools) and the 1.2 kN/m vertical load for public and school buildings, applied separately (GB 55001-2021 4.2.14), with the force and moment on a post.",
+      "summary": "Horizontal load at the top of railings on stairs, stands, balconies and accessible roofs (1.0 kN/m, 1.5 kN/m at primary and secondary schools) and the 1.2 kN/m vertical load for public and school buildings, applied separately (GB 55001-2021 4.2.14), or the line load of EN 1991-1-1 Table 6.12 by category of use, with the force and moment on a post.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "building_use",
-          "description": "residential_office (homes, dormitories, offices, hotels, hospitals, nurseries), public_assembly (canteens, theatres, cinemas, stations, halls, exhibitions, stadiums) or school (primary and secondary schools).",
+          "description": "residential_office (homes, dormitories, offices, hotels, hospitals, nurseries), public_assembly (canteens, theatres, cinemas, stations, halls, exhibitions, stadiums) or school (primary and secondary schools) for GB 55001; en_ choices are the categories of use of EN 1991-1-1.",
           "kind": "choice",
           "required": true,
           "choices": [
             "residential_office",
             "public_assembly",
-            "school"
+            "school",
+            "en_a_b_c1",
+            "en_c2_c3_c4_d",
+            "en_c5",
+            "en_e"
           ]
         },
         {
@@ -205334,24 +205738,43 @@
           "unit": "1",
           "symbol": "ψ_q",
           "symbol_latex": "\\psi_q"
+        },
+        {
+          "name": "range_minimum",
+          "description": "EN 1991-1-1: lower end of the range for the National Annex.",
+          "unit": "kN/m",
+          "symbol": "q_min",
+          "symbol_latex": "q_{min}"
+        },
+        {
+          "name": "range_maximum",
+          "description": "EN 1991-1-1: upper end of the range for the National Annex.",
+          "unit": "kN/m",
+          "symbol": "q_max",
+          "symbol_latex": "q_{max}"
         }
       ],
       "intermediates": [],
       "formulas": [
         {
-          "text": "q_h = 1.0 kN/m (1.5 at schools); q_v = 1.2 kN/m (public, schools), separately",
+          "text": "q_h = 1.0 kN/m (1.5 at schools); q_v = 1.2 kN/m (public, schools), separately (GB 55001)",
           "latex": "q_h = 1.0\\ \\text{kN/m}\\ (1.5\\ \\text{schools}), \\quad q_v = 1.2\\ \\text{kN/m}\\ \\text{separately}"
         },
         {
-          "text": "F_post = q_h s, M_post = q_h s h",
-          "latex": "F = q_h s, \\quad M = q_h s h"
+          "text": "EN 1991-1-1: q_h = 0.5 (A, B, C1), 1.0 (C2 to C4, D), 3.0 (C5), 2.0 kN/m (E)",
+          "latex": "\\text{EN 1991-1-1: } q_h = 0.5\\ \\text{(A, B, C1)},\\ 1.0\\ \\text{(C2 to C4, D)},\\ 3.0\\ \\text{(C5)},\\ 2.0\\ \\text{kN/m (E)}"
+        },
+        {
+          "text": "F_post = q_h s, M_post = q_h s h (EN 1991-1-1: h ≤ 1.2 m)",
+          "latex": "F = q_h s, \\quad M = q_h s h \\quad (\\text{EN 1991-1-1: } h \\le 1.2\\ \\text{m})"
         }
       ],
       "assumptions": [
         "The post takes the rail load over one post spacing."
       ],
       "limitations": [
-        "ASCE 7 4.5 and EN 1991-1-1 Table 6.12 railing loads are not covered here."
+        "ASCE 7 4.5 railing loads are not covered here.",
+        "EN 1991-1-1: vehicle barriers of categories F and G follow Annex B; the value for category E is a minimum."
       ],
       "applicability_checks": [],
       "sources": [
@@ -205361,26 +205784,36 @@
           "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
           "section": "4.2.14, 4.2.15",
           "note": "Homes, dormitories, offices, hotels, hospitals, nurseries: 1.0 kN/m horizontal at the top; canteens, theatres, cinemas, stations, halls, exhibitions, stadiums: 1.0 kN/m horizontal and 1.2 kN/m vertical, separately; primary and secondary schools: 1.5 kN/m horizontal and 1.2 kN/m vertical, separately; ψc 0.7, ψf 0.5, ψq 0. Read from a public full-text copy with commentary (yuanlin8.com building code library)."
+        },
+        {
+          "title": "EN 1991-1-1:2002 (incorporating corrigenda), Actions on structures — densities, self-weight, imposed loads for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4 and Table 6.12",
+          "note": "Recommended line loads 0.5, 1.0, 3.0 and 2.0 kN/m with ranges 0.2 to 1.0, 0.8 to 1.0, 3.0 to 5.0 and 0.8 to 2.0 kN/m, at the height of the rail but not above 1.20 m. Recommended values (underlined in the standard); a National Annex may set others."
         }
       ],
       "related": [
         "mechanical/L-1212"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
+          "hand_calculation": 2,
           "published": 3,
           "reject": 1
         },
         "file": "validation/mechanical/L-1213.yaml"
       },
-      "name_zh": "栏杆水平与竖向活荷载（GB 55001）",
+      "name_zh": "栏杆水平与竖向活荷载（GB 55001、EN 1991-1-1 表 6.12）",
       "keywords": [
         "GB 55001",
+        "EN 1991-1-1",
+        "parapet load",
         "railing load",
         "balustrade",
         "guardrail",
@@ -205393,8 +205826,23 @@
       "group": "load-basis",
       "slug": "l-1213-gb-railing-load",
       "guidance": "Use this for the design loads on railings of stairs, stands, balconies and accessible roofs. Give the post spacing and height to get the force and moment on one post.",
-      "updated": "2026-12-22T11:07:39+00:00",
+      "updated": "2026-12-22T16:32:37+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-22",
+          "kind": "change",
+          "summary": "The railing loads of EN 1991-1-1 Table 6.12 are added.",
+          "reason": "The first release covered GB 55001 only.",
+          "effect_on_results": "None for the existing choices.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -206023,7 +206471,7 @@
           "description": "Dynamic factor used.",
           "unit": "1",
           "symbol": "μ_d",
-          "symbol_latex": "\\mu_{d}"
+          "symbol_latex": "\\mu_d"
         },
         {
           "name": "dynamic_load",
@@ -209387,6 +209835,218 @@
       "featured_case": "L-3005-V1"
     },
     {
+      "id": "mechanical/L-3006",
+      "name": "Terrain category near a change of roughness (EN 1991-1-4 A.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Terrain category to use for a building near smoother terrain upwind: the smoother one within 2 km of category 0 or 1 km of categories I to III (procedure 1), or within your own distance from Table A.1 (procedure 2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "site_category",
+          "description": "Terrain category around the building (Table 4.1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0",
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "upwind_category",
+          "description": "Terrain category farther upwind in the 30° sector.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0",
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the building to the change of terrain, upwind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "km",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "km"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "deviating_area_share",
+          "description": "Share of the area considered that has the smoother terrain; below 0.1 it is ignored.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "transition_distance",
+          "description": "Procedure 2: distance x of Table A.1 for this height and change of category. Leave out for procedure 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_A",
+          "unit": "km",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km"
+          },
+          "symbol_latex": "x_A"
+        },
+        {
+          "name": "height",
+          "description": "Procedure 2: height above ground, to check the 50 m limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "category_index",
+          "description": "Category to use: 0, 1, 2, 3, 4 for terrain 0, I, II, III, IV.",
+          "unit": "1",
+          "symbol": "category",
+          "symbol_latex": "\\mathrm{category}"
+        },
+        {
+          "name": "roughness_length",
+          "description": "Roughness length of that category.",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "minimum_height",
+          "description": "Least height of that category.",
+          "unit": "m",
+          "symbol": "z_min",
+          "symbol_latex": "z_{min}"
+        },
+        {
+          "name": "limit_distance",
+          "description": "Distance within which the smoother category governs.",
+          "unit": "km",
+          "symbol": "x_lim",
+          "symbol_latex": "x_{lim}"
+        },
+        {
+          "name": "smoother_governs",
+          "description": "1 when the smoother upwind category is used, 0 when the site category stays.",
+          "unit": "1",
+          "symbol": "i_s",
+          "symbol_latex": "i_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "procedure 1: x_lim = 2 km (upwind category 0), 1 km (upwind categories I to III)",
+          "latex": "\\text{procedure 1: } x_{lim} = 2\\ \\text{km (category 0)},\\ 1\\ \\text{km (I to III)}"
+        },
+        {
+          "text": "procedure 2: x_lim = x_A of Table A.1",
+          "latex": "\\text{procedure 2: } x_{lim} = x_A\\ \\text{of Table A.1}"
+        },
+        {
+          "text": "x < x_lim: smoother upwind category; x ≥ x_lim: category of the site",
+          "latex": "x < x_{lim}\\text{: smoother upwind category}; \\quad x \\ge x_{lim}\\text{: category of the site}"
+        }
+      ],
+      "assumptions": [
+        "The wind sector is 30° wide, ±15° about the wind direction (4.3.2(2))."
+      ],
+      "limitations": [
+        "Table A.1 is not included: read the distance from the standard and enter it for procedure 2.",
+        "Repeat the check for every wind sector; the National Annex may give another procedure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A.2(1), Procedures 1 and 2; 4.3.2(2) to (4)",
+          "note": "Distances of 2 km and 1 km of procedure 1; areas below 10 % may be ignored; above 50 m the smaller roughness length is used in procedure 2. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3002",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3006.yaml"
+      },
+      "name_zh": "欧标地面粗糙度变化的过渡（EN 1991-1-4 附录 A.2）",
+      "keywords": [
+        "EN 1991-1-4",
+        "terrain transition",
+        "roughness change",
+        "upstream distance",
+        "Annex A.2",
+        "terrain category near coast",
+        "地面粗糙度变化",
+        "上风向距离",
+        "粗糙度过渡",
+        "欧标风荷载"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3006-en-terrain-transition",
+      "guidance": "Use this before the wind pressure when the terrain changes upwind, for example near a coast or at the edge of a town.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3006-V1"
+    },
+    {
       "id": "mechanical/L-3007",
       "name": "Displacement height and tall neighbours (EN 1991-1-4)",
       "version": "1.0.0",
@@ -210094,7 +210754,7 @@
       "group": "wind-eurocode",
       "slug": "l-3107-en-multispan-roof",
       "guidance": "Use this after the pressure coefficients of the single roof, for halls with several spans.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213705,7 +214365,7 @@
           "description": "Strouhal number used.",
           "unit": "1",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "scruton_number",
@@ -214794,6 +215454,211 @@
       "featured_case": "L-3311-V1"
     },
     {
+      "id": "mechanical/L-3312",
+      "name": "Wake buffeting check for neighbouring towers (EN 1991-1-4 6.3.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tells if turbulence in the wake of an upstream building or chimney can be neglected for a slender building or chimney: distance above 25 upstream widths, or natural frequency above 1 Hz.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "structure",
+          "description": "Type of the downstream structure.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "building",
+            "chimney"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the downstream structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Depth or diameter of the downstream structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "distance",
+          "description": "Distance between the two structures.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "upstream_width",
+          "description": "Cross-wind dimension of the upstream structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_u",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_u"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Lowest natural frequency of the downstream structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buffeting_check",
+          "description": "1 when wind tunnel tests or specialist advice are needed, 0 when wake buffeting is negligible.",
+          "unit": "1",
+          "symbol": "i_w",
+          "symbol_latex": "i_w"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the downstream structure.",
+          "unit": "1",
+          "symbol": "h/d",
+          "symbol_latex": "\\mathrm{h/d}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Slenderness above which the clause applies.",
+          "unit": "1",
+          "symbol": "(h/d)_lim",
+          "symbol_latex": "(h/d)_{lim}"
+        },
+        {
+          "name": "relative_distance",
+          "description": "Distance in upstream widths.",
+          "unit": "1",
+          "symbol": "a/b_u",
+          "symbol_latex": "a/b_u"
+        },
+        {
+          "name": "free_distance",
+          "description": "Distance beyond which wake buffeting is negligible.",
+          "unit": "m",
+          "symbol": "25 b_u",
+          "symbol_latex": "25 b_u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "clause applies: h/d > 4 (buildings), h/d > 6.5 (chimneys)",
+          "latex": "\\text{clause applies: } \\dfrac{h}{d} > 4\\ \\text{(buildings)}, \\quad \\dfrac{h}{d} > 6.5\\ \\text{(chimneys)}"
+        },
+        {
+          "text": "negligible: a > 25 b_u or n_1 > 1 Hz",
+          "latex": "\\text{negligible: } a > 25 b_u \\ \\text{or}\\ n_1 > 1\\ \\text{Hz}"
+        }
+      ],
+      "assumptions": [
+        "The two structures stand in line with the wind or in a group."
+      ],
+      "limitations": [
+        "The standard gives no amplification factor; the size of the effect comes from tests or specialist advice.",
+        "Vortex shedding and interference galloping are separate checks (mechanical/L-3306, mechanical/L-3310)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.3(1), (2) and NOTE",
+          "note": "Limits h/d 4 and 6.5, distance 25 times the cross-wind dimension, frequency 1 Hz. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3306",
+        "mechanical/L-3310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3312.yaml"
+      },
+      "name_zh": "欧标尾流抖振判别（EN 1991-1-4 6.3.3）",
+      "keywords": [
+        "EN 1991-1-4",
+        "wake buffeting",
+        "tandem chimneys",
+        "grouped buildings",
+        "interference",
+        "6.3.3",
+        "尾流抖振",
+        "相邻烟囱",
+        "群体干扰",
+        "高层建筑干扰"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3312-en-wake-buffeting",
+      "guidance": "Use this for a slender building or chimney that stands behind or beside another one.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3312-V1"
+    },
+    {
       "id": "mechanical/L-4001",
       "name": "Basic wind pressure w_0 from wind speed (GB 50009)",
       "version": "1.0.0",
@@ -215018,6 +215883,191 @@
         }
       ],
       "featured_case": "L-4001-V2"
+    },
+    {
+      "id": "mechanical/L-4002",
+      "name": "Ground roughness category A to D (GB 50009 8.2.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ground roughness category for wind loads to GB 50009-2012: A for sea, coast, lake shore and desert, B for open country, and B, C or D in a city from the mean building height in the upwind half circle of 2 km radius.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surroundings",
+          "description": "sea_coast_lake_desert (sea, islands, coast, lake shore, desert), open_country (fields, villages, woods, hills, sparse towns), or city.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sea_coast_lake_desert",
+            "open_country",
+            "city"
+          ]
+        },
+        {
+          "name": "areas",
+          "description": "City: parts of the upwind half circle of 2 km radius. Each building counts over its plan plus a strip as wide as its height; where strips overlap, use the higher one.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area of this part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m^2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "building_height",
+              "description": "Building height of this part; 0 for open ground.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        }
+      ],
+      "outputs": [
+        {
+          "name": "category_index",
+          "description": "Category: 1, 2, 3, 4 for A, B, C, D.",
+          "unit": "1",
+          "symbol": "category",
+          "symbol_latex": "\\mathrm{category}"
+        },
+        {
+          "name": "mean_height",
+          "description": "Area-weighted mean building height.",
+          "unit": "m",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "area_share",
+          "description": "Sum of the areas over the area of the half circle.",
+          "unit": "1",
+          "symbol": "ΣA_i/A_0",
+          "symbol_latex": "\\sum A_i/A_0"
+        },
+        {
+          "name": "profile_exponent",
+          "description": "Exponent of the wind speed profile.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "cutoff_height",
+          "description": "Height below which the pressure is constant.",
+          "unit": "m",
+          "symbol": "z_b",
+          "symbol_latex": "z_{b}"
+        },
+        {
+          "name": "gradient_height",
+          "description": "Gradient height.",
+          "unit": "m",
+          "symbol": "H_G",
+          "symbol_latex": "H_G"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_m = Σ h_i A_i/Σ A_i, A_0 = π (2000 m)²/2",
+          "latex": "h_m = \\dfrac{\\sum h_i A_i}{\\sum A_i}, \\quad A_0 = \\dfrac{\\pi (2000\\ \\text{m})^2}{2}"
+        },
+        {
+          "text": "city: h_m ≥ 18 m: D; 9 m < h_m < 18 m: C; h_m ≤ 9 m: B",
+          "latex": "\\text{city: } h_m \\ge 18\\ \\text{m: D}; \\quad 9 < h_m < 18\\ \\text{m: C}; \\quad h_m \\le 9\\ \\text{m: B}"
+        },
+        {
+          "text": "sea, coast, lake shore, desert: A; open country: B",
+          "latex": "\\text{sea, coast, lake shore, desert: A}; \\quad \\text{open country: B}"
+        }
+      ],
+      "assumptions": [
+        "The half circle lies on the side of the strongest wind of the area, or of the prevailing wind."
+      ],
+      "limitations": [
+        "The mean-height rule is an approximation from the commentary, for use when no measured exponent exists.",
+        "The overlap of the strips around buildings must be worked out before the areas are entered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.1 and its commentary",
+          "note": "Description of categories A to D; half circle of 2 km radius; limits 9 m and 18 m; exponents 0.12, 0.15, 0.22 and 0.30 with their cut-off and gradient heights. Read from the text and formula images of a public full-text copy (yuanlin8.com)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4003",
+        "mechanical/L-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-4002.yaml"
+      },
+      "name_zh": "国标地面粗糙度类别 A、B、C、D 判定（GB 50009 8.2.1）",
+      "keywords": [
+        "GB 50009",
+        "ground roughness category",
+        "terrain roughness A B C D",
+        "mean building height",
+        "wind profile exponent",
+        "地面粗糙度类别",
+        "粗糙度 A B C D 类",
+        "半圆影响范围",
+        "平均高度",
+        "国标风荷载"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4002-gb-roughness-category",
+      "guidance": "Use this first for a wind load to GB 50009, before the height factor and the gust factors.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4002-V1"
     },
     {
       "id": "mechanical/L-4003",
@@ -218063,6 +219113,347 @@
       "featured_case": "L-4209-V1"
     },
     {
+      "id": "mechanical/L-4307",
+      "name": "Along-wind load on a building (Hong Kong wind code 2019)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind pressure, force coefficient, size and dynamic factor, load per metre of height, base shear, base moment and torsional load of a building by the Standard Method of the Hong Kong Code of Practice on Wind Effects 2019.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_height",
+          "description": "Height of the building above ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "breadth",
+          "description": "Plan breadth across the wind, or the diameter of a circular plan.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "depth",
+          "description": "Plan depth along the wind, for a rectangular plan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "plan_shape",
+          "description": "Shape of the plan.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular",
+            "circular"
+          ],
+          "default": {
+            "value": "rectangular",
+            "reason": "The usual case."
+          }
+        },
+        {
+          "name": "height_reduction",
+          "description": "Height reduction H_d for shelter by surrounding buildings (Appendix A2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No shelter, on the safe side.",
+            "unit": "m"
+          },
+          "symbol_latex": "H_d"
+        },
+        {
+          "name": "topography_multiplier",
+          "description": "Topographic multiplier (Appendix A3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Flat ground.",
+            "unit": "1"
+          },
+          "symbol_latex": "S_t"
+        },
+        {
+          "name": "direction_factor",
+          "description": "Directionality factor: the largest of Table A1-1 in the 90° sector.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_θ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No reduction, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "S_\\theta"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Damping ratio for structural loads (Appendix C2); needed from 50 m height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi_x"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Frequency of the along-wind mode. Below 100 m the default is 46/H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_x",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "N_{x}"
+        },
+        {
+          "name": "check_height",
+          "description": "Height for the load per metre. Default: the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "line_load",
+          "description": "Along-wind load per metre of height at Z.",
+          "unit": "kN/m",
+          "symbol": "W_z",
+          "symbol_latex": "W_{z}"
+        },
+        {
+          "name": "base_shear",
+          "description": "Along-wind base shear.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "base_moment",
+          "description": "Along-wind base moment.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Wind reference pressure at Z.",
+          "unit": "kN/m^2",
+          "symbol": "Q_z",
+          "symbol_latex": "Q_{z}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "C_f",
+          "symbol_latex": "C_f"
+        },
+        {
+          "name": "size_dynamic_factor",
+          "description": "Size and dynamic factor at Z.",
+          "unit": "1",
+          "symbol": "S_q,z",
+          "symbol_latex": "S_{q,z}"
+        },
+        {
+          "name": "effective_height",
+          "description": "Effective height at Z.",
+          "unit": "m",
+          "symbol": "Z_e",
+          "symbol_latex": "Z_{e}"
+        },
+        {
+          "name": "frequency_used",
+          "description": "Natural frequency used.",
+          "unit": "Hz",
+          "symbol": "N_x,used",
+          "symbol_latex": "N_{x,used}"
+        },
+        {
+          "name": "torsion_eccentricity",
+          "description": "Offset of the load for torsion, to either side.",
+          "unit": "m",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "torsion_load",
+          "description": "Torsional load per metre of height at Z.",
+          "unit": "kN",
+          "symbol": "ΔT_z",
+          "symbol_latex": "\\Delta T_z"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_z = S_t S_θ 3.7 (Z_e/500)^0.16, Z_e = max(Z − H_d, 0.25 Z) ≥ 2.5 m",
+          "latex": "Q_z = S_t S_\\theta \\cdot 3.7 \\left(\\dfrac{Z_e}{500}\\right)^{0.16}, \\quad Z_e = \\max(Z - H_d,\\ 0.25 Z) \\ge 2.5\\ \\text{m}"
+        },
+        {
+          "text": "C_f = 1.1 + 0.055 (H_e/D)/exp(|ln[0.6 (B/D)(1 − 0.011 H_e/D)]|^(1.7 − 0.0013 (H_e/D)²)); circular plan: 0.75",
+          "latex": "C_f = 1.1 + \\dfrac{0.055 H_e/D}{\\exp\\left(\\left|\\ln\\left[0.6 \\dfrac{B}{D}\\left(1 - 0.011 \\dfrac{H_e}{D}\\right)\\right]\\right|^{1.7 - 0.0013 (H_e/D)^2}\\right)}; \\quad \\text{circular plan: } 0.75"
+        },
+        {
+          "text": "S_s(L) = exp(0.17 − 0.07 L^0.32)",
+          "latex": "S_s(L) = \\exp(0.17 - 0.07 L^{0.32})"
+        },
+        {
+          "text": "H < 50 m: S_q = 1.1 S_s(H/1.5 + 2 B)",
+          "latex": "H < 50\\ \\text{m: } S_q = 1.1 S_s\\left(\\dfrac{H}{1.5} + 2 B\\right)"
+        },
+        {
+          "text": "S_q,h = 0.5 + √[(S_s(B) − 0.5)² + 0.25/(B^0.5 H N_x² ξ_x)], S_q,z = S_q,h − 1.2 [S_q,h − (10/H)^0.14] (1 − Z/H)",
+          "latex": "S_{q,h} = 0.5 + \\sqrt{(S_s(B) - 0.5)^2 + \\dfrac{0.25}{B^{0.5} H N_x^2 \\xi_x}}, \\quad S_{q,z} = S_{q,h} - 1.2\\left[S_{q,h} - \\left(\\dfrac{10}{H}\\right)^{0.14}\\right]\\left(1 - \\dfrac{Z}{H}\\right)"
+        },
+        {
+          "text": "W_z = Q_z C_f S_q,z B, V_b = ∫ W_z dZ, M_b = ∫ W_z Z dZ",
+          "latex": "W_z = Q_z C_f S_{q,z} B, \\quad V_b = \\int_0^H W_z\\,dZ, \\quad M_b = \\int_0^H W_z Z\\,dZ"
+        },
+        {
+          "text": "ΔT_z = e W_z, e = 0.05 B (B/D ≤ 1) to 0.20 B (B/D = 6)",
+          "latex": "\\Delta T_z = e W_z, \\quad e = 0.05 B\\ (B/D \\le 1)\\ \\text{to}\\ 0.20 B\\ (B/D = 6)"
+        }
+      ],
+      "assumptions": [
+        "The plan is the same over the full height.",
+        "Below 50 m the simplified factor of Equation 5-3 is used, unless a damping ratio is given."
+      ],
+      "limitations": [
+        "Loads are characteristic; the code uses a load factor of 1.4.",
+        "Combine the two directions and torsion with the factors 1.00, 0.55 and 0.55 in turn (Table 2-1).",
+        "The across-wind base moment, accelerations and cladding pressures are not covered.",
+        "Shelter: the code allows a height reduction only with two or more obstructing buildings, and keeps at least 80 % of the unsheltered load in its rules for wind tunnel results."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice on Wind Effects in Hong Kong 2019, with the amendments of December 2023",
+          "license_status": "method_cited",
+          "publisher": "Buildings Department, Hong Kong",
+          "section": "2.2, 3.1 to 3.3, 4.2, 5.2, Appendices A1, A2 and C1; Equations 2-1, 3-1, 3-2, 4-1, 5-1 to 5-3, C1-1a",
+          "note": "Read from the PDF published by the Buildings Department; equations checked on the page images. The text is not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/L-4005",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-4307.yaml"
+      },
+      "name_zh": "香港风荷载：顺风向力、基底剪力与扭转（2019 守则）",
+      "keywords": [
+        "Hong Kong",
+        "Code of Practice on Wind Effects",
+        "HK wind code 2019",
+        "wind reference pressure",
+        "size and dynamic factor",
+        "along-wind force",
+        "base shear",
+        "香港风力效应作业守则",
+        "香港风荷载",
+        "香港规范"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4307-hk-along-wind-load",
+      "guidance": "Use this for the overall wind load of a building in Hong Kong. Take the damping ratio from Appendix C2 of the code.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4307-V1"
+    },
+    {
       "id": "mechanical/L-5101",
       "name": "Ground snow load from zone and altitude (EN 1991-1-3)",
       "version": "1.0.0",
@@ -218198,7 +219589,7 @@
       "group": "snow-eurocode",
       "slug": "l-5101-en-ground-snow-load",
       "guidance": "Use this first for a site in Europe, before the snow load on the roof.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -219932,7 +221323,7 @@
           "description": "Shape coefficient at the valley, parapet or obstruction; at a taller structure μ_2, at the eaves beside the wall.",
           "unit": "1",
           "symbol": "μ_d",
-          "symbol_latex": "\\mu_{d}"
+          "symbol_latex": "\\mu_d"
         },
         {
           "name": "drift_length",
@@ -220045,7 +221436,7 @@
       "group": "snow-eurocode",
       "slug": "l-5111-en-exceptional-drift",
       "guidance": "Use this where the National Annex asks for exceptional snow drifts as an accidental load.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220669,6 +222060,438 @@
         }
       ],
       "featured_case": "L-5203-V3"
+    },
+    {
+      "id": "mechanical/L-5204",
+      "name": "Snow load cases for roof members (GB 50009 7.2.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Which snow distributions to check for a roof slab or purlin (uneven), a truss or arch (full uniform, uneven, half-span) and a frame or column (full uniform), with the load of each case, to GB 50009-2012 7.2.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Roof member to design.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "slab_or_purlin",
+            "truss_or_arch",
+            "frame_or_column"
+          ]
+        },
+        {
+          "name": "basic_snow_pressure",
+          "description": "Basic snow pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_0",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "uniform_coefficient",
+          "description": "Roof snow coefficient of the uniform distribution (Table 7.2.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "uneven_coefficient",
+          "description": "Largest coefficient of the uneven distribution (Table 7.2.1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_r,m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r,m}"
+        },
+        {
+          "name": "span",
+          "description": "Span of the simply supported truss or beam, for the reactions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the trusses or frames.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_load",
+          "description": "Largest snow load of the cases to check.",
+          "unit": "kN/m^2",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "full_span_load",
+          "description": "Uniform snow over the full span.",
+          "unit": "kN/m^2",
+          "symbol": "s_full",
+          "symbol_latex": "s_{full}"
+        },
+        {
+          "name": "uneven_load",
+          "description": "Largest load of the uneven distribution.",
+          "unit": "kN/m^2",
+          "symbol": "s_un",
+          "symbol_latex": "s_{un}"
+        },
+        {
+          "name": "half_span_load",
+          "description": "Uniform snow over one half of the span, none on the other.",
+          "unit": "kN/m^2",
+          "symbol": "s_half",
+          "symbol_latex": "s_{half}"
+        },
+        {
+          "name": "full_span_reaction",
+          "description": "Support reaction, full uniform snow.",
+          "unit": "kN",
+          "symbol": "R_full",
+          "symbol_latex": "R_{full}"
+        },
+        {
+          "name": "half_span_reaction",
+          "description": "Reaction at the loaded side, half-span snow.",
+          "unit": "kN",
+          "symbol": "R_half",
+          "symbol_latex": "R_{half}"
+        },
+        {
+          "name": "midspan_shear",
+          "description": "Shear at midspan, half-span snow.",
+          "unit": "kN",
+          "symbol": "V_mid",
+          "symbol_latex": "V_{mid}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "slab, purlin: s = μ_r,m s_0",
+          "latex": "\\text{slab, purlin: } s = \\mu_{r,m} s_0"
+        },
+        {
+          "text": "truss, arch: s = μ_r s_0 (full span), μ_r,m s_0 (uneven), μ_r s_0 on half of the span",
+          "latex": "\\text{truss, arch: } s = \\mu_r s_0\\ \\text{(full span)}, \\quad \\mu_{r,m} s_0\\ \\text{(uneven)}, \\quad \\mu_r s_0\\ \\text{on half of the span}"
+        },
+        {
+          "text": "frame, column: s = μ_r s_0 (full span)",
+          "latex": "\\text{frame, column: } s = \\mu_r s_0\\ \\text{(full span)}"
+        },
+        {
+          "text": "R_full = μ_r s_0 b L/2, R_half = 3 μ_r s_0 b L/8, V_mid = μ_r s_0 b L/8",
+          "latex": "R_{full} = \\dfrac{\\mu_r s_0 b L}{2}, \\quad R_{half} = \\dfrac{3 \\mu_r s_0 b L}{8}, \\quad V_{mid} = \\dfrac{\\mu_r s_0 b L}{8}"
+        }
+      ],
+      "assumptions": [
+        "The reactions are for a simply supported span with one load per unit area."
+      ],
+      "limitations": [
+        "GB 55001-2021 4.5.4 asks to consider uniform and uneven distributions; this clause is the simplified choice of cases.",
+        "The uneven distribution is only given by its largest value; place it as Table 7.2.1 shows."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.2.2 and its commentary",
+          "note": "Slabs and purlins: worst uneven distribution. Trusses and arches: full uniform, uneven and half-span uniform. Frames and columns: full uniform. Read from the text and formula images of a public full-text copy (yuanlin8.com)."
+        }
+      ],
+      "related": [
+        "mechanical/L-5202",
+        "mechanical/L-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5204.yaml"
+      },
+      "name_zh": "雪荷载分布工况选取：屋面板、檩条、屋架、框架（GB 50009 7.2.2）",
+      "keywords": [
+        "GB 50009",
+        "snow load cases",
+        "uneven snow",
+        "half-span snow",
+        "purlin snow load",
+        "truss snow load",
+        "积雪不均匀分布",
+        "半跨积雪",
+        "屋架雪荷载工况",
+        "檩条雪荷载",
+        "雪荷载工况"
+      ],
+      "group": "snow-gb",
+      "slug": "l-5204-gb-snow-load-cases",
+      "guidance": "Use this after the roof snow coefficients, to see which snow distributions each member must carry.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5204-V1"
+    },
+    {
+      "id": "mechanical/L-5206",
+      "name": "Snow pressure at a mountain site or from snow depth (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Snow pressure at a mountain site without measurements, 1.2 times that of open flat ground nearby (GB 50009-2012 7.1.4), or snow pressure from measured snow depth and density (E.1.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basis",
+          "description": "nearby_station: from the pressure of open flat ground nearby; snow_depth: from depth and density.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nearby_station",
+            "snow_depth"
+          ]
+        },
+        {
+          "name": "mountain_site",
+          "description": "Is the site in the mountains, without snow measurements of its own?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "The case of clause 7.1.4."
+          }
+        },
+        {
+          "name": "nearby_pressure",
+          "description": "Snow pressure of open flat ground nearby.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_0",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "snow_depth",
+          "description": "Snow depth from the snow surface to the ground.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "snow_density",
+          "description": "Snow density; the regional mean where it is not measured.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "roof_coefficient",
+          "description": "Roof snow coefficient, to get the roof load as well.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "site_snow_pressure",
+          "description": "Snow pressure at the site.",
+          "unit": "kN/m^2",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "flat_ground_pressure",
+          "description": "Snow pressure before the mountain factor.",
+          "unit": "kN/m^2",
+          "symbol": "s_f",
+          "symbol_latex": "s_{f}"
+        },
+        {
+          "name": "mountain_factor",
+          "description": "Factor for the mountain site.",
+          "unit": "1",
+          "symbol": "k_m",
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "roof_snow_load",
+          "description": "Characteristic roof snow load.",
+          "unit": "kN/m^2",
+          "symbol": "s_k",
+          "symbol_latex": "s_{k}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "mountain site without data: s = 1.2 s_0",
+          "latex": "\\text{mountain site without data: } s = 1.2 s_0"
+        },
+        {
+          "text": "from snow depth: s = h ρ g, g = 9.8 m/s²",
+          "latex": "s = h \\rho g, \\quad g = 9.8\\ \\text{m/s}^2"
+        },
+        {
+          "text": "s_k = μ_r s",
+          "latex": "s_k = \\mu_r s"
+        }
+      ],
+      "assumptions": [
+        "The nearby pressure and the depth are 50-year values."
+      ],
+      "limitations": [
+        "GB 50009 asks for a survey at mountain sites; the factor 1.2 is the fallback.",
+        "Structures that are sensitive to snow use the 100-year pressure (GB 55001-2021 4.5.2).",
+        "No altitude formula is given in the code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.4 and its commentary; E.1.2 formula (E.1.2)",
+          "note": "Factor 1.2 on the snow load of open flat ground nearby; s = hρg with g = 9.8 m/s². Read from the text and formula images of a public full-text copy (yuanlin8.com)."
+        }
+      ],
+      "related": [
+        "mechanical/L-5202",
+        "mechanical/L-5204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5206.yaml"
+      },
+      "name_zh": "山区雪压修正与由雪深求雪压（GB 50009 7.1.4、E.1.2）",
+      "keywords": [
+        "GB 50009",
+        "mountain snow",
+        "snow pressure from depth",
+        "snow density",
+        "altitude",
+        "山区雪压",
+        "雪压 1.2",
+        "积雪深度",
+        "积雪密度",
+        "由雪深求雪压"
+      ],
+      "group": "snow-gb",
+      "slug": "l-5206-gb-mountain-snow-pressure",
+      "guidance": "Use this for a mountain site without snow measurements, or to get a snow pressure from snow depth and density.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5206-V1"
     },
     {
       "id": "mechanical/L-5402",
@@ -224679,7 +226502,7 @@
           "description": "Value for a building regular in elevation, before the wall factor.",
           "unit": "1",
           "symbol": "q_o",
-          "symbol_latex": "q_{o}"
+          "symbol_latex": "q_o"
         },
         {
           "name": "overstrength_ratio_used",
@@ -227249,7 +229072,7 @@
       "group": "seismic-gb",
       "slug": "l-8009-gb-topographic-amplification",
       "guidance": "Use this for a building on a hill, ridge or near the edge of a slope or terrace.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -231933,7 +233756,7 @@
       "group": "load-dynamics",
       "slug": "l-9011-machine-unbalance-force",
       "guidance": "Use this for the dynamic load of a machine on its foundation or floor.",
-      "updated": "2026-12-22T16:03:10+00:00",
+      "updated": "2026-12-22T16:06:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -233641,6 +235464,425 @@
         }
       ],
       "featured_case": "L-9109-V1"
+    },
+    {
+      "id": "mechanical/L-9110",
+      "name": "Design fire load density and heat release rate (EN 1991-1-2 Annex E)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design fire load density from the characteristic fire load with the factors for compartment size, occupancy and fire fighting measures of EN 1991-1-2 Annex E, and the heat release curve: growth, plateau, ventilation limit and decay.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fire_load_density",
+          "description": "Characteristic fire load density per floor area, for example of Table E.4.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_f,k",
+          "unit": "MJ/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/m^2"
+          },
+          "symbol_latex": "q_{f,k}"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area of the fire compartment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "occupancy_risk",
+          "description": "Occupancy, for the danger of fire activation.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "museum_gallery_pool",
+            "office_residence_hotel",
+            "machinery_manufacture",
+            "chemical_laboratory_painting",
+            "fireworks_paint_manufacture"
+          ]
+        },
+        {
+          "name": "combustion_factor",
+          "description": "Combustion factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "Mainly cellulosic materials.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "sprinklers",
+          "description": "Automatic water extinguishing system, with one or two independent water supplies.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes",
+            "yes_one_supply",
+            "yes_two_supplies"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No reduction."
+          }
+        },
+        {
+          "name": "detection",
+          "description": "Automatic fire detection and alarm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "heat",
+            "smoke"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No reduction."
+          }
+        },
+        {
+          "name": "alarm_transmission",
+          "description": "Automatic alarm transmission to the fire brigade.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No reduction."
+          }
+        },
+        {
+          "name": "fire_brigade",
+          "description": "Fire brigade: works brigade or off-site brigade.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "off_site",
+            "works"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No reduction."
+          }
+        },
+        {
+          "name": "access_routes",
+          "description": "Safe access routes; staircase_overpressure when staircases are put under overpressure at a fire alarm.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "staircase_overpressure",
+            "missing"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Should almost always be present."
+          }
+        },
+        {
+          "name": "fire_fighting_devices",
+          "description": "Fire fighting devices.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "present",
+            "missing"
+          ],
+          "default": {
+            "value": "present",
+            "reason": "Should almost always be present."
+          }
+        },
+        {
+          "name": "smoke_exhaust",
+          "description": "Smoke exhaust system in staircases.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "present",
+            "missing"
+          ],
+          "default": {
+            "value": "present",
+            "reason": "Should almost always be present."
+          }
+        },
+        {
+          "name": "growth_rate",
+          "description": "Fire growth rate, for the heat release curve.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "slow",
+            "medium",
+            "fast",
+            "ultra_fast"
+          ]
+        },
+        {
+          "name": "heat_release_density",
+          "description": "Largest heat release rate per area of fire (Table E.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "RHR_f",
+          "unit": "kW/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/m^2"
+          },
+          "symbol_latex": "RHR_f"
+        },
+        {
+          "name": "fire_area",
+          "description": "Largest area of the fire. Default: the whole floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_fi",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_{fi}"
+        },
+        {
+          "name": "opening_area",
+          "description": "Area of the openings in the walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "opening_height",
+          "description": "Mean height of the openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_eq",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{eq}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_fire_load",
+          "description": "Design fire load density per floor area.",
+          "unit": "MJ/m^2",
+          "symbol": "q_f,d",
+          "symbol_latex": "q_{f,d}"
+        },
+        {
+          "name": "area_factor",
+          "description": "Factor for the size of the compartment.",
+          "unit": "1",
+          "symbol": "δ_q1",
+          "symbol_latex": "\\delta_{q1}"
+        },
+        {
+          "name": "occupancy_factor",
+          "description": "Factor for the type of occupancy.",
+          "unit": "1",
+          "symbol": "δ_q2",
+          "symbol_latex": "\\delta_{q2}"
+        },
+        {
+          "name": "measures_factor",
+          "description": "Product of the factors for fire fighting measures.",
+          "unit": "1",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_n"
+        },
+        {
+          "name": "peak_heat_release",
+          "description": "Largest heat release rate.",
+          "unit": "MW",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "fuel_controlled_rate",
+          "description": "Plateau of a fuel-controlled fire.",
+          "unit": "MW",
+          "symbol": "Q_fuel",
+          "symbol_latex": "Q_{fuel}"
+        },
+        {
+          "name": "ventilation_rate",
+          "description": "Limit set by the openings.",
+          "unit": "MW",
+          "symbol": "Q_vent",
+          "symbol_latex": "Q_{vent}"
+        },
+        {
+          "name": "fire_energy",
+          "description": "Energy of the design fire load on the fire area.",
+          "unit": "MJ",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "growth_end",
+          "description": "Time at the end of growth.",
+          "unit": "s",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "decay_start",
+          "description": "Time at which 70 % is burnt and decay starts.",
+          "unit": "s",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "fire_end",
+          "description": "Time at which the fire load is burnt.",
+          "unit": "s",
+          "symbol": "t_3",
+          "symbol_latex": "t_{3}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_f,d = q_f,k m δ_q1 δ_q2 δ_n, δ_n = Π δ_ni",
+          "latex": "q_{f,d} = q_{f,k}\\, m\\, \\delta_{q1} \\delta_{q2} \\delta_n, \\quad \\delta_n = \\prod \\delta_{ni}"
+        },
+        {
+          "text": "growth: Q = (t/t_α)² MW, t_α = 600, 300, 150, 75 s",
+          "latex": "\\text{growth: } Q = \\left(\\dfrac{t}{t_\\alpha}\\right)^2\\ \\text{MW}, \\quad t_\\alpha = 600,\\ 300,\\ 150,\\ 75\\ \\text{s}"
+        },
+        {
+          "text": "Q_max = min(RHR_f A_fi, 0.10 m H_u A_v √h_eq), H_u = 17.5 MJ/kg",
+          "latex": "Q_{max} = \\min\\left(RHR_f A_{fi},\\ 0.10\\, m H_u A_v \\sqrt{h_{eq}}\\right), \\quad H_u = 17.5\\ \\text{MJ/kg}"
+        },
+        {
+          "text": "E = q_f,d A_fi, t_1 = t_α √Q_max",
+          "latex": "E = q_{f,d} A_{fi}, \\quad t_1 = t_\\alpha \\sqrt{Q_{max}}"
+        },
+        {
+          "text": "t_2 = t_1 + (0.7 E − Q_max t_1/3)/Q_max, t_3 = t_2 + 0.6 E/Q_max",
+          "latex": "t_2 = t_1 + \\dfrac{0.7 E - Q_{max} t_1/3}{Q_{max}}, \\quad t_3 = t_2 + \\dfrac{0.6 E}{Q_{max}}"
+        },
+        {
+          "text": "no plateau: t_1 = t_2 = (2.1 E t_α²)^(1/3), Q_max = (t_1/t_α)²",
+          "latex": "\\text{no plateau: } t_1 = t_2 = (2.1 E t_\\alpha^2)^{1/3}, \\quad Q_{max} = \\left(\\dfrac{t_1}{t_\\alpha}\\right)^2"
+        }
+      ],
+      "assumptions": [
+        "The factor for the compartment size is interpolated linearly between the areas of Table E.1; the standard gives only the five values.",
+        "The combustion factor also enters the ventilation limit, for which the standard uses 0.8."
+      ],
+      "limitations": [
+        "Annex E is informative; many National Annexes replace it or do not allow the reduction factors.",
+        "The fire loads of Tables E.3 and E.4 are not included.",
+        "The times follow from the shape of the curve in E.4 by integration; the standard gives no closed formulas for them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures — Part 1-2: General actions — Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E: E.1, E.4, expressions (E.1), (E.5), (E.6), Tables E.1 and E.2",
+          "note": "Factors and growth times read from the page images of a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/G-8401",
+        "mechanical/G-8416"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-9110.yaml"
+      },
+      "name_zh": "火灾荷载密度设计值与热释放速率（EN 1991-1-2 附录 E）",
+      "keywords": [
+        "EN 1991-1-2",
+        "fire load density",
+        "heat release rate",
+        "RHR",
+        "t-squared fire",
+        "design fire",
+        "Annex E",
+        "火灾荷载密度",
+        "热释放速率",
+        "设计火灾荷载",
+        "火灾增长系数"
+      ],
+      "group": "load-accidental",
+      "slug": "l-9110-en-fire-load-density",
+      "guidance": "Use this for the design fire of a compartment. The fire load goes into the parametric temperature curve.",
+      "updated": "2026-12-22T16:32:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 496,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/496"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-9110-V1"
     },
     {
       "id": "mechanical/L-9201",
@@ -242543,7 +244785,7 @@
           "required": true,
           "symbol": "x_A",
           "unit": "mm",
-          "symbol_latex": "x_{A}"
+          "symbol_latex": "x_A"
         },
         {
           "name": "second_bearing",
@@ -244325,7 +246567,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "x_{A}"
+          "symbol_latex": "x_A"
         },
         {
           "name": "bearing_b_position",
@@ -251592,7 +253834,7 @@
           "description": "Share of bearings still running after the time t.",
           "unit": "percent",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "expected_failures",
@@ -251861,7 +254103,7 @@
           "description": "Reliability of the system after the time t.",
           "unit": "percent",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "life_ratio",
@@ -329146,7 +331388,7 @@
           "description": "Torsional stress range.",
           "unit": "MPa",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "axial_stress",
@@ -329476,7 +331718,7 @@
           "description": "Torsional stress.",
           "unit": "MPa",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "pressure_stress",
@@ -353716,7 +355958,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "allowable_stress_design",
@@ -353867,7 +356109,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "allowable_stress_design",
@@ -373501,7 +375743,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "joint_efficiency",
@@ -390006,7 +392248,7 @@
           "description": "Heat flux on the outside surface, positive from the outside fluid to the inside fluid.",
           "unit": "W/m**2",
           "symbol": "q_o",
-          "symbol_latex": "q_{o}"
+          "symbol_latex": "q_o"
         }
       ],
       "intermediates": [
@@ -412910,7 +415152,7 @@
           "description": "Shrinkage across one weld.",
           "unit": "mm",
           "symbol": "S_t",
-          "symbol_latex": "S_{t}"
+          "symbol_latex": "S_t"
         },
         {
           "name": "total_shrinkage",
