@@ -388,6 +388,7 @@ from . import (  # noqa: F401
     g9207_gb_platform_live_load,
     g9306_sling_angle_forces,
     g9307_multi_point_lift,
+    g9308_beam_lifting_stability,
     g9403_en_vortex_shedding,
     g9405_equipment_support_legs,
     g9407_sign_post,

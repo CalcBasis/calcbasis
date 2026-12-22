@@ -29,6 +29,9 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+# Groups listed under matches_by_group; a broad query reaches many more, which makes the reply long.
+MAX_GROUPS = 12
+
 # Field weights. Standards and names count most; the summary least.
 W_ID = 8.0
 W_CODE = 6.0
@@ -664,7 +667,7 @@ class SearchIndex:
             "strong_matches": len(scored) if strong is None else strong,
             "offset": offset,
             "next_offset": offset + len(top) if offset + len(top) < len(scored) else None,
-            "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))[:MAX_GROUPS]),
             "spelling_corrections": corrections,
             # Designations in the query that no calculation cites ("EN 13445"): the results follow others.
             "standards_not_found": [u.label for u in units if u.uncited],

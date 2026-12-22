@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ_cr": r"\lambda_{cr}",
+    "φ_max": r"\varphi_{max}",
+    "φ_mid": r"\varphi_{mid}",
+    "M_lift": r"M_{lift}",
+    "y_r": r"y_r",
+    "δ_0": r"\delta_0",
+    "e_l": r"e_l",
     "k_z": r"k_z",
     "u_k": r"u_k",
     "i_y/h": r"i_y/h",
@@ -7752,6 +7759,20 @@ STEEL = {
             r"u_k = \dfrac{|e_z|}{k_z} + \dfrac{|e_y|}{k_y} \quad \left(\text{round: } \dfrac{\sqrt{e_z^2 + e_y^2}}{k}\right)",
             r"\sigma_1 = \dfrac{N}{A}(1 + u_k), \quad \sigma_2 = \dfrac{N}{A}(1 - u_k)",
             r"i_y = \sqrt{I_y/A}, \quad i_z = \sqrt{I_z/A}",
+        ],
+    },
+    "mechanical/G-9308": {
+        "group": "steel-systems",
+        "slug": "g-9308-beam-lifting-stability",
+        "featured_case": "G-9308-V2",
+        "guidance": (
+            "Use this before you lift a long, slender plate girder with a spreader beam: enter the plates, the length, where the slings go and how high they attach above the centroid, and it gives the factor against rolling over, the tilt from an initial sweep, and the stresses. Moving the slings in from the ends or raising the attachment helps most. Inclined slings are not covered."
+        ),
+        "formulas_latex": [
+            r"R = \dfrac{\psi wL}{2}, \quad u'' = -\dfrac{M\varphi}{EI_z}",
+            r"\int\left(GI_t\varphi'^2 + EI_w\varphi''^2\right)dx + \lambda\sum Ry_r\varphi_s^2",
+            r"\quad - \lambda^2\int\dfrac{M^2\varphi^2}{EI_z}dx = 0 \;\Rightarrow\; \lambda_{cr}",
+            r"\lambda_r = \dfrac{y_r}{z_0}, \quad z_0 = \dfrac{\int M^2dx}{EI_z\,\psi wL}",
         ],
     },
 }
