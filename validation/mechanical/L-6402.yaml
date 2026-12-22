@@ -1,0 +1,184 @@
+calculation: mechanical/L-6402
+cases:
+- id: L-6402-V1
+  title: Skirt supported vessel
+  kind: hand_calculation
+  source: 0.8/3 = 0.2667; 0.4/(0.4 x 3) = 0.3333; minimum 0.112
+  inputs:
+    weight: &id001
+      value: 2000.0
+      unit: kN
+    s_ds: 0.8
+    s_d1: 0.4
+    period: &id003
+      value: 0.4
+      unit: s
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: D
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      base_shear:
+        value: 533.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      response_coefficient:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_coefficient:
+        value: 0.112
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V2
+  title: Rigid compressor block
+  kind: hand_calculation
+  source: 0.3 x 0.8 = 0.24
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    s_d1: 0.4
+    period:
+      value: 0.03
+      unit: s
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: D
+  expect:
+    warnings:
+    - rigid
+    results:
+      base_shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      response_coefficient:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V3
+  title: Tall stack
+  kind: hand_calculation
+  source: 0.4/(2.5 x 3) = 0.0533 < 0.112
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    s_d1: 0.4
+    period:
+      value: 2.5
+      unit: s
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: D
+  expect:
+    warnings: *id002
+    results:
+      base_shear:
+        value: 224.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V4
+  title: Tall stack near a fault
+  kind: hand_calculation
+  source: 0.8 x 0.7/3 = 0.1867
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    s_d1: 0.4
+    period:
+      value: 2.5
+      unit: s
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: E
+    s_1: 0.7
+  expect:
+    warnings: *id002
+    results:
+      base_shear:
+        value: 373.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V5
+  title: Pipe rack as a moment frame
+  kind: hand_calculation
+  source: 0.4/(2 x 8) = 0.025 < 0.044 x 0.8 = 0.0352
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    s_d1: 0.4
+    period:
+      value: 2.0
+      unit: s
+    response_factor: 8.0
+    r_source: building_table
+    design_category: D
+  expect:
+    warnings: *id002
+    results:
+      response_coefficient:
+        value: 0.0352
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V6
+  title: Period of exactly 0.06 s
+  kind: boundary
+  source: 'No longer rigid: 0.8/3'
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    s_d1: 0.4
+    period:
+      value: 0.06
+      unit: s
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: D
+  expect:
+    warnings: *id002
+    results:
+      response_coefficient:
+        value: 0.266666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_equation:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6402-V7
+  title: No weight
+  kind: reject
+  source: The weight must be positive
+  inputs:
+    weight:
+      value: 0.0
+      unit: kN
+    s_ds: 0.8
+    s_d1: 0.4
+    period: *id003
+    response_factor: 3.0
+    r_source: nonbuilding_table
+    design_category: D
+  expect_error: out_of_scope

@@ -922,3 +922,42 @@ def test_seismic_distribution_keeps_the_base_shear_and_moves_up_with_the_period(
     assert all(sum(s) == pytest.approx(1.0) for s in shares)
     assert shares[0] == shares[1] and shares[3] == shares[4]
     assert shares[0][-1] < shares[2][-1] < shares[3][-1]
+
+
+def test_seismic_anchor_reactions_agree_with_a_search_over_all_directions():
+    from calcbasis_mechanical.loads.l6308_seismic_anchor_reactions import group
+
+    rows = [{"x": x, "y": y} for x, y in ((0.0, 0.0), (1.2, 0.1), (1.0, 0.9), (0.2, 0.7), (0.6, 1.3))]
+    out = _run(
+        "L-6308",
+        anchors=[{"x": f"{r['x']} m", "y": f"{r['y']} m"} for r in rows],
+        horizontal_force="20 kN",
+        weight="40 kN",
+        vertical_force="5 kN",
+        centre_height="1.1 m",
+        centre_x="0.7 m",
+        centre_y="0.4 m",
+    )
+    xc, yc, points, sxx, syy, sxy = group(rows)
+    det, j, n = sxx * syy - sxy**2, sxx + syy, len(rows)
+    ex, ey, up = 0.7 - xc, 0.4 - yc, 0.9 * 40.0 - 5.0
+    tension = shear = 0.0
+    for step in range(7200):
+        u, w = math.cos(step * math.pi / 3600.0), math.sin(step * math.pi / 3600.0)
+        mx, my = 22.0 * u - up * ex, 22.0 * w - up * ey
+        a, b = (syy * mx - sxy * my) / det, (sxx * my - sxy * mx) / det
+        torsion = 20.0 * (ex * w - ey * u) / j
+        for x, y in points:
+            tension = max(tension, a * x + b * y - up / n)
+            shear = max(shear, math.hypot(20.0 * u / n - torsion * y, 20.0 * w / n + torsion * x))
+    assert out["anchor_tension"] == pytest.approx(tension, rel=1e-5)
+    assert out["anchor_shear"] == pytest.approx(shear, rel=1e-5)
+
+
+def test_flood_and_ice_limits_of_asce_7_02_agree_in_both_unit_systems():
+    from calcbasis_mechanical.loads.l5301_asce7_02_design_ice_thickness import height_factor
+
+    assert (900.0 / 33.0) ** 0.1 == pytest.approx(height_factor(275.0), rel=0.002)
+    assert 0.133 * 0.376 == pytest.approx(0.05, rel=0.001)
+    assert 280.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(4.09, abs=0.005)
+    assert 400.0 * 4.4482216 / 0.3048 / 1000.0 == pytest.approx(5.84, abs=0.005)

@@ -1,0 +1,212 @@
+calculation: mechanical/L-6308
+cases:
+- id: L-6308-V1
+  title: Pump skid with four anchors
+  kind: hand_calculation
+  source: S_xx = 1.0, S_yy = 0.64 m²; 16 x sqrt(0.5² + 0.625²) = 12.81; (45 - 8)/4 = 9.25; (60 + 8)/4 = 17
+  inputs:
+    anchors: &id001
+    - x:
+        value: 0.5
+        unit: m
+      y:
+        value: 0.4
+        unit: m
+    - x:
+        value: -0.5
+        unit: m
+      y:
+        value: 0.4
+        unit: m
+    - x:
+        value: -0.5
+        unit: m
+      y:
+        value: -0.4
+        unit: m
+    - x:
+        value: 0.5
+        unit: m
+      y:
+        value: -0.4
+        unit: m
+    horizontal_force: &id002
+      value: 16.0
+      unit: kN
+    weight: &id003
+      value: 50.0
+      unit: kN
+    vertical_force: &id004
+      value: 8.0
+      unit: kN
+    centre_height: &id005
+      value: 1.0
+      unit: m
+  expect:
+    warnings: &id006
+    - edition_2002
+    results:
+      anchor_tension:
+        value: 3.55624847
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_shear:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_compression:
+        value: 29.8062485
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_anchor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 16.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-6308-V2
+  title: Centre of gravity off centre
+  kind: hand_calculation
+  source: 'e = 0.1 m in x: anchors 2 and 3 carry 1/4 - 0.05 = 0.2 of the weight; shear by torsion F e r/1.64'
+  inputs:
+    anchors: *id001
+    horizontal_force: *id002
+    weight: *id003
+    vertical_force: *id004
+    centre_height: *id005
+    centre_x:
+      value: 0.1
+      unit: m
+  expect:
+    warnings: *id006
+    results:
+      anchor_tension:
+        value: 5.40624847
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_compression:
+        value: 33.2062485
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_anchor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_shear:
+        value: 4.56073316
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6308-V3
+  title: Three legs on a circle of 1 m radius
+  kind: hand_calculation
+  source: S = 1.5 m² both ways; 30 x 2/1.5 = 40; (36 - 6)/3 = 10
+  inputs:
+    anchors:
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: -0.5
+        unit: m
+      y:
+        value: 0.8660254037844386
+        unit: m
+    - x:
+        value: -0.5
+        unit: m
+      y:
+        value: -0.8660254037844386
+        unit: m
+    horizontal_force:
+      value: 30.0
+      unit: kN
+    weight:
+      value: 40.0
+      unit: kN
+    vertical_force:
+      value: 6.0
+      unit: kN
+    centre_height:
+      value: 2.0
+      unit: m
+  expect:
+    warnings: *id006
+    results:
+      anchor_tension:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_shear:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_compression:
+        value: 58.0
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_anchor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6308-V4
+  title: Force at floor level
+  kind: boundary
+  source: 'No overturning: the anchors see shear only'
+  inputs:
+    anchors: *id001
+    horizontal_force: *id002
+    weight: *id003
+    vertical_force: *id004
+    centre_height:
+      value: 0.0
+      unit: m
+  expect:
+    warnings:
+    - no_uplift
+    results:
+      anchor_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_shear:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: L-6308-V5
+  title: Anchors in one line
+  kind: reject
+  source: The group cannot resist moment across the line
+  inputs:
+    anchors:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+    - x:
+        value: 2.0
+        unit: m
+      y:
+        value: 2.0
+        unit: m
+    horizontal_force: *id002
+    weight: *id003
+    vertical_force: *id004
+    centre_height: *id005
+  expect_error: invalid_value

@@ -1,0 +1,142 @@
+calculation: mechanical/L-6211
+cases:
+- id: L-6211-V1
+  title: Tilt-up wall with a wood roof
+  kind: hand_calculation
+  source: w = 19.2 kN/m; 0.8 x 19.2 = 15.36 kN/m
+  inputs:
+    wall_weight: &id001
+      value: 4.8
+      unit: kN/m^2
+    tributary_height: &id002
+      value: 4.0
+      unit: m
+    anchor_spacing: &id003
+      value: 1200.0
+      unit: mm
+    s_ds: 1.0
+    design_category: D
+    diaphragm: flexible
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      anchor_force:
+        value: 18.432
+        unit: kN
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 15.36
+        unit: kN/m
+        rel_tol: 1.0e-06
+      steel_element_force:
+        value: 25.8048
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 1.92
+        unit: kPa
+        rel_tol: 1.0e-06
+      wall_line_weight:
+        value: 19.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-6211-V2
+  title: Rigid floor at mid height
+  kind: hand_calculation
+  source: 0.4 x 19.2/2.5 x 2 = 6.144; 0.4 x 19.2 = 7.68 governs
+  inputs:
+    wall_weight: *id001
+    tributary_height: *id002
+    anchor_spacing: *id003
+    s_ds: 1.0
+    design_category: D
+    diaphragm: rigid
+    height_ratio: 0.5
+  expect:
+    warnings: *id004
+    results:
+      force_per_length:
+        value: 7.68
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-6211-V3
+  title: Rigid roof
+  kind: hand_calculation
+  source: 0.4 x 19.2/2.5 x 3 = 9.216
+  inputs:
+    wall_weight: *id001
+    tributary_height: *id002
+    anchor_spacing: *id003
+    s_ds: 1.0
+    design_category: D
+    diaphragm: rigid
+  expect:
+    warnings: *id004
+    results:
+      force_per_length:
+        value: 9.216
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-6211-V4
+  title: Category A, light wall
+  kind: boundary
+  source: 0.05 x 19.2 = 0.96 < 4.09 kN/m
+  inputs:
+    wall_weight: *id001
+    tributary_height: *id002
+    anchor_spacing: *id003
+    s_ds: 0.1
+    design_category: A
+    diaphragm: flexible
+  expect:
+    warnings: *id004
+    results:
+      force_per_length:
+        value: 4.09
+        unit: kN/m
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 4.908
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6211-V5
+  title: Category B, hospital, wide spacing
+  kind: hand_calculation
+  source: 5.84 x 0.3 x 1.5 = 2.628; 0.4 x 0.3 x 1.5 x 19.2 = 3.456; 4.09 governs
+  inputs:
+    wall_weight: *id001
+    tributary_height: *id002
+    anchor_spacing:
+      value: 1500.0
+      unit: mm
+    s_ds: 0.3
+    design_category: B
+    diaphragm: flexible
+    importance_factor: 1.5
+  expect:
+    warnings:
+    - wall_bending
+    results:
+      force_per_length:
+        value: 4.09
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 0.864
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-6211-V6
+  title: No wall weight
+  kind: reject
+  source: The wall needs a weight
+  inputs:
+    wall_weight:
+      value: 0.0
+      unit: kN/m^2
+    tributary_height: *id002
+    anchor_spacing: *id003
+    s_ds: 1.0
+    design_category: D
+    diaphragm: flexible
+  expect_error: out_of_scope

@@ -1,0 +1,104 @@
+calculation: mechanical/L-6310
+cases:
+- id: L-6310-V1
+  title: Chiller with a gap of 10 mm
+  kind: hand_calculation
+  source: 2 x 12; 2 pi sqrt(30/(2000 x 9.80665))
+  inputs:
+    component_force: &id001
+      value: 12.0
+      unit: kN
+    clearance: &id003
+      value: 10.0
+      unit: mm
+    weight: &id002
+      value: 30.0
+      unit: kN
+    stiffness:
+      value: 2.0
+      unit: kN/mm
+  expect:
+    warnings:
+    - doubled_force
+    results:
+      snubber_force:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_period:
+        value: 0.245733949
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6310-V2
+  title: Tight snubber
+  kind: hand_calculation
+  source: 5 mm < 6.35 mm
+  inputs:
+    component_force: *id001
+    clearance:
+      value: 5.0
+      unit: mm
+    weight: *id002
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      snubber_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-6310-V3
+  title: Soft springs
+  kind: hand_calculation
+  source: '0.1 kN/mm: 2 pi sqrt(30/(100 x 9.80665))'
+  inputs:
+    component_force: *id001
+    clearance: *id003
+    weight: *id002
+    stiffness:
+      value: 0.1
+      unit: kN/mm
+  expect:
+    warnings:
+    - doubled_force
+    results:
+      component_period:
+        value: 1.09895563
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-6310-V4
+  title: Gap of a quarter inch
+  kind: boundary
+  source: The limit itself still gives F_p
+  inputs:
+    component_force: *id001
+    clearance:
+      value: 0.25
+      unit: in
+    weight: *id002
+  expect:
+    warnings: *id004
+    results:
+      snubber_force:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6310-V5
+  title: Negative gap
+  kind: reject
+  source: A gap is not negative
+  inputs:
+    component_force: *id001
+    clearance:
+      value: -1.0
+      unit: mm
+    weight: *id002
+  expect_error: out_of_scope

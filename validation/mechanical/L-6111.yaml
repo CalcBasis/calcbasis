@@ -1,0 +1,106 @@
+calculation: mechanical/L-6111
+cases:
+- id: L-6111-V1
+  title: Two storey building
+  kind: hand_calculation
+  source: 1.2 x 0.8/6 = 0.16
+  inputs:
+    weight: &id001
+      value: 3000.0
+      unit: kN
+    s_ds: 0.8
+    response_factor: 6.0
+    design_category: D
+    storeys: 2
+    level_weight:
+      value: 1200.0
+      unit: kN
+    storey_height:
+      value: 3500.0
+      unit: mm
+  expect:
+    warnings: &id002
+    - edition_2002
+    results:
+      base_shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      response_coefficient:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_force:
+        value: 192.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_drift:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-6111-V2
+  title: Three storeys, not light-framed
+  kind: hand_calculation
+  source: Same force, but the procedure is not permitted
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    response_factor: 6.0
+    design_category: D
+    storeys: 3
+  expect:
+    warnings:
+    - not_permitted
+    results:
+      base_shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6111-V3
+  title: Seismic Use Group II
+  kind: hand_calculation
+  source: Only for group I
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    response_factor: 4.0
+    design_category: D
+    storeys: 2
+    seismic_use_group: II
+  expect:
+    warnings:
+    - not_permitted
+    results:
+      base_shear:
+        value: 720.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6111-V4
+  title: Light frame with three storeys
+  kind: boundary
+  source: Three storeys are the limit
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    response_factor: 6.0
+    design_category: D
+    storeys: 3
+    light_frame: 'yes'
+  expect:
+    warnings: *id002
+    results:
+      base_shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-6111-V5
+  title: R below 1
+  kind: reject
+  source: R is at least 1
+  inputs:
+    weight: *id001
+    s_ds: 0.8
+    response_factor: 0.5
+    design_category: D
+    storeys: 2
+  expect_error: out_of_scope

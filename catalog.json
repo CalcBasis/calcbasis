@@ -143,9 +143,9 @@
       "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding, galloping, divergence and acceleration, with the recommended values of the code as defaults."
     },
     "snow-asce": {
-      "name": "Snow loads to ASCE 7-02",
-      "name_zh": "雪荷载（美标 ASCE 7-02）",
-      "description": "Flat and sloped roof snow, partial and unbalanced loads, drifts and sliding snow of the 2002 edition of ASCE 7. Check the edition that your building code adopts."
+      "name": "Snow and ice loads to ASCE 7-02",
+      "name_zh": "雪荷载与覆冰（美标 ASCE 7-02）",
+      "description": "Flat and sloped roof snow, partial and unbalanced loads, drifts, sliding snow and ice of the 2002 edition of ASCE 7. Check the edition that your building code adopts."
     },
     "snow-eurocode": {
       "name": "Snow loads to EN 1991-1-3",
@@ -155,7 +155,7 @@
     "seismic-asce": {
       "name": "Earthquake loads to ASCE 7-02",
       "name_zh": "地震作用（美标 ASCE 7-02）",
-      "description": "Site class, design spectrum, design category, base shear, vertical distribution, torsion, drift and component forces of the 2002 edition of ASCE 7. Check the edition that your building code adopts."
+      "description": "Site class, design spectrum, design category, base shear, vertical distribution, irregularities, drift, anchorage and component forces of the 2002 edition of ASCE 7. Check the edition that your building code adopts."
     },
     "seismic-eurocode": {
       "name": "Seismic actions to EN 1998-1",
@@ -170,7 +170,7 @@
     "load-accidental": {
       "name": "Accidental actions and construction loads",
       "name_zh": "偶然作用与施工荷载",
-      "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against progressive collapse, loads while concrete is cast, and flowing water."
+      "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against progressive collapse, loads while concrete is cast, flowing water, floods and waves."
     },
     "snow-gb": {
       "name": "Snow loads to GB 50009",
@@ -459,7 +459,7 @@
     }
   },
   "counts": {
-    "available": 1602,
+    "available": 1624,
     "hosted": 122,
     "planned": 0
   },
@@ -28311,7 +28311,7 @@
           "description": "Pistons that start to deliver in a second: the pitch of the pressure pulses from the compression of the oil.",
           "unit": "Hz",
           "symbol": "f_z",
-          "symbol_latex": "f_z"
+          "symbol_latex": "f_{z}"
         },
         {
           "name": "flow_swing",
@@ -53650,7 +53650,7 @@
           "description": "Force needed when the spool moves slowly.",
           "unit": "N",
           "symbol": "F_st",
-          "symbol_latex": "F_{\\mathrm{st}}"
+          "symbol_latex": "F_{st}"
         },
         {
           "name": "spring_force",
@@ -86107,7 +86107,7 @@
                 "hard_max": 1.0,
                 "unit": "1"
               },
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "power_share",
@@ -86122,7 +86122,7 @@
                 "hard_max": 1.2,
                 "unit": "1"
               },
-              "symbol_latex": "y_i"
+              "symbol_latex": "y_{i}"
             },
             {
               "name": "motor_efficiency",
@@ -87784,7 +87784,7 @@
                 "hard_min_exclusive": false,
                 "unit": "m"
               },
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "flow",
@@ -156845,7 +156845,7 @@
           "description": "Least clear distance to the next opening.",
           "unit": "mm",
           "symbol": "s_min",
-          "symbol_latex": "s_{\\min}"
+          "symbol_latex": "s_{min}"
         },
         {
           "name": "end_distance_limit",
@@ -181983,7 +181983,7 @@
           "description": "Force counted in the reinforcement.",
           "unit": "kN",
           "symbol": "F_st",
-          "symbol_latex": "F_{\\mathrm{st}}"
+          "symbol_latex": "F_{st}"
         },
         {
           "name": "connector_force",
@@ -213799,7 +213799,7 @@
             "eu",
             "us_federal"
           ],
-          "symbol_latex": "\\mathrm{rule}"
+          "symbol_latex": "\\text{rule}"
         },
         {
           "name": "piece_height",
@@ -241741,6 +241741,430 @@
       "featured_case": "L-5206-V1"
     },
     {
+      "id": "mechanical/L-5301",
+      "name": "Design ice thickness from freezing rain (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design thickness of glaze ice from freezing rain on towers, cables, pipes and platforms to ASCE 7-02, from the mapped thickness with the factors for height, importance and terrain.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal ice thickness at 10 m, 50-year mean recurrence interval, from the maps or a local study.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "height",
+          "description": "Height above ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "structure_category",
+          "description": "Structure category of Table 1-1.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "default": {
+            "value": "II",
+            "reason": "Ordinary structure."
+          }
+        },
+        {
+          "name": "topographic_factor",
+          "description": "Topographic factor for wind (mechanical/L-2004).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_zt",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Level terrain.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{zt}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_thickness",
+          "description": "Design ice thickness.",
+          "unit": "mm",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "height_factor",
+          "description": "Height factor.",
+          "unit": "1",
+          "symbol": "f_z",
+          "symbol_latex": "f_{z}"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor on the thickness.",
+          "unit": "1",
+          "symbol": "I_i",
+          "symbol_latex": "I_{i}"
+        },
+        {
+          "name": "topographic_ice_factor",
+          "description": "Topographic factor on the thickness.",
+          "unit": "1",
+          "symbol": "K_zt^0.35",
+          "symbol_latex": "K_{zt}^{0.35}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_z = (z/10)^0.10 for z ≤ 275 m, 1.4 above",
+          "latex": "f_z = \\left(\\dfrac{z}{10}\\right)^{0.10} \\ (z \\le 275\\ \\text{m}), \\quad 1.4 \\text{ above}"
+        },
+        {
+          "text": "t_d = 2.0 t I_i f_z K_zt^0.35",
+          "latex": "t_d = 2.0\\, t\\, I_i f_z K_{zt}^{0.35}"
+        }
+      ],
+      "assumptions": [
+        "The ice comes from freezing rain; the thickness is that of an even layer all around."
+      ],
+      "limitations": [
+        "The maps of ice thickness and concurrent wind speed are not included.",
+        "In-cloud icing, wet snow, mountains and gorges need a local study; transmission lines and communication towers have their own standards.",
+        "The factor 2.0 belongs to the maps and load combinations of this edition; do not mix it with maps of other editions.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "10.4.2 to 10.4.6, Table 10-1, Eq. 10-4 and 10-5",
+          "note": "Height, importance and topographic factors and the design ice thickness. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-5302",
+        "mechanical/L-2004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5301.yaml"
+      },
+      "name_zh": "美标冻雨覆冰设计厚度（ASCE 7-02 10.4）",
+      "keywords": [
+        "ASCE 7-02",
+        "ice load",
+        "freezing rain",
+        "atmospheric icing",
+        "design ice thickness",
+        "glaze ice",
+        "ice on towers",
+        "ice height factor",
+        "覆冰",
+        "冻雨",
+        "覆冰厚度",
+        "美标覆冰"
+      ],
+      "group": "snow-asce",
+      "slug": "l-5301-asce-ice-thickness",
+      "guidance": "Use this for lattice towers, guyed masts, cables, pipe bridges, signs and open platforms in freezing rain areas.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5301-V1"
+    },
+    {
+      "id": "mechanical/L-5302",
+      "name": "Weight of ice on members, plates and spheres (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Weight of glaze ice on structural shapes, pipes, cables, flat plates, domes and spheres to ASCE 7-02, and the larger width that the wind acts on.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Member (structural shape, pipe, cable), vertical or horizontal flat plate, or sphere_or_dome.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "member",
+            "vertical_plate",
+            "horizontal_plate",
+            "sphere_or_dome"
+          ]
+        },
+        {
+          "name": "ice_thickness",
+          "description": "Design ice thickness (mechanical/L-5301).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "size",
+          "description": "Member: diameter of the cylinder around the section. Sphere or dome: radius of its largest section. Not used for plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Plates do not need it.",
+            "unit": "m"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "projected_width",
+          "description": "Width that the wind sees without ice; the diameter D_c when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "plate_area",
+          "description": "Area of one side of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "ice_density",
+          "description": "Density of the ice; at least 900 kg/m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_i",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 900.0,
+            "hard_min_exclusive": false,
+            "hard_max": 920.0,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 900.0,
+            "reason": "Minimum of 10.4.1 (56 lb/ft³).",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ice_weight",
+          "description": "Weight of the ice.",
+          "unit": "kN",
+          "symbol": "W_i",
+          "symbol_latex": "W_{i}"
+        },
+        {
+          "name": "ice_weight_per_length",
+          "description": "Weight of the ice per metre of member.",
+          "unit": "kN/m",
+          "symbol": "w_i",
+          "symbol_latex": "w_{i}"
+        },
+        {
+          "name": "ice_area",
+          "description": "Cross-section of the ice.",
+          "unit": "mm^2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "iced_width",
+          "description": "Projected width with ice.",
+          "unit": "mm",
+          "symbol": "b_i",
+          "symbol_latex": "b_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "member: A_i = π t_d (D_c + t_d), w_i = ρ_i g A_i",
+          "latex": "A_i = \\pi t_d (D_c + t_d), \\quad w_i = \\rho_i g A_i"
+        },
+        {
+          "text": "plate: V_i = π t_d A_s, times 0.8 (vertical) or 0.6 (horizontal)",
+          "latex": "\\text{plate: } V_i = \\pi t_d A_s \\times 0.8 \\text{ (vertical) or } 0.6 \\text{ (horizontal)}"
+        },
+        {
+          "text": "sphere, dome: V_i = π t_d A_s with A_s = π r²",
+          "latex": "\\text{sphere, dome: } V_i = \\pi t_d A_s, \\ A_s = \\pi r^2"
+        },
+        {
+          "text": "W_i = ρ_i g V_i",
+          "latex": "W_i = \\rho_i g V_i"
+        },
+        {
+          "text": "b_i = b + 2 t_d",
+          "latex": "b_i = b + 2 t_d"
+        }
+      ],
+      "assumptions": [
+        "Ice covers all exposed surfaces with the same thickness."
+      ],
+      "limitations": [
+        "Check partial icing where it is worse, for example on one side of a mast.",
+        "Wind on iced structures uses the concurrent wind speed and the force coefficients of 10.5.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "10.4.1, 10.5, 10.6, Eq. 10-1 to 10-3",
+          "note": "Ice area and volume, density, and the projected area with ice. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-5301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5302.yaml"
+      },
+      "name_zh": "美标构件覆冰重量与覆冰后受风宽度（ASCE 7-02 10.4.1、10.5）",
+      "keywords": [
+        "ASCE 7-02",
+        "ice weight",
+        "ice load on pipe",
+        "ice on cables",
+        "ice on structural shapes",
+        "wind on ice covered structure",
+        "circumscribing cylinder",
+        "覆冰重量",
+        "覆冰荷载",
+        "裹冰",
+        "美标覆冰"
+      ],
+      "group": "snow-asce",
+      "slug": "l-5302-asce-ice-weight",
+      "guidance": "Use this after the design ice thickness, for each member, pipe, cable or plate.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5302-V1"
+    },
+    {
       "id": "mechanical/L-5402",
       "name": "Uniform temperature action on a structure (GB 50009)",
       "version": "1.0.0",
@@ -243067,7 +243491,7 @@
       "group": "seismic-asce",
       "slug": "l-6001-asce-site-class",
       "guidance": "Use this first for earthquake loads to ASCE 7, with the soil data of the top 30 m.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243258,7 +243682,7 @@
       "group": "seismic-asce",
       "slug": "l-6004-asce-design-acceleration",
       "guidance": "Use this after the site class, with S_S and S_1 from the hazard maps and F_a and F_v from the site tables.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243437,7 +243861,7 @@
       "group": "seismic-asce",
       "slug": "l-6005-asce-design-spectrum",
       "guidance": "Use this to read the design spectral acceleration at one period, for example for modal analysis.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243631,7 +244055,7 @@
       "group": "seismic-asce",
       "slug": "l-6008-asce-seismic-design-category",
       "guidance": "Use this once S_DS and S_D1 are known: the category decides which rules and limits apply.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243648,6 +244072,455 @@
         }
       ],
       "featured_case": "L-6008-V1"
+    },
+    {
+      "id": "mechanical/L-6012",
+      "name": "Index force of 1 % of the weight and tie forces for design category A (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral index force of 1 % of the weight for buildings in Seismic Design Category A to ASCE 7-02, with the minimum tie force between parts of a structure and the minimum beam connection force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "total_weight",
+          "description": "Effective seismic weight of the building (mechanical/L-6102).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "s_ds",
+          "description": "Design spectral acceleration at short periods, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "level_weight",
+          "description": "Weight of one level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_x",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "w_{x}"
+        },
+        {
+          "name": "portion_weight",
+          "description": "Weight of the smaller part that is tied to the rest of the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "beam_reaction",
+          "description": "Dead plus live load reaction of a beam, girder or truss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_DL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{DL}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_force",
+          "description": "Sum of the index forces of all levels.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "level_force",
+          "description": "Index force at the level.",
+          "unit": "kN",
+          "symbol": "F_x",
+          "symbol_latex": "F_{x}"
+        },
+        {
+          "name": "tie_force",
+          "description": "Tie force of the smaller part.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "tie_coefficient",
+          "description": "Tie force over weight.",
+          "unit": "1",
+          "symbol": "F_t/w_p",
+          "symbol_latex": "F_{t}/w_{p}"
+        },
+        {
+          "name": "beam_connection_force",
+          "description": "Smallest strength of the beam connection along the beam.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_x = 0.01 w_x at all levels at the same time, V = 0.01 W",
+          "latex": "F_x = 0.01\\, w_x, \\quad V = 0.01\\, W"
+        },
+        {
+          "text": "F_t = max(0.133 S_DS, 0.05) w_p",
+          "latex": "F_t = \\max(0.133 S_{DS},\\ 0.05)\\, w_p"
+        },
+        {
+          "text": "F_c = 0.05 R_DL",
+          "latex": "F_c = 0.05 R_{DL}"
+        }
+      ],
+      "assumptions": [
+        "The building is fixed at the base and loaded in each of two directions separately."
+      ],
+      "limitations": [
+        "The index force alone is permitted only in Seismic Design Category A; the tie and connection forces hold for all categories.",
+        "Tie forces need not exceed what the structure can deliver to the connection.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.3, 9.5.2.6.1.1, Table 9.5.2.5.1, Eq. 9.5.3-1",
+          "note": "Index force, tie force and beam connection force. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6008",
+        "mechanical/L-6102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6012.yaml"
+      },
+      "name_zh": "美标 A 类最小侧向力 0.01W 与拉结力（ASCE 7-02 9.5.3）",
+      "keywords": [
+        "ASCE 7-02",
+        "index force analysis",
+        "0.01 W",
+        "seismic design category A",
+        "0.133 SDS",
+        "tie force",
+        "structural integrity",
+        "minimum lateral force",
+        "美标地震",
+        "最小侧向力",
+        "整体性拉结力"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6012-asce-index-force",
+      "guidance": "Use this for buildings in design category A, and for the minimum tie force between parts of any structure.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6012-V1"
+    },
+    {
+      "id": "mechanical/L-6102",
+      "name": "Effective seismic weight W (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective seismic weight of a building or of one level to ASCE 7-02: dead load, a quarter of the storage live load, partitions, permanent equipment and a fifth of a heavy snow load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_load",
+          "description": "Total dead load, without partitions and equipment given below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "storage_live_load",
+          "description": "Floor live load of storage areas; public garages and open parking do not count.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No storage areas.",
+            "unit": "kN"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "partition_area",
+          "description": "Floor area designed with an allowance for partitions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_p",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No partition allowance.",
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "partition_load",
+          "description": "Actual partition weight per floor area; at least 0.48 kN/m² counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.48,
+            "reason": "Minimum of 9.5.3 (10 lb/ft²).",
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_p"
+        },
+        {
+          "name": "equipment_weight",
+          "description": "Operating weight of permanent equipment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_e",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No permanent equipment.",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_e"
+        },
+        {
+          "name": "flat_roof_snow",
+          "description": "Flat roof snow load (mechanical/L-5002).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_f",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No snow.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_f"
+        },
+        {
+          "name": "roof_area",
+          "description": "Roof area with that snow load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No snow.",
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seismic_weight",
+          "description": "Effective seismic weight.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "storage_part",
+          "description": "Part from storage live load.",
+          "unit": "kN",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "partition_part",
+          "description": "Part from partitions.",
+          "unit": "kN",
+          "symbol": "W_p",
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "snow_part",
+          "description": "Part from snow.",
+          "unit": "kN",
+          "symbol": "W_sn",
+          "symbol_latex": "W_{sn}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W = D + 0.25 L_s + max(g_p, 0.48 kN/m²) A_p + W_e + W_sn",
+          "latex": "W = D + 0.25 L_s + \\max(g_p,\\ 0.48)\\, A_p + W_e + W_{sn}"
+        },
+        {
+          "text": "W_sn = 0.2 p_f A_r when p_f > 1.44 kN/m², otherwise 0",
+          "latex": "W_{sn} = 0.2 p_f A_r \\ (p_f > 1.44\\ \\text{kN/m}^2), \\ \\text{otherwise } 0"
+        }
+      ],
+      "assumptions": [
+        "The same rule gives the weight of one level, with the loads of that level."
+      ],
+      "limitations": [
+        "A quarter of the storage load is a minimum; stores that are always full deserve more.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.3",
+          "note": "Components of the effective seismic weight. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-6106",
+        "mechanical/L-5002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6102.yaml"
+      },
+      "name_zh": "美标有效地震重量 W（ASCE 7-02 9.5.3）",
+      "keywords": [
+        "ASCE 7-02",
+        "effective seismic weight",
+        "seismic mass",
+        "25 % storage live load",
+        "partition weight 10 psf",
+        "20 % snow load",
+        "operating weight of equipment",
+        "美标地震",
+        "有效地震重量",
+        "地震质量"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6102-asce-effective-seismic-weight",
+      "guidance": "Use this before the base shear, once for the building or once per level.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6102-V1"
     },
     {
       "id": "mechanical/L-6103",
@@ -243916,7 +244789,7 @@
       "group": "seismic-asce",
       "slug": "l-6103-asce-approximate-period",
       "guidance": "Use this for the period in the seismic base shear when no analysis is available, or to limit a calculated period.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244178,7 +245051,7 @@
       "group": "seismic-asce",
       "slug": "l-6104-asce-seismic-base-shear",
       "guidance": "Use this for the total horizontal seismic force of a building by the equivalent lateral force procedure.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244423,7 +245296,7 @@
       "group": "seismic-asce",
       "slug": "l-6106-asce-vertical-distribution",
       "guidance": "Use this after the base shear to get the force at each level.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244648,7 +245521,7 @@
       "group": "seismic-asce",
       "slug": "l-6108-asce-accidental-torsion",
       "guidance": "Use this for the torsional moment of each storey when the floors are not flexible diaphragms.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244901,7 +245774,7 @@
       "group": "seismic-asce",
       "slug": "l-6109-asce-storey-drift",
       "guidance": "Use this to turn elastic deflections under the seismic forces into the design drift and check it.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245120,7 +245993,7 @@
       "group": "seismic-asce",
       "slug": "l-6110-asce-p-delta",
       "guidance": "Use this for each storey after the drift check to see if P-delta effects count.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245137,6 +246010,258 @@
         }
       ],
       "featured_case": "L-6110-V1"
+    },
+    {
+      "id": "mechanical/L-6111",
+      "name": "Simplified seismic analysis of low buildings (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic base shear and level forces by the simplified analysis procedure of ASCE 7-02 for low buildings, V = 1.2 S_DS W/R, with a check that the procedure is permitted.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight",
+          "description": "Effective seismic weight (mechanical/L-6102).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "s_ds",
+          "description": "Design spectral acceleration at short periods, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "response_factor",
+          "description": "Response modification factor R of the system, from Table 9.5.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "seismic_use_group",
+          "description": "Seismic use group (mechanical/L-6008).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ],
+          "default": {
+            "value": "I",
+            "reason": "Ordinary building."
+          }
+        },
+        {
+          "name": "storeys",
+          "description": "Number of storeys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 100,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "light_frame",
+          "description": "Light-framed construction.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Not light-framed."
+          }
+        },
+        {
+          "name": "level_weight",
+          "description": "Weight of one level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_x",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "w_{x}"
+        },
+        {
+          "name": "storey_height",
+          "description": "Height of the storey.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_sx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{sx}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Seismic base shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "response_coefficient",
+          "description": "Base shear over weight.",
+          "unit": "1",
+          "symbol": "V/W",
+          "symbol_latex": "V/W"
+        },
+        {
+          "name": "level_force",
+          "description": "Force at the level.",
+          "unit": "kN",
+          "symbol": "F_x",
+          "symbol_latex": "F_{x}"
+        },
+        {
+          "name": "design_drift",
+          "description": "Design storey drift taken without closer analysis.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = 1.2 S_DS W/R",
+          "latex": "V = \\dfrac{1.2 S_{DS}}{R} W"
+        },
+        {
+          "text": "F_x = 1.2 S_DS w_x/R",
+          "latex": "F_x = \\dfrac{1.2 S_{DS}}{R} w_x"
+        },
+        {
+          "text": "Δ = 0.01 h_sx without a closer analysis",
+          "latex": "\\Delta = 0.01 h_{sx}"
+        }
+      ],
+      "assumptions": [
+        "The building is fixed at the base."
+      ],
+      "limitations": [
+        "The importance factor does not appear, because outside category A the procedure is only for Seismic Use Group I.",
+        "Later editions replaced this procedure by one with other factors.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.4, Table 9.5.2.5.1, Eq. 9.5.4.1 and 9.5.4.2",
+          "note": "Simplified base shear, level forces, drift and limits of use. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-6102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6111.yaml"
+      },
+      "name_zh": "美标低层建筑简化地震分析 V = 1.2SDS·W/R（ASCE 7-02 9.5.4）",
+      "keywords": [
+        "ASCE 7-02",
+        "simplified analysis procedure",
+        "1.2 SDS W / R",
+        "low-rise building earthquake",
+        "light-frame",
+        "美标地震",
+        "简化分析法",
+        "低层建筑地震力"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6111-asce-simplified-analysis",
+      "guidance": "Use this for ordinary buildings of up to two storeys, or three when light-framed.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6111-V1"
     },
     {
       "id": "mechanical/L-6201",
@@ -245351,7 +246476,7 @@
       "group": "seismic-asce",
       "slug": "l-6201-asce-seismic-load-effect",
       "guidance": "Use this to form the seismic term of the load combinations for one member.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245593,7 +246718,7 @@
       "group": "seismic-asce",
       "slug": "l-6203-asce-redundancy-factor",
       "guidance": "Use this for each storey and direction in design categories D, E and F, and take the largest value.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245610,6 +246735,905 @@
         }
       ],
       "featured_case": "L-6203-V1"
+    },
+    {
+      "id": "mechanical/L-6204",
+      "name": "Plan irregularities of a building for earthquake loads (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a building against the plan structural irregularities of ASCE 7-02: torsion, re-entrant corners, diaphragm discontinuity, out-of-plane offsets and nonparallel systems.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "first_drift",
+          "description": "Storey drift at one end of the building, with accidental torsion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{1}"
+        },
+        {
+          "name": "second_drift",
+          "description": "Storey drift at the other end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{2}"
+        },
+        {
+          "name": "corner_ratio_x",
+          "description": "Projection beyond a re-entrant corner over the plan dimension, direction x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No re-entrant corner.",
+            "unit": "1"
+          },
+          "symbol_latex": "c_x"
+        },
+        {
+          "name": "corner_ratio_y",
+          "description": "The same in direction y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No re-entrant corner.",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{y}"
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Cutout or open area over the gross enclosed area of the diaphragm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_o/A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No openings.",
+            "unit": "1"
+          },
+          "symbol_latex": "A_{o}/A"
+        },
+        {
+          "name": "diaphragm_stiffness_change",
+          "description": "Change of the effective diaphragm stiffness from one storey to the next, as a fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δk/k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Same diaphragm in all storeys.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Delta k/k"
+        },
+        {
+          "name": "out_of_plane_offset",
+          "description": "Vertical elements offset out of their plane.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Vertical elements run through."
+          }
+        },
+        {
+          "name": "nonparallel_system",
+          "description": "Vertical elements not parallel to or not symmetric about the main axes.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Parallel, symmetric system."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "irregularity_count",
+          "description": "Number of irregularity types found; 0 means regular in plan.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "drift_ratio",
+          "description": "Larger drift over the mean of both ends.",
+          "unit": "1",
+          "symbol": "Δ_max/Δ_avg",
+          "symbol_latex": "\\Delta_{max}/\\Delta_{avg}"
+        },
+        {
+          "name": "corner_ratio",
+          "description": "Smaller of the two projection ratios.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "1a: Δ_max/Δ_avg > 1.2; 1b: > 1.4",
+          "latex": "\\text{1a: } \\dfrac{\\Delta_{max}}{\\Delta_{avg}} > 1.2, \\quad \\text{1b: } > 1.4"
+        },
+        {
+          "text": "2: both projections > 15 % of the plan dimension",
+          "latex": "\\text{2: both projections} > 15\\,\\%"
+        },
+        {
+          "text": "3: openings > 50 % of the area or stiffness change > 50 %",
+          "latex": "\\text{3: openings or stiffness change} > 50\\,\\%"
+        },
+        {
+          "text": "4: out-of-plane offset; 5: nonparallel system",
+          "latex": "\\text{4: out-of-plane offset; 5: nonparallel system}"
+        }
+      ],
+      "assumptions": [
+        "Types 1a and 1b count only for rigid or semirigid diaphragms."
+      ],
+      "limitations": [
+        "The consequences depend on the design category; the messages name the main ones only.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.3.2, Table 9.5.2.3.2",
+          "note": "Limits of the plan irregularities and their references. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6205",
+        "mechanical/L-6108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6204.yaml"
+      },
+      "name_zh": "美标平面不规则类型判定（ASCE 7-02 表 9.5.2.3.2）",
+      "keywords": [
+        "ASCE 7-02",
+        "plan irregularity",
+        "torsional irregularity",
+        "re-entrant corner",
+        "diaphragm discontinuity",
+        "nonparallel system",
+        "irregular building seismic",
+        "美标地震",
+        "平面不规则",
+        "扭转不规则",
+        "凹角"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6204-asce-plan-irregularity",
+      "guidance": "Use this early in design: irregular plans change the permitted analysis and raise some design forces.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6204-V1"
+    },
+    {
+      "id": "mechanical/L-6205",
+      "name": "Vertical irregularities of a building for earthquake loads (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a building against the vertical structural irregularities of ASCE 7-02: soft and extreme soft storey, mass, geometry, in-plane discontinuity and weak storey.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "storeys",
+          "description": "Storeys from the bottom to the top.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "stiffness",
+              "description": "Lateral stiffness of the storey.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "kN/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN/mm"
+              },
+              "symbol_latex": "k_i"
+            },
+            {
+              "name": "weight",
+              "description": "Effective seismic weight of the storey.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "w_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "w_{i}"
+            },
+            {
+              "name": "width",
+              "description": "Horizontal dimension of the lateral-force-resisting system.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "b_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "b_i"
+            },
+            {
+              "name": "strength",
+              "description": "Lateral strength of the storey.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "V_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "V_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 100
+        },
+        {
+          "name": "in_plane_offset",
+          "description": "In-plane offset of a lateral element greater than its length, or an element that is less stiff in the storey below.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Elements run through."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "irregularity_count",
+          "description": "Number of irregularity types found; 0 means regular over the height.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Smallest stiffness ratio to the storey above.",
+          "unit": "1",
+          "symbol": "k_i/k_i+1",
+          "symbol_latex": "k_{i}/k_{i+1}"
+        },
+        {
+          "name": "mean_stiffness_ratio",
+          "description": "Smallest stiffness ratio to the mean of the three storeys above.",
+          "unit": "1",
+          "symbol": "k_i/k_avg",
+          "symbol_latex": "k_{i}/k_{avg}"
+        },
+        {
+          "name": "mass_ratio",
+          "description": "Largest weight ratio of neighbouring storeys.",
+          "unit": "1",
+          "symbol": "w_i/w_j",
+          "symbol_latex": "w_{i}/w_{j}"
+        },
+        {
+          "name": "width_ratio",
+          "description": "Largest width ratio of neighbouring storeys.",
+          "unit": "1",
+          "symbol": "b_i/b_j",
+          "symbol_latex": "b_{i}/b_{j}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Smallest strength ratio to the storey above.",
+          "unit": "1",
+          "symbol": "V_i/V_i+1",
+          "symbol_latex": "V_{i}/V_{i+1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "1a: k_i < 0.7 k_i+1 or < 0.8 k_avg; 1b: < 0.6 k_i+1 or < 0.7 k_avg",
+          "latex": "\\text{1a: } k_i < 0.7 k_{i+1} \\text{ or } 0.8 k_{avg}; \\quad \\text{1b: } k_i < 0.6 k_{i+1} \\text{ or } 0.7 k_{avg}"
+        },
+        {
+          "text": "2: w_i > 1.5 w_j of a neighbouring storey",
+          "latex": "\\text{2: } w_i > 1.5 w_j"
+        },
+        {
+          "text": "3: b_i > 1.3 b_j of a neighbouring storey",
+          "latex": "\\text{3: } b_i > 1.3 b_j"
+        },
+        {
+          "text": "5: V_i < 0.8 V_i+1",
+          "latex": "\\text{5: } V_i < 0.8 V_{i+1}"
+        }
+      ],
+      "assumptions": [
+        "A roof that is lighter than the floor below does not count as mass irregularity."
+      ],
+      "limitations": [
+        "Types 1a, 1b and 2 do not apply where no storey drift ratio exceeds 130 % of that of the storey above, to one-storey buildings, and to two-storey buildings in categories A to D; check this first.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.3.3, 9.5.2.6.2.4, Table 9.5.2.3.3",
+          "note": "Limits of the vertical irregularities and their exceptions. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6204",
+        "mechanical/L-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6205.yaml"
+      },
+      "name_zh": "美标竖向不规则判定：软弱层、薄弱层、质量（ASCE 7-02 表 9.5.2.3.3）",
+      "keywords": [
+        "ASCE 7-02",
+        "vertical irregularity",
+        "soft storey",
+        "soft story",
+        "weak storey",
+        "mass irregularity",
+        "70 % of the stiffness",
+        "in-plane discontinuity",
+        "美标地震",
+        "竖向不规则",
+        "软弱层",
+        "薄弱层"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6205-asce-vertical-irregularity",
+      "guidance": "Use this with the stiffness, weight, width and strength of each storey, from the bottom to the top.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6205-V1"
+    },
+    {
+      "id": "mechanical/L-6206",
+      "name": "Permitted seismic analysis procedure (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Which analysis procedure ASCE 7-02 permits for a building under earthquake: index force, simplified, equivalent lateral force, or only a modal or response history analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "seismic_use_group",
+          "description": "Seismic use group (mechanical/L-6008).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ],
+          "default": {
+            "value": "I",
+            "reason": "Ordinary building."
+          }
+        },
+        {
+          "name": "light_frame",
+          "description": "Light-framed construction.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Not light-framed."
+          }
+        },
+        {
+          "name": "storeys",
+          "description": "Number of storeys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 200,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period (mechanical/L-6103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "short_limit",
+          "description": "Period T_S = S_D1/S_DS (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_S",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "irregularity",
+          "description": "none; minor = only plan types 2 to 5 or vertical types 4 and 5; other = any other irregularity (mechanical/L-6204, L-6205).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "minor",
+            "other"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_lateral_force",
+          "description": "Equivalent lateral force procedure: 1 = permitted, 0 = not permitted.",
+          "unit": "1",
+          "symbol": "ELF",
+          "symbol_latex": "\\text{ELF}"
+        },
+        {
+          "name": "simplified_analysis",
+          "description": "Simplified analysis: 1 = permitted, 0 = not permitted.",
+          "unit": "1",
+          "symbol": "SA",
+          "symbol_latex": "\\text{SA}"
+        },
+        {
+          "name": "index_force",
+          "description": "Index force analysis: 1 = permitted, 0 = not permitted.",
+          "unit": "1",
+          "symbol": "IF",
+          "symbol_latex": "\\text{IF}"
+        },
+        {
+          "name": "period_limit",
+          "description": "Period limit 3.5 T_S.",
+          "unit": "s",
+          "symbol": "T_lim",
+          "symbol_latex": "T_{lim}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A: all procedures",
+          "latex": "\\text{A: all procedures}"
+        },
+        {
+          "text": "B, C: all but the index force; simplified only for Seismic Use Group I with ≤ 2 storeys (light frame ≤ 3)",
+          "latex": "\\text{B, C: all but the index force; simplified for low buildings of group I}"
+        },
+        {
+          "text": "D, E, F: equivalent lateral force for such small buildings, for light frames, and for T < 3.5 T_S when regular or with minor irregularities",
+          "latex": "\\text{D, E, F: equivalent lateral force for } T < 3.5 T_S \\text{, light frames and low buildings}"
+        }
+      ],
+      "assumptions": [
+        "The modal, linear and nonlinear response history procedures are permitted in all cases."
+      ],
+      "limitations": [
+        "Later editions changed the table.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.5.1, Table 9.5.2.5.1",
+          "note": "Permitted analytical procedures. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-6111",
+        "mechanical/L-6204",
+        "mechanical/L-6205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6206.yaml"
+      },
+      "name_zh": "美标允许的地震分析方法选择（ASCE 7-02 表 9.5.2.5.1）",
+      "keywords": [
+        "ASCE 7-02",
+        "permitted analytical procedures",
+        "equivalent lateral force permitted",
+        "modal analysis required",
+        "3.5 Ts",
+        "seismic analysis selection",
+        "美标地震",
+        "地震分析方法选择",
+        "振型分解反应谱法"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6206-asce-analysis-procedure",
+      "guidance": "Use this after the irregularity checks to see if the equivalent lateral force procedure is enough.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6206-V1"
+    },
+    {
+      "id": "mechanical/L-6207",
+      "name": "Orthogonal combination of seismic effects, 100 % plus 30 % (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic effect in a column or wall from two horizontal directions by the 100 % plus 30 % rule of ASCE 7-02, with a check of when the combination is required.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "effect_x",
+          "description": "Axial force from seismic forces in direction x, without sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_x",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "E_{x}"
+        },
+        {
+          "name": "effect_y",
+          "description": "Axial force from seismic forces in direction y, without sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_y",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "E_{y}"
+        },
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "nonparallel_system",
+          "description": "Plan irregularity type 5, nonparallel systems.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Parallel systems."
+          }
+        },
+        {
+          "name": "shared_member",
+          "description": "Column or wall that is part of two or more intersecting seismic systems.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Member of one system."
+          }
+        },
+        {
+          "name": "axial_strength",
+          "description": "Axial design strength of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φP_n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\phi P_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_effect",
+          "description": "Effect to design for.",
+          "unit": "kN",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "combined_effect",
+          "description": "Larger of the two combinations.",
+          "unit": "kN",
+          "symbol": "E_100/30",
+          "symbol_latex": "E_{100/30}"
+        },
+        {
+          "name": "effect_x_governs",
+          "description": "100 % of x with 30 % of y.",
+          "unit": "kN",
+          "symbol": "E_1",
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "effect_y_governs",
+          "description": "30 % of x with 100 % of y.",
+          "unit": "kN",
+          "symbol": "E_2",
+          "symbol_latex": "E_{2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E_1 = E_x + 0.3 E_y, E_2 = 0.3 E_x + E_y",
+          "latex": "E_1 = E_x + 0.3 E_y, \\quad E_2 = 0.3 E_x + E_y"
+        },
+        {
+          "text": "needed in C to F for nonparallel systems, and in D to F for shared members with E ≥ 0.2 φP_n",
+          "latex": "\\text{needed for nonparallel systems (C to F) and shared members with } E \\ge 0.2 \\phi P_n \\text{ (D to F)}"
+        }
+      ],
+      "assumptions": [
+        "The effects are axial forces here; the rule holds for all components and their foundations."
+      ],
+      "limitations": [
+        "Combine the result with gravity load and the vertical seismic effect (mechanical/L-6201).",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.5.2.1 to 9.5.2.5.2.3",
+          "note": "Direction of loading and the 100 % plus 30 % rule. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6201",
+        "mechanical/L-6204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6207.yaml"
+      },
+      "name_zh": "美标双向地震组合 100% 加 30%（ASCE 7-02 9.5.2.5.2）",
+      "keywords": [
+        "ASCE 7-02",
+        "orthogonal combination",
+        "100 percent plus 30 percent",
+        "100/30 rule",
+        "bidirectional seismic",
+        "corner column seismic",
+        "美标地震",
+        "双向地震组合",
+        "正交方向组合"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6207-asce-orthogonal-combination",
+      "guidance": "Use this for corner columns and other members that take earthquake forces from both directions.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6207-V1"
     },
     {
       "id": "mechanical/L-6208",
@@ -245827,7 +247851,7 @@
       "group": "seismic-asce",
       "slug": "l-6208-asce-diaphragm-force",
       "guidance": "Use this for the floor and roof diaphragms, which see larger forces than the storey distribution gives.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245844,6 +247868,729 @@
         }
       ],
       "featured_case": "L-6208-V1"
+    },
+    {
+      "id": "mechanical/L-6210",
+      "name": "Design force of collectors and drag struts (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial design force of a collector (drag strut), its splices and connections to ASCE 7-02, by design category, with overstrength, diaphragm force and the exception for light-frame shear walls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "seismic_axial",
+          "description": "Axial force in the collector from the seismic forces of the analysis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_E",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{E}"
+        },
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "overstrength_factor",
+          "description": "Overstrength factor of the system, from Table 9.5.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Ω_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Omega_0"
+        },
+        {
+          "name": "diaphragm_axial",
+          "description": "Axial force in the collector from the diaphragm force F_px (mechanical/L-6208).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_px",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{px}"
+        },
+        {
+          "name": "capacity_limit",
+          "description": "Largest force that the diaphragm and the other elements can transfer to the collector.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_cap",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{cap}"
+        },
+        {
+          "name": "light_frame",
+          "description": "Structure braced entirely by light-frame shear walls.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Other bracing."
+          }
+        },
+        {
+          "name": "irregular",
+          "description": "Plan irregularity type 1 to 4 or vertical irregularity type 4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No such irregularity."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "collector_force",
+          "description": "Horizontal seismic design force of the collector.",
+          "unit": "kN",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "special_force",
+          "description": "Special seismic load, with overstrength.",
+          "unit": "kN",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "force_ratio",
+          "description": "Design force over the force of the analysis.",
+          "unit": "1",
+          "symbol": "Q_c/Q_E",
+          "symbol_latex": "Q_{c}/Q_{E}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_m = Ω_0 Q_E ≤ Q_cap",
+          "latex": "Q_m = \\Omega_0 Q_E \\le Q_{cap}"
+        },
+        {
+          "text": "A, B: Q_c = Q_E; C: Q_c = Q_m; D, E, F: Q_c = max(Q_m, Q_px)",
+          "latex": "\\text{A, B: } Q_c = Q_E; \\quad \\text{C: } Q_c = Q_m; \\quad \\text{D, E, F: } Q_c = \\max(Q_m,\\ Q_{px})"
+        },
+        {
+          "text": "light-frame shear walls: Q_c = max(Q_E, Q_px), with 1.25 Q_E for irregular structures in D, E, F",
+          "latex": "\\text{light-frame walls: } Q_c = \\max(Q_E,\\ Q_{px}), \\ 1.25 Q_E \\text{ when irregular}"
+        }
+      ],
+      "assumptions": [
+        "Only the horizontal seismic part is given; add ±0.2 S_DS D and gravity load (mechanical/L-6201)."
+      ],
+      "limitations": [
+        "The rule for light-frame walls refers to the diaphragm force alone; the force of the analysis is kept as a lower bound here.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.6.2.6, 9.5.2.6.3.1, 9.5.2.6.4.1, 9.5.2.6.4.2",
+          "note": "Forces for collectors by design category. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6201",
+        "mechanical/L-6208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6210.yaml"
+      },
+      "name_zh": "美标集力构件与拖曳构件设计力（ASCE 7-02 9.5.2.6.3.1）",
+      "keywords": [
+        "ASCE 7-02",
+        "collector element",
+        "drag strut",
+        "collector force",
+        "overstrength collector",
+        "special seismic load",
+        "light-frame shear wall",
+        "美标地震",
+        "集力构件",
+        "拖曳构件"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6210-asce-collector-force",
+      "guidance": "Use this for the beams that drag diaphragm shear into braced frames or shear walls.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6210-V1"
+    },
+    {
+      "id": "mechanical/L-6211",
+      "name": "Seismic anchorage of concrete and masonry walls to floors (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Out-of-plane anchorage force of a concrete or masonry wall to a floor or roof to ASCE 7-02, per metre and per anchor, by design category and for rigid or flexible diaphragms.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_weight",
+          "description": "Weight of the wall per area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_{w}"
+        },
+        {
+          "name": "tributary_height",
+          "description": "Height of wall that hangs on the anchor line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{t}"
+        },
+        {
+          "name": "anchor_spacing",
+          "description": "Spacing of the anchors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "s_ds",
+          "description": "Design spectral acceleration at short periods, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "importance_factor",
+          "description": "Occupancy importance factor (mechanical/L-6008).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Seismic Use Group I.",
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "diaphragm",
+          "description": "Diaphragm that supports the wall; counts from category C.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rigid",
+            "flexible"
+          ]
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height of the anchor over the roof height, for rigid diaphragms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z/h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Roof level, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "z/h"
+        },
+        {
+          "name": "component_importance",
+          "description": "Component importance factor: 1.5 for life safety, hazardous content or continued operation of essential facilities, otherwise 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Ordinary component.",
+            "unit": "1"
+          },
+          "symbol_latex": "I_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchor_force",
+          "description": "Design force of one anchor.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "force_per_length",
+          "description": "Anchorage force per metre of wall.",
+          "unit": "kN/m",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "steel_element_force",
+          "description": "Force for steel parts of the anchorage other than anchor bolts and reinforcement.",
+          "unit": "kN",
+          "symbol": "F_st",
+          "symbol_latex": "F_{st}"
+        },
+        {
+          "name": "wall_pressure",
+          "description": "Out-of-plane load on the wall itself.",
+          "unit": "kPa",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "wall_line_weight",
+          "description": "Tributary weight per metre of wall.",
+          "unit": "kN/m",
+          "symbol": "w_w",
+          "symbol_latex": "w_{w}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_w = g_w h_t",
+          "latex": "w_w = g_w h_t"
+        },
+        {
+          "text": "all: f_a ≥ max(0.133 S_DS, 0.05) w_w and ≥ 4.09 kN/m",
+          "latex": "f_a \\ge \\max(0.133 S_{DS},\\ 0.05)\\, w_w, \\quad f_a \\ge 4.09\\ \\text{kN/m}"
+        },
+        {
+          "text": "B and higher: f_a ≥ 0.4 S_DS I w_w, ≥ 0.1 w_w and ≥ 5.84 S_DS I kN/m",
+          "latex": "\\text{B up: } f_a \\ge \\max(0.4 S_{DS} I w_w,\\ 0.1 w_w,\\ 5.84 S_{DS} I)"
+        },
+        {
+          "text": "C and higher: flexible diaphragm f_a ≥ 0.8 S_DS I w_w; rigid diaphragm f_a ≥ F_p with a_p = 1.0, R_p = 2.5",
+          "latex": "\\text{C up: } f_a \\ge 0.8 S_{DS} I w_w \\text{ (flexible)}, \\ f_a \\ge F_p \\text{ with } a_p = 1,\\ R_p = 2.5 \\text{ (rigid)}"
+        },
+        {
+          "text": "F_a = f_a s, F_st = 1.4 F_a",
+          "latex": "F_a = f_a s, \\quad F_{st} = 1.4 F_a"
+        }
+      ],
+      "assumptions": [
+        "The anchorage force is normal to the wall; the wall is loaded by its own weight only."
+      ],
+      "limitations": [
+        "Pilasters draw more force; the anchors, ties across the diaphragm and subdiaphragms need their own checks.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.6.1.1, 9.5.2.6.1.2, 9.5.2.6.2.8, 9.5.2.6.3.2, 9.6.1.3",
+          "note": "Anchorage of concrete and masonry walls by design category. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6301",
+        "mechanical/L-6208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6211.yaml"
+      },
+      "name_zh": "美标混凝土墙与砌体墙平面外锚固力（ASCE 7-02 9.5.2.6）",
+      "keywords": [
+        "ASCE 7-02",
+        "wall anchorage force",
+        "out-of-plane wall anchorage",
+        "concrete wall anchorage",
+        "masonry wall anchorage",
+        "flexible diaphragm",
+        "0.8 SDS I Wp",
+        "280 lb/ft",
+        "美标地震",
+        "墙体锚固力",
+        "平面外地震力"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6211-asce-wall-anchorage",
+      "guidance": "Use this for the ties between heavy walls and the floors or roof that hold them.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6211-V1"
+    },
+    {
+      "id": "mechanical/L-6212",
+      "name": "Seismic gap between adjacent structures (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Width of a seismic joint between two structures, or parts of one, to ASCE 7-02: the sum of the total design deflections δ = C_d δ_e/I at the same height.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "deflection_a",
+          "description": "Deflection of structure A under the seismic design forces, elastic analysis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_ea",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{ea}"
+        },
+        {
+          "name": "deflection_b",
+          "description": "The same of structure B at the same height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_eb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{eb}"
+        },
+        {
+          "name": "deflection_factor_a",
+          "description": "Deflection amplification factor of A, from Table 9.5.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_da",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.5,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{da}"
+        },
+        {
+          "name": "deflection_factor_b",
+          "description": "Deflection amplification factor of B.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_db",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.5,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{db}"
+        },
+        {
+          "name": "importance_factor_a",
+          "description": "Occupancy importance factor of A.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Seismic Use Group I.",
+            "unit": "1"
+          },
+          "symbol_latex": "I_a"
+        },
+        {
+          "name": "importance_factor_b",
+          "description": "Occupancy importance factor of B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Seismic Use Group I.",
+            "unit": "1"
+          },
+          "symbol_latex": "I_{b}"
+        },
+        {
+          "name": "provided_gap",
+          "description": "Gap that is provided.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_gap",
+          "description": "Gap that avoids contact.",
+          "unit": "mm",
+          "symbol": "s_min",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "design_deflection_a",
+          "description": "Total design deflection of A.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "design_deflection_b",
+          "description": "Total design deflection of B.",
+          "unit": "mm",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Required over provided gap.",
+          "unit": "1",
+          "symbol": "s_min/s",
+          "symbol_latex": "s_{min}/s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ_a = C_da δ_ea/I_a, δ_b = C_db δ_eb/I_b",
+          "latex": "\\delta_a = \\dfrac{C_{da} \\delta_{ea}}{I_a}, \\quad \\delta_b = \\dfrac{C_{db} \\delta_{eb}}{I_b}"
+        },
+        {
+          "text": "s_min = δ_a + δ_b",
+          "latex": "s_{min} = \\delta_a + \\delta_b"
+        }
+      ],
+      "assumptions": [
+        "The two structures may move towards each other at the same time.",
+        "Torsion and P-delta effects are part of the deflections that are given."
+      ],
+      "limitations": [
+        "The 2002 edition asks for a distance that avoids damaging contact and gives no equation; the sum of both deflections is the safe reading. Newer editions may allow another combination.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.5.2.8, 9.5.5.7.1",
+          "note": "Separation of structures and the design deflection. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6109",
+        "mechanical/L-6311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6212.yaml"
+      },
+      "name_zh": "美标相邻建筑防震缝宽度（ASCE 7-02 9.5.2.8）",
+      "keywords": [
+        "ASCE 7-02",
+        "seismic separation",
+        "building separation",
+        "seismic joint width",
+        "pounding",
+        "expansion joint seismic",
+        "美标地震",
+        "防震缝宽度",
+        "建筑间距"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6212-asce-building-separation",
+      "guidance": "Use this for seismic joints, with the elastic deflections of both structures at the same height.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6212-V1"
     },
     {
       "id": "mechanical/L-6301",
@@ -246019,7 +248766,7 @@
           "description": "Height ratio, not more than 1.",
           "unit": "1",
           "symbol": "z/h",
-          "symbol_latex": "\\mathrm{z/h}"
+          "symbol_latex": "z/h"
         }
       ],
       "intermediates": [],
@@ -246087,7 +248834,7 @@
       "group": "seismic-asce",
       "slug": "l-6301-asce-component-force",
       "guidance": "Use this for the anchorage of equipment, tanks, pipes, ceilings and walls in or on a building.",
-      "updated": "2026-12-22T18:00:20+00:00",
+      "updated": "2026-12-22T18:00:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -246104,6 +248851,1803 @@
         }
       ],
       "featured_case": "L-6301-V1"
+    },
+    {
+      "id": "mechanical/L-6308",
+      "name": "Anchor tension and shear of equipment under seismic force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest tension, shear and compression in the anchors of a rigid piece of equipment under a horizontal seismic force from any direction, for any anchor layout and an eccentric centre of gravity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "anchors",
+          "description": "Position of each anchor.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "Coordinate x.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "m",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "m"
+              },
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "y",
+              "description": "Coordinate y.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "y_i",
+              "unit": "m",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "m"
+              },
+              "symbol_latex": "y_{i}"
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 60
+        },
+        {
+          "name": "horizontal_force",
+          "description": "Horizontal seismic force at the centre of gravity (mechanical/L-6301).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "weight",
+          "description": "Operating weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "vertical_force",
+          "description": "Vertical seismic force, up or down (mechanical/L-6301).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_pv",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{pv}"
+        },
+        {
+          "name": "centre_height",
+          "description": "Height of the centre of gravity above the anchor plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{g}"
+        },
+        {
+          "name": "centre_x",
+          "description": "Coordinate x of the centre of gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_g",
+          "unit": "m",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Origin at the centre of gravity.",
+            "unit": "m"
+          },
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "centre_y",
+          "description": "Coordinate y of the centre of gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_g",
+          "unit": "m",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Origin at the centre of gravity.",
+            "unit": "m"
+          },
+          "symbol_latex": "y_{g}"
+        },
+        {
+          "name": "dead_factor_min",
+          "description": "Factor on dead load where it resists.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Combination 7 of ASCE 7-02 2.3.2.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{min}"
+        },
+        {
+          "name": "dead_factor_max",
+          "description": "Factor on dead load where it adds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "Combination 5 of ASCE 7-02 2.3.2.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchor_tension",
+          "description": "Largest anchor tension.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "anchor_shear",
+          "description": "Largest anchor shear.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "anchor_compression",
+          "description": "Largest compression at an anchor.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "critical_anchor",
+          "description": "Row number of the anchor with the largest tension.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment in the anchor plane.",
+          "unit": "kN*m",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_o = F_p h_g",
+          "latex": "M_o = F_p h_g"
+        },
+        {
+          "text": "N_t = M_o |S⁻¹ r_i| − (γ_min W_p − F_pv)(1/n + r_iᵀ S⁻¹ e), S = Σ r_i r_iᵀ",
+          "latex": "N_t = M_o \\left| S^{-1} r_i \\right| - (\\gamma_{min} W_p - F_{pv}) \\left(\\dfrac{1}{n} + r_i^T S^{-1} e\\right), \\quad S = \\sum r_i r_i^T"
+        },
+        {
+          "text": "N_c = M_o |S⁻¹ r_i| + (γ_max W_p + F_pv)(1/n + r_iᵀ S⁻¹ e)",
+          "latex": "N_c = M_o \\left| S^{-1} r_i \\right| + (\\gamma_{max} W_p + F_{pv}) \\left(\\dfrac{1}{n} + r_i^T S^{-1} e\\right)"
+        },
+        {
+          "text": "V_a = largest value over all directions u of |F_p u/n + F_p (e × u) k × r_i/Σ r²|",
+          "latex": "V_a = \\max_u \\left| \\dfrac{F_p u}{n} + \\dfrac{F_p (e \\times u)\\, k \\times r_i}{\\sum r^2} \\right|"
+        }
+      ],
+      "assumptions": [
+        "The base is rigid, all anchors are alike, and the equipment stands on the anchor points alone, so the forces vary linearly over the group.",
+        "The horizontal force can come from any direction; r_i is the position of anchor i and e that of the centre of gravity, both from the centroid of the group."
+      ],
+      "limitations": [
+        "The formulas are own derivations from statics. A base plate in contact with the floor can move the compression to its edge and change the tension; prying is not included.",
+        "For vibration isolators and flexible bases use the stiffness of each support instead.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rigid anchor group, linear distribution of forces",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "",
+          "note": "Equilibrium of a rigid body on n equal elastic supports, maximised over the direction of the horizontal force; derived here."
+        },
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "2.3.2, 9.6.1.3, 9.6.1.6.3",
+          "note": "Load factors of combinations 5 and 7, and the call to consider eccentricity and prying. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6301",
+        "mechanical/L-6309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6308.yaml"
+      },
+      "name_zh": "设备地震锚栓反力：拉力与剪力（任意布置）",
+      "keywords": [
+        "equipment anchorage",
+        "anchor bolt tension seismic",
+        "anchor reactions",
+        "overturning of equipment",
+        "anchor layout",
+        "eccentric centre of gravity",
+        "four anchor bolts",
+        "设备锚固",
+        "锚栓拉力",
+        "设备抗震锚栓反力",
+        "倾覆"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6308-seismic-anchor-reactions",
+      "guidance": "Use this after the component force to size the anchor bolts of pumps, cabinets, tanks and skids.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6308-V1"
+    },
+    {
+      "id": "mechanical/L-6309",
+      "name": "Design force of concrete anchors for equipment (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force for which anchors embedded in concrete or masonry are designed to ASCE 7-02: the least of the strength of the connected part, 1.3 times its seismic force, and the force that can reach it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connected_force",
+          "description": "Seismic force in the connected part, from the component force (mechanical/L-6301, L-6308).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "connected_strength",
+          "description": "Design strength of the connected part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φR_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\phi R_{c}"
+        },
+        {
+          "name": "transfer_limit",
+          "description": "Largest force that the component can transfer to the connected part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchor_force",
+          "description": "Design force of the anchor.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "increased_force",
+          "description": "1.3 times the seismic force.",
+          "unit": "kN",
+          "symbol": "1.3 F_c",
+          "symbol_latex": "1.3 F_{c}"
+        },
+        {
+          "name": "governing_rule",
+          "description": "Governing rule: 1 = strength of the connected part, 2 = 1.3 times the force, 3 = largest transferable force.",
+          "unit": "1",
+          "symbol": "rule",
+          "symbol_latex": "\\text{rule}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_a = min(φR_c, 1.3 F_c, F_max)",
+          "latex": "F_a = \\min(\\phi R_c,\\ 1.3 F_c,\\ F_{max})"
+        }
+      ],
+      "assumptions": [
+        "The force is that of one anchor or of one anchor group, the same for all inputs."
+      ],
+      "limitations": [
+        "Shallow anchors need R_p = 1.5 in the component force first (mechanical/L-6301).",
+        "Later editions replaced this rule by an overstrength factor for anchors in concrete.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.6.1.6.1, 9.6.1.6.2",
+          "note": "Forces for anchors embedded in concrete or masonry. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6308",
+        "mechanical/L-6301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6309.yaml"
+      },
+      "name_zh": "美标混凝土锚栓地震设计力 1.3 倍规则（ASCE 7-02 9.6.1.6.2）",
+      "keywords": [
+        "ASCE 7-02",
+        "anchors in concrete seismic",
+        "1.3 times the force",
+        "anchor design force",
+        "component anchorage",
+        "ductile connected part",
+        "美标地震",
+        "混凝土锚栓设计力",
+        "锚栓超强"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6309-asce-anchor-design-force",
+      "guidance": "Use this for anchors embedded in concrete or masonry, after the force in the connected part is known.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6309-V1"
+    },
+    {
+      "id": "mechanical/L-6310",
+      "name": "Seismic force on vibration isolated equipment and its snubbers (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design force for the snubbers of equipment on vibration isolators to ASCE 7-02, doubled when the gap is above 6.35 mm, with the period of the equipment on its isolators.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component_force",
+          "description": "Seismic force of the component, with a_p for vibration isolated equipment (mechanical/L-6301).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "clearance",
+          "description": "Largest gap between the equipment frame and the restraint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "g_{s}"
+        },
+        {
+          "name": "weight",
+          "description": "Operating weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "stiffness",
+          "description": "Horizontal stiffness of all isolators together, at the centre of gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_p",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "snubber_force",
+          "description": "Design force of the restraints.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "force_factor",
+          "description": "Factor on the component force.",
+          "unit": "1",
+          "symbol": "F_s/F_p",
+          "symbol_latex": "F_{s}/F_{p}"
+        },
+        {
+          "name": "component_period",
+          "description": "Period of the equipment on its isolators.",
+          "unit": "s",
+          "symbol": "T_p",
+          "symbol_latex": "T_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_s = 2 F_p for g_s > 6.35 mm (1/4 in.), otherwise F_s = F_p",
+          "latex": "F_s = 2 F_p \\ (g_s > 6.35\\ \\text{mm}), \\quad \\text{otherwise } F_s = F_p"
+        },
+        {
+          "text": "T_p = 2π √(W_p/(K_p g))",
+          "latex": "T_p = 2\\pi \\sqrt{\\dfrac{W_p}{K_p g}}"
+        }
+      ],
+      "assumptions": [
+        "The equipment on its isolators acts as one mass on a spring."
+      ],
+      "limitations": [
+        "A bumper or snubber is needed in each horizontal direction.",
+        "The smaller force needs the gap to be specified on the construction documents.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "Table 9.6.3.2 note b, 9.6.3.3, Eq. 9.6.3.3",
+          "note": "Rule for vibration isolated components and the component period. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6301",
+        "mechanical/L-6308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6310.yaml"
+      },
+      "name_zh": "美标隔振设备限位器地震力 2Fp（ASCE 7-02 表 9.6.3.2 注 b）",
+      "keywords": [
+        "ASCE 7-02",
+        "vibration isolated equipment",
+        "seismic snubber",
+        "2 Fp",
+        "quarter inch gap",
+        "isolator restraint",
+        "component period",
+        "美标地震",
+        "隔振设备",
+        "限位器",
+        "隔振器抗震"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6310-asce-isolated-equipment",
+      "guidance": "Use this for fans, chillers and generators on spring isolators.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6310-V1"
+    },
+    {
+      "id": "mechanical/L-6311",
+      "name": "Seismic relative displacement of components (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relative displacement D_p that pipes, cladding and other components must follow between two points of one structure or of two structures under earthquake, to ASCE 7-02.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "Both points on the same structure, or on separate structures.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "same_structure",
+            "separate_structures"
+          ]
+        },
+        {
+          "name": "upper_height",
+          "description": "Height of the upper point above the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{x}"
+        },
+        {
+          "name": "lower_height",
+          "description": "Height of the lower point above the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{y}"
+        },
+        {
+          "name": "upper_deflection",
+          "description": "Design deflection at the upper point, C_d δ_e/I (mechanical/L-6109).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{x}"
+        },
+        {
+          "name": "lower_deflection",
+          "description": "Design deflection at the lower point, on the same or the other structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{y}"
+        },
+        {
+          "name": "allowable_ratio",
+          "description": "Allowable drift ratio of the structure with the upper point, from Table 9.5.2.8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_aA/h_sx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Delta_{aA}/h_{sx}"
+        },
+        {
+          "name": "allowable_ratio_b",
+          "description": "Allowable drift ratio of the other structure; same as the first when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_aB/h_sx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Delta_{aB}/h_{sx}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relative_displacement",
+          "description": "Relative displacement to design for.",
+          "unit": "mm",
+          "symbol": "D_p",
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "calculated_displacement",
+          "description": "Displacement from the deflections.",
+          "unit": "mm",
+          "symbol": "D_p0",
+          "symbol_latex": "D_{p0}"
+        },
+        {
+          "name": "upper_limit",
+          "description": "Displacement from the allowable drift.",
+          "unit": "mm",
+          "symbol": "D_p,max",
+          "symbol_latex": "D_{p,max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "same structure: D_p = δ_x − δ_y ≤ (h_x − h_y) Δ_aA/h_sx",
+          "latex": "\\text{same structure: } D_p = \\delta_x - \\delta_y \\le (h_x - h_y) \\dfrac{\\Delta_{aA}}{h_{sx}}"
+        },
+        {
+          "text": "separate structures: D_p = |δ_x| + |δ_y| ≤ h_x Δ_aA/h_sx + h_y Δ_aB/h_sx",
+          "latex": "\\text{separate structures: } D_p = |\\delta_x| + |\\delta_y| \\le h_x \\dfrac{\\Delta_{aA}}{h_{sx}} + h_y \\dfrac{\\Delta_{aB}}{h_{sx}}"
+        }
+      ],
+      "assumptions": [
+        "The deflections are those of the design earthquake, with the deflection amplification factor."
+      ],
+      "limitations": [
+        "Displacements from other loads come on top.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.6.1.4, Eq. 9.6.1.4-1 to 9.6.1.4-4",
+          "note": "Relative displacements and their upper limits. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6109",
+        "mechanical/L-6212"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6311.yaml"
+      },
+      "name_zh": "美标非结构构件地震相对位移 Dp（ASCE 7-02 9.6.1.4）",
+      "keywords": [
+        "ASCE 7-02",
+        "seismic relative displacement",
+        "Dp",
+        "differential displacement",
+        "pipe between buildings",
+        "cladding drift",
+        "anchor point displacement",
+        "美标地震",
+        "相对位移",
+        "管道锚固点位移差"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6311-asce-relative-displacement",
+      "guidance": "Use this for pipes, cladding and stairs that span between floors or between two buildings.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6311-V1"
+    },
+    {
+      "id": "mechanical/L-6313",
+      "name": "Seismic force of suspended ceilings and access floors (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic weight and horizontal design force of a suspended ceiling or a raised access floor to ASCE 7-02, per area and in total, with the area limits for ceiling bracing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component",
+          "description": "Suspended ceiling or access floor.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "suspended_ceiling",
+            "access_floor"
+          ]
+        },
+        {
+          "name": "system_weight",
+          "description": "Weight of the ceiling grid and panels, or of the floor system.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_{1}"
+        },
+        {
+          "name": "fastened_weight",
+          "description": "Light fixtures and other parts held by the ceiling, or equipment fastened to the floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such parts.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_{2}"
+        },
+        {
+          "name": "supported_weight",
+          "description": "Equipment that stands on the access floor without being fastened.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_3",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such equipment.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "g_{3}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the ceiling or floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "s_ds",
+          "description": "Design spectral acceleration at short periods, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "amplification",
+          "description": "Component amplification factor, from Table 9.6.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a_p"
+        },
+        {
+          "name": "response_factor",
+          "description": "Component response modification factor, from Table 9.6.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "component_importance",
+          "description": "Component importance factor: 1.5 for life safety, hazardous content or continued operation of essential facilities, otherwise 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Ordinary component.",
+            "unit": "1"
+          },
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height of the attachment over the roof height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z/h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Roof level, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "z/h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_force",
+          "description": "Horizontal seismic force of the whole area.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "force_per_area",
+          "description": "Horizontal seismic force per area.",
+          "unit": "kPa",
+          "symbol": "f_p",
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "component_weight",
+          "description": "Seismic weight per area.",
+          "unit": "kPa",
+          "symbol": "w_p",
+          "symbol_latex": "w_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ceiling: w_p = g_1 + g_2 ≥ 0.19 kN/m²",
+          "latex": "\\text{ceiling: } w_p = g_1 + g_2 \\ge 0.19\\ \\text{kN/m}^2"
+        },
+        {
+          "text": "access floor: w_p = g_1 + g_2 + 0.25 g_3",
+          "latex": "\\text{access floor: } w_p = g_1 + g_2 + 0.25 g_3"
+        },
+        {
+          "text": "f_p = 0.4 a_p S_DS w_p/(R_p/I_p) (1 + 2 z/h), between 0.3 and 1.6 S_DS I_p w_p",
+          "latex": "f_p = \\dfrac{0.4 a_p S_{DS} w_p}{R_p / I_p} \\left(1 + 2 \\dfrac{z}{h}\\right), \\quad 0.3 S_{DS} I_p w_p \\le f_p \\le 1.6 S_{DS} I_p w_p"
+        },
+        {
+          "text": "F_p = f_p A",
+          "latex": "F_p = f_p A"
+        }
+      ],
+      "assumptions": [
+        "The weight is spread evenly over the area."
+      ],
+      "limitations": [
+        "The construction rules for ceilings (closure angles, wires, sprinkler gaps) are not checked.",
+        "The overturning of tall equipment on pedestals needs its own check.",
+        "The minimum of 4 lb/ft² is printed as 19 N/m² in the 2002 edition; 0.19 kN/m² is the correct conversion and is used here.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.6.2.6.1, 9.6.2.6.2.2, 9.6.2.7.1, 9.6.1.3",
+          "note": "Seismic weight of ceilings and access floors and the area limits. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6313.yaml"
+      },
+      "name_zh": "美标吊顶与架空地板抗震力（ASCE 7-02 9.6.2.6、9.6.2.7）",
+      "keywords": [
+        "ASCE 7-02",
+        "suspended ceiling seismic",
+        "access floor seismic",
+        "raised floor",
+        "ceiling grid bracing",
+        "data centre floor",
+        "4 psf ceiling",
+        "美标地震",
+        "吊顶抗震",
+        "架空地板"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6313-asce-ceiling-access-floor",
+      "guidance": "Use this for the bracing of suspended ceilings and raised floors.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6313-V1"
+    },
+    {
+      "id": "mechanical/L-6402",
+      "name": "Seismic base shear of nonbuilding structures (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic base shear of tanks, vessels, stacks, towers, pipe racks and other nonbuilding structures to ASCE 7-02, with the rule for rigid structures and the higher minimum of 0.14 S_DS I.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight",
+          "description": "Operating weight with contents; snow and ice count when they are at least 25 % of it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "s_ds",
+          "description": "Design spectral acceleration at short periods, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "s_d1",
+          "description": "Design spectral acceleration at 1 s, in g (mechanical/L-6004).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "response_factor",
+          "description": "Response modification factor: the lesser of the values in Tables 9.14.5.1.1 and 9.5.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "r_source",
+          "description": "Table that gives the R value of the system.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nonbuilding_table",
+            "building_table"
+          ]
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor from Table 9.14.5.1.2: 1.0, 1.25 or 1.5 by hazard and function.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Low hazard and ordinary function.",
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "design_category",
+          "description": "Seismic design category (mechanical/L-6008).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "s_1",
+          "description": "Mapped spectral acceleration at 1 s, in g; needed for categories E and F.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Seismic base shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "response_coefficient",
+          "description": "Base shear over weight.",
+          "unit": "1",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "minimum_coefficient",
+          "description": "Lower limit of the coefficient, for structures that are not rigid.",
+          "unit": "1",
+          "symbol": "C_s,min",
+          "symbol_latex": "C_{s,min}"
+        },
+        {
+          "name": "governing_equation",
+          "description": "Governing rule: 1 = rigid structure, 2 = S_DS, 3 = S_D1/T, 4 = minimum with S_DS, 5 = minimum with S_1.",
+          "unit": "1",
+          "symbol": "eq",
+          "symbol_latex": "\\text{eq}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T < 0.06 s: V = 0.30 S_DS W I",
+          "latex": "T < 0.06\\ \\text{s: } V = 0.30 S_{DS} W I"
+        },
+        {
+          "text": "otherwise C_s = S_DS/(R/I) ≤ S_D1/(T (R/I))",
+          "latex": "C_s = \\dfrac{S_{DS}}{R / I} \\le \\dfrac{S_{D1}}{T (R / I)}"
+        },
+        {
+          "text": "R from Table 9.14.5.1.1: C_s ≥ 0.14 S_DS I; categories E, F: C_s ≥ 0.8 S_1/(R/I)",
+          "latex": "R \\text{ of Table 9.14.5.1.1: } C_s \\ge 0.14 S_{DS} I; \\quad \\text{E, F: } C_s \\ge \\dfrac{0.8 S_1}{R / I}"
+        },
+        {
+          "text": "R from Table 9.5.2.2: C_s ≥ 0.044 S_DS I; categories E, F: C_s ≥ 0.5 S_1/(R/I)",
+          "latex": "R \\text{ of Table 9.5.2.2: } C_s \\ge 0.044 S_{DS} I; \\quad \\text{E, F: } C_s \\ge \\dfrac{0.5 S_1}{R / I}"
+        },
+        {
+          "text": "V = C_s W",
+          "latex": "V = C_s W"
+        }
+      ],
+      "assumptions": [
+        "The structure stands on the ground, or carries the supported structure in one analysis."
+      ],
+      "limitations": [
+        "Tanks with liquid have an impulsive and a sloshing part (mechanical/V-6405, mechanical/T-6004).",
+        "For structures not similar to buildings the redundancy factor is 1.",
+        "Approved industry standards may ask for more.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.14.5.1, 9.14.5.2, 9.14.5.3, 9.5.5.2.1, Eq. 9.14.5.1-1, 9.14.5.1-2, 9.14.5.2",
+          "note": "Base shear, minimum values and the rule for rigid structures. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-6404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6402.yaml"
+      },
+      "name_zh": "美标非建筑结构基底剪力：设备、烟囱、管架（ASCE 7-02 9.14.5）",
+      "keywords": [
+        "ASCE 7-02",
+        "nonbuilding structure",
+        "nonbuilding seismic base shear",
+        "0.30 SDS W I",
+        "0.14 SDS I",
+        "rigid equipment foundation",
+        "stack seismic",
+        "pipe rack seismic",
+        "vessel seismic",
+        "美标地震",
+        "非建筑结构地震力",
+        "刚性设备地震力",
+        "管架地震",
+        "烟囱地震"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6402-asce-nonbuilding-base-shear",
+      "guidance": "Use this for vessels, stacks, pipe racks, towers and rigid equipment that stand on their own foundation.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6402-V1"
+    },
+    {
+      "id": "mechanical/L-6404",
+      "name": "Tank or vessel on a supporting structure: which seismic rule applies (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Decides by the 25 % weight limit of ASCE 7-02 whether a vessel, tank or silo on a structure is designed as a component or in one analysis with its support, and gives the R factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "supported_weight",
+          "description": "Operating weight of the supported nonbuilding structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "supporting_weight",
+          "description": "Weight of the supporting structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{2}"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period of the supported structure with its anchorage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_p",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "support_response_factor",
+          "description": "Response modification factor of the supporting system, from Table 9.5.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weight_ratio",
+          "description": "Share of the supported structure in the total weight.",
+          "unit": "1",
+          "symbol": "W_1/(W_1+W_2)",
+          "symbol_latex": "W_{1}/(W_{1}+W_{2})"
+        },
+        {
+          "name": "combined_analysis",
+          "description": "1 = one analysis of both structures, 0 = component force.",
+          "unit": "1",
+          "symbol": "case",
+          "symbol_latex": "\\text{case}"
+        },
+        {
+          "name": "combined_response_factor",
+          "description": "Response modification factor of the combined system.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W_1/(W_1 + W_2) < 0.25: component force F_p",
+          "latex": "\\dfrac{W_1}{W_1 + W_2} < 0.25\\text{: component force } F_p"
+        },
+        {
+          "text": "otherwise one analysis of both; T_p ≥ 0.06 s: R = min(R_s, 3), T_p < 0.06 s: R = R_s",
+          "latex": "\\text{otherwise one analysis: } R = \\min(R_s,\\ 3) \\ (T_p \\ge 0.06\\ \\text{s}), \\ R = R_s \\ (T_p < 0.06\\ \\text{s})"
+        }
+      ],
+      "assumptions": [
+        "The nonbuilding structure stands above the base on the other structure."
+      ],
+      "limitations": [
+        "The attachments are designed for the forces from the same analysis.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.14.4, 9.14.5.2",
+          "note": "Nonbuilding structures supported by other structures. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6301",
+        "mechanical/L-6402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6404.yaml"
+      },
+      "name_zh": "美标支承在结构上的设备：重量比 25% 规则（ASCE 7-02 9.14.4）",
+      "keywords": [
+        "ASCE 7-02",
+        "nonbuilding structure supported by structure",
+        "25 percent weight ratio",
+        "vessel on steel structure seismic",
+        "combined system R factor",
+        "elevated equipment",
+        "美标地震",
+        "支承在结构上的设备",
+        "重量比 25%"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6404-asce-supported-structure",
+      "guidance": "Use this first when a vessel, tank or silo sits on a steel or concrete structure.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6404-V1"
+    },
+    {
+      "id": "mechanical/L-6407",
+      "name": "Seismic loads of steel storage racks (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic base shear and overturning moment of a steel storage rack to ASCE 7-02 for its two load cases: all levels loaded to 67 % and only the top level loaded to 100 %.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "levels",
+          "description": "Storage levels.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height of the centre of mass of the load above the floor.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            },
+            {
+              "name": "rated_load",
+              "description": "Rated load capacity of the level.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "P_{i}"
+            },
+            {
+              "name": "rack_weight",
+              "description": "Weight of the rack at the level.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "g_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "g_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "response_coefficient",
+          "description": "Seismic response coefficient (mechanical/L-6402 with R = 4, or as the rack standard asks).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "depth",
+          "description": "Distance between the front and back posts, for the uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear_all",
+          "description": "Base shear with all levels at 67 %.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "moment_all",
+          "description": "Overturning moment with all levels at 67 %.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "weight_all",
+          "description": "Operating weight with all levels at 67 %.",
+          "unit": "kN",
+          "symbol": "W_a",
+          "symbol_latex": "W_a"
+        },
+        {
+          "name": "base_shear_top",
+          "description": "Base shear with only the top level loaded.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "moment_top",
+          "description": "Overturning moment with only the top level loaded.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "weight_top",
+          "description": "Operating weight with only the top level loaded.",
+          "unit": "kN",
+          "symbol": "W_b",
+          "symbol_latex": "W_b"
+        },
+        {
+          "name": "uplift_all",
+          "description": "Uplift of the post line with all levels at 67 %, full weight resisting.",
+          "unit": "kN",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "uplift_top",
+          "description": "Uplift of the post line with only the top level loaded.",
+          "unit": "kN",
+          "symbol": "U_b",
+          "symbol_latex": "U_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "case a: w_i = g_i + 0.67 P_i; case b: w_i = g_i, with P added at the top level",
+          "latex": "\\text{a: } w_i = g_i + 0.67 P_i; \\quad \\text{b: } w_i = g_i, \\ P \\text{ at the top only}"
+        },
+        {
+          "text": "V = C_s Σ w_i",
+          "latex": "V = C_s \\sum w_i"
+        },
+        {
+          "text": "F_i = V w_i h_i/Σ w_i h_i, M = Σ F_i h_i",
+          "latex": "F_i = V \\dfrac{w_i h_i}{\\sum w_i h_i}, \\quad M = \\sum F_i h_i"
+        },
+        {
+          "text": "U = M/d − Σ w_i/2 ≥ 0",
+          "latex": "U = \\dfrac{M}{d} - \\dfrac{\\sum w_i}{2} \\ge 0"
+        }
+      ],
+      "assumptions": [
+        "The exponent k of the vertical distribution is 1.0, as the standard allows.",
+        "Rack and load act at the same height in each level."
+      ],
+      "limitations": [
+        "The uplift uses the weights without load factors and without the vertical seismic effect; apply the load combinations for design.",
+        "Racks above the ground floor need at least the component force F_p.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "9.14.6.3.1 to 9.14.6.3.3, 9.5.5.4",
+          "note": "Load cases and vertical distribution for storage racks. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-6402",
+        "mechanical/L-6106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-6407.yaml"
+      },
+      "name_zh": "美标钢货架地震剪力与倾覆力矩（ASCE 7-02 9.14.6.3）",
+      "keywords": [
+        "ASCE 7-02",
+        "storage rack seismic",
+        "pallet rack earthquake",
+        "67 percent loaded",
+        "top level loaded",
+        "rack overturning",
+        "rack uplift",
+        "美标地震",
+        "货架抗震",
+        "货架倾覆"
+      ],
+      "group": "seismic-asce",
+      "slug": "l-6407-asce-storage-rack",
+      "guidance": "Use this for pallet racks: both load cases are needed, because the top-loaded case often governs the uplift.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-6407-V1"
     },
     {
       "id": "mechanical/L-7001",
@@ -253746,7 +258290,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "A_{\\mathrm{o/A}}"
+          "symbol_latex": "A_{o}/A"
         },
         {
           "name": "stiffness_ratio_above",
@@ -258651,6 +263195,688 @@
       "featured_case": "L-9201-V1"
     },
     {
+      "id": "mechanical/L-9203",
+      "name": "Flood loads on walls: still water, moving water and debris impact (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydrostatic and hydrodynamic force of a flood on a building wall to ASCE 7-02, by an equivalent surcharge depth, and the impact force of floating debris from its commentary.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flood_depth",
+          "description": "Depth from the ground, with scour, to the design flood elevation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean speed of the water; this method ends at 3.05 m/s (10 ft/s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.05,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "width",
+          "description": "Width of the wall across the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Force per metre of wall.",
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "free_water",
+          "description": "Surface exposed to free water: 0.30 m is added to the depth.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Wall in the open flood."
+          }
+        },
+        {
+          "name": "drag_coefficient",
+          "description": "Drag or shape factor, at least 1.25.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.25,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Smallest value of 5.3.3.3; long or blunt shapes need more.",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "water_weight",
+          "description": "Unit weight of water: 9.80 kN/m³ fresh, 10.05 kN/m³ salt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_w",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 13.0,
+            "unit": "kN/m^3"
+          },
+          "default": {
+            "value": 9.8,
+            "reason": "Fresh water.",
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma_{w}"
+        },
+        {
+          "name": "debris_weight",
+          "description": "Weight of the floating object; the commentary calls 4.5 kN (1000 lb) a reasonable average.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "structure_category",
+          "description": "Structure category of Table 1-1, for the impact.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "default": {
+            "value": "II",
+            "reason": "Ordinary structure."
+          }
+        },
+        {
+          "name": "depth_coefficient",
+          "description": "Depth coefficient of the commentary: 1.0 in a floodway, V zone or more than 1.5 m of water, less in shallow water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Deep water or floodway.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "blockage_coefficient",
+          "description": "Blockage coefficient of the commentary: 1.0 without upstream screening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No screening.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{B}"
+        },
+        {
+          "name": "response_ratio",
+          "description": "Response ratio for a half-sine impulse, from the ratio of impact duration to natural period (Table C5-6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.8,
+            "reason": "Largest value of the table.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "impact_duration",
+          "description": "Time from first contact to the largest force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.03,
+            "reason": "Recommended in the commentary.",
+            "unit": "s"
+          },
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_force",
+          "description": "Horizontal force of still and moving water.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "hydrostatic_force",
+          "description": "Hydrostatic part.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "hydrodynamic_force",
+          "description": "Part from the speed of the water.",
+          "unit": "kN",
+          "symbol": "F_h",
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "surcharge_depth",
+          "description": "Equivalent surcharge depth.",
+          "unit": "m",
+          "symbol": "d_h",
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "design_depth",
+          "description": "Design depth.",
+          "unit": "m",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "base_pressure",
+          "description": "Pressure at the ground.",
+          "unit": "kPa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "base_moment",
+          "description": "Moment of the water forces about the ground.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "impact_force",
+          "description": "Impact force of the debris.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d = d_f + 0.30 m for surfaces exposed to free water",
+          "latex": "d = d_f + 0.30\\ \\text{m}"
+        },
+        {
+          "text": "d_h = a V²/(2 g)",
+          "latex": "d_h = \\dfrac{a V^2}{2 g}"
+        },
+        {
+          "text": "F_s = ½ γ_w d² b, F_h = γ_w d_h d b, F = F_s + F_h",
+          "latex": "F_s = \\dfrac{1}{2} \\gamma_w d^2 b, \\quad F_h = \\gamma_w d_h d b, \\quad F = F_s + F_h"
+        },
+        {
+          "text": "p_b = γ_w (d + d_h), M_b = F_s d/3 + F_h d/2",
+          "latex": "p_b = \\gamma_w (d + d_h), \\quad M_b = F_s \\dfrac{d}{3} + F_h \\dfrac{d}{2}"
+        },
+        {
+          "text": "F_i = π W_d V C_I C_O C_D C_B R_max/(2 g Δt), C_O = 0.8, C_I = 0.6, 1.0, 1.2, 1.3 for categories I to IV",
+          "latex": "F_i = \\dfrac{\\pi W_d V C_I C_O C_D C_B R_{max}}{2 g \\Delta t}"
+        }
+      ],
+      "assumptions": [
+        "The space behind the wall is dry. The pressure of the surcharge depth is the same over the whole depth.",
+        "The debris moves at the speed of the water."
+      ],
+      "limitations": [
+        "The debris equation is commentary, not a requirement; its coefficients are called interim there.",
+        "Waves (mechanical/L-9204), scour, uplift and saturated soil are not included.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "5.3.3.2, 5.3.3.3, C5.3.3.5, Eq. 5-1 and C5-3, Tables C5-3 to C5-6",
+          "note": "Hydrostatic and hydrodynamic loads and the debris impact of the commentary. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-9204",
+        "mechanical/L-9205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-9203.yaml"
+      },
+      "name_zh": "美标洪水荷载：静水、动水与漂浮物撞击（ASCE 7-02 5.3.3）",
+      "keywords": [
+        "ASCE 7-02",
+        "flood load",
+        "hydrostatic flood pressure",
+        "hydrodynamic load",
+        "surcharge depth",
+        "debris impact",
+        "floating log impact",
+        "flood wall force",
+        "洪水荷载",
+        "洪水静水压力",
+        "动水压力",
+        "漂浮物撞击"
+      ],
+      "group": "load-accidental",
+      "slug": "l-9203-asce-flood-loads",
+      "guidance": "Use this for walls and foundations in a river flood zone with water speeds up to 3 m/s.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-9203-V1"
+    },
+    {
+      "id": "mechanical/L-9204",
+      "name": "Breaking wave force on piles and walls (ASCE 7-02)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Breaking wave height and force on a vertical pile or a wall in a flood to ASCE 7-02, with the peak shock pressure and the reductions for sloped walls and oblique waves.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Round pile, square pile or wall.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round_pile",
+            "square_pile",
+            "wall"
+          ]
+        },
+        {
+          "name": "flood_height",
+          "description": "Base flood elevation, with waves, above the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "BFE-G",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "BFE - G"
+        },
+        {
+          "name": "stillwater_depth",
+          "description": "Local stillwater depth from a closer study, instead of 0.65 times the flood height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{s0}"
+        },
+        {
+          "name": "width",
+          "description": "Diameter of a round pile, side of a square pile, or length of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Force per metre of wall.",
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "water_weight",
+          "description": "Unit weight of water: 9.80 kN/m³ fresh, 10.05 kN/m³ salt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_w",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 13.0,
+            "unit": "kN/m^3"
+          },
+          "default": {
+            "value": 10.05,
+            "reason": "Salt water.",
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma_{w}"
+        },
+        {
+          "name": "structure_category",
+          "description": "Structure category of Table 1-1, for walls.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "default": {
+            "value": "II",
+            "reason": "Ordinary structure."
+          }
+        },
+        {
+          "name": "water_behind",
+          "description": "Free water behind the wall at the stillwater level.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Dry behind the wall."
+          }
+        },
+        {
+          "name": "wall_slope",
+          "description": "Angle between the wall and the horizontal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_v",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Vertical wall.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_v"
+        },
+        {
+          "name": "approach_angle",
+          "description": "Horizontal angle between the direction of the waves and the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_h",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Waves square to the wall.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wave_force",
+          "description": "Horizontal force of the breaking wave, at the stillwater level.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "force_per_length",
+          "description": "Force per metre of wall.",
+          "unit": "kN/m",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "wave_height",
+          "description": "Breaking wave height.",
+          "unit": "m",
+          "symbol": "H_b",
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "stillwater_design_depth",
+          "description": "Local stillwater depth.",
+          "unit": "m",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Largest combined wave pressure on a vertical wall.",
+          "unit": "kPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_coefficient",
+          "description": "Dynamic pressure coefficient.",
+          "unit": "1",
+          "symbol": "C_p",
+          "symbol_latex": "C_p"
+        },
+        {
+          "name": "reflected_crest",
+          "description": "Crest of the reflected wave above the stillwater level.",
+          "unit": "m",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "force_moment",
+          "description": "Moment of the pile force about the ground.",
+          "unit": "kN*m",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_s = 0.65 (BFE − G), H_b = 0.78 d_s",
+          "latex": "d_s = 0.65 (BFE - G), \\quad H_b = 0.78 d_s"
+        },
+        {
+          "text": "pile: F_w = 0.5 γ_w C_D D H_b², C_D = 1.75 round, 2.25 square with D = 1.4 b",
+          "latex": "F_w = 0.5 \\gamma_w C_D D H_b^2"
+        },
+        {
+          "text": "wall: P_max = (C_p + 1.2) γ_w d_s",
+          "latex": "P_{max} = (C_p + 1.2)\\, \\gamma_w d_s"
+        },
+        {
+          "text": "wall: F_t = (1.1 C_p + 2.4) γ_w d_s², with 1.9 instead of 2.4 for water behind the wall",
+          "latex": "F_t = (1.1 C_p + 2.4)\\, \\gamma_w d_s^2 \\quad (1.9 \\text{ with water behind the wall})"
+        },
+        {
+          "text": "F_t sin² α_v sin² α_h, C_p = 1.6, 2.8, 3.2, 3.5 for categories I to IV",
+          "latex": "F_t \\sin^2 \\alpha_v \\sin^2 \\alpha_h"
+        }
+      ],
+      "assumptions": [
+        "The wave is as high as the depth allows and breaks on the member.",
+        "The force acts near the stillwater level."
+      ],
+      "limitations": [
+        "When both angles are below 90° the two reductions are multiplied, which the standard does not say; set one of them to 90° to be on the safe side.",
+        "Broken and nonbreaking waves, uplift, run-up and scour are not included.",
+        "This follows the 2002 edition; compare the rules of the edition your building code adopts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SEI/ASCE 7-02, Minimum Design Loads for Buildings and Other Structures (2002 edition)",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "5.3.3.4.1 to 5.3.3.4.4, Table 5-2, Eq. 5-2 to 5-9",
+          "note": "Breaking wave height and forces on piles and walls. Read from a copy of the 2002 edition; later editions were not read."
+        }
+      ],
+      "related": [
+        "mechanical/L-9203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-9204.yaml"
+      },
+      "name_zh": "美标破碎波对桩柱与墙的波浪力（ASCE 7-02 5.3.3.4）",
+      "keywords": [
+        "ASCE 7-02",
+        "breaking wave load",
+        "wave force on pile",
+        "wave force on wall",
+        "coastal flood",
+        "stillwater depth",
+        "V zone",
+        "shock pressure",
+        "波浪力",
+        "破碎波",
+        "波浪荷载",
+        "海岸洪水"
+      ],
+      "group": "load-accidental",
+      "slug": "l-9204-asce-breaking-wave",
+      "guidance": "Use this for piles, columns and walls in coastal flood zones.",
+      "updated": "2026-12-22T18:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 501,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/501"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-9204-V1"
+    },
+    {
       "id": "mechanical/L-9205",
       "name": "Force of flowing water on a pier or cofferdam (EN 1991-1-6)",
       "version": "1.0.0",
@@ -259205,7 +264431,7 @@
               "required": true,
               "symbol": "x_i",
               "unit": "mm",
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "upper_deviation",
@@ -259431,7 +264657,7 @@
               "required": true,
               "symbol": "x_i",
               "unit": "mm",
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "upper_deviation",
@@ -268546,7 +273772,7 @@
               "required": true,
               "symbol": "x_i",
               "unit": "mm",
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "force_y",
@@ -270338,7 +275564,7 @@
                 "hard_min_exclusive": false,
                 "unit": "mm"
               },
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "force",
@@ -282112,7 +287338,7 @@
                 "reason": "zero",
                 "unit": "mm"
               },
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "cross_position",
@@ -282126,7 +287352,7 @@
                 "reason": "zero",
                 "unit": "mm"
               },
-              "symbol_latex": "y_i"
+              "symbol_latex": "y_{i}"
             }
           ],
           "min_rows": 1,
@@ -288185,7 +293411,7 @@
           "description": "Mesh frequency.",
           "unit": "Hz",
           "symbol": "f_z",
-          "symbol_latex": "f_z"
+          "symbol_latex": "f_{z}"
         },
         {
           "name": "shaft_frequency_1",
@@ -290741,7 +295967,7 @@
           "description": "Mesh frequency; with stepped planets that of the sun mesh.",
           "unit": "Hz",
           "symbol": "f_z",
-          "symbol_latex": "f_z"
+          "symbol_latex": "f_{z}"
         },
         {
           "name": "mesh_frequency_ring",
@@ -299242,7 +304468,7 @@
               "required": true,
               "symbol": "x_i",
               "unit": "mm",
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "y",
@@ -299251,7 +304477,7 @@
               "required": true,
               "symbol": "y_i",
               "unit": "mm",
-              "symbol_latex": "y_i"
+              "symbol_latex": "y_{i}"
             },
             {
               "name": "stiffness",
@@ -300155,7 +305381,7 @@
               "required": true,
               "symbol": "x_i",
               "unit": "mm",
-              "symbol_latex": "x_i"
+              "symbol_latex": "x_{i}"
             },
             {
               "name": "y",
@@ -300164,7 +305390,7 @@
               "required": true,
               "symbol": "y_i",
               "unit": "mm",
-              "symbol_latex": "y_i"
+              "symbol_latex": "y_{i}"
             },
             {
               "name": "diameter",
@@ -302850,7 +308076,7 @@
           "description": "Frequency at which teeth come into mesh.",
           "unit": "Hz",
           "symbol": "f_z",
-          "symbol_latex": "f_z"
+          "symbol_latex": "f_{z}"
         },
         {
           "name": "inertia_force",
@@ -362837,7 +368063,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\mathrm{z/h}"
+          "symbol_latex": "z/h"
         },
         {
           "name": "weight",

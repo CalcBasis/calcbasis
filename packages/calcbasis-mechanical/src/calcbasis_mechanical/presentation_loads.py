@@ -26,9 +26,9 @@ LOAD_GROUPS = {
         "galloping, divergence and acceleration, with the recommended values of the code as defaults.",
     },
     "snow-asce": {
-        "name": "Snow loads to ASCE 7-02",
-        "name_zh": "雪荷载（美标 ASCE 7-02）",
-        "description": "Flat and sloped roof snow, partial and unbalanced loads, drifts and sliding snow of the "
+        "name": "Snow and ice loads to ASCE 7-02",
+        "name_zh": "雪荷载与覆冰（美标 ASCE 7-02）",
+        "description": "Flat and sloped roof snow, partial and unbalanced loads, drifts, sliding snow and ice of the "
         "2002 edition of ASCE 7. Check the edition that your building code adopts.",
     },
     "snow-eurocode": {
@@ -40,7 +40,8 @@ LOAD_GROUPS = {
     "seismic-asce": {
         "name": "Earthquake loads to ASCE 7-02",
         "name_zh": "地震作用（美标 ASCE 7-02）",
-        "description": "Site class, design spectrum, design category, base shear, vertical distribution, torsion, drift and "
+        "description": "Site class, design spectrum, design category, base shear, vertical distribution, "
+        "irregularities, drift, anchorage and "
         "component forces of the 2002 edition of ASCE 7. Check the edition that your building code adopts.",
     },
     "seismic-eurocode": {
@@ -59,7 +60,7 @@ LOAD_GROUPS = {
         "name": "Accidental actions and construction loads",
         "name_zh": "偶然作用与施工荷载",
         "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against "
-        "progressive collapse, loads while concrete is cast, and flowing water.",
+        "progressive collapse, loads while concrete is cast, flowing water, floods and waves.",
     },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
@@ -82,6 +83,129 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "1.3 F_c": r"1.3 F_{c}",
+    "A_o/A": r"A_{o}/A",
+    "A_p": r"A_{p}",
+    "A_s": r"A_{s}",
+    "BFE-G": r"BFE - G",
+    "C_B": r"C_{B}",
+    "C_D": r"C_{D}",
+    "C_da": r"C_{da}",
+    "C_db": r"C_{db}",
+    "D_c": r"D_{c}",
+    "D_p": r"D_{p}",
+    "D_p,max": r"D_{p,max}",
+    "D_p0": r"D_{p0}",
+    "ELF": r"\text{ELF}",
+    "E_1": r"E_{1}",
+    "E_100/30": r"E_{100/30}",
+    "E_2": r"E_{2}",
+    "E_x": r"E_{x}",
+    "E_y": r"E_{y}",
+    "F_c": r"F_{c}",
+    "F_h": r"F_{h}",
+    "F_max": r"F_{max}",
+    "F_s": r"F_{s}",
+    "F_s/F_p": r"F_{s}/F_{p}",
+    "F_st": r"F_{st}",
+    "F_t": r"F_{t}",
+    "F_t/w_p": r"F_{t}/w_{p}",
+    "F_w": r"F_{w}",
+    "H_b": r"H_{b}",
+    "IF": r"\text{IF}",
+    "I_a": r"I_{a}",
+    "I_b": r"I_{b}",
+    "I_i": r"I_{i}",
+    "K_p": r"K_{p}",
+    "K_zt^0.35": r"K_{zt}^{0.35}",
+    "L_s": r"L_{s}",
+    "M_a": r"M_{a}",
+    "M_b": r"M_{b}",
+    "M_o": r"M_{o}",
+    "M_w": r"M_{w}",
+    "N_c": r"N_{c}",
+    "N_t": r"N_{t}",
+    "P_i": r"P_{i}",
+    "P_max": r"P_{max}",
+    "Q_c": r"Q_{c}",
+    "Q_c/Q_E": r"Q_{c}/Q_{E}",
+    "Q_m": r"Q_{m}",
+    "Q_px": r"Q_{px}",
+    "R_DL": r"R_{DL}",
+    "SA": r"\text{SA}",
+    "T_p": r"T_{p}",
+    "U_a": r"U_{a}",
+    "U_b": r"U_{b}",
+    "V/W": r"V/W",
+    "V_a": r"V_{a}",
+    "V_b": r"V_{b}",
+    "V_i/V_i+1": r"V_{i}/V_{i+1}",
+    "W_1": r"W_{1}",
+    "W_1/(W_1+W_2)": r"W_{1}/(W_{1}+W_{2})",
+    "W_2": r"W_{2}",
+    "W_a": r"W_{a}",
+    "W_b": r"W_{b}",
+    "W_d": r"W_{d}",
+    "W_e": r"W_{e}",
+    "W_i": r"W_{i}",
+    "W_s": r"W_{s}",
+    "W_sn": r"W_{sn}",
+    "b_i": r"b_{i}",
+    "b_i/b_j": r"b_{i}/b_{j}",
+    "c_x": r"c_{x}",
+    "c_y": r"c_{y}",
+    "d_f": r"d_{f}",
+    "d_s0": r"d_{s0}",
+    "f_a": r"f_{a}",
+    "f_p": r"f_{p}",
+    "f_z": r"f_{z}",
+    "g_1": r"g_{1}",
+    "g_2": r"g_{2}",
+    "g_3": r"g_{3}",
+    "g_i": r"g_{i}",
+    "g_p": r"g_{p}",
+    "g_s": r"g_{s}",
+    "g_w": r"g_{w}",
+    "h_g": r"h_{g}",
+    "h_r": r"h_{r}",
+    "h_t": r"h_{t}",
+    "h_x": r"h_{x}",
+    "h_y": r"h_{y}",
+    "k_i": r"k_{i}",
+    "k_i/k_avg": r"k_{i}/k_{avg}",
+    "k_i/k_i+1": r"k_{i}/k_{i+1}",
+    "q_w": r"q_{w}",
+    "rule": r"\text{rule}",
+    "s_min": r"s_{min}",
+    "s_min/s": r"s_{min}/s",
+    "t_d": r"t_{d}",
+    "w_i/w_j": r"w_{i}/w_{j}",
+    "w_p": r"w_{p}",
+    "w_w": r"w_{w}",
+    "w_x": r"w_{x}",
+    "x_g": r"x_{g}",
+    "x_i": r"x_{i}",
+    "y_g": r"y_{g}",
+    "y_i": r"y_{i}",
+    "z/h": r"z/h",
+    "Δ_1": r"\Delta_{1}",
+    "Δ_aA/h_sx": r"\Delta_{aA}/h_{sx}",
+    "Δ_aB/h_sx": r"\Delta_{aB}/h_{sx}",
+    "Δ_max/Δ_avg": r"\Delta_{max}/\Delta_{avg}",
+    "Δk/k": r"\Delta k/k",
+    "α_h": r"\alpha_{h}",
+    "α_v": r"\alpha_{v}",
+    "γ_max": r"\gamma_{max}",
+    "γ_min": r"\gamma_{min}",
+    "γ_w": r"\gamma_{w}",
+    "δ_a": r"\delta_{a}",
+    "δ_b": r"\delta_{b}",
+    "δ_ea": r"\delta_{ea}",
+    "δ_eb": r"\delta_{eb}",
+    "δ_y": r"\delta_{y}",
+    "ρ_i": r"\rho_{i}",
+    "φP_n": r"\phi P_{n}",
+    "φR_c": r"\phi R_{c}",
     "A_B": r"A_{B}",
     "A_i": r"A_{i}",
     "A_x": r"A_{x}",
@@ -2236,6 +2360,31 @@ LOADS = {
             r"s_k = \mu_r s",
         ],
     },
+    "mechanical/L-5301": {
+        "group": "snow-asce",
+        "slug": "l-5301-asce-ice-thickness",
+        "featured_case": "L-5301-V1",
+        "guidance": (
+            "Use this for lattice towers, guyed masts, cables, pipe bridges, signs and open platforms in freezing rain areas."
+        ),
+        "formulas_latex": [
+            r"f_z = \left(\dfrac{z}{10}\right)^{0.10} \ (z \le 275\ \text{m}), \quad 1.4 \text{ above}",
+            r"t_d = 2.0\, t\, I_i f_z K_{zt}^{0.35}",
+        ],
+    },
+    "mechanical/L-5302": {
+        "group": "snow-asce",
+        "slug": "l-5302-asce-ice-weight",
+        "featured_case": "L-5302-V1",
+        "guidance": ("Use this after the design ice thickness, for each member, pipe, cable or plate."),
+        "formulas_latex": [
+            r"A_i = \pi t_d (D_c + t_d), \quad w_i = \rho_i g A_i",
+            r"\text{plate: } V_i = \pi t_d A_s \times 0.8 \text{ (vertical) or } 0.6 \text{ (horizontal)}",
+            r"\text{sphere, dome: } V_i = \pi t_d A_s, \ A_s = \pi r^2",
+            r"W_i = \rho_i g V_i",
+            r"b_i = b + 2 t_d",
+        ],
+    },
     "mechanical/L-5402": {
         "group": "load-basis",
         "slug": "l-5402-gb-uniform-temperature",
@@ -2347,6 +2496,29 @@ LOADS = {
             r"I = 1.0,\ 1.25,\ 1.5\ \text{(groups I, II, III)}",
         ],
     },
+    "mechanical/L-6012": {
+        "group": "seismic-asce",
+        "slug": "l-6012-asce-index-force",
+        "featured_case": "L-6012-V1",
+        "guidance": (
+            "Use this for buildings in design category A, and for the minimum tie force between parts of any structure."
+        ),
+        "formulas_latex": [
+            r"F_x = 0.01\, w_x, \quad V = 0.01\, W",
+            r"F_t = \max(0.133 S_{DS},\ 0.05)\, w_p",
+            r"F_c = 0.05 R_{DL}",
+        ],
+    },
+    "mechanical/L-6102": {
+        "group": "seismic-asce",
+        "slug": "l-6102-asce-effective-seismic-weight",
+        "featured_case": "L-6102-V1",
+        "guidance": ("Use this before the base shear, once for the building or once per level."),
+        "formulas_latex": [
+            r"W = D + 0.25 L_s + \max(g_p,\ 0.48)\, A_p + W_e + W_{sn}",
+            r"W_{sn} = 0.2 p_f A_r \ (p_f > 1.44\ \text{kN/m}^2), \ \text{otherwise } 0",
+        ],
+    },
     "mechanical/L-6103": {
         "group": "seismic-asce",
         "slug": "l-6103-asce-approximate-period",
@@ -2421,6 +2593,17 @@ LOADS = {
             r"0.10 < \theta \le \theta_{max}\text{: } \Delta_2 = \dfrac{\Delta}{1 - \theta}",
         ],
     },
+    "mechanical/L-6111": {
+        "group": "seismic-asce",
+        "slug": "l-6111-asce-simplified-analysis",
+        "featured_case": "L-6111-V1",
+        "guidance": ("Use this for ordinary buildings of up to two storeys, or three when light-framed."),
+        "formulas_latex": [
+            r"V = \dfrac{1.2 S_{DS}}{R} W",
+            r"F_x = \dfrac{1.2 S_{DS}}{R} w_x",
+            r"\Delta = 0.01 h_{sx}",
+        ],
+    },
     "mechanical/L-6201": {
         "group": "seismic-asce",
         "slug": "l-6201-asce-seismic-load-effect",
@@ -2446,6 +2629,57 @@ LOADS = {
             r"1.0 \le \rho \le 1.5; \quad \text{categories A, B, C: } \rho = 1.0",
         ],
     },
+    "mechanical/L-6204": {
+        "group": "seismic-asce",
+        "slug": "l-6204-asce-plan-irregularity",
+        "featured_case": "L-6204-V1",
+        "guidance": (
+            "Use this early in design: irregular plans change the permitted analysis and raise some design forces."
+        ),
+        "formulas_latex": [
+            r"\text{1a: } \dfrac{\Delta_{max}}{\Delta_{avg}} > 1.2, \quad \text{1b: } > 1.4",
+            r"\text{2: both projections} > 15\,\%",
+            r"\text{3: openings or stiffness change} > 50\,\%",
+            r"\text{4: out-of-plane offset; 5: nonparallel system}",
+        ],
+    },
+    "mechanical/L-6205": {
+        "group": "seismic-asce",
+        "slug": "l-6205-asce-vertical-irregularity",
+        "featured_case": "L-6205-V1",
+        "guidance": (
+            "Use this with the stiffness, weight, width and strength of each storey, from the bottom to the top."
+        ),
+        "formulas_latex": [
+            r"\text{1a: } k_i < 0.7 k_{i+1} \text{ or } 0.8 k_{avg}; \quad \text{1b: } k_i < 0.6 k_{i+1} \text{ or } 0.7 k_{avg}",
+            r"\text{2: } w_i > 1.5 w_j",
+            r"\text{3: } b_i > 1.3 b_j",
+            r"\text{5: } V_i < 0.8 V_{i+1}",
+        ],
+    },
+    "mechanical/L-6206": {
+        "group": "seismic-asce",
+        "slug": "l-6206-asce-analysis-procedure",
+        "featured_case": "L-6206-V1",
+        "guidance": (
+            "Use this after the irregularity checks to see if the equivalent lateral force procedure is enough."
+        ),
+        "formulas_latex": [
+            r"\text{A: all procedures}",
+            r"\text{B, C: all but the index force; simplified for low buildings of group I}",
+            r"\text{D, E, F: equivalent lateral force for } T < 3.5 T_S \text{, light frames and low buildings}",
+        ],
+    },
+    "mechanical/L-6207": {
+        "group": "seismic-asce",
+        "slug": "l-6207-asce-orthogonal-combination",
+        "featured_case": "L-6207-V1",
+        "guidance": ("Use this for corner columns and other members that take earthquake forces from both directions."),
+        "formulas_latex": [
+            r"E_1 = E_x + 0.3 E_y, \quad E_2 = 0.3 E_x + E_y",
+            r"\text{needed for nonparallel systems (C to F) and shared members with } E \ge 0.2 \phi P_n \text{ (D to F)}",
+        ],
+    },
     "mechanical/L-6208": {
         "group": "seismic-asce",
         "slug": "l-6208-asce-diaphragm-force",
@@ -2459,6 +2693,42 @@ LOADS = {
             r"\text{plus the transfer force } F_{tr}",
         ],
     },
+    "mechanical/L-6210": {
+        "group": "seismic-asce",
+        "slug": "l-6210-asce-collector-force",
+        "featured_case": "L-6210-V1",
+        "guidance": ("Use this for the beams that drag diaphragm shear into braced frames or shear walls."),
+        "formulas_latex": [
+            r"Q_m = \Omega_0 Q_E \le Q_{cap}",
+            r"\text{A, B: } Q_c = Q_E; \quad \text{C: } Q_c = Q_m; \quad \text{D, E, F: } Q_c = \max(Q_m,\ Q_{px})",
+            r"\text{light-frame walls: } Q_c = \max(Q_E,\ Q_{px}), \ 1.25 Q_E \text{ when irregular}",
+        ],
+    },
+    "mechanical/L-6211": {
+        "group": "seismic-asce",
+        "slug": "l-6211-asce-wall-anchorage",
+        "featured_case": "L-6211-V1",
+        "guidance": ("Use this for the ties between heavy walls and the floors or roof that hold them."),
+        "formulas_latex": [
+            r"w_w = g_w h_t",
+            r"f_a \ge \max(0.133 S_{DS},\ 0.05)\, w_w, \quad f_a \ge 4.09\ \text{kN/m}",
+            r"\text{B up: } f_a \ge \max(0.4 S_{DS} I w_w,\ 0.1 w_w,\ 5.84 S_{DS} I)",
+            r"\text{C up: } f_a \ge 0.8 S_{DS} I w_w \text{ (flexible)}, \ f_a \ge F_p \text{ with } a_p = 1,\ R_p = 2.5 \text{ (rigid)}",
+            r"F_a = f_a s, \quad F_{st} = 1.4 F_a",
+        ],
+    },
+    "mechanical/L-6212": {
+        "group": "seismic-asce",
+        "slug": "l-6212-asce-building-separation",
+        "featured_case": "L-6212-V1",
+        "guidance": (
+            "Use this for seismic joints, with the elastic deflections of both structures at the same height."
+        ),
+        "formulas_latex": [
+            r"\delta_a = \dfrac{C_{da} \delta_{ea}}{I_a}, \quad \delta_b = \dfrac{C_{db} \delta_{eb}}{I_b}",
+            r"s_{min} = \delta_a + \delta_b",
+        ],
+    },
     "mechanical/L-6301": {
         "group": "seismic-asce",
         "slug": "l-6301-asce-component-force",
@@ -2468,6 +2738,102 @@ LOADS = {
             r"F_p = \dfrac{0.4 a_p S_{DS} W_p}{R_p / I_p} \left(1 + 2 \dfrac{z}{h}\right)",
             r"0.3 S_{DS} I_p W_p \le F_p \le 1.6 S_{DS} I_p W_p",
             r"F_{pv} = \pm 0.2 S_{DS} W_p",
+        ],
+    },
+    "mechanical/L-6308": {
+        "group": "seismic-asce",
+        "slug": "l-6308-seismic-anchor-reactions",
+        "featured_case": "L-6308-V1",
+        "guidance": (
+            "Use this after the component force to size the anchor bolts of pumps, cabinets, tanks and skids."
+        ),
+        "formulas_latex": [
+            r"M_o = F_p h_g",
+            r"N_t = M_o \left| S^{-1} r_i \right| - (\gamma_{min} W_p - F_{pv}) \left(\dfrac{1}{n} + r_i^T S^{-1} e\right), \quad S = \sum r_i r_i^T",
+            r"N_c = M_o \left| S^{-1} r_i \right| + (\gamma_{max} W_p + F_{pv}) \left(\dfrac{1}{n} + r_i^T S^{-1} e\right)",
+            r"V_a = \max_u \left| \dfrac{F_p u}{n} + \dfrac{F_p (e \times u)\, k \times r_i}{\sum r^2} \right|",
+        ],
+    },
+    "mechanical/L-6309": {
+        "group": "seismic-asce",
+        "slug": "l-6309-asce-anchor-design-force",
+        "featured_case": "L-6309-V1",
+        "guidance": (
+            "Use this for anchors embedded in concrete or masonry, after the force in the connected part is known."
+        ),
+        "formulas_latex": [
+            r"F_a = \min(\phi R_c,\ 1.3 F_c,\ F_{max})",
+        ],
+    },
+    "mechanical/L-6310": {
+        "group": "seismic-asce",
+        "slug": "l-6310-asce-isolated-equipment",
+        "featured_case": "L-6310-V1",
+        "guidance": ("Use this for fans, chillers and generators on spring isolators."),
+        "formulas_latex": [
+            r"F_s = 2 F_p \ (g_s > 6.35\ \text{mm}), \quad \text{otherwise } F_s = F_p",
+            r"T_p = 2\pi \sqrt{\dfrac{W_p}{K_p g}}",
+        ],
+    },
+    "mechanical/L-6311": {
+        "group": "seismic-asce",
+        "slug": "l-6311-asce-relative-displacement",
+        "featured_case": "L-6311-V1",
+        "guidance": ("Use this for pipes, cladding and stairs that span between floors or between two buildings."),
+        "formulas_latex": [
+            r"\text{same structure: } D_p = \delta_x - \delta_y \le (h_x - h_y) \dfrac{\Delta_{aA}}{h_{sx}}",
+            r"\text{separate structures: } D_p = |\delta_x| + |\delta_y| \le h_x \dfrac{\Delta_{aA}}{h_{sx}} + h_y \dfrac{\Delta_{aB}}{h_{sx}}",
+        ],
+    },
+    "mechanical/L-6313": {
+        "group": "seismic-asce",
+        "slug": "l-6313-asce-ceiling-access-floor",
+        "featured_case": "L-6313-V1",
+        "guidance": ("Use this for the bracing of suspended ceilings and raised floors."),
+        "formulas_latex": [
+            r"\text{ceiling: } w_p = g_1 + g_2 \ge 0.19\ \text{kN/m}^2",
+            r"\text{access floor: } w_p = g_1 + g_2 + 0.25 g_3",
+            r"f_p = \dfrac{0.4 a_p S_{DS} w_p}{R_p / I_p} \left(1 + 2 \dfrac{z}{h}\right), \quad 0.3 S_{DS} I_p w_p \le f_p \le 1.6 S_{DS} I_p w_p",
+            r"F_p = f_p A",
+        ],
+    },
+    "mechanical/L-6402": {
+        "group": "seismic-asce",
+        "slug": "l-6402-asce-nonbuilding-base-shear",
+        "featured_case": "L-6402-V1",
+        "guidance": (
+            "Use this for vessels, stacks, pipe racks, towers and rigid equipment that stand on their own foundation."
+        ),
+        "formulas_latex": [
+            r"T < 0.06\ \text{s: } V = 0.30 S_{DS} W I",
+            r"C_s = \dfrac{S_{DS}}{R / I} \le \dfrac{S_{D1}}{T (R / I)}",
+            r"R \text{ of Table 9.14.5.1.1: } C_s \ge 0.14 S_{DS} I; \quad \text{E, F: } C_s \ge \dfrac{0.8 S_1}{R / I}",
+            r"R \text{ of Table 9.5.2.2: } C_s \ge 0.044 S_{DS} I; \quad \text{E, F: } C_s \ge \dfrac{0.5 S_1}{R / I}",
+            r"V = C_s W",
+        ],
+    },
+    "mechanical/L-6404": {
+        "group": "seismic-asce",
+        "slug": "l-6404-asce-supported-structure",
+        "featured_case": "L-6404-V1",
+        "guidance": ("Use this first when a vessel, tank or silo sits on a steel or concrete structure."),
+        "formulas_latex": [
+            r"\dfrac{W_1}{W_1 + W_2} < 0.25\text{: component force } F_p",
+            r"\text{otherwise one analysis: } R = \min(R_s,\ 3) \ (T_p \ge 0.06\ \text{s}), \ R = R_s \ (T_p < 0.06\ \text{s})",
+        ],
+    },
+    "mechanical/L-6407": {
+        "group": "seismic-asce",
+        "slug": "l-6407-asce-storage-rack",
+        "featured_case": "L-6407-V1",
+        "guidance": (
+            "Use this for pallet racks: both load cases are needed, because the top-loaded case often governs the uplift."
+        ),
+        "formulas_latex": [
+            r"\text{a: } w_i = g_i + 0.67 P_i; \quad \text{b: } w_i = g_i, \ P \text{ at the top only}",
+            r"V = C_s \sum w_i",
+            r"F_i = V \dfrac{w_i h_i}{\sum w_i h_i}, \quad M = \sum F_i h_i",
+            r"U = \dfrac{M}{d} - \dfrac{\sum w_i}{2} \ge 0",
         ],
     },
     "mechanical/L-7001": {
@@ -3092,6 +3458,32 @@ LOADS = {
             r"q_{in} = q_{cf} + q_{cc} + q_{ca,in}",
             r"q_{out} = q_{cf} + q_{cc} + q_{ca}",
             r"L_w = \min(3\ \text{m},\ L)",
+        ],
+    },
+    "mechanical/L-9203": {
+        "group": "load-accidental",
+        "slug": "l-9203-asce-flood-loads",
+        "featured_case": "L-9203-V1",
+        "guidance": ("Use this for walls and foundations in a river flood zone with water speeds up to 3 m/s."),
+        "formulas_latex": [
+            r"d = d_f + 0.30\ \text{m}",
+            r"d_h = \dfrac{a V^2}{2 g}",
+            r"F_s = \dfrac{1}{2} \gamma_w d^2 b, \quad F_h = \gamma_w d_h d b, \quad F = F_s + F_h",
+            r"p_b = \gamma_w (d + d_h), \quad M_b = F_s \dfrac{d}{3} + F_h \dfrac{d}{2}",
+            r"F_i = \dfrac{\pi W_d V C_I C_O C_D C_B R_{max}}{2 g \Delta t}",
+        ],
+    },
+    "mechanical/L-9204": {
+        "group": "load-accidental",
+        "slug": "l-9204-asce-breaking-wave",
+        "featured_case": "L-9204-V1",
+        "guidance": ("Use this for piles, columns and walls in coastal flood zones."),
+        "formulas_latex": [
+            r"d_s = 0.65 (BFE - G), \quad H_b = 0.78 d_s",
+            r"F_w = 0.5 \gamma_w C_D D H_b^2",
+            r"P_{max} = (C_p + 1.2)\, \gamma_w d_s",
+            r"F_t = (1.1 C_p + 2.4)\, \gamma_w d_s^2 \quad (1.9 \text{ with water behind the wall})",
+            r"F_t \sin^2 \alpha_v \sin^2 \alpha_h",
         ],
     },
     "mechanical/L-9205": {

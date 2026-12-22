@@ -1,0 +1,145 @@
+calculation: mechanical/L-9204
+cases:
+- id: L-9204-V1
+  title: Round timber pile
+  kind: hand_calculation
+  source: d_s = 1.95 m, H_b = 1.521 m; 0.5 x 10.05 x 1.75 x 0.3 x 1.521²
+  inputs:
+    member: round_pile
+    flood_height: &id001
+      value: 3.0
+      unit: m
+    width: &id002
+      value: 0.3
+      unit: m
+  expect:
+    warnings: &id003
+    - edition_2002
+    results:
+      wave_force:
+        value: 6.10314654
+        unit: kN
+        rel_tol: 1.0e-06
+      wave_height:
+        value: 1.521
+        unit: m
+        rel_tol: 1.0e-06
+      stillwater_design_depth:
+        value: 1.95
+        unit: m
+        rel_tol: 1.0e-06
+      force_moment:
+        value: 11.9011357
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-9204-V2
+  title: Square column
+  kind: hand_calculation
+  source: 2.25 and 1.4 x 0.3
+  inputs:
+    member: square_pile
+    flood_height: *id001
+    width: *id002
+  expect:
+    warnings: *id003
+    results:
+      wave_force:
+        value: 10.9856638
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9204-V3
+  title: Wall, dry behind
+  kind: hand_calculation
+  source: (1.1 x 2.8 + 2.4) x 10.05 x 1.95²
+  inputs:
+    member: wall
+    flood_height:
+      value: 3.0
+      unit: m
+  expect:
+    warnings: *id003
+    results:
+      wave_force:
+        value: 209.418885
+        unit: kN
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 209.418885
+        unit: kN/m
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 78.39
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_coefficient:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflected_crest:
+        value: 2.34
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9204-V4
+  title: Sloped wall with water behind
+  kind: hand_calculation
+  source: (1.1 x 3.5 + 1.9) x 9.8 x 1 x sin² 60°
+  inputs:
+    member: wall
+    flood_height:
+      value: 3.0
+      unit: m
+    stillwater_depth:
+      value: 1.0
+      unit: m
+    water_weight:
+      value: 9.8
+      unit: kN/m^3
+    structure_category: IV
+    water_behind: 'yes'
+    wall_slope:
+      value: 60.0
+      unit: deg
+    width:
+      value: 4.0
+      unit: m
+  expect:
+    warnings: *id003
+    results:
+      force_per_length:
+        value: 42.2625
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wave_force:
+        value: 169.05
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9204-V5
+  title: Oblique waves at 30° on a vertical wall
+  kind: boundary
+  source: sin² 30° = 0.25
+  inputs:
+    member: wall
+    flood_height:
+      value: 3.0
+      unit: m
+    approach_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    warnings: *id003
+    results:
+      force_per_length:
+        value: 52.3547213
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9204-V6
+  title: No flood
+  kind: reject
+  source: The flood height must be positive
+  inputs:
+    member: round_pile
+    flood_height:
+      value: 0.0
+      unit: m
+    width: *id002
+  expect_error: out_of_scope
