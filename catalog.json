@@ -334,7 +334,7 @@
     }
   },
   "counts": {
-    "available": 1178,
+    "available": 1182,
     "hosted": 105,
     "planned": 0
   },
@@ -173433,6 +173433,207 @@
       "featured_case": "L-1006-V1"
     },
     {
+      "id": "mechanical/L-1107",
+      "name": "Slab-to-beam load transfer, triangular and trapezoidal (tributary area)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Splits the area load of a rectangular slab panel among its four edge beams with 45° lines from the corners: triangles on the short beams, trapezoids on the long beams (or uniform strips for one-way slabs). Gives peak line loads, totals and the uniform loads with the same fixed-end moments (5/8 p and (1 − 2α² + α³) p).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "short_span",
+          "description": "Short side of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{x}"
+        },
+        {
+          "name": "long_span",
+          "description": "Long side of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{y}"
+        },
+        {
+          "name": "area_load",
+          "description": "Uniform load on the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "slab_action",
+          "description": "two_way (45° lines) or one_way (all to the long beams).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "two_way",
+            "one_way"
+          ],
+          "default": {
+            "value": "two_way",
+            "reason": "Panels supported on four sides are taken as two-way."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "long_beam_peak",
+          "description": "Peak line load on each long beam.",
+          "unit": "kN/m",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "long_beam_equivalent",
+          "description": "Equivalent uniform load on a long beam (fixed-end moment).",
+          "unit": "kN/m",
+          "symbol": "q_{e,y}",
+          "symbol_latex": "q_{\\mathrm{{e},\\mathrm{y}}}"
+        },
+        {
+          "name": "short_beam_equivalent",
+          "description": "Equivalent uniform load on a short beam (fixed-end moment).",
+          "unit": "kN/m",
+          "symbol": "q_{e,x}",
+          "symbol_latex": "q_{\\mathrm{{e},\\mathrm{x}}}"
+        },
+        {
+          "name": "long_beam_total",
+          "description": "Total load on each long beam.",
+          "unit": "kN",
+          "symbol": "W_y",
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "short_beam_total",
+          "description": "Total load on each short beam.",
+          "unit": "kN",
+          "symbol": "W_x",
+          "symbol_latex": "W_x"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "short_beam_peak",
+          "description": "Peak line load on each short beam.",
+          "unit": "kN/m",
+          "symbol": "p_x",
+          "symbol_latex": "p_{x}"
+        },
+        {
+          "name": "ramp_ratio",
+          "description": "Ramp length over long span, lx/(2ly).",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "panel_total",
+          "description": "Total panel load.",
+          "unit": "kN",
+          "symbol": "q l_x l_y",
+          "symbol_latex": "q\\, l_x l_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = q l_x / 2; W_y = p (2 l_y − l_x)/2, W_x = p l_x / 2",
+          "latex": "p = q l_x/2, \\quad W_y = p(2l_y - l_x)/2, \\quad W_x = p\\,l_x/2"
+        },
+        {
+          "text": "q_{e,x} = 5/8 p; q_{e,y} = (1 − 2α² + α³) p, α = l_x/(2 l_y)",
+          "latex": "q_{e,x} = \\tfrac{5}{8}p, \\quad q_{e,y} = (1 - 2\\alpha^2 + \\alpha^3)p, \\ \\alpha = l_x/(2l_y)"
+        }
+      ],
+      "assumptions": [
+        "Beams on all four sides; an interior beam takes the sum from the panels on both sides.",
+        "Equivalent loads match the fixed-end moment of the beam, as in common slab-beam practice."
+      ],
+      "limitations": [
+        "Equivalent loads are for moments only; shears and reactions use the totals."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis note: 45° tributary split and fixed-end-moment equivalent loads",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived: 45° lines from the panel corners give triangles (peak q·lx/2) on the short edges and trapezoids on the long edges. Integrating w(x)·x(L − x)²/L² over each shape and equating it to w_e·L²/12 gives 5/8 for the triangle and 1 − 2α² + α³ for the trapezoid with ramps α·L; checked by numerical integration in the unit tests."
+        }
+      ],
+      "related": [
+        "mechanical/L-1218",
+        "mechanical/L-1207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-1107.yaml"
+      },
+      "name_zh": "板传梁荷载：三角形与梯形分布及等效均布荷载（从属面积法）",
+      "keywords": [
+        "tributary area",
+        "load transfer",
+        "trapezoidal load",
+        "triangular load",
+        "从属面积",
+        "荷载传递",
+        "梯形荷载",
+        "三角形荷载",
+        "板传梁"
+      ],
+      "group": "load-basis",
+      "slug": "l-1107-tributary-load-transfer",
+      "guidance": "Use this to pass a slab area load to its edge beams: triangles on the short beams, trapezoids on the long beams, with the uniform loads that give the same fixed-end moments.",
+      "updated": "2026-12-22T12:40:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1107-V1"
+    },
+    {
       "id": "mechanical/L-1202",
       "name": "Imposed floor loads by category (EN 1991-1-1)",
       "version": "1.0.0",
@@ -173565,7 +173766,7 @@
       "group": "load-basis",
       "slug": "l-1202-en-floor-imposed-load",
       "guidance": "Use this for the recommended imposed floor loads of EN 1991-1-1 by use category, with the uniform allowance for light movable partitions. Check the National Annex of the project country.",
-      "updated": "2026-12-22T11:08:04+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -173742,7 +173943,7 @@
       "group": "load-basis",
       "slug": "l-1206-en-imposed-load-reduction",
       "guidance": "Use this to reduce EN 1991-1-1 imposed loads for floor members with a large loaded area (αA) or for columns and walls under several storeys (αn). Give ψ0 from EN 1990 or its National Annex.",
-      "updated": "2026-12-22T11:08:04+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -174224,7 +174425,7 @@
       "group": "load-basis",
       "slug": "l-1210-en-roof-imposed-load",
       "guidance": "Use this for roofs accessible only for maintenance (category H) and for helicopter landing roofs (category K) under EN 1991-1-1.",
-      "updated": "2026-12-22T11:08:04+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -174991,7 +175192,7 @@
       "group": "load-basis",
       "slug": "l-1214-vehicle-traffic-area-load",
       "guidance": "Use this for car park floors and vehicle lanes: GB 55001 Table 4.2.3 for cars and fire trucks by floor system and span, or EN 1991-1-1 categories F and G with the axle load.",
-      "updated": "2026-12-22T11:08:04+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -175173,7 +175374,7 @@
       "group": "load-basis",
       "slug": "l-1215-en-forklift-load",
       "guidance": "Use this for floors carrying forklifts: pick the class FL1 to FL6 and the tyre type to get the dynamic axle load, the wheel load and the horizontal braking load.",
-      "updated": "2026-12-22T11:08:04+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -175507,6 +175708,782 @@
         }
       ],
       "featured_case": "L-1217-V1"
+    },
+    {
+      "id": "mechanical/L-1218",
+      "name": "Pattern loading of imposed load on continuous beams",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Places the imposed load as a free action on the most unfavourable spans of a continuous beam (EN 1991-1-1 6.2.1(1)P): every on/off pattern of up to 8 spans is solved with the three-moment equation to give the largest span and support moments, the governing pattern, and the all-spans-loaded value for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spans",
+          "description": "Span lengths from left to right; pinned supports, constant EI.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Span length.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "L"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 8
+        },
+        {
+          "name": "dead_load",
+          "description": "Permanent load on every span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "imposed_load",
+          "description": "Imposed load placed span by span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "gamma_g",
+          "description": "Partial factor on the permanent load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Characteristic effects unless a factor is given.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_G"
+        },
+        {
+          "name": "gamma_q",
+          "description": "Partial factor on the imposed load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Characteristic effects unless a factor is given.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_Q"
+        },
+        {
+          "name": "target_span",
+          "description": "Span to report (1 = leftmost).",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true
+        },
+        {
+          "name": "target_support",
+          "description": "Interior support to report (support i between spans i and i + 1).",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_span_moment",
+          "description": "Largest sagging moment in any span.",
+          "unit": "kN*m",
+          "symbol": "M_{span,max}",
+          "symbol_latex": "M_{span,max}"
+        },
+        {
+          "name": "max_support_moment",
+          "description": "Largest hogging moment at any interior support (magnitude).",
+          "unit": "kN*m",
+          "symbol": "M_{sup,max}",
+          "symbol_latex": "M_{sup,max}"
+        },
+        {
+          "name": "span_moment",
+          "description": "Largest sagging moment in the target span.",
+          "unit": "kN*m",
+          "symbol": "M_{span}",
+          "symbol_latex": "M_{\\mathrm{{span}}}"
+        },
+        {
+          "name": "support_moment",
+          "description": "Largest hogging moment at the target support (magnitude).",
+          "unit": "kN*m",
+          "symbol": "M_{sup}",
+          "symbol_latex": "M_{\\mathrm{{sup}}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "span_moment_all_loaded",
+          "description": "Target span moment with every span loaded.",
+          "unit": "kN*m",
+          "symbol": "M_{span,all}",
+          "symbol_latex": "M_{span,all}"
+        },
+        {
+          "name": "support_moment_all_loaded",
+          "description": "Target support moment with every span loaded.",
+          "unit": "kN*m",
+          "symbol": "M_{sup,all}",
+          "symbol_latex": "M_{sup,all}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_{i−1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = −(w_i L_i³ + w_{i+1} L_{i+1}³)/4",
+          "latex": "M_{i-1}L_i + 2M_i(L_i + L_{i+1}) + M_{i+1}L_{i+1} = -\\dfrac{w_iL_i^3 + w_{i+1}L_{i+1}^3}{4}"
+        },
+        {
+          "text": "w_j = γ_G g + γ_Q q p_j, p_j ∈ {0, 1}; envelope over all 2^n patterns",
+          "latex": "w_j = \\gamma_G g + \\gamma_Q q\\,p_j, \\ p_j \\in \\{0, 1\\}"
+        }
+      ],
+      "assumptions": [
+        "Pinned end supports, no settlement, constant EI, uniform load over whole spans."
+      ],
+      "limitations": [
+        "At most 8 spans; cantilevers and fixed ends are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-1:2002 (incorporating corrigenda), Actions on structures — densities, self-weight, imposed loads for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.1(1)P, (2), (3)P; 6.2.2(1)",
+          "note": "Imposed load is a free action at the most unfavourable part of the influence area; the concentrated load is checked separately; for columns and walls, at all unfavourable locations. The three-moment equation (Clapeyron) is standard structural analysis, derived here, not quoted from the standard. Recommended values (underlined in the standard); a National Annex may set others."
+        }
+      ],
+      "related": [
+        "mechanical/L-1107",
+        "mechanical/L-1206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-1218.yaml"
+      },
+      "name_zh": "连续梁活荷载不利布置（隔跨、相邻跨布置）与最大弯矩",
+      "keywords": [
+        "pattern loading",
+        "checkerboard",
+        "continuous beam",
+        "free action",
+        "活荷载不利布置",
+        "隔跨布置",
+        "连续梁",
+        "最不利布置"
+      ],
+      "group": "load-basis",
+      "slug": "l-1218-pattern-live-load",
+      "guidance": "Use this to find which spans of a continuous beam to load with imposed load for the largest span and support moments, compared with loading every span.",
+      "updated": "2026-12-22T12:40:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1218-V1"
+    },
+    {
+      "id": "mechanical/L-1301",
+      "name": "Active earth pressure on retaining walls (GB 50007)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Active earth pressure coefficient ka of GB 50007-2011 Appendix L (Coulomb wedge with wall back angle α, backfill slope β, wall friction δ, cohesion c and surcharge q), the increase factor ψa (1.0, 1.1, 1.2 by height) and the force Ea = ½ ψa γ h² ka of 6.7.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_height",
+          "description": "Height of the retaining structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Unit weight of the backfill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "friction_angle",
+          "description": "Internal friction angle of the backfill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cohesion",
+          "description": "Cohesion of the backfill.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Cohesionless backfill unless stated.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "back_angle",
+          "description": "Angle of the wall back to the horizontal (90° = vertical).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 45.0,
+            "hard_min_exclusive": false,
+            "hard_max": 135.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Vertical wall back.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "backfill_slope",
+          "description": "Slope of the backfill surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Level backfill.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "wall_friction",
+          "description": "Friction angle between wall and backfill.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Smooth wall (Rankine case) unless stated.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "surcharge",
+          "description": "Uniform surcharge on the backfill surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No surcharge unless stated.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "psi_a",
+          "description": "Increase factor ψa, if not by height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_a"
+        },
+        {
+          "name": "water_table_present",
+          "description": "Groundwater behind the wall.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Drained backfill (6.7.1)."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "active_force",
+          "description": "Active earth force per metre of wall.",
+          "unit": "kN/m",
+          "symbol": "E_a",
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "active_coefficient",
+          "description": "Active earth pressure coefficient.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "horizontal_component",
+          "description": "Horizontal component of Ea.",
+          "unit": "kN/m",
+          "symbol": "E_{a,x}",
+          "symbol_latex": "E_{\\mathrm{{a},\\mathrm{x}}}"
+        },
+        {
+          "name": "vertical_component",
+          "description": "Vertical component of Ea.",
+          "unit": "kN/m",
+          "symbol": "E_{a,z}",
+          "symbol_latex": "E_{\\mathrm{{a},\\mathrm{z}}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "increase_factor",
+          "description": "Increase factor.",
+          "unit": "1",
+          "symbol": "ψ_a",
+          "symbol_latex": "\\psi_a"
+        },
+        {
+          "name": "kq",
+          "description": "Surcharge term.",
+          "unit": "1",
+          "symbol": "k_q",
+          "symbol_latex": "k_{q}"
+        },
+        {
+          "name": "eta",
+          "description": "Cohesion term 2c/(γh).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_a = sin(α+β)/[sin²α sin²(α+β−φ−δ)] {k_q[sin(α+β) sin(α−δ) + sin(φ+δ) sin(φ−β)] + 2η sinα cosφ cos(α+β−φ−δ) − 2√[(k_q sin(α+β) sin(φ−β) + η sinα cosφ)(k_q sin(α−δ) sin(φ+δ) + η sinα cosφ)]}",
+          "latex": "k_a = \\dfrac{\\sin(\\alpha+\\beta)}{\\sin^2\\alpha\\,\\sin^2(\\alpha+\\beta-\\varphi-\\delta)}\\{k_q[\\ldots] + 2\\eta\\sin\\alpha\\cos\\varphi\\cos(\\alpha+\\beta-\\varphi-\\delta) - 2\\sqrt{\\ldots}\\}"
+        },
+        {
+          "text": "k_q = 1 + (2q/γh) sinα cosβ / sin(α+β), η = 2c/(γh); E_a = ½ ψ_a γ h² k_a",
+          "latex": "k_q = 1 + \\dfrac{2q}{\\gamma h}\\dfrac{\\sin\\alpha\\cos\\beta}{\\sin(\\alpha+\\beta)}, \\ \\eta = \\dfrac{2c}{\\gamma h}; \\quad E_a = \\tfrac12\\psi_a\\gamma h^2 k_a"
+        }
+      ],
+      "assumptions": [
+        "Ea acts at δ to the normal of the wall back; components follow from α and δ."
+      ],
+      "limitations": [
+        "Passive and at-rest pressures, limited fill against rock (6.7.3 item 2) and water pressure are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50007-2011, Code for design of building foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.7.3, Appendix L (L.0.1, Figure L.0.1); 9.3.2",
+          "note": "Ea = ½ψa γ h² ka; ψa 1.0 for h < 5 m, 1.1 for 5 m to 8 m, 1.2 above 8 m; ka from (L.0.1-1) with kq = 1 + (2q/γh)·sinα cosβ/sin(α+β) and η = 2c/(γh); with α = 90°, β = δ = c = q = 0 it reduces to Rankine (1 − sinφ)/(1 + sinφ). Read from a public full-text copy (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-1303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-1301.yaml"
+      },
+      "name_zh": "挡土墙主动土压力系数 ka 与主动土压力（GB 50007 附录 L）",
+      "keywords": [
+        "active earth pressure",
+        "Coulomb",
+        "Rankine",
+        "retaining wall",
+        "主动土压力",
+        "土压力系数",
+        "挡土墙",
+        "库伦土压力",
+        "朗肯"
+      ],
+      "group": "load-basis",
+      "slug": "l-1301-gb-active-earth-pressure",
+      "guidance": "Use this for the active earth pressure on a retaining wall by GB 50007, with a sloping wall back or backfill, wall friction, cohesion and surcharge.",
+      "updated": "2026-12-22T12:40:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1301-V1"
+    },
+    {
+      "id": "mechanical/L-1303",
+      "name": "Hydrostatic pressure, buoyancy and uplift check (GB 50007)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water pressure on a base below the water table, the buoyancy on its area, the lateral water force on a wall, and the uplift stability check Gk/Nw,k ≥ kw of GB 50007-2011 5.4.3 (kw = 1.05 in general), with the extra ballast needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "water_head",
+          "description": "Depth of the base below the design water level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "base_area",
+          "description": "Plan area of the base under uplift.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "weight",
+          "description": "Self weight of the building plus ballast (characteristic).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "k_w",
+          "description": "Uplift safety factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.05,
+            "reason": "GB 50007-2011 5.4.3: may be 1.05 in general.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "water_unit_weight",
+          "description": "Unit weight of water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_w",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^3"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "EN 1991-1-1 Table A.7: water, fresh 10.0 kN/m³.",
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_ratio",
+          "description": "Weight over buoyancy.",
+          "unit": "1",
+          "symbol": "G_k/N_{w,k}",
+          "symbol_latex": "G_k/N_{w,k}"
+        },
+        {
+          "name": "ballast_needed",
+          "description": "Extra weight to reach kw.",
+          "unit": "kN",
+          "symbol": "ΔG",
+          "symbol_latex": "\\Delta G"
+        },
+        {
+          "name": "buoyancy",
+          "description": "Buoyancy on the base.",
+          "unit": "kN",
+          "symbol": "N_{w,k}",
+          "symbol_latex": "N_{\\mathrm{{w},\\mathrm{k}}}"
+        },
+        {
+          "name": "uplift_pressure",
+          "description": "Water pressure on the base.",
+          "unit": "kN/m^2",
+          "symbol": "p_w",
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "wall_force_per_metre",
+          "description": "Lateral water force per metre of wall.",
+          "unit": "kN/m",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_force_lever",
+          "description": "Height of the lateral force above the base.",
+          "unit": "m",
+          "symbol": "h_w/3",
+          "symbol_latex": "h_w/3"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_w = γ_w h_w, N_{w,k} = p_w A, F_w = γ_w h_w²/2",
+          "latex": "p_w = \\gamma_w h_w, \\quad N_{w,k} = p_w A, \\quad F_w = \\gamma_w h_w^2/2"
+        },
+        {
+          "text": "G_k / N_{w,k} ≥ k_w; ΔG = max(0, k_w N_{w,k} − G_k)",
+          "latex": "G_k/N_{w,k} \\ge k_w = 1.05; \\quad \\Delta G = \\max(0,\\ k_w N_{w,k} - G_k)"
+        }
+      ],
+      "assumptions": [
+        "Flat base at one level; simple buoyancy case (5.4.3 item 1)."
+      ],
+      "limitations": [
+        "GB 55003-2021 (general code for foundations) may set other uplift factors; it was not read.",
+        "Anchors or tension piles need their own check (GB 50007 Appendix T)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50007-2011, Code for design of building foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.4.3 and commentary",
+          "note": "Gk/Nw,k ≥ kw, Gk self weight plus ballast, Nw,k buoyancy, kw may be 1.05 in general; for simple cases buoyancy by Archimedes' principle; otherwise ballast or anti-floating members. Read from a public full-text copy (yuanlin8.com building code library)."
+        },
+        {
+          "title": "EN 1991-1-1:2002 (incorporating corrigenda), Actions on structures — densities, self-weight, imposed loads for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A, Table A.7",
+          "note": "Water, fresh: 10.0 kN/m³. Read from a public PDF copy. Recommended values (underlined in the standard); a National Annex may set others."
+        },
+        {
+          "title": "CalcBasis note: hydrostatics",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Hydrostatic pressure p = γw·h; buoyancy N = γw·h·A on a flat base (Archimedes, as GB 50007 5.4.3 commentary allows for simple cases); lateral force per metre of wall γw·h²/2 acting h/3 above the base."
+        }
+      ],
+      "related": [
+        "mechanical/L-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-1303.yaml"
+      },
+      "name_zh": "静水压力、浮力与抗浮稳定验算（GB 50007 5.4.3）",
+      "keywords": [
+        "buoyancy",
+        "uplift",
+        "hydrostatic pressure",
+        "anti-floating",
+        "抗浮验算",
+        "浮力",
+        "静水压力",
+        "抗浮稳定安全系数",
+        "地下室上浮"
+      ],
+      "group": "load-basis",
+      "slug": "l-1303-hydrostatic-uplift",
+      "guidance": "Use this for the water pressure and buoyancy on a basement or tank below the water table and the uplift check with the ballast still needed.",
+      "updated": "2026-12-22T12:40:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1303-V1"
     },
     {
       "id": "mechanical/L-2006",
