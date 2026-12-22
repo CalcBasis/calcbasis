@@ -10956,7 +10956,7 @@
           "required": false,
           "symbol": "M_B",
           "unit": "kN*m",
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "uniform_load",
@@ -14142,7 +14142,7 @@
             "hard_min_exclusive": true,
             "unit": "cm**4"
           },
-          "symbol_latex": "I_{1}"
+          "symbol_latex": "I_1"
         },
         {
           "name": "udl_1",
@@ -14207,7 +14207,7 @@
             "hard_min_exclusive": true,
             "unit": "cm**4"
           },
-          "symbol_latex": "I_{2}"
+          "symbol_latex": "I_2"
         },
         {
           "name": "udl_2",
@@ -17302,18 +17302,14 @@
           ]
         },
         {
-          "name": "method",
-          "description": "lrfd: design strength φP_n; asd: allowable strength P_n/Ω. Forces must match the method.",
+          "name": "design_basis",
+          "description": "LRFD: φ·P_n, to compare with factored loads. ASD: P_n/Ω, to compare with service loads. No default: it must match the loads.",
           "kind": "choice",
-          "required": false,
+          "required": true,
           "choices": [
-            "lrfd",
-            "asd"
-          ],
-          "default": {
-            "value": "lrfd",
-            "reason": "load and resistance factor design"
-          }
+            "LRFD",
+            "ASD"
+          ]
         },
         {
           "name": "chord_width",
@@ -18000,7 +17996,7 @@
       "group": "steel-joints",
       "slug": "g-6402-aisc-hss-truss-connections",
       "guidance": "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service.",
-      "updated": "2026-12-22T15:29:03+00:00",
+      "updated": "2026-12-22T15:47:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18010,7 +18006,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "f98ea92859ec9028",
+      "definition_fingerprint": "2bcd85f0b3edccc4",
       "featured_case": "G-6402-V1",
       "featured_cases": [
         {
@@ -18019,6 +18015,7 @@
           "kind": "hand_calculation",
           "source": "β = 100/200 = 0.5, γ = 200/16 = 12.5, U = 844.375e3/(350·4825) = 0.5, Q_f = 1 − 0.3·0.5·1.5 = 0.775. Plastification: 350·8²·(3.1 + 15.6·0.25)·12.5^0.2·0.775/sin45°·0.90 = 256.323 kN. Punching: 0.6·350·8·π·100·(1 + sin45°)/(2sin²45°)·0.95 = 855.940 kN. 200 kN/256.323 = 0.78027.",
           "inputs": {
+            "design_basis": "LRFD",
             "connection": "round_ty",
             "chord_width": "200 mm",
             "chord_thickness": "8 mm",
@@ -18100,18 +18097,14 @@
           ]
         },
         {
-          "name": "method",
-          "description": "lrfd: design strength φM_n; asd: allowable strength M_n/Ω. Loads must match the method.",
+          "name": "design_basis",
+          "description": "LRFD: φ·M_n, to compare with factored loads. ASD: M_n/Ω, to compare with service loads. No default: it must match the loads.",
           "kind": "choice",
-          "required": false,
+          "required": true,
           "choices": [
-            "lrfd",
-            "asd"
-          ],
-          "default": {
-            "value": "lrfd",
-            "reason": "load and resistance factor design"
-          }
+            "LRFD",
+            "ASD"
+          ]
         },
         {
           "name": "chord_width",
@@ -18638,7 +18631,7 @@
       "group": "steel-joints",
       "slug": "g-6403-aisc-hss-moment-connections",
       "guidance": "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service.",
-      "updated": "2026-12-22T15:31:08+00:00",
+      "updated": "2026-12-22T15:47:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18648,7 +18641,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "956cc147fc868450",
+      "definition_fingerprint": "1eb60ed71b77dfd0",
       "featured_case": "G-6403-V1",
       "featured_cases": [
         {
@@ -18657,6 +18650,7 @@
           "kind": "hand_calculation",
           "source": "β = 0.5, γ = 12.5, F_y·t² = 22400 N, Q_f = 1. In plane 0.9·5.39·22400·√12.5·0.5·100 = 19.20898 kN·m, punching 0.95·0.6·350·8·100² = 15.96 kN·m, which governs; out of plane 0.9·22400·100·3/0.595 = 10.16471 kN·m; axial 0.9·22400·7·12.5^0.2 = 233.8679 kN. 50/233.8679 + (5/15.96)² + 2/10.16471 = 0.508702.",
           "inputs": {
+            "design_basis": "LRFD",
             "connection": "round_ty",
             "chord_width": "200 mm",
             "chord_thickness": "8 mm",
@@ -24073,6 +24067,540 @@
                 "value": 133584.763432,
                 "unit": "MPa",
                 "rel_tol": 1e-08
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7603",
+      "name": "Concrete-filled HSS beam-column: axial force and bending, plastic interaction curve (AISC 360 I5)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-16, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangular: rectangular or square HSS and welded box; round: round HSS.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular",
+            "round"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·P_n, to compare with factored loads. ASD: P_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Outside depth H in the plane of moment_x, or diameter D.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "width",
+          "description": "Rectangular only. Outside width B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "thickness",
+          "description": "Design wall thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Rectangular only. Outside corner radius r_o of an HSS; 0 for a welded box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "welded box with square corners",
+            "unit": "mm"
+          },
+          "symbol_latex": "r_o"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress F_y of the steel, at most 525 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 525.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Concrete strength f'c, 21 to 69 MPa (41 for lightweight).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 21.0,
+            "hard_min_exclusive": false,
+            "hard_max": 69.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f'_c"
+        },
+        {
+          "name": "concrete_type",
+          "description": "Normal weight or lightweight concrete, for the limit on f'c.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "lightweight"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal weight concrete"
+          }
+        },
+        {
+          "name": "concrete_density",
+          "description": "Density w_c of the concrete for E_c.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2320.0,
+            "reason": "about 145 lb/ft³, a common normal weight concrete, as in G-7601",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "effective_length_x",
+          "description": "Effective length L_c for buckling in the plane of moment_x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cx}"
+        },
+        {
+          "name": "effective_length_y",
+          "description": "Effective length for buckling in the other plane; without it L_cx is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cy",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cy}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required compression P_r.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "moment_x",
+          "description": "Required moment M_rx that bends the depth H, with second-order effects.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rx",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{rx}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Rectangular only. Required moment M_ry that bends the width B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ry",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending about one axis",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{ry}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction",
+          "description": "Interaction ratio by method 2, the simplified plastic curve.",
+          "unit": "1",
+          "symbol": "I_2",
+          "symbol_latex": "I_2"
+        },
+        {
+          "name": "interaction_h1",
+          "description": "Interaction ratio by Section H1.1, method 1.",
+          "unit": "1",
+          "symbol": "I_1",
+          "symbol_latex": "I_1"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Available compressive strength P_A.",
+          "unit": "kN",
+          "symbol": "P_A",
+          "symbol_latex": "P_A"
+        },
+        {
+          "name": "point_c_axial",
+          "description": "Available compression P_C at point C.",
+          "unit": "kN",
+          "symbol": "P_C",
+          "symbol_latex": "P_C"
+        },
+        {
+          "name": "flexural_strength_x",
+          "description": "Available flexural strength M_Cx.",
+          "unit": "kN*m",
+          "symbol": "M_Cx",
+          "symbol_latex": "M_{Cx}"
+        },
+        {
+          "name": "flexural_strength_y",
+          "description": "Available flexural strength M_Cy (rectangular).",
+          "unit": "kN*m",
+          "symbol": "M_Cy",
+          "symbol_latex": "M_{Cy}"
+        },
+        {
+          "name": "moment_at_axial_x",
+          "description": "Available moment about x together with P_r.",
+          "unit": "kN*m",
+          "symbol": "M_x(P_r)",
+          "symbol_latex": "M_x(P_r)"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_area",
+          "description": "Steel area A_s.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "concrete_area",
+          "description": "Concrete area A_c.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "section_strength",
+          "description": "Nominal section strength P_no, point A.",
+          "unit": "kN",
+          "symbol": "P_no",
+          "symbol_latex": "P_{no}"
+        },
+        {
+          "name": "slenderness_factor",
+          "description": "Slenderness factor λ = P_n/P_no.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "plastic_moment_x",
+          "description": "Nominal plastic moment at points B and C.",
+          "unit": "kN*m",
+          "symbol": "M_B",
+          "symbol_latex": "M_B"
+        },
+        {
+          "name": "point_d_moment_x",
+          "description": "Nominal plastic moment at point D, not used in the curve.",
+          "unit": "kN*m",
+          "symbol": "M_D",
+          "symbol_latex": "M_D"
+        },
+        {
+          "name": "neutral_axis",
+          "description": "Plastic neutral axis above mid-depth at P = 0.",
+          "unit": "mm",
+          "symbol": "y_B",
+          "symbol_latex": "y_B"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_no = F_y·A_s + C2·f'c·A_c; C2 = 0.85 or 0.95 (round)",
+          "latex": "P_{no} = F_y A_s + C_2 f'_c A_c, \\quad C_2 = 0.85 \\text{ or } 0.95"
+        },
+        {
+          "text": "EI_eff = E_s·I_s + C3·E_c·I_c; C3 = 0.45 + 3A_s/A_g ≤ 0.9",
+          "latex": "EI_{eff} = E_s I_s + C_3 E_c I_c, \\quad C_3 = 0.45 + 3 \\frac{A_s}{A_g} \\le 0.9"
+        },
+        {
+          "text": "λ = P_n/P_no; P_A = φ_c·λ·P_no; P_C = φ_c·λ·C2·f'c·A_c",
+          "latex": "\\lambda = \\frac{P_n}{P_{no}}, \\quad P_A = \\phi_c \\lambda P_{no}, \\quad P_C = \\phi_c \\lambda C_2 f'_c A_c"
+        },
+        {
+          "text": "F_y(2A_s(y) − A_s) + C2·f'c·A_c(y) = 0 gives y_B",
+          "latex": "F_y \\left( 2 A_s(y_B) - A_s \\right) + C_2 f'_c A_c(y_B) = 0"
+        },
+        {
+          "text": "M_B = 2F_y·Q_s(y_B) + C2·f'c·Q_c(y_B); M_C = φ_b·M_B",
+          "latex": "M_B = 2 F_y Q_s(y_B) + C_2 f'_c Q_c(y_B), \\quad M_C = \\phi_b M_B"
+        },
+        {
+          "text": "P_r < P_C: M_rx/M_Cx + M_ry/M_Cy ≤ 1",
+          "latex": "P_r < P_C: \\quad \\frac{M_{rx}}{M_{Cx}} + \\frac{M_{ry}}{M_{Cy}} \\le 1"
+        },
+        {
+          "text": "P_r ≥ P_C: (P_r − P_C)/(P_A − P_C) + ΣM_r/M_C ≤ 1",
+          "latex": "P_r \\ge P_C: \\quad \\frac{P_r - P_C}{P_A - P_C} + \\sum \\frac{M_r}{M_C} \\le 1"
+        },
+        {
+          "text": "H1.1: P_r/P_A + (8/9)ΣM_r/M_C, or P_r/(2P_A) + ΣM_r/M_C",
+          "latex": "\\frac{P_r}{P_A} + \\frac{8}{9} \\sum \\frac{M_r}{M_C} \\quad \\text{or} \\quad \\frac{P_r}{2 P_A} + \\sum \\frac{M_r}{M_C}"
+        }
+      ],
+      "assumptions": [
+        "A_s(y), A_c(y) are the areas above level y and Q_s, Q_c their first moments about mid-depth.",
+        "φ_c = 0.75, Ω_c = 2.00 for the axial strengths and φ_b = 0.90, Ω_b = 1.67 for the flexural strengths.",
+        "For ASD, φ is replaced by 1/Ω in the formulas.",
+        "The method 2 ratio is never taken below P_r/P_A, so it also shows the margin in pure compression.",
+        "No longitudinal bars; point D is reported but not used, as the Commentary advises.",
+        "The wall ratio b/t uses the clear width less the inside corner radius on each side and the axial limit 2.26√(E/F_y) for all four walls, which also covers the flexural limits."
+      ],
+      "limitations": [
+        "Compact filled sections only. Noncompact and slender sections (I5-1), encased shapes, tension and shear are not covered.",
+        "Required moments must include second-order effects (chapter C).",
+        "The larger strength of the bare steel member, which I2.2b allows, is not looked at. Load transfer is G-7606."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "I1.2a, I1.3, I1.4 with tables I1.1a and I1.1b; I2.1b, I2.2a, I2.2b (I2-9), (I2-12), (I2-13); I3.4b (I3-3a); I5; H1.1 (H1-1a), (H1-1b); Commentary I5 method 1, method 2, (C-I5-1a), (C-I5-1b), figures C-I5.2, C-I5.3",
+          "note": "Read from the AISC free PDF on 2026-12-22 (pages 16.1-86 to 16.1-99, 16.1-73 and 16.1-396 to 16.1-399); tables I1.1a, I1.1b and the two figures checked on the page images. Steel at F_y, concrete at 0.85f'c (rectangular) or 0.95f'c (round), no concrete tension. The slenderness factor λ = P_n/P_no applies to points A and C; point D is left out of the curve as the Commentary advises. Method cited; text not reproduced."
+        },
+        {
+          "title": "Plastic stress blocks of a rounded rectangle",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Area and first moment above a level y of a rectangle with circular corners in closed form; a circle is the case B = H = 2r. The tube is the outer shape less the inner one. Moving the neutral axis from +y to −y leaves the moment unchanged and adds the full concrete force, so P_C = C2·f'c·A_c and M_C = M_B."
+        }
+      ],
+      "related": [
+        "mechanical/G-7601",
+        "mechanical/G-7606",
+        "mechanical/G-7604",
+        "mechanical/G-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "concrete filled HSS beam-column",
+        "composite column N-M interaction",
+        "AISC 360 I5",
+        "plastic stress distribution method",
+        "CFT column bending",
+        "钢管混凝土柱 压弯 美标",
+        "组合柱 N-M 曲线",
+        "矩形钢管混凝土 压弯相关"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7603-aisc-filled-beam-column",
+      "guidance": "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service.",
+      "updated": "2026-12-22T15:47:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "db23afd04047fcc7",
+      "featured_case": "G-7603-V1",
+      "featured_cases": [
+        {
+          "id": "G-7603-V1",
+          "title": "Square box 300 × 10, compression and bending about one axis, LRFD",
+          "kind": "hand_calculation",
+          "source": "A_s = 11600 mm², A_c = 78400 mm². P = 0: the flanges cancel, so a(4·10·350 + 34·280) = 2·10·350·280 gives a = 83.3333 mm of concrete in compression; M_B = 350·300·10·290 + (34·280 + 2·10·350)·a(140 − a/2) + 2·10·350·(280 − a)·a/2 = 497.2333 kN·m. P_no = 6725.6 kN, λ = 0.904730, P_A = 4563.639 kN, P_C = 0.75·λ·34·78400 = 1808.736 kN, M_C = 447.5100 kN·m. (2500 − P_C)/(P_A − P_C) + 150/M_C = 0.586109; H1-1a: 0.845753.",
+          "inputs": {
+            "design_basis": "LRFD",
+            "shape": "rectangular",
+            "depth": "300 mm",
+            "width": "300 mm",
+            "thickness": "10 mm",
+            "yield_strength": "350 MPa",
+            "concrete_strength": "40 MPa",
+            "effective_length_x": "4000 mm",
+            "axial_force": "2500 kN",
+            "moment_x": "150 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "interaction": {
+                "value": 0.586109,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "interaction_h1": {
+                "value": 0.845753,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_strength": {
+                "value": 4563.64,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "point_c_axial": {
+                "value": 1808.74,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "flexural_strength_x": {
+                "value": 447.51,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "flexural_strength_y": {
+                "value": 447.51,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "moment_at_axial_x": {
+                "value": 335.22,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "steel_area": {
+                "value": 11600.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "concrete_area": {
+                "value": 78400.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "section_strength": {
+                "value": 6725.6,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slenderness_factor": {
+                "value": 0.90473,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plastic_moment_x": {
+                "value": 497.233,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "point_d_moment_x": {
+                "value": 534.996,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "neutral_axis": {
+                "value": 56.6667,
+                "unit": "mm",
+                "rel_tol": 1e-05
               }
             }
           }
@@ -32232,7 +32760,7 @@
             "reason": "thin coating of negligible weight",
             "unit": "N/m"
           },
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "friction_coefficient",

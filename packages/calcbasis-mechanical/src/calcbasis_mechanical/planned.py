@@ -1407,6 +1407,18 @@ _PLANNED = (
         keywords=('HSS moment connection', 'AISC 360 K4', 'Vierendeel girder HSS joint', 'in-plane out-of-plane bending branch', 'chord distortional failure', '美标 HSS 抗弯节点', '空心型钢 支管受弯 美标', '空腹桁架 钢管节点 AISC'),
         related=('mechanical/G-6402', 'mechanical/G-6401', 'mechanical/G-6407'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7603',
+        name='Concrete-filled HSS beam-column: axial force and bending, plastic interaction curve (AISC 360 I5)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Combined compression and bending of compact concrete-filled rectangular, square and round steel tubes by AISC 360-16, LRFD or ASD: points A, B, C and D of the plastic stress distribution, slenderness reduction, the simplified interaction curve of Commentary I5 (method 2, uniaxial or biaxial) and, for comparison, the interaction equations of Section H1.1.'
+        ),
+        methods=('AISC 360-16 Section I5, Commentary I5 method 2, plastic stress distribution method I1.2a',),
+        keywords=('concrete filled HSS beam-column', 'composite column N-M interaction', 'AISC 360 I5', 'plastic stress distribution method', 'CFT column bending', '钢管混凝土柱 压弯 美标', '组合柱 N-M 曲线', '矩形钢管混凝土 压弯相关'),
+        related=('mechanical/G-7601', 'mechanical/G-7606', 'mechanical/G-7604', 'mechanical/G-4001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

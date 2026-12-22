@@ -448,3 +448,142 @@ def test_en_end_effect_factor_rises_with_slenderness_and_falls_with_solidity():
     for lam in (1, 10, 70):
         values = [end_effect(lam, phi) for phi in (0.1, 0.5, 0.9, 0.95, 1.0)]
         assert values == sorted(values, reverse=True)
+
+
+def test_en_mode_coefficient_is_the_closed_form_of_the_integral():
+    import math
+
+    from calcbasis_mechanical.loads.l3304_en_along_wind_acceleration import mode_coefficient
+
+    # expression (B.11) with v_m ~ ln(z/z0), phi = (z/h)^zeta and z_s = 0.6 h, integrated numerically; the
+    # approximation (B.12) replaces the integral of ln^2, so they agree within a few per cent
+    for zeta in (1.0, 1.5, 2.0):
+        for r in (100.0, 1000.0):
+            h = r / 0.6
+            n = 20000
+            top = bottom = 0.0
+            for i in range(n):
+                z = 1.0 + (h - 1.0) * (i + 0.5) / n
+                top += math.log(z) ** 2 * (z / h) ** zeta
+                bottom += (z / h) ** (2 * zeta)
+            assert mode_coefficient(zeta, r) == pytest.approx(top / bottom / math.log(r) ** 2, rel=0.05)
+
+
+def test_gb_acceleration_factor_is_just_below_the_code_table():
+    from calcbasis_mechanical.loads.l4209_gb_wind_acceleration import resonance_factor
+
+    # single points of GB 50009 Table J.1.2
+    for x, zeta, table in ((5, 0.01, 4.14), (20, 0.02, 1.90), (100, 0.03, 0.91), (160, 0.05, 0.61), (300, 0.05, 0.49)):
+        assert 0.97 * table < resonance_factor(x, zeta) <= table
+
+
+def test_en_seismic_spectra():
+    from calcbasis_mechanical.loads._en_seismic import SPECTRUM, design_spectrum, elastic_spectrum
+    from calcbasis_mechanical.vessels import v6403_en_design_spectrum_base_shear as vessel
+
+    for kind, grounds in SPECTRUM.items():
+        for ground, shape in grounds.items():
+            assert tuple(shape) == vessel.SPECTRUM[kind][ground]
+            # Every branch meets the next one
+            for corner in (shape.t_b, shape.t_c, shape.t_d):
+                left = elastic_spectrum(corner * (1 - 1e-12), 1.0, 2.5, shape)
+                assert abs(left - elastic_spectrum(corner * (1 + 1e-12), 1.0, 2.5, shape)) < 1e-9
+            # q = 1 gives the elastic spectrum with 5 % damping beyond T_B
+            assert abs(design_spectrum(shape.t_c, 1.0, shape, 1.0, 0.2)[0] - 2.5 * shape.soil) < 1e-12
+
+
+def _pulse_history(pulse: str, ratio: float) -> float:
+    """Largest u/u_st of u'' + ω²u = ω²p(t) with T = 1 by the central difference method."""
+    import math
+
+    shapes = {
+        "ramp_step": lambda x: min(x, 1.0),
+        "rectangular": lambda x: 1.0 if x < 1.0 else 0.0,
+        "triangular": lambda x: max(1.0 - x, 0.0),
+        "half_sine": lambda x: math.sin(math.pi * x) if x < 1.0 else 0.0,
+    }
+    steps, omega = 4000, 2.0 * math.pi
+    dt = 1.0 / steps
+    k = (omega * dt) ** 2
+    load = shapes[pulse]
+    before, now, best = 0.0, 0.5 * k * load(0.0), 0.0
+    for i in range(1, int((ratio + 1.5) * steps)):
+        before, now = now, 2.0 * now - before + k * (load(i * dt / ratio) - now)
+        best = max(best, abs(now))
+    return best
+
+
+def test_pulse_load_factors_match_time_integration():
+    from calcbasis_mechanical.loads.l9006_pulse_dynamic_load_factor import load_factor
+
+    for pulse in ("ramp_step", "rectangular", "triangular", "half_sine"):
+        for ratio in (0.13, 0.4, 0.71, 1.3, 2.6):
+            assert abs(load_factor(pulse, ratio) - _pulse_history(pulse, ratio)) < 3e-3, (pulse, ratio)
+
+
+def test_beam_point_mass_shares():
+    from calcbasis_mechanical.loads.l9002_beam_natural_frequency import POINT, eigenvalue
+
+    n = 2000
+    shapes = {  # deflection over the deflection at the point load
+        "cantilever": lambda x: x * x * (3.0 - x) / 2.0,
+        "simply_supported": lambda x: (lambda s: s * (3.0 - 4.0 * s * s))(min(x, 1.0 - x)),
+        "fixed_pinned": lambda x: 8 / 7 * (x * x * (9 - 11 * x) if x < 0.5 else (1 - x) * (3 - 5 * (1 - x) ** 2)),
+        "fixed_fixed": lambda x: (lambda s: 4.0 * s * s * (3.0 - 4.0 * s))(min(x, 1.0 - x)),
+    }
+    for supports, (stiffness, share) in POINT.items():
+        values = [shapes[supports]((i + 0.5) / n) ** 2 for i in range(n)]
+        assert abs(sum(values) / n - share) < 1e-5, supports
+        exact = eigenvalue(supports, 1) ** 2
+        assert 1.0 < (stiffness / share) ** 0.5 / exact < 1.018, supports
+
+
+def test_shade_temperature_ratios_are_near_one_at_the_reference_probability():
+    from calcbasis_mechanical.loads.l5403_en_shade_air_temperature import ratios
+
+    assert ratios(0.02) == (1.0, 1.0)
+    for p in (0.0199, 0.0201):
+        high, low = ratios(p)
+        assert abs(high - 1.0) < 1e-3 and abs(low - 1.0) < 3e-3
+    assert ratios(0.005)[1] > ratios(0.01)[1] > 1.0 > ratios(0.1)[1]
+
+
+def test_element_temperature_flux_is_the_same_in_every_layer():
+    layers = [(15.0, 0.5), (240.0, 1.4), (120.0, 0.035), (20.0, 0.9)]
+    table = [
+        {"thickness": {"value": h, "unit": "mm"}, "conductivity": {"value": k, "unit": "W/(m*K)"}} for h, k in layers
+    ]
+    fluxes, last = [], None
+    for number, (h, k) in enumerate(layers, 1):
+        inputs = {
+            "season": "winter",
+            "air_temperature": {"value": -12, "unit": "degC"},
+            "layers": table,
+            "layer_number": number,
+        }
+        result = api.run_calculation("mechanical/L-5404", inputs)["results"]
+        warm, cool = result["layer_inner_face"]["value"], result["layer_outer_face"]["value"]
+        if last is not None:
+            assert abs(warm - last) < 1e-9
+        last = cool
+        fluxes.append((warm - cool) * k / (h / 1000.0))
+    assert max(fluxes) - min(fluxes) < 1e-6
+    assert abs(fluxes[0] - (last + 12.0) / 0.04) < 1e-6
+
+
+def test_hard_impact_force_matches_a_mass_on_a_spring():
+    mass, stiffness, speed = 1500.0, 300e3, 5.0
+    x, v, dt, peak = 0.0, speed, 1e-5, 0.0
+    while v > 0.0:
+        v -= stiffness * x / mass * dt
+        x += v * dt
+        peak = max(peak, stiffness * x)
+    result = api.run_calculation(
+        "mechanical/L-9106",
+        {
+            "mass": {"value": mass, "unit": "kg"},
+            "speed": {"value": speed, "unit": "m/s"},
+            "stiffness": {"value": stiffness, "unit": "N/m"},
+        },
+    )["results"]
+    assert abs(result["dynamic_force"]["value"] * 1000.0 / peak - 1.0) < 1e-3

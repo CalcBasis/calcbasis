@@ -2588,6 +2588,13 @@ PIPING = {
             "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7603": {
+        "group": "steel-composite",
+        "slug": "g-7603-aisc-filled-beam-column",
+        "guidance": (
+            "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

@@ -1,0 +1,114 @@
+calculation: mechanical/L-1007
+cases:
+- id: L-1007-V1
+  title: Phase of half a year
+  kind: hand_calculation
+  source: >-
+    R = 10 years, p = 0.1: ln(-ln 0.9) = -2.250367; c_prob = sqrt(1.4500735/1.7803877) = 0.902480; x 26 = 23.46449
+    m/s.
+  inputs:
+    duration: up_to_1_year
+    basic_wind_velocity:
+      value: 26
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      return_period:
+        value: 10.0
+        unit: year
+        rel_tol: 1.0e-06
+      annual_probability:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_probability_factor:
+        value: 0.90248025
+        unit: '1'
+        rel_tol: 1.0e-06
+      execution_wind_velocity:
+        value: 23.4644865
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-1007-V2
+  title: Lifting operation of two days
+  kind: hand_calculation
+  source: >-
+    R = 2 years, p = 0.5: ln(-ln 0.5) = -0.366513; c_prob = sqrt(1.0733026/1.7803877) = 0.776433; x 30 = 23.293
+    m/s, above the minimum.
+  inputs:
+    duration: up_to_3_days
+    basic_wind_velocity:
+      value: 30
+      unit: m/s
+  expect:
+    warnings:
+    - short_phase
+    results:
+      return_period:
+        value: 2.0
+        unit: year
+        rel_tol: 1.0e-06
+      wind_probability_factor:
+        value: 0.776432652
+        unit: '1'
+        rel_tol: 1.0e-06
+      execution_wind_velocity:
+        value: 23.2929796
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-1007-V3
+  title: Minimum wind velocity governs
+  kind: hand_calculation
+  source: 'R = 5 years: c_prob = 0.854501; x 22 = 18.8 m/s, below 20 m/s.'
+  inputs:
+    duration: up_to_3_months
+    basic_wind_velocity:
+      value: 22
+      unit: m/s
+  expect:
+    warnings:
+    - minimum_wind_velocity
+    results:
+      return_period:
+        value: 5.0
+        unit: year
+        rel_tol: 1.0e-06
+      execution_wind_velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-1007-B1
+  title: More than one year
+  kind: boundary
+  source: 'R = 50 years: no reduction, c_prob = 1.'
+  inputs:
+    duration: over_1_year
+    basic_wind_velocity:
+      value: 26
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      return_period:
+        value: 50.0
+        unit: year
+        rel_tol: 1.0e-06
+      wind_probability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      execution_wind_velocity:
+        value: 26.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-1007-R1
+  title: Minimum above the 50-year velocity
+  kind: reject
+  source: The 50-year velocity of 18 m/s is below the minimum of 20 m/s.
+  inputs:
+    duration: up_to_3_months
+    basic_wind_velocity:
+      value: 18
+      unit: m/s
+  expect_error: invalid_value
