@@ -368,6 +368,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7113` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-7204` 1.0.0 · added · First release.
 - `mechanical/G-7303` 1.0.0 · added · First release.
+- `mechanical/G-7305` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-7307` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.1.0 · change · Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because this case does not use them. Reason: 5.5.3.4.2(4) covers flanges with three or more equal stiffeners. Effect on results: None for one or two stiffeners.
 - `mechanical/G-7309` 1.0.0 · added · First release.
@@ -399,6 +400,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9102` 1.0.0 · added · First release. ([#503](https://github.com/CalcBasis/calcbasis/pull/503))
 - `mechanical/G-9206` 1.0.0 · added · First release.
 - `mechanical/G-9208` 1.0.0 · added · First release. ([#503](https://github.com/CalcBasis/calcbasis/pull/503))
+- `mechanical/G-9301` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-9308` 1.0.0 · added · First release. ([#490](https://github.com/CalcBasis/calcbasis/pull/490))
 - `mechanical/G-9401` 1.0.0 · added · First release.
 - `mechanical/G-9402` 1.0.0 · added · First release.
@@ -413,6 +415,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9603` 1.0.0 · added · First release.
 - `mechanical/G-9604` 1.0.0 · added · First release.
 - `mechanical/G-9605` 1.0.0 · added · First release.
+- `mechanical/G-9606` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-9607` 1.0.0 · added · First release. ([#503](https://github.com/CalcBasis/calcbasis/pull/503))
 - `mechanical/G-9609` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/L-1002` 1.0.0 · added · First release. ([#496](https://github.com/CalcBasis/calcbasis/pull/496))

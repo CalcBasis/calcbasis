@@ -8732,4 +8732,53 @@ STEEL = {
             r"P_{rb} = 0.06 P_f",
         ],
     },
+    "mechanical/G-7305": {
+        "group": "steel-cold-formed",
+        "slug": "g-7305-sag-rod-forces",
+        "featured_case": "G-7305-V1",
+        "guidance": (
+            "Use this for the rods between purlins of a sloping roof and for the diagonal rods that end them. The bending of the purlin itself is in mechanical/G-7301."
+        ),
+        "formulas_latex": [
+            r"q_p = q \sin\alpha",
+            r"N_1 = 0.625 q_p L \text{ (one line)}, \quad N_1 = 0.367 q_p L \text{ (two lines)}",
+            r"N_s = n N_1",
+            r"\tan\beta = \frac{s}{L/2} \text{ (one line)}, \quad \tan\beta = \frac{s}{L/3} \text{ (two lines)}",
+            r"N_d = \frac{N_s}{2 \sin\beta}, \quad N_c = 0 \text{ (one line)}",
+            r"N_d = \frac{N_s}{\sin\beta}, \quad N_c = \frac{N_s}{\tan\beta} \text{ (two lines)}",
+            r"A_s = \frac{N_s}{f}, \quad A_d = \frac{N_d}{f}",
+        ],
+    },
+    "mechanical/G-9301": {
+        "group": "steel-systems",
+        "slug": "g-9301-spreader-beam",
+        "featured_case": "G-9301-V1",
+        "guidance": (
+            "Use this to size a lifting beam or a spreader beam. The design factor is yours to choose from the rule for your lifting device. Lugs and pins are in mechanical/B-705."
+        ),
+        "formulas_latex": [
+            r"V = \varphi \left(\frac{W}{2} + \frac{g L}{2}\right)",
+            r"T = \frac{V}{\sin\theta}, \quad C = \frac{V}{\tan\theta}, \quad M = C e + \frac{\varphi g L^2}{8} \text{ (spreader)}",
+            r"C = 0, \quad M = \varphi \left(\frac{W L}{4} + \frac{g L^2}{8}\right) \text{ (lifting beam)}",
+            r"f_a = \frac{C}{A}, \quad f_b = \frac{M}{S_x}",
+            r"F_a = \frac{F_{cr}(F_y, F_e)}{N_d}, \quad F_b = \frac{F_{cr}(F_y, M_{cr}/S_x)}{N_d}",
+            r"F_{cr}(F_y, F) = \begin{cases} 0.658^{F_y/F} F_y & F_y/F \le 2.25 \\ 0.877 F & F_y/F > 2.25 \end{cases}",
+            r"U = \frac{f_a}{F_a} + \frac{f_b}{F_b (1 - N_d f_a / F_e)}",
+        ],
+    },
+    "mechanical/G-9606": {
+        "group": "steel-systems",
+        "slug": "g-9606-bending-radius-strain",
+        "featured_case": "G-9606-V1",
+        "guidance": (
+            "Use this to judge a bent flange or a member that shall be curved cold. Enter the radius, or a chord and its offset measured on the member. For the inside radius of cold-formed sheet use mechanical/G-9605."
+        ),
+        "formulas_latex": [
+            r"R_y = \frac{E y_{max}}{F_y}",
+            r"R_b = \frac{c^2}{8 d} + \frac{d}{2}",
+            r"\varepsilon_{max} = \frac{y_{max}}{R_b}, \quad \varepsilon_y = \frac{F_y}{E}",
+            r"\mu = \frac{\varepsilon_{max}}{\varepsilon_y}",
+            r"R_{min} = \frac{E y_{max}}{\mu_{lim} F_y}",
+        ],
+    },
 }

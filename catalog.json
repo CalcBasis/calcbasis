@@ -529,7 +529,7 @@
     }
   },
   "counts": {
-    "available": 1865,
+    "available": 1868,
     "hosted": 156,
     "planned": 0
   },
@@ -185256,7 +185256,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7107-channel-elastic-buckling",
       "guidance": "Use this for the elastic buckling loads that mechanical/G-7105 and G-7106 need. It analyses the whole channel, so flange, web and lip help each other. For sizes from an SSMA designation use mechanical/G-7113.",
-      "updated": "2026-12-22T22:43:06+00:00",
+      "updated": "2026-12-22T22:44:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -189950,6 +189950,271 @@
         }
       ],
       "featured_case": "G-7304-V2"
+    },
+    {
+      "id": "mechanical/G-7305",
+      "name": "Sag rods of a purlin roof: rod, diagonal rod and strut forces",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tension in the sag rods between purlins of a sloping roof, collected up the slope, with the force in the diagonal rods of the last panel, the strut between them and the rod areas needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "purlin_load",
+          "description": "Vertical design load on one purlin per length of purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "roof_slope",
+          "description": "Angle of the roof to the horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "span",
+          "description": "Purlin span between frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "purlin_spacing",
+          "description": "Distance between purlins along the slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "purlins",
+          "description": "Number of purlins whose load runs into the diagonal rods.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "rod_lines",
+          "description": "one: at midspan. two: at the third points, with a strut between them in the panel of the diagonals.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the rod for its threaded area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sag_rod_force",
+          "description": "Tension in the highest straight rod.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "diagonal_rod_force",
+          "description": "Tension in each diagonal rod.",
+          "unit": "kN",
+          "symbol": "N_d",
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "strut_force",
+          "description": "Compression in the strut between two rod lines.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "sag_rod_area",
+          "description": "Threaded area needed for the straight rod.",
+          "unit": "mm^2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "diagonal_rod_area",
+          "description": "Threaded area needed for a diagonal rod.",
+          "unit": "mm^2",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "force_per_purlin",
+          "description": "Force one purlin gives to one rod line.",
+          "unit": "kN",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle between diagonal rod and purlin.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "slope_load",
+          "description": "Load down the slope per length.",
+          "unit": "kN/m",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_p = q·sin α",
+          "latex": "q_p = q \\sin\\alpha"
+        },
+        {
+          "text": "one line: N_1 = 0.625·q_p·L; two lines: N_1 = 0.367·q_p·L",
+          "latex": "N_1 = 0.625 q_p L \\text{ (one line)}, \\quad N_1 = 0.367 q_p L \\text{ (two lines)}"
+        },
+        {
+          "text": "N_s = n·N_1",
+          "latex": "N_s = n N_1"
+        },
+        {
+          "text": "tan β = s/(L/2) for one line, s/(L/3) for two",
+          "latex": "\\tan\\beta = \\frac{s}{L/2} \\text{ (one line)}, \\quad \\tan\\beta = \\frac{s}{L/3} \\text{ (two lines)}"
+        },
+        {
+          "text": "one line: N_d = N_s/(2·sin β), N_c = 0",
+          "latex": "N_d = \\frac{N_s}{2 \\sin\\beta}, \\quad N_c = 0 \\text{ (one line)}"
+        },
+        {
+          "text": "two lines: N_d = N_s/sin β, N_c = N_s/tan β",
+          "latex": "N_d = \\frac{N_s}{\\sin\\beta}, \\quad N_c = \\frac{N_s}{\\tan\\beta} \\text{ (two lines)}"
+        },
+        {
+          "text": "A_s = N_s/f, A_d = N_d/f",
+          "latex": "A_s = \\frac{N_s}{f}, \\quad A_d = \\frac{N_d}{f}"
+        }
+      ],
+      "assumptions": [
+        "The sheeting takes no load in the plane of the roof.",
+        "Two diagonals meet at a single rod line; with two lines each has its own diagonal to the nearer frame.",
+        "All n purlins carry the same load. N_s includes the purlin at the lower end of the diagonals."
+      ],
+      "limitations": [
+        "Under wind suction the free flange is the lower one and needs its own restraint.",
+        "The two roof sides balance each other at a ridge only if they carry the same load.",
+        "The strut and the purlins that take rod forces must be checked for compression."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rod lines, diagonal rods and struts between purlins, statics",
+          "license_status": "own_derivation",
+          "note": "Every purlin is a continuous beam over the rod lines in the plane of the roof, as in mechanical/G-7301. A rod line collects the forces of all purlins below it, and the diagonal rods of the last panel bring them to the frames."
+        }
+      ],
+      "related": [
+        "mechanical/G-7301",
+        "mechanical/G-7302",
+        "mechanical/G-7306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7305.yaml"
+      },
+      "name_zh": "檩条拉条、斜拉条与撑杆的内力",
+      "keywords": [
+        "sag rod force",
+        "purlin sag rod design",
+        "diagonal sag rod tension",
+        "sag rod strut",
+        "tie rod between purlins",
+        "sloping roof purlin restraint force",
+        "拉条 斜拉条 内力",
+        "檩条 撑杆 压力",
+        "屋面 拉条 面积"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7305-sag-rod-forces",
+      "guidance": "Use this for the rods between purlins of a sloping roof and for the diagonal rods that end them. The bending of the purlin itself is in mechanical/G-7301.",
+      "updated": "2026-12-22T22:46:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7305-V1"
     },
     {
       "id": "mechanical/G-7306",
@@ -227245,6 +227510,427 @@
       "featured_case": "G-9208-V1"
     },
     {
+      "id": "mechanical/G-9301",
+      "name": "Lifting beam and spreader beam: sling force, compression, bending and strength",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Forces in a lifting beam (one hook in the middle) or a spreader beam (two slings to the hook) with the load at the ends, and the check of compression and bending with a design factor on the strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "lifting_beam: hung from one point in the middle, works in bending. spreader: hung from its ends by two slings, works in compression.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lifting_beam",
+            "spreader"
+          ]
+        },
+        {
+          "name": "load",
+          "description": "Lifted load, half at each end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "length",
+          "description": "Distance between the two load points.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "sling_angle",
+          "description": "Angle between the top slings and the horizontal, for a spreader.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 85.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "sling_offset",
+          "description": "Height of the top sling connection above or below the beam axis, for a spreader.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Slings that meet the load line on the beam axis.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus for vertical bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "radius_of_gyration_min",
+          "description": "Smallest radius of gyration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": true,
+            "hard_max": 960.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value of AISC 360.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic lateral-torsional buckling moment of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_cr",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "self_mass_per_length",
+          "description": "Mass of the beam per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Own weight left out.",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "design_factor",
+          "description": "Factor on yield and buckling, from the rule for your lifting device. ANSI N14.6 asks for 3 on yield.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Factor on load and own weight for hoisting, if the design factor does not include it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Impact is part of the design factor.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Interaction of compression and bending; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment",
+          "description": "Largest bending moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compression in the spreader.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "top_sling_force",
+          "description": "Tension in each top sling of a spreader.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "hook_load",
+          "description": "Load on the hook with the beam.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "compression_stress",
+          "description": "Compression stress.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "allowable_compression",
+          "description": "Allowable compression stress.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "allowable_bending",
+          "description": "Allowable bending stress.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio.",
+          "unit": "1",
+          "symbol": "L/r",
+          "symbol_latex": "L/r"
+        },
+        {
+          "name": "elastic_buckling_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = φ·(W/2 + g·L/2)",
+          "latex": "V = \\varphi \\left(\\frac{W}{2} + \\frac{g L}{2}\\right)"
+        },
+        {
+          "text": "spreader: T = V/sin θ, C = V/tan θ, M = C·e + φ·g·L²/8",
+          "latex": "T = \\frac{V}{\\sin\\theta}, \\quad C = \\frac{V}{\\tan\\theta}, \\quad M = C e + \\frac{\\varphi g L^2}{8} \\text{ (spreader)}"
+        },
+        {
+          "text": "lifting beam: C = 0, M = φ·(W·L/4 + g·L²/8)",
+          "latex": "C = 0, \\quad M = \\varphi \\left(\\frac{W L}{4} + \\frac{g L^2}{8}\\right) \\text{ (lifting beam)}"
+        },
+        {
+          "text": "f_a = C/A, f_b = M/S_x",
+          "latex": "f_a = \\frac{C}{A}, \\quad f_b = \\frac{M}{S_x}"
+        },
+        {
+          "text": "F_a = F_cr(F_y, F_e)/N_d, F_b = F_cr(F_y, M_cr/S_x)/N_d",
+          "latex": "F_a = \\frac{F_{cr}(F_y, F_e)}{N_d}, \\quad F_b = \\frac{F_{cr}(F_y, M_{cr}/S_x)}{N_d}"
+        },
+        {
+          "text": "F_cr(F_y, F) = 0.658^(F_y/F)·F_y for F_y/F ≤ 2.25, else 0.877·F",
+          "latex": "F_{cr}(F_y, F) = \\begin{cases} 0.658^{F_y/F} F_y & F_y/F \\le 2.25 \\\\ 0.877 F & F_y/F > 2.25 \\end{cases}"
+        },
+        {
+          "text": "U = f_a/F_a + f_b/(F_b·(1 − N_d·f_a/F_e))",
+          "latex": "U = \\frac{f_a}{F_a} + \\frac{f_b}{F_b (1 - N_d f_a / F_e)}"
+        }
+      ],
+      "assumptions": [
+        "The load hangs at both ends and the hook is above the middle. g is a weight per length in the formulas.",
+        "V is the vertical force at each end. F_e = π²·E/(L/r)² with E = 29,000 ksi unless you enter another value.",
+        "Without M_cr, F_b = F_y/N_d.",
+        "C·e is added to the bending of the own weight, whatever its sign."
+      ],
+      "limitations": [
+        "Lugs, pins, welds, web crippling and shear are not checked.",
+        "ASME BTH-1 has its own formulas and factors. This is not a check to BTH-1.",
+        "A lifting beam with one hook can tilt. See mechanical/G-9308 for stability."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lifting beam and spreader beam as simple beams, statics",
+          "license_status": "own_derivation",
+          "note": "The spreader is a beam-column between its two slings. Bending is amplified with the elastic buckling stress. For lateral buckling the column curve is used with the elastic lateral buckling stress, which is on the safe side."
+        },
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read."
+        },
+        {
+          "title": "C. Rajendra, Design and evaluation of overhead lifting lugs, PDH Online course S106",
+          "license_status": "method_cited",
+          "publisher": "PDH Online",
+          "url": "https://www.pdhonline.com/courses/s106/s106.pdf",
+          "note": "Read on 2026-12-22. It quotes ANSI N14.6 with a factor of 3 on yield and 5 on ultimate strength. ASME BTH-1 was not read, so its factors are not given here and the design factor is an input."
+        }
+      ],
+      "related": [
+        "mechanical/G-9306",
+        "mechanical/G-9307",
+        "mechanical/G-9308",
+        "mechanical/B-705"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9301.yaml"
+      },
+      "name_zh": "吊梁与撑杆式吊具：吊索力、受压、受弯与强度",
+      "keywords": [
+        "spreader beam design",
+        "lifting beam design",
+        "below the hook lifting beam",
+        "spreader bar compression sling angle",
+        "lifting beam bending stress design factor",
+        "rigging beam strength",
+        "吊梁 设计",
+        "平衡梁 撑杆 吊具 受压 受弯",
+        "吊装 扁担梁 强度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9301-spreader-beam",
+      "guidance": "Use this to size a lifting beam or a spreader beam. The design factor is yours to choose from the rule for your lifting device. Lugs and pins are in mechanical/B-705.",
+      "updated": "2026-12-22T22:46:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9301-V1"
+    },
+    {
       "id": "mechanical/G-9306",
       "name": "Sling leg tension and compression in the lifted member",
       "version": "1.0.0",
@@ -232337,6 +233023,269 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/G-9606",
+      "name": "Bent steel member: strain, yield radius and least radius (cold bending, heat straightening)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Extreme fibre strain of a bent or damaged steel member from its radius or from a chord and offset, compared with yield, and the least radius for a limit of the strain ratio.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 960.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "extreme_fibre_distance",
+          "description": "Distance from the neutral axis to the extreme fibre in the plane of bending: half the plate thickness, flange width or depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{max}"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the bend to the neutral axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "chord",
+          "description": "Chord measured in the bent zone, used without radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "offset",
+          "description": "Offset at the middle of the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "strain_ratio_limit",
+          "description": "Greatest strain as a multiple of the yield strain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "Limit of the FHWA guide for heat straightening without special study.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{lim}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_radius",
+          "description": "Least radius for the strain limit.",
+          "unit": "mm",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "yield_radius",
+          "description": "Radius at which the extreme fibre starts to yield.",
+          "unit": "mm",
+          "symbol": "R_y",
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Radius of the bend.",
+          "unit": "mm",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "strain",
+          "description": "Extreme fibre strain.",
+          "unit": "1",
+          "symbol": "ε_max",
+          "symbol_latex": "\\varepsilon_{max}"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Strain over yield strain.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_strain",
+          "description": "Yield strain.",
+          "unit": "1",
+          "symbol": "ε_y",
+          "symbol_latex": "ε_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_y = E·y_max/F_y",
+          "latex": "R_y = \\frac{E y_{max}}{F_y}"
+        },
+        {
+          "text": "R_b = c²/(8·d) + d/2",
+          "latex": "R_b = \\frac{c^2}{8 d} + \\frac{d}{2}"
+        },
+        {
+          "text": "ε_max = y_max/R_b, ε_y = F_y/E",
+          "latex": "\\varepsilon_{max} = \\frac{y_{max}}{R_b}, \\quad \\varepsilon_y = \\frac{F_y}{E}"
+        },
+        {
+          "text": "μ = ε_max/ε_y",
+          "latex": "\\mu = \\frac{\\varepsilon_{max}}{\\varepsilon_y}"
+        },
+        {
+          "text": "R_min = E·y_max/(μ_lim·F_y)",
+          "latex": "R_{min} = \\frac{E y_{max}}{\\mu_{lim} F_y}"
+        }
+      ],
+      "assumptions": [
+        "Plane sections remain plane. If you enter a radius, R_b is that radius.",
+        "The bend is a circular arc over the measured chord."
+      ],
+      "limitations": [
+        "Contract rules may ask for a larger radius, above all in fracture-critical members and thick plates.",
+        "Local buckling of flange and web during bending is not covered.",
+        "For the inside radius of cold-formed sheet use mechanical/G-9605."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA, Guide for Heat-Straightening of Damaged Steel Bridge Members",
+          "license_status": "public_domain",
+          "publisher": "Federal Highway Administration",
+          "section": "equations 3.5 to 3.8 and 3.11; strain limit of 100 times yield",
+          "url": "https://www.fhwa.dot.gov/bridge/steel/heat_guide.pdf",
+          "note": "Read as extracted text on 2026-12-22. FHWA replaced this guide in March 2023 by its manual for heat straightening, heat curving and cold bending, whose limits were not read."
+        },
+        {
+          "title": "Radius of an arc from its chord and offset, geometry",
+          "license_status": "own_derivation",
+          "note": "R = c²/(8·d) + d/2 for a circular arc."
+        }
+      ],
+      "related": [
+        "mechanical/G-9605",
+        "mechanical/G-9610"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-9606.yaml"
+      },
+      "name_zh": "钢构件冷弯与火焰矫正：应变、屈服半径与最小半径",
+      "keywords": [
+        "cold bending radius steel beam",
+        "heat straightening strain limit",
+        "yield radius of curvature",
+        "damaged steel member strain ratio",
+        "minimum radius curved steel beam",
+        "chord offset radius",
+        "火焰矫正 应变",
+        "冷弯 最小弯曲半径 钢梁",
+        "钢构件 弯曲变形 矫正"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9606-bending-radius-strain",
+      "guidance": "Use this to judge a bent flange or a member that shall be curved cold. Enter the radius, or a chord and its offset measured on the member. For the inside radius of cold-formed sheet use mechanical/G-9605.",
+      "updated": "2026-12-22T22:46:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9606-V1"
     },
     {
       "id": "mechanical/G-9607",
