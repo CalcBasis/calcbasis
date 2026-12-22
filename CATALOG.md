@@ -34517,7 +34517,7 @@ Related: `mechanical/M-2007`, `mechanical/M-1306`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-1306
 
@@ -34581,7 +34581,7 @@ Related: `mechanical/M-1301`, `mechanical/M-2007`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2001
 
@@ -34856,7 +34856,7 @@ Related: `mechanical/M-1301`, `mechanical/M-2006`, `mechanical/M-1306`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2103
 
@@ -34917,7 +34917,7 @@ Related: `mechanical/M-2005`, `mechanical/M-2109`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2104
 
@@ -34989,7 +34989,7 @@ Related: `mechanical/M-2105`, `mechanical/M-2106`, `mechanical/M-2107`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2105
 
@@ -35044,7 +35044,7 @@ Related: `mechanical/M-2104`, `mechanical/M-2106`, `mechanical/M-2107`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2106
 
@@ -35098,7 +35098,7 @@ Related: `mechanical/M-2104`, `mechanical/M-2105`, `mechanical/M-2107`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2107
 
@@ -35171,7 +35171,7 @@ Related: `mechanical/M-2104`, `mechanical/M-2106`, `mechanical/M-2005`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2109
 
@@ -35239,7 +35239,7 @@ Related: `mechanical/M-2103`, `mechanical/M-2005`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-2205
 
@@ -35380,7 +35380,7 @@ Related: `mechanical/M-3101`, `mechanical/M-3106`, `mechanical/M-3107`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release. ([#454](https://github.com/CalcBasis/calcbasis/pull/454))
+- 2026-12-22 · 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 
 ## mechanical/M-3101
 
