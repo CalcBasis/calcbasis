@@ -1,0 +1,117 @@
+calculation: mechanical/F-6111
+cases:
+- id: F-6111-V1
+  title: 10 L from 200 to 100 bar through a valve of 60 L/min at 5 bar
+  kind: hand_calculation
+  source: 3.6043691 L leave; adding up volume over flow in 4000 steps gives 0.6906659 s, from 379.4733 down to 268.3282
+    L/min. A pump of 20 L/min needs 10.813107 s.
+  inputs:
+    gas_volume: 10 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    polytropic_exponent: 1.4
+    pump_flow: 20 L/min
+    wanted_time: 2 s
+  expect:
+    no_warnings: true
+    results:
+      discharge_time:
+        value: 0.690665939
+        unit: s
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 3.60436911
+        unit: L
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 379.473319
+        unit: L/min
+        rel_tol: 1.0e-06
+      last_flow:
+        value: 268.328157
+        unit: L/min
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 313.121198
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 20.7199782
+        unit: L/min
+        rel_tol: 1.0e-06
+      charging_time:
+        value: 10.8131073
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-6111-V2
+  title: 4 L against 70 bar, slow gas
+  kind: hand_calculation
+  source: 1.3964040 L in 1.7339962 s.
+  inputs:
+    gas_volume: 4 L
+    precharge_pressure: 60 bar
+    minimum_pressure: 80 bar
+    maximum_pressure: 150 bar
+    rated_flow: 25 L/min
+    rated_pressure_drop: 8 bar
+    polytropic_exponent: 1
+    back_pressure: 70 bar
+  expect:
+    no_warnings: true
+    results:
+      discharge_time:
+        value: 1.73399623
+        unit: s
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 1.39640399
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6111-B1
+  title: Tiny pressure step
+  kind: boundary
+  source: 'Between 200 and 199.9 bar the flow hardly changes: volume over flow.'
+  inputs:
+    gas_volume: 10 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 199.9 bar
+    maximum_pressure: 200 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    polytropic_exponent: 1.4
+  expect:
+    results:
+      discharge_time:
+        value: 0.000319195503
+        unit: s
+        rel_tol: 1.0e-05
+- id: F-6111-R1
+  title: Back pressure above the lowest pressure
+  kind: reject
+  source: 120 bar behind the valve stop the flow before 100 bar are reached.
+  inputs:
+    gas_volume: 10 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    polytropic_exponent: 1.4
+    back_pressure: 120 bar
+  expect_error: out_of_scope
+- id: F-6111-R2
+  title: Pressures swapped
+  kind: reject
+  source: The highest pressure must be above the lowest.
+  inputs:
+    gas_volume: 10 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 95 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    polytropic_exponent: 1.4
+  expect_error: out_of_scope

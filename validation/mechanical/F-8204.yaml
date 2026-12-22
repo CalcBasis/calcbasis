@@ -1,0 +1,110 @@
+calculation: mechanical/F-8204
+cases:
+- id: F-8204-V1
+  title: 20 kN pull a cylinder 80/45 out, return valve of 60 L/min at 5 bar
+  kind: hand_calculation
+  source: The pump fills 0.0994718 m/s. The return valve holds 20 kN only at 0.992952 m/s, so the cylinder runs ahead and
+    269.46715 L/min are missing. For 5 bar on the piston side the valve must build up 65.51952 bar at 20.507812 L/min. Flagged.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    pump_flow: 30 L/min
+    direction: extend
+    load_force: 20 kN
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+  expect:
+    warnings:
+    - cylinder_runs_ahead
+    results:
+      speed_by_pump:
+        value: 0.0994718394
+        unit: m/s
+        rel_tol: 1.0e-06
+      actual_speed:
+        value: 0.992951617
+        unit: m/s
+        rel_tol: 1.0e-06
+      inlet_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      outlet_pressure:
+        value: 5820523.63
+        unit: Pa
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 269.467153
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 5.6652487
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8204-V2
+  title: 15 kN press it in, throttle of 20 L/min at 35 bar, 3 bar in the tank line
+  kind: hand_calculation
+  source: '43.885714 L/min leave the piston side through the throttle: 171.52114 bar; the rod side stays at 207.25700 bar.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    pump_flow: 30 L/min
+    direction: retract
+    load_force: 15 kN
+    rated_flow: 20 L/min
+    rated_pressure_drop: 35 bar
+    tank_pressure: 3 bar
+  expect:
+    no_warnings: true
+    results:
+      actual_speed:
+        value: 0.145513091
+        unit: m/s
+        rel_tol: 1.0e-06
+      outlet_pressure:
+        value: 17152114.3
+        unit: Pa
+        rel_tol: 1.0e-06
+      inlet_pressure:
+        value: 20725700.2
+        unit: Pa
+        rel_tol: 1.0e-06
+      makeup_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-8204-B1
+  title: Throttle of the size asked for
+  kind: boundary
+  source: The valve found in V1 keeps exactly 5 bar on the piston side.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    pump_flow: 30 L/min
+    direction: extend
+    load_force: 20 kN
+    rated_flow: 5.66524870169 L/min
+    rated_pressure_drop: 5 bar
+  expect:
+    results:
+      inlet_pressure:
+        value: 5.0
+        unit: bar
+        rel_tol: 1.0e-06
+      actual_speed:
+        value: 0.0994718394
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-8204-R1
+  title: Load against the movement
+  kind: reject
+  source: A load that resists is not an overrunning one.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 45 mm
+    pump_flow: 30 L/min
+    direction: extend
+    load_force: -20 kN
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+  expect_error: out_of_scope

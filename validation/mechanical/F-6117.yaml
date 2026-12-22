@@ -1,0 +1,107 @@
+calculation: mechanical/F-6117
+cases:
+- id: F-6117-V1
+  title: 5 t on a plunger of 150 mm, 2 m stroke
+  kind: hand_calculation
+  source: 49033.250 N on 176.714587 cm² = 27.747144 bar; 35.342917 L; energy = weight x stroke = 98.0665 kJ.
+  inputs:
+    load_kind: weight
+    plunger_diameter: 150 mm
+    stroke: 2000 mm
+    mass: 5000 kg
+    flow: 60 L/min
+  expect:
+    no_warnings: true
+    results:
+      highest_pressure:
+        value: 2774714.35
+        unit: Pa
+        rel_tol: 1.0e-06
+      lowest_pressure:
+        value: 2774714.35
+        unit: Pa
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 35.3429174
+        unit: L
+        rel_tol: 1.0e-06
+      energy:
+        value: 98.0665
+        unit: kJ
+        rel_tol: 1.0e-06
+      discharge_time:
+        value: 35.3429174
+        unit: s
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 2.77471435
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-6117-V2
+  title: Spring of 50 N/mm with 2000 N preload
+  kind: hand_calculation
+  source: 'Force 2000 to 7000 N over 100 mm on 40 mm: 15.915494 to 55.704230 bar; force added up over the stroke 450 J.'
+  inputs:
+    load_kind: spring
+    plunger_diameter: 40 mm
+    stroke: 100 mm
+    spring_rate: 50 N/mm
+    preload_force: 2000 N
+  expect:
+    no_warnings: true
+    results:
+      lowest_pressure:
+        value: 1591549.43
+        unit: Pa
+        rel_tol: 1.0e-06
+      highest_pressure:
+        value: 5570423.01
+        unit: Pa
+        rel_tol: 1.0e-06
+      oil_volume:
+        value: 0.125663706
+        unit: L
+        rel_tol: 1.0e-06
+      energy:
+        value: 450.0
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-6117-B1
+  title: Spring without preload
+  kind: boundary
+  source: The pressure falls to nothing.
+  inputs:
+    load_kind: spring
+    plunger_diameter: 40 mm
+    stroke: 100 mm
+    spring_rate: 50 N/mm
+    preload_force: 0 N
+  expect:
+    results:
+      lowest_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      energy:
+        value: 250.0
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-6117-R1
+  title: Weight without a mass
+  kind: reject
+  source: A weight needs its mass.
+  inputs:
+    load_kind: weight
+    plunger_diameter: 150 mm
+    stroke: 2000 mm
+  expect_error: missing_input
+- id: F-6117-R2
+  title: Spring without a preload
+  kind: reject
+  source: The preload can be zero but must be given.
+  inputs:
+    load_kind: spring
+    plunger_diameter: 40 mm
+    stroke: 100 mm
+    spring_rate: 50 N/mm
+  expect_error: missing_input

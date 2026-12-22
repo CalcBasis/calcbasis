@@ -1,0 +1,101 @@
+calculation: mechanical/F-8308
+cases:
+- id: F-8308-V1
+  title: 20 kN on 25 cm², gain 20 1/s, 0.8 L/min at 70 bar
+  kind: hand_calculation
+  source: 80 bar push 0.9142857 L/min through the leaks, 6.0952381 mm/s. Following the control loop until it stands gives
+    0.3047619 mm.
+  inputs:
+    external_force: 20 kN
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    leakage_flow: 0.8 L/min
+    leakage_pressure: 70 bar
+    allowed_error: 0.2 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      position_error:
+        value: 0.304761905
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_loop_stiffness:
+        value: 65.625
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      drift_speed:
+        value: 6.0952381
+        unit: mm/s
+        rel_tol: 1.0e-06
+      load_pressure:
+        value: 80.0
+        unit: bar
+        rel_tol: 1.0e-06
+      load_leakage:
+        value: 0.914285714
+        unit: L/min
+        rel_tol: 1.0e-06
+      gain_needed:
+        value: 30.4761905
+        unit: 1/s
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 0.525
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8308-V2
+  title: 50 kN at a gain of 10 1/s, 0.1 mm allowed
+  kind: hand_calculation
+  source: 'Followed until it stands: 1.5238095 mm; flagged.'
+  inputs:
+    external_force: 50 kN
+    piston_area: 25 cm**2
+    loop_gain: 10 1/s
+    leakage_flow: 0.8 L/min
+    leakage_pressure: 70 bar
+    allowed_error: 0.1 mm
+  expect:
+    warnings:
+    - error_too_large
+    results:
+      position_error:
+        value: 1.52380952
+        unit: mm
+        rel_tol: 1.0e-06
+      gain_needed:
+        value: 152.380952
+        unit: 1/s
+        rel_tol: 1.0e-06
+- id: F-8308-B1
+  title: No force
+  kind: boundary
+  source: Nothing pushes, nothing moves; the stiffness stays.
+  inputs:
+    external_force: 0 kN
+    piston_area: 25 cm**2
+    loop_gain: 20 1/s
+    leakage_flow: 0.8 L/min
+    leakage_pressure: 70 bar
+    allowed_error: 0.2 mm
+  expect:
+    results:
+      position_error:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      closed_loop_stiffness:
+        value: 65.625
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: F-8308-R1
+  title: No loop gain
+  kind: reject
+  source: Without control the axis drifts away for good.
+  inputs:
+    external_force: 20 kN
+    piston_area: 25 cm**2
+    loop_gain: 0 1/s
+    leakage_flow: 0.8 L/min
+    leakage_pressure: 70 bar
+  expect_error: out_of_scope

@@ -1,0 +1,111 @@
+calculation: mechanical/L-1210
+cases:
+- id: L-1210-V1
+  title: Maintenance-only roof, category H
+  kind: published
+  source: 'Table 6.10 recommended: qk 0.4 kN/m² on 10 m², Qk 1.0 kN; 6.3.4.2(4) 1.5 kN.'
+  inputs:
+    roof_category: H
+  expect:
+    warnings:
+    - separate
+    results:
+      distributed_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      concentrated_load:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 10.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      non_sheeting_point_load:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1210-V2
+  title: Helicopter class HC1
+  kind: published
+  source: 'Table 6.11: Q ≤ 20 kN: Qk 20 kN on 0.2 m x 0.2 m; φ = 1.40: 28 kN.'
+  inputs:
+    roof_category: HC1
+  expect:
+    warnings:
+    - helicopter
+    results:
+      concentrated_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dynamic_concentrated_load:
+        value: 28.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_side:
+        value: 0.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1210-V3
+  title: Helicopter class HC2
+  kind: published
+  source: 'Table 6.11: Qk 60 kN on 0.3 m x 0.3 m; 1.40 x 60 = 84 kN.'
+  inputs:
+    roof_category: HC2
+  expect:
+    results:
+      concentrated_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dynamic_concentrated_load:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_side:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1210-B1
+  title: Low-slope H roof with walkways
+  kind: boundary
+  source: '6.3.4.2(7): slope below 20°, walkways take Table 6.10 loads.'
+  inputs:
+    roof_category: H
+    slope:
+      value: 10
+      unit: deg
+  expect:
+    warnings:
+    - walkways
+    results:
+      distributed_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1210-B2
+  title: Steep H roof, no walkway note
+  kind: boundary
+  source: 'Slope 30° ≥ 20°: no walkway warning.'
+  inputs:
+    roof_category: H
+    slope:
+      value: 30
+      unit: deg
+  expect:
+    warnings:
+    - separate
+    results:
+      concentrated_load:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1210-R1
+  title: Category I roof
+  kind: reject
+  source: Category I takes the floor loads of its use; not offered.
+  inputs:
+    roof_category: I
+  expect_error: invalid_value

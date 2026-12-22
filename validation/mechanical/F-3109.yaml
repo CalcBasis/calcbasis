@@ -1,0 +1,123 @@
+calculation: mechanical/F-3109
+cases:
+- id: F-3109-V1
+  title: M105x2 inside a barrel 125/100 at 200 bar
+  kind: hand_calculation
+  source: 'Force 157.07963 kN. Wall behind the thread 3612.8316 mm²: 43.478261 MPa. At the minor diameter 102.83494 mm three
+    quarters of the pitch carry, at the major one seven eighths: 21.609604 and 18.140590 MPa.'
+  inputs:
+    bore_diameter: 100 mm
+    barrel_outer_diameter: 125 mm
+    pressure: 200 bar
+    thread_diameter: 105 mm
+    thread_pitch: 2 mm
+    engaged_length: 30 mm
+    thread_position: inside
+    barrel_yield: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 157.079633
+        unit: kN
+        rel_tol: 1.0e-06
+      barrel_stress:
+        value: 43.4782609
+        unit: MPa
+        rel_tol: 1.0e-06
+      external_shear:
+        value: 21.6096037
+        unit: MPa
+        rel_tol: 1.0e-06
+      internal_shear:
+        value: 18.1405896
+        unit: MPa
+        rel_tol: 1.0e-06
+      barrel_safety:
+        value: 8.165
+        unit: '1'
+        rel_tol: 1.0e-06
+      thread_safety:
+        value: 9.48464158
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_for_equal_strength:
+        value: 25.8259627
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3109-V2
+  title: M120x2 outside, seal at 110 mm
+  kind: hand_calculation
+  source: 'The seal of 110 mm gives 190.06636 kN. The root of the thread, 117.54626 mm, leaves 2997.9618 mm²: 63.398524
+    MPa. Head of 235 MPa: its internal thread is compared with that.'
+  inputs:
+    bore_diameter: 100 mm
+    barrel_outer_diameter: 125 mm
+    pressure: 200 bar
+    thread_diameter: 120 mm
+    thread_pitch: 2 mm
+    engaged_length: 30 mm
+    thread_position: outside
+    seal_diameter: 110 mm
+    barrel_yield: 355 MPa
+    head_yield: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      barrel_stress:
+        value: 63.3985241
+        unit: MPa
+        rel_tol: 1.0e-06
+      thread_safety:
+        value: 7.06419069
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3109-B1
+  title: Barrel exactly at its yield strength
+  kind: boundary
+  source: The pressure at which 355 MPa act behind the thread gives a safety of one.
+  inputs:
+    bore_diameter: 100 mm
+    barrel_outer_diameter: 125 mm
+    pressure: 1633 bar
+    thread_diameter: 105 mm
+    thread_pitch: 2 mm
+    engaged_length: 60 mm
+    thread_position: inside
+    barrel_yield: 355 MPa
+  expect:
+    results:
+      barrel_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      barrel_stress:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: F-3109-R1
+  title: Thread wider than the barrel
+  kind: reject
+  source: No wall is left.
+  inputs:
+    bore_diameter: 100 mm
+    barrel_outer_diameter: 125 mm
+    pressure: 200 bar
+    thread_diameter: 130 mm
+    thread_pitch: 2 mm
+    engaged_length: 30 mm
+    thread_position: inside
+  expect_error: out_of_scope
+- id: F-3109-R2
+  title: Outside thread cut down to the bore
+  kind: reject
+  source: The root of the thread lies below the bore.
+  inputs:
+    bore_diameter: 100 mm
+    barrel_outer_diameter: 125 mm
+    pressure: 200 bar
+    thread_diameter: 101 mm
+    thread_pitch: 2 mm
+    engaged_length: 30 mm
+    thread_position: outside
+  expect_error: out_of_scope

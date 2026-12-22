@@ -1,0 +1,106 @@
+calculation: mechanical/F-2021
+cases:
+- id: F-2021-V1
+  title: Two pumps, a motor and three fans, heard at 4 m
+  kind: hand_calculation
+  source: 'Energies: 2 x 10^7.2 + 10^7.8 + 3 x 10^6.5 = 1.042804e+08, so 80.182028 dB(A). At 4 m the energy is a sixteenth:
+    68.140828 dB(A).'
+  inputs:
+    sources:
+    - sound_level: 72
+      count: 2
+    - sound_level: 78
+      count: 1
+    - sound_level: 65
+      count: 3
+    measured_distance: 1 m
+    listener_distance: 4 m
+    allowed_level: 70
+  expect:
+    no_warnings: true
+    results:
+      total_level:
+        value: 80.1820282
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_at_listener:
+        value: 68.1408284
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      above_loudest:
+        value: 2.18202819
+        unit: '1'
+        rel_tol: 1.0e-06
+      loudest_share:
+        value: 0.605058242
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2021-V2
+  title: Two equal machines against a limit
+  kind: hand_calculation
+  source: 'Twice the energy: 80 + 10·lg 2 = 83.010300 dB(A), limit 80.'
+  inputs:
+    sources:
+    - sound_level: 80
+      count: 2
+    allowed_level: 80
+  expect:
+    no_warnings: true
+    results:
+      total_level:
+        value: 83.0103
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_needed:
+        value: 3.01029996
+        unit: '1'
+        rel_tol: 1.0e-06
+      loudest_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2021-B1
+  title: One machine
+  kind: boundary
+  source: A single source keeps its level.
+  inputs:
+    sources:
+    - sound_level: 75
+      count: 1
+  expect:
+    results:
+      total_level:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      above_loudest:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      loudest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2021-R1
+  title: Only one distance
+  kind: reject
+  source: The distance of the data sheet is missing.
+  inputs:
+    sources:
+    - sound_level: 75
+      count: 1
+    listener_distance: 5 m
+  expect_error: missing_input
+- id: F-2021-R2
+  title: Half a pump
+  kind: reject
+  source: The number of machines is a whole number.
+  inputs:
+    sources:
+    - sound_level: 75
+      count: 1.5
+  expect_error: out_of_scope

@@ -1,0 +1,85 @@
+calculation: mechanical/F-8309
+cases:
+- id: F-8309-V1
+  title: 2 t on 200 kN/mm of oil, brackets and a frame of 8 t
+  kind: hand_calculation
+  source: 'Scanning the determinant of the two equations of motion for its zeros: 37.186866 and 61.060862 Hz. The oil alone
+    gives 50.329212 Hz.'
+  inputs:
+    mass: 2000 kg
+    hydraulic_stiffness: 200 kN/mm
+    attachment_stiffness: 500 kN/mm
+    frame_mass: 8000 kg
+    frame_stiffness: 900 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 37.1868657
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 61.060862
+        unit: Hz
+        rel_tol: 1.0e-06
+      hydraulic_frequency:
+        value: 50.3292121
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_share:
+        value: 0.7388724
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_frequency:
+        value: 53.3821908
+        unit: Hz
+        rel_tol: 1.0e-06
+      series_stiffness:
+        value: 142.857143
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: F-8309-V2
+  title: Attachment as stiff as the oil
+  kind: hand_calculation
+  source: Half the stiffness, so 1/√2 of the frequency.
+  inputs:
+    mass: 500 kg
+    hydraulic_stiffness: 80 kN/mm
+    attachment_stiffness: 80 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      natural_frequency:
+        value: 45.0158158
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_share:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8309-B1
+  title: Rigid machine
+  kind: boundary
+  source: Without the other springs only the oil counts.
+  inputs:
+    mass: 500 kg
+    hydraulic_stiffness: 80 kN/mm
+  expect:
+    results:
+      natural_frequency:
+        value: 63.6619772
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8309-R1
+  title: Frame mass without its stiffness
+  kind: reject
+  source: Both are needed.
+  inputs:
+    mass: 500 kg
+    hydraulic_stiffness: 80 kN/mm
+    frame_mass: 4000 kg
+  expect_error: missing_input

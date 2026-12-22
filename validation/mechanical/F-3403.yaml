@@ -1,0 +1,96 @@
+calculation: mechanical/F-3403
+cases:
+- id: F-3403-V1
+  title: Two stages of 1.5 m arms at 0.9 m
+  kind: hand_calculation
+  source: 'Length of the cylinder from its two eyes at 900 ± 0.001 mm: dh/dl = 4.293578. With 1000 kg and half of 300 kg,
+    11.277647 kN x 4.29358 over two cylinders.'
+  inputs:
+    load_mass: 1000 kg
+    arm_mass: 300 kg
+    arm_length: 1500 mm
+    stage_count: 2
+    platform_height: 900 mm
+    fixed_side_offset: 200 mm
+    sliding_side_offset: 1100 mm
+    cylinder_count: 2
+    platform_speed: 50 mm/s
+  expect:
+    no_warnings: true
+    results:
+      cylinder_force:
+        value: 24.2107295
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 4.29357799
+        unit: '1'
+        rel_tol: 1.0e-05
+      cylinder_length:
+        value: 330.605505
+        unit: mm
+        rel_tol: 1.0e-06
+      cylinder_speed:
+        value: 11.6452991
+        unit: mm/s
+        rel_tol: 1.0e-05
+      arm_angle:
+        value: 17.4576031
+        unit: deg
+        rel_tol: 1.0e-06
+- id: F-3403-V2
+  title: Cylinder between the feet
+  kind: hand_calculation
+  source: 'Moments on the arms give the textbook result W/tan θ, as a pull: 9.80665 kN x √3 at 30 degrees.'
+  inputs:
+    load_mass: 1000 kg
+    arm_length: 1000 mm
+    platform_height: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      cylinder_force:
+        value: -16.9856161
+        unit: kN
+        rel_tol: 1.0e-06
+      cylinder_length:
+        value: 866.025404
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3403-B1
+  title: Almost flat
+  kind: boundary
+  source: At 2.9 degrees the force is 7.9775 times the weight; flagged.
+  inputs:
+    load_mass: 1000 kg
+    arm_length: 1500 mm
+    platform_height: 75 mm
+    fixed_side_offset: 200 mm
+    sliding_side_offset: 1100 mm
+  expect:
+    warnings:
+    - very_flat
+    results:
+      cylinder_force:
+        value: 78.2325957
+        unit: kN
+        rel_tol: 1.0e-05
+- id: F-3403-R1
+  title: Higher than the arms reach
+  kind: reject
+  source: One stage of 1 m arms cannot reach 1.2 m.
+  inputs:
+    load_mass: 1000 kg
+    arm_length: 1000 mm
+    platform_height: 1200 mm
+  expect_error: out_of_scope
+- id: F-3403-R2
+  title: Cylinder that never changes its length
+  kind: reject
+  source: Between a foot and the middle hinge of the other arm the distance stays the same.
+  inputs:
+    load_mass: 1000 kg
+    arm_length: 1000 mm
+    platform_height: 500 mm
+    sliding_side_offset: 500 mm
+  expect_error: out_of_scope
