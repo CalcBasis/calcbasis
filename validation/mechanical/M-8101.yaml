@@ -1,0 +1,161 @@
+calculation: mechanical/M-8101
+cases:
+- id: M-8101-V1
+  title: Four-bar linkage
+  kind: hand_calculation
+  source: '4 links, 4 pins: 3·3 − 2·4 = 1.'
+  inputs:
+    links: 4
+    joints_1: 4
+    drives: 1
+  expect:
+    no_warnings: true
+    results:
+      mobility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joints:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loops:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-V2
+  title: Cam with roller follower
+  kind: hand_calculation
+  source: 'Frame, cam, follower, roller: 3 one-freedom joints and one cam contact give 9 − 6 − 1 = 2; the roller
+    turns idle, so 1 is left.'
+  inputs:
+    links: 4
+    joints_1: 3
+    joints_2: 1
+    idle_freedoms: 1
+  expect:
+    no_warnings: true
+    results:
+      count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mobility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-V3
+  title: Stewart platform
+  kind: hand_calculation
+  source: 'Base, platform and 6 legs of 2 parts: 14 links; 6 sliders, 6 universal and 6 ball joints: 6·13 − 6·5
+    − 6·4 − 6·3 = 6.'
+  inputs:
+    links: 14
+    motion: spatial
+    joints_1: 6
+    joints_2: 6
+    joints_3: 6
+    drives: 6
+  expect:
+    no_warnings: true
+    results:
+      mobility:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joints:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loops:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-V4
+  title: Spatial slider crank
+  kind: hand_calculation
+  source: '4 links with pin, two ball joints and slider: 18 − 5 − 3 − 3 − 5 = 2; the rod turns idle about its own
+    axis.'
+  inputs:
+    links: 4
+    motion: spatial
+    joints_1: 2
+    joints_3: 2
+    idle_freedoms: 1
+  expect:
+    no_warnings: true
+    results:
+      count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mobility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-B1
+  title: Triangle
+  kind: boundary
+  source: '3 links and 3 pins: 6 − 6 = 0, a fixed structure.'
+  inputs:
+    links: 3
+    joints_1: 3
+  expect:
+    warnings:
+    - structure
+    results:
+      mobility:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-8101-B2
+  title: Four-bar linkage counted in space
+  kind: boundary
+  source: '6·3 − 4·5 = −2: a planar linkage has three repeated constraints in space.'
+  inputs:
+    links: 4
+    motion: spatial
+    joints_1: 4
+  expect:
+    warnings:
+    - overconstrained
+    results:
+      mobility:
+        value: -2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-B3
+  title: The same with its repeated constraints
+  kind: boundary
+  source: −2 + 3 = 1; two drives are one too many.
+  inputs:
+    links: 4
+    motion: spatial
+    joints_1: 4
+    redundant_constraints: 3
+    drives: 2
+  expect:
+    warnings:
+    - drives_do_not_match
+    results:
+      mobility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8101-R1
+  title: Ball joint in a plane
+  kind: reject
+  source: A joint in a plane leaves at most two freedoms.
+  inputs:
+    links: 4
+    joints_1: 3
+    joints_3: 1
+  expect_error: conflicting_inputs
+- id: M-8101-R2
+  title: Too few joints
+  kind: reject
+  source: Two joints cannot connect four links.
+  inputs:
+    links: 4
+    joints_1: 2
+  expect_error: invalid_value

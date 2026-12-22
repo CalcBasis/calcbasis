@@ -1,0 +1,26 @@
+---
+/** Band brake with a lever. Slots: F, l, a1, a2, F1, F2, beta, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 150, cy = 110, R = 76, yl = 218, x1 = cx - R, x2 = cx + R, px = 108, xf = 402;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="Band brake: a band around a drum is pulled tight by a lever; both ends of the band are fixed to the lever.">
+  <Defs />
+  <circle cx={cx} cy={cy} r={R - 3} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="12" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${x1} ${yl} V${cy} A${R} ${R} 0 0 1 ${x2} ${cy} V${yl}`} fill="none" stroke="#c27a5f" stroke-width="6" />
+  <path d={`M${px} ${yl} l-12 22 h24 z`} fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x={x1 - 12} y={yl - 6} width={xf - x1 + 22} height="12" rx="5" fill="#dfe6e8" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><circle cx={x1} cy={yl} r="4" /><circle cx={x2} cy={yl} r="4" /><circle cx={px} cy={yl} r="4.5" /></g>
+  <rect x={px - 20} y={yl + 22} width="40" height="8" fill="url(#hatch)" /><line x1={px - 20} y1={yl + 22} x2={px + 20} y2={yl + 22} stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <line x1={x1} y1={yl + 8} x2={x1} y2="272" /><line x1={px} y1={yl + 31} x2={px} y2="298" /><line x1={x2} y1={yl + 8} x2={x2} y2="272" /><line x1={xf} y1={yl + 8} x2={xf} y2="298" />
+    <line x1={x1} y1="266" x2={px} y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={px} y1="266" x2={x2} y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={px} y1="292" x2={xf} y2="292" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - 52} y1={cy} x2={cx + 52} y2={cy} stroke-dasharray="4 3" /><path d={`M${cx - 38} ${cy} A38 38 0 0 1 ${cx + 38} ${cy}`} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx - 54} ${cy + 26} A60 60 0 0 1 ${cx - 54} ${cy - 26}`} stroke-width="1.6" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - R + 3} x2="292" y2={cy - R + 3} /><line x1={cx} y1={cy + R - 3} x2="292" y2={cy + R - 3} /><line x1="286" y1={cy - R + 3} x2="286" y2={cy + R - 3} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={xf} y1={yl - 60} x2={xf} y2={yl - 8} marker-end="url(#af)" /><line x1={x1 - 14} y1="150" x2={x1 - 14} y2="194" marker-end="url(#af)" /><line x1={x2 + 14} y1="158" x2={x2 + 14} y2="204" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.a1} x={(x1 + px) / 2} y="260" anchor="middle" /><Sym s={l.a2} x={(px + x2) / 2 + 12} y="260" anchor="middle" /><Sym s={l.l} x={(px + xf) / 2 + 30} y="286" anchor="middle" /><Sym s={l.beta} x={cx} y={cy - 44} anchor="middle" /><Sym s={l.D} x="293" y={cy + 5} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={xf - 9} y={yl - 40} anchor="end" /><Sym s={l.F1} x={x1 - 22} y="178" anchor="end" /><Sym s={l.F2} x={x2 + 23} y="188" /></g>
+</svg>

@@ -1,0 +1,19 @@
+---
+/** Speed over time. Clutch: n1, n2, ns, ts. Brake: n, nb (speed when the brake closes), td, tb, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 66, y0 = 214, top = 26, stop = Boolean(l.tb);
+const td = 140, te = stop ? 340 : 270, a = 62, b = stop ? 48 : 176, c = 104;
+---
+<svg class="fig" viewBox={stop ? "0 0 440 280" : "0 0 440 262"} role="img" aria-label={stop ? "Speed over time: after a delay the brake closes and the speed falls to zero." : "Speed over time: the driving side slows down, the driven side speeds up until both turn together."}>
+  <Defs />
+  {stop ? <path d={`M${td} ${b} L${te} ${y0} H${td} z`} fill="#e7b9a4" opacity="0.55" /> : <path d={`M${x0} ${a} L${te} ${c} L${x0} ${b} z`} fill="#e7b9a4" opacity="0.55" />}
+  <g fill="none" stroke="#14232b" stroke-width="1.3"><line x1={x0} y1={y0} x2="412" y2={y0} marker-end="url(#ah)" /><line x1={x0} y1={y0} x2={x0} y2={top - 8} marker-end="url(#ah)" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3">{stop ? <g><line x1={td} y1={b} x2={td} y2={y0 + 58} /><line x1={te} y1={y0} x2={te} y2={y0 + 58} /><line x1={x0} y1={y0} x2={x0} y2={y0 + 58} /><line x1={x0} y1={b} x2={td} y2={b} /></g> : <g><line x1={te} y1={c} x2={te} y2={y0 + 26} /><line x1={x0} y1={c} x2={te} y2={c} /><line x1={x0} y1={y0} x2={x0} y2={y0 + 26} /></g>}</g>
+  <g fill="none" stroke="#b93a0a" stroke-width="2.6" stroke-linejoin="round">{stop ? <path d={`M${x0} ${a + 10} L${td} ${b} L${te} ${y0}`} /> : <path d={`M${x0} ${a} L${te} ${c} H396`} />}</g>
+  {!stop && <path d={`M${x0} ${b} L${te} ${c}`} fill="none" stroke="#1f5f7a" stroke-width="2.6" />}
+  <g fill="none" stroke="#3a4a52" stroke-width="1">{stop ? <g><line x1={x0} y1={y0 + 31} x2={td} y2={y0 + 31} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={td} y1={y0 + 31} x2={te} y2={y0 + 31} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={x0} y1={y0 + 54} x2={te} y2={y0 + 54} marker-start="url(#ah)" marker-end="url(#ah)" /></g> : <line x1={x0} y1={y0 + 20} x2={te} y2={y0 + 20} marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym halo">{stop ? <g><Sym s={l.n} x={x0 - 8} y={a + 18} anchor="end" /><Sym s={l.nb} x={x0 - 8} y={b} anchor="end" /><Sym s={l.td} x={(x0 + td) / 2} y={y0 + 24} anchor="middle" /><Sym s={l.tb} x={(td + te) / 2} y={y0 + 24} anchor="middle" /><Sym s={l.t} x={te + 9} y={y0 + 59} /></g> : <g><Sym s={l.n1} x={x0 - 8} y={a + 5} anchor="end" /><Sym s={l.n2} x={x0 - 8} y={b + 5} anchor="end" /><Sym s={l.ns} x={x0 - 8} y={c + 5} anchor="end" /><Sym s={l.ts} x={(x0 + te) / 2} y={y0 + 40} anchor="middle" /></g>}</g>
+</svg>

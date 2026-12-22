@@ -1,0 +1,114 @@
+calculation: mechanical/F-4106
+cases:
+- id: F-4106-V1
+  title: 210 bar down to 80 bar at 40 L/min
+  kind: hand_calculation
+  source: The open valve needs 10 x (40/60)² = 4.444444 bar, so it regulates. 130 bar x 40 L/min = 8.666667 kW, and 0.8
+    L/min of pilot oil at 210 bar 0.2800 kW.
+  inputs:
+    inlet_pressure: 210 bar
+    set_pressure: 80 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 10 bar
+    flow: 40 L/min
+    pilot_flow: 0.8 L/min
+  expect:
+    no_warnings: true
+    results:
+      outlet_pressure:
+        value: 80.0
+        unit: bar
+        rel_tol: 1.0e-06
+      valve_drop:
+        value: 130.0
+        unit: bar
+        rel_tol: 1.0e-06
+      least_inlet_pressure:
+        value: 84.4444444
+        unit: bar
+        rel_tol: 1.0e-06
+      throttle_loss:
+        value: 8.66666667
+        unit: kW
+        rel_tol: 1.0e-06
+      pilot_loss:
+        value: 0.28
+        unit: kW
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 8.94666667
+        unit: kW
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 40.8
+        unit: L/min
+        rel_tol: 1.0e-06
+      useful_share:
+        value: 0.373482726
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 11.0940039
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4106-V2
+  title: Inlet pressure too low
+  kind: hand_calculation
+  source: 'At 85 bar and 60 L/min the open valve takes 10 bar: 75 bar are left, less than the 80 bar set.'
+  inputs:
+    inlet_pressure: 85 bar
+    set_pressure: 80 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 10 bar
+    flow: 60 L/min
+  expect:
+    warnings:
+    - valve_does_not_regulate
+    results:
+      outlet_pressure:
+        value: 75.0
+        unit: bar
+        rel_tol: 1.0e-06
+      least_inlet_pressure:
+        value: 90.0
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 84.8528137
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4106-B1
+  title: Inlet just high enough
+  kind: boundary
+  source: At 90 bar and 60 L/min exactly 80 bar are left.
+  inputs:
+    inlet_pressure: 90 bar
+    set_pressure: 80 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 10 bar
+    flow: 60 L/min
+  expect:
+    results:
+      outlet_pressure:
+        value: 80.0
+        unit: bar
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4106-R1
+  title: Valve far too small
+  kind: reject
+  source: 300 L/min through this valve need 250 bar.
+  inputs:
+    inlet_pressure: 210 bar
+    set_pressure: 80 bar
+    rated_flow: 60 L/min
+    rated_pressure_drop: 10 bar
+    flow: 300 L/min
+  expect_error: out_of_scope

@@ -1,0 +1,151 @@
+calculation: mechanical/M-7108
+cases:
+- id: M-7108-V1
+  title: Four shoes at twice the engagement speed
+  kind: hand_calculation
+  source: F_c = 0.2·0.05·188.496² = 355.30576 N, a quarter of it is held by the spring; T = 4·0.3·266.47932·0.075
+    = 23.983139 N·m.
+  inputs:
+    shoes: 4
+    shoe_mass:
+      value: 0.2
+      unit: kg
+    mass_radius:
+      value: 50
+      unit: mm
+    drum_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.3
+    speed:
+      value: 1800
+      unit: rpm
+    engagement_speed:
+      value: 900
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      centrifugal_force:
+        value: 355.305758
+        unit: N
+        rel_tol: 1.0e-06
+      shoe_spring_force:
+        value: 88.8264396
+        unit: N
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 23.9831387
+        unit: N*m
+        rel_tol: 1.0e-06
+      power:
+        value: 4.52071514
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7108-X1
+  title: Speed for a wanted torque
+  kind: cross_check
+  source: 'Speed at which the torque of the four shoes reaches 40 N·m found by bisection: 2268.725662 rpm.'
+  inputs:
+    shoes: 4
+    shoe_mass:
+      value: 0.2
+      unit: kg
+    mass_radius:
+      value: 50
+      unit: mm
+    drum_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.3
+    speed:
+      value: 2500
+      unit: rpm
+    spring_force:
+      value: 120
+      unit: N
+    required_torque:
+      value: 40
+      unit: N*m
+    shoe_area:
+      value: 1500
+      unit: mm**2
+    allowable_pressure:
+      value: 0.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      speed_for_torque:
+        value: 2268.72566
+        unit: rpm
+        rel_tol: 1.0e-06
+      touch_speed:
+        value: 1046.07303
+        unit: rpm
+        rel_tol: 1.0e-06
+      pressure:
+        value: 0.37692613
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7108-B1
+  title: Just at the engagement speed
+  kind: boundary
+  source: At the engagement speed the spring still carries the whole centrifugal force.
+  inputs:
+    shoes: 4
+    shoe_mass:
+      value: 0.2
+      unit: kg
+    mass_radius:
+      value: 50
+      unit: mm
+    drum_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.3
+    speed:
+      value: 900
+      unit: rpm
+    engagement_speed:
+      value: 900
+      unit: rpm
+  expect:
+    warnings:
+    - not_engaged
+    results:
+      normal_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      friction_torque:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      centrifugal_force:
+        value: 88.8264396
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-7108-R1
+  title: Centre of mass outside the drum
+  kind: reject
+  source: 80 mm is outside a drum of 75 mm radius.
+  inputs:
+    shoes: 4
+    shoe_mass:
+      value: 0.2
+      unit: kg
+    mass_radius:
+      value: 80
+      unit: mm
+    drum_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.3
+    speed:
+      value: 900
+      unit: rpm
+    engagement_speed:
+      value: 500
+      unit: rpm
+  expect_error: invalid_value

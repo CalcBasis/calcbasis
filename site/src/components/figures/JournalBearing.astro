@@ -1,0 +1,32 @@
+---
+/** Shaft in a plain bearing: off centre under load with h and phi, or centred. The gap is drawn much too large. Slots: D, c, h, phi, F, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 220, cy = 140, R = 96, r = 76;
+const off = l.h ? 14 : 0, tilt = (l.h ? 40 : 0) * Math.PI / 180;
+const sx = cx + off * Math.sin(tilt), sy = cy + off * Math.cos(tilt);
+const ux = Math.sin(tilt), uy = Math.cos(tilt);
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Section across a plain bearing. The shaft turns in the oil-filled bore.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d={`M${cx - 126} ${cy} a126 126 0 1 0 252 0 a126 126 0 1 0 -252 0 M${cx - R} ${cy} a${R} ${R} 0 1 1 ${2 * R} 0 a${R} ${R} 0 1 1 ${-2 * R} 0`} fill="url(#hatch)" fill-rule="evenodd" />
+    <circle cx={cx} cy={cy} r={R} fill="#f6e3b8" /><circle cx={sx} cy={sy} r={r} fill="#eef2f3" />
+  </g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <line x1={cx - 12} y1={cy} x2={cx + 12} y2={cy} /><line x1={cx} y1={cy - 12} x2={cx} y2={cy + 12} />
+    <line x1={sx - r * Math.cos(0.5)} y1={sy - r * Math.sin(0.5)} x2={sx + r * Math.cos(0.5)} y2={sy + r * Math.sin(0.5)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    {l.phi && <g><line x1={cx} y1={cy} x2={cx} y2={cy + 72} stroke-dasharray="6 4" /><line x1={cx} y1={cy} x2={cx + 72 * ux} y2={cy + 72 * uy} stroke-dasharray="6 4" /><path d={`M${cx} ${cy + 58} A58 58 0 0 0 ${cx + 58 * ux} ${cy + 58 * uy}`} marker-end="url(#ah)" /></g>}
+    {l.h && <g><line x1={cx + (R + 34) * ux} y1={cy + (R + 34) * uy} x2={cx + R * ux} y2={cy + R * uy} marker-end="url(#ah)" /><line x1={cx + 62 * ux} y1={cy + 62 * uy} x2={sx + r * ux} y2={sy + r * uy} marker-end="url(#ah)" /></g>}
+    {l.c && <g><line x1={cx + R + 44} y1={cy} x2={cx + R} y2={cy} marker-end="url(#ah)" /><line x1={cx + r - 26} y1={cy} x2={cx + r} y2={cy} marker-end="url(#ah)" /></g>}
+  </g>
+  <g fill="none" stroke="#b93a0a" stroke-width="2.6">
+    {l.F && <line x1={sx} y1={sy - 66} x2={sx} y2={sy - 14} marker-end="url(#af)" />}
+    <path d={`M${sx - 34} ${sy - 49} A60 60 0 0 0 ${sx - 60} ${sy + 4}`} marker-end="url(#af)" />
+  </g>
+  <g class="sym halo"><Sym s={l.D} x={sx + 34} y={sy + 10} />
+    {l.h && <Sym s={l.h} x={cx + (R + 38) * ux} y={cy + (R + 38) * uy + 6} />}{l.c && <Sym s={l.c} x={cx + R + 46} y={cy - 5} />}{l.phi && <Sym s={l.phi} x={cx + 9} y={cy + 52} />}</g>
+  <g class="sym load halo">{l.F && <Sym s={l.F} x={sx + 9} y={sy - 40} />}<Sym s={l.n} x={sx - 46} y={sy - 8} /></g>
+</svg>

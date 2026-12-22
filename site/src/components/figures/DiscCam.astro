@@ -1,0 +1,24 @@
+---
+/** Disc cam with a roller follower. Slots: Db, Dr, e, al, F, T, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { camPath, follower } from "../../lib/cam-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = { cx: 186, cy: 188, base: 58, roller: 17, lift: 46, offset: l.e ? 22 : 0 }, turn = 52, f = follower(c, turn), up = 88; const nx = Math.sin(f.alpha), ny = Math.cos(f.alpha);
+---
+<svg class="fig" viewBox="0 -8 440 294" role="img" aria-label="Disc cam that lifts a roller follower. The contact normal leans against the direction of motion by the pressure angle.">
+  <Defs />
+  <path d={camPath(c, turn)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={c.cx} cy={c.cy} r={c.base} stroke-dasharray="5 3" /><line x1={c.cx - 14} y1={c.cy} x2={c.cx + 14} y2={c.cy} /><line x1={c.cx} y1={c.cy + 14} x2={c.cx} y2={l.e ? 24 : c.cy - 14} /></g>
+  <circle cx={c.cx} cy={c.cy} r="9" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x={f.x - 6} y="34" width="12" height={f.y - 34} fill="#dfe6e8" /><rect x={f.x + 7} y="40" width="13" height="28" fill="url(#hatch)" /><rect x={f.x - 20} y="40" width="13" height="28" fill="url(#hatch)" /><circle cx={f.x} cy={f.y} r={c.roller} fill="#ffffff" /><circle cx={f.x} cy={f.y} r="4" fill="#14232b" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <line x1={f.kx - nx * -24} y1={f.ky + ny * 24} x2={f.x - nx * up} y2={f.y - ny * up} stroke-dasharray="8 3 2 3" />
+    {l.al && <path d={`M${f.x} ${f.y - 64} A64 64 0 0 0 ${f.x - nx * 64} ${f.y - ny * 64}`} marker-end="url(#ah)" />}
+    {l.e && <g><line x1={f.x} y1="34" x2={f.x} y2="24" /><line x1={c.cx - 22} y1="29" x2={c.cx} y2="29" marker-end="url(#ah)" /><line x1={f.x + 22} y1="29" x2={f.x} y2="29" marker-end="url(#ah)" /></g>}
+    {l.Dr && <g><line x1={f.x + 12} y1={f.y - 12} x2={f.x - 12} y2={f.y + 12} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={f.x + 12} y1={f.y - 12} x2={f.x + 40} y2={f.y - 40} /></g>}
+    {l.Db && <g><line x1={c.cx + 41} y1={c.cy + 41} x2={c.cx - 41} y2={c.cy - 41} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={c.cx + 41} y1={c.cy + 41} x2={c.cx + 84} y2={c.cy + 84} /></g>}
+    <path d={`M${c.cx + 30} ${c.cy - 8} A31 31 0 0 0 ${c.cx - 8} ${c.cy - 30}`} stroke-width="1.6" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.al} x={f.x - nx * 42 - 18} y={f.y - 74 - 8} anchor="end" /><Sym s={l.e} x={f.x + 28} y="26" /><Sym s={l.Dr} x={f.x + 44} y={f.y - 40} /><Sym s={l.Db} x={c.cx + 90} y={c.cy + 90} /></g>
+</svg>

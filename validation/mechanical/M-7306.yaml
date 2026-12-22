@@ -1,0 +1,186 @@
+calculation: mechanical/M-7306
+cases:
+- id: M-7306-V1
+  title: Belt, two gear stages, four bearings, coupling
+  kind: hand_calculation
+  source: η = 0.96·0.98²·0.99⁴·0.99 = 0.876787; i = 2.5·4² = 40; 3 kW at the load need 3.42158 kW.
+  inputs:
+    load_power:
+      value: 3
+      unit: kW
+    load_speed:
+      value: 36
+      unit: rpm
+    stages:
+    - efficiency: 0.96
+      ratio: 2.5
+      count: 1
+    - efficiency: 0.98
+      ratio: 4
+      count: 2
+    - efficiency: 0.99
+      ratio: 1
+      count: 4
+    - efficiency: 0.99
+      ratio: 1
+      count: 1
+    motor_power:
+      value: 4
+      unit: kW
+    service_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 87.679761
+        unit: percent
+        rel_tol: 1.0e-06
+      total_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_power:
+        value: 3.42154217
+        unit: kW
+        rel_tol: 1.0e-06
+      input_speed:
+        value: 1440.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      power_utilization:
+        value: 94.0924097
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7306-X1
+  title: Worm gear and chain, torque given
+  kind: cross_check
+  source: 'Torque and speed followed stage by stage from the load to the motor: 18.7848060 N·m at 1488.000 rpm.'
+  inputs:
+    load_torque:
+      value: 850
+      unit: N*m
+    load_speed:
+      value: 24
+      unit: rpm
+    stages:
+    - efficiency: 0.8
+      ratio: 20
+      count: 1
+    - efficiency: 0.97
+      ratio: 1
+      count: 1
+    - efficiency: 0.95
+      ratio: 3.1
+      count: 1
+    - efficiency: 0.99
+      ratio: 1
+      count: 1
+    motor_efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      input_torque:
+        value: 18.784806
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_speed:
+        value: 1488.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      input_power:
+        value: 2.92710475
+        unit: kW
+        rel_tol: 1.0e-06
+      lost_power:
+        value: 0.790821744
+        unit: kW
+        rel_tol: 1.0e-06
+      electrical_power:
+        value: 3.3262554
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7306-B1
+  title: One stage without loss
+  kind: boundary
+  source: 'With η = 1 and i = 1 the motor gives what the load takes: 1 kW and 10 N·m.'
+  inputs:
+    load_power:
+      value: 1
+      unit: kW
+    load_torque:
+      value: 10
+      unit: N*m
+    stages:
+    - efficiency: 1
+      ratio: 1
+      count: 1
+    motor_power:
+      value: 1
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      input_power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 10.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      input_speed:
+        value: 954.929659
+        unit: rpm
+        rel_tol: 1.0e-06
+      lost_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      power_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7306-W1
+  title: Self-locking worm and a small motor
+  kind: boundary
+  source: 1 kW through a worm with 40 % needs 2.5 kW.
+  inputs:
+    load_power:
+      value: 1
+      unit: kW
+    load_speed:
+      value: 10
+      unit: rpm
+    stages:
+    - efficiency: 0.4
+      ratio: 60
+      count: 1
+    motor_power:
+      value: 2.2
+      unit: kW
+  expect:
+    warnings:
+    - self_locking
+    - motor_too_small
+    results:
+      input_power:
+        value: 2.5
+        unit: kW
+        rel_tol: 1.0e-06
+      input_speed:
+        value: 600.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-7306-R1
+  title: Only the speed given
+  kind: reject
+  source: Power or torque is missing.
+  inputs:
+    load_speed:
+      value: 10
+      unit: rpm
+    stages:
+    - efficiency: 0.9
+      ratio: 2
+      count: 1
+  expect_error: missing_input

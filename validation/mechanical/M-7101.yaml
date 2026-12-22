@@ -1,0 +1,149 @@
+calculation: mechanical/M-7101
+cases:
+- id: M-7101-V1
+  title: Worn-in single disc clutch
+  kind: hand_calculation
+  source: r_m = (300 + 200)/4 = 125 mm; T = 2·0.3·4000·0.125 = 300 N·m; p_max = 2·4000/(π·200·100) = 0.127324 MPa.
+  inputs:
+    outer_diameter:
+      value: 300
+      unit: mm
+    inner_diameter:
+      value: 200
+      unit: mm
+    friction_coefficient: 0.3
+    axial_force:
+      value: 4000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      friction_torque:
+        value: 300.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      effective_radius:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.127323954
+        unit: MPa
+        rel_tol: 1.0e-06
+      usable_torque:
+        value: 300.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7101-X1
+  title: New linings, needed force
+  kind: cross_check
+  source: Pressure and friction integrated over the ring give r_m = 99.230769 mm. With K = 1.5 the clutch has to
+    slip at 270 N·m.
+  inputs:
+    outer_diameter:
+      value: 240
+      unit: mm
+    inner_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.35
+    required_torque:
+      value: 180
+      unit: N*m
+    service_factor: 1.5
+    lining_state: new
+    speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      clamp_force:
+        value: 3887.04319
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 0.141001057
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_radius:
+        value: 99.2307692
+        unit: mm
+        rel_tol: 1.0e-06
+      rim_speed:
+        value: 18.8495559
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-7101-B1
+  title: Lining exactly at its allowable pressure
+  kind: boundary
+  source: The integral over the worn-in ring gives 0.25 MPa at 5301.437603 N.
+  inputs:
+    outer_diameter:
+      value: 240
+      unit: mm
+    inner_diameter:
+      value: 150
+      unit: mm
+    friction_coefficient: 0.35
+    axial_force:
+      value: 5301.43760293
+      unit: N
+    allowable_pressure:
+      value: 0.25
+      unit: MPa
+    friction_faces: 4
+  expect:
+    no_warnings: true
+    results:
+      pressure_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      torque_at_allowable:
+        value: 723.646233
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 723.646233
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7101-W1
+  title: Very wide ring
+  kind: boundary
+  source: An inner diameter of 0.3 times the outer one is outside the usual range; r_m = (200 + 60)/4 = 65 mm.
+  inputs:
+    outer_diameter:
+      value: 200
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+    friction_coefficient: 0.3
+    axial_force:
+      value: 1000
+      unit: N
+  expect:
+    warnings:
+    - ring_shape
+    results:
+      friction_torque:
+        value: 39.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7101-R1
+  title: Diameters swapped
+  kind: reject
+  source: The inner diameter must be the smaller one.
+  inputs:
+    outer_diameter:
+      value: 150
+      unit: mm
+    inner_diameter:
+      value: 240
+      unit: mm
+    friction_coefficient: 0.3
+    axial_force:
+      value: 1000
+      unit: N
+  expect_error: invalid_value

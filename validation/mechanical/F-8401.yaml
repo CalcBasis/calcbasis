@@ -1,0 +1,122 @@
+calculation: mechanical/F-8401
+cases:
+- id: F-8401-P1
+  title: 'Omron example: 1,000,000 operations'
+  kind: published
+  source: 'Omron: B10d 1,000,000 and 100,000 operations per year. Printed: 100 years and a PFHD of 1.14E-06 per hour.'
+  inputs:
+    b10d: 1000000
+    operations_per_year: 100000 1/year
+  expect:
+    no_warnings: true
+    results:
+      mttfd:
+        value: 100.0
+        unit: year
+        rel_tol: 1.0e-06
+      failure_rate:
+        value: 1.14e-06
+        unit: 1/h
+        rel_tol: 0.004
+- id: F-8401-V1
+  title: Valve with a B10 of 10 million, 10 s cycle
+  kind: hand_calculation
+  source: '1382400 operations a year. B10d = 20 million, so 144.67593 years, counted as 100. After 14.46759 years 10 % have
+    failed dangerously: one replacement in 20 years.'
+  inputs:
+    b10: 10000000
+    days_per_year: 240
+    hours_per_day: 16
+    cycle_time: 10 s
+    planned_use: 20 year
+  expect:
+    warnings:
+    - replace_in_time
+    results:
+      operations_used:
+        value: 1382400.0
+        unit: 1/year
+        rel_tol: 1.0e-06
+      b10d_used:
+        value: 20000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mttfd:
+        value: 144.675926
+        unit: year
+        rel_tol: 1.0e-06
+      mttfd_capped:
+        value: 100.0
+        unit: year
+        rel_tol: 1.0e-06
+      replacement_time:
+        value: 14.4675926
+        unit: year
+        rel_tol: 1.0e-06
+      replacements:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8401-V2
+  title: Fast cycle on a weak part
+  kind: hand_calculation
+  source: '400,000 dangerous-failure operations at 2,000,000 a year: 2 years, replaced every 0.2 years.'
+  inputs:
+    b10d: 400000
+    operations_per_year: 2000000 1/year
+  expect:
+    warnings:
+    - very_short_life
+    results:
+      mttfd:
+        value: 2.0
+        unit: year
+        rel_tol: 1.0e-06
+      replacement_time:
+        value: 0.2
+        unit: year
+        rel_tol: 1.0e-06
+- id: F-8401-B1
+  title: Use as long as the part lasts
+  kind: boundary
+  source: '2,000,000 operations at 100,000 a year last 20 years: no replacement in 20 years.'
+  inputs:
+    b10d: 2000000
+    operations_per_year: 100000 1/year
+    planned_use: 20 year
+  expect:
+    results:
+      replacement_time:
+        value: 20.0
+        unit: year
+        rel_tol: 1.0e-06
+      replacements:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mttfd:
+        value: 200.0
+        unit: year
+        rel_tol: 1.0e-06
+      mttfd_capped:
+        value: 100.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: F-8401-R1
+  title: Both life values
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    b10d: 1000000
+    b10: 500000
+    operations_per_year: 100000 1/year
+  expect_error: invalid_value
+- id: F-8401-R2
+  title: No cycle time
+  kind: reject
+  source: The number of operations is not known.
+  inputs:
+    b10d: 1000000
+    days_per_year: 240
+    hours_per_day: 16
+  expect_error: missing_input

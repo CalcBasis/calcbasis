@@ -1,0 +1,27 @@
+---
+/** Two kinds of overload release: a shear pin between flanges and a ball held in its seat by a spring. Slots: d, F, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import Coil from "./Coil.astro";
+import { coil, straight } from "../../lib/coil";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const bx = 322, by = 150, r = 20, spring = coil(4, 12, straight(bx, 72, bx, by - r - 9));
+const k = r * Math.SQRT1_2;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Left: a pin through two flanges that shears where they meet. Right: a ball that a spring presses into a seat with sloping flanks.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    {[-1, 1].map((s) => <g><rect x="56" y={s < 0 ? 58 : 134} width="44" height="70" fill="url(#hatch)" /><rect x="124" y={s < 0 ? 58 : 134} width="44" height="70" fill="url(#hatch)" /></g>)}
+    <rect x="100" y="58" width="24" height="70" fill="#e7b9a4" /><rect x="100" y="134" width="24" height="70" fill="#e7b9a4" /><path d="M100 128 L124 128 L124 134 L100 134 Z" fill="#e7b9a4" stroke="none" /><path d="M100 128 V134 M124 128 V134" />
+    <path d={`M250 60 H${bx - r - 2} V${by - 6} H250 Z M${bx + r + 2} 60 H394 V${by - 6} H${bx + r + 2} Z`} fill="url(#hatch)" /><rect x="250" y="52" width="144" height="10" fill="#dfe6e8" />
+    <path d={`M250 ${by} H${bx - k - (by + k - by)} L${bx - 8} ${by + 2 * k - 8 + 0} H${bx + 8} L${bx + 2 * k} ${by} H394 V212 H250 Z`} fill="#dfe6e8" />
+  </g>
+  <Coil {...spring} wire={6} />
+  <circle cx={bx} cy={by} r={r} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="100" y1="44" x2="100" y2="30" /><line x1="124" y1="44" x2="124" y2="30" /><line x1="74" y1="36" x2="100" y2="36" marker-end="url(#ah)" /><line x1="150" y1="36" x2="124" y2="36" marker-end="url(#ah)" />
+    <line x1={bx - 8} y1={by + 2 * k - 8} x2={bx + 74} y2={by + 2 * k - 8} stroke-dasharray="4 3" /><line x1={bx + 2 * k} y1={by} x2={bx + 2 * k + 20} y2={by - 20} stroke-dasharray="4 3" /><path d={`M${bx + 58} ${by + 2 * k - 8} A50 50 0 0 0 ${bx + 8 + 50 * Math.SQRT1_2} ${by + 2 * k - 8 - 50 * Math.SQRT1_2}`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={bx} y1="14" x2={bx} y2="50" marker-end="url(#af)" /><line x1="172" y1="92" x2="212" y2="92" marker-end="url(#af)" /><line x1="52" y1="170" x2="12" y2="170" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="154" y="41" /><Sym s={l.a} x={bx + 80} y={by + 12} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={bx + 9} y="30" /></g>
+</svg>

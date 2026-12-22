@@ -1,0 +1,21 @@
+---
+/** Bush pressed into a round housing, seen along the axis. Slots: d, D, Dh, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 206, cy = 140, a = 50, b = 72, c = 122;
+const pt = (r: number, g: number) => [cx + r * Math.cos(g * Math.PI / 180), cy - r * Math.sin(g * Math.PI / 180)];
+const dim = (r: number, g: number) => { const [x1, y1] = pt(r, g), [x2, y2] = pt(r, g + 180); return { x1, y1, x2, y2 }; };
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Front view of a bush in a round housing. The housing presses on the bush from all sides and its bore gets smaller.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><circle cx={cx} cy={cy} r={c} fill="#eef2f3" /><circle cx={cx} cy={cy} r={b} fill="#e7b9a4" /><circle cx={cx} cy={cy} r={a} fill="#ffffff" /></g>
+  <circle cx={cx} cy={cy} r={a - 6} fill="none" stroke="#b93a0a" stroke-width="1.4" stroke-dasharray="6 4" />
+  <g stroke="#b93a0a" stroke-width="2">{[15, 55, 90, 125, 165, 235, 270, 305].map((g) => { const [x1, y1] = pt(b + 22, g), [x2, y2] = pt(b + 1, g); return <line x1={x1} y1={y1} x2={x2} y2={y2} marker-end="url(#af)" />; })}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line {...dim(a, 35)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - b} x2="376" y2={cy - b} stroke-dasharray="2 3" /><line x1={cx} y1={cy + b} x2="376" y2={cy + b} stroke-dasharray="2 3" /><line x1="368" y1={cy - b} x2="368" y2={cy + b} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - c} x2="418" y2={cy - c} stroke-dasharray="2 3" /><line x1={cx} y1={cy + c} x2="418" y2={cy + c} stroke-dasharray="2 3" /><line x1="410" y1={cy - c} x2="410" y2={cy + c} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.d} x={cx - 4} y={cy - 12} anchor="end" /><Sym s={l.D} x="361" y={cy + 5} anchor="end" /><Sym s={l.Dh} x="403" y={cy - 90} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.p} x={cx - b - 30} y={cy + 6} anchor="end" /></g>
+</svg>

@@ -1,0 +1,27 @@
+---
+/** Conical compression spring. Slots: D1 (small end), D2 (large end), p (pitch), d, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x = 216, floor = 226, top = 70, n = 5, r1 = 34, r2 = 92, t = 12, y1 = floor - 14, y2 = top + 14;
+const at = (i: number) => { const u = i / (2 * n), r = r2 + (r1 - r2) * u; return [x + (i % 2 ? 1 : -1) * r, y1 + (y2 - y1) * u]; };
+const piece = (i: number) => [...at(i), ...at(i + 1)];
+const all = Array.from({ length: 2 * n }, (_, i) => i), far = all.filter((i) => i % 2).map(piece), near = all.filter((i) => i % 2 === 0).map(piece);
+const q = at(3), w = at(5), z = at(6);
+import Coil from "./Coil.astro";
+---
+<svg class="fig" viewBox="0 0 440 282" role="img" aria-label="A conical compression spring that stands on its wide end, with the force on its narrow end.">
+  <Defs />
+  <rect x="88" y={floor} width="256" height="9" fill="url(#hatch)" /><line x1="88" y1={floor} x2="344" y2={floor} stroke="#14232b" stroke-width="1.5" />
+  <Coil near={near as any} far={far as any} wire={t} />
+  <rect x={x - 50} y={top - 2} width="100" height="9" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={x} y1="44" x2={x} y2={floor + 16} stroke-dasharray="12 4 2 4" />
+    <line x1={x - r2} y1={floor - 6} x2={x - r2} y2="262" /><line x1={x + r2} y1={floor - 6} x2={x + r2} y2="262" /><line x1={x - r2} y1="256" x2={x + r2} y2="256" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={x - r1} y1={top - 5} x2={x - r1} y2="34" /><line x1={x + r1} y1={top - 5} x2={x + r1} y2="34" /><line x1={x - r1} y1="40" x2={x + r1} y2="40" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={q[0] + 9} y1={q[1]} x2="366" y2={q[1]} /><line x1={w[0] + 9} y1={w[1]} x2="366" y2={w[1]} /><line x1="360" y1={q[1]} x2="360" y2={w[1]} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${z[0] - 7} ${z[1] - 3} L${z[0] - 46} ${z[1] - 20}`} marker-start="url(#ah)" /></g>
+  <line x1={x} y1="14" x2={x} y2={top - 4} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.D2} x={x + 30} y="251" anchor="middle" /><Sym s={l.D1} x={x + r1 + 8} y="45" /><Sym s={l.p} x="367" y={(q[1] + w[1]) / 2 + 5} /><Sym s={l.d} x={z[0] - 51} y={z[1] - 20} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.F} x={x + 9} y="26" /></g>
+</svg>

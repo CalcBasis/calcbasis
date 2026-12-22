@@ -1,0 +1,23 @@
+---
+/** Crank pin in a slotted swinging arm. Slots: a, c, d, psi, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import LinkBar from "./LinkBar.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const P = [210, 268], d = 112, O = [P[0], P[1] - d], a = 46, L = 216, q = Math.PI * 28 / 180, A = [O[0] + a * Math.cos(q), O[1] - a * Math.sin(q)], g = Math.atan2(A[0] - P[0], P[1] - A[1]), h = Math.asin(a / d), E = [P[0] + L * Math.sin(g), P[1] - L * Math.cos(g)];
+const e1 = [P[0] - L * Math.sin(h), P[1] - L * Math.cos(h)], e2 = [P[0] + L * Math.sin(h), e1[1]];
+---
+<svg class="fig" viewBox="0 0 440 312" role="img" aria-label="Crank whose pin slides in a slotted arm and swings it to and fro.">
+  <Defs />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={O[0]} cy={O[1]} r={a} stroke-dasharray="5 3" /><line x1={P[0]} y1={P[1]} x2={e1[0]} y2={e1[1]} stroke-dasharray="6 3" /><line x1={P[0]} y1={P[1]} x2={e2[0]} y2={e2[1]} stroke-dasharray="6 3" /></g>
+  <LinkBar a={P} b={E} ground w={20} />
+  <line x1={P[0] + 62 * Math.sin(g)} y1={P[1] - 62 * Math.cos(g)} x2={P[0] + 172 * Math.sin(g)} y2={P[1] - 172 * Math.cos(g)} stroke="#14232b" stroke-width="13" stroke-linecap="round" /><line x1={P[0] + 62 * Math.sin(g)} y1={P[1] - 62 * Math.cos(g)} x2={P[0] + 172 * Math.sin(g)} y2={P[1] - 172 * Math.cos(g)} stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+  <LinkBar a={O} b={A} w={8} />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={O[0] - 6} y1={O[1]} x2="92" y2={O[1]} /><line x1={P[0] - 6} y1={P[1]} x2="92" y2={P[1]} /><line x1="98" y1={O[1]} x2="98" y2={P[1]} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={e1[0]} y1={e1[1]} x2={e1[0]} y2="22" /><line x1={e2[0]} y1={e2[1]} x2={e2[0]} y2="22" /><line x1={e1[0]} y1="28" x2={e2[0]} y2="28" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${P[0] - 74 * Math.sin(h)} ${P[1] - 74 * Math.cos(h)} A74 74 0 0 1 ${P[0] + 74 * Math.sin(h)} ${P[1] - 74 * Math.cos(h)}`} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={P[0]} y1={P[1]} x2={P[0] + 74} y2={P[1] + 74 * Math.tan(g)} /><line x1={E[0]} y1={E[1]} x2={E[0] + 74} y2={E[1] + 74 * Math.tan(g)} /><line x1={P[0] + 68} y1={P[1] + 68 * Math.tan(g)} x2={E[0] + 68} y2={E[1] + 68 * Math.tan(g)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${O[0] - 24} ${O[1] - 8} A25 25 0 0 0 ${O[0] - 4} ${O[1] + 25}`} marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.a} x={(O[0] + A[0]) / 2 - 8} y={(O[1] + A[1]) / 2 - 10} anchor="middle" /><Sym s={l.d} x="90" y={(O[1] + P[1]) / 2 + 6} anchor="end" /><Sym s={l.H} x={P[0]} y="21" anchor="middle" /><Sym s={l.c} x={(P[0] + E[0]) / 2 + 76} y={(P[1] + E[1]) / 2 + 30} /><Sym s={l.psi} x={P[0] - 10} y={P[1] - 55} anchor="middle" /></g>
+</svg>

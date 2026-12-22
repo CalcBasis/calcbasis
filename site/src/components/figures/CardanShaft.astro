@@ -1,0 +1,31 @@
+---
+/** Shafts with one universal joint (slot b) or two (slots b1, b2, L, e). Further slots: T, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const two = Boolean(l.b1), g = two ? 0.34 : 0.46;
+const A: [number, number] = two ? [112, 172] : [196, 176], len = 236;
+const B: [number, number] = [A[0] + len * Math.cos(g), A[1] - len * Math.sin(g)];
+const at = (p: [number, number], a: number, u: number, v = 0) => [p[0] + u * Math.cos(a) + v * Math.sin(a), p[1] - u * Math.sin(a) + v * Math.cos(a)].map((x) => x.toFixed(1)).join(' ');
+const bar = (p: [number, number], a: number, u1: number, u2: number, r: number) => `M${at(p, a, u1, -r)} L${at(p, a, u2, -r)} L${at(p, a, u2, r)} L${at(p, a, u1, r)} Z`;
+const fork = (p: [number, number], a: number) => `M${at(p, a, 40, -10)} L${at(p, a, 28, -19)} L${at(p, a, -7, -19)} L${at(p, a, -7, -10)} L${at(p, a, 20, -10)} L${at(p, a, 20, 10)} L${at(p, a, -7, 10)} L${at(p, a, -7, 19)} L${at(p, a, 28, 19)} L${at(p, a, 40, 10)} Z`;
+---
+<svg class="fig" viewBox={two ? "0 0 440 252" : "0 0 440 262"} role="img" aria-label={two ? "Two parallel shafts joined by a middle shaft with a universal joint at each end." : "Two shafts joined by a universal joint at an angle."}>
+  <Defs />
+  <g fill="none" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4"><line x1="14" y1={A[1]} x2={two ? B[0] + 40 : 400} y2={A[1]} /><path d={`M${at(A, g, -30)} L${at(A, g, two ? len + 34 : 214)}`} />{two && <line x1={B[0] - 96} y1={B[1]} x2="432" y2={B[1]} />}</g>
+  <g stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" fill="#eef2f3">
+    <path d={bar(A, Math.PI, 38, two ? 86 : 150, 10)} />{two ? <path d={bar(A, g, 38, len - 38, 12)} /> : <path d={bar(A, g, 38, 186, 10)} />}{two && <path d={bar(B, 0, 38, 84, 10)} />}
+    <path d={fork(A, Math.PI)} fill="#dfe6e8" /><path d={bar(A, g, 6, 40, 10)} fill="#dfe6e8" /><circle cx={A[0]} cy={A[1]} r="9" fill="#e7b9a4" />
+    {two && <g><path d={fork(B, 0)} fill="#dfe6e8" /><path d={bar(B, g + Math.PI, 6, 40, 12)} fill="#dfe6e8" /><circle cx={B[0]} cy={B[1]} r="9" fill="#e7b9a4" /></g>}
+  </g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    <path d={`M${A[0] + 116} ${A[1]} A116 116 0 0 0 ${at(A, g, 116)}`} marker-start="url(#ah)" marker-end="url(#ah)" />
+    {two && <g><path d={`M${B[0] - 84} ${B[1]} A84 84 0 0 0 ${at(B, g + Math.PI, 84)}`} marker-start="url(#ah)" marker-end="url(#ah)" />
+      <line x1="414" y1={B[1] + 1} x2="414" y2={A[1]} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={B[0] + 40} y1={A[1]} x2="420" y2={A[1]} />
+      <path d={`M${at(A, g, 0, 12)} L${at(A, g, 0, 64)} M${at(B, g, 0, 12)} L${at(B, g, 0, 64)}`} /><path d={`M${at(A, g, 0, 58)} L${at(B, g, 0, 58)}`} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  </g>
+  {l.T && <path d={`M58 ${A[1] - 32} A14 32 0 0 1 58 ${A[1] + 32}`} fill="none" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />}
+  <g class="sym halo"><Sym s={l.b ?? l.b1} x={A[0] + 122} y={A[1] - 20} /><Sym s={l.b2} x={B[0] - 90} y={B[1] + 20} anchor="end" /><Sym s={l.L} x={(A[0] + B[0]) / 2 + 76 * Math.sin(g)} y={(A[1] + B[1]) / 2 + 76 * Math.cos(g) + 4} anchor="middle" /><Sym s={l.e} x="408" y={(A[1] + B[1]) / 2 + 4} anchor="end" /><Sym s={l.n} x="34" y={A[1] - 22} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x="54" y={A[1] - 42} anchor="middle" /></g>
+</svg>

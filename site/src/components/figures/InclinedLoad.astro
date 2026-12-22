@@ -1,0 +1,20 @@
+---
+/** Load pulled up a slope by a drum. Slots: m, al, F, D, v, Fx. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const a = Math.PI * 24 / 180, bx = 52, by = 220, L = 344; const at = (s: number, h: number) => [bx + s * Math.cos(a) - h * Math.sin(a), by - s * Math.sin(a) - h * Math.cos(a)]; const P = (...q: number[][]) => q.map(([s, h]) => at(s, h).join(' ')).join(' L'); const [dx, dy] = at(L - 8, 32), [mx, my] = at(150, 34);
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="A drum pulls a load up a slope with a rope.">
+  <Defs />
+  <path d={`M${bx} ${by} L${at(L, 0).join(' ')} V${by} z`} fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${P([112, 2], [188, 2], [188, 62], [112, 62])} z`} fill="#dfe6e8" stroke="#14232b" stroke-width="1.5" />
+  <line x1={at(188, 54)[0]} y1={at(188, 54)[1]} x2={at(L - 8, 54)[0]} y2={at(L - 8, 54)[1]} stroke="#14232b" stroke-width="2" />
+  <circle cx={dx} cy={dy} r="22" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={dx} cy={dy} r="4" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><path d={`M${bx + 84} ${by} A84 84 0 0 0 ${bx + 84 * Math.cos(a)} ${by - 84 * Math.sin(a)}`} marker-end="url(#ah)" />
+    <line x1={dx - 22} y1={dy} x2={dx - 22} y2="14" /><line x1={dx + 22} y1={dy} x2={dx + 22} y2="14" /><line x1={dx - 22} y1="20" x2={dx + 22} y2="20" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={at(116, 76)[0]} y1={at(116, 76)[1]} x2={at(172, 76)[0]} y2={at(172, 76)[1]} stroke-width="1.6" marker-end="url(#ah)" /></g>
+  <line x1={at(192, 54)[0]} y1={at(192, 54)[1]} x2={at(252, 54)[0]} y2={at(252, 54)[1]} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.m} x={mx} y={my + 5} anchor="middle" /><Sym s={l.al} x={bx + 94} y={by - 13} /><Sym s={l.D} x={dx - 30} y="25" anchor="end" /><Sym s={l.v} x={at(140, 88)[0]} y={at(140, 88)[1]} anchor="middle" /></g><g class="sym load halo"><Sym s={l.F} x={at(226, 70)[0]} y={at(226, 70)[1]} anchor="middle" /></g>
+</svg>

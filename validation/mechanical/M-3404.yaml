@@ -1,0 +1,262 @@
+calculation: mechanical/M-3404
+cases:
+- id: M-3404-V1
+  title: Greased bronze bush
+  kind: hand_calculation
+  source: 5000 N on 2000 mm² = 2.5 MPa, 0.1257 m per turn at 100/60 turns per second.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+    friction_coefficient: 0.1
+    allowed_pressure:
+      value: 10
+      unit: MPa
+    allowed_speed:
+      value: 1
+      unit: m/s
+    allowed_pv:
+      value: 1
+      unit: MPa*m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 0.20943951
+        unit: m/s
+        rel_tol: 1.0e-06
+      pv:
+        value: 0.523598776
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed_utilization:
+        value: 0.20943951
+        unit: '1'
+        rel_tol: 1.0e-06
+      pv_utilization:
+        value: 0.523598776
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_width:
+        value: 26.1799388
+        unit: mm
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 10.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 104.719755
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3404-V2
+  title: Thrust washer 40/60 mm
+  kind: hand_calculation
+  source: 3000 N on π/4·(60² − 40²) mm², speed at 50 mm.
+  inputs:
+    bearing: thrust
+    load:
+      value: 3
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    outer_diameter:
+      value: 60
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    friction_coefficient: 0.1
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 1.90985932
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 0.157079633
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 7.5
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 47.1238898
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3404-V3
+  title: Swinging pin
+  kind: hand_calculation
+  source: '±30° at 2 Hz: 120° of path per cycle, 2/3 of a turn per second.'
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+    swing_angle:
+      value: 30
+      unit: deg
+    swing_frequency:
+      value: 2
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      sliding_speed:
+        value: 0.0837758041
+        unit: m/s
+        rel_tol: 1.0e-06
+      pv:
+        value: 0.20943951
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+- id: M-3404-B1
+  title: Pressure at its limit
+  kind: boundary
+  source: 2.5 MPa allowed; the bush needs its whole width.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+    allowed_pressure:
+      value: 2.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3404-W1
+  title: Too fast and too hot
+  kind: hand_calculation
+  source: 1000 rpm give 2.09 m/s and 5.24 MPa·m/s.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    allowed_pressure:
+      value: 2
+      unit: MPa
+    allowed_speed:
+      value: 1.5
+      unit: m/s
+    allowed_pv:
+      value: 1.8
+      unit: MPa*m/s
+  expect:
+    warnings:
+    - pressure_exceeded
+    - sliding_speed_exceeded
+    - pv_exceeded
+    results:
+      pv_utilization:
+        value: 2.90888209
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_width:
+        value: 145.444104
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3404-R1
+  title: Speed and swing given
+  kind: reject
+  source: The shaft either turns or swings.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+    swing_angle:
+      value: 30
+      unit: deg
+    swing_frequency:
+      value: 2
+      unit: Hz
+  expect_error: conflicting_inputs
+- id: M-3404-R2
+  title: No motion
+  kind: reject
+  source: Neither speed nor swing.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    width:
+      value: 50
+      unit: mm
+  expect_error: missing_input
+- id: M-3404-R3
+  title: Width missing
+  kind: reject
+  source: A bush needs its width.
+  inputs:
+    load:
+      value: 5
+      unit: kN
+    diameter:
+      value: 40
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+  expect_error: missing_input

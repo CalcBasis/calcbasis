@@ -1,0 +1,20 @@
+---
+/** Eccentric disc with a roller follower. Slots: e, D, Dr, phi, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 200, cy = 186, e = 34, R = 72, r = 20, q = Math.PI * 62 / 180; const mx = cx + e * Math.sin(q), my = cy + e * Math.cos(q), y = my - Math.sqrt((R + r) ** 2 - (mx - cx) ** 2);
+---
+<svg class="fig" viewBox="0 0 440 286" role="img" aria-label="Round disc that turns about a point beside its centre and lifts a roller follower.">
+  <Defs />
+  <circle cx={mx} cy={my} r={R} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="11" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x={cx - 7} y="18" width="14" height={y - 18} fill="#dfe6e8" /><rect x={cx - 24} y="26" width="16" height="26" fill="url(#hatch)" /><rect x={cx + 8} y="26" width="16" height="26" fill="url(#hatch)" /><circle cx={cx} cy={y} r={r} fill="#ffffff" /><circle cx={cx} cy={y} r="4" fill="#14232b" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={y + 6} x2={cx} y2="280" stroke-dasharray="12 4 2 4" /><line x1={mx - 7} y1={my} x2={mx + 7} y2={my} /><line x1={mx} y1={my - 7} x2={mx} y2={my + 7} /><line x1={cx} y1={cy} x2={cx + 128 * Math.sin(q)} y2={cy + 128 * Math.cos(q)} stroke-dasharray="6 3" />
+    <path d={`M${cx} ${cy + 60} A60 60 0 0 0 ${cx + 60 * Math.sin(q)} ${cy + 60 * Math.cos(q)}`} marker-end="url(#ah)" />
+    <line x1={mx} y1={my} x2={mx - 26 * -Math.cos(q)} y2={my - 26 * Math.sin(q)} />
+    <line x1={cx + 20 * Math.cos(q)} y1={cy - 20 * Math.sin(q)} x2={mx + 20 * Math.cos(q)} y2={my - 20 * Math.sin(q)} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={cx} y1={cy} x2={cx + 26 * Math.cos(q)} y2={cy - 26 * Math.sin(q)} />
+    <line x1={mx + R * 0.71} y1={my - R * 0.71} x2={mx - R * 0.71} y2={my + R * 0.71} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={mx + R * 0.71} y1={my - R * 0.71} x2={mx + R * 0.71 + 26} y2={my - R * 0.71 - 26} />
+    <line x1={cx - 14} y1={y - 14} x2={cx + 14} y2={y + 14} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={cx - 14} y1={y - 14} x2={cx - 40} y2={y - 40} /></g>
+  <g class="sym halo"><Sym s={l.e} x={(cx + mx) / 2 + 32 * Math.cos(q)} y={(cy + my) / 2 - 30 * Math.sin(q)} anchor="middle" /><Sym s={l.phi} x={cx + 26} y={cy + 76} anchor="middle" /><Sym s={l.D} x={mx + R * 0.71 + 30} y={my - R * 0.71 - 26} /><Sym s={l.Dr} x={cx - 44} y={y - 40} anchor="end" /></g>
+</svg>

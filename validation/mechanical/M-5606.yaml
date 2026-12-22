@@ -1,0 +1,236 @@
+calculation: mechanical/M-5606
+cases:
+- id: M-5606-V1
+  title: Slide of 200 kg against a spring buffer
+  kind: hand_calculation
+  source: Motion against a linear spring of 400 N/mm with 1500 N drive force integrated in time; its stroke is the
+    input, its end force the largest force.
+  inputs:
+    mass:
+      value: 200
+      unit: kg
+    speed:
+      value: 1.5
+      unit: m/s
+    drive_force:
+      value: 1500
+      unit: N
+    stroke:
+      value: 37.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 15000.0
+        unit: N
+        rel_tol: 1.0e-06
+      energy_per_stroke:
+        value: 281.25
+        unit: J
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 225.0
+        unit: J
+        rel_tol: 1.0e-06
+      drive_energy:
+        value: 56.25
+        unit: J
+        rel_tol: 1.0e-06
+      peak_deceleration:
+        value: 67.5
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      effective_mass:
+        value: 250.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: M-5606-V2
+  title: Falling load on two hydraulic buffers
+  kind: hand_calculation
+  source: 'The weight works over fall and stroke: 50·9.80665·(0.4 + 0.05) J, shared by two buffers with 80 % efficiency.'
+  inputs:
+    mass:
+      value: 50
+      unit: kg
+    drop_height:
+      value: 400
+      unit: mm
+    incline:
+      value: 90
+      unit: deg
+    stroke:
+      value: 50
+      unit: mm
+    efficiency: 0.8
+    buffers: 2
+    strokes_per_hour:
+      value: 120
+      unit: 1/h
+    allowable_energy:
+      value: 150
+      unit: J
+    allowable_hourly_energy:
+      value: 30
+      unit: kJ
+    allowable_force:
+      value: 3000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      impact_speed:
+        value: 2.80094984
+        unit: m/s
+        rel_tol: 1.0e-06
+      energy_per_stroke:
+        value: 110.324812
+        unit: J
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 2758.12031
+        unit: N
+        rel_tol: 1.0e-06
+      peak_deceleration:
+        value: 100.518162
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      energy_per_hour:
+        value: 13.2389775
+        unit: kJ
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.919373437
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5606-V3
+  title: Stroke for a deceleration of 20 m/s²
+  kind: hand_calculation
+  source: Stroke found by bisection until the largest force equals m·a + F.
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 2
+      unit: m/s
+    drive_force:
+      value: 300.0
+      unit: N
+    allowable_deceleration:
+      value: 20.0
+      unit: m/s**2
+    efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      stroke_used:
+        value: 152.671756
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 2300.0
+        unit: N
+        rel_tol: 1.0e-06
+      peak_deceleration:
+        value: 20.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: M-5606-B1
+  title: Constant force without drive
+  kind: boundary
+  source: v²/(2·s) = 4/0.2 = 20 m/s².
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 2
+      unit: m/s
+    stroke:
+      value: 100
+      unit: mm
+    efficiency: 1.0
+    allowable_force:
+      value: 2000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      peak_deceleration:
+        value: 20.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      peak_force:
+        value: 2000.0
+        unit: N
+        rel_tol: 1.0e-06
+      effective_mass:
+        value: 100.0
+        unit: kg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5606-W1
+  title: Buffer too small
+  kind: hand_calculation
+  source: 200 J against 150 J.
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 2
+      unit: m/s
+    stroke:
+      value: 100
+      unit: mm
+    allowable_energy:
+      value: 150
+      unit: J
+  expect:
+    warnings:
+    - buffer_too_small
+    results:
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5606-R1
+  title: Soft spring against a strong drive
+  kind: reject
+  source: With a linear spring and a drive force of 5000 N a load of 100 kg cannot be held to 20 m/s².
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 2
+      unit: m/s
+    drive_force:
+      value: 5000
+      unit: N
+    allowable_deceleration:
+      value: 20
+      unit: m/s**2
+  expect_error: invalid_value
+- id: M-5606-R2
+  title: Brake force larger than the energy
+  kind: reject
+  source: Friction of 5000 N over 100 mm takes more than 200 J.
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    speed:
+      value: 2
+      unit: m/s
+    drive_force:
+      value: -5000
+      unit: N
+    stroke:
+      value: 100
+      unit: mm
+  expect_error: invalid_value

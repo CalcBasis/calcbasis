@@ -1,0 +1,237 @@
+calculation: mechanical/M-7001
+cases:
+- id: M-7001-V1
+  title: Fan with 22 kW at 1460 rpm
+  kind: hand_calculation
+  source: T = 9550·22/1460 within 0.01 %, exactly P/(2π·n/60); times 1.75.
+  inputs:
+    speed:
+      value: 1460
+      unit: rpm
+    service_factor: 1.75
+    power:
+      value: 22
+      unit: kW
+    rated_torque:
+      value: 315
+      unit: N*m
+    maximum_speed:
+      value: 5000
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      nominal_torque:
+        value: 143.89351
+        unit: N*m
+        rel_tol: 1.0e-06
+      design_torque:
+        value: 251.813643
+        unit: N*m
+        rel_tol: 1.0e-06
+      transmitted_power:
+        value: 22.0
+        unit: kW
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.79940839
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 0.292
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7001-V2
+  title: Torque peak at the start
+  kind: hand_calculation
+  source: J_1·ε + T_m = T_A and J_2·ε − T_m = −T_L solved as a linear system; the peak on a coupling without damping
+    is twice as large.
+  inputs:
+    speed:
+      value: 1460
+      unit: rpm
+    service_factor: 1.75
+    torque:
+      value: 140
+      unit: N*m
+    starting_torque:
+      value: 420.0
+      unit: N*m
+    motor_inertia:
+      value: 0.18
+      unit: kg*m**2
+    load_inertia:
+      value: 1.1
+      unit: kg*m**2
+    starting_load:
+      value: 40.0
+      unit: N*m
+    maximum_torque:
+      value: 900
+      unit: N*m
+    rated_torque:
+      value: 300
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      mean_start_torque:
+        value: 366.5625
+        unit: N*m
+        rel_tol: 1.0e-06
+      peak_start_torque:
+        value: 733.125
+        unit: N*m
+        rel_tol: 1.0e-06
+      peak_utilization:
+        value: 0.814583333
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_torque:
+        value: 245.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      transmitted_power:
+        value: 21.4047179
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-7001-V3
+  title: Soft start
+  kind: hand_calculation
+  source: With a shock factor of 1 the peak equals the mean torque T_A·J_2/(J_1 + J_2) = 100·3/4.
+  inputs:
+    speed:
+      value: 1000
+      unit: rpm
+    service_factor: 1.5
+    torque:
+      value: 50
+      unit: N*m
+    starting_torque:
+      value: 100
+      unit: N*m
+    motor_inertia:
+      value: 1
+      unit: kg*m**2
+    load_inertia:
+      value: 3
+      unit: kg*m**2
+    shock_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      mean_start_torque:
+        value: 75.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      peak_start_torque:
+        value: 75.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      design_torque:
+        value: 75.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7001-B1
+  title: Coupling exactly at its rated torque
+  kind: boundary
+  source: 1.75·200 = 350 N·m gives a utilization of 1.
+  inputs:
+    speed:
+      value: 1460
+      unit: rpm
+    service_factor: 1.75
+    torque:
+      value: 200
+      unit: N*m
+    rated_torque:
+      value: 350
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7001-W1
+  title: Everything too small
+  kind: hand_calculation
+  source: Design torque, start peak and speed above the limits and a service factor below 1.
+  inputs:
+    speed:
+      value: 3000
+      unit: rpm
+    service_factor: 0.9
+    torque:
+      value: 400
+      unit: N*m
+    rated_torque:
+      value: 315
+      unit: N*m
+    starting_torque:
+      value: 1000
+      unit: N*m
+    motor_inertia:
+      value: 1
+      unit: kg*m**2
+    load_inertia:
+      value: 1
+      unit: kg*m**2
+    maximum_torque:
+      value: 800
+      unit: N*m
+    maximum_speed:
+      value: 2500
+      unit: rpm
+  expect:
+    warnings:
+    - rated_torque_exceeded
+    - maximum_torque_exceeded
+    - maximum_speed_exceeded
+    - low_service_factor
+    results:
+      utilization:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7001-R1
+  title: Power and torque together
+  kind: reject
+  source: Only one of them may be given.
+  inputs:
+    speed:
+      value: 1460
+      unit: rpm
+    service_factor: 1.75
+    power:
+      value: 22
+      unit: kW
+    torque:
+      value: 100
+      unit: N*m
+  expect_error: conflicting_inputs
+- id: M-7001-R2
+  title: Start without inertias
+  kind: reject
+  source: The share of the load side is not known.
+  inputs:
+    speed:
+      value: 1460
+      unit: rpm
+    service_factor: 1.75
+    power:
+      value: 22
+      unit: kW
+    starting_torque:
+      value: 300
+      unit: N*m
+  expect_error: missing_input

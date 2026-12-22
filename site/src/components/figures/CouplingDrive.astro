@@ -1,0 +1,21 @@
+---
+/** Two rotating bodies joined by an elastic coupling. Slots: J1, J2, C, T1 (torque of the drive), T2 (torque in the coupling or load), n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y = 128;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Two rotating bodies on shafts, joined by an elastic coupling in the middle.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="34" y={y - 10} width="150" height="20" fill="#eef2f3" /><rect x="252" y={y - 10} width="156" height="20" fill="#eef2f3" />
+    <rect x="76" y={y - 58} width="54" height="116" fill="#dfe6e8" /><rect x="300" y={y - 72} width="62" height="144" fill="#dfe6e8" />
+    <rect x="178" y={y - 34} width="16" height="68" fill="#ffffff" /><rect x="242" y={y - 34} width="16" height="68" fill="#ffffff" />
+    {[-1, 1].map((s) => <path d={`M194 ${y + s * 20} l6 0 l5 -8 l8 16 l8 -16 l8 16 l5 -8 l8 0`} fill="none" stroke="#b86a4a" stroke-width="2.2" />)}
+  </g>
+  <line x1="18" y1={y} x2="424" y2={y} stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g fill="none" stroke="#b93a0a" stroke-width="2.6">{l.T1 && <path d={`M44 ${y - 30} A14 30 0 0 1 44 ${y + 30}`} marker-end="url(#af)" />}{l.T2 && <path d={`M392 ${y + 30} A14 30 0 0 1 392 ${y - 30}`} marker-end="url(#af)" />}</g>
+  <g class="sym halo"><Sym s={l.J1} x="103" y={y - 66} anchor="middle" /><Sym s={l.J2} x="331" y={y - 80} anchor="middle" /><Sym s={l.C} x="218" y={y - 44} anchor="middle" /><Sym s={l.n} x="218" y={y + 58} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T1} x="38" y={y - 38} anchor="middle" /><Sym s={l.T2} x="396" y={y + 50} anchor="middle" /></g>
+</svg>

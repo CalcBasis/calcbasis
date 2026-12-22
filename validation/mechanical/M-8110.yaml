@@ -1,0 +1,281 @@
+calculation: mechanical/M-8110
+cases:
+- id: M-8110-X1
+  title: Wedge
+  kind: cross_check
+  source: Normal and friction forces on both faces of the wedge from its balance, driven in and pulled out.
+  inputs:
+    clamp: wedge
+    hand_force:
+      value: 500
+      unit: N
+    wedge_angle:
+      value: 8
+      unit: deg
+    friction_coefficient: 0.12
+    second_friction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 1373.74109
+        unit: N
+        rel_tol: 1.0e-06
+      release_force:
+        value: 109.928181
+        unit: N
+        rel_tol: 1.0e-06
+      ideal_ratio:
+        value: 7.11536972
+        unit: '1'
+        rel_tol: 1.0e-06
+      locking_margin:
+        value: 4.55336655
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-8110-X2
+  title: Eccentric
+  kind: cross_check
+  source: Moments of normal and friction force at the contact point about the pivot; the worst angle by a scan of
+    one turn.
+  inputs:
+    clamp: eccentric
+    hand_force:
+      value: 100
+      unit: N
+    force_arm:
+      value: 150
+      unit: mm
+    disc_diameter:
+      value: 60
+      unit: mm
+    eccentricity:
+      value: 3
+      unit: mm
+    cam_angle:
+      value: 20
+      unit: deg
+    friction_coefficient: 0.12
+    second_friction: 0.1
+    pin_diameter:
+      value: 16
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 2042.98297
+        unit: N
+        rel_tol: 1.0e-06
+      locking_lever:
+        value: 1.70404939
+        unit: mm
+        rel_tol: 1.0e-06
+      locking_everywhere:
+        value: 1.37847721
+        unit: mm
+        rel_tol: 1.0e-06
+      lift:
+        value: 4.02606043
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_locking_eccentricity:
+        value: 4.36865809
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8110-V1
+  title: Lever with pin friction
+  kind: hand_calculation
+  source: 'f = 0.1·20/2 = 1 mm: Q = 200·(300 − 1)/(60 + 1) = 980.328 N, without friction 1000 N.'
+  inputs:
+    clamp: lever
+    hand_force:
+      value: 200
+      unit: N
+    force_arm:
+      value: 300
+      unit: mm
+    load_arm:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 980.327869
+        unit: N
+        rel_tol: 1.0e-06
+      ideal_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.980327869
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8110-V2
+  title: Lever with the pivot at its end
+  kind: hand_calculation
+  source: 'The pivot carries Q − F: Q = 200·(300 + 1)/(60 + 1) = 986.885 N.'
+  inputs:
+    clamp: lever
+    hand_force:
+      value: 200
+      unit: N
+    pivot: end
+    force_arm:
+      value: 300
+      unit: mm
+    load_arm:
+      value: 60
+      unit: mm
+    pin_diameter:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 986.885246
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8110-V3
+  title: Short force arm
+  kind: hand_calculation
+  source: 'a < b, the pivot carries F − Q: Q = 200·(60 − 1)/(300 − 1) = 39.4649 N.'
+  inputs:
+    clamp: lever
+    hand_force:
+      value: 200
+      unit: N
+    pivot: end
+    force_arm:
+      value: 60
+      unit: mm
+    load_arm:
+      value: 300
+      unit: mm
+    pin_diameter:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 39.4648829
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8110-B1
+  title: Wedge at the limit
+  kind: boundary
+  source: 'α = ρ_1 + ρ_2: the wedge is just not locked and needs no force to come out.'
+  inputs:
+    clamp: wedge
+    hand_force:
+      value: 500
+      unit: N
+    wedge_angle:
+      value: 11.421186275
+      unit: deg
+  expect:
+    warnings:
+    - not_self_locking
+    results:
+      locking_margin:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+- id: M-8110-W1
+  title: Large eccentricity
+  kind: boundary
+  source: 'e = 8 mm on a disc of 60 mm with μ = 0.1: the opening arm of 8 mm beats 3 mm of friction.'
+  inputs:
+    clamp: eccentric
+    hand_force:
+      value: 100
+      unit: N
+    force_arm:
+      value: 150
+      unit: mm
+    disc_diameter:
+      value: 60
+      unit: mm
+    eccentricity:
+      value: 8
+      unit: mm
+    cam_angle:
+      value: 0
+      unit: deg
+  expect:
+    warnings:
+    - not_self_locking
+    results:
+      locking_lever:
+        value: -5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clamping_force:
+        value: 1363.63636
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8110-W2
+  title: Holds only near the dead centre
+  kind: boundary
+  source: 'The same disc at 75°: 0.1·(30 + 7.7274) = 3.77274 mm of friction against 2.07055 mm.'
+  inputs:
+    clamp: eccentric
+    hand_force:
+      value: 100
+      unit: N
+    force_arm:
+      value: 150
+      unit: mm
+    disc_diameter:
+      value: 60
+      unit: mm
+    eccentricity:
+      value: 8
+      unit: mm
+    cam_angle:
+      value: 75
+      unit: deg
+  expect:
+    warnings:
+    - locks_only_here
+    results:
+      locking_lever:
+        value: 1.7021883
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8110-R1
+  title: Wedge without an angle
+  kind: reject
+  source: A wedge needs its angle.
+  inputs:
+    clamp: wedge
+    hand_force:
+      value: 500
+      unit: N
+  expect_error: missing_input
+- id: M-8110-R2
+  title: Lever with a wedge angle
+  kind: reject
+  source: A lever has no wedge angle.
+  inputs:
+    clamp: lever
+    hand_force:
+      value: 500
+      unit: N
+    force_arm:
+      value: 100
+      unit: mm
+    load_arm:
+      value: 50
+      unit: mm
+    wedge_angle:
+      value: 5
+      unit: deg
+  expect_error: conflicting_inputs

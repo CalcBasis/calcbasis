@@ -1,0 +1,257 @@
+calculation: mechanical/M-3303
+cases:
+- id: M-3303-V1
+  title: Narrow bearing at an eccentricity of 0.65
+  kind: hand_calculation
+  source: Pressure 3·μ·ω·ε/c²·(B²/4 − y²)·sin θ/(1 + ε·cos θ)³ integrated over the surface; shear integrated around
+    the shaft; peak searched on a fine grid.
+  inputs:
+    load:
+      value: 0.995922296069
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 24.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    specific_heat:
+      value: 1950
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      film_thickness:
+        value: 21.0
+        unit: um
+        rel_tol: 1.0e-06
+      attitude_angle:
+        value: 42.5591509
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.518709529
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 1.79335236
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_angle:
+        value: 154.0404
+        unit: deg
+        rel_tol: 0.0001
+      friction_torque:
+        value: 0.797948675
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_coefficient:
+        value: 0.0200303949
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 100.273188
+        unit: W
+        rel_tol: 1.0e-06
+      side_flow:
+        value: 0.282290949
+        unit: L/min
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 12.5627655
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      sommerfeld_number:
+        value: 0.514096333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ocvirk_number:
+        value: 0.0462686699
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3303-V2
+  title: Light load
+  kind: hand_calculation
+  source: The same integration for ε = 0.2.
+  inputs:
+    load:
+      value: 0.0999146006394
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 24.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      attitude_angle:
+        value: 75.4312079
+        unit: deg
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 0.107484407
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_flow:
+        value: 0.0868587537
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: M-3303-B1
+  title: Width of half the diameter
+  kind: boundary
+  source: B/D = 0.5 is the end of the useful range.
+  inputs:
+    load:
+      value: 3.41170348437
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 40.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      film_thickness:
+        value: 24.0
+        unit: um
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 1.26330936
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-3303-W1
+  title: Bearing too wide for the theory
+  kind: hand_calculation
+  source: B/D = 0.75.
+  inputs:
+    load:
+      value: 11.5144992597
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+  expect:
+    warnings:
+    - not_a_short_bearing
+    results:
+      eccentricity_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3303-W2
+  title: High eccentricity
+  kind: hand_calculation
+  source: ε = 0.9.
+  inputs:
+    load:
+      value: 13.9009575458
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 24.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+  expect:
+    warnings:
+    - high_eccentricity
+    results:
+      eccentricity_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 49.3980609
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3303-R1
+  title: Load too high
+  kind: reject
+  source: The film would be thinner than 2 % of the clearance.
+  inputs:
+    load:
+      value: 9000
+      unit: kN
+    diameter:
+      value: 80.0
+      unit: mm
+    width:
+      value: 24.0
+      unit: mm
+    radial_clearance:
+      value: 60.0
+      unit: um
+    speed:
+      value: 1200.0
+      unit: rpm
+    viscosity:
+      value: 30.0
+      unit: mPa*s
+  expect_error: out_of_scope

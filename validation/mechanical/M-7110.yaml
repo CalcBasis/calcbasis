@@ -1,0 +1,149 @@
+calculation: mechanical/M-7110
+cases:
+- id: M-7110-X1
+  title: Ten rollers in an 80 mm race
+  kind: cross_check
+  source: Roller centre from coordinates, the force on each roller along the line through its two contact points;
+    its moment about the axis is 30 N·m. α = 6.042305°, N = 14210.4715 N.
+  inputs:
+    torque:
+      value: 300
+      unit: N*m
+    race_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 8
+      unit: mm
+    roller_length:
+      value: 12
+      unit: mm
+    flat_distance:
+      value: 31.8
+      unit: mm
+    rollers: 10
+    friction_coefficient: 0.08
+    allowable_pressure:
+      value: 3500
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      wedge_angle:
+        value: 6.04230502
+        unit: deg
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 14210.4715
+        unit: N
+        rel_tol: 1.0e-06
+      friction_needed:
+        value: 0.0527779814
+        unit: '1'
+        rel_tol: 1.0e-06
+      flat_pressure:
+        value: 3265.92799
+        unit: MPa
+        rel_tol: 1.0e-06
+      race_pressure:
+        value: 3098.33134
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 344.543557
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7110-B1
+  title: Wedge angle just at the limit
+  kind: boundary
+  source: With c = 31.7417298 mm the wedge angle equals 2·arctan 0.06.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    race_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 8
+      unit: mm
+    roller_length:
+      value: 12
+      unit: mm
+    flat_distance:
+      value: 31.7417297728
+      unit: mm
+    rollers: 10
+    friction_coefficient: 0.06
+  expect:
+    no_warnings: true
+    results:
+      wedge_angle:
+        value: 6.86726072
+        unit: deg
+        rel_tol: 1.0e-06
+      largest_wedge_angle:
+        value: 6.86726072
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_needed:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 4166.66667
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-7110-W1
+  title: Rollers slip
+  kind: boundary
+  source: The wedge angle of 10.4753° is above 2·arctan 0.06 = 6.867°.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    race_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 8
+      unit: mm
+    roller_length:
+      value: 12
+      unit: mm
+    flat_distance:
+      value: 31.4
+      unit: mm
+    rollers: 10
+    friction_coefficient: 0.06
+  expect:
+    warnings:
+    - does_not_grip
+    results:
+      wedge_angle:
+        value: 10.4753138
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7110-R1
+  title: Roller too thick
+  kind: reject
+  source: Between the flat at 33 mm and the race at 40 mm there is only room for 7 mm.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    race_diameter:
+      value: 80
+      unit: mm
+    roller_diameter:
+      value: 8
+      unit: mm
+    roller_length:
+      value: 12
+      unit: mm
+    flat_distance:
+      value: 33
+      unit: mm
+    rollers: 10
+    friction_coefficient: 0.06
+  expect_error: invalid_value
