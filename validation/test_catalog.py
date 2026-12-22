@@ -656,6 +656,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3505": "g-3505-open-section-torsion",
         "mechanical/G-4314": "g-4314-frame-second-order",
         "mechanical/G-3611": "g-3611-horizontally-curved-beam",
+        "mechanical/G-3308": "g-3308-tapered-beam-mcr",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

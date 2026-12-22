@@ -10848,6 +10848,368 @@
       ]
     },
     {
+      "id": "mechanical/G-3308",
+      "name": "Elastic critical moment of a web-tapered I-beam (energy method)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic critical moment of a doubly symmetric welded I-beam whose depth varies linearly along the span (equal flanges), with fork supports, under end moments, a uniform load and a point load at chosen heights: Rayleigh-Ritz energy solution with section properties varying along the span; reports the load factor, M_cr at the largest moment and the prismatic M_cr of the shallow and deep ends.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length between fork supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth_left",
+          "description": "Overall depth at the left end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "depth_right",
+          "description": "Overall depth at the right end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width (both flanges).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "end_moment_left",
+          "description": "Moment at the left end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "end_moment_right",
+          "description": "Moment at the right end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_B",
+          "unit": "kN*m",
+          "symbol_latex": "M_{B}"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "uniform_load_height",
+          "description": "Height of q above the shear centre (top flange positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_q",
+          "unit": "mm",
+          "symbol_latex": "z_q"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of P from the left end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "point_load_height",
+          "description": "Height of P above the shear centre (top flange positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_P",
+          "unit": "mm",
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_moment",
+          "description": "M_cr at the section of largest |M|.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Critical multiplier on the loads.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "max_moment",
+          "description": "Largest |M| under the given loads.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "uniform_mcr_shallow",
+          "description": "Prismatic M_cr (uniform moment) of the shallow end.",
+          "unit": "kN*m",
+          "symbol": "M_cr,1",
+          "symbol_latex": "M_{cr,1}"
+        },
+        {
+          "name": "uniform_mcr_deep",
+          "description": "Prismatic M_cr (uniform moment) of the deep end.",
+          "unit": "kN*m",
+          "symbol": "M_cr,2",
+          "symbol_latex": "M_{cr,2}"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "h_max/h_min.",
+          "unit": "1",
+          "symbol": "h_max/h_min",
+          "symbol_latex": "h_{max}/h_{min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ²Π = ½∫(EI_z u″² + GI_t φ′² + EI_w φ″²)dx + ∫M u″φ dx − ½∫q z_q φ²dx",
+          "latex": "\\delta^2\\Pi = \\tfrac{1}{2}\\int \\left(E I_z u''^2 + G I_t \\varphi'^2 + E I_w \\varphi''^2\\right) dx + \\int M u'' \\varphi\\, dx"
+        },
+        {
+          "text": "I_w = (t_f b³/12)·h_s²/2, h_s = h − t_f",
+          "latex": "I_w = \\frac{t_f b^3}{12} \\cdot \\frac{h_s^2}{2}, \\quad h_s = h - t_f"
+        },
+        {
+          "text": "(K − α G)·a = 0, α_cr = smallest root",
+          "latex": "(K - \\alpha G)\\, a = 0, \\quad \\alpha_{cr} = \\text{smallest root}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric section, depth varying linearly, flanges constant; fork supports (lateral deflection and twist prevented, free to warp and to rotate on plan).",
+        "Thin-walled properties from the plate dimensions (fillet welds ignored); the effect of the flange slope on the shear-centre axis is neglected, which is usual for moderate tapers."
+      ],
+      "limitations": [
+        "Elastic critical moment only, no member resistance; no monosymmetric or stepped sections, no intermediate restraints."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy method for lateral-torsional buckling of a beam with section properties varying along the span (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Second variation of the total potential ½∫(EI_z(x)u″² + GI_t(x)φ′² + EI_w(x)φ″²)dx + ∫M(x)u″φ dx − ½∫q z_q φ² dx − ½P z_P φ(a)², with fork supports and 20-term sine series for u and φ. Because I_z, I_t and I_w vary, the stiffness matrices are full; they are integrated by Simpson's rule (400 strips), the problem is reduced with a Cholesky factor and the smallest load factor found by Jacobi rotations. Section properties along the span follow from the plate dimensions: I_z = 2t_f b³/12 + h_w t_w³/12, I_t = (2b t_f³ + h_w t_w³)/3, I_w = (t_f b³/12)·h_s²/2 with h_s = h − t_f. The effect of the sloping flanges on the shear-centre axis is neglected. Checked against the closed form for uniform moment and the prismatic energy solution when both depths are equal."
+        }
+      ],
+      "related": [
+        "mechanical/G-3309",
+        "mechanical/G-3307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "tapered beam critical moment",
+        "web tapered Mcr",
+        "lateral torsional buckling tapered member",
+        "变截面梁 临界弯矩",
+        "楔形梁 侧扭屈曲"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3308-tapered-beam-mcr",
+      "guidance": "Use this for the elastic critical moment of a welded I-beam or rafter whose web depth tapers along the span, for example a portal-frame rafter haunch-to-apex segment: it solves the buckling problem with the section properties varying along the length, for any mix of end moments, uniform and point loads at their heights. It is part of the hosted service.",
+      "updated": "2026-12-22T11:41:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "21fbe49873f02239",
+      "featured_case": "G-3308-V1",
+      "featured_cases": [
+        {
+          "id": "G-3308-V1",
+          "title": "Equal depths, uniform moment: closed form",
+          "kind": "hand_calculation",
+          "source": "With h₁ = h₂ = 500 mm, I_z = 1.6020e+07 mm⁴, I_t = 3.1164e+05 mm⁴, I_w = 9.5258e+11 mm⁶; a single sine term is exact for uniform moment: M_cr = (π/L)√(EI_z(GI_t + π²EI_w/L²)) = 170.5899 kN·m.",
+          "inputs": {
+            "length": "8 m",
+            "depth_left": "500 mm",
+            "depth_right": "500 mm",
+            "end_moment_left": "100 kN*m",
+            "end_moment_right": "100 kN*m",
+            "flange_width": "200 mm",
+            "flange_thickness": "12 mm",
+            "web_thickness": "8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "critical_moment": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "load_factor": {
+                "value": 1.7059,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "max_moment": {
+                "value": 100.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "uniform_mcr_shallow": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "uniform_mcr_deep": {
+                "value": 170.59,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "depth_ratio": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-3505",
       "name": "Warping torsion of a thin-walled open-section beam: twist, bimoment and stresses",
       "version": "1.0.0",
@@ -11556,7 +11918,7 @@
       "group": "steel-beams",
       "slug": "g-3611-horizontally-curved-beam",
       "guidance": "Use this for a beam curved in plan, such as a curved balcony edge beam, walkway or box girder, under a vertical uniform or point load: it gives the deflection, bending moment and torque along the arc for fixed, torsionally restrained, pinned or free ends, which a straight-beam formula misses. It is part of the hosted service.",
-      "updated": "2026-12-22T11:28:20+00:00",
+      "updated": "2026-12-22T11:39:27+00:00",
       "changes": [
         {
           "version": "1.0.0",

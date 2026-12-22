@@ -1299,6 +1299,18 @@ _PLANNED = (
         keywords=('horizontally curved beam', 'curved girder torsion', 'beam curved in plan', '平面曲梁 弯扭', '水平曲梁'),
         related=('mechanical/G-3505', 'mechanical/G-1216'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3308',
+        name='Elastic critical moment of a web-tapered I-beam (energy method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic critical moment of a doubly symmetric welded I-beam whose depth varies linearly along the span (equal flanges), with fork supports, under end moments, a uniform load and a point load at chosen heights: Rayleigh-Ritz energy solution with section properties varying along the span; reports the load factor, M_cr at the largest moment and the prismatic M_cr of the shallow and deep ends.'
+        ),
+        methods=('Rayleigh-Ritz energy method with section properties varying along the span',),
+        keywords=('tapered beam critical moment', 'web tapered Mcr', 'lateral torsional buckling tapered member', '变截面梁 临界弯矩', '楔形梁 侧扭屈曲'),
+        related=('mechanical/G-3309', 'mechanical/G-3307'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
