@@ -8703,4 +8703,33 @@ STEEL = {
             r"\Delta T = k D, \quad t_r = t_0 - \Delta T, \quad s = \frac{\Delta T}{t_0}",
         ],
     },
+    "mechanical/G-7107": {
+        "group": "steel-cold-formed",
+        "slug": "g-7107-channel-elastic-buckling",
+        "featured_case": "G-7107-V1",
+        "guidance": (
+            "Use this for the elastic buckling loads that mechanical/G-7105 and G-7106 need. It analyses the whole channel, so flange, web and lip help each other. For sizes from an SSMA designation use mechanical/G-7113."
+        ),
+        "formulas_latex": [
+            r"\det\left(K(L) - \alpha K_g(L)\right) = 0",
+            r"\alpha_l = \min \alpha(L) \text{ (first minimum)}, \quad \alpha_d = \min \alpha(L) \text{ (last minimum)}",
+            r"P_y = A F_y, \quad M_y = S F_y",
+            r"P_{cr} = \alpha P_y, \quad M_{cr} = \alpha M_y",
+        ],
+    },
+    "mechanical/G-8508": {
+        "group": "steel-systems",
+        "slug": "g-8508-smf-beam-bracing",
+        "featured_case": "G-8508-V1",
+        "guidance": (
+            "Use this for beams of special moment frames in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace."
+        ),
+        "formulas_latex": [
+            r"L_{b,max} = \frac{0.095 r_y E}{R_y F_y} \text{ (341-16)}",
+            r"L_{b,max} = \frac{0.086 r_y E}{F_y} \text{ (341-05)}",
+            r"N = \left\lceil \frac{L}{L_{b,max}} \right\rceil, \quad s = \frac{L}{N}",
+            r"P_f = \frac{R_y F_y Z_x}{h_o}",
+            r"P_{rb} = 0.06 P_f",
+        ],
+    },
 }

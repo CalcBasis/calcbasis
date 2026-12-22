@@ -1,0 +1,115 @@
+calculation: mechanical/G-8508
+cases:
+- id: G-8508-V1
+  title: Beam in Grade 50, 341-16
+  kind: hand_calculation
+  source: 0.095·50·E/(1.1·345) = 2503 mm; 8 m needs 4 spaces.
+  inputs:
+    edition: AISC_341_16
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    beam_length: 8000 mm
+    plastic_modulus: 4000000.0 mm^3
+    flange_centre_distance: 580 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 2502.64
+        unit: mm
+        rel_tol: 1.0e-05
+      spaces:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_brace_force:
+        value: 157.034
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_flange_force:
+        value: 2617.24
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8508-V2
+  title: The same beam, 341-05
+  kind: hand_calculation
+  source: 0.086·50·E/345 = 2492 mm.
+  inputs:
+    edition: AISC_341_05
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    unbraced_length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 2492.11
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.802534
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8508-V3
+  title: Beam exactly as long as the spacing
+  kind: boundary
+  source: One space, no brace between the ends.
+  inputs:
+    edition: AISC_341_05
+    radius_of_gyration_y: 50 mm
+    yield_strength: 199.94796 MPa
+    ry: 1.1
+    beam_length: 4300 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 4300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spaces:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 4300.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8508-V4
+  title: Braces too far apart
+  kind: hand_calculation
+  source: 3 m against 2503 mm.
+  inputs:
+    edition: AISC_341_16
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    unbraced_length: 3000 mm
+  expect:
+    warnings:
+    - spacing_exceeded
+    results:
+      greatest_spacing:
+        value: 2502.64
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.19873
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8508-V5
+  title: R_y below 1
+  kind: reject
+  source: An expected strength is never below the specified one.
+  inputs:
+    edition: AISC_341_16
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 0.9
+  expect_error: out_of_scope
