@@ -1,0 +1,467 @@
+calculation: mechanical/G-8512
+cases:
+- id: G-8512-V1
+  title: Moment frame column
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 (6.6), (6.7): 1.1·1.25·1.6 = 2.2; N = 800 + 2.2·300 = 1460; M = 50 + 264 = 314; V = 20
+    + 132 = 152; 152/500 = 0.304.'
+  inputs:
+    system: moment_frame
+    ductility_class: DCH
+    reference_behaviour_factor: 6.5
+    smallest_resistance_ratio: 1.6
+    column_shear_resistance: 500 kN
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1460.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 314.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 152.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_shear_ratio:
+        value: 0.304
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V2
+  title: Concentric bracing raises only the axial force
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 (6.12), (6.1): 1.1·1.25·1.2 = 1.65; N = 800 + 495 = 1295; M = 170; V = 80; connection
+    1.375·640 = 880; spread 1.44/1.2 = 1.2.'
+  inputs:
+    system: concentric_bracing
+    ductility_class: DCM
+    reference_behaviour_factor: 4
+    smallest_resistance_ratio: 1.2
+    largest_resistance_ratio: 1.44
+    dissipative_member_resistance: 640 kN
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1295.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 305.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 170.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_resistance:
+        value: 880.0
+        unit: kN
+        rel_tol: 1.0e-05
+      ratio_spread:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V3
+  title: Eccentric bracing with short links
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 (6.30): Ω = 1.5·1.2 = 1.8; 1.375·1.8 = 2.475; N = 800 + 742.5 = 1542.5.'
+  inputs:
+    system: eccentric_bracing
+    ductility_class: DCH
+    reference_behaviour_factor: 6
+    smallest_resistance_ratio: 1.2
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 2.475
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1542.5
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 57.5
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 170.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V4
+  title: 'Upper yield strength specified: members use 1.0, connections 1.25'
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 6.2(4): 1.1·1.0·1.2 = 1.32; N = 800 + 396 = 1196; connection 1.1·1.25·640 = 880.'
+  inputs:
+    system: concentric_bracing
+    ductility_class: DCM
+    reference_behaviour_factor: 2
+    smallest_resistance_ratio: 1.2
+    single_grade_with_upper_yield: 'yes'
+    dissipative_member_resistance: 640 kN
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1196.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 404.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 170.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_resistance:
+        value: 880.0
+        unit: kN
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V5
+  title: Inverted pendulum with measured yield strength
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 6.9(2) with (6.6): 1.1·1.1·1.0 = 1.21; N = 800 + 363 = 1163; M = 50 + 145.2 = 195.2.'
+  inputs:
+    system: inverted_pendulum
+    ductility_class: DCM
+    reference_behaviour_factor: 2
+    smallest_resistance_ratio: 1
+    material_overstrength: 1.1
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1163.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 437.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 195.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 92.6
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V6
+  title: Uneven braces, uplift and a failing diagonal
+  kind: hand_calculation
+  source: 'EN 1998-1:2004 6.7.3(8): 1.3/0.9 = 1.444 above 1.25; 1.375·0.9 = 1.2375; N_min = 100 − 371.25 = −271.25.'
+  inputs:
+    system: concentric_bracing
+    ductility_class: DCM
+    reference_behaviour_factor: 4
+    smallest_resistance_ratio: 0.9
+    largest_resistance_ratio: 1.3
+    gravity_axial: 100 kN
+    seismic_axial: 300 kN
+  expect:
+    warnings:
+    - dissipative_zone_fails
+    - ratios_not_uniform
+    - tension_under_reversal
+    results:
+      seismic_multiplier:
+        value: 1.2375
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 471.25
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: -271.25
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      highest_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_spread:
+        value: 1.44444
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V7
+  title: Spread of exactly 25 % and a column at high shear
+  kind: boundary
+  source: 'EN 1998-1:2004 6.7.3(8) and (6.7): the spread limit is for braces only; 152/300 = 0.507 is above 0.5.'
+  inputs:
+    system: moment_frame
+    ductility_class: DCM
+    reference_behaviour_factor: 4
+    smallest_resistance_ratio: 1.6
+    largest_resistance_ratio: 2.0
+    column_shear_resistance: 300 kN
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    warnings:
+    - column_shear_above_half
+    results:
+      seismic_multiplier:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1460.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 314.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 152.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_shear_ratio:
+        value: 0.506667
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_spread:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V8
+  title: Braces at the 25 % limit pass
+  kind: boundary
+  source: 'EN 1998-1:2004 6.7.3(8): a spread of 1.25 is allowed.'
+  inputs:
+    system: concentric_bracing
+    ductility_class: DCM
+    reference_behaviour_factor: 4
+    smallest_resistance_ratio: 1.6
+    largest_resistance_ratio: 2.0
+    gravity_axial: 800 kN
+    seismic_axial: 300 kN
+    gravity_moment: 50 kN*m
+    seismic_moment: 120 kN*m
+    gravity_shear: 20 kN
+    seismic_shear: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_multiplier:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1460.0
+        unit: kN
+        rel_tol: 1.0e-05
+      smallest_axial_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 170.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      highest_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_spread:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_multiplier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8512-V9
+  title: Class DCM with q above 4
+  kind: reject
+  source: EN 1998-1:2004 table 6.1.
+  inputs:
+    system: moment_frame
+    ductility_class: DCM
+    reference_behaviour_factor: 5
+    smallest_resistance_ratio: 1.5
+  expect_error: out_of_scope
+- id: G-8512-V10
+  title: Largest ratio below the smallest
+  kind: reject
+  source: The two ratios are swapped.
+  inputs:
+    system: concentric_bracing
+    ductility_class: DCM
+    reference_behaviour_factor: 4
+    smallest_resistance_ratio: 1.5
+    largest_resistance_ratio: 1.2
+  expect_error: invalid_input

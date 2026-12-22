@@ -374,6 +374,7 @@ from . import (  # noqa: F401
     g8509_gb_capacity_design_forces,
     g8510_gb_performance_coefficient,
     g8511_gb_seismic_adjustment_factor,
+    g8512_en_capacity_design,
     g8513_jgj_steel_plate_shear_wall,
     g8602_corrosion_allowance,
     g8605_surface_area_paint,
