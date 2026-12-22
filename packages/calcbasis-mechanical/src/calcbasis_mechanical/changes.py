@@ -3078,14 +3078,14 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory.", "pr": 303},
     ],
     "mechanical/L-1003": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-1005": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
     ],
     "mechanical/L-1006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
     ],
     "mechanical/L-2006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
@@ -3099,45 +3099,45 @@ CATALOG_CHANGES = {
             "to z_g, and the constants α, z_g and 2.41 / 2.01 were confirmed against them.",
             "effect_on_results": "No change at or below z_g. ASCE 7-22 Exposure C above 2460 ft and Exposure D "
             "above 1935 ft now return out_of_scope instead of 2.41.",
-            "pr": 0,
+            "pr": 445,
         },
     ],
     "mechanical/L-2007": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
     ],
     "mechanical/L-3001": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-3002": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-3004": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-3005": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
     ],
     "mechanical/L-4001": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-4003": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
     ],
     "mechanical/L-4005": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
     ],
     "mechanical/L-4006": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-4201": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/L-4203": [
-        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 0},
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 445},
     ],
     "mechanical/P-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
