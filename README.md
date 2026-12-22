@@ -80,7 +80,7 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,087** in total: 993 open source, 94 closed source in the hosted service |
+| **Calculations** | **1,092** in total: 993 open source, 99 closed source in the hosted service |
 | **Verification cases** | **6,992**: 454 from published literature, 3,213 hand calculations, 161 cross-checks, 1,362 boundary and 1,802 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
