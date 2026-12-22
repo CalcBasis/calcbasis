@@ -1,0 +1,235 @@
+calculation: mechanical/M-2307
+cases:
+- id: M-2307-V1
+  title: Straight-sided spline with 8 teeth
+  kind: hand_calculation
+  source: Force at the mean radius of 17.5 mm; core stress from the polar moment of a 32 mm circle.
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    tooth_count: 8
+    outer_contact_diameter:
+      value: 36.5
+      unit: mm
+    inner_contact_diameter:
+      value: 33.5
+      unit: mm
+    contact_length:
+      value: 40
+      unit: mm
+    load_share:
+      value: 75
+      unit: percent
+    tooth_thickness:
+      value: 6
+      unit: mm
+    root_diameter:
+      value: 32
+      unit: mm
+    allowable_pressure:
+      value: 120
+      unit: MPa
+    allowable_shear_stress:
+      value: 110
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 34.2857143
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure:
+        value: 95.2380952
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 0.793650794
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_length:
+        value: 31.7460317
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_shear_stress:
+        value: 23.8095238
+        unit: MPa
+        rel_tol: 1.0e-06
+      tooth_shear_utilization:
+        value: 0.216450216
+        unit: '1'
+        rel_tol: 1.0e-06
+      core_shear_stress:
+        value: 93.2548495
+        unit: MPa
+        rel_tol: 1.0e-06
+      core_utilization:
+        value: 0.847771359
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 707.737993
+        unit: N*m
+        rel_tol: 1.0e-06
+      contact_height:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_diameter:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2307-V2
+  title: Hollow involute spline that is overloaded
+  kind: hand_calculation
+  source: Hollow core from its polar moment of area.
+  inputs:
+    torque:
+      value: 900
+      unit: N*m
+    tooth_count: 22
+    outer_contact_diameter:
+      value: 48
+      unit: mm
+    inner_contact_diameter:
+      value: 46
+      unit: mm
+    contact_length:
+      value: 25
+      unit: mm
+    load_share:
+      value: 60
+      unit: percent
+    root_diameter:
+      value: 44
+      unit: mm
+    bore_diameter:
+      value: 24
+      unit: mm
+    allowable_pressure:
+      value: 100
+      unit: MPa
+    allowable_shear_stress:
+      value: 120
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      pressure:
+        value: 116.054159
+        unit: MPa
+        rel_tol: 1.0e-06
+      core_shear_stress:
+        value: 59.0346173
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 775.5
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2307-B1
+  title: All teeth carry
+  kind: boundary
+  source: Pressure 2·T/(z·h·l·d_m) = 200000/(6·2·25·20).
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    tooth_count: 6
+    outer_contact_diameter:
+      value: 22
+      unit: mm
+    inner_contact_diameter:
+      value: 18
+      unit: mm
+    contact_length:
+      value: 25
+      unit: mm
+    load_share:
+      value: 100
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 33.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2307-W1
+  title: Very long spline
+  kind: hand_calculation
+  source: Length 100 mm on a mean diameter of 50 mm.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    tooth_count: 10
+    outer_contact_diameter:
+      value: 52
+      unit: mm
+    inner_contact_diameter:
+      value: 48
+      unit: mm
+    contact_length:
+      value: 100
+      unit: mm
+    load_share:
+      value: 75
+      unit: percent
+  expect:
+    warnings:
+    - long_spline
+    results:
+      pressure:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2307-R1
+  title: Contact without height
+  kind: reject
+  source: The diameters are swapped.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    tooth_count: 6
+    outer_contact_diameter:
+      value: 18
+      unit: mm
+    inner_contact_diameter:
+      value: 22
+      unit: mm
+    contact_length:
+      value: 25
+      unit: mm
+    load_share:
+      value: 75
+      unit: percent
+  expect_error: invalid_value
+- id: M-2307-R2
+  title: Foot circle above the contact
+  kind: reject
+  source: The foot circle is larger than the inner contact diameter.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    tooth_count: 6
+    outer_contact_diameter:
+      value: 22
+      unit: mm
+    inner_contact_diameter:
+      value: 18
+      unit: mm
+    contact_length:
+      value: 25
+      unit: mm
+    load_share:
+      value: 75
+      unit: percent
+    root_diameter:
+      value: 19
+      unit: mm
+  expect_error: invalid_value

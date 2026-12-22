@@ -1,0 +1,24 @@
+---
+/** Bell curves of stress and strength that overlap. Slots: T, S (means), sT, sS (standard deviations), P (failure probability). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y0 = 200, a = 158, sa = 30, b = 290, sb = 38;
+const f = (x: number, m: number, s: number) => y0 - 3900 / s * Math.exp(-(((x - m) / s) ** 2) / 2);
+const run = (p: number, q: number, g: (x: number) => number) => Array.from({ length: 81 }, (_, i) => p + (q - p) * i / 80).map((x) => `${x.toFixed(1)} ${g(x).toFixed(1)}`).join(' L');
+const both = (x: number) => Math.max(f(x, a, sa), f(x, b, sb));
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Two bell curves on one axis, the stress on the left and the strength on the right. Where they overlap, a part can fail.">
+  <Defs />
+  <path d={`M150 ${y0} L${run(150, 290, both)} L290 ${y0} Z`} fill="#e9a58c" />
+  <path d={`M${run(62, 262, (x) => f(x, a, sa))}`} fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d={`M${run(166, 414, (x) => f(x, b, sb))}`} fill="none" stroke="#1f6f8b" stroke-width="2.5" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="44" y1={y0} x2="424" y2={y0} marker-end="url(#ah)" />
+    <line x1={a} y1="56" x2={a} y2={y0 + 10} stroke-dasharray="12 4 2 4" /><line x1={b} y1="82" x2={b} y2={y0 + 10} stroke-dasharray="12 4 2 4" />
+    <line x1={a - sa} y1={f(a - sa, a, sa)} x2={a} y2={f(a - sa, a, sa)} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={b} y1={f(b + sb, b, sb)} x2={b + sb} y2={f(b + sb, b, sb)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="221" y1="112" x2="221" y2="182" /></g>
+  <g class="sym halo"><Sym s={l.S} x={b} y={y0 + 28} anchor="middle" /><Sym s={l.sS} x={b + sb / 2} y={f(b + sb, b, sb) - 6} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={a} y={y0 + 28} anchor="middle" /><Sym s={l.sT} x={a - sa / 2} y={f(a - sa, a, sa) - 6} anchor="middle" /><Sym s={l.P} x="221" y="104" anchor="middle" /></g>
+  <g class="note"><text x={a} y="46" text-anchor="middle">stress</text><text x={b} y="72" text-anchor="middle">strength</text></g>
+</svg>

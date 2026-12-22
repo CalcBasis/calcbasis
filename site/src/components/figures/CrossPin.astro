@@ -1,0 +1,20 @@
+---
+/** Cross pin through hub and shaft, seen along the axis, with the pressure on the pin. Slots: T, d, D, dp, p1, p2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 200, cy = 146, r = 56, R = 104, p = 13;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Section across a shaft and a hub that are joined by a pin through both. The pressure in the shaft grows from the middle to the edge; in the hub it is even.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><circle cx={cx} cy={cy} r={R} fill="url(#hatch)" /><circle cx={cx} cy={cy} r={r} fill="#eef2f3" /><rect x={cx - R - 4} y={cy - p} width={2 * R + 8} height={2 * p} fill="#e7b9a4" /></g>
+  <g fill="#f1d3c6" stroke="#b93a0a" stroke-width="1.4"><path d={`M${cx} ${cy - p} L${cx + r} ${cy - p} L${cx + r} ${cy - p - 30} Z`} /><path d={`M${cx} ${cy + p} L${cx - r} ${cy + p} L${cx - r} ${cy + p + 30} Z`} /><rect x={cx + r} y={cy + p} width={R - r} height="17" /><rect x={cx - R} y={cy - p - 17} width={R - r} height="17" /></g>
+  <g stroke="#b93a0a" stroke-width="2" stroke-dasharray="4 3"><line x1={cx - r} y1={cy - p} x2={cx - r} y2={cy + p} /><line x1={cx + r} y1={cy - p} x2={cx + r} y2={cy + p} /></g>
+  <path d={`M${cx + 26} ${cy + 34} A43 43 0 0 1 ${cx - 14} ${cy + 41}`} fill="none" stroke="#b93a0a" stroke-width="2.4" marker-end="url(#af)" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={cy - r} x2="364" y2={cy - r} stroke-dasharray="2 4" /><line x1={cx} y1={cy + r} x2="364" y2={cy + r} stroke-dasharray="2 4" /><line x1="356" y1={cy - r} x2="356" y2={cy + r} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - R} x2="408" y2={cy - R} stroke-dasharray="2 4" /><line x1={cx} y1={cy + R} x2="408" y2={cy + R} stroke-dasharray="2 4" /><line x1="400" y1={cy - R} x2="400" y2={cy + R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - R - 8} y1={cy - p} x2="64" y2={cy - p} /><line x1={cx - R - 8} y1={cy + p} x2="64" y2={cy + p} /><line x1="70" y1={cy - p - 24} x2="70" y2={cy - p} marker-end="url(#ah)" /><line x1="70" y1={cy + p + 24} x2="70" y2={cy + p} marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="348" y={cy + 5} anchor="end" /><Sym s={l.D} x="392" y={cy + 60} anchor="end" /><Sym s={l.dp} x="62" y={cy + 5} anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={cx + 34} y={cy + 48} anchor="start" /><Sym s={l.p1} x={cx + 24} y={cy - 40} anchor="middle" /><Sym s={l.p2} x={cx + 82} y={cy + 48} anchor="middle" /></g>
+</svg>

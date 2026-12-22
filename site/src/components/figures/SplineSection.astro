@@ -1,0 +1,26 @@
+---
+/** Cross section of a splined shaft in its hub. Slots: da, di, df, T, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 170, cy = 128, z = 8, ra = 84, ri = 68, rf = 64, rh = 88, half = 0.17;
+const at = (r: number, a: number) => `${(cx + r * Math.sin(a)).toFixed(1)} ${(cy - r * Math.cos(a)).toFixed(1)}`;
+const teeth = Array.from({ length: z }, (_, i) => (2 * Math.PI * i) / z);
+const step = Math.PI / z;
+const shaft = teeth.map((a, i) => `${i ? "L" : "M"}${at(rf, a - half * 1.3)} L${at(ra, a - half)} A${ra} ${ra} 0 0 1 ${at(ra, a + half)} L${at(rf, a + half * 1.3)} A${rf} ${rf} 0 0 1 ${at(rf, a + 2 * step - half * 1.3)}`).join(" ") + " Z";
+const hub = teeth.map((a, i) => `${i ? "L" : "M"}${at(ri, a - half * 1.3)} L${at(rh, a - half)} A${rh} ${rh} 0 0 1 ${at(rh, a + half)} L${at(ri, a + half * 1.3)} A${ri} ${ri} 0 0 1 ${at(ri, a + 2 * step - half * 1.3)}`).join(" ") + " Z";
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A shaft with eight teeth fits into the slots of a hub; the pressure acts on one flank of each tooth.">
+  <Defs />
+  <path d={`M${cx - 116} ${cy} a116 116 0 1 0 232 0 a116 116 0 1 0 -232 0 Z ${hub}`} fill="url(#hatch)" fill-rule="evenodd" stroke="#14232b" stroke-width="1.5" />
+  <path d={shaft} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="4">{teeth.map((a) => <path d={`M${at(ri + 1, a + half * 1.27)} L${at(ra, a + half)}`} />)}</g>
+  <path d="M138 142 A34 34 0 1 1 202 142" fill="none" stroke="#b93a0a" stroke-width="2.2" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d={`M${cx} ${cy - ra} H330 M${cx} ${cy + ra} H330`} stroke-dasharray="2 4" /><line x1="322" y1={cy - ra} x2="322" y2={cy + ra} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx} ${cy - ri} H366 M${cx} ${cy + ri} H366`} stroke-dasharray="2 4" /><line x1="358" y1={cy - ri} x2="358" y2={cy + ri} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx} ${cy - rf + 8} H402 M${cx} ${cy + rf - 8} H402`} stroke="none" /><line x1={cx - rf * 0.92} y1={cy - rf * 0.38} x2={cx + rf * 0.92} y2={cy + rf * 0.38} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="112" y1="16" x2={cx - 15} y2="42" marker-end="url(#ah)" /><line x1="228" y1="16" x2={cx + 15} y2="42" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.da} x="329" y="120" /><Sym s={l.di} x="365" y="146" /><Sym s={l.df} x="132" y="122" anchor="middle" /><Sym s={l.s} x="108" y="16" anchor="end" /></g>
+  <g class="sym load halo"><Sym s={l.T} x={cx + 4} y="90" anchor="middle" /></g>
+</svg>

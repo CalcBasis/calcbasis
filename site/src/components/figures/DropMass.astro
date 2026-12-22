@@ -1,0 +1,18 @@
+---
+/** Mass that falls onto the middle of a beam. Slots: m, h, dd (largest deflection), d0 (static deflection), mp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="A block falls onto the middle of a beam on two supports. The dashed beams show the small deflection under the weight at rest and the large one after the fall.">
+  <Defs />
+  <g fill="none" stroke-width="1.6"><path d="M60 153 Q220 191 380 153" stroke="#1f6f8b" stroke-dasharray="3 4" /><path d="M60 153 Q220 303 380 153" stroke="#b93a0a" stroke-dasharray="7 4" /></g>
+  <g stroke="#14232b" stroke-width="1.5"><rect x="44" y="144" width="352" height="18" fill="#eef2f3" /><rect x="188" y="36" width="64" height="46" fill="#e7b9a4" /><path d="M60 162 L46 186 L74 186 Z" fill="#ffffff" /><path d="M380 162 L366 186 L394 186 Z" fill="#ffffff" /></g>
+  <line x1="220" y1="86" x2="220" y2="136" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="256" y1="82" x2="312" y2="82" stroke-dasharray="2 4" /><line x1="304" y1="82" x2="304" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="222" y1="228" x2="336" y2="228" stroke-dasharray="2 4" /><line x1="328" y1="153" x2="328" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="112" y1="172" x2="218" y2="172" stroke-dasharray="2 4" /><line x1="120" y1="190" x2="120" y2="172" marker-end="url(#ah)" /><line x1="120" y1="132" x2="120" y2="153" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.h} x="296" y="119" anchor="end" /><Sym s={l.dd} x="337" y="204" /><Sym s={l.d0} x="112" y="207" anchor="end" /><Sym s={l.mp} x="58" y="138" /></g>
+  <g class="sym load"><Sym s={l.m} x="220" y="64" anchor="middle" /></g>
+</svg>

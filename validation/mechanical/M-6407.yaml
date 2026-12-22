@@ -1,0 +1,249 @@
+calculation: mechanical/M-6407
+cases:
+- id: M-6407-V1
+  title: Winch drum with three layers
+  kind: hand_calculation
+  source: Rope wound turn by turn, 34 turns side by side.
+  inputs:
+    rope_diameter:
+      value: 16
+      unit: mm
+    drum_diameter:
+      value: 300
+      unit: mm
+    drum_length:
+      value: 600
+      unit: mm
+    rope_pull:
+      value: 25
+      unit: kN
+    pitch:
+      value: 17.5
+      unit: mm
+    layers: 3
+    dead_turns: 3
+    rope_length:
+      value: 60
+      unit: m
+    rope_speed:
+      value: 30
+      unit: m/min
+    wall_thickness:
+      value: 14
+      unit: mm
+    allowable_stress:
+      value: 120
+      unit: MPa
+  expect:
+    warnings:
+    - more_layers
+    results:
+      usable_length:
+        value: 107.161946
+        unit: m
+        rel_tol: 1.0e-06
+      dead_length:
+        value: 2.97822984
+        unit: m
+        rel_tol: 1.0e-06
+      turns_per_layer:
+        value: 34.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      working_turns:
+        value: 58.0650171
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_reserve:
+        value: 47.1619463
+        unit: m
+        rel_tol: 1.0e-06
+      first_layer_diameter:
+        value: 316.0
+        unit: mm
+        rel_tol: 1.0e-06
+      top_layer_diameter:
+        value: 371.425626
+        unit: mm
+        rel_tol: 1.0e-06
+      outside_diameter:
+        value: 387.425626
+        unit: mm
+        rel_tol: 1.0e-06
+      diameter_ratio:
+        value: 19.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_first_layer:
+        value: 3950.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_top_layer:
+        value: 4642.82032
+        unit: N*m
+        rel_tol: 1.0e-06
+      speed_first_layer:
+        value: 30.219293
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_top_layer:
+        value: 25.7098485
+        unit: rpm
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 102.040816
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_wall:
+        value: 11.9047619
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6407-V2
+  title: Smooth drum, layers on top of each other
+  kind: hand_calculation
+  source: Pitch equal to the rope diameter.
+  inputs:
+    rope_diameter:
+      value: 8
+      unit: mm
+    drum_diameter:
+      value: 200
+      unit: mm
+    drum_length:
+      value: 320
+      unit: mm
+    rope_pull:
+      value: 5
+      unit: kN
+    layers: 4
+    winding: stacked
+    dead_turns: 2
+  expect:
+    no_warnings: true
+    results:
+      usable_length:
+        value: 115.309017
+        unit: m
+        rel_tol: 1.0e-06
+      top_layer_diameter:
+        value: 256.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6407-B1
+  title: One layer that is just full
+  kind: boundary
+  source: 20 turns of 330 mm diameter.
+  inputs:
+    rope_diameter:
+      value: 30
+      unit: mm
+    drum_diameter:
+      value: 300
+      unit: mm
+    drum_length:
+      value: 600
+      unit: mm
+    rope_pull:
+      value: 10
+      unit: kN
+    rope_length:
+      value: 20.7345115137
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      usable_length:
+        value: 20.7345115
+        unit: m
+        rel_tol: 1.0e-06
+      length_reserve:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      working_turns:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6407-W1
+  title: Rope too long and wall too thin
+  kind: hand_calculation
+  source: 100 m on one layer; wall of 4 mm.
+  inputs:
+    rope_diameter:
+      value: 16
+      unit: mm
+    drum_diameter:
+      value: 300
+      unit: mm
+    drum_length:
+      value: 600
+      unit: mm
+    rope_pull:
+      value: 25
+      unit: kN
+    rope_length:
+      value: 100
+      unit: m
+    wall_thickness:
+      value: 4
+      unit: mm
+    allowable_stress:
+      value: 120
+      unit: MPa
+  expect:
+    warnings:
+    - drum_too_small
+    - wall_too_thin
+    results:
+      wall_stress:
+        value: 390.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_wall:
+        value: 13.0208333
+        unit: mm
+        rel_tol: 1.0e-06
+      length_reserve:
+        value: -63.2684987
+        unit: m
+        rel_tol: 1.0e-06
+- id: M-6407-R1
+  title: Pitch below the rope diameter
+  kind: reject
+  source: The turns would lie on each other.
+  inputs:
+    rope_diameter:
+      value: 16
+      unit: mm
+    drum_diameter:
+      value: 300
+      unit: mm
+    drum_length:
+      value: 600
+      unit: mm
+    rope_pull:
+      value: 25
+      unit: kN
+    pitch:
+      value: 15
+      unit: mm
+  expect_error: invalid_value
+- id: M-6407-R2
+  title: Only dead turns
+  kind: reject
+  source: Two turns fit, three are dead.
+  inputs:
+    rope_diameter:
+      value: 16
+      unit: mm
+    drum_diameter:
+      value: 300
+      unit: mm
+    drum_length:
+      value: 40
+      unit: mm
+    rope_pull:
+      value: 25
+      unit: kN
+    dead_turns: 3
+  expect_error: out_of_scope

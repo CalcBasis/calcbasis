@@ -1,0 +1,401 @@
+calculation: mechanical/M-2009
+cases:
+- id: M-2009-V1
+  title: Shoulder of a gear shaft
+  kind: hand_calculation
+  source: Stresses from M·r/I and T·r/I_p; safety factors and diameters by bisection on each line.
+  inputs:
+    moment_alternating:
+      value: 150
+      unit: N*m
+    moment_mean:
+      value: 20
+      unit: N*m
+    torque_alternating:
+      value: 30
+      unit: N*m
+    torque_mean:
+      value: 220
+      unit: N*m
+    bending_notch_factor: 1.7
+    torsion_notch_factor: 1.45
+    fatigue_limit:
+      value: 210
+      unit: MPa
+    tensile_strength:
+      value: 690
+      unit: MPa
+    yield_strength:
+      value: 490
+      unit: MPa
+    outer_diameter:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 41.0250037
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 44.3002145
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_yield:
+        value: 11.1844073
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_yield:
+        value: 20.4747883
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_goodman:
+        value: 3.85266826
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_goodman:
+        value: 29.2080932
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_soderberg:
+        value: 3.49936953
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_soderberg:
+        value: 30.1597087
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_gerber:
+        value: 4.66052527
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_gerber:
+        value: 27.4122987
+        unit: mm
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 29.2080932
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 3.85266826
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2009-V2
+  title: Hollow shaft by Gerber
+  kind: hand_calculation
+  source: Stresses from M·r/I and T·r/I_p; safety factors and diameters by bisection on each line.
+  inputs:
+    moment_alternating:
+      value: 400
+      unit: N*m
+    moment_mean:
+      value: 0
+      unit: N*m
+    torque_alternating:
+      value: 0
+      unit: N*m
+    torque_mean:
+      value: 600
+      unit: N*m
+    bending_notch_factor: 2
+    torsion_notch_factor: 1.6
+    fatigue_limit:
+      value: 180
+      unit: MPa
+    tensile_strength:
+      value: 800
+      unit: MPa
+    yield_strength:
+      value: 600
+      unit: MPa
+    outer_diameter:
+      value: 70
+      unit: mm
+    inner_diameter:
+      value: 35
+      unit: mm
+    criterion: gerber
+    required_safety_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 25.3410553
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 26.3351972
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_yield:
+        value: 28.8856612
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_yield:
+        value: 28.7440042
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_goodman:
+        value: 5.756965
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_goodman:
+        value: 49.2088832
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_soderberg:
+        value: 5.41489946
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_soderberg:
+        value: 50.2239932
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_gerber:
+        value: 6.75216294
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_gerber:
+        value: 46.6616832
+        unit: mm
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 46.6616832
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 6.75216294
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2009-B1
+  title: Fully reversed bending
+  kind: boundary
+  source: Without mean stress all three lines give σ_f/σ_a.
+  inputs:
+    moment_alternating:
+      value: 100
+      unit: N*m
+    moment_mean:
+      value: 0
+      unit: N*m
+    torque_alternating:
+      value: 0
+      unit: N*m
+    torque_mean:
+      value: 0
+      unit: N*m
+    bending_notch_factor: 1
+    torsion_notch_factor: 1
+    fatigue_limit:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+    outer_diameter:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 37.7256161
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      safety_yield:
+        value: 10.6028752
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_yield:
+        value: 15.6318528
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_goodman:
+        value: 5.3014376
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_goodman:
+        value: 19.6949004
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_soderberg:
+        value: 5.3014376
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_soderberg:
+        value: 19.6949004
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_gerber:
+        value: 5.3014376
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_gerber:
+        value: 19.6949004
+        unit: mm
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 19.6949004
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 5.3014376
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2009-W1
+  title: Steady torque governs by yielding
+  kind: hand_calculation
+  source: Stresses from M·r/I and T·r/I_p; safety factors and diameters by bisection on each line.
+  inputs:
+    moment_alternating:
+      value: 20
+      unit: N*m
+    moment_mean:
+      value: 10
+      unit: N*m
+    torque_alternating:
+      value: 10
+      unit: N*m
+    torque_mean:
+      value: 900
+      unit: N*m
+    bending_notch_factor: 1.2
+    torsion_notch_factor: 1.2
+    fatigue_limit:
+      value: 300
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 300
+      unit: MPa
+    outer_diameter:
+      value: 30
+      unit: mm
+  expect:
+    warnings:
+    - yield_governs
+    - shaft_too_small
+    results:
+      stress_amplitude:
+        value: 9.8665289
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 352.879533
+        unit: MPa
+        rel_tol: 1.0e-06
+      safety_yield:
+        value: 1.00832016
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_yield:
+        value: 34.2467102
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_goodman:
+        value: 1.61025154
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_goodman:
+        value: 29.2990653
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_soderberg:
+        value: 0.827024829
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_soderberg:
+        value: 36.5857665
+        unit: mm
+        rel_tol: 1.0e-06
+      safety_gerber:
+        value: 1.65342107
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_gerber:
+        value: 29.0418215
+        unit: mm
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 34.2467102
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_safety:
+        value: 1.00832016
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2009-R1
+  title: Strengths swapped
+  kind: reject
+  source: Yield above tensile strength.
+  inputs:
+    moment_alternating:
+      value: 150
+      unit: N*m
+    moment_mean:
+      value: 0
+      unit: N*m
+    torque_alternating:
+      value: 0
+      unit: N*m
+    torque_mean:
+      value: 0
+      unit: N*m
+    bending_notch_factor: 1
+    torsion_notch_factor: 1
+    fatigue_limit:
+      value: 210
+      unit: MPa
+    tensile_strength:
+      value: 490
+      unit: MPa
+    yield_strength:
+      value: 690
+      unit: MPa
+    outer_diameter:
+      value: 40
+      unit: mm
+  expect_error: invalid_value
+- id: M-2009-R2
+  title: No load
+  kind: reject
+  source: All loads are zero.
+  inputs:
+    moment_alternating:
+      value: 0
+      unit: N*m
+    moment_mean:
+      value: 0
+      unit: N*m
+    torque_alternating:
+      value: 0
+      unit: N*m
+    torque_mean:
+      value: 0
+      unit: N*m
+    bending_notch_factor: 1
+    torsion_notch_factor: 1
+    fatigue_limit:
+      value: 210
+      unit: MPa
+    tensile_strength:
+      value: 690
+      unit: MPa
+    yield_strength:
+      value: 490
+      unit: MPa
+    outer_diameter:
+      value: 40
+      unit: mm
+  expect_error: invalid_value

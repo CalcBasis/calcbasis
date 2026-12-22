@@ -1,0 +1,208 @@
+calculation: mechanical/M-3113
+cases:
+- id: M-3113-V1
+  title: Ball bearing with 15 µm clearance
+  kind: hand_calculation
+  source: Newton iteration on the shift for the sum over nine balls.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 5
+      unit: kN
+    element_count: 9
+    clearance:
+      value: 15
+      unit: um
+    contact_stiffness: 250000.0
+  expect:
+    no_warnings: true
+    results:
+      largest_element_load:
+        value: 2.55595553
+        unit: kN
+        rel_tol: 1.0e-06
+      stribeck_number:
+        value: 4.60071996
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_elements:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_angle:
+        value: 164.2112
+        unit: deg
+        rel_tol: 1.0e-06
+      second_element_load:
+        value: 1.59023542
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_shift:
+        value: 54.6059236
+        unit: um
+        rel_tol: 1.0e-06
+      largest_deflection:
+        value: 47.1059236
+        unit: um
+        rel_tol: 1.0e-06
+      mean_stiffness:
+        value: 91.5651576
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: M-3113-V2
+  title: Preloaded roller bearing, load between two rollers
+  kind: hand_calculation
+  source: The same with a linear law, 10 µm preload and half a pitch offset.
+  inputs:
+    bearing_type: roller
+    radial_load:
+      value: 20
+      unit: kN
+    element_count: 14
+    clearance:
+      value: -10
+      unit: um
+    contact_stiffness: 400000.0
+    position: load_between_elements
+  expect:
+    no_warnings: true
+    results:
+      largest_element_load:
+        value: 5.26265185
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_elements:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_shift:
+        value: 8.36639255
+        unit: um
+        rel_tol: 1.0e-06
+      second_element_load:
+        value: 5.26265185
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3113-P1
+  title: Stribeck's number for ball bearings
+  kind: published
+  source: 'NASA RP-1105, section 8.2: Z = 4.37 for zero clearance.'
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 1
+      unit: kN
+    element_count: 60
+  expect:
+    no_warnings: true
+    results:
+      stribeck_number:
+        value: 4.37
+        unit: '1'
+        rel_tol: 0.001
+- id: M-3113-P2
+  title: Roller bearings without clearance
+  kind: published
+  source: 'NASA RP-1105, equation 59: F_r = n·F_max/4.'
+  inputs:
+    bearing_type: roller
+    radial_load:
+      value: 1
+      unit: kN
+    element_count: 60
+  expect:
+    no_warnings: true
+    results:
+      stribeck_number:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3113-B1
+  title: 'Large clearance: one ball carries all'
+  kind: boundary
+  source: At a small load only the ball below the load touches.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 0.1
+      unit: kN
+    element_count: 8
+    clearance:
+      value: 200
+      unit: um
+    contact_stiffness: 250000.0
+  expect:
+    warnings:
+    - narrow_load_zone
+    results:
+      largest_element_load:
+        value: 0.1
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_elements:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stribeck_number:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_element_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: M-3113-W1
+  title: Strong preload
+  kind: hand_calculation
+  source: All nine balls stay loaded.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 0.2
+      unit: kN
+    element_count: 9
+    clearance:
+      value: -40
+      unit: um
+    contact_stiffness: 250000.0
+  expect:
+    warnings:
+    - all_elements_loaded
+    results:
+      loaded_elements:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_element_load:
+        value: 0.752016099
+        unit: kN
+        rel_tol: 1.0e-06
+      zone_angle:
+        value: 360.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-3113-R1
+  title: Stiffness missing
+  kind: reject
+  source: Clearance needs the contact stiffness.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 5
+      unit: kN
+    element_count: 9
+    clearance:
+      value: 15
+      unit: um
+  expect_error: missing_input
+- id: M-3113-R2
+  title: Two balls
+  kind: reject
+  source: At least three elements.
+  inputs:
+    bearing_type: ball
+    radial_load:
+      value: 5
+      unit: kN
+    element_count: 2
+  expect_error: invalid_value
