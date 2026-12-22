@@ -1,4 +1,6 @@
 import calcbasis_mechanical  # noqa: F401
+import math
+
 import pytest
 from calcbasis import api
 
@@ -84,3 +86,52 @@ def test_single_acting_cylinder_uses_less_air_and_count_multiplies():
     assert single["air_consumption"] < double["air_consumption"]
     assert single["tube_air_per_cycle"] == pytest.approx(double["tube_air_per_cycle"] / 2.0)
     assert _run("F-9103", cylinder_count=4, **air)["air_consumption"] == pytest.approx(4 * double["air_consumption"])
+
+
+def test_orifice_solves_for_each_of_the_three():
+    oil = {"density": "870 kg/m**3"}
+    q = _run("F-1401", orifice_diameter="1.8 mm", pressure_difference="120 bar", **oil)["flow_rate"]
+    assert _run("F-1401", flow=f"{q} L/min", pressure_difference="120 bar", **oil)["diameter"] == pytest.approx(1.8)
+    assert _run("F-1401", flow=f"{q} L/min", orifice_diameter="1.8 mm", **oil)["pressure_drop"] == pytest.approx(120.0)
+
+
+def test_annular_gap_is_a_flat_gap_rolled_up():
+    gap = {"length": "12 mm", "dynamic_viscosity": "30 mPa*s", "pressure_difference": "150 bar"}
+    ring = _run("F-1406", diameter="25 mm", radial_clearance="0.008 mm", eccentricity_ratio=0, **gap)
+    flat = _run("F-1405", width=f"{math.pi * 25} mm", gap="0.008 mm", **gap)
+    assert ring["leakage"] == pytest.approx(flat["leakage"])
+
+
+@pytest.mark.parametrize("load", ["15 kN", "60 kN", "150 kN"])
+@pytest.mark.parametrize("end", ["fixed_free", "pinned_pinned", "fixed_pinned", "fixed_fixed"])
+def test_allowable_rod_length_has_exactly_the_required_safety(load, end):
+    rod = {"rod_diameter": "50 mm", "load": load, "end_condition": end, "yield_strength": "355 MPa"}
+    longest = _run("F-3202", length="500 mm", **rod)["allowable_length"]
+    assert _run("F-3202", length=f"{longest} mm", **rod)["safety_factor"] == pytest.approx(3.5)
+
+
+@pytest.mark.parametrize("n", [1.0, 1.4])
+def test_accumulator_size_and_usable_volume_are_inverse(n):
+    gas = {
+        "precharge_pressure": "80 bar",
+        "minimum_pressure": "100 bar",
+        "maximum_pressure": "210 bar",
+        "polytropic_exponent": n,
+    }
+    size = _run("F-6102", usable_volume="4 L", **gas)["accumulator_volume"]
+    assert _run("F-6101", accumulator_volume=f"{size} L", **gas)["usable_volume"] == pytest.approx(4.0)
+
+
+def test_effective_modulus_matches_the_compression_of_the_mixture():
+    """The tangent modulus is −V·dp/dV of the volumes the formulas give."""
+    k, x0, n, patm = 1500.0, 0.02, 1.4, 0.101325
+
+    def volume(p):
+        return (1 - x0) * (1 - p / k) + x0 * (patm / (p + patm)) ** (1 / n)
+
+    p, step = 6.0, 1e-4
+    slope = (volume(p + step) - volume(p - step)) / (2 * step)
+    got = _run("F-1204", bulk_modulus="1500 MPa", air_fraction=x0, working_pressure="60 bar", polytropic_exponent=n)[
+        "effective_bulk_modulus"
+    ]
+    assert got == pytest.approx(-volume(p) / slope, rel=1e-2)

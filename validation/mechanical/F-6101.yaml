@@ -1,0 +1,91 @@
+calculation: mechanical/F-6101
+cases:
+- id: F-6101-P1
+  title: Sullivan Example 12.4 turned round
+  kind: published
+  source: 'Sullivan Example 12.4 (FOSSEE companion): a 20.049 gal accumulator with 1500 psi precharge gives 5 gal
+    between 3000 and 2000 psi, isothermal.'
+  inputs:
+    accumulator_volume: 20.049 gal
+    polytropic_exponent: 1
+    precharge_pressure: 1500 psi
+    minimum_pressure: 2000 psi
+    maximum_pressure: 3000 psi
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      usable_volume:
+        value: 5.0
+        unit: gal
+        rel_tol: 0.0001
+- id: F-6101-V1
+  title: 10 L bladder accumulator, 90/100/200 bar, fast
+  kind: hand_calculation
+  source: '(91.01325/101.01325)^(1/1.4) - (91.01325/201.01325)^(1/1.4) = 0.36043691; ΔV = 3.6043691 L; slow: 4.4823069
+    L; stored 4.3219403 L.'
+  inputs:
+    accumulator_volume: 10 L
+    precharge_pressure: 90 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    polytropic_exponent: 1.4
+  expect:
+    no_warnings: true
+    results:
+      usable_volume:
+        value: 3.60436911
+        unit: L
+        rel_tol: 1.0e-06
+      isothermal_volume:
+        value: 4.48230694
+        unit: L
+        rel_tol: 1.0e-06
+      stored_volume:
+        value: 4.32194029
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6101-B1
+  title: Precharge equal to the lowest pressure
+  kind: boundary
+  source: 'All stored oil is given out: ΔV = 4.9747964 L; the high precharge is flagged.'
+  inputs:
+    accumulator_volume: 10 L
+    precharge_pressure: 100 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    polytropic_exponent: 1
+  expect:
+    warnings:
+    - precharge_high
+    results:
+      usable_volume:
+        value: 4.97479644
+        unit: L
+        rel_tol: 1.0e-06
+      stored_volume:
+        value: 4.97479644
+        unit: L
+        rel_tol: 1.0e-06
+- id: F-6101-R1
+  title: Precharge above the lowest pressure
+  kind: reject
+  source: The accumulator would be empty before the lowest pressure.
+  inputs:
+    accumulator_volume: 10 L
+    precharge_pressure: 120 bar
+    minimum_pressure: 100 bar
+    maximum_pressure: 200 bar
+    polytropic_exponent: 1
+  expect_error: out_of_scope
+- id: F-6101-R2
+  title: Pressures swapped
+  kind: reject
+  source: The highest pressure must be above the lowest.
+  inputs:
+    accumulator_volume: 10 L
+    precharge_pressure: 80 bar
+    minimum_pressure: 200 bar
+    maximum_pressure: 100 bar
+    polytropic_exponent: 1
+  expect_error: out_of_scope

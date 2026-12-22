@@ -1,0 +1,92 @@
+calculation: mechanical/F-1401
+cases:
+- id: F-1401-V1
+  title: 2 mm orifice at 100 bar
+  kind: hand_calculation
+  source: v_th = sqrt(2 x 1e7/870) = 151.62 m/s; Q = 0.6 x 3.14159e-6 x 151.62 = 2.857962e-04 m³/s = 17.14777 L/min;
+    Re = 870 x (0.6 x 151.62) x 0.002/0.035 = 4522.6.
+  inputs:
+    density: 870 kg/m**3
+    orifice_diameter: 2 mm
+    pressure_difference: 100 bar
+    dynamic_viscosity: 35 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      flow_rate:
+        value: 17.1477738
+        unit: L/min
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 2.85796229
+        unit: kW
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 4522.59633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1401-V2
+  title: Diameter for 5 L/min at 100 bar
+  kind: hand_calculation
+  source: A = 8.3333e-5/(0.6 x 151.62) = 0.916035 mm², d = 1.079969 mm.
+  inputs:
+    density: 870 kg/m**3
+    flow: 5 L/min
+    pressure_difference: 100 bar
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.07996859
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-1401-V3
+  title: Pressure drop, theoretical coefficient 0.611
+  kind: hand_calculation
+  source: Δp = 435 x (3.3333e-4/(0.611 x 7.06858e-6))² = 25.911917 bar.
+  inputs:
+    density: 870 kg/m**3
+    flow: 20 L/min
+    orifice_diameter: 3 mm
+    discharge_coefficient: 0.611
+  expect:
+    results:
+      pressure_drop:
+        value: 25.9119171
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1401-B1
+  title: Small orifice below Re 2500
+  kind: boundary
+  source: '1 mm at 100 bar: Q = 4.286943 L/min, Re = 2261 is below 2500, so the coefficient is flagged.'
+  inputs:
+    density: 870 kg/m**3
+    orifice_diameter: 1 mm
+    pressure_difference: 100 bar
+    dynamic_viscosity: 35 mPa*s
+  expect:
+    warnings:
+    - reynolds_number_low
+    results:
+      flow_rate:
+        value: 4.28694344
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1401-R1
+  title: Only the diameter
+  kind: reject
+  source: Two of the three are needed.
+  inputs:
+    density: 870 kg/m**3
+    orifice_diameter: 1 mm
+  expect_error: missing_input
+- id: F-1401-R2
+  title: All three given
+  kind: reject
+  source: Three over-determine the result.
+  inputs:
+    density: 870 kg/m**3
+    orifice_diameter: 1 mm
+    flow: 5 L/min
+    pressure_difference: 100 bar
+  expect_error: invalid_value

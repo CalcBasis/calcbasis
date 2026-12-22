@@ -1,0 +1,82 @@
+calculation: mechanical/F-4002
+cases:
+- id: F-4002-V1
+  title: 60 L/min at 5 bar, used at 90 L/min
+  kind: hand_calculation
+  source: Δp = 5 x 1.5² = 11.25 bar; loss 90 x 11.25/600 = 1.6875 kW.
+  inputs:
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    flow: 90 L/min
+  expect:
+    no_warnings: true
+    results:
+      valve_pressure_drop:
+        value: 11.25
+        unit: bar
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 1.6875
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4002-V2
+  title: Servo valve rated at 70 bar, used at 35 bar
+  kind: hand_calculation
+  source: Q = 40 x sqrt(0.5) = 28.2842712 L/min.
+  inputs:
+    rated_flow: 40 L/min
+    rated_pressure_drop: 70 bar
+    pressure_drop: 35 bar
+  expect:
+    no_warnings: true
+    results:
+      flow_rate:
+        value: 28.2842712
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4002-V3
+  title: Heavier fluid
+  kind: hand_calculation
+  source: Δp = 5 x 1100/870 = 6.3218391 bar at the rated flow.
+  inputs:
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    flow: 60 L/min
+    density: 1100 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      valve_pressure_drop:
+        value: 6.32183908
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4002-B1
+  title: Three times the rated flow
+  kind: boundary
+  source: Δp = 5 x 9 = 45 bar; so far from the rated point the result is flagged.
+  inputs:
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    flow: 180 L/min
+  expect:
+    warnings:
+    - far_from_rated_point
+    results:
+      valve_pressure_drop:
+        value: 45.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4002-R1
+  title: Flow and pressure drop together
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    rated_flow: 60 L/min
+    rated_pressure_drop: 5 bar
+    flow: 60 L/min
+    pressure_drop: 5 bar
+  expect_error: invalid_value

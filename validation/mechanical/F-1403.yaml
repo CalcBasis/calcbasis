@@ -1,0 +1,73 @@
+calculation: mechanical/F-1403
+cases:
+- id: F-1403-V1
+  title: 1 mm capillary, 200 mm long, 20 bar
+  kind: hand_calculation
+  source: Q = π x 1e-12 x 2e6/(128 x 0.035 x 0.2) = 7.012484e-06 m³/s = 0.420749 L/min; v = Δp·d²/(32·μ·L) = 8.928571
+    m/s.
+  inputs:
+    bore: 1 mm
+    length: 200 mm
+    dynamic_viscosity: 35 mPa*s
+    density: 870 kg/m**3
+    pressure_difference: 20 bar
+  expect:
+    no_warnings: true
+    results:
+      flow_rate:
+        value: 0.420749016
+        unit: L/min
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 8.92857143
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 221.938776
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1403-V2
+  title: Pilot line, 4 mm bore, 5 m
+  kind: hand_calculation
+  source: Δp = 128 x 0.04 x 5 x 3.33333e-5/(π x 0.004⁴) = 10.610330 bar.
+  inputs:
+    bore: 4 mm
+    length: 5 m
+    dynamic_viscosity: 40 mPa*s
+    density: 870 kg/m**3
+    flow: 2 L/min
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 10.6103295
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1403-B1
+  title: No longer laminar
+  kind: boundary
+  source: 2 mm at 100 bar would give 58.9049 L/min and a Reynolds number far above 2300; flagged.
+  inputs:
+    bore: 2 mm
+    length: 200 mm
+    dynamic_viscosity: 20 mPa*s
+    density: 870 kg/m**3
+    pressure_difference: 100 bar
+  expect:
+    warnings:
+    - flow_not_laminar
+    results:
+      flow_rate:
+        value: 58.9048623
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-1403-R1
+  title: Neither flow nor pressure
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    bore: 2 mm
+    length: 200 mm
+    dynamic_viscosity: 20 mPa*s
+    density: 870 kg/m**3
+  expect_error: missing_input
