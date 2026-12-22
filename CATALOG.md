@@ -21985,7 +21985,7 @@ Related: `mechanical/G-6501`, `mechanical/G-6502`
 
 **History**
 
-- 2026-12-22 · 1.1.0 · change · anchor_area is now the tensile stress area of one anchor bolt, not of all bolts in the row.
+- 2026-12-22 · 1.1.0 · change · anchor_area is now the tensile stress area of one anchor bolt, not of all bolts in the row. ([#447](https://github.com/CalcBasis/calcbasis/pull/447))
 - 2026-12-20 · 1.0.0 · added · First release. ([#389](https://github.com/CalcBasis/calcbasis/pull/389))
 
 ## mechanical/G-6309
