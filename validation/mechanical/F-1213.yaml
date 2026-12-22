@@ -1,0 +1,116 @@
+calculation: mechanical/F-1213
+cases:
+- id: F-1213-V1
+  title: 100 mg/kg at 50 °C, cooled to 10 °C
+  kind: hand_calculation
+  source: At 50 °C the oil holds 173.9237 mg/kg, at 10 °C 35.91955. 348 kg of oil carry 34.8 g of water; 22.3000 g fall
+    out. The curve passes 100 mg/kg at 34.7388 °C.
+  inputs:
+    temperature: 50 degC
+    water_content: 100 mg/kg
+    lowest_temperature: 10 degC
+    oil_volume: 400 L
+  expect:
+    warnings:
+    - free_water
+    results:
+      saturation_content:
+        value: 173.923687
+        unit: mg/kg
+        rel_tol: 1.0e-06
+      relative_saturation_result:
+        value: 0.574964811
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_water:
+        value: 0.0
+        unit: mg/kg
+        abs_tol: 1.0e-09
+      clouding_temperature:
+        value: 34.7387906
+        unit: degC
+        rel_tol: 1.0e-06
+      cold_free_water:
+        value: 64.0804546
+        unit: mg/kg
+        rel_tol: 1.0e-06
+      cold_relative_saturation:
+        value: 2.7839996
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 34.8
+        unit: g
+        rel_tol: 1.0e-06
+      free_water_mass:
+        value: 22.2999982
+        unit: g
+        rel_tol: 1.0e-06
+- id: F-1213-C1
+  title: Two points of the Treetech example
+  kind: cross_check
+  source: 18 ppm at 26.9 % and 31.8 °C give 66.9145 ppm at saturation, 18.5 ppm at 6.2 % and 70.3 °C 298.3871. The line
+    through both gives 144.5997 ppm at 50.5 °C, so 13.8 % are 19.9548 ppm; the laboratory found 18.5. The page prints B
+    = 1764 for the fit through all three points.
+  inputs:
+    temperature: 50.5 degC
+    relative_saturation: 13.8 %
+    saturation_1: 66.9144981413 mg/kg
+    saturation_temperature_1: 31.8 degC
+    saturation_2: 298.387096774 mg/kg
+    saturation_temperature_2: 70.3 degC
+  expect:
+    no_warnings: true
+    results:
+      saturation_content:
+        value: 144.59974
+        unit: mg/kg
+        rel_tol: 1.0e-06
+      water_content_result:
+        value: 19.9547641
+        unit: mg/kg
+        rel_tol: 1.0e-06
+      constant_b_used:
+        value: 1764.0
+        unit: K
+        rel_tol: 0.002
+- id: F-1213-B1
+  title: Oil exactly saturated
+  kind: boundary
+  source: At a relative saturation of 1 the oil turns cloudy at its own temperature and holds no free water.
+  inputs:
+    temperature: 40 degC
+    relative_saturation: 1
+  expect:
+    results:
+      clouding_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      free_water:
+        value: 0.0
+        unit: mg/kg
+        abs_tol: 1.0e-09
+      water_content_result:
+        value: 121.761027
+        unit: mg/kg
+        rel_tol: 1.0e-06
+- id: F-1213-R1
+  title: Saturation falling with the temperature
+  kind: reject
+  source: Saturation points swapped.
+  inputs:
+    temperature: 40 degC
+    water_content: 50 mg/kg
+    saturation_1: 300 mg/kg
+    saturation_temperature_1: 20 degC
+    saturation_2: 60 mg/kg
+    saturation_temperature_2: 80 degC
+  expect_error: out_of_scope
+- id: F-1213-R2
+  title: Neither content nor saturation
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    temperature: 40 degC
+  expect_error: missing_input

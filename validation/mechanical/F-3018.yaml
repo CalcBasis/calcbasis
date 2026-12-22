@@ -1,0 +1,96 @@
+calculation: mechanical/F-3018
+cases:
+- id: F-3018-V1
+  title: Slide of 1000 kg at 2 mm/s
+  kind: hand_calculation
+  source: 'The motion after breaking loose, followed in 2000 steps for each swing: the load comes to rest again below 1.44296
+    mm/s. At a very low speed it jumps 0.0259387 mm.'
+  inputs:
+    mass: 1000 kg
+    stiffness: 20000 N/mm
+    static_friction: 800 N
+    sliding_friction: 500 N
+    damping_ratio: 0.1
+    speed: 2 mm/s
+  expect:
+    no_warnings: true
+    results:
+      least_steady_speed:
+        value: 1.44295754
+        unit: mm/s
+        rel_tol: 0.0001
+      jump_length:
+        value: 0.0259386842
+        unit: mm
+        rel_tol: 0.0001
+      breakaway_stretch:
+        value: 0.04
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 22.5079079
+        unit: Hz
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.38604217
+        unit: '1'
+        rel_tol: 0.0001
+      needed_stiffness:
+        value: 10410.6323
+        unit: N/mm
+        rel_tol: 0.0002
+- id: F-3018-V2
+  title: More damping, but a very low speed
+  kind: hand_calculation
+  source: With a damping ratio of 0.4 the same integration gives 0.292069 mm/s; at 0.05 mm/s the load rests 0.37615 s between
+    jumps of 0.0188074 mm.
+  inputs:
+    mass: 1000 kg
+    stiffness: 20000 N/mm
+    static_friction: 800 N
+    sliding_friction: 500 N
+    damping_ratio: 0.4
+    speed: 0.05 mm/s
+  expect:
+    warnings:
+    - stick_slip
+    results:
+      least_steady_speed:
+        value: 0.292068944
+        unit: mm/s
+        rel_tol: 0.0001
+      rest_time:
+        value: 0.376148049
+        unit: s
+        rel_tol: 0.0001
+- id: F-3018-B1
+  title: Damping without any swing
+  kind: boundary
+  source: 'With a damping ratio of 1 the load never comes to rest again: every speed is steady. The jump is 300 N/20 kN/mm.'
+  inputs:
+    mass: 1000 kg
+    stiffness: 20000 N/mm
+    static_friction: 800 N
+    sliding_friction: 500 N
+    damping_ratio: 1
+  expect:
+    results:
+      least_steady_speed:
+        value: 0.0
+        unit: mm/s
+        abs_tol: 1.0e-09
+      jump_length:
+        value: 0.015
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3018-R1
+  title: Equal friction
+  kind: reject
+  source: Without a fall of the friction there is no stick-slip.
+  inputs:
+    mass: 1000 kg
+    stiffness: 20000 N/mm
+    static_friction: 800 N
+    sliding_friction: 800 N
+    damping_ratio: 0.1
+  expect_error: out_of_scope

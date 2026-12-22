@@ -1,0 +1,121 @@
+calculation: mechanical/F-8112
+cases:
+- id: F-8112-V1
+  title: Ram of 300 mm at 150 mm/s
+  kind: hand_calculation
+  source: 'The ram takes 636.17251 L/min, 60 of them from the pump. The oil column gives 0.1279768 bar, the valve takes
+    0.1556132 bar: -0.0276364 bar are left. 1500 kN need 212.20659 bar.'
+  inputs:
+    ram_diameter: 300 mm
+    approach_speed: 0.15 m/s
+    rated_flow: 800 L/min
+    rated_pressure_drop: 0.3 bar
+    oil_level_height: 1.5 m
+    pump_flow: 60 L/min
+    press_force: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      ram_flow:
+        value: 636.172512
+        unit: L/min
+        rel_tol: 1.0e-06
+      valve_flow:
+        value: 576.172512
+        unit: L/min
+        rel_tol: 1.0e-06
+      valve_drop:
+        value: 0.155613171
+        unit: bar
+        rel_tol: 1.0e-06
+      ram_pressure:
+        value: -0.0276363881
+        unit: bar
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 551.050768
+        unit: L/min
+        rel_tol: 1.0e-06
+      greatest_speed:
+        value: 0.211374515
+        unit: m/s
+        rel_tol: 1.0e-06
+      holding_back_force:
+        value: 0.195350116
+        unit: kN
+        rel_tol: 1.0e-06
+      pressing_speed:
+        value: 14.1471061
+        unit: mm/s
+        rel_tol: 1.0e-06
+      pressing_pressure:
+        value: 212.206591
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8112-V2
+  title: Twice as fast
+  kind: hand_calculation
+  source: '1272.3450 L/min pull 0.758841 bar out of a column of 0.127977 bar: more vacuum than the 0.2 bar allowed.'
+  inputs:
+    ram_diameter: 300 mm
+    approach_speed: 0.3 m/s
+    rated_flow: 800 L/min
+    rated_pressure_drop: 0.3 bar
+    oil_level_height: 1.5 m
+  expect:
+    warnings:
+    - ram_is_not_filled
+    results:
+      ram_pressure:
+        value: -0.630864715
+        unit: bar
+        rel_tol: 1.0e-06
+      pressing_speed:
+        value: 0.0
+        unit: mm/s
+        abs_tol: 1.0e-09
+- id: F-8112-B1
+  title: At the highest speed
+  kind: boundary
+  source: At exactly the highest speed the pressure is the allowed vacuum.
+  inputs:
+    ram_diameter: 300 mm
+    approach_speed:
+      value: 0.197227409
+      unit: m/s
+    rated_flow: 800 L/min
+    rated_pressure_drop: 0.3 bar
+    oil_level_height: 1.5 m
+  expect:
+    results:
+      ram_pressure:
+        value: -0.2
+        unit: bar
+        rel_tol: 1.0e-06
+      needed_rated_flow:
+        value: 800.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-8112-R1
+  title: Pump fills the ram alone
+  kind: reject
+  source: 636.2 L/min are less than 700.
+  inputs:
+    ram_diameter: 300 mm
+    approach_speed: 0.15 m/s
+    rated_flow: 800 L/min
+    rated_pressure_drop: 0.3 bar
+    oil_level_height: 1.5 m
+    pump_flow: 700 L/min
+  expect_error: out_of_scope
+- id: F-8112-R2
+  title: Tank far below the ram
+  kind: reject
+  source: A column of 5 m pulls 0.43 bar, more than allowed.
+  inputs:
+    ram_diameter: 300 mm
+    approach_speed: 0.15 m/s
+    rated_flow: 800 L/min
+    rated_pressure_drop: 0.3 bar
+    oil_level_height: -5 m
+  expect_error: out_of_scope

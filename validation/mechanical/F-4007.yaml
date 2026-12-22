@@ -1,0 +1,139 @@
+calculation: mechanical/F-4007
+cases:
+- id: F-4007-V1
+  title: Four V notches, 2 mm open
+  kind: hand_calculation
+  source: Planes through the edge of the housing, tilted in 20,000 steps, cut the notch in 0.287486 mm² at least.
+  inputs:
+    notch_shape: v_notch
+    opening: 2 mm
+    count: 4
+    ramp_angle: 20 deg
+    groove_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 1.14994457
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_of_one_notch:
+        value: 0.287486143
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_along_spool:
+        value: 1.22374545
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: F-4007-V2
+  title: U notch inside its round end
+  kind: hand_calculation
+  source: Strips across the round end up to 1 mm add to 2.062552 mm² in the surface; the notch itself has 2.828427 mm².
+    Both in a row act like 1.666513 mm².
+  inputs:
+    notch_shape: u_notch
+    opening: 1 mm
+    count: 4
+    width: 3 mm
+    depth: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      area_of_one_notch:
+        value: 1.6665134
+        unit: mm**2
+        rel_tol: 1.0e-05
+      flow_area:
+        value: 6.66605359
+        unit: mm**2
+        rel_tol: 1.0e-05
+      width_at_edge:
+        value: 2.82842712
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4007-V3
+  title: U notch beyond its round end
+  kind: hand_calculation
+  source: '4 mm open: 11.034292 mm² in the surface and 3 mm² in the notch act like 2.894913 mm².'
+  inputs:
+    notch_shape: u_notch
+    opening: 4 mm
+    count: 2
+    width: 3 mm
+    depth: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      flow_area:
+        value: 5.78982681
+        unit: mm**2
+        rel_tol: 1.0e-06
+      width_at_edge:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4007-V4
+  title: Notch of a disc cutter
+  kind: hand_calculation
+  source: The cutter of 10 mm radius leaves a notch 5.26783 mm long. From the edge, 2 mm behind its start, the nearest point
+    of the round bottom is 0.8934808 mm away.
+  inputs:
+    notch_shape: disc_notch
+    opening: 2 mm
+    count: 4
+    width: 2 mm
+    depth: 1.5 mm
+    cutter_radius: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      area_of_one_notch:
+        value: 1.78696154
+        unit: mm**2
+        rel_tol: 1.0e-05
+      depth_at_edge:
+        value: 0.950995054
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4007-B1
+  title: Notch still covered
+  kind: boundary
+  source: With the edge at the start of the notch nothing is open.
+  inputs:
+    notch_shape: v_notch
+    opening: 0 mm
+    count: 4
+    ramp_angle: 20 deg
+    groove_angle: 60 deg
+  expect:
+    results:
+      flow_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      equivalent_diameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-4007-R1
+  title: Beyond the end of the disc notch
+  kind: reject
+  source: The notch is 5.268 mm long.
+  inputs:
+    notch_shape: disc_notch
+    opening: 6 mm
+    count: 4
+    width: 2 mm
+    depth: 1.5 mm
+    cutter_radius: 10 mm
+  expect_error: out_of_scope
+- id: F-4007-R2
+  title: U notch without a depth
+  kind: reject
+  source: The depth is needed.
+  inputs:
+    notch_shape: u_notch
+    opening: 1 mm
+    count: 4
+    width: 3 mm
+  expect_error: missing_input
