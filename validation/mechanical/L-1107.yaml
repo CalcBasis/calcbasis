@@ -1,0 +1,162 @@
+calculation: mechanical/L-1107
+cases:
+- id: L-1107-V1
+  title: Two-way panel 4 m x 6 m at 5 kN/m²
+  kind: hand_calculation
+  source: >-
+    p = 5 x 4/2 = 10 kN/m; α = 4/12 = 1/3; 1 − 2/9 + 1/27 = 0.814815 → 8.14815; 5/8 x 10 = 6.25; W_y = 10 x 8/2
+    = 40 kN, W_x = 10 x 4/2 = 20 kN.
+  inputs:
+    short_span:
+      value: 4
+      unit: m
+    long_span:
+      value: 6
+      unit: m
+    area_load:
+      value: 5
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      long_beam_peak:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_beam_equivalent:
+        value: 8.14814815
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_equivalent:
+        value: 6.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1107-V2
+  title: Square panel 5 m
+  kind: hand_calculation
+  source: >-
+    α = 0.5: trapezoid becomes a triangle, 1 − 0.5 + 0.125 = 0.625 = 5/8; p = 4 x 5/2 = 10; totals 25 kN each.
+  inputs:
+    short_span:
+      value: 5
+      unit: m
+    long_span:
+      value: 5
+      unit: m
+    area_load:
+      value: 4
+      unit: kN/m^2
+  expect:
+    results:
+      long_beam_equivalent:
+        value: 6.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      short_beam_equivalent:
+        value: 6.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1107-V3
+  title: One-way slab 3 m x 9 m
+  kind: hand_calculation
+  source: 'One way: each long beam takes q·lx/2 = 6 x 3/2 = 9 kN/m over 9 m = 81 kN; short beams none.'
+  inputs:
+    short_span:
+      value: 3
+      unit: m
+    long_span:
+      value: 9
+      unit: m
+    area_load:
+      value: 6
+      unit: kN/m^2
+    slab_action: one_way
+  expect:
+    results:
+      long_beam_peak:
+        value: 9.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      long_beam_total:
+        value: 81.0
+        unit: kN
+        rel_tol: 1.0e-06
+      short_beam_total:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-1107-B1
+  title: Panel with spans given the wrong way round
+  kind: boundary
+  source: Spans swapped to lx = 4, ly = 6; same as V1.
+  inputs:
+    short_span:
+      value: 6
+      unit: m
+    long_span:
+      value: 4
+      unit: m
+    area_load:
+      value: 5
+      unit: kN/m^2
+  expect:
+    warnings:
+    - swapped
+    results:
+      long_beam_equivalent:
+        value: 8.14814815
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1107-B2
+  title: Long narrow two-way panel
+  kind: boundary
+  source: 'ly/lx = 2.5 > 2: warning; α = 0.2: 1 − 0.08 + 0.008 = 0.928; p = 2 x 4/2 = 4 → 3.712.'
+  inputs:
+    short_span:
+      value: 4
+      unit: m
+    long_span:
+      value: 10
+      unit: m
+    area_load:
+      value: 2
+      unit: kN/m^2
+  expect:
+    warnings:
+    - aspect
+    results:
+      long_beam_equivalent:
+        value: 3.712
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-1107-R1
+  title: Zero span
+  kind: reject
+  source: Spans must be positive.
+  inputs:
+    short_span:
+      value: 0
+      unit: m
+    long_span:
+      value: 6
+      unit: m
+    area_load:
+      value: 5
+      unit: kN/m^2
+  expect_error: out_of_scope
