@@ -203,3 +203,42 @@ def test_uniform_width_ratios_change_nothing():
 
 def test_along_wind_background_factor_falls_with_the_mode_shape():
     assert _along_wind(height="75 m", mode_shape=0.3)["background_factor"] < _along_wind()["background_factor"]
+
+
+# --- batch 3 -------------------------------------------------------------------------------------------
+
+
+def test_terrain_factor_falls_linearly_from_the_crest_to_the_foot():
+    common = {"terrain_type": "hill", "upwind_slope": 0.2, "hill_height": "50 m", "height": "10 m",
+              "downwind_length": "200 m"}  # fmt: skip
+    values = [_run("L-4004", distance_from_crest=f"{x} m", **common)["terrain_factor"] for x in (0, 50, 100, 150, 200)]
+    steps = [a - b for a, b in zip(values[:-1], values[1:], strict=True)]
+    assert steps == pytest.approx([steps[0]] * 4)
+    assert values[-1] == pytest.approx(1.0)
+
+
+def test_local_coefficient_reduction_is_monotonic_in_area():
+    values = [_run("L-4108", surface="roof", local_coefficient=-2.0, member="supporting", tributary_area=f"{a} m**2")
+              ["local_coefficient"] for a in (1, 2, 5, 10, 20, 25)]  # fmt: skip
+    assert values == sorted(values)
+    assert values[0] == pytest.approx(-2.0)
+    assert values[-1] == pytest.approx(-1.2)
+
+
+def test_snow_load_matches_the_distribution_coefficient():
+    for angle in (10, 27, 42, 58):
+        mu = _run("L-5203", roof_shape="single_pitch", roof_angle=f"{angle} deg")["uniform_coefficient"]
+        sk = _run("L-5202", basic_snow_pressure="0.6 kPa", roof_shape="single_pitch", roof_angle=f"{angle} deg")
+        assert sk["snow_load"] == pytest.approx(mu * 0.6)
+
+
+def test_slope_coefficient_hits_the_tabulated_points():
+    table = {25: 1.0, 35: 0.7, 45: 0.4, 55: 0.1, 60: 0.0}
+    for angle, mu in table.items():
+        got = _run("L-5203", roof_shape="single_pitch", roof_angle=f"{angle} deg")["uniform_coefficient"]
+        assert got == pytest.approx(mu, abs=1e-12)
+
+
+def test_period_feeds_the_along_wind_factor():
+    f1 = _run("L-4204", structure_type="concrete_chimney", height="100 m", diameter="7 m")["natural_frequency"]
+    assert f1 == pytest.approx(1 / (0.41 + 0.10e-2 * 100**2 / 7))
