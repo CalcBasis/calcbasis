@@ -1,0 +1,86 @@
+calculation: mechanical/L-1217
+cases:
+- id: L-1217-V1
+  title: Forklift handling, default factor
+  kind: published
+  source: 'GB 50009 5.6.2: 1.1–1.3, 1.3 used: 10 x 1.3 = 13 kN.'
+  inputs:
+    load_case: handling
+    static_load:
+      value: 10
+      unit: kN
+  expect:
+    warnings:
+    - upper_value
+    - slab_and_beams
+    results:
+      dynamic_factor_used:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_load:
+        value: 13.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1217-V2
+  title: Helicopter
+  kind: published
+  source: '5.6.3: 1.4; 40 x 1.4 = 56 kN.'
+  inputs:
+    load_case: helicopter
+    static_load:
+      value: 40
+      unit: kN
+  expect:
+    warnings:
+    - slab_and_beams
+    results:
+      dynamic_load:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1217-V3
+  title: Machine with its own factor
+  kind: published
+  source: 'μ = 1.5 from machine data: 20 x 1.5 = 30 kN.'
+  inputs:
+    load_case: other
+    dynamic_factor: 1.5
+    static_load:
+      value: 20
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      dynamic_load:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1217-B1
+  title: Exactly the minimum 1.1
+  kind: boundary
+  source: 'GB 55001 4.2.16: μ = 1.1 allowed.'
+  inputs:
+    load_case: other
+    dynamic_factor: 1.1
+  expect:
+    results:
+      dynamic_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1217-R1
+  title: Factor below 1.1
+  kind: reject
+  source: 'GB 55001 4.2.16: not less than 1.1.'
+  inputs:
+    load_case: other
+    dynamic_factor: 1.05
+  expect_error: out_of_scope
+- id: L-1217-R2
+  title: Other load without a factor
+  kind: reject
+  source: Other dynamic loads need the designer's factor.
+  inputs:
+    load_case: other
+  expect_error: missing_input

@@ -2473,7 +2473,7 @@ PIPING = {
         "group": "steel-cold-formed",
         "slug": "g-7307-en-sheeting-flange-stiffeners",
         "guidance": (
-            "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service."
+            "Use this for the compression flange of a trapezoidal profiled sheet with intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: for one or two stiffeners it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs; for three or more equal stiffeners, the effective area of the whole flange. It is part of the hosted service."
         ),
     },
     "mechanical/G-7303": {
@@ -2488,6 +2488,20 @@ PIPING = {
         "slug": "g-7309-en-sheeting-diaphragm",
         "guidance": (
             "Use this for roof or wall sheeting that also acts as a shear diaphragm, to Eurocode 3 Part 1-3: it gives the shear stiffness of trapezoidal sheeting or liner trays, checks whether a purlin counts as laterally restrained (10.1a), and applies the stressed skin limits of 10.3 to your shear flow and fastener resistances. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8204": {
+        "group": "steel-beams",
+        "slug": "g-8204-en-crane-actions",
+        "guidance": (
+            "Use this for the loads an overhead crane puts on its runway beams to Eurocode 1 Part 3 when the crane supplier has not given them: the dynamic factors φ_1 to φ_7, the drive force with its longitudinal and transverse forces, the skewing guide force S and H_S, and the buffer force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1216": {
+        "group": "steel-sections",
+        "slug": "g-1216-sectorial-properties",
+        "guidance": (
+            "Use this when you need the warping properties of a thin-walled open section that is not in a table, such as a channel, Z, lipped C or hat section drawn as a chain of midline segments: it gives the shear centre, the sectorial coordinate at each node, I_w, I_t and the largest sectorial static moment. It is part of the hosted service."
         ),
     },
     "mechanical/V-6602": {

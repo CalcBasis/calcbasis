@@ -1,0 +1,89 @@
+calculation: mechanical/L-1209
+cases:
+- id: L-1209-V1
+  title: Accessible roof
+  kind: published
+  source: 'Table 4.2.8: 2.0 kN/m², ψc 0.7, ψf 0.5, ψq 0.4.'
+  inputs:
+    roof_use: accessible
+  expect:
+    no_warnings: true
+    results:
+      live_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      combination_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequent_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1209-V2
+  title: Roof sports ground over 100 m²
+  kind: published
+  source: 'Table 4.2.8: 4.5 kN/m²; 4.5 x 100 = 450 kN.'
+  inputs:
+    roof_use: sports
+    area:
+      value: 100
+      unit: m^2
+  expect:
+    results:
+      live_load:
+        value: 4.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_load:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1209-V3
+  title: Roof garden
+  kind: published
+  source: 'Table 4.2.8: 3.0 kN/m², ψq 0.5; soil excluded.'
+  inputs:
+    roof_use: roof_garden
+  expect:
+    warnings:
+    - soil_excluded
+    results:
+      live_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1209-B1
+  title: Inaccessible roof
+  kind: boundary
+  source: 0.5 kN/m², ψq 0; not combined with snow or wind.
+  inputs:
+    roof_use: inaccessible
+  expect:
+    warnings:
+    - not_with_snow_wind
+    results:
+      live_load:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-1209-R1
+  title: Unknown roof use
+  kind: reject
+  source: Uses are inaccessible, accessible, roof_garden, sports.
+  inputs:
+    roof_use: terrace
+  expect_error: invalid_value

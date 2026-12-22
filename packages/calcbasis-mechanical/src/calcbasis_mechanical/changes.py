@@ -1661,11 +1661,29 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-7307': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": (
+                "Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) "
+                "and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because "
+                "this case does not use them."
+            ),
+            "reason": "5.5.3.4.2(4) covers flanges with three or more equal stiffeners.",
+            "effect_on_results": "None for one or two stiffeners.",
+        },
     ],
     'mechanical/G-7303': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-7309': [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/G-8204': [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/G-1216': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/V-6602': [
@@ -2431,6 +2449,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7509": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 390},
+    ],
+    "mechanical/G-7510": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 470},
     ],
     "mechanical/G-7515": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 390},
@@ -3540,6 +3561,27 @@ CATALOG_CHANGES = {
     "mechanical/L-1006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
         {"version": "1.0.0", "date": "2026-12-22", "kind": "verification", "summary": "Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results.", "pr": 445},
+    ],
+    "mechanical/L-1207": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1209": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1211": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1212": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1213": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1216": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
+    ],
+    "mechanical/L-1217": [
+        {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 472},
     ],
     "mechanical/L-2006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},

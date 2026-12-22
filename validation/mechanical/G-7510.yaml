@@ -1,0 +1,434 @@
+calculation: mechanical/G-7510
+cases:
+- id: G-7510-V1
+  title: Solid slab on an unshored beam, EN (no ponding data)
+  kind: hand_calculation
+  source: w_G = (26 × 0.13 + 0.15) × 3 + 0.5 = 11.090 kN/m; w_Ed = 1.35w_G + 1.5 × 3 = 19.4715 kN/m; M_Ed = w_Ed
+    × 8²/8 = 155.772 kN·m; δ = 5w_G·L⁴/(384 × 210 000 × 8356e4) = 33.706 mm.
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+  expect:
+    no_warnings: true
+    results:
+      moment_utilisation:
+        value: 0.623088
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 77.886
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.194715
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 237.344
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 19.4715
+        unit: kN/m
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 11.09
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 130.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 155.772
+        unit: kN*m
+        rel_tol: 1.0e-09
+      wet_concrete_deflection:
+        value: 33.706413792579426
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7510-V2
+  title: 'Sheeting deflection 15 mm ≥ h/10 = 13 mm: ponding allowance 0.7δ'
+  kind: hand_calculation
+  source: h_c,eff = 130 + 0.7 × 15 = 140.5 mm; w_G = 11.9090 kN/m; M_Ed = 164.617 kN·m; L_s/180 = 3000/180 = 16.67
+    mm.
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    sheeting_deflection: 15 mm
+    sheeting_span: 3 m
+  expect:
+    warnings:
+    - ponding
+    results:
+      moment_utilisation:
+        value: 0.658469
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 82.3086
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.205771
+        unit: '1'
+        rel_tol: 1.0e-05
+      wet_concrete_deflection:
+        value: 36.1956
+        unit: mm
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 221.021
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 20.5771
+        unit: kN/m
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 11.909
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      ponding_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 140.5
+        unit: mm
+        rel_tol: 1.0e-12
+      design_moment:
+        value: 164.6172
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sheeting_deflection_limit:
+        value: 16.666666666666668
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7510-V3
+  title: Profiled deck, equivalent thickness 100 mm; sheeting over L/180
+  kind: hand_calculation
+  source: δ_s = 10 mm < 140/10, no ponding; L_s/180 = 1500/180 = 8.33 mm < 10 mm, warning; w_G = 8.750 kN/m.
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 140 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    concrete_thickness: 100 mm
+    sheeting_deflection: 10 mm
+    sheeting_span: 1.5 m
+  expect:
+    warnings:
+    - sheeting_deflection
+    results:
+      moment_utilisation:
+        value: 0.522
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 130.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 65.25
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.163125
+        unit: '1'
+        rel_tol: 1.0e-05
+      wet_concrete_deflection:
+        value: 26.5943
+        unit: mm
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 300.816
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 16.3125
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      sheeting_deflection_limit:
+        value: 8.33333
+        unit: mm
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 8.75
+        unit: kN/m
+        rel_tol: 1.0e-09
+      ponding_applies:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-7510-V4
+  title: AISC 360 I3.1b, factors 1.2/1.6, default E = 200 000 MPa
+  kind: hand_calculation
+  source: w_Ed = 1.2 × 11.090 + 1.6 × 3 = 18.1080 kN/m; M_Ed = 144.864 kN·m; δ = 35.392 mm.
+  inputs:
+    code: aisc
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.2
+    gamma_q: 1.6
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+  expect:
+    no_warnings: true
+    results:
+      moment_utilisation:
+        value: 0.579456
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 72.432
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.18108
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 226.041
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 18.108
+        unit: kN/m
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 11.09
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 130.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 144.864
+        unit: kN*m
+        rel_tol: 1.0e-09
+      wet_concrete_deflection:
+        value: 35.39173448220839
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7510-V5
+  title: 10.5 m span overstressed; deflection over L/250
+  kind: hand_calculation
+  source: M_Ed = 268.34 kN·m > 250; δ = 100.03 mm, L/δ = 105 < 250.
+  inputs:
+    code: en
+    span: 10.5 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    deflection_limit_ratio: 250
+  expect:
+    warnings:
+    - beam_deflection
+    - overstressed
+    results:
+      design_moment:
+        value: 268.342
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 102.225
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.255563
+        unit: '1'
+        rel_tol: 1.0e-05
+      wet_concrete_deflection:
+        value: 100.025
+        unit: mm
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 104.973
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 19.4715
+        unit: kN/m
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 11.09
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 130.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_utilisation:
+        value: 1.0733664375
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7510-V6
+  title: 'Boundary: δ_s exactly h/10 triggers ponding'
+  kind: boundary
+  source: δ_s = 13 mm = 130/10, so the allowance applies (the clause permits ignoring it only below 1/10).
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    sheeting_deflection: 13 mm
+  expect:
+    warnings:
+    - ponding
+    results:
+      moment_utilisation:
+        value: 0.653751
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 163.438
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 81.7189
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.204297
+        unit: '1'
+        rel_tol: 1.0e-05
+      wet_concrete_deflection:
+        value: 35.8637
+        unit: mm
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 223.066
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_line_load:
+        value: 20.4297
+        unit: kN/m
+        rel_tol: 1.0e-05
+      permanent_line_load:
+        value: 11.7998
+        unit: kN/m
+        rel_tol: 1.0e-05
+      construction_line_load:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      ponding_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_thickness_used:
+        value: 139.1
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7510-V7
+  title: 'Reject: equivalent thickness above slab depth'
+  kind: reject
+  source: h_c = 150 mm > h = 130 mm.
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    concrete_thickness: 150 mm
+  expect_error: invalid_value
+- id: G-7510-V8
+  title: 'Reject: sheeting span without its deflection'
+  kind: reject
+  source: L_s is only used with δ_s.
+  inputs:
+    code: en
+    span: 8 m
+    beam_spacing: 3 m
+    slab_depth: 130 mm
+    deck_weight: 0.15 kN/m**2
+    beam_weight: 0.5 kN/m
+    construction_load: 1.0 kN/m**2
+    gamma_g: 1.35
+    gamma_q: 1.5
+    moment_resistance: 250 kN*m
+    shear_resistance: 400 kN
+    second_moment: 8356 cm**4
+    sheeting_span: 3 m
+  expect_error: missing_input
