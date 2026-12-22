@@ -77,6 +77,11 @@
       "name_zh": "风荷载（欧标 EN 1991-1-4）",
       "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, with the recommended values of the code as defaults."
     },
+    "snow-gb": {
+      "name": "Snow loads to GB 50009",
+      "name_zh": "雪荷载（国标 GB 50009）",
+      "description": "Roof snow distribution coefficients and the characteristic roof snow load of the Chinese load code from the basic snow pressure."
+    },
     "wind-gb": {
       "name": "Wind loads to GB 50009",
       "name_zh": "风荷载（国标 GB 50009）",
@@ -209,7 +214,7 @@
     }
   },
   "counts": {
-    "available": 930,
+    "available": 936,
     "hosted": 94,
     "planned": 0
   },
@@ -136937,6 +136942,237 @@
       "featured_case": "L-4003-V1"
     },
     {
+      "id": "mechanical/L-4004",
+      "name": "Terrain correction factor η (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Terrain correction factor η that multiplies the height factor μ_z in GB 50009-2012 8.2.2 and 8.2.3: on the crest of a hill or escarpment η_B = [1 + κ tanα (1 − z/2.5H)]², falling linearly to 1 at the foot; the ranges for basins and valleys and for gorge entrances; and the factors for sea surface and islands by distance from the coast. Ranges return both ends, with the upper end as the result.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "terrain_type",
+          "description": "hill (isolated peak), escarpment (slope with a plateau behind), valley_basin (closed basin or valley), gorge_entrance (gorge or pass in line with the wind), offshore (sea surface and islands), flat.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hill",
+            "escarpment",
+            "valley_basin",
+            "gorge_entrance",
+            "offshore",
+            "flat"
+          ]
+        },
+        {
+          "name": "upwind_slope",
+          "description": "Slope tanα of the windward side of the hill or escarpment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "tanα",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{tan\\alpha}"
+        },
+        {
+          "name": "hill_height",
+          "description": "Height H of the hill or escarpment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "height",
+          "description": "Height z of the point considered above the local ground of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "distance_from_crest",
+          "description": "Horizontal distance from the crest B: negative upwind, positive downwind. Optional: left out, the crest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "downwind_length",
+          "description": "Horizontal length d_2 of the leeward slope of a hill (B to C).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "distance_from_coast",
+          "description": "Distance from the coast, for offshore sites.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "km",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "km"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "terrain_factor",
+          "description": "Terrain correction factor (upper end of a range).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "terrain_factor_upper",
+          "description": "Upper end of the factor.",
+          "unit": "1",
+          "symbol": "η_max",
+          "symbol_latex": "\\eta_{max}"
+        },
+        {
+          "name": "terrain_factor_lower",
+          "description": "Lower end of the range, where the code gives one.",
+          "unit": "1",
+          "symbol": "η_min",
+          "symbol_latex": "η_{\\min}"
+        },
+        {
+          "name": "crest_factor",
+          "description": "Factor at the crest, for hills and escarpments.",
+          "unit": "1",
+          "symbol": "η_B",
+          "symbol_latex": "η_{B}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_B = [1 + κ·tanα·(1 − z/(2.5·H))]², κ = 2.2 hill, 1.4 escarpment",
+          "latex": "\\eta_B = \\left[ 1 + \\kappa \\tan\\alpha \\left( 1 - \\frac{z}{2.5 H} \\right) \\right]^2, \\quad \\kappa = 2.2\\ \\text{hill},\\ 1.4\\ \\text{escarpment}"
+        },
+        {
+          "text": "tanα not above 0.3, z not above 2.5H",
+          "latex": "\\tan\\alpha \\le 0.3, \\quad z \\le 2.5 H"
+        },
+        {
+          "text": "η = 1 at A and C, linear in between",
+          "latex": "\\eta_A = \\eta_C = 1, \\ \\text{linear between}"
+        }
+      ],
+      "assumptions": [
+        "A simple two-dimensional hill or escarpment across the wind, as Figure 8.2.2 shows."
+      ],
+      "limitations": [
+        "Complex terrain needs other data or a wind tunnel study, as the commentary says.",
+        "Upwind of the crest the factor is interpolated over d = H/tanα with the actual slope."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.2, expression (8.2.2), Figure 8.2.2; 8.2.3, Table 8.2.3",
+          "note": "η_B = [1 + κ tanα (1 − z/2.5H)]² at the crest, κ = 2.2 for a hill and 1.4 for an escarpment, tanα not above 0.3, z not above 2.5H; η = 1 at the upwind foot A and at C (downwind foot of a hill, 4d behind the crest of an escarpment), linear between; η = 0.75 to 0.85 in basins and valleys, 1.20 to 1.50 at gorge entrances in line with the wind; 1.0, 1.0 to 1.1 and 1.1 to 1.2 for sea surface and islands under 40, 40 to 60 and 60 to 100 km from the coast. Read from the formula images of a public full-text copy of the 2012 edition (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB 55001-2021, General code for engineering structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.6.6",
+          "note": "Terrain factor not less than 1.0 on hills and slopes, not less than 0.75 in closed basins and valleys, not less than 1.20 at gorge entrances in line with the wind, 1.0 otherwise. Read from a public full-text copy (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4003",
+        "mechanical/L-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-4004.yaml"
+      },
+      "name_zh": "地形修正系数 η（山峰、山坡、盆地、谷口、海岛，GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "GB 55001",
+        "terrain correction factor",
+        "topographic factor",
+        "hill",
+        "escarpment",
+        "valley",
+        "island",
+        "Chinese wind load",
+        "地形修正系数",
+        "山峰",
+        "山坡",
+        "山间盆地",
+        "谷口",
+        "海岛",
+        "国标风荷载"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4004-gb-terrain-factor",
+      "guidance": "Use this for the terrain factor η that multiplies μ_z for a building on a hill, an escarpment, in a valley, at a gorge entrance or offshore. For hills and escarpments give the windward slope, the height of the hill, the height of the point above the local ground and, away from the crest, the horizontal distance to it. Where the code gives a range the upper end is returned with the lower; choose within it for the site. The factor goes on μ_z in mechanical/L-4005 and mechanical/L-4006.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4004-V2"
+    },
+    {
       "id": "mechanical/L-4005",
       "name": "Wind load on the main structure w_k (GB 50009)",
       "version": "1.0.0",
@@ -137362,6 +137598,373 @@
         }
       ],
       "featured_case": "L-4006-V1"
+    },
+    {
+      "id": "mechanical/L-4108",
+      "name": "Local shape coefficient μ_s1 with area reduction (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local shape coefficient μ_s1 for cladding and its supports by GB 50009-2012 8.3.3 and 8.3.4: −2.0 for projecting parts, 1.25 μ_s for buildings outside Table 8.3.3, or the zone value given, and for members not loaded directly by the wind (purlins, girts, curtain wall frames) the reduction by tributary area: none up to 1 m², 0.8 for walls and 0.6 for roof zones with |μ_s1| > 1 from 25 m², logarithmic in between.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface",
+          "description": "wall or roof of an enclosed rectangular building (zone value from Table 8.3.3), projecting_part (eaves, canopy, sunshade, edge trim: −2.0), other_building (1.25 μ_s).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wall",
+            "roof",
+            "projecting_part",
+            "other_building"
+          ]
+        },
+        {
+          "name": "local_coefficient",
+          "description": "μ_s1 of the zone for an area of 1 m² or less (Table 8.3.3), for wall and roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_s1(1)",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{\\mathrm{s1(1)}}"
+        },
+        {
+          "name": "shape_coefficient",
+          "description": "Shape coefficient μ_s of 8.3.1, for other_building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "member",
+          "description": "direct: the element takes the wind directly (panel, glass, its fixings), no reduction; supporting: member not loaded directly (purlin, girt, frame), area reduction applies.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "direct",
+            "supporting"
+          ]
+        },
+        {
+          "name": "tributary_area",
+          "description": "Tributary area A of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_coefficient",
+          "description": "Local shape coefficient for the area.",
+          "unit": "1",
+          "symbol": "μ_s1",
+          "symbol_latex": "\\mu_{\\mathrm{s1}}"
+        },
+        {
+          "name": "unreduced_coefficient",
+          "description": "Coefficient before the area reduction.",
+          "unit": "1",
+          "symbol": "μ_s1(1)",
+          "symbol_latex": "\\mu_{\\mathrm{s1(1)}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reduction_factor",
+          "description": "Ratio of the reduced to the unreduced coefficient.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_s1(A) = μ_s1(1) + [μ_s1(25) − μ_s1(1)]·log A/1.4",
+          "latex": "\\mu_{s1}(A) = \\mu_{s1}(1) + [\\mu_{s1}(25) - \\mu_{s1}(1)] \\frac{\\log A}{1.4}"
+        },
+        {
+          "text": "μ_s1(25) = 0.8 μ_s1(1) wall, 0.6 μ_s1(1) roof with |μ_s1| > 1, μ_s1(1) other roof",
+          "latex": "\\mu_{s1}(25) = 0.8\\,\\mu_{s1}(1)\\ \\text{wall}, \\quad 0.6\\,\\mu_{s1}(1)\\ \\text{roof with}\\ |\\mu_{s1}| > 1"
+        },
+        {
+          "text": "no reduction up to 1 m²; the 25 m² factor from 25 m² on (log 25 ≈ 1.4)",
+          "latex": "A \\le 1\\ \\text{m}^2: \\text{no reduction}; \\quad A \\ge 25\\ \\text{m}^2: \\mu_{s1}(25)"
+        }
+      ],
+      "assumptions": [
+        "The zone coefficient already corresponds to the zone the member is in."
+      ],
+      "limitations": [
+        "The zone coefficients of Table 8.3.3 are inputs.",
+        "Internal pressure is separate (mechanical/L-4109)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.3.3, items 2 and 3; 8.3.4, expression (8.3.4)",
+          "note": "Members not loaded directly by the wind may reduce μ_s1 by tributary area: factor 1.0 up to 1 m²; from 25 m² 0.8 for walls, 0.6 for roof zones with |μ_s1| > 1.0 and 1.0 for other roof zones; between, μ_s1(A) = μ_s1(1) + [μ_s1(25) − μ_s1(1)] log A/1.4. Projecting parts (eaves, canopies, sunshades, edge trims) take −2.0; other buildings 1.25 times the shape coefficient of 8.3.1. Read from a public full-text copy of the 2012 edition (yuanlin8.com building code library). The zone coefficients of Table 8.3.3 are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/L-4006",
+        "mechanical/L-4109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-4108.yaml"
+      },
+      "name_zh": "围护构件局部体型系数 μs1 与从属面积折减（GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "local shape coefficient",
+        "tributary area",
+        "area reduction",
+        "cladding wind load",
+        "purlin wind load",
+        "Chinese wind load",
+        "局部体型系数",
+        "从属面积",
+        "从属面积折减",
+        "μs1",
+        "围护结构风荷载",
+        "国标风荷载"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4108-gb-local-coefficient-area",
+      "guidance": "Use this to get the local shape coefficient μ_s1 for a cladding element or its support. Give the zone value from Table 8.3.3 for walls and roofs, or choose a projecting part (−2.0) or another building (1.25 μ_s). For purlins, girts and curtain wall frames, which are not loaded directly, give the tributary area to apply the reduction of 8.3.4. Add the internal pressure with mechanical/L-4109.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4108-V1"
+    },
+    {
+      "id": "mechanical/L-4109",
+      "name": "Internal pressure coefficient for cladding (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local coefficient of the internal pressure for cladding by GB 50009-2012 8.3.5: ±0.2 in an enclosed building, and 0.4, 0.6 or 0.8 times the external μ_s1 at the opening when one wall has a dominant opening, by its opening ratio. Given the external coefficient of a surface it also returns the net coefficients, external minus internal, for both signs of the internal pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_type",
+          "description": "enclosed, or dominant_opening (one wall with a large opening that stays open in a storm).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "enclosed",
+            "dominant_opening"
+          ]
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Area of the dominant opening over the area of its wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "opening_coefficient",
+          "description": "External μ_s1 at the position of the dominant opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_s1,o",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{\\mathrm{s1},o}"
+        },
+        {
+          "name": "external_coefficient",
+          "description": "External μ_s1 of the surface considered, for the net coefficient. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_s1,e",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{\\mathrm{s1},e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "internal_coefficient_max",
+          "description": "Internal coefficient, larger value.",
+          "unit": "1",
+          "symbol": "μ_si,max",
+          "symbol_latex": "\\mu_{\\mathrm{si},\\max}"
+        },
+        {
+          "name": "internal_coefficient_min",
+          "description": "Internal coefficient, smaller value.",
+          "unit": "1",
+          "symbol": "μ_si,min",
+          "symbol_latex": "\\mu_{\\mathrm{si},\\min}"
+        },
+        {
+          "name": "net_coefficient_max",
+          "description": "External minus the smaller internal coefficient.",
+          "unit": "1",
+          "symbol": "μ_s1,net,max",
+          "symbol_latex": "\\mu_{\\mathrm{s1},\\mathrm{net},\\max}"
+        },
+        {
+          "name": "net_coefficient_min",
+          "description": "External minus the larger internal coefficient.",
+          "unit": "1",
+          "symbol": "μ_s1,net,min",
+          "symbol_latex": "\\mu_{\\mathrm{s1},\\mathrm{net},\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "opening_factor",
+          "description": "Multiplier on μ_s1 at the opening (0 for enclosed).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_si = ±0.2 (enclosed)",
+          "latex": "\\mu_{si} = \\pm 0.2 \\quad \\text{(enclosed)}"
+        },
+        {
+          "text": "μ_si = 0.4, 0.6, 0.8·μ_s1 for opening ratio 0.02–0.10, 0.10–0.30, over 0.30",
+          "latex": "\\mu_{si} = 0.4,\\ 0.6,\\ 0.8\\,\\mu_{s1} \\quad (0.02 < \\psi \\le 0.10,\\ \\le 0.30,\\ > 0.30)"
+        },
+        {
+          "text": "μ_s1,net = μ_s1,e − μ_si",
+          "latex": "\\mu_{s1,net} = \\mu_{s1,e} - \\mu_{si}"
+        }
+      ],
+      "assumptions": [
+        "Positive coefficients act towards the surface from outside, as in GB 50009."
+      ],
+      "limitations": [
+        "Buildings with dominant openings in more than one wall are to be treated as open; not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.3.5 and its notes",
+          "note": "Enclosed buildings −0.2 or +0.2; a dominant opening in one wall with opening ratio over 0.02 up to 0.10: 0.4 μ_s1, over 0.10 up to 0.30: 0.6 μ_s1, over 0.30: 0.8 μ_s1, with μ_s1 at the opening; other cases as open buildings. Read from a public full-text copy of the 2012 edition (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4108",
+        "mechanical/L-4006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-4109.yaml"
+      },
+      "name_zh": "建筑物内部压力局部体型系数（封闭与主导洞口，GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "internal pressure",
+        "dominant opening",
+        "opening ratio",
+        "cladding wind load",
+        "Chinese wind load",
+        "内压系数",
+        "内部压力",
+        "主导洞口",
+        "开洞率",
+        "局部体型系数",
+        "国标风荷载"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4109-gb-internal-pressure",
+      "guidance": "Use this for the internal pressure to combine with the external local coefficient of cladding. An enclosed building takes ±0.2. If one wall has a dominant opening that stays open in a storm, give its opening ratio and the external μ_s1 at the opening. Give the external coefficient of the surface to get the net coefficients for both signs of the internal pressure.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4109-V2"
     },
     {
       "id": "mechanical/L-4201",
@@ -137883,6 +138486,688 @@
         }
       ],
       "featured_case": "L-4203-V4"
+    },
+    {
+      "id": "mechanical/L-4204",
+      "name": "Empirical fundamental period T_1 (GB 50009 appendix F)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Approximate fundamental period T_1 of a structure from the empirical expressions of GB 50009-2012 appendix F: general towers from their height, brick and concrete chimneys and process towers from height and diameter, tall buildings from the number of storeys, and concrete frames and shear-wall buildings from height and width. Also returns the frequency 1/T_1 for the wind vibration factor of mechanical/L-4201. For design the period should come from a dynamic analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "structure_type",
+          "description": "tall_structure_steel or tall_structure_concrete (F.1.1); brick_chimney, concrete_chimney; column_tower (process tower on a column or drum base) or frame_tower (on a frame), wall up to 30 mm; steel_building_storeys or concrete_building_storeys (F.2.1); concrete_frame (frames and frame-shear walls) or concrete_shear_wall (F.2.2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tall_structure_steel",
+            "tall_structure_concrete",
+            "brick_chimney",
+            "concrete_chimney",
+            "column_tower",
+            "frame_tower",
+            "steel_building_storeys",
+            "concrete_building_storeys",
+            "concrete_frame",
+            "concrete_shear_wall"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height H of the structure (towers: from the base slab or pile cap to the top).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "diameter",
+          "description": "Outer diameter: chimneys at half height d, towers D_0 (height-weighted mean).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "width",
+          "description": "Width B of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "storeys",
+          "description": "Total number of storeys n.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fundamental_period",
+          "description": "Fundamental period: by F.1.1 the larger value for steel and the smaller for concrete, the upper end of the storey ranges.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Fundamental frequency 1/T_1.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "period_lower",
+          "description": "Lower end of the range, where the code gives one.",
+          "unit": "s",
+          "symbol": "T_1,min",
+          "symbol_latex": "T_{1,\\min}"
+        },
+        {
+          "name": "period_upper",
+          "description": "Upper end of the range, where the code gives one.",
+          "unit": "s",
+          "symbol": "T_1,max",
+          "symbol_latex": "T_{1,\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_1 = (0.007 ~ 0.013)·H, larger for steel, smaller for concrete",
+          "latex": "T_1 = (0.007 \\sim 0.013)\\, H"
+        },
+        {
+          "text": "T_1 = 0.23 + 0.22×10⁻²·H²/d (brick chimney, H ≤ 60 m)",
+          "latex": "T_1 = 0.23 + 0.22 \\times 10^{-2} \\frac{H^2}{d} \\quad \\text{(brick chimney)}"
+        },
+        {
+          "text": "T_1 = 0.41 + 0.10×10⁻²·H²/d (H ≤ 150 m), 0.53 + 0.08×10⁻²·H²/d (150 < H < 210 m)",
+          "latex": "T_1 = 0.41 + 0.10 \\times 10^{-2} \\frac{H^2}{d}, \\quad 0.53 + 0.08 \\times 10^{-2} \\frac{H^2}{d} \\quad \\text{(concrete chimney)}"
+        },
+        {
+          "text": "T_1 = 0.35 + 0.85×10⁻³·H²/D_0 (H²/D_0 < 700), 0.25 + 0.99×10⁻³·H²/D_0, frame 0.56 + 0.40×10⁻³·H²/D_0",
+          "latex": "T_1 = 0.35 + 0.85 \\times 10^{-3} \\frac{H^2}{D_0}, \\ 0.25 + 0.99 \\times 10^{-3} \\frac{H^2}{D_0}, \\ 0.56 + 0.40 \\times 10^{-3} \\frac{H^2}{D_0}"
+        },
+        {
+          "text": "T_1 = (0.10 ~ 0.15)·n steel, (0.05 ~ 0.10)·n concrete",
+          "latex": "T_1 = (0.10 \\sim 0.15)\\, n \\ \\text{(steel)}, \\quad (0.05 \\sim 0.10)\\, n \\ \\text{(concrete)}"
+        },
+        {
+          "text": "T_1 = 0.25 + 0.53×10⁻³·H²/∛B frame, 0.03 + 0.03·H/∛B shear wall",
+          "latex": "T_1 = 0.25 + 0.53 \\times 10^{-3} \\frac{H^2}{\\sqrt[3]{B}}, \\quad 0.03 + 0.03 \\frac{H}{\\sqrt[3]{B}}"
+        }
+      ],
+      "assumptions": [
+        "The structure is of the kind each expression was fitted for."
+      ],
+      "limitations": [
+        "Process towers with walls over 30 mm need a theoretical formula (F.1.2 item 2.3).",
+        "Rows of towers joined by platforms: across the row use the longest period, along it 0.9 times that (F.1.2 item 2.4); not applied here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Appendix F, expressions (F.1.1) to (F.2.2-2)",
+          "note": "T_1 = (0.007 to 0.013)H for general towers, the larger for steel and the smaller for concrete; brick chimneys up to 60 m 0.23 + 0.22×10⁻² H²/d; concrete chimneys up to 150 m 0.41 + 0.10×10⁻² H²/d and 150 to 210 m 0.53 + 0.08×10⁻² H²/d, d the outer diameter at half height; process towers with walls up to 30 mm 0.35 + 0.85×10⁻³ H²/D_0 (H²/D_0 < 700) or 0.25 + 0.99×10⁻³ H²/D_0, frame-supported 0.56 + 0.40×10⁻³ H²/D_0; buildings (0.10 to 0.15)n steel and (0.05 to 0.10)n concrete; concrete frames 0.25 + 0.53×10⁻³ H²/∛B, shear walls 0.03 + 0.03 H/∛B. Read from the formula images of a public full-text copy of the 2012 edition (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4201",
+        "mechanical/V-6305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-4204.yaml"
+      },
+      "name_zh": "结构基本自振周期经验公式（GB 50009 附录 F）",
+      "keywords": [
+        "GB 50009",
+        "fundamental period",
+        "natural period",
+        "empirical period formula",
+        "chimney period",
+        "tower period",
+        "building period",
+        "natural frequency",
+        "基本自振周期",
+        "自振周期经验公式",
+        "烟囱自振周期",
+        "塔架自振周期",
+        "高层建筑自振周期",
+        "附录F"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4204-gb-fundamental-period",
+      "guidance": "Use this for a first estimate of the fundamental period of a chimney, tower or tall building, for example to decide whether wind vibration matters or to get f_1 for mechanical/L-4201. Choose the structure type and give the dimensions it asks for. Where the code gives a range both ends are returned. For final design the period should come from a dynamic analysis.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4204-V1"
+    },
+    {
+      "id": "mechanical/L-5202",
+      "name": "Roof snow load s_k = μ_r s_0 (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic snow load on the horizontal projection of a roof by GB 50009-2012 7.1.1 and GB 55001-2021 4.5.1: s_k = μ_r s_0. μ_r can be given or computed for single-pitch, duopitch and arch roofs, which also gives the largest non-uniform load. Snow-sensitive structures use the 100-year snow pressure, and mountain sites without data 1.2 times the open-ground value. The combination, frequent and quasi-permanent factors are returned. City snow pressures are not included.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basic_snow_pressure",
+          "description": "Basic snow pressure s_0 (50-year).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 2.0,
+            "unit": "kPa",
+            "reason": "basic snow pressures in China are up to about 1.6 kN/m²"
+          },
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "distribution_coefficient",
+          "description": "Roof snow distribution coefficient μ_r. Optional: or give roof_shape.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "roof_shape",
+          "description": "single_pitch, duopitch or arch, to compute μ_r. Optional.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_pitch",
+            "duopitch",
+            "arch"
+          ]
+        },
+        {
+          "name": "roof_angle",
+          "description": "Roof slope α, for pitched roofs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "rise",
+          "description": "Rise f of an arch roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "span",
+          "description": "Span l of an arch roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "snow_sensitive",
+          "description": "yes for snow-sensitive structures such as light roofs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "an ordinary structure; light and long-span roofs are often snow-sensitive"
+          }
+        },
+        {
+          "name": "snow_pressure_100_year",
+          "description": "100-year snow pressure s_100, for snow-sensitive structures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_100",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "s_{\\mathrm{100}}"
+        },
+        {
+          "name": "site",
+          "description": "open (flat open ground) or mountain (no local data: 1.2 times, 7.1.4).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "mountain"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "the basic snow pressure applies as given"
+          }
+        },
+        {
+          "name": "snow_zone",
+          "description": "Snow zone I, II or III for the quasi-permanent factor. Optional.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "snow_load",
+          "description": "Characteristic roof snow load, uniform distribution.",
+          "unit": "kPa",
+          "symbol": "s_k",
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "snow_load_nonuniform_max",
+          "description": "Largest load of the non-uniform distribution.",
+          "unit": "kPa",
+          "symbol": "s_k,max",
+          "symbol_latex": "s_{k,\\max}"
+        },
+        {
+          "name": "snow_pressure_used",
+          "description": "Snow pressure the coefficient was applied to.",
+          "unit": "kPa",
+          "symbol": "s_0,d",
+          "symbol_latex": "s_{0,d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "distribution_coefficient",
+          "description": "Distribution coefficient used.",
+          "unit": "1",
+          "symbol": "μ_r",
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "combination_factor",
+          "description": "Combination value factor.",
+          "unit": "1",
+          "symbol": "ψ_c",
+          "symbol_latex": "\\psi_c"
+        },
+        {
+          "name": "frequent_factor",
+          "description": "Frequent value factor.",
+          "unit": "1",
+          "symbol": "ψ_f",
+          "symbol_latex": "\\psi_f"
+        },
+        {
+          "name": "quasi_permanent_factor",
+          "description": "Quasi-permanent value factor of the snow zone.",
+          "unit": "1",
+          "symbol": "ψ_q",
+          "symbol_latex": "\\psi_q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s_k = μ_r·s_0",
+          "latex": "s_k = \\mu_r\\, s_0"
+        },
+        {
+          "text": "s_0 → s_100 for snow-sensitive structures; ×1.2 on mountain sites without data",
+          "latex": "s_0 \\to s_{100}\\ \\text{(snow-sensitive)}, \\quad \\times 1.2\\ \\text{(mountain, no data)}"
+        }
+      ],
+      "assumptions": [
+        "The load acts on the horizontal projection of the roof."
+      ],
+      "limitations": [
+        "City basic snow pressures and snow zones (appendix E.5) are not included.",
+        "Only the roof shapes of mechanical/L-5203 are computed; give μ_r for others."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.1, expression (7.1.1); 7.1.2; 7.1.4; 7.1.5",
+          "note": "s_k = μ_r s_0 on the horizontal projection of the roof; 50-year basic snow pressure, 100-year for snow-sensitive structures; mountain sites without data 1.2 times the value of nearby open flat ground; combination, frequent and quasi-permanent factors 0.7, 0.6 and 0.5, 0.2, 0 for snow zones I, II, III. Read from a public full-text copy of the 2012 edition (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB 55001-2021, General code for engineering structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.5.1, 4.5.2, 4.5.7",
+          "note": "Snow load is μ_r times the basic snow pressure; snow-sensitive structures are raised by the ratio of the 100-year to the 50-year snow pressure; factors 0.7, 0.6 and 0.5, 0.2 or 0. Read from a public full-text copy (yuanlin8.com building code library)."
+        }
+      ],
+      "related": [
+        "mechanical/L-5203",
+        "mechanical/L-1006",
+        "mechanical/L-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-5202.yaml"
+      },
+      "name_zh": "屋面雪荷载标准值 sk = μr s0（GB 50009、GB 55001）",
+      "keywords": [
+        "GB 50009",
+        "GB 55001",
+        "snow load",
+        "roof snow load",
+        "basic snow pressure",
+        "snow distribution coefficient",
+        "Chinese snow load",
+        "雪荷载标准值",
+        "屋面雪荷载",
+        "基本雪压",
+        "积雪分布系数",
+        "雪荷载准永久值系数",
+        "国标雪荷载"
+      ],
+      "group": "snow-gb",
+      "slug": "l-5202-gb-roof-snow-load",
+      "guidance": "Use this for the characteristic snow load on a roof to Chinese codes. Give the basic snow pressure of the site and either μ_r or the roof shape and slope. For light or long-span roofs that are sensitive to snow give the 100-year snow pressure; for mountain sites without local data choose mountain. The snow zone gives the quasi-permanent factor. City snow pressures are not included.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5202-V2"
+    },
+    {
+      "id": "mechanical/L-5203",
+      "name": "Roof snow distribution coefficient μ_r (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Roof snow distribution coefficient μ_r of GB 50009-2012 Table 7.2.1 for single-pitch, duopitch and arch roofs: uniform μ_r from the slope (1.0 up to 25°, 0 from 60°) or from the span-to-rise ratio of an arch, and the non-uniform values, 0.75 and 1.25 μ_r on a duopitch roof and the drift peak 0.2 + 10 f/l on an arch. Multiply by the basic snow pressure (mechanical/L-5202).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roof_shape",
+          "description": "single_pitch, duopitch or arch.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_pitch",
+            "duopitch",
+            "arch"
+          ]
+        },
+        {
+          "name": "roof_angle",
+          "description": "Roof slope α, for pitched roofs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "rise",
+          "description": "Rise f of an arch roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "span",
+          "description": "Span l of an arch roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uniform_coefficient",
+          "description": "Snow distribution coefficient, uniform case.",
+          "unit": "1",
+          "symbol": "μ_r",
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "maximum_coefficient",
+          "description": "Largest coefficient of the non-uniform case.",
+          "unit": "1",
+          "symbol": "μ_r,max",
+          "symbol_latex": "\\mu_{r,\\max}"
+        },
+        {
+          "name": "minimum_coefficient",
+          "description": "Smallest coefficient of the non-uniform case.",
+          "unit": "1",
+          "symbol": "μ_r,min",
+          "symbol_latex": "\\mu_{r,\\min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ_r = 1.0 (α ≤ 25°) … 0 (α ≥ 60°), linear between the tabulated slopes",
+          "latex": "\\mu_r = 1.0\\ (\\alpha \\le 25^\\circ) \\ \\ldots\\ 0\\ (\\alpha \\ge 60^\\circ)"
+        },
+        {
+          "text": "duopitch non-uniform: 0.75·μ_r and 1.25·μ_r",
+          "latex": "\\text{duopitch, non-uniform: } 0.75\\,\\mu_r,\\ 1.25\\,\\mu_r"
+        },
+        {
+          "text": "arch: μ_r = l/(8f), 0.4 ≤ μ_r ≤ 1.0; μ_r,m = 0.2 + 10·f/l ≤ 2.0",
+          "latex": "\\mu_r = \\frac{l}{8 f},\\ 0.4 \\le \\mu_r \\le 1.0; \\quad \\mu_{r,m} = 0.2 + 10 \\frac{f}{l} \\le 2.0"
+        }
+      ],
+      "assumptions": [
+        "Snow can slide off the roof freely; no parapets, rooflights or adjoining higher roofs."
+      ],
+      "limitations": [
+        "Only items 1 to 3 of Table 7.2.1; roofs with rooflights, multi-span roofs, roofs next to higher roofs and parapets are other items.",
+        "Where each coefficient acts on the roof (which half, which quarter of the arch) follows Table 7.2.1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Table 7.2.1 items 1 to 3 and the commentary to 7.2.1",
+          "note": "Single-pitch roof: μ_r = 1.0 up to 25°, 0.85, 0.7, 0.55, 0.4, 0.25, 0.1 at 30° to 55°, 0 from 60°. Duopitch: uniform μ_r, non-uniform 0.75 μ_r and 1.25 μ_r on the two sides. Arch: uniform μ_r = l/(8f) between 0.4 and 1.0, non-uniform peak μ_r,m = 0.2 + 10 f/l not above 2.0. Read from the table image of a public full-text copy of the 2012 edition (yuanlin8.com building code library). Linear interpolation between the tabulated slopes is our choice."
+        },
+        {
+          "title": "GB 55001-2021, General code for engineering structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.5.4",
+          "note": "μ_r = 0 for roof slopes of 60° and more where the snow can slide off freely; both uniform and non-uniform distributions shall be considered. Read from a public full-text copy (yuanlin8.com)."
+        }
+      ],
+      "related": [
+        "mechanical/L-5202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5203.yaml"
+      },
+      "name_zh": "屋面积雪分布系数 μr（单坡、双坡、拱形，GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "GB 55001",
+        "snow distribution coefficient",
+        "roof snow",
+        "roof shape coefficient",
+        "unbalanced snow",
+        "arch roof snow",
+        "积雪分布系数",
+        "屋面积雪分布系数",
+        "μr",
+        "不均匀积雪",
+        "拱形屋面雪荷载",
+        "国标雪荷载"
+      ],
+      "group": "snow-gb",
+      "slug": "l-5203-gb-snow-distribution",
+      "guidance": "Use this for the roof snow distribution coefficient μ_r of single-pitch, duopitch and arch roofs, uniform and non-uniform. Give the slope of a pitched roof, or the rise and span of an arch. Steep roofs from 60° carry no snow where it can slide off. Multiply by the basic snow pressure in mechanical/L-5202; other roof shapes are other items of Table 7.2.1.",
+      "updated": "2026-12-22T05:11:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 448,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/448"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5203-V3"
     },
     {
       "id": "mechanical/M-1003",

@@ -1,0 +1,130 @@
+calculation: mechanical/L-4204
+cases:
+- id: L-4204-V1
+  title: Concrete chimney, 120 m
+  kind: hand_calculation
+  source: 'H = 120 m ≤ 150 m, d = 8 m: T_1 = 0.41 + 0.10 x 10⁻² x 120²/8 = 0.41 + 1.8 = 2.21 s.'
+  inputs:
+    structure_type: concrete_chimney
+    height:
+      value: 120
+      unit: m
+    diameter:
+      value: 8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fundamental_period:
+        value: 2.21
+        unit: s
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 0.452488688
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: L-4204-V2
+  title: Process column, H²/D_0 above 700
+  kind: hand_calculation
+  source: 'H = 60 m, D_0 = 3 m: H²/D_0 = 1200 ≥ 700, T_1 = 0.25 + 0.99 x 10⁻³ x 1200 = 1.4380 s.'
+  inputs:
+    structure_type: column_tower
+    height:
+      value: 60
+      unit: m
+    diameter:
+      value: 3
+      unit: m
+  expect:
+    results:
+      fundamental_period:
+        value: 1.438
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-4204-V3
+  title: Concrete frame building
+  kind: hand_calculation
+  source: 'H = 80 m, B = 30 m: ∛30 = 3.10723; T_1 = 0.25 + 0.53 x 10⁻³ x 6400/3.10723 = 1.34165 s.'
+  inputs:
+    structure_type: concrete_frame
+    height:
+      value: 80
+      unit: m
+    width:
+      value: 30
+      unit: m
+  expect:
+    results:
+      fundamental_period:
+        value: 1.34164666
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-4204-V4
+  title: 30-storey steel building
+  kind: hand_calculation
+  source: 'F.2.1-1: T_1 = (0.10 to 0.15) x 30 = 3.0 to 4.5 s; the result is the upper end.'
+  inputs:
+    structure_type: steel_building_storeys
+    storeys: 30
+  expect:
+    warnings:
+    - range_given
+    results:
+      fundamental_period:
+        value: 4.5
+        unit: s
+        rel_tol: 1.0e-06
+      period_lower:
+        value: 3.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-4204-V5
+  title: Steel and concrete towers by height
+  kind: hand_calculation
+  source: 'F.1.1 with H = 50 m: steel takes the larger 0.013 x 50 = 0.65 s.'
+  inputs:
+    structure_type: tall_structure_steel
+    height:
+      value: 50
+      unit: m
+  expect:
+    results:
+      fundamental_period:
+        value: 0.65
+        unit: s
+        rel_tol: 1.0e-06
+      period_lower:
+        value: 0.35
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-4204-B1
+  title: Concrete chimney above 150 m
+  kind: boundary
+  source: 'H = 180 m uses (F.1.2-3): 0.53 + 0.08 x 10⁻² x 32400/12 = 2.690 s.'
+  inputs:
+    structure_type: concrete_chimney
+    height:
+      value: 180
+      unit: m
+    diameter:
+      value: 12
+      unit: m
+  expect:
+    results:
+      fundamental_period:
+        value: 2.69
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-4204-R1
+  title: Brick chimney over 60 m
+  kind: reject
+  source: (F.1.2-1) is for brick chimneys up to 60 m.
+  inputs:
+    structure_type: brick_chimney
+    height:
+      value: 70
+      unit: m
+    diameter:
+      value: 4
+      unit: m
+  expect_error: out_of_scope
