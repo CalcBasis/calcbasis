@@ -1,0 +1,211 @@
+calculation: mechanical/L-8307
+cases:
+- id: L-8307-V1
+  title: Three spectra at 1 s
+  kind: hand_calculation
+  source: 0.3/1; 2.5 x 2 x 1.15/g x 0.6; 0.45 x 0.45^0.9
+  inputs:
+    period:
+      value: 1.0
+      unit: s
+    asce_sds: 0.5
+    asce_sd1: 0.3
+    en_ground_acceleration: &id001
+      value: 2.0
+      unit: m/s^2
+    en_ground_type: C
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: &id002
+      value: 0.45
+      unit: s
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_acceleration:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_acceleration:
+        value: 0.351802093
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_acceleration:
+        value: 0.219332898
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread:
+        value: 1.6039641
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_equivalent_sds:
+        value: 0.586336822
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_equivalent_sd1:
+        value: 0.351802093
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_equivalent_sds:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_equivalent_sd1:
+        value: 0.219332898
+        unit: '1'
+        rel_tol: 1.0e-06
+      asce_corner:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+      en_corner:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+      gb_corner:
+        value: 0.45
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8307-V2
+  title: Long period, second falling branch
+  kind: hand_calculation
+  source: 'T = 3 s: 0.1; TC TD/T² = 1.2/9; beyond 5 Tg: 0.2^0.9 - 0.02 x 0.75'
+  inputs:
+    period:
+      value: 3.0
+      unit: s
+    asce_sds: 0.5
+    asce_sd1: 0.3
+    en_ground_acceleration: *id001
+    en_ground_type: C
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: *id002
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_acceleration:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_acceleration:
+        value: 0.078178243
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_acceleration:
+        value: 0.0989657049
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8307-V3
+  title: Frequent earthquake in China
+  kind: hand_calculation
+  source: '0.16 on the plateau; EN type 2 ground B: 2.5 x 1.35 x 1/g'
+  inputs:
+    period:
+      value: 0.2
+      unit: s
+    en_ground_acceleration:
+      value: 1.0
+      unit: m/s^2
+    en_ground_type: B
+    en_spectrum_type: type_2
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: *id002
+    gb_level: frequent
+  expect:
+    warnings:
+    - gb_level
+    results:
+      gb_acceleration:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_acceleration:
+        value: 0.344154222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8307-V4
+  title: Rising branches
+  kind: hand_calculation
+  source: 'T = 0.05 s: 0.5 (0.4 + 0.6 x 0.05/0.12); from 1 to 2.5 over 0.2 s; 0.45 to 1 over 0.1 s'
+  inputs:
+    period:
+      value: 0.05
+      unit: s
+    asce_sds: 0.5
+    asce_sd1: 0.3
+    en_ground_acceleration: *id001
+    en_ground_type: C
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: *id002
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_acceleration:
+        value: 0.325
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_acceleration:
+        value: 0.322485252
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_acceleration:
+        value: 0.32625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8307-V5
+  title: Period zero
+  kind: boundary
+  source: 0.4 S_DS, a_g S/g and 0.45 α_max
+  inputs:
+    period:
+      value: 0.0
+      unit: s
+    asce_sds: 0.5
+    asce_sd1: 0.3
+    en_ground_acceleration: *id001
+    en_ground_type: C
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: *id002
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      asce_acceleration:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_acceleration:
+        value: 0.234534729
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_acceleration:
+        value: 0.2025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8307-V6
+  title: Chinese curve beyond 6 s
+  kind: reject
+  source: The curve ends at 6 s
+  inputs:
+    period:
+      value: 6.5
+      unit: s
+    en_ground_acceleration: *id001
+    en_ground_type: C
+    gb_design_acceleration: 0.20g
+    gb_characteristic_period: *id002
+  expect_error: out_of_scope
+- id: L-8307-V7
+  title: S_DS without S_D1
+  kind: reject
+  source: Both values are needed
+  inputs:
+    period:
+      value: 1.0
+      unit: s
+    asce_sds: 0.5
+    en_ground_acceleration: *id001
+    en_ground_type: C
+  expect_error: missing_input

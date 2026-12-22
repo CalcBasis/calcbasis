@@ -8786,7 +8786,7 @@ STEEL = {
         "slug": "g-6408-round-tube-end-plate",
         "featured_case": "G-6408-V1",
         "guidance": (
-            'Use this for a round tube in tension with a plain round plate welded to its end. For a slotted tube end use mechanical/G-6207, and for flanges to GB 50135 use mechanical/G-6316.'
+            "Use this for a round tube in tension with a plain round plate welded to its end. For a slotted tube end use mechanical/G-6207, and for flanges to GB 50135 use mechanical/G-6316."
         ),
         "formulas_latex": [
             r"r_1 = \frac{D}{2} + b + a, \quad r_2 = \frac{D}{2} + b, \quad r_3 = \frac{D - t}{2}",
