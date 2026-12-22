@@ -1,0 +1,341 @@
+calculation: mechanical/T-5204
+cases:
+- id: T-5204-P1
+  title: Example V.10, cone roof of 20°
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: P_r = 116.8 lbf/ft², t_cone = 0.869 in,
+    not practical.'
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    allowable_stress:
+      value: 148.926757532
+      unit: MPa
+    shell_thickness:
+      value: 7.9375
+      unit: mm
+    roof_type: cone
+    roof_slope:
+      value: 20.0
+      unit: deg
+  expect:
+    warnings:
+    - too_thick
+    results:
+      design_pressure:
+        value: 5.59241425
+        unit: kPa
+        rel_tol: 0.001
+      calculated_thickness:
+        value: 22.0726
+        unit: mm
+        rel_tol: 0.005
+- id: T-5204-P2
+  title: Example V.10, dome with R = 60 ft
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: t_dome = 0.529 in, A_reqd = 7.21 in², X_dome
+    = 11.7 in, X_shell = 7.21 in, A_stiff = −1.23 in². The SI formula rounds the needed area up by 1.2 %, so the
+    balance is 0.12 in² smaller.'
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    allowable_stress:
+      value: 148.926757532
+      unit: MPa
+    shell_thickness:
+      value: 7.9375
+      unit: mm
+    roof_type: dome
+    dish_radius:
+      value: 18.288
+      unit: m
+  expect:
+    warnings:
+    - too_thick
+    results:
+      calculated_thickness:
+        value: 13.4366
+        unit: mm
+        rel_tol: 0.005
+      ring_region_area:
+        value: 4651.6036
+        unit: mm**2
+        rel_tol: 0.02
+      roof_width:
+        value: 297.18
+        unit: mm
+        rel_tol: 0.01
+      shell_width:
+        value: 183.134
+        unit: mm
+        rel_tol: 0.02
+      ring_area_required:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      area_balance:
+        value: 793.5468
+        unit: mm**2
+        rel_tol: 0.12
+- id: T-5204-P3
+  title: Example V.10, dome with R = 75 ft
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), V.10: t_dome = 0.661 in.'
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    allowable_stress:
+      value: 148.926757532
+      unit: MPa
+    shell_thickness:
+      value: 7.9375
+      unit: mm
+    roof_type: dome
+    dish_radius:
+      value: 22.86
+      unit: m
+  expect:
+    warnings:
+    - too_thick
+    results:
+      calculated_thickness:
+        value: 16.7894
+        unit: mm
+        rel_tol: 0.005
+- id: T-5204-V1
+  title: 8 m cone with 1 kPa and 1 mm corrosion
+  kind: hand_calculation
+  source: P_r = 0.5 + 1 + 0.4 = 1.9 kPa; 9 mm plate, 8 mm left; 5 mm of shell left.
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    roof_type: cone
+    roof_slope:
+      value: 20.0
+      unit: deg
+    external_pressure:
+      value: 1.0
+      unit: kPa
+    dead_load:
+      value: 0.5
+      unit: kPa
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+    shell_thickness:
+      value: 6.0
+      unit: mm
+    roof_thickness:
+      value: 9.0
+      unit: mm
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 1.9
+        unit: kPa
+        rel_tol: 1.0e-06
+      calculated_thickness:
+        value: 4.56261658
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 5.56261658
+        unit: mm
+        rel_tol: 1.0e-06
+      ring_region_area:
+        value: 298.297548
+        unit: mm**2
+        rel_tol: 1.0e-06
+      roof_width:
+        value: 183.302734
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_width:
+        value: 84.7490413
+        unit: mm
+        rel_tol: 1.0e-06
+      area_balance:
+        value: 1591.86953
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.8068508
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-5204-X1
+  title: Dome plate against the buckling of a sphere
+  kind: cross_check
+  source: p_cr = 2·E·(t/R)²/√(3·(1 − ν²)) with ν = 0.3; 141·R·√(P_r/E) keeps a factor of 24.1 to it.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_type: dome
+    dish_radius:
+      value: 20.0
+      unit: m
+    external_pressure:
+      value: 1.0
+      unit: kPa
+    dead_load:
+      value: 0.5
+      unit: kPa
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+    shell_thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    results:
+      calculated_thickness:
+        value: 8.69091042
+        unit: mm
+        rel_tol: 0.002
+- id: T-5204-B1
+  title: Thin plates that need a ring
+  kind: boundary
+  source: Small wall and low stress; the given plate is thinner than needed.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    roof_type: cone
+    roof_slope:
+      value: 9.5
+      unit: deg
+    external_pressure:
+      value: 2.0
+      unit: kPa
+    dead_load:
+      value: 0.5
+      unit: kPa
+    elastic_modulus:
+      value: 200000.0
+      unit: MPa
+    allowable_stress:
+      value: 100.0
+      unit: MPa
+    shell_thickness:
+      value: 5.0
+      unit: mm
+    roof_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      ring_region_area:
+        value: 3119.349
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-5204-R1
+  title: Cone of 5°
+  kind: reject
+  source: Too flat to stand alone.
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    allowable_stress:
+      value: 148.926757532
+      unit: MPa
+    shell_thickness:
+      value: 7.9375
+      unit: mm
+    roof_type: cone
+    roof_slope:
+      value: 5.0
+      unit: deg
+  expect_error: out_of_scope
+- id: T-5204-R2
+  title: Dome without a radius
+  kind: reject
+  source: dish_radius is missing.
+  inputs:
+    diameter:
+      value: 22.86
+      unit: m
+    external_pressure:
+      value: 4.13685437587
+      unit: kPa
+    dead_load:
+      value: 0.976757283192
+      unit: kPa
+    live_load:
+      value: 1.1970064745
+      unit: kPa
+    elastic_modulus:
+      value: 206842.718795
+      unit: MPa
+    allowable_stress:
+      value: 148.926757532
+      unit: MPa
+    shell_thickness:
+      value: 7.9375
+      unit: mm
+    roof_type: dome
+  expect_error: missing_input

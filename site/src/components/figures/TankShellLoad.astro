@@ -1,0 +1,27 @@
+---
+/** Liquid pressure on a tank shell and the shape of the loaded wall. Slots: D, H, z, p, t, w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const rows = [0, 1, 2, 3, 4, 5].map((i) => ({ y: 70 + 28 * i, len: 8 + 15 * i }));
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section of a tank. The liquid pressure on the wall grows towards the bottom. The loaded wall moves outward, most a short way above the bottom, which holds it back.">
+  <Defs />
+  <rect x="100" y="56" width="220" height="164" fill="#cfe3ee" />
+  <line x1="100" y1="56" x2="320" y2="56" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M100 36 V220 H320 V36" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M320 40 C322 90 338 140 346 180 C350 202 330 212 320 220" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M102 58 L190 220" stroke="#b93a0a" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="2">{rows.map((r) => <line x1={102 + (r.y - 58) * 0.543} y1={r.y} x2="103" y2={r.y} marker-end="url(#af)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M100 226 V250 M320 226 V250" /><line x1="102" y1="244" x2="318" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M98 56 H48 M98 220 H48 M98 154 H76" />
+    <line x1="56" y1="58" x2="56" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="82" y1="156" x2="82" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="296" y1="154" x2="318" y2="154" marker-end="url(#ah)" /><line x1="368" y1="154" x2="341" y2="154" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={204} y={263} /><Sym s={l.H} x={36} y={142} /><Sym s={l.z} x={68} y={192} /><Sym s={l.w} x={374} y={158} /></g>
+  <g class="sym load"><Sym s={l.p} x={166} y={158} /></g>
+  <g class="note"><text x="334" y="60">loaded wall</text></g>
+</svg>

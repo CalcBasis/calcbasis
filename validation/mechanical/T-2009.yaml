@@ -1,0 +1,314 @@
+calculation: mechanical/T-2009
+cases:
+- id: T-2009-V1
+  title: 30 m tank with four courses
+  kind: hand_calculation
+  source: Stresses 113.9, 112.7, 94.5 and 51.5 MPa; H_S = 2.7 + 171·9/147 from the second course.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 9.6
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 113.925
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 113.925
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing_course:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.622807
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_level:
+        value: 13.1693878
+        unit: m
+        rel_tol: 1.0e-06
+      highest_level:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      water_mass:
+        value: 6785.84013
+        unit: t
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 94.14384
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-2009-X1
+  title: Membrane stress p·R/t
+  kind: cross_check
+  source: Water pressure 0.3 m above the bottom times the radius over the thickness.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 9.6
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    results:
+      bottom_stress:
+        value: 114.002306
+        unit: MPa
+        rel_tol: 0.001
+- id: T-2009-V2
+  title: Stronger bottom course
+  kind: hand_calculation
+  source: The bottom course may take 208 MPa, so the second one decides.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 9.6
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+      course_stress:
+        value: 208.0
+        unit: MPa
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    results:
+      governing_course:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.9064327
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-2009-B1
+  title: Joint efficiency and thin shell
+  kind: boundary
+  source: With E = 0.6 the bottom course reaches 111 % of its limit.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 9.6
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+    joint_efficiency: 0.6
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilization:
+        value: 111.038012
+        unit: percent
+        rel_tol: 1.0e-06
+      highest_level:
+        value: 8.6755102
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-2009-B2
+  title: Water below 0.3 m
+  kind: boundary
+  source: No stress by the 1-foot method.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 0.2
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect:
+    results:
+      bottom_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: T-2009-R1
+  title: Level above the shell
+  kind: reject
+  source: 10 m of water in a shell of 9.6 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    test_level:
+      value: 10.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 7.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 6.0
+        unit: mm
+    test_stress:
+      value: 171.0
+      unit: MPa
+  expect_error: invalid_value

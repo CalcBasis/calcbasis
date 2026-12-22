@@ -92,3 +92,35 @@ cases:
       elevation_factor: {value: 0.9, unit: "1"}
       ground_elevation: {value: 1000, unit: m}
     expect_error: conflicting_inputs
+  - id: L-2007-V5
+    title: ASCE 7-02 with an importance factor
+    kind: hand_calculation
+    source: 0.00256 x 0.85 x 0.85 x 90² x 1.15 lb/ft²
+    inputs:
+      edition: asce_7_02
+      wind_speed:
+        value: 90.0
+        unit: mph
+      exposure_coefficient: 0.85
+      directionality_factor: 0.85
+      importance_factor: 1.15
+    expect:
+      warnings:
+      - edition_2002
+      results:
+        velocity_pressure_psf:
+          value: 17.229024
+          unit: lbf/ft**2
+          rel_tol: 1.0e-06
+  - id: L-2007-R3
+    title: ASCE 7-02 without the importance factor
+    kind: reject
+    source: Eq. 6-15 contains I
+    inputs:
+      edition: asce_7_02
+      wind_speed:
+        value: 90.0
+        unit: mph
+      exposure_coefficient: 0.85
+      directionality_factor: 0.85
+    expect_error: missing_input

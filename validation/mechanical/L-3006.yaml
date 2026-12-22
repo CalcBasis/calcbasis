@@ -1,0 +1,161 @@
+calculation: mechanical/L-3006
+cases:
+- id: L-3006-V1
+  title: Town 1.5 km from the sea
+  kind: hand_calculation
+  source: '1.5 < 2 km: category 0, z_0 = 0.003 m.'
+  inputs:
+    site_category: III
+    upwind_category: '0'
+    distance:
+      value: 1.5
+      unit: km
+  expect:
+    no_warnings: true
+    results:
+      category_index:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      roughness_length:
+        value: 0.003
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      limit_distance:
+        value: 2.0
+        unit: km
+        rel_tol: 1.0e-06
+      smoother_governs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3006-V2
+  title: Town 1.5 km from open country
+  kind: hand_calculation
+  source: '1.5 > 1 km: category III stays.'
+  inputs:
+    site_category: III
+    upwind_category: II
+    distance:
+      value: 1.5
+      unit: km
+  expect:
+    results:
+      category_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_length:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      smoother_governs:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-3006-V3
+  title: Procedure 2 with a distance of 3 km
+  kind: hand_calculation
+  source: '2 < 3 km: category II.'
+  inputs:
+    site_category: III
+    upwind_category: II
+    distance:
+      value: 2
+      unit: km
+    transition_distance:
+      value: 3
+      unit: km
+    height:
+      value: 15
+      unit: m
+  expect:
+    results:
+      category_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_length:
+        value: 0.05
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3006-V4
+  title: Small smooth area
+  kind: hand_calculation
+  source: 'Share 5 %: ignored.'
+  inputs:
+    site_category: IV
+    upwind_category: I
+    distance:
+      value: 0.3
+      unit: km
+    deviating_area_share: 0.05
+  expect:
+    warnings:
+    - small_area
+    results:
+      category_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_length:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3006-V5
+  title: Rougher terrain upwind
+  kind: hand_calculation
+  source: 'Category IV is not smoother than II: II stays.'
+  inputs:
+    site_category: II
+    upwind_category: IV
+    distance:
+      value: 0.2
+      unit: km
+  expect:
+    warnings:
+    - not_smoother
+    results:
+      category_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3006-B1
+  title: Exactly 1 km
+  kind: boundary
+  source: 'The rule says less than 1 km: category II stays.'
+  inputs:
+    site_category: II
+    upwind_category: I
+    distance:
+      value: 1
+      unit: km
+  expect:
+    results:
+      category_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      smoother_governs:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-3006-R1
+  title: Negative distance
+  kind: reject
+  source: The distance cannot be negative.
+  inputs:
+    site_category: II
+    upwind_category: I
+    distance:
+      value: -1
+      unit: km
+  expect_error: out_of_scope

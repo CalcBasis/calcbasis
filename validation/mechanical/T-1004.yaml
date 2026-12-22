@@ -1,0 +1,184 @@
+calculation: mechanical/T-1004
+cases:
+- id: T-1004-V1
+  title: Cone roof with 12° slope on an 18 m tank
+  kind: hand_calculation
+  source: Volume and centroid by numerical integration over the plan circle, surface by rings.
+  inputs:
+    shape: cone
+    diameter:
+      value: 18.0
+      unit: m
+    slope_angle:
+      value: 12.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 162.26717
+        unit: m**3
+        rel_tol: 1.0e-06
+      centroid_height:
+        value: 0.478252264
+        unit: m
+        rel_tol: 1.0e-06
+      surface_area:
+        value: 260.153994
+        unit: m**2
+        rel_tol: 1.0e-06
+      height_change:
+        value: 1.91300906
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_height:
+        value: 0.637669685
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1004-V2
+  title: Dome with a radius of 20 m on a 20 m tank
+  kind: hand_calculation
+  source: Volume and centroid by numerical integration, surface as a zone of the sphere.
+  inputs:
+    shape: dome
+    diameter:
+      value: 20.0
+      unit: m
+    sphere_radius:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 430.966541
+        unit: m**3
+        rel_tol: 1.0e-05
+      centroid_height:
+        value: 0.903601887
+        unit: m
+        rel_tol: 1.0e-05
+      surface_area:
+        value: 336.714886
+        unit: m**2
+        rel_tol: 1.0e-06
+      height_change:
+        value: 2.67949192
+        unit: m
+        rel_tol: 1.0e-06
+      edge_angle:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      dome_radius:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1004-V3
+  title: Bottom that falls 120 mm to one side
+  kind: hand_calculation
+  source: Volume and centroid by numerical integration.
+  inputs:
+    shape: single_slope
+    diameter:
+      value: 12.0
+      unit: m
+    rise:
+      value: 120.0
+      unit: mm
+  expect:
+    results:
+      volume:
+        value: 6.78584013
+        unit: m**3
+        rel_tol: 1.0e-06
+      centroid_height:
+        value: 0.0375
+        unit: m
+        rel_tol: 1.0e-06
+      edge_angle:
+        value: 0.572938698
+        unit: deg
+        rel_tol: 1.0e-06
+      surface_area:
+        value: 113.10299
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: T-1004-V4
+  title: Dome given by its slope at the edge
+  kind: hand_calculation
+  source: 30° at the edge of a 20 m dome gives the radius 20 m of case V2.
+  inputs:
+    shape: dome
+    diameter:
+      value: 20.0
+      unit: m
+    slope_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    results:
+      dome_radius:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_change:
+        value: 2.67949192
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1004-B1
+  title: Half sphere
+  kind: boundary
+  source: 'Rise equal to the radius: 2·π·r³/3, 2·π·r² and 3·r/8.'
+  inputs:
+    shape: dome
+    diameter:
+      value: 6.0
+      unit: m
+    rise:
+      value: 3.0
+      unit: m
+  expect:
+    results:
+      volume:
+        value: 56.5486678
+        unit: m**3
+        rel_tol: 1.0e-06
+      surface_area:
+        value: 56.5486678
+        unit: m**2
+        rel_tol: 1.0e-06
+      centroid_height:
+        value: 1.125
+        unit: m
+        rel_tol: 1.0e-06
+      edge_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: T-1004-R1
+  title: Radius given for a cone
+  kind: reject
+  source: A cone has no radius of curvature.
+  inputs:
+    shape: cone
+    diameter:
+      value: 6.0
+      unit: m
+    sphere_radius:
+      value: 5.0
+      unit: m
+  expect_error: invalid_value
+- id: T-1004-R2
+  title: Dome higher than a half sphere
+  kind: reject
+  source: Rise above the radius.
+  inputs:
+    shape: dome
+    diameter:
+      value: 6.0
+      unit: m
+    rise:
+      value: 4.0
+      unit: m
+  expect_error: out_of_scope

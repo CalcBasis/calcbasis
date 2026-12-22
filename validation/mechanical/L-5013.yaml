@@ -1,0 +1,129 @@
+calculation: mechanical/L-5013
+cases:
+- id: L-5013-V1
+  title: Metal roof above a wide lower roof
+  kind: hand_calculation
+  source: 0.4 x 1.2 x 12 = 5.76 kN/m over 4.572 m
+  inputs:
+    flat_roof_load: &id001
+      value: 1.2
+      unit: kN/m^2
+    eave_to_ridge: &id002
+      value: 12.0
+      unit: m
+    slope: &id003
+      value: 10.0
+      unit: deg
+    surface: slippery
+  expect:
+    warnings: &id004
+    - edition_2002
+    results:
+      sliding_force:
+        value: 5.76
+        unit: kN/m
+        rel_tol: 1.0e-06
+      sliding_load:
+        value: 1.25984252
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      loaded_width:
+        value: 4.572
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5013-V2
+  title: Canopy 3 m wide
+  kind: hand_calculation
+  source: The total is reduced by 3/4.572; the pressure stays
+  inputs:
+    flat_roof_load: *id001
+    eave_to_ridge: *id002
+    slope: *id003
+    surface: slippery
+    lower_width:
+      value: 3.0
+      unit: m
+    balanced_load:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    warnings:
+    - reduced
+    results:
+      sliding_force:
+        value: 3.77952756
+        unit: kN/m
+        rel_tol: 1.0e-06
+      sliding_load:
+        value: 1.25984252
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      combined_load:
+        value: 2.25984252
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_force:
+        value: 5.76
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5013-V3
+  title: 'US units: 25 lb/ft², W = 40 ft'
+  kind: hand_calculation
+  source: 0.4 x 25 x 40/15 = 26.67 lb/ft²
+  inputs:
+    flat_roof_load:
+      value: 25.0
+      unit: lbf/ft^2
+    eave_to_ridge:
+      value: 40.0
+      unit: ft
+    slope:
+      value: 18.43
+      unit: deg
+    surface: other
+  expect:
+    warnings: *id004
+    results:
+      sliding_load:
+        value: 1.27680691
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      sliding_force:
+        value: 5.83756117
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5013-V4
+  title: Shingle roof just below 2 on 12
+  kind: boundary
+  source: atan(2/12) = 9.462°; at 9.46° no sliding snow is required
+  inputs:
+    flat_roof_load: *id001
+    eave_to_ridge: *id002
+    slope:
+      value: 9.46
+      unit: deg
+    surface: other
+  expect:
+    warnings:
+    - not_required
+    results:
+      sliding_load:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+      least_slope:
+        value: 9.46232221
+        unit: deg
+        rel_tol: 1.0e-06
+- id: L-5013-V5
+  title: Negative ridge distance
+  kind: reject
+  source: The distance from eave to ridge must be positive
+  inputs:
+    flat_roof_load: *id001
+    eave_to_ridge:
+      value: -1.0
+      unit: m
+    slope: *id003
+    surface: slippery
+  expect_error: out_of_scope

@@ -1,0 +1,29 @@
+---
+/** Self-supporting roof with its load; a dome if the label r is given, otherwise a cone. Slots: D, th (slope at the edge), h (rise), t, T (load), U (one-sided load), r (radius of the dome). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const dome = Boolean(l.r);
+const top = (x: number) => (dome ? 298.3 - Math.sqrt(168 * 168 - (x - 220) ** 2) : 110 + Math.abs(x - 220) * (65 / 120));
+const xs = [112, 134, 156, 178, 200, 240, 262, 284, 306, 328];
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label={`Section of a tank with a self-supporting ${dome ? 'dome' : 'cone'} roof under a load from above that is larger on one half.`}>
+  <Defs />
+  <path d={dome ? 'M100 180.7 A168 168 0 0 1 340 180.7' : 'M100 175 L220 110 L340 175'} fill="none" stroke="#14232b" stroke-width="4" />
+  <path d={`M100 ${dome ? 182 : 176} V236 M340 ${dome ? 182 : 176} V236`} fill="none" stroke="#14232b" stroke-width="3" />
+  <g stroke="#b93a0a" stroke-width="2">
+    {xs.map((x) => <line x1={x} y1={x < 220 ? 58 : 40} x2={x} y2={top(x) - 5} marker-end="url(#af)" />)}
+    <path d="M106 58 H216 M224 40 H334" fill="none" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d={`M100 ${dome ? 181 : 175} H340`} stroke-dasharray="4 3" />
+    <line x1="220" y1={dome ? 133 : 114} x2="220" y2={dome ? 179 : 173} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="102" y1="250" x2="338" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M100 240 V256 M340 240 V256" />
+    {!dome && <path d="M146 175 A46 46 0 0 0 140.4 153" />}
+    {dome && <><circle cx="220" cy="270" r="0" /><line x1="220" y1="232" x2="290" y2="149" marker-end="url(#ah)" /></>}
+    <path d="M374 128 L318 160" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={214} y={268} /><Sym s={l.h} x={dome ? 202 : 226} y={dome ? 164 : 156} /><Sym s={dome ? '' : l.th} x={151} y={171} /><Sym s={l.t} x={378} y={130} /><Sym s={l.r} x={262} y={210} /></g>
+  <g class="sym load"><Sym s={l.T} x={154} y={50} /><Sym s={l.U} x={272} y={32} /></g>
+</svg>

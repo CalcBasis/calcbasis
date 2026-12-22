@@ -1,0 +1,249 @@
+calculation: mechanical/L-2011
+cases:
+- id: L-2011-V1
+  title: Hall with one large door open
+  kind: hand_calculation
+  source: A_o = 20 > 1.1 x 2, > 0.37 m²; 2/900 < 0.2
+  inputs:
+    walls:
+    - area:
+        value: 150.0
+        unit: m^2
+      openings:
+        value: 20.0
+        unit: m^2
+    - area:
+        value: 150.0
+        unit: m^2
+      openings:
+        value: 1.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 0.5
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 0.5
+        unit: m^2
+    roof_area:
+      value: 550.0
+      unit: m^2
+  expect:
+    warnings:
+    - partially_enclosed
+    results:
+      class_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_coefficient:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_openings:
+        value: 22.0
+        unit: m^2
+        rel_tol: 1.0e-06
+      governing_wall:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2011-V2
+  title: Equal doors on two sides
+  kind: hand_calculation
+  source: 20 is not more than 1.1 x 20
+  inputs:
+    walls:
+    - area:
+        value: 150.0
+        unit: m^2
+      openings:
+        value: 20.0
+        unit: m^2
+    - area:
+        value: 150.0
+        unit: m^2
+      openings:
+        value: 20.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    roof_area:
+      value: 550.0
+      unit: m^2
+  expect:
+    warnings:
+    - enclosed
+    results:
+      class_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_coefficient:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2011-V3
+  title: Open shed
+  kind: hand_calculation
+  source: Every wall 80 % open or more
+  inputs:
+    walls:
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 90.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 90.0
+        unit: m^2
+    - area:
+        value: 60.0
+        unit: m^2
+      openings:
+        value: 50.0
+        unit: m^2
+    - area:
+        value: 60.0
+        unit: m^2
+      openings:
+        value: 48.0
+        unit: m^2
+    roof_area:
+      value: 400.0
+      unit: m^2
+  expect:
+    warnings:
+    - open
+    results:
+      class_index:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      internal_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-2011-V4
+  title: Many openings elsewhere
+  kind: hand_calculation
+  source: 'A_oi/A_gi = 220/900 > 0.20: not partially enclosed, although 260 > 1.1 x 220'
+  inputs:
+    walls:
+    - area:
+        value: 300.0
+        unit: m^2
+      openings:
+        value: 260.0
+        unit: m^2
+    - area:
+        value: 300.0
+        unit: m^2
+      openings:
+        value: 200.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 10.0
+        unit: m^2
+    - area:
+        value: 100.0
+        unit: m^2
+      openings:
+        value: 10.0
+        unit: m^2
+    roof_area:
+      value: 400.0
+      unit: m^2
+  expect:
+    warnings:
+    - enclosed
+    results:
+      class_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2011-V5
+  title: Opening of exactly 1 % of a small wall
+  kind: boundary
+  source: '0.2 m² is not more than 0.01 x 20 m²: enclosed'
+  inputs:
+    walls:
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 0.2
+        unit: m^2
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    roof_area:
+      value: 30.0
+      unit: m^2
+  expect:
+    warnings:
+    - enclosed
+    results:
+      class_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-2011-V6
+  title: Openings larger than the wall
+  kind: reject
+  source: Openings are part of the gross wall area
+  inputs:
+    walls:
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 25.0
+        unit: m^2
+    - area:
+        value: 20.0
+        unit: m^2
+      openings:
+        value: 0.0
+        unit: m^2
+    roof_area:
+      value: 30.0
+      unit: m^2
+  expect_error: invalid_value

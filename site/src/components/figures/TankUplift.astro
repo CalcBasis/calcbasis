@@ -1,0 +1,24 @@
+---
+/** Edge of a tank that lifts in an earthquake. Slots: wt, wa, L, ta, y, ts, H. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Lower edge of a tank without anchors that lifts from its foundation. The weight of the shell and the liquid on the lifted strip of the bottom plate hold it down.">
+  <Defs />
+  <path d="M112 40 H420 V200 H330 C250 200 190 172 112 160 Z" fill="#cfe3ee" /><path d="M112 40 H420" stroke="#2f6f8f" stroke-width="1.5" />
+  <rect x="50" y="206" width="370" height="14" fill="#e9e3d6" /><path d="M50 206 H420" stroke="#3a4a52" stroke-width="1" />
+  <rect x="96" y="22" width="16" height="140" fill="url(#hatch)" stroke="#14232b" stroke-width="2" />
+  <path d="M82 162 H112 C190 174 250 203 330 203 H420" fill="none" stroke="#14232b" stroke-width="6" />
+  <g stroke="#2f6f8f" stroke-width="2.5"><line x1="150" y1="118" x2="150" y2="162" marker-end="url(#ah)" /><line x1="190" y1="118" x2="190" y2="172" marker-end="url(#ah)" /><line x1="230" y1="118" x2="230" y2="184" marker-end="url(#ah)" /><path d="M146 118 H234" />
+    {l.wt && <line x1="104" y1="48" x2="104" y2="100" marker-end="url(#ah)" />}</g>
+  {l.y && <line x1="104" y1="203" x2="104" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><path d="M112 224 V250 M330 210 V250" /><line x1="114" y1="244" x2="328" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.H && <line x1="380" y1="42" x2="380" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.ta && <path d="M286 197 L300 168" />}
+  </g>
+  <g class="sym"><Sym s={l.wt} x={68} y={80} /><Sym s={l.wa} x={184} y={108} /><Sym s={l.L} x={214} y={262} /><Sym s={l.ta} x={302} y={164} /><Sym s={l.H} x={388} y={124} /></g>
+  <g class="sym load"><Sym s={l.y} x={74} y={192} /></g>
+</svg>

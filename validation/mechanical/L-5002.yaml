@@ -1,0 +1,189 @@
+calculation: mechanical/L-5002
+cases:
+- id: L-5002-V1
+  title: 'Commentary example 1: gable roof, 30 lb/ft² ground snow'
+  kind: published
+  source: >-
+    ASCE 7-02 commentary C7, example 1: p_f = 0.7 x 1.0 x 1.0 x 1.0 x 30 = 21 lb/ft²; the minimum does not apply
+    to an 8 on 12 slope
+  inputs:
+    ground_snow_load:
+      value: 30.0
+      unit: lbf/ft^2
+    terrain: B
+    roof_exposure: partially_exposed
+    thermal: heated
+    occupancy_category: II
+    roof: hip_or_gable
+    slope:
+      value: 33.69
+      unit: deg
+    eave_to_ridge:
+      value: 30.0
+      unit: ft
+  expect:
+    warnings: &id001
+    - edition_2002
+    results:
+      flat_roof_load:
+        value: 1.00548544
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      exposure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5002-V2
+  title: 'Commentary example 3: low roof, unheated storage'
+  kind: published
+  source: >-
+    ASCE 7-02 commentary C7, example 3: p_f = 0.7 x 1.0 x 1.2 x 0.8 x 40 = 26.9, printed 27 lb/ft²; minimum 20 x
+    0.8 = 16 lb/ft²
+  inputs:
+    ground_snow_load:
+      value: 40.0
+      unit: lbf/ft^2
+    terrain: C
+    roof_exposure: partially_exposed
+    thermal: unheated_or_below_freezing
+    occupancy_category: I
+  expect:
+    warnings: *id001
+    results:
+      flat_roof_load:
+        value: 1.28702136
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      minimum_load:
+        value: 0.766084144
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5002-V3
+  title: Rain on snow where the minimum governs
+  kind: hand_calculation
+  source: >-
+    As in commentary C7.10 the surcharge of 5 lb/ft² adds to the load of Eq. 7-1: 0.7 x 1.1 x 1.2 x 20 = 18.48,
+    minimum 20, total 23.48 lb/ft²
+  inputs:
+    ground_snow_load:
+      value: 20.0
+      unit: lbf/ft^2
+    terrain: C
+    roof_exposure: sheltered
+    thermal: unheated_or_below_freezing
+    occupancy_category: II
+    slope:
+      value: 1.19
+      unit: deg
+  expect:
+    warnings:
+    - minimum_governs
+    - rain_on_snow
+    results:
+      equation_load:
+        value: 0.884827186
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      flat_roof_load:
+        value: 0.95760518
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      load_with_rain:
+        value: 1.12422848
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      rain_on_snow:
+        value: 0.166623301
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5002-V4
+  title: 'Ordinary flat roof, 20 lb/ft²: the surcharge is reduced'
+  kind: hand_calculation
+  source: 0.7 x 1.0 x 1.0 x 1.0 x 20 = 14; minimum 20; surcharge max(0, 5 - 6) = 0
+  inputs:
+    ground_snow_load:
+      value: 20.0
+      unit: lbf/ft^2
+    terrain: B
+    roof_exposure: partially_exposed
+    thermal: heated
+    occupancy_category: II
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      flat_roof_load:
+        value: 0.95760518
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      rain_on_snow:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+      minimum_load:
+        value: 0.95760518
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5002-V5
+  title: Rain on snow on a sheltered unheated roof
+  kind: hand_calculation
+  source: 0.7 x 1.2 x 1.2 x 15 = 15.12 > 15; surcharge 5
+  inputs:
+    ground_snow_load:
+      value: 15.0
+      unit: lbf/ft^2
+    terrain: B
+    roof_exposure: sheltered
+    thermal: unheated_or_below_freezing
+    occupancy_category: II
+  expect:
+    warnings:
+    - rain_on_snow
+    results:
+      flat_roof_load:
+        value: 0.723949516
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      rain_on_snow:
+        value: 0.239401295
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      load_with_rain:
+        value: 0.963350811
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5002-V6
+  title: 'Monoslope of exactly 15°: no minimum load'
+  kind: boundary
+  source: The minimum applies to slopes below 15°; 0.7 x 40 = 28 lb/ft²
+  inputs:
+    ground_snow_load:
+      value: 40.0
+      unit: lbf/ft^2
+    terrain: B
+    roof_exposure: partially_exposed
+    thermal: heated
+    occupancy_category: II
+    slope:
+      value: 15.0
+      unit: deg
+  expect:
+    warnings: *id001
+    results:
+      flat_roof_load:
+        value: 1.34064725
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5002-V7
+  title: Fully exposed roof in a city centre
+  kind: reject
+  source: Table 7-2 gives no value for terrain A, fully exposed
+  inputs:
+    ground_snow_load:
+      value: 40.0
+      unit: lbf/ft^2
+    terrain: A
+    roof_exposure: fully_exposed
+    thermal: heated
+    occupancy_category: II
+  expect_error: invalid_value

@@ -1,0 +1,304 @@
+calculation: mechanical/T-4003
+cases:
+- id: T-4003-V1
+  title: 20 m tank, slope 1:16, angle 75 × 75 × 10
+  kind: hand_calculation
+  source: w_c = 0.6·√(10000·8) = 169.7 mm; w_h = 0.3·√(160312·5) = 268.6 mm; A_a = 75² − 65².
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    internal_pressure:
+      value: 1.0
+      unit: kPa
+    roof_weight:
+      value: 125.0
+      unit: kN
+    ring_width:
+      value: 75.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shell_width:
+        value: 169.705627
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_width:
+        value: 268.589814
+        unit: mm
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 1400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area:
+        value: 4100.59409
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressure_area:
+        value: 3088.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      required_area:
+        value: 3088.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.3061614
+        unit: percent
+        rel_tol: 1.0e-06
+      width_limit:
+        value: 158.113883
+        unit: mm
+        rel_tol: 1.0e-06
+      least_leg:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_radius:
+        value: 160.312195
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-4003-V2
+  title: Angle on top of a corroded shell
+  kind: hand_calculation
+  source: 1 mm corrosion; the 50 mm leg takes the place of shell plate; roof load area decides.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    roof_slope:
+      value: 15.0
+      unit: deg
+    shell_thickness:
+      value: 6.0
+      unit: mm
+    roof_thickness:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+    ring_position: on_top
+    roof_load_area:
+      value: 2000.0
+      unit: mm**2
+    ring_width:
+      value: 50.0
+      unit: mm
+    ring_depth:
+      value: 50.0
+      unit: mm
+    ring_thickness:
+      value: 5.0
+      unit: mm
+  expect:
+    warnings:
+    - area_too_small
+    results:
+      shell_area:
+        value: 224.341649
+        unit: mm**2
+        rel_tol: 1.0e-06
+      roof_area:
+        value: 466.190209
+        unit: mm**2
+        rel_tol: 1.0e-06
+      required_area:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-4003-X1
+  title: Force balance at the joint
+  kind: cross_check
+  source: The roof pulls inward with p·R²/(2·tan θ) per radian, p without the roof weight; at yield over 1.6 this
+    needs A = 1.6·p·R²/(2·tan θ·F_y).
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    internal_pressure:
+      value: 2.0
+      unit: kPa
+    ring_width:
+      value: 75.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    results:
+      pressure_area:
+        value: 10240.0
+        unit: mm**2
+        rel_tol: 0.001
+- id: T-4003-B1
+  title: Flat bar with a wide edge
+  kind: boundary
+  source: 250·6/√250 = 94.9 mm is less than 120 mm; w_h is limited to 300 mm.
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    roof_thickness:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    ring_width:
+      value: 120.0
+      unit: mm
+    ring_depth:
+      value: 0.0
+      unit: mm
+    ring_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    warnings:
+    - leg_too_wide
+    - small_top_angle
+    results:
+      ring_area:
+        value: 720.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      roof_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_limit:
+        value: 94.8683298
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4003-B2
+  title: The roof weight holds the pressure
+  kind: boundary
+  source: 'P_i is less than 1.27·D_LR/D²: no area for pressure.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    internal_pressure:
+      value: 0.2
+      unit: kPa
+    roof_weight:
+      value: 125.0
+      unit: kN
+    ring_width:
+      value: 75.0
+      unit: mm
+    ring_depth:
+      value: 75.0
+      unit: mm
+    ring_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: T-4003-R1
+  title: Ring without a thickness
+  kind: reject
+  source: Width alone is not a ring.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_slope:
+      value: 3.576334375
+      unit: deg
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    ring_width:
+      value: 75.0
+      unit: mm
+  expect_error: missing_input
+- id: T-4003-R2
+  title: Flat roof
+  kind: reject
+  source: A slope of 0° has no ring.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    roof_slope:
+      value: 0.0
+      unit: deg
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope
