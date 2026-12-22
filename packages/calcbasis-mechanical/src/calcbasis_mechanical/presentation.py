@@ -2546,6 +2546,13 @@ PIPING = {
             "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service."
         ),
     },
+    "mechanical/G-5406": {
+        "group": "steel-plates",
+        "slug": "g-5406-web-opening-vierendeel",
+        "guidance": (
+            "Use this when a duct or pipe needs a rectangular hole through the web of a steel beam: give the moment and shear at the hole, and it splits them between the tees above and below, adds the Vierendeel bending over the hole length and checks the worst corner stress with the EN 1993-1-1 elastic yield criterion, with or without edge bars. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

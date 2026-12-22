@@ -1335,6 +1335,18 @@ _PLANNED = (
         keywords=('finite strip method', 'signature curve buckling', 'distortional buckling stress', 'cold formed local buckling stress', '有限条法 屈曲', '畸变屈曲 临界应力'),
         related=('mechanical/G-7004', 'mechanical/G-1216'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-5406',
+        name='Single rectangular web opening: Vierendeel stresses in the tees',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic stresses around one rectangular opening in the web of a doubly symmetric I-beam, unreinforced or with horizontal bars at the opening edges, centred or off mid-depth: axial couple from the global moment, shear shared by tee stiffness, Vierendeel bending of each tee, normal and shear stresses at the flange face, opening edge and tee neutral axis at both opening ends, checked with the EN 1993-1-1 6.2.1(5) yield criterion.'
+        ),
+        methods=('Vierendeel analysis of the tees, checked with the EN 1993-1-1 (6.1) yield criterion',),
+        keywords=('web opening beam Vierendeel', 'rectangular web penetration stresses', '腹板开孔 空腹弯矩', '梁腹板开洞 应力'),
+        related=('mechanical/G-3508',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

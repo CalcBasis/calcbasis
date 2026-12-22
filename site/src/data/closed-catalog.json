@@ -312,7 +312,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{t}"
+          "symbol_latex": "A_t"
         },
         {
           "name": "pitch",
@@ -448,7 +448,7 @@
           "description": "Tensile stress area used for the threaded length.",
           "unit": "mm**2",
           "symbol": "A_t",
-          "symbol_latex": "A_{t}"
+          "symbol_latex": "A_t"
         },
         {
           "name": "bolt_compliance",
@@ -1210,7 +1210,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{t}"
+          "symbol_latex": "A_t"
         },
         {
           "name": "permissible_amplitude",
@@ -6141,7 +6141,7 @@
           "description": "Total area of the bolts provided.",
           "unit": "mm**2",
           "symbol": "A_b",
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "bolt_area_utilization",
@@ -8630,7 +8630,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{r}"
+          "symbol_latex": "A_r"
         },
         {
           "name": "gasket_outer_diameter",
@@ -8918,7 +8918,7 @@
           "description": "A_b = n·A_r.",
           "unit": "mm**2",
           "symbol": "A_b",
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "area_ratio",
@@ -16339,6 +16339,476 @@
       ]
     },
     {
+      "id": "mechanical/G-5406",
+      "name": "Single rectangular web opening: Vierendeel stresses in the tees",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic stresses around one rectangular opening in the web of a doubly symmetric I-beam, unreinforced or with horizontal bars at the opening edges, centred or off mid-depth: axial couple from the global moment, shear shared by tee stiffness, Vierendeel bending of each tee, normal and shear stresses at the flange face, opening edge and tee neutral axis at both opening ends, checked with the EN 1993-1-1 6.2.1(5) yield criterion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall beam depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "opening_length",
+          "description": "Opening length along the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_0"
+        },
+        {
+          "name": "opening_depth",
+          "description": "Opening depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "opening_eccentricity",
+          "description": "Opening centre above beam mid-depth (negative below).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_0",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "opening centred on the web",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_0"
+        },
+        {
+          "name": "reinforcement_area",
+          "description": "Area of horizontal reinforcement at each opening edge (both sides of the web together, per edge).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "unreinforced opening",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment at the opening centre, sagging positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear at the opening (M increases in +x when V > 0).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1 6.1(1) NOTE 2B recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_criterion",
+          "description": "Left side of EN 1993-1-1 (6.1) at the governing point (≤ 1).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "normal_stress",
+          "description": "σ at the governing point (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_x,Ed",
+          "symbol_latex": "\\sigma_{x,Ed}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "τ at the governing point.",
+          "unit": "MPa",
+          "symbol": "τ_Ed",
+          "symbol_latex": "\\tau_{Ed}"
+        },
+        {
+          "name": "axial_force_tee",
+          "description": "Axial force in each tee, M/d.",
+          "unit": "kN",
+          "symbol": "N_T",
+          "symbol_latex": "N_T"
+        },
+        {
+          "name": "vierendeel_moment_top",
+          "description": "Vierendeel moment of the top tee at an opening end.",
+          "unit": "kN*m",
+          "symbol": "M_v,t",
+          "symbol_latex": "M_{v,t}"
+        },
+        {
+          "name": "vierendeel_moment_bottom",
+          "description": "Vierendeel moment of the bottom tee.",
+          "unit": "kN*m",
+          "symbol": "M_v,b",
+          "symbol_latex": "M_{v,b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_end",
+          "description": "Governing opening end: −1 left (−a_0/2), +1 right (+a_0/2).",
+          "unit": "1",
+          "symbol": "x_crit",
+          "symbol_latex": "x_{crit}"
+        },
+        {
+          "name": "critical_tee",
+          "description": "Governing tee: 1 top, 2 bottom.",
+          "unit": "1",
+          "symbol": "i_tee",
+          "symbol_latex": "i_{tee}"
+        },
+        {
+          "name": "critical_point",
+          "description": "Governing point: 1 flange face, 2 opening edge, 3 tee neutral axis.",
+          "unit": "1",
+          "symbol": "i_pt",
+          "symbol_latex": "i_{pt}"
+        },
+        {
+          "name": "shear_top",
+          "description": "Shear in the top tee.",
+          "unit": "kN",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "shear_bottom",
+          "description": "Shear in the bottom tee.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Distance between the tee centroids.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "area_top",
+          "description": "Top tee area.",
+          "unit": "mm**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "area_bottom",
+          "description": "Bottom tee area.",
+          "unit": "mm**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "inertia_top",
+          "description": "Top tee second moment of area.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "inertia_bottom",
+          "description": "Bottom tee second moment of area.",
+          "unit": "mm**4",
+          "symbol": "I_b",
+          "symbol_latex": "I_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N = M/d;   V_i = V·I_i/(I_t + I_b);   M_v,i = V_i·a_0/2",
+          "latex": "N = \\frac{M}{d}, \\quad V_i = V \\frac{I_i}{I_t + I_b}, \\quad M_{v,i} = V_i \\frac{a_0}{2}"
+        },
+        {
+          "text": "σ = N_i/A_i − m_i(y − y_i)/I_i;   τ = V_i·S/(I_i·t)",
+          "latex": "\\sigma = \\frac{N_i}{A_i} - \\frac{m_i (y - y_i)}{I_i}, \\quad \\tau = \\frac{V_i S}{I_i t}"
+        },
+        {
+          "text": "(σ/(f_y/γ_M0))² + 3(τ/(f_y/γ_M0))² ≤ 1",
+          "latex": "\\left(\\frac{\\sigma}{f_y/\\gamma_{M0}}\\right)^2 + 3\\left(\\frac{\\tau}{f_y/\\gamma_{M0}}\\right)^2 \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric plate I-section, root radii ignored; tees fixed at both opening ends; reinforcing bars act at the opening edge and are fully anchored beyond it.",
+        "Linear elastic small-displacement analysis with σ_z = 0; stress components combined at the same point."
+      ],
+      "limitations": [
+        "One rectangular opening; no circular or cellular openings, web-post buckling, local buckling of the tees, plastic Vierendeel mechanism or composite action."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vierendeel analysis of the tees above and below a rectangular web opening (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "Across the opening the beam becomes two tees joined at the opening ends. The global moment at the opening centre M is carried as an axial couple N = M/d between the tee centroids (d apart). The global shear is shared in proportion to the tee bending stiffnesses, V_i = V·I_i/(I_t + I_b), because both tees are fixed-ended over the opening length and sway by the same amount; each tee then bends with m_i(x) = V_i·x about its own centroid, zero at mid-length and V_i·a_0/2 at the opening ends (the Vierendeel moment), so that N·d + m_t + m_b equals the global moment M + V·x. Normal stress σ = N_i/A_i − m_i(y − y_i)/I_i at the flange face and at the opening edge, shear stress V_i·S/(I_i·t) at the tee neutral axis; horizontal reinforcing bars count as areas at the opening edge. Checked with a hand calculation of the tee properties and the two limit cases V = 0 and M = 0."
+        },
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1(1) NOTE 2B; 6.2.1(5) (6.1)",
+          "note": "Elastic yield criterion (σ_x,Ed/(f_y/γ_M0))² + 3(τ_Ed/(f_y/γ_M0))² ≤ 1 (σ_z,Ed = 0); recommended γ_M0 = 1.00. Read from the BS EN copy, PDF page 47."
+        }
+      ],
+      "related": [
+        "mechanical/G-3508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "web opening beam Vierendeel",
+        "rectangular web penetration stresses",
+        "腹板开孔 空腹弯矩",
+        "梁腹板开洞 应力"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5406-web-opening-vierendeel",
+      "guidance": "Use this when a duct or pipe needs a rectangular hole through the web of a steel beam: give the moment and shear at the hole, and it splits them between the tees above and below, adds the Vierendeel bending over the hole length and checks the worst corner stress with the EN 1993-1-1 elastic yield criterion, with or without edge bars. It is part of the hosted service.",
+      "updated": "2026-12-22T12:53:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "acfcf12321a755ed",
+      "featured_case": "G-5406-V1",
+      "featured_cases": [
+        {
+          "id": "G-5406-V1",
+          "title": "Centred 300×200 opening, moment only",
+          "kind": "hand_calculation",
+          "source": "Tee: flange 180×13.5 plus web stub 86.5×8.6, A_T = 3173.9 mm², centroid 181.5310 mm above mid-depth, I_T = 1924603.8 mm⁴, d = 363.0620 mm. N = M/d = 275.4351 kN, σ = N/A_T = 86.7813 MPa, (6.1): (σ/f_y)² = 0.059758.",
+          "inputs": {
+            "design_moment": "100 kN*m",
+            "design_shear": "0 kN",
+            "depth": "400 mm",
+            "flange_width": "180 mm",
+            "flange_thickness": "13.5 mm",
+            "web_thickness": "8.6 mm",
+            "opening_length": "300 mm",
+            "opening_depth": "200 mm",
+            "yield_strength": "355 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_criterion": {
+                "value": 0.0597579,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "normal_stress": {
+                "value": -86.7813,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "shear_stress": {
+                "value": 0.0,
+                "unit": "MPa",
+                "abs_tol": 1e-09
+              },
+              "axial_force_tee": {
+                "value": 275.435,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "vierendeel_moment_top": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "vierendeel_moment_bottom": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "critical_end": {
+                "value": -1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_tee": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_point": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_top": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "shear_bottom": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "centroid_distance": {
+                "value": 363.062,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "area_top": {
+                "value": 3173.9,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "area_bottom": {
+                "value": 3173.9,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "inertia_top": {
+                "value": 1924600.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "inertia_bottom": {
+                "value": 1924600.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-6503",
       "name": "Initial rotational stiffness of a beam-to-column joint by the component method (EN 1993-1-8 6.3)",
       "version": "1.0.0",
@@ -18949,7 +19419,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7108-finite-strip-buckling",
       "guidance": "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service.",
-      "updated": "2026-12-22T12:18:11+00:00",
+      "updated": "2026-12-22T12:38:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26970,7 +27440,7 @@
             "hard_min_exclusive": true,
             "unit": "m**3"
           },
-          "symbol_latex": "V_{t}"
+          "symbol_latex": "V_t"
         },
         {
           "name": "polytropic_exponent",
@@ -38535,7 +39005,7 @@
             "hard_max": 100000000.0,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "shell",
@@ -39761,7 +40231,7 @@
             "hard_max": 100000000.0,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "bolt_allowable_ambient",
@@ -40715,7 +41185,7 @@
             "hard_max": 100000000.0,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "bolt_allowable_ambient",
@@ -41731,7 +42201,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         },
         {
           "name": "bearing_width",
@@ -48442,7 +48912,7 @@
             "hard_min_exclusive": true,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{b}"
+          "symbol_latex": "A_b"
         }
       ],
       "outputs": [

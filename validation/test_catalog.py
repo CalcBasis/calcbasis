@@ -697,6 +697,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3308": "g-3308-tapered-beam-mcr",
         "mechanical/G-3508": "g-3508-eccentric-load-stresses",
         "mechanical/G-7108": "g-7108-finite-strip-buckling",
+        "mechanical/G-5406": "g-5406-web-opening-vierendeel",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
