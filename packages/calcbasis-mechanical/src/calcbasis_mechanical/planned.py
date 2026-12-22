@@ -1491,6 +1491,30 @@ _PLANNED = (
         keywords=('lattice column design', 'laced column check', 'battened column check', 'built-up column GB 50017', 'double channel column', 'lacing bar force', '格构柱 成套设计', '缀条柱 缀板柱', '换算长细比 分肢'),
         related=('mechanical/G-2404', 'mechanical/G-2405', 'mechanical/G-2406', 'mechanical/G-2305'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7607',
+        name='Steel-reinforced concrete beam or column with encased steel (JGJ 138)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Resistance of a rectangular concrete beam or column with an encased steel I-section, or a cross-shaped section in a column, by the Chinese code JGJ 138-2016: bending of beams, axial and eccentric compression of columns, and shear with its section limits, for persistent and seismic design situations.'
+        ),
+        methods=('JGJ 138-2016 clauses 5.2.1 to 5.2.5 and 6.2.1 to 6.2.18',),
+        keywords=('steel reinforced concrete column', 'SRC column', 'SRC beam', 'encased steel section JGJ 138', 'concrete encased steel China', '型钢混凝土柱', '型钢混凝土梁', '劲性混凝土', '十字形型钢', '组合结构设计规范 JGJ 138'),
+        related=('mechanical/G-7602', 'mechanical/G-7604'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6106',
+        name='Rigid beam-to-column connection (JGJ 99)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a rigid connection between an H-shaped beam and an H, box or circular column by the Chinese specification JGJ 99-2015, with welded flanges and a welded or bolted web: design moment, ultimate moment against the beam plastic moment, required ultimate shear and the web bolts.'
+        ),
+        methods=('JGJ 99-2015 clauses 8.1.3 to 8.2.5 and F.1',),
+        keywords=('rigid beam to column connection', 'welded flange bolted web', 'ultimate moment of connection', 'connection factor JGJ 99', 'strong connection weak member', '梁柱刚性连接', '栓焊混合连接', '极限受弯承载力', '连接系数', '高层民用建筑钢结构技术规程 JGJ 99'),
+        related=('mechanical/G-6004', 'mechanical/G-6008'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

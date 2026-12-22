@@ -1356,7 +1356,7 @@
           "description": "Fatigue safety factor on the Goodman line for a constant preload (criterion 2).",
           "unit": "1",
           "symbol": "n_f",
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         }
       ],
       "intermediates": [
@@ -7420,7 +7420,7 @@
             "soft_max": 1300.0,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{\\mathrm{ub}}"
+          "symbol_latex": "f_{ub}"
         },
         {
           "name": "countersunk",
@@ -9585,7 +9585,7 @@
           "description": "Nominal ultimate tensile strength.",
           "unit": "MPa",
           "symbol": "f_u",
-          "symbol_latex": "f_{u}"
+          "symbol_latex": "f_u"
         },
         {
           "name": "strength_ratio",
@@ -9825,7 +9825,7 @@
           "description": "Nominal ultimate tensile strength.",
           "unit": "MPa",
           "symbol": "f_u",
-          "symbol_latex": "f_{u}"
+          "symbol_latex": "f_u"
         },
         {
           "name": "strength_ratio",
@@ -11185,7 +11185,7 @@
       "group": "steel-columns",
       "slug": "g-2407-gb-lattice-column-check",
       "guidance": "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service.",
-      "updated": "2026-12-22T16:42:56+00:00",
+      "updated": "2026-12-22T16:51:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21072,6 +21072,822 @@
       ]
     },
     {
+      "id": "mechanical/G-6106",
+      "name": "Rigid beam-to-column connection (JGJ 99)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Check of a rigid connection between an H-shaped beam and an H, box or circular column by the Chinese specification JGJ 99-2015, with welded flanges and a welded or bolted web: design moment, ultimate moment against the beam plastic moment, required ultimate shear and the web bolts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_type",
+          "description": "Column: H section bent about its strong axis, box, or circular tube.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_strong_axis",
+            "box",
+            "circular"
+          ]
+        },
+        {
+          "name": "web_connection",
+          "description": "Beam web welded to the column, or bolted to a connection plate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded",
+            "bolted"
+          ]
+        },
+        {
+          "name": "steel_grade",
+          "description": "Beam steel for the connection factor; use q345 or q345gj for higher grades of the same kind.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "q235",
+            "q345",
+            "q345gj"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Overall depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fb}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{wb}"
+        },
+        {
+          "name": "access_hole",
+          "description": "Height of the weld access hole; for a bolted web the gap between the plate and the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_r"
+        },
+        {
+          "name": "flange_yield",
+          "description": "Yield strength of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yf}"
+        },
+        {
+          "name": "web_yield",
+          "description": "Yield strength of the beam web and of the connection plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yw}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Minimum tensile strength of the beam and plate steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design bending strength of the beam steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "column_width",
+          "description": "Tubes: width or outside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_c"
+        },
+        {
+          "name": "column_wall",
+          "description": "Tubes: wall thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fc}"
+        },
+        {
+          "name": "column_yield",
+          "description": "Tubes: yield strength of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yc}"
+        },
+        {
+          "name": "diaphragm_distance",
+          "description": "Tubes: clear distance between the diaphragms; the clear web depth of the beam if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_j"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the beam end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only the ultimate checks.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force in the beam, as a positive value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "End shear of the simply supported beam under the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Gb",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Gb}"
+        },
+        {
+          "name": "other_end_moment",
+          "description": "Plastic moment at the other beam end; the same as at this end if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_p2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{p2}"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Bolted web: bolt diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Bolted web: hole diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_0"
+        },
+        {
+          "name": "bolt_stress_area",
+          "description": "Bolted web: effective area at the thread.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "bolt_tensile_strength",
+          "description": "Bolted web: bolt tensile strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ub}"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Bolted web: shear planes per bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 2,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "One connection plate.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "bolt_rows",
+          "description": "Bolted web: bolts above each other, centred in the beam depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 40,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "bolt_columns",
+          "description": "Bolted web: bolt columns side by side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 6,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "One column of bolts.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "row_pitch",
+          "description": "Bolted web: vertical pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "column_pitch",
+          "description": "Bolted web: horizontal pitch, for two or more columns.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "end_distance",
+          "description": "Bolted web at tubes: horizontal distance from the last bolt to the end of the plate or web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Bolted web at tubes: vertical distance from the outer bolt to the plate edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_2"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Bolted web: thickness of the connection plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of the checks made.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "design_utilization",
+          "description": "Design moment over design resistance.",
+          "unit": "1",
+          "symbol": "U_e",
+          "symbol_latex": "U_e"
+        },
+        {
+          "name": "ultimate_moment_utilization",
+          "description": "α·M_p over the ultimate moment.",
+          "unit": "1",
+          "symbol": "U_u",
+          "symbol_latex": "U_u"
+        },
+        {
+          "name": "bolt_utilization",
+          "description": "Web bolts under α·M_uw and the ultimate shear.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "design_resistance",
+          "description": "Design moment resistance of the connection.",
+          "unit": "kN*m",
+          "symbol": "M_j",
+          "symbol_latex": "M_j"
+        },
+        {
+          "name": "ultimate_moment",
+          "description": "Ultimate moment of the connection.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment of the beam with axial force.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "required_shear",
+          "description": "Ultimate shear the connection has to carry.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "web_ultimate_moment",
+          "description": "Ultimate moment carried by the web.",
+          "unit": "kN*m",
+          "symbol": "M_uw",
+          "symbol_latex": "M_{uw}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flange_ultimate_moment",
+          "description": "Moment of the flanges.",
+          "unit": "kN*m",
+          "symbol": "M_uf",
+          "symbol_latex": "M_{uf}"
+        },
+        {
+          "name": "effective_web_depth",
+          "description": "Effective web depth, one side.",
+          "unit": "mm",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "web_moment_factor",
+          "description": "Moment factor of the web.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Effective section modulus.",
+          "unit": "mm**3",
+          "symbol": "W_e",
+          "symbol_latex": "W_e"
+        },
+        {
+          "name": "bolt_resistance",
+          "description": "Ultimate resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "N_u1",
+          "symbol_latex": "N_{u1}"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Force on the corner bolt, H column.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "moment_rows",
+          "description": "Bolt rows in one moment zone.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "zone_force",
+          "description": "Horizontal force on one moment zone.",
+          "unit": "kN",
+          "symbol": "V_um",
+          "symbol_latex": "V_{um}"
+        },
+        {
+          "name": "zone_resistance",
+          "description": "Resistance of one moment zone.",
+          "unit": "kN",
+          "symbol": "N_uz",
+          "symbol_latex": "N_{uz}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_j = W_e·f,  W_e = 2/h_b·[I_e − t_wb·(h_0b − 2h_m)³/12]",
+          "latex": "M_j = W_e f, \\quad W_e = \\frac{2}{h_b} \\left[ I_e - \\frac{t_{wb} (h_{0b} - 2 h_m)^3}{12} \\right]"
+        },
+        {
+          "text": "Box: h_m = b_j/√(b_j·t_wb·f_yw/(t_fc²·f_yc) − 4)",
+          "latex": "h_m = \\frac{b_j}{\\sqrt{\\dfrac{b_j t_{wb} f_{yw}}{t_{fc}^2 f_{yc}} - 4}} \\quad \\text{(box)}"
+        },
+        {
+          "text": "M_u = b_f·t_fb·(h_b − t_fb)·f_u + m·W_wpe·f_yw ≥ α·M_p",
+          "latex": "M_u = b_f t_{fb} (h_b - t_{fb}) f_u + m W_{wpe} f_{yw} \\ge \\alpha M_p"
+        },
+        {
+          "text": "W_wpe = (h_b − 2t_fb − 2S_r)²·t_wb/4",
+          "latex": "W_{wpe} = \\frac{(h_b - 2 t_{fb} - 2 S_r)^2 t_{wb}}{4}"
+        },
+        {
+          "text": "Box: m = min(1, 4·t_fc/d_j·√(b_j·f_yc/(t_wb·f_yw)))",
+          "latex": "m = \\min \\left( 1, \\frac{4 t_{fc}}{d_j} \\sqrt{\\frac{b_j f_{yc}}{t_{wb} f_{yw}}} \\right) \\quad \\text{(box)}"
+        },
+        {
+          "text": "V_u = α·ΣM_p/l_n + V_Gb",
+          "latex": "V_u = \\alpha \\frac{\\Sigma M_p}{l_n} + V_{Gb}"
+        },
+        {
+          "text": "N_u1 = min(0.58·n_f·A_e·f_ub, 1.5·d·t·f_u)",
+          "latex": "N_{u1} = \\min (0.58 n_f A_e f_{ub}, 1.5 d t f_u)"
+        }
+      ],
+      "assumptions": [
+        "The beam flanges have full penetration welds to the column, with stiffeners or diaphragms level with them.",
+        "The connection plate has the strength of the beam web, as 8.2.5 asks.",
+        "Tubes: bolt rows within h_m of the beam flange carry the web moment, the other rows carry the shear.",
+        "The bolts have slipped into bearing in the ultimate state, with threads in the shear plane."
+      ],
+      "limitations": [
+        "Web welds, the plate weld, slip in the elastic state and the panel zone are not checked here.",
+        "Beams framing into the weak axis of an H column, widened flanges and reduced sections are not covered.",
+        "Refused for tubes when the bolt rows cannot be split between moment and shear."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 99-2015, Technical specification for steel structure of tall building (高层民用建筑钢结构技术规程)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.1.3, 8.1.5, 8.2.1 to 8.2.5; F.1.1, F.1.4, F.1.5",
+          "note": "Elastic and ultimate moment of the connection with the effective web depth at tube walls, connection factors, and ultimate strength of the web bolts. Read from a public online copy with the formula images on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "Bolt forces from the web moment and block shear of the bolt rows",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The standard gives the zones and the resistances but no lever arm: the couple acts between the centroids of the two moment zones. The tear-out areas of figure F.1.4 are applied to the rows of one zone, with a free edge on one side only. At H columns the bolt forces are proportional to the distance from the group centre."
+        }
+      ],
+      "related": [
+        "mechanical/G-6004",
+        "mechanical/G-6008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 9,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "rigid beam to column connection",
+        "welded flange bolted web",
+        "ultimate moment of connection",
+        "connection factor JGJ 99",
+        "strong connection weak member",
+        "梁柱刚性连接",
+        "栓焊混合连接",
+        "极限受弯承载力",
+        "连接系数",
+        "高层民用建筑钢结构技术规程 JGJ 99"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6106-gb-rigid-beam-column",
+      "guidance": "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service.",
+      "updated": "2026-12-22T17:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ebd0ebc1a5c294b6",
+      "featured_case": "G-6106-V1",
+      "featured_cases": [
+        {
+          "id": "G-6106-V1",
+          "title": "H column, all welded",
+          "kind": "hand_calculation",
+          "source": "M_p = (3200·584 + 10·568²/4)·345 = 922.9992 kN·m; M_uf = 3200·584·470 = 878.3360; M_uw = 498²/4·10·345 = 213.9034; V_u = 1.35·2·M_p/7.2 + 120 = 466.125 kN.",
+          "inputs": {
+            "steel_grade": "q345",
+            "beam_depth": "600 mm",
+            "flange_width": "200 mm",
+            "flange_thickness": "16 mm",
+            "web_thickness": "10 mm",
+            "access_hole": "35 mm",
+            "flange_yield": "345 MPa",
+            "web_yield": "345 MPa",
+            "tensile_strength": "470 MPa",
+            "design_strength": "305 MPa",
+            "clear_span": "7200 mm",
+            "gravity_shear": "120 kN",
+            "moment": "600 kN*m",
+            "column_type": "h_strong_axis",
+            "web_connection": "welded"
+          },
+          "expect": {
+            "warnings": [
+              "resistance_exceeded",
+              "web_weld_not_checked"
+            ],
+            "results": {
+              "utilization": {
+                "value": 1.14082,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_utilization": {
+                "value": 0.909697,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "ultimate_moment_utilization": {
+                "value": 1.14082,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_resistance": {
+                "value": 659.56,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "ultimate_moment": {
+                "value": 1092.24,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "plastic_moment": {
+                "value": 922.999,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "required_shear": {
+                "value": 466.125,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_ultimate_moment": {
+                "value": 213.903,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "flange_ultimate_moment": {
+                "value": 878.336,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "effective_web_depth": {
+                "value": 284.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_moment_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "elastic_modulus": {
+                "value": 2162490.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-6402",
       "name": "Welded HSS truss connections: T, Y, cross and K, gapped or overlapped (AISC 360 K3)",
       "version": "1.0.0",
@@ -27562,7 +28378,7 @@
           "description": "Nominal ultimate tensile strength.",
           "unit": "MPa",
           "symbol": "f_u",
-          "symbol_latex": "f_{u}"
+          "symbol_latex": "f_u"
         },
         {
           "name": "elastic_modulus",
@@ -28618,7 +29434,7 @@
       "group": "steel-composite",
       "slug": "g-7517-aisc-composite-beam-check",
       "guidance": "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service.",
-      "updated": "2026-12-22T16:42:20+00:00",
+      "updated": "2026-12-22T16:44:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30036,6 +30852,709 @@
               "imperfection": {
                 "value": 13.3333,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7607",
+      "name": "Steel-reinforced concrete beam or column with encased steel (JGJ 138)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Resistance of a rectangular concrete beam or column with an encased steel I-section, or a cross-shaped section in a column, by the Chinese code JGJ 138-2016: bending of beams, axial and eccentric compression of columns, and shear with its section limits, for persistent and seismic design situations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Beam (bending) or column (compression).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "beam",
+            "column"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width b of the concrete section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height h of the concrete section, in the plane of bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "steel_depth",
+          "description": "Overall depth of the steel I-section, centred in the height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "side_web_area",
+          "description": "Cross-shaped sections: total area of the two side webs parallel to the main web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣA_aw",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Single I-section.",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "\\Sigma A_{aw}"
+        },
+        {
+          "name": "side_steel_area",
+          "description": "Cross-shaped sections: total steel area besides the main I-section, side webs included.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_a2",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Single I-section.",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{a2}"
+        },
+        {
+          "name": "tension_bars",
+          "description": "Area of the bars on the tension side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "compression_bars",
+          "description": "Area of the bars on the compression side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s′",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s'"
+        },
+        {
+          "name": "bar_distance",
+          "description": "Distance from the bar centres to the nearer edge, on both sides.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "steel_strength",
+          "description": "Design strength of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "bar_strength",
+          "description": "Design strength of the longitudinal bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_c"
+        },
+        {
+          "name": "grade",
+          "description": "Concrete grade as a number: 40 for C40.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "bar_modulus",
+          "description": "Elastic modulus of the longitudinal bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Ribbed bars HRB400 and HRB500, table 3.2.2 of the code.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "axial_force",
+          "description": "Columns: design compression that goes with the moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Beam without axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment; for columns the larger end moment with second-order effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Axial load only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Columns: stability factor φ from table 6.2.1 of the code, for the more slender axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "situation",
+          "description": "Design situation: persistent or transient, or seismic.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "persistent",
+            "seismic"
+          ],
+          "default": {
+            "value": "persistent",
+            "reason": "No earthquake combination."
+          }
+        },
+        {
+          "name": "role",
+          "description": "Frame member, or transfer member that carries walls or columns that stop above it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "frame",
+            "transfer"
+          ],
+          "default": {
+            "value": "frame",
+            "reason": "Ordinary frame member."
+          }
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force, for a shear check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "concrete_tensile_strength",
+          "description": "Design tensile strength of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "stirrup_area_per_length",
+          "description": "Area of all stirrup legs in one cross-section over the stirrup spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sv/s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "A_{sv}/s"
+        },
+        {
+          "name": "stirrup_strength",
+          "description": "Design strength of the stirrups; 360 MPa at most is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yv",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yv}"
+        },
+        {
+          "name": "shear_span_ratio",
+          "description": "Beams with mainly concentrated loads: shear span over height a/h.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of the checks made.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_resistance",
+          "description": "Bending resistance of the beam.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Moment over bending resistance.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Axial resistance of the column at the eccentricity M/N.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "axial_utilization",
+          "description": "Axial force over axial resistance.",
+          "unit": "1",
+          "symbol": "U_N",
+          "symbol_latex": "U_N"
+        },
+        {
+          "name": "axial_force_ratio",
+          "description": "Axial force ratio, to compare with table 6.2.19.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance, including the section limit.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear force over shear resistance.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "compression_depth",
+          "description": "Depth of the concrete stress block.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "limit_depth_ratio",
+          "description": "Balanced depth ratio.",
+          "unit": "1",
+          "symbol": "ξ_b",
+          "symbol_latex": "\\xi_b"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Effective depth h_0 = h − a.",
+          "unit": "mm",
+          "symbol": "h_0",
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel section.",
+          "unit": "mm**2",
+          "symbol": "A_a",
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "pure_axial_resistance",
+          "description": "Column under pure compression.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "eccentric_resistance",
+          "description": "Column under eccentric compression.",
+          "unit": "kN",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "shear_section_limit",
+          "description": "Upper limit of the shear resistance.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{\\max}"
+        },
+        {
+          "name": "shear_span_ratio",
+          "description": "Shear span ratio used.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N = α_1·f_c·b·x + f_y·A_s′ + f_a·A_af − σ_s·A_s − σ_a·A_af + N_aw",
+          "latex": "N = \\alpha_1 f_c b x + f_y A_s' + f_a A_{af} - \\sigma_s A_s - \\sigma_a A_{af} + N_{aw}"
+        },
+        {
+          "text": "N·e = α_1·f_c·b·x·(h_0 − x/2) + bars + flange + M_aw",
+          "latex": "N e = \\alpha_1 f_c b x \\left( h_0 - \\frac{x}{2} \\right) + f_y A_s' (h_0 - a_s) + f_a A_{af} (h_0 - a_a) + M_{aw}"
+        },
+        {
+          "text": "N_aw = (2x/(β_1·h_0) − δ_1 − δ_2)·t_w·h_0·f_a",
+          "latex": "N_{aw} = \\left( \\frac{2x}{\\beta_1 h_0} - \\delta_1 - \\delta_2 \\right) t_w h_0 f_a"
+        },
+        {
+          "text": "N_c = 0.9·φ·(f_c·A_c + f_y·A_s + f_a·A_a)",
+          "latex": "N_c = 0.9 \\varphi (f_c A_c + f_y A_s + f_a A_a)"
+        },
+        {
+          "text": "Beam: V = 0.8·f_t·b·h_0 + f_yv·A_sv/s·h_0 + 0.58·f_a·t_w·h_w",
+          "latex": "V = 0.8 f_t b h_0 + f_{yv} \\frac{A_{sv}}{s} h_0 + 0.58 f_a t_w h_w \\quad \\text{(beam)}"
+        },
+        {
+          "text": "Column: 1.75/(λ + 1), 0.58/λ and 0.07·N instead",
+          "latex": "V = \\frac{1.75}{\\lambda + 1} f_t b h_0 + f_{yv} \\frac{A_{sv}}{s} h_0 + \\frac{0.58}{\\lambda} f_a t_w h_w + 0.07 N"
+        }
+      ],
+      "assumptions": [
+        "The steel section is symmetric and centred in the height, with its web in the plane of bending.",
+        "The seismic situation divides the resistances by 0.75 for bending of beams, 0.80 for compression and 0.85 for shear; the lower value for columns with a small axial force ratio is not used.",
+        "The forces already include the importance factor and, in the seismic situation, the capacity design factors.",
+        "Columns get the additional eccentricity of 20 mm or h/30, whichever is larger."
+      ],
+      "limitations": [
+        "Bending about two axes, tension, crack width and deflection are not covered.",
+        "Refused when the neutral axis does not cut the web, and for beams outside the depth limits of 5.2.1.",
+        "Detailing rules, plate slenderness limits and the axial force ratio limits are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 138-2016, Code for design of composite structures (组合结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.3.3; 5.1.1; 5.2.1, 5.2.3 to 5.2.5; 6.2.1 to 6.2.4, 6.2.13 to 6.2.16, 6.2.18, 6.2.19",
+          "note": "Rectangular concrete stress block, yielded steel flange and bars, and a web with two stress blocks. Read from a public online copy with the formula images on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "Stress block depth from the force and moment equations at constant eccentricity",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Bisection on the block depth x. The distance a comes from the yield forces of the tension flange and bars, the concrete area is net of steel and bars, and x is held at h once the whole section is in compression."
+        }
+      ],
+      "related": [
+        "mechanical/G-7602",
+        "mechanical/G-7604"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "steel reinforced concrete column",
+        "SRC column",
+        "SRC beam",
+        "encased steel section JGJ 138",
+        "concrete encased steel China",
+        "型钢混凝土柱",
+        "型钢混凝土梁",
+        "劲性混凝土",
+        "十字形型钢",
+        "组合结构设计规范 JGJ 138"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7607-gb-encased-steel-member",
+      "guidance": "Use this for a concrete beam or column with a steel section inside, to the Chinese code JGJ 138-2016. Give the concrete, the steel section, the bars and the forces: it finds the bending resistance of a beam, or the axial resistance of a column at your eccentricity, and the shear resistance with its upper limit. Cross-shaped steel sections in columns are covered. It is part of the hosted service.",
+      "updated": "2026-12-22T17:11:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6c636aea9e786267",
+      "featured_case": "G-7607-V1",
+      "featured_cases": [
+        {
+          "id": "G-7607-V1",
+          "title": "SRC beam, bending and shear",
+          "kind": "hand_calculation",
+          "source": "Force balance is linear in x: x = (360·(2945 − 1964) + 295·14·1000)/(19.1·500 + 2·295·14/0.8) = 225.5678 mm; a = 113.9989 mm, h_0 = 886.0011 mm. Moments of all forces about mid-height give M_u = 2885.799 kN·m; V_u = 0.8·1.71·500·h_0 + 360·2·h_0 + 0.58·295·14·660 = 2824.910 kN.",
+          "inputs": {
+            "member": "beam",
+            "width": "500 mm",
+            "height": "1000 mm",
+            "steel_depth": "700 mm",
+            "flange_width": "250 mm",
+            "flange_thickness": "20 mm",
+            "web_thickness": "14 mm",
+            "tension_bars": "2945 mm**2",
+            "compression_bars": "1964 mm**2",
+            "bar_distance": "50 mm",
+            "steel_strength": "295 MPa",
+            "bar_strength": "360 MPa",
+            "concrete_strength": "19.1 MPa",
+            "grade": 40,
+            "shear": "1200 kN",
+            "concrete_tensile_strength": "1.71 MPa",
+            "stirrup_area_per_length": "2.0 mm",
+            "stirrup_strength": "360 MPa",
+            "moment": "2000 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.693049,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_resistance": {
+                "value": 2885.8,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bending_utilization": {
+                "value": 0.693049,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_resistance": {
+                "value": 2824.91,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "shear_utilization": {
+                "value": 0.424792,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "compression_depth": {
+                "value": 225.568,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "limit_depth_ratio": {
+                "value": 0.51752,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "effective_depth": {
+                "value": 886.001,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "steel_area": {
+                "value": 19240.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "shear_section_limit": {
+                "value": 3807.59,
+                "unit": "kN",
                 "rel_tol": 1e-05
               }
             }
@@ -36510,7 +38029,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{a}"
+          "symbol_latex": "f_a"
         }
       ],
       "outputs": [
@@ -39361,7 +40880,7 @@
             "hard_min_exclusive": true,
             "unit": "N*mm"
           },
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "moment_bolt_up",
@@ -48405,7 +49924,7 @@
           "description": "Flange moment in operation.",
           "unit": "N*mm",
           "symbol": "M_p",
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "bolt_load_seating",
@@ -49563,7 +51082,7 @@
           "description": "Flange moment in operation.",
           "unit": "N*mm",
           "symbol": "M_p",
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "bolt_load_seating",
@@ -50203,14 +51722,14 @@
           "description": "Tension in the most loaded bolt.",
           "unit": "kN",
           "symbol": "F_b",
-          "symbol_latex": "F_{b}"
+          "symbol_latex": "F_b"
         },
         {
           "name": "concrete_stress",
           "description": "Largest bearing stress on the concrete.",
           "unit": "MPa",
           "symbol": "f_c",
-          "symbol_latex": "f_{c}"
+          "symbol_latex": "f_c"
         },
         {
           "name": "neutral_axis_angle",
@@ -52818,7 +54337,7 @@
             "hard_min_exclusive": true,
             "unit": "N*mm"
           },
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "flange_allowable_stress",
@@ -54570,7 +56089,7 @@
             "hard_min_exclusive": true,
             "unit": "N*mm"
           },
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "flange_allowable_stress",
@@ -54742,7 +56261,7 @@
           "description": "Axial stress of the shell cylinder: governing load case of table 8-11 (1 to 6).",
           "unit": "1",
           "symbol": "n_c",
-          "symbol_latex": "n_{c}"
+          "symbol_latex": "n_c"
         },
         {
           "name": "tube_stress_case",
@@ -54763,7 +56282,7 @@
           "description": "Type e: stress of the tubesheet extension: governing load case of table 8-11 (1 to 6).",
           "unit": "1",
           "symbol": "n_f",
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         },
         {
           "name": "expansion_strain",
@@ -56916,7 +58435,7 @@
           "description": "Flange moment under tube-side pressure.",
           "unit": "N*mm",
           "symbol": "M_p",
-          "symbol_latex": "M_{p}"
+          "symbol_latex": "M_p"
         },
         {
           "name": "moment_shell_side",
@@ -58064,7 +59583,7 @@
           "description": "Dominant turbulent buffeting frequency (gas).",
           "unit": "Hz",
           "symbol": "f_t",
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         },
         {
           "name": "vortex_amplitude",
@@ -58085,7 +59604,7 @@
           "description": "Acoustic frequency of the first mode.",
           "unit": "Hz",
           "symbol": "f_a",
-          "symbol_latex": "f_{a}"
+          "symbol_latex": "f_a"
         },
         {
           "name": "acoustic_frequency_2",

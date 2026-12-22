@@ -2638,6 +2638,20 @@ PIPING = {
             "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7607": {
+        "group": "steel-composite",
+        "slug": "g-7607-gb-encased-steel-member",
+        "guidance": (
+            "Use this for a concrete beam or column with a steel section inside, to the Chinese code JGJ 138-2016. Give the concrete, the steel section, the bars and the forces: it finds the bending resistance of a beam, or the axial resistance of a column at your eccentricity, and the shear resistance with its upper limit. Cross-shaped steel sections in columns are covered. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6106": {
+        "group": "steel-joints",
+        "slug": "g-6106-gb-rigid-beam-column",
+        "guidance": (
+            "Use this for a rigid beam-to-column connection of a steel frame to the Chinese specification JGJ 99-2015, with welded beam flanges and a welded or bolted web. Give the beam, the column type and, for a bolted web, the bolt layout: it checks the design moment, compares the ultimate moment with the plastic moment of the beam times the connection factor, and gives the ultimate shear. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
