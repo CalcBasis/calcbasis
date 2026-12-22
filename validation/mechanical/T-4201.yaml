@@ -1,0 +1,281 @@
+calculation: mechanical/T-4201
+cases:
+- id: T-4201-V1
+  title: 40 m tank, 20 compartments
+  kind: hand_calculation
+  source: 'Force and moment balance over the wetted area, integrated numerically in 720,000 strips. Rain: 314.2
+    t.'
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 3.0
+      unit: m
+    compartments: 20
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 100.0
+      unit: mm
+    roof_mass:
+      value: 110000.0
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      normal_draft:
+        value: 199.581994
+        unit: mm
+        rel_tol: 1.0e-06
+      rain_draft:
+        value: 563.976298
+        unit: mm
+        rel_tol: 1.0e-06
+      flooded_draft:
+        value: 636.417265
+        unit: mm
+        rel_tol: 2.0e-05
+      flooded_mean_draft:
+        value: 490.58148
+        unit: mm
+        rel_tol: 2.0e-05
+      tilt:
+        value: 0.383207082
+        unit: deg
+        rel_tol: 2.0e-05
+      rain_mass:
+        value: 314159.265
+        unit: kg
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.7130294
+        unit: percent
+        rel_tol: 2.0e-05
+      freeboard:
+        value: 263.582735
+        unit: mm
+        rel_tol: 0.0001
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_density:
+        value: 700.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: T-4201-V2
+  title: Narrow ring in a light product sinks
+  kind: hand_calculation
+  source: Force and moment balance over the wetted area, integrated numerically in 720,000 strips.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 2.0
+      unit: m
+    compartments: 14
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 100.0
+      unit: mm
+    roof_mass:
+      value: 110000.0
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.6
+  expect:
+    warnings:
+    - roof_sinks
+    results:
+      flooded_draft:
+        value: 1310.28411
+        unit: mm
+        rel_tol: 2.0e-05
+      tilt:
+        value: 1.07599662
+        unit: deg
+        rel_tol: 2.0e-05
+      liquid_density:
+        value: 600.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4201-V3
+  title: 6 m tank with one flooded compartment
+  kind: hand_calculation
+  source: Force and moment balance over the wetted area, integrated numerically in 720,000 strips.
+  inputs:
+    roof_diameter:
+      value: 5.8
+      unit: m
+    tank_diameter:
+      value: 6.0
+      unit: m
+    pontoon_width:
+      value: 0.8
+      unit: m
+    compartments: 8
+    rim_height:
+      value: 700.0
+      unit: mm
+    roof_mass:
+      value: 3000.0
+      unit: kg
+    deck_mass:
+      value: 900.0
+      unit: kg
+    specific_gravity: 0.8
+    flooded_compartments: one
+  expect:
+    no_warnings: true
+    results:
+      flooded_draft:
+        value: 541.489794
+        unit: mm
+        rel_tol: 2.0e-05
+      flooded_mean_draft:
+        value: 379.340314
+        unit: mm
+        rel_tol: 2.0e-05
+- id: T-4201-B1
+  title: Deck just touches the liquid
+  kind: boundary
+  source: m = ρ·A_p·h_d gives a draft of exactly 400 mm.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 3.0
+      unit: m
+    compartments: 20
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 400.0
+      unit: mm
+    roof_mass:
+      value: 96585.124542
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect:
+    results:
+      normal_draft:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4201-R1
+  title: One compartment on a large roof
+  kind: reject
+  source: Only for 6 m or less.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 3.0
+      unit: m
+    compartments: 20
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 100.0
+      unit: mm
+    roof_mass:
+      value: 110000.0
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.85
+    flooded_compartments: one
+  expect_error: out_of_scope
+- id: T-4201-R2
+  title: Roof wider than the tank
+  kind: reject
+  source: 41 m roof in a 40 m tank.
+  inputs:
+    roof_diameter:
+      value: 41.0
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 3.0
+      unit: m
+    compartments: 20
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 100.0
+      unit: mm
+    roof_mass:
+      value: 110000.0
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect_error: invalid_value
+- id: T-4201-R3
+  title: Half a compartment
+  kind: reject
+  source: n = 20.5.
+  inputs:
+    roof_diameter:
+      value: 39.6
+      unit: m
+    tank_diameter:
+      value: 40.0
+      unit: m
+    pontoon_width:
+      value: 3.0
+      unit: m
+    compartments: 20.5
+    rim_height:
+      value: 900.0
+      unit: mm
+    deck_level:
+      value: 100.0
+      unit: mm
+    roof_mass:
+      value: 110000.0
+      unit: kg
+    deck_mass:
+      value: 38000.0
+      unit: kg
+    specific_gravity: 0.85
+  expect_error: out_of_scope

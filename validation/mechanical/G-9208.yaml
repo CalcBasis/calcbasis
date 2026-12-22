@@ -1,0 +1,390 @@
+calculation: mechanical/G-9208
+cases:
+- id: G-9208-V1
+  title: Angle lintel with a 45 degree load triangle
+  kind: hand_calculation
+  source: 'L = 2000 mm, h = 1000 mm, p = 20·0.1·1.0 = 2 kN/m: M = 2·2²/12 = 0.6667 kN·m, R = 2·2/4 = 1 kN, σ = 0.6667e6/20000
+    = 33.33 MPa, δ = 2·2000⁴/(120·2e5·1.5e6) = 0.8889 mm, f_b = 1000/(150·90) = 0.07407 MPa.'
+  inputs:
+    clear_opening: 1850 mm
+    bearing_length: 150 mm
+    bearing_width: 90 mm
+    supported_thickness: 100 mm
+    masonry_height: 2500 mm
+    masonry_unit_weight: 20 kN/m^3
+    arching: 'yes'
+    second_moment: 1500000 mm^4
+    section_modulus: 20000 mm^3
+    load_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 33.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 0.888889
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 2250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.0740741
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.666667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 2.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uniform_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      triangle_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9208-V2
+  title: Triangle, floor load and allowable stress
+  kind: cross_check
+  source: 'Sum of point loads on 20,000 strips of the span: moment P·a/2 and deflection P·a·(3L² − 4a²)/(48·E·I)
+    at midspan.'
+  inputs:
+    clear_opening: 2400 mm
+    bearing_length: 200 mm
+    bearing_width: 100 mm
+    supported_thickness: 190 mm
+    masonry_height: 3000 mm
+    masonry_unit_weight: 19 kN/m^3
+    arching: 'yes'
+    second_moment: 4200000 mm^4
+    section_modulus: 45000 mm^3
+    load_angle: 60 deg
+    other_uniform_load: 3.5 kN/m
+    elastic_modulus: 210000 MPa
+    allowable_stress: 140 MPa
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      bending_stress:
+        value: 167.479
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.19628
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 5.87077
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 442.872
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.491677
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 9.83353
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 7.53656
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 2600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 8.12851
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uniform_load:
+        value: 3.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      triangle_height:
+        value: 2251.67
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9208-V3
+  title: 'No arching: full wall height'
+  kind: cross_check
+  source: 'Sum of point loads on 20,000 strips of the span: moment P·a/2 and deflection P·a·(3L² − 4a²)/(48·E·I)
+    at midspan.'
+  inputs:
+    clear_opening: 1800 mm
+    bearing_length: 150 mm
+    bearing_width: 90 mm
+    supported_thickness: 100 mm
+    masonry_height: 900 mm
+    masonry_unit_weight: 20 kN/m^3
+    arching: 'no'
+    second_moment: 1500000 mm^4
+    section_modulus: 20000 mm^3
+    other_uniform_load: 0.12 kN/m
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 45.63
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 1.20492
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 1618.37
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.138667
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 1.872
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.9126
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 1950.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      uniform_load:
+        value: 1.92
+        unit: kN/m
+        rel_tol: 1.0e-05
+      triangle_height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-9208-V4
+  title: Wall lower than the triangle
+  kind: cross_check
+  source: 'Sum of point loads on 20,000 strips of the span: moment P·a/2 and deflection P·a·(3L² − 4a²)/(48·E·I)
+    at midspan.'
+  inputs:
+    clear_opening: 2400 mm
+    bearing_length: 200 mm
+    bearing_width: 100 mm
+    supported_thickness: 190 mm
+    masonry_height: 1000 mm
+    masonry_unit_weight: 19 kN/m^3
+    arching: 'yes'
+    second_moment: 4200000 mm^4
+    section_modulus: 45000 mm^3
+    load_angle: 45 deg
+    allowable_stress: 100 MPa
+  expect:
+    warnings:
+    - wall_below_triangle
+    results:
+      bending_stress:
+        value: 67.7878
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.677878
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.55717
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 1016.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.23465
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 4.693
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 3.05045
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 2600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      uniform_load:
+        value: 3.61
+        unit: kN/m
+        rel_tol: 1.0e-05
+      triangle_height:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9208-V5
+  title: Overstressed lintel
+  kind: cross_check
+  source: 'Sum of point loads on 20,000 strips of the span: moment P·a/2 and deflection P·a·(3L² − 4a²)/(48·E·I)
+    at midspan.'
+  inputs:
+    clear_opening: 3000 mm
+    bearing_length: 150 mm
+    bearing_width: 90 mm
+    supported_thickness: 200 mm
+    masonry_height: 4000 mm
+    masonry_unit_weight: 22 kN/m^3
+    arching: 'yes'
+    second_moment: 1500000 mm^4
+    section_modulus: 20000 mm^3
+    load_angle: 60 deg
+    allowable_stress: 150 MPa
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      bending_stress:
+        value: 496.254
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 3.30836
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 32.8272
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 95.9571
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.700182
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 9.45245
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 9.92507
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 3150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 12.0031
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uniform_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      triangle_height:
+        value: 2727.98
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9208-V6
+  title: Wall exactly as high as the triangle
+  kind: boundary
+  source: 'h = 1000·tan 45° = 1000 mm equals H, so the triangle still applies: p = 2 kN/m.'
+  inputs:
+    clear_opening: 1850 mm
+    bearing_length: 150 mm
+    bearing_width: 90 mm
+    supported_thickness: 100 mm
+    masonry_height: 1000 mm
+    masonry_unit_weight: 20 kN/m^3
+    arching: 'yes'
+    second_moment: 1500000 mm^4
+    section_modulus: 20000 mm^3
+    load_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 33.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 0.888889
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 2250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 0.0740741
+        unit: MPa
+        rel_tol: 1.0e-05
+      reaction:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.666667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      peak_wall_load:
+        value: 2.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uniform_load:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      triangle_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9208-V7
+  title: Arching without a load angle
+  kind: reject
+  source: The triangle needs its slope.
+  inputs:
+    clear_opening: 1850 mm
+    bearing_length: 150 mm
+    bearing_width: 90 mm
+    supported_thickness: 100 mm
+    masonry_height: 2500 mm
+    masonry_unit_weight: 20 kN/m^3
+    arching: 'yes'
+    second_moment: 1500000 mm^4
+    section_modulus: 20000 mm^3
+  expect_error: missing_input

@@ -1,0 +1,15 @@
+---
+/** Internal floating roof. Slots: W (weight), B (buoyancy), Fs (seal friction), V (flotation volume). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Section through a tank with fixed roof. A light deck floats on tubes that lie half in the liquid.">
+  <Defs />
+  <path d="M70 74 V232 H350 V74 L210 36 Z" fill="#fff" stroke="#14232b" stroke-width="3" /><rect x="72" y="150" width="276" height="81" fill="#cfe3ee" /><path d="M72 150 H348" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M84 130 H336" stroke="#14232b" stroke-width="4" /><g fill="#e9b9a5" stroke="#14232b" stroke-width="1.5">{[108, 159, 210, 261, 312].map((x) => <circle cx={x} cy="148" r="15" />)}</g><path d="M72 118 L84 130 L72 142 Z M348 118 L336 130 L348 142 Z" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="2.5"><line x1="210" y1="84" x2="210" y2="124" marker-end="url(#af)" /><line x1="210" y1="216" x2="210" y2="168" marker-end="url(#af)" /><line x1="90" y1="90" x2="90" y2="124" marker-end="url(#af)" /><line x1="330" y1="90" x2="330" y2="124" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M288 196 L268 158" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.V} x={290} y={210} /></g><g class="sym load"><Sym s={l.W} x={218} y={104} /><Sym s={l.B} x={218} y={208} /><Sym s={l.Fs} x={98} y={106} /></g>
+</svg>

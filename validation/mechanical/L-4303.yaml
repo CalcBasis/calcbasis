@@ -1,0 +1,185 @@
+calculation: mechanical/L-4303
+cases:
+- id: L-4303-V1
+  title: General building, 50 years
+  kind: hand_calculation
+  source: 47 x 1.0 x 1.05 = 49.35 m/s; 0.6 V²
+  inputs:
+    basic_wind_speed: '47'
+    terrain_factor: 1.05
+  expect:
+    warnings:
+    - edition
+    results:
+      design_wind_speed:
+        value: 49.35
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 1.4612535
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      risk_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4303-V2
+  title: Table 1, 33 m/s and 100 years
+  kind: published
+  source: 'IS 875 (Part 3):1987, Table 1: k1 = 1.05, two decimals'
+  inputs:
+    basic_wind_speed: '33'
+    terrain_factor: 1.0
+    design_life: 100.0
+  expect:
+    warnings:
+    - edition
+    results:
+      risk_coefficient:
+        value: 1.05
+        unit: '1'
+        rel_tol: 0.0075
+- id: L-4303-V3
+  title: Table 1, 39 m/s and 5 years
+  kind: published
+  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.76, two decimals'
+  inputs:
+    basic_wind_speed: '39'
+    terrain_factor: 1.0
+    design_life: 5.0
+  expect:
+    warnings:
+    - edition
+    results:
+      risk_coefficient:
+        value: 0.76
+        unit: '1'
+        rel_tol: 0.0075
+- id: L-4303-V4
+  title: Table 1, 44 m/s and 25 years
+  kind: published
+  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.91, two decimals'
+  inputs:
+    basic_wind_speed: '44'
+    terrain_factor: 1.0
+    design_life: 25.0
+  expect:
+    warnings:
+    - edition
+    results:
+      risk_coefficient:
+        value: 0.91
+        unit: '1'
+        rel_tol: 0.0075
+- id: L-4303-V5
+  title: Table 1, 55 m/s and 5 years
+  kind: published
+  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.67, two decimals'
+  inputs:
+    basic_wind_speed: '55'
+    terrain_factor: 1.0
+    design_life: 5.0
+  expect:
+    warnings:
+    - edition
+    results:
+      risk_coefficient:
+        value: 0.67
+        unit: '1'
+        rel_tol: 0.0075
+- id: L-4303-V6
+  title: Table 1, 50 m/s and 100 years
+  kind: published
+  source: 'IS 875 (Part 3):1987, Table 1: k1 = 1.08, two decimals'
+  inputs:
+    basic_wind_speed: '50'
+    terrain_factor: 1.0
+    design_life: 100.0
+  expect:
+    warnings:
+    - edition
+    results:
+      risk_coefficient:
+        value: 1.08
+        unit: '1'
+        rel_tol: 0.0075
+- id: L-4303-V7
+  title: Wall and frame forces on a hill
+  kind: hand_calculation
+  source: 50 x 1.0 x 1.1 x 1.2 = 66 m/s; (0.7 + 0.2) p A; 1.25 p A
+  inputs:
+    basic_wind_speed: '50'
+    terrain_factor: 1.1
+    topography_factor: 1.2
+    external_coefficient: 0.7
+    internal_coefficient: -0.2
+    force_coefficient: 1.25
+    area:
+      value: 20.0
+      unit: m^2
+  expect:
+    warnings:
+    - edition
+    results:
+      design_wind_speed:
+        value: 66.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 2.35224
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      surface_force:
+        value: 47.0448
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 65.34
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4303-V8
+  title: Offshore with a given risk coefficient
+  kind: hand_calculation
+  source: 39 x 1.06 x 1.0 x 1.15
+  inputs:
+    basic_wind_speed: '39'
+    terrain_factor: 1.0
+    risk_factor: 1.06
+    offshore: 'yes'
+  expect:
+    warnings:
+    - edition
+    results:
+      design_wind_speed:
+        value: 47.541
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 1.35608801
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4303-V9
+  title: Topography factor at its upper limit
+  kind: boundary
+  source: k3 = 1.36 is the largest value of 5.3.3.1
+  inputs:
+    basic_wind_speed: '47'
+    terrain_factor: 1.05
+    topography_factor: 1.36
+  expect:
+    warnings:
+    - edition
+    results:
+      design_wind_speed:
+        value: 67.116
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-4303-V10
+  title: Force coefficient without an area
+  kind: reject
+  source: The force needs the frontal area
+  inputs:
+    basic_wind_speed: '47'
+    terrain_factor: 1.05
+    force_coefficient: 1.2
+  expect_error: missing_input

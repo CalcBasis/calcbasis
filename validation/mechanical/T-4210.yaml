@@ -1,0 +1,189 @@
+calculation: mechanical/T-4210
+cases:
+- id: T-4210-V1
+  title: Roof of 9 t
+  kind: hand_calculation
+  source: 2·88.26 + 10 = 186.5 kN of 274.6 kN; V_r = 18000/700 + 10000/(700·g).
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 40.0
+      unit: m**3
+    flooded_volume:
+      value: 6.0
+      unit: m**3
+    specific_gravity: 0.75
+    seal_friction:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      buoyancy:
+        value: 274.5862
+        unit: kN
+        rel_tol: 1.0e-06
+      required_buoyancy:
+        value: 186.5197
+        unit: kN
+        rel_tol: 1.0e-06
+      required_volume:
+        value: 27.1710232
+        unit: m**3
+        rel_tol: 1.0e-06
+      flooded_buoyancy:
+        value: 233.39827
+        unit: kN
+        rel_tol: 1.0e-06
+      reserve_load:
+        value: 145.13842
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.9275579
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_weight:
+        value: 88.25985
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4210-V2
+  title: Open deck flooded
+  kind: hand_calculation
+  source: Left 700·12 = 8400 kg for 9000 kg.
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 40.0
+      unit: m**3
+    flooded_volume:
+      value: 28.0
+      unit: m**3
+    specific_gravity: 0.75
+    seal_friction:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - sinks_when_flooded
+    results:
+      flooded_buoyancy:
+        value: 82.37586
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 107.142857
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4210-V3
+  title: Light product, too little volume
+  kind: hand_calculation
+  source: 600·25 = 15,000 kg, 18,000 kg needed.
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 25.0
+      unit: m**3
+    flooded_volume:
+      value: 6.0
+      unit: m**3
+    specific_gravity: 0.6
+    seal_friction:
+      value: 0.0
+      unit: kN
+  expect:
+    warnings:
+    - not_enough_buoyancy
+    results:
+      liquid_density:
+        value: 600.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4210-B1
+  title: Exactly twice the weight
+  kind: boundary
+  source: V = 18000/700 m³ without friction.
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 25.7142857143
+      unit: m**3
+    flooded_volume:
+      value: 0.0
+      unit: m**3
+    specific_gravity: 0.75
+    seal_friction:
+      value: 0.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4210-B2
+  title: Afloat, but not with two men
+  kind: boundary
+  source: 0.2 m³ more than the weight needs carry 1.37 kN.
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 40.0
+      unit: m**3
+    flooded_volume:
+      value: 26.9428571429
+      unit: m**3
+    specific_gravity: 0.75
+    seal_friction:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - no_reserve_for_men
+    results:
+      reserve_load:
+        value: 1.372931
+        unit: kN
+        rel_tol: 1.0e-05
+- id: T-4210-R1
+  title: All compartments flooded
+  kind: reject
+  source: V_f = V.
+  inputs:
+    roof_mass:
+      value: 9000.0
+      unit: kg
+    flotation_volume:
+      value: 40.0
+      unit: m**3
+    flooded_volume:
+      value: 40.0
+      unit: m**3
+    specific_gravity: 0.75
+    seal_friction:
+      value: 10.0
+      unit: kN
+  expect_error: invalid_value

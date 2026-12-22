@@ -1,0 +1,285 @@
+calculation: mechanical/G-1001
+cases:
+- id: G-1001-V1
+  title: Column with floor, roof, snow and wind loads
+  kind: hand_calculation
+  source: 'Combination 2: 1.2·100 + 1.6·80 + 0.5·30 = 263; 4: 120 + 1.6·40 + 80 + 15 = 279; 6: 0.9·100 − 1.6·90
+    = −54.'
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 279.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -54.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V2
+  title: Same loads with half the companion live load
+  kind: hand_calculation
+  source: '4: 120 + 64 + 40 + 15 = 239, so combination 2 governs with 263.'
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    companion_live_factor: half
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 263.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -54.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V3
+  title: All basic loads with both signs
+  kind: cross_check
+  source: Every combination of the clause with every subset of its loads acting, enumerated from a separate table
+    of factors.
+  inputs:
+    dead_effect: '-60'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    rain_effect: '-35'
+    seismic_effect: '70'
+    fluid_effect: '25'
+    earth_pressure_effect: '-30'
+    self_straining_effect: '12'
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 115.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -246.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V4
+  title: Flood in a coastal zone
+  kind: cross_check
+  source: Every combination of the clause with every subset of its loads acting, enumerated from a separate table
+    of factors.
+  inputs:
+    dead_effect: '-60'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    rain_effect: '-35'
+    seismic_effect: '70'
+    fluid_effect: '25'
+    earth_pressure_effect: '-30'
+    self_straining_effect: '12'
+    flood_effect: '-45'
+    flood_zone: v_or_coastal_a
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 115.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -336.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V5
+  title: Flood in a noncoastal zone
+  kind: cross_check
+  source: Every combination of the clause with every subset of its loads acting, enumerated from a separate table
+    of factors.
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    flood_effect: '55'
+    flood_zone: noncoastal_a
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 302.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -54.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V6
+  title: Atmospheric ice
+  kind: cross_check
+  source: Every combination of the clause with every subset of its loads acting, enumerated from a separate table
+    of factors.
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    ice_effect: '40'
+    wind_on_ice_effect: '65'
+  expect:
+    warnings:
+    - edition_2002
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 320.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -54.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V7
+  title: Earthquake with a different value each way
+  kind: hand_calculation
+  source: '5: 120 + 90 + 80 + 0 = 290; 7: 90 − 70 = 20.'
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    seismic_effect: '90'
+    seismic_effect_reverse: '-70'
+  expect:
+    warnings:
+    - edition_2002
+    results:
+      maximum_effect:
+        value: 290.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V8
+  title: Dead load alone
+  kind: boundary
+  source: 1.4·100 and 0.9·100.
+  inputs:
+    dead_effect: '100'
+  expect:
+    warnings:
+    - dead_only
+    - edition_2002
+    results:
+      maximum_effect:
+        value: 140.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_combination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_combination:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1001-V9
+  title: Flood without its zone
+  kind: reject
+  source: The flood factors depend on the zone.
+  inputs:
+    dead_effect: '100'
+    live_effect: '80'
+    snow_effect: '30'
+    roof_live_effect: '20'
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    flood_effect: '10'
+  expect_error: missing_input

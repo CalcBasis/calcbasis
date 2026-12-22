@@ -1,0 +1,100 @@
+calculation: mechanical/L-4406
+cases:
+- id: L-4406-V1
+  title: Sphere of 15 m, period 0.5 s
+  kind: hand_calculation
+  source: pi 15²/4 = 176.71 m²; 0.45 x 1.49 x 0.6 x 176.71
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.2
+    outside_diameter: &id002
+      value: 15.0
+      unit: m
+    centre_height: &id003
+      value: 10.0
+      unit: m
+    vibration_factor: 1.49
+  expect:
+    no_warnings: true
+    results:
+      wind_area:
+        value: 176.714587
+        unit: m^2
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 71.0922783
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 710.922783
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-4406-V2
+  title: Insulated sphere
+  kind: hand_calculation
+  source: 15 + 0.2 = 15.2 m
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    outside_diameter: *id002
+    centre_height: *id003
+    vibration_factor: 1.49
+    insulation:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wind_force:
+        value: 73.000711
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4406-V3
+  title: Water test
+  kind: hand_calculation
+  source: 0.15 kN/m²
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    outside_diameter: *id002
+    centre_height: *id003
+    vibration_factor: 1.49
+    condition: hydrotest
+  expect:
+    warnings:
+    - reduced_pressure
+    results:
+      wind_force:
+        value: 21.3276835
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4406-V4
+  title: Stiff sphere, least vibration factor
+  kind: boundary
+  source: 1.35 below 0.25 s
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    outside_diameter: *id002
+    centre_height: *id003
+    vibration_factor: 1.35
+  expect:
+    no_warnings: true
+    results:
+      wind_force:
+        value: 64.4124669
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4406-V5
+  title: Vibration factor below the table
+  kind: reject
+  source: The table starts at 1.35
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    outside_diameter: *id002
+    centre_height: *id003
+    vibration_factor: 1.0
+  expect_error: out_of_scope

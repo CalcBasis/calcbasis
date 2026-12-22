@@ -1,0 +1,495 @@
+calculation: mechanical/G-1005
+cases:
+- id: G-1005-V1
+  title: Beam moment with floor live load, snow and wind
+  kind: hand_calculation
+  source: 'Live load leads: 1.3·100 + 1.5·60 + 1.5·0.7·20 + 1.5·0.6·40 = 277; uplift: 1.0·100 − 1.5·90 = −35. Standard
+    100 + 60 + 14 + 24 = 198; frequent, wind leading, 100 + 0.4·40 + 0.4·60 + 0.2·20 = 144; quasi-permanent 100
+    + 24 + 4 = 128.'
+  inputs:
+    permanent_effect: '100'
+    live_effect: '60'
+    live_combination_factor: '0.7'
+    live_frequent_factor: '0.5'
+    live_quasi_permanent_factor: '0.4'
+    snow_effect: '20'
+    snow_zone: zone_2
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 277.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 198.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 144.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 128.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V2
+  title: 'Roof beam: roof live load or snow with wind'
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '30'
+    roof_live_effect: '25'
+    snow_effect: '20'
+    snow_zone: zone_1
+    wind_effect: '6'
+    wind_effect_reverse: '-50'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 76.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -45.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 55.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: -20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 42.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V3
+  title: Roof live load governs over snow
+  kind: hand_calculation
+  source: 1.3·30 + 1.5·40 = 99, more than 1.3·30 + 1.5·20 = 69.
+  inputs:
+    permanent_effect: '30'
+    roof_live_effect: '40'
+    snow_effect: '20'
+    snow_zone: zone_3
+  expect:
+    no_warnings: true
+    results:
+      design_maximum:
+        value: 99.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1005-V4
+  title: All loads, class 1 structure for 100 years
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '-80'
+    live_effect: '60'
+    live_combination_factor: '0.7'
+    live_frequent_factor: '0.5'
+    live_quasi_permanent_factor: '0.4'
+    snow_effect: '20'
+    snow_zone: zone_2
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    second_permanent_effect: '50'
+    roof_live_effect: '35'
+    temperature_effect: '15'
+    temperature_effect_reverse: '-25'
+    importance_factor: '1.1'
+    life_factor: '1.1'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 169.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -232.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 77.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: -135.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: -76.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: -40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V5
+  title: Industrial floor above 4 kN/m², relieving factor 0.9
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    live_effect: '60'
+    live_combination_factor: '0.7'
+    live_frequent_factor: '0.5'
+    live_quasi_permanent_factor: '0.4'
+    snow_effect: '20'
+    snow_zone: zone_2
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    live_load_type: industrial_floor_over_4_kpa
+    permanent_factor_favourable: '0.9'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 271.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -45.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 198.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 144.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 128.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V6
+  title: Accidental load with frequent main value
+  kind: cross_check
+  source: 'Every subset of loads, every leading load and every choice of permanent factors enumerated. Wind main:
+    100 + 30 + 0.4·40 + 0.4·60 + 0.2·20 = 174.'
+  inputs:
+    permanent_effect: '100'
+    live_effect: '60'
+    live_combination_factor: '0.7'
+    live_frequent_factor: '0.5'
+    live_quasi_permanent_factor: '0.4'
+    snow_effect: '20'
+    snow_zone: zone_2
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    accidental_effect: '30'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 277.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 198.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 144.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 128.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_maximum:
+        value: 174.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_minimum:
+        value: 94.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V7
+  title: Accidental load with quasi-permanent main value
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    live_effect: '60'
+    live_combination_factor: '0.7'
+    live_frequent_factor: '0.5'
+    live_quasi_permanent_factor: '0.4'
+    snow_effect: '20'
+    snow_zone: zone_2
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    accidental_effect: '-30'
+    accidental_main_value: quasi_permanent
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      design_maximum:
+        value: 277.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 198.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 144.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 128.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_maximum:
+        value: 98.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_minimum:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum_leading_load:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1005-V8
+  title: Permanent load alone
+  kind: boundary
+  source: 1.3·100 and 1.0·100.
+  inputs:
+    permanent_effect: '100'
+  expect:
+    warnings:
+    - permanent_only
+    results:
+      design_maximum:
+        value: 130.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      standard_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      frequent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_maximum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      quasi_permanent_minimum:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_maximum_leading_load:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      design_minimum_leading_load:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1005-V9
+  title: Live load without its factors
+  kind: reject
+  source: The ψ factors are missing.
+  inputs:
+    permanent_effect: '100'
+    live_effect: '60'
+  expect_error: missing_input
+- id: G-1005-V10
+  title: Snow without its zone
+  kind: reject
+  source: ψ_q is not known.
+  inputs:
+    permanent_effect: '100'
+    snow_effect: '60'
+  expect_error: missing_input

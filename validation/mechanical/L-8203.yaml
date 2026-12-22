@@ -1,0 +1,195 @@
+calculation: mechanical/L-8203
+cases:
+- id: L-8203-V1
+  title: Tower 40 m high, 2 m in diameter
+  kind: hand_calculation
+  source: 'h²/D = 800: T = 1.15 (0.25 + 0.792) = 1.198 s; falling branch with 3.5 % damping'
+  inputs:
+    equipment: tower
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+    total_height:
+      value: 40.0
+      unit: m
+    tower_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - tower_forces
+    results:
+      period:
+        value: 1.1983
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0640749301
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8203-V2
+  title: Stocky tower
+  kind: hand_calculation
+  source: 'h²/D = 30²/4 = 225: T = 1.15 x 0.54125; soft site Tg = 0.55 s'
+  inputs:
+    equipment: tower
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.55
+      unit: s
+    total_height:
+      value: 30.0
+      unit: m
+    tower_diameter:
+      value: 4.0
+      unit: m
+  expect:
+    warnings:
+    - tower_forces
+    results:
+      period:
+        value: 0.6224375
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.158349933
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8203-V3
+  title: Tower on a frame
+  kind: hand_calculation
+  source: T = 1.15 (0.56 + 0.32) = 1.012 s
+  inputs:
+    equipment: tower
+    tower_base: frame
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+    total_height:
+      value: 40.0
+      unit: m
+    tower_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - tower_forces
+    results:
+      period:
+        value: 1.012
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0749709591
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8203-V4
+  title: Sphere filled with liquid
+  kind: hand_calculation
+  source: m = 150 + 0.7 x 900 + 15 + 5 = 800 t; T = 2π√(800/60000)
+  inputs:
+    equipment: sphere
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+    shell_mass:
+      value: 150000.0
+      unit: kg
+    liquid_mass:
+      value: 900000.0
+      unit: kg
+    liquid_factor: 0.7
+    column_mass:
+      value: 30000.0
+      unit: kg
+    attachment_mass:
+      value: 5000.0
+      unit: kg
+    frame_stiffness:
+      value: 60000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      period:
+        value: 0.725519746
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.102146181
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_weight:
+        value: 7848.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_force:
+        value: 801.64323
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8203-V5
+  title: Horizontal drum
+  kind: hand_calculation
+  source: 0.16 (500 + 0.5 x 200) = 96 kN
+  inputs:
+    equipment: horizontal_vessel
+    alpha_max: 0.16
+    vessel_weight:
+      value: 500.0
+      unit: kN
+    foundation_weight:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_force:
+        value: 96.0
+        unit: kN
+        rel_tol: 1.0e-06
+      effective_weight:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8203-V6
+  title: h²/D exactly 700
+  kind: boundary
+  source: 35²/1.75 = 700 belongs to the second formula
+  inputs:
+    equipment: tower
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+    total_height:
+      value: 35.0
+      unit: m
+    tower_diameter:
+      value: 1.75
+      unit: m
+  expect:
+    warnings:
+    - tower_forces
+    results:
+      period:
+        value: 1.08445
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8203-V7
+  title: Tower without a height
+  kind: reject
+  source: The period needs height and diameter
+  inputs:
+    equipment: tower
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+  expect_error: missing_input

@@ -1,0 +1,213 @@
+calculation: mechanical/L-8204
+cases:
+- id: L-8204-V1
+  title: Two pipe levels across the pipes
+  kind: hand_calculation
+  source: G = 600 + 0.25 x 400 = 700 kN; T = 2π√(700/(9.81 x 5000))
+  inputs:
+    pipe_levels:
+    - weight:
+        value: 400.0
+        unit: kN
+      height:
+        value: 4.0
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 8.0
+        unit: m
+    total_stiffness:
+      value: 5000.0
+      unit: kN/m
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+    direction: transverse
+  expect:
+    no_warnings: true
+    results:
+      representative_weight:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      period:
+        value: 0.750601421
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0908041151
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 63.5628806
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8204-V2
+  title: Pipes slide on rigid supports
+  kind: hand_calculation
+  source: ζ = α G Kd/(GD KD μ) is above 0.5; Ke = 28.41 x 300/6 = 1420.5 kN/m; K = 8000 + 1420.5
+  inputs:
+    pipe_levels: &id001
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 6.0
+        unit: m
+    total_stiffness: &id002
+      value: 20000.0
+      unit: kN/m
+    alpha_max: 0.16
+    characteristic_period: &id003
+      value: 0.4
+      unit: s
+    direction: longitudinal
+    sliding_stiffness: &id006
+      value: 12000.0
+      unit: kN/m
+    sliding_weight: &id004
+      value: 300.0
+      unit: kN
+    movable_weight: &id005
+      value: 500.0
+      unit: kN
+    support_stiffness:
+      value: 6000.0
+      unit: kN/m
+  expect:
+    warnings:
+    - pipes_slide
+    results:
+      sliding_ratio:
+        value: 0.577280165
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_stiffness:
+        value: 1420.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      unit_stiffness:
+        value: 9420.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      period:
+        value: 0.653594498
+        unit: s
+        rel_tol: 1.0e-06
+      total_force:
+        value: 102.848136
+        unit: kN
+        rel_tol: 1.0e-06
+      support_force:
+        value: 77.1361022
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8204-V3
+  title: Pipes do not slide
+  kind: hand_calculation
+  source: ζ below 0.5 at α_max = 0.08; share 6000/20000
+  inputs:
+    pipe_levels: *id001
+    total_stiffness: *id002
+    alpha_max: 0.08
+    characteristic_period: *id003
+    direction: longitudinal
+    sliding_stiffness:
+      value: 3000.0
+      unit: kN/m
+    sliding_weight: *id004
+    movable_weight: *id005
+    support_stiffness:
+      value: 6000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      sliding_ratio:
+        value: 0.0721600207
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_stiffness:
+        value: 20000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      total_force:
+        value: 72.1600207
+        unit: kN
+        rel_tol: 1.0e-06
+      support_force:
+        value: 21.6480062
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8204-V4
+  title: Soft single support
+  kind: hand_calculation
+  source: T = 6.344 s on the last branch of the curve
+  inputs:
+    pipe_levels: *id001
+    total_stiffness:
+      value: 100.0
+      unit: kN/m
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.25
+      unit: s
+    direction: transverse
+  expect:
+    results:
+      period:
+        value: 6.34373985
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.0212878387
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 21.2878387
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8204-V5
+  title: Period at the end of the plateau
+  kind: boundary
+  source: 'K chosen for T = Tg = 0.4 s: α = α_max'
+  inputs:
+    pipe_levels: *id001
+    total_stiffness:
+      value: 25151.897046608963
+      unit: kN/m
+    alpha_max: 0.16
+    characteristic_period: *id003
+    direction: transverse
+  expect:
+    no_warnings: true
+    results:
+      period:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8204-V6
+  title: Sliding across the pipes
+  kind: reject
+  source: Pipes slide in the longitudinal direction only
+  inputs:
+    pipe_levels: *id001
+    total_stiffness: *id002
+    alpha_max: 0.16
+    characteristic_period: *id003
+    direction: transverse
+    sliding_stiffness: *id006
+    sliding_weight: *id004
+    movable_weight: *id005
+  expect_error: conflicting_inputs

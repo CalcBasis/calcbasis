@@ -1,0 +1,278 @@
+calculation: mechanical/T-7008
+cases:
+- id: T-7008-V1
+  title: NPS 16 nozzle, cold unknown steel
+  kind: hand_calculation
+  source: a = 406 mm > 12 in; none of the steel conditions holds.
+  inputs:
+    work: shell_opening
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    size:
+      value: 406.4
+      unit: mm
+    approved: 'yes'
+    work_rules_met: 'yes'
+  expect:
+    warnings:
+    - steel_not_proven
+    results:
+      test_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      major_work:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_condition:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shell_stress:
+        value: 132.33048
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7008-V2
+  title: The same nozzle in proven steel
+  kind: hand_calculation
+  source: Exempt with approval and rules met.
+  inputs:
+    work: shell_opening
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    size:
+      value: 406.4
+      unit: mm
+    meets_api650_toughness: 'yes'
+    approved: 'yes'
+    work_rules_met: 'yes'
+  expect:
+    warnings:
+    - exempt
+    results:
+      test_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      major_work:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_condition:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7008-V3
+  title: Repair high up on the shell
+  kind: hand_calculation
+  source: '2.5 m of liquid above: σ = 3,999 lbf/in².'
+  inputs:
+    work: shell_plate
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 2.5
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    size:
+      value: 1000.0
+      unit: mm
+    approved: 'yes'
+    work_rules_met: 'yes'
+  expect:
+    warnings:
+    - exempt
+    results:
+      test_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      steel_condition:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shell_stress:
+        value: 27.5688499
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-7008-V4
+  title: New bottom, edge untouched
+  kind: hand_calculation
+  source: Not major work.
+  inputs:
+    work: new_bottom
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    critical_zone_untouched: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      test_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      major_work:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-7008-V5
+  title: Moved tank
+  kind: hand_calculation
+  source: A rebuilt tank always gets the test.
+  inputs:
+    work: reconstruction
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    meets_api650_toughness: 'yes'
+    approved: 'yes'
+    work_rules_met: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      test_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      major_work:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7008-B1
+  title: Weld of exactly 12 in
+  kind: boundary
+  source: Not more than 12 in, so not major.
+  inputs:
+    work: vertical_weld
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    size:
+      value: 304.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      major_work:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      test_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-7008-B2
+  title: Bottom opening exactly 12 in from the shell
+  kind: boundary
+  source: Within 12 in counts as major.
+  inputs:
+    work: bottom_opening
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+    size:
+      value: 304.8
+      unit: mm
+  expect:
+    warnings:
+    - steel_not_proven
+    results:
+      major_work:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7008-R1
+  title: No size
+  kind: reject
+  source: A shell opening without its size.
+  inputs:
+    work: shell_opening
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_height:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.9
+    shell_thickness:
+      value: 16.0
+      unit: mm
+    metal_temperature:
+      value: -6.66666666667
+      unit: degC
+  expect_error: missing_input

@@ -1,0 +1,369 @@
+calculation: mechanical/G-1003
+cases:
+- id: G-1003-V1
+  title: Beam moment from four loads
+  kind: hand_calculation
+  source: 'Imposed load leads: 1.35·100 + 1.5·60 + 1.5·(0.6·40 + 0.5·20) = 276; wind the other way leads: 1.0·100
+    − 1.5·90 = −35.'
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 276.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V2
+  title: Same loads by 6.10a and 6.10b
+  kind: hand_calculation
+  source: '(6.10a): 135 + 1.5·(42 + 24 + 10) = 249; (6.10b): 0.85·135 + 90 + 51 = 255.75.'
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    expression: 6.10a_6.10b
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 255.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V3
+  title: Two permanent loads that act against each other
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '-80'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    second_permanent_effect: '50'
+    temperature_effect: '15'
+    temperature_effect_reverse: '-25'
+    consequence_factor: '1.1'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 164.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -242.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V4
+  title: 'Roof beam: maintenance load not with snow'
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '45'
+    imposed_category: imposed_h_roof
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 210.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V5
+  title: Static equilibrium, set A
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    factor_set: equilibrium_a
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 251.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -45.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V6
+  title: Accident and earthquake
+  kind: hand_calculation
+  source: 'Accident, imposed load main: 100 + 30 + 0.5·60 = 160 (snow and wind have ψ_2 = 0); earthquake: 100 ±
+    70 + 0.3·60 = 188 and 30.'
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    accidental_effect: '30'
+    seismic_effect: '70'
+  expect:
+    warnings:
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 276.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: -35.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_maximum:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      accidental_minimum:
+        value: 112.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_maximum:
+        value: 188.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_minimum:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V7
+  title: Factors of a National Annex, heavy dead load
+  kind: cross_check
+  source: Every subset of loads, every leading load and every choice of permanent factors enumerated. γ_G 1.35/0.9,
+    γ_Q 1.6, ξ 0.925.
+  inputs:
+    permanent_effect: '400'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    expression: 6.10a_6.10b
+    permanent_factor_favourable: '0.9'
+    variable_factor: '1.6'
+    reduction_factor: '0.925'
+  expect:
+    no_warnings: true
+    results:
+      maximum_effect:
+        value: 661.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: 216.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_leading_action:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_expression:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V8
+  title: Permanent load alone
+  kind: boundary
+  source: 1.35·100 and 1.0·100.
+  inputs:
+    permanent_effect: '100'
+  expect:
+    warnings:
+    - permanent_only
+    results:
+      maximum_effect:
+        value: 135.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_effect:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      minimum_leading_action:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      maximum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1003-V9
+  title: Imposed load without its category
+  kind: reject
+  source: The ψ factors are missing.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+  expect_error: missing_input
+- id: G-1003-V10
+  title: 6.10a and 6.10b with set C
+  kind: reject
+  source: Set B only.
+  inputs:
+    permanent_effect: '100'
+    imposed_effect: '60'
+    imposed_category: imposed_b_office
+    wind_effect: '40'
+    wind_effect_reverse: '-90'
+    snow_effect: '20'
+    snow_site: snow_up_to_1000_m
+    expression: 6.10a_6.10b
+    factor_set: geotechnical_c
+  expect_error: out_of_scope
