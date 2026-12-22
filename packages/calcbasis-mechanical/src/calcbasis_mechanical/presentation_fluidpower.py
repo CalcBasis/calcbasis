@@ -174,6 +174,10 @@ FLUID_POWER_SYMBOLS = {
     "ΔV": r"\Delta V",
     "Δh": r"\Delta h",
     "p_min": r"p_{min}",
+    "Δp_c0": r"\Delta p_{c0}",
+    "Δp_all": r"\Delta p_{all}",
+    "Δp_o": r"\Delta p_o",
+    "Δp_r": r"\Delta p_r",
 }
 
 FLUID_POWER = {
