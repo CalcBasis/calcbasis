@@ -1,0 +1,206 @@
+calculation: mechanical/M-4702
+cases:
+- id: M-4702-V1
+  title: 24/24/72 teeth with four planets
+  kind: hand_calculation
+  source: '(24 + 72)/4 = 24 is whole. a = 2·48/2 = 48 mm on both sides; neighbouring planets are 96·sin 45° = 67.882251
+    mm apart, less the tip diameter of 52 mm: 15.882251 mm. π/arcsin(52/96) = 5.4883, so at most 5 planets. Planets
+    can sit every 360°/96 = 3.75°.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 4
+    module:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      assembly_number:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planet_gap:
+        value: 15.882251
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_planet_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_sun:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_ring:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mesh_phase:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      spacing_step:
+        value: 3.75
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-4702-X1
+  title: Stepped planets, turned tooth by tooth
+  kind: cross_check
+  source: 'Sun 21, planets 24 and 18, ring 63 teeth, three planets. The planet at the second position was turned
+    on tooth by tooth in exact fractions until the ring mesh closes too: it does. G = (21·18 + 63·24)/(6·3) = 105.
+    The same test on 400 random sets always agreed with the rule.'
+  inputs:
+    sun_teeth: 21
+    ring_teeth: 63
+    planet_teeth: 24
+    planet_teeth_ring: 18
+    planets: 3
+    module:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      assembly_number:
+        value: 105.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance_sun:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_ring:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      planet_gap:
+        value: 25.9422863
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4702-P1
+  title: Largest ratio with four planets
+  kind: published
+  source: 'NASA RP-1152, p. 56: a planetary set with four planets reaches a speed ratio of 6.8 before the planets
+    touch. Checked with very fine teeth, so that the tips do not matter.'
+  inputs:
+    sun_teeth: 5000
+    ring_teeth: 29000
+    planets: 4
+    module:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_planet_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4702-P2
+  title: Largest ratio with five planets
+  kind: published
+  source: 'NASA RP-1152, p. 56: a planetary set with five planets reaches a speed ratio of 4.8 before the planets
+    touch. Checked with very fine teeth, so that the tips do not matter.'
+  inputs:
+    sun_teeth: 5000
+    ring_teeth: 19000
+    planets: 5
+    module:
+      value: 0.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_planet_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4702-B1
+  title: Five planets do not go in
+  kind: boundary
+  source: (24 + 72)/5 = 19.2 is not whole, although five planets would have room.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 5
+    module:
+      value: 2
+      unit: mm
+  expect:
+    warnings:
+    - does_not_assemble
+    results:
+      assembly_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      mesh_phase:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      planet_gap:
+        value: 4.42738422
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4702-B2
+  title: Planets overlap and axes do not match
+  kind: boundary
+  source: 'Six planets of 25 teeth around the same sun: tip circles overlap, and the ring mesh would need 47 mm
+    against 49 mm at the sun.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planet_teeth: 25
+    planets: 6
+    module:
+      value: 2
+      unit: mm
+  expect:
+    warnings:
+    - planets_touch
+    - not_coaxial
+    results:
+      assembly_number:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      planet_gap:
+        value: -5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_sun:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance_ring:
+        value: 47.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4702-R1
+  title: Second module for plain planets
+  kind: reject
+  source: A second module belongs to stepped planets.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    planets: 4
+    module:
+      value: 2
+      unit: mm
+    module_ring:
+      value: 3
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-4702-R2
+  title: Odd difference of teeth
+  kind: reject
+  source: (73 − 24)/2 is not a whole number of teeth.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 73
+    planets: 4
+    module:
+      value: 2
+      unit: mm
+  expect_error: missing_input

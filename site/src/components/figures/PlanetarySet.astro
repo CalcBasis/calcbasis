@@ -1,0 +1,60 @@
+---
+/** Planetary gear set seen along the axis: sun 18, planets 15, ring 48 teeth, three planets. Slots: zs, zr, zp (teeth), ns, nr, nc (speeds), a (centre distance), sp (gap between planets), Ts, Tc, Ft, Fp (torques and forces). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline, point } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 4.8, zs = 18, zp = 15, zr = 48, N = 3, cx = 190, cy = 142;
+const a = (m * (zs + zp)) / 2, S = gear(zs, m), Pg = gear(zp, m), r = (m * zr) / 2;
+const at = [0, 1, 2].map((i) => -Math.PI / 2 + (i * 2 * Math.PI) / N);
+// sun: a tooth space towards the first planet; 18/3 and 48/3 are whole, so all planets stand alike
+const sun = outline(cx, cy, zs, m, 0, -Math.PI / 2 + Math.PI / zs);
+const planets = at.map((t) => { const [x, y] = point(cx, cy, a, t); return { t, x, y, d: outline(x, y, zp, m, 0, t + Math.PI) }; });
+// ring gear: its spaces have the shape of the teeth of an external gear with the dedendum as addendum
+const ring = () => {
+  const g = gear(zr, m), n = 6, lo = r - m, hi = r + 1.1 * m, parts: string[] = [], step = (2 * Math.PI) / zr;
+  const p = (q: number, t: number) => point(cx, cy, q, t).map((v) => v.toFixed(1)).join(' ');
+  const h = (q: number) => g.half(q);
+  for (let k = 0; k < zr; k += 1) {
+    // opposite the sun the planet (15 teeth) shows a space between two teeth, so a ring tooth stands there
+    const c = -Math.PI / 2 + (k + 0.5) * step, rad = Array.from({ length: n + 1 }, (_, i) => lo + ((hi - lo) * i) / n);
+    parts.push(`${k ? `A${lo} ${lo} 0 0 1 ` : 'M'}${p(lo, c - h(lo))}`);
+    rad.forEach((q) => parts.push(`L${p(q, c - h(q))}`));
+    parts.push(`A${hi} ${hi} 0 0 1 ${p(hi, c + h(hi))}`);
+    [...rad].reverse().forEach((q) => parts.push(`L${p(q, c + h(q))}`));
+  }
+  return parts.join(' ') + ' z';
+};
+const Ro = r + 17, disk = `M${cx - Ro} ${cy} a${Ro} ${Ro} 0 1 0 ${2 * Ro} 0 a${Ro} ${Ro} 0 1 0 ${-2 * Ro} 0 z `;
+const turn = (q: number, from: number, to: number) => { const [x0, y0] = point(cx, cy, q, from), [x1, y1] = point(cx, cy, q, to); return `M${x0} ${y0} A${q} ${q} 0 0 ${to > from ? 1 : 0} ${x1} ${y1}`; };
+const p0 = planets[0], p1 = planets[1], p2 = planets[2], force = !!l.Ft, d = Math.PI / 180;
+const [g1, h1] = [p2.x + Pg.ra, p1.x - Pg.ra];
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Sun gear in the middle, three planets around it on a carrier and an internal ring gear outside.">
+  <Defs />
+  <path d={disk + ring()} fill="#eef2f3" fill-rule="evenodd" stroke="#14232b" stroke-width="1.4" stroke-linejoin="round" />
+  {(l.nc || l.Tc) && <g stroke="#cfe0e6" stroke-width="20" stroke-linecap="round" fill="none"><path d={`M${p0.x} ${p0.y} L${p1.x} ${p1.y} L${p2.x} ${p2.y} z`} stroke-linejoin="round" /></g>}
+  <g fill="#eef2f3" fill-opacity={l.nc || l.Tc ? 0.86 : 1} stroke="#14232b" stroke-width="1.4" stroke-linejoin="round"><path d={sun} />{planets.map((p) => <path d={p.d} />)}</g>
+  <g fill="#fff" stroke="#14232b" stroke-width="1.4"><circle cx={cx} cy={cy} r="11" />{planets.map((p) => <circle cx={p.x} cy={p.y} r="7" />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1">
+    {l.a && <g><line x1={cx} y1={cy} x2={p1.x} y2={p1.y} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.sp && <g><line x1={g1} y1={p1.y} x2={h1} y2={p1.y} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.zr && <line x1={cx + Ro * Math.cos(-0.62) - 8} y1={cy + Ro * Math.sin(-0.62) + 5} x2="356" y2="52" />}
+    {l.zp && <line x1={p1.x + 14} y1={p1.y + 10} x2="356" y2="244" />}
+    {l.zs && <line x1={cx - S.r + 12} y1={cy + 6} x2="42" y2={cy + 60} />}
+  </g>
+  <g stroke="#1f6f8b" stroke-width="2.4" fill="none">
+    {l.ns && <path d={turn(24, 200 * d, 340 * d)} marker-end="url(#ah)" />}
+    {l.nr && <path d={turn(Ro + 8, 150 * d, 185 * d)} marker-end="url(#ah)" />}
+    {l.nc && <path d={turn(a + 4, -20 * d, 0)} marker-end="url(#ah)" />}
+  </g>
+  {force && <g stroke="#b93a0a" stroke-width="2.6" fill="none">
+    <line x1={p0.x} y1={p0.y + Pg.r} x2={p0.x + 60} y2={p0.y + Pg.r} marker-end="url(#af)" /><line x1={p0.x} y1={p0.y - Pg.r} x2={p0.x + 60} y2={p0.y - Pg.r} marker-end="url(#af)" />
+    <line x1={p0.x} y1={p0.y} x2={p0.x - 104} y2={p0.y} marker-end="url(#af)" />
+    <path d={turn(24, 200 * d, 340 * d)} marker-end="url(#af)" /><path d={turn(a + 4, 30 * d, 2 * d)} marker-end="url(#af)" /></g>}
+  <g class="sym halo"><Sym s={l.zr} x="360" y="52" /><Sym s={l.zp} x="360" y="249" /><Sym s={l.zs} x="36" y={cy + 66} anchor="end" />
+    <Sym s={l.ns} x={cx} y={cy - 28} anchor="middle" /><Sym s={l.nr} x={cx - Ro - 14} y={cy - 6} anchor="end" /><Sym s={l.nc} x={cx + a + 14} y={cy - 14} />
+    <Sym s={l.a} x={(cx + p1.x) / 2 + 2} y={(cy + p1.y) / 2 - 8} /><Sym s={l.sp} x={(g1 + h1) / 2} y={p1.y + 20} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Ft} x={p0.x + 66} y={p0.y + Pg.r + 6} /><Sym s={l.Ft} x={p0.x + 66} y={p0.y - Pg.r + 8} /><Sym s={l.Fp} x={p0.x - 108} y={p0.y + 5} anchor="end" /><Sym s={l.Ts} x={cx} y={cy - 28} anchor="middle" /><Sym s={l.Tc} x={cx + a + 12} y={cy + 22} /></g>
+</svg>

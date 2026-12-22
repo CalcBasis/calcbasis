@@ -1,0 +1,33 @@
+---
+/** Pitch cones of a bevel gear pair at right angles, in section. Slots: d1, d2 (pitch angles), Re (cone distance), b (face width), de1, de2 (pitch diameters), dae1 (tip diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+// apex O; pinion axis to the right, gear axis downwards; point(s, n): s along the common pitch line, n towards the gear axis
+const O = [168, 50], D = Math.atan(20 / 34), R = 196, b = 60, ha = 13, hf = 16;
+const P = (s: number, n: number, k = 1) => [O[0] + s * Math.cos(D) - n * Math.sin(D), O[1] + k * (s * Math.sin(D) + n * Math.cos(D))];
+const Q = (s: number, n: number, k = 1) => [O[0] + k * (s * Math.cos(D) - n * Math.sin(D)), O[1] + s * Math.sin(D) + n * Math.cos(D)];
+const S = (p: number[][]) => p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
+const t = (R - b) / R;
+const pin = (k: number) => [P(R, ha, k), P(R, -hf, k), P(R * t, -hf * t, k), P(R * t, ha * t, k)];
+const whl = (k: number) => [Q(R, -ha, k), Q(R, hf, k), Q(R * t, hf * t, k), Q(R * t, -ha * t, k)];
+const E1 = P(R, 0), E1u = P(R, 0, -1), E2 = Q(R, 0, -1), Et = P(R, ha), Etu = P(R, ha, -1);
+const body1 = [P(R, -hf), P(R, -hf, -1), P(R * t, -hf * t, -1), P(R * t, -hf * t)];
+const body2 = [Q(R, hf), Q(R, hf, -1), Q(R * t, hf * t, -1), Q(R * t, hf * t)];
+const arc = (r: number, a: number, c: number) => `M${O[0] + r * Math.cos(a)} ${O[1] + r * Math.sin(a)} A${r} ${r} 0 0 1 ${O[0] + r * Math.cos(c)} ${O[1] + r * Math.sin(c)}`;
+const n1 = P(R, 34), n0 = P(0, 34), nb = P(R - b, 34), n2 = P(R, 30), n3 = P(R - b, 30);
+---
+<svg class="fig" viewBox="-40 -76 480 322" role="img" aria-label="Section through a bevel pinion and a bevel gear whose pitch cones meet in one apex.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round"><polygon points={S(body1)} /><polygon points={S(body2)} /></g>
+  <g fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round"><polygon points={S(pin(1))} /><polygon points={S(pin(-1))} /><polygon points={S(whl(1))} fill="#fff" fill-opacity="0.75" /><polygon points={S(whl(-1))} fill="#fff" fill-opacity="0.75" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={O[0] - 24} y1={O[1]} x2="424" y2={O[1]} stroke-dasharray="12 4 2 4" /><line x1={O[0]} y1={O[1] - 24} x2={O[0]} y2="236" stroke-dasharray="12 4 2 4" />
+    <path d={arc(62, 0, D)} marker-start="url(#ah)" marker-end="url(#ah)" /><path d={arc(46, D, Math.PI / 2)} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={E1[0] + 3} y1={E1[1]} x2="384" y2={E1[1]} /><line x1={E1u[0] + 3} y1={E1u[1]} x2="384" y2={E1u[1]} /><line x1="378" y1={E1u[1]} x2="378" y2={E1[1]} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={Et[0] + 3} y1={Et[1]} x2="418" y2={Et[1]} /><line x1={Etu[0] + 3} y1={Etu[1]} x2="418" y2={Etu[1]} /><line x1="412" y1={Etu[1]} x2="412" y2={Et[1]} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={E2[0]} y1={E2[1] + 3} x2={E2[0]} y2="226" /><line x1={E1[0]} y1={E1[1] + 3} x2={E1[0]} y2="226" /><line x1={E2[0]} y1="220" x2={E1[0]} y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#1f6f8b" stroke-width="1.6"><line x1={O[0]} y1={O[1]} x2={E1[0]} y2={E1[1]} /><line x1={O[0]} y1={O[1]} x2={E1u[0]} y2={E1u[1]} stroke-dasharray="6 4" /><line x1={O[0]} y1={O[1]} x2={E2[0]} y2={E2[1]} stroke-dasharray="6 4" /></g>
+  <circle cx={O[0]} cy={O[1]} r="4" fill="#14232b" />
+  <g class="sym halo"><Sym s={l.d1} x={O[0] + 70} y={O[1] + 18} /><Sym s={l.d2} x={O[0] + 14} y={O[1] + 70} /><Sym s={l.de1} x="374" y={O[1] - 10} anchor="end" /><Sym s={l.dae1} x="408" y={O[1] + 22} anchor="end" /><Sym s={l.de2} x={O[0] - 50} y="215" anchor="middle" /></g>
+</svg>

@@ -1,0 +1,29 @@
+---
+/** Overhung bevel pinion with the tooth force and its bearings. Slots: Fa1, Fr1, Ft (forces), dm1 (mean diameter), lA, lB (bearing positions), RA, RB (reactions). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const O = [30, 104], D = Math.atan(20 / 40), R = 150, b = 48, t = (R - b) / R, ha = 9, hf = 11;
+const P = (s: number, n: number, k = 1) => [O[0] + s * Math.cos(D) - n * Math.sin(D), O[1] + k * (s * Math.sin(D) + n * Math.cos(D))];
+const S = (p: number[][]) => p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
+const tooth = (k: number) => S([P(R, ha, k), P(R, -hf, k), P(R * t, -hf * t, k), P(R * t, ha * t, k)]);
+const body = S([P(R, -hf), P(R, -hf, -1), P(R * t, -hf * t, -1), P(R * t, -hf * t)]);
+const M = P(R - b / 2, 0), Mu = P(R - b / 2, 0, -1), xb = P(R, -hf)[0], A = 226, B = 356, cy = O[1];
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Bevel pinion at the end of a shaft with two bearings; the tooth force acts in the middle of the face width.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round"><rect x={xb} y={cy - 12} width={392 - xb} height="24" /><polygon points={body} /><polygon points={tooth(1)} /><polygon points={tooth(-1)} />
+    {[A, B].map((x) => <g fill="#fff"><rect x={x - 13} y={cy - 34} width="26" height="22" /><circle cx={x} cy={cy - 23} r="8" /><rect x={x - 13} y={cy + 12} width="26" height="22" /><circle cx={x} cy={cy + 23} r="8" /></g>)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={O[0] - 14} y1={cy} x2="410" y2={cy} stroke-dasharray="12 4 2 4" />
+    <line x1={O[0]} y1={O[1]} x2={P(R, 0)[0]} y2={P(R, 0)[1]} stroke-dasharray="6 4" /><line x1={O[0]} y1={O[1]} x2={P(R, 0, -1)[0]} y2={P(R, 0, -1)[1]} stroke-dasharray="6 4" />
+    <line x1={M[0]} y1={M[1] + 8} x2={M[0]} y2="252" /><line x1={A} y1={cy + 38} x2={A} y2="222" /><line x1={B} y1={cy + 38} x2={B} y2="252" />
+    <line x1={M[0]} y1="216" x2={A} y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1={M[0]} y1="246" x2={B} y2="246" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={M[0] - 4} y1={M[1]} x2="52" y2={M[1]} /><line x1={Mu[0] - 4} y1={Mu[1]} x2="52" y2={Mu[1]} /><line x1="58" y1={Mu[1]} x2="58" y2={M[1]} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <circle cx={O[0]} cy={O[1]} r="3.5" fill="#14232b" />
+  <g stroke="#b93a0a" stroke-width="2.6" fill="none"><line x1={M[0]} y1={M[1]} x2={M[0] + 62} y2={M[1]} marker-end="url(#af)" /><line x1={M[0]} y1={M[1]} x2={M[0]} y2={M[1] - 48} marker-end="url(#af)" />
+    <circle cx={M[0]} cy={M[1]} r="8" fill="#fff" stroke-width="2" /><path d={`M${M[0] - 5} ${M[1] - 5} l10 10 M${M[0] + 5} ${M[1] - 5} l-10 10`} stroke-width="1.8" />
+    <line x1={A} y1="16" x2={A} y2={cy - 37} marker-end="url(#af)" /><line x1={B} y1={cy + 78} x2={B} y2={cy + 37} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.dm1} x="52" y={cy + 30} anchor="end" /><Sym s={l.lA} x={(M[0] + A) / 2} y="210" anchor="middle" /><Sym s={l.lB} x={A + 40} y="240" anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.Fa1} x={M[0] + 42} y={M[1] + 24} /><Sym s={l.Fr1} x={M[0] - 6} y={M[1] - 26} anchor="end" /><Sym s={l.Ft} x={M[0] - 12} y={M[1] + 22} anchor="end" /><Sym s={l.RA} x={A + 8} y="32" /><Sym s={l.RB} x={B + 8} y={cy + 72} /></g>
+</svg>

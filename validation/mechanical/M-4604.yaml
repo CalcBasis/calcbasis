@@ -1,0 +1,214 @@
+calculation: mechanical/M-4604
+cases:
+- id: M-4604-V1
+  title: Mesh in the middle
+  kind: hand_calculation
+  source: I = π·50⁴/64 = 306796.158 mm⁴, stiffness 48·E·I/l³ = 219444.474 N/mm. F = √(1500² + 2000²) = 2500 N bends
+    the shaft by 0.01139240 mm. M_b = 2500·240/4 = 150 N·m, σ_b = 12.223100 MPa.
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 2000
+      unit: N
+    core_diameter:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 240
+      unit: mm
+    allowable_deflection:
+      value: 0.02
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0113924035
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_radial:
+        value: 0.00911392283
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_tangential:
+        value: 0.00683544212
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 150.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 12.2230996
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 219.444474
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.9620177
+        unit: percent
+        rel_tol: 1.0e-06
+      required_core_diameter:
+        value: 43.4376524
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4604-X1
+  title: Mesh off the middle with axial force
+  kind: cross_check
+  source: 'l = 250 mm, mesh at 100 mm, F_t1 = 1500, F_r = 3000, F_x1 = 8000 N at the radius of 36 mm. Moment diagrams
+    integrated numerically with a unit load at the mesh: f_t = 0.00608642 mm, f_r = 0.01606815 mm in the worse direction
+    of the axial force. Largest moment √(90² + 352.8²) N·m.'
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 3000
+      unit: N
+    axial_force:
+      value: 8000
+      unit: N
+    worm_diameter:
+      value: 72
+      unit: mm
+    core_diameter:
+      value: 52
+      unit: mm
+    bearing_span:
+      value: 250
+      unit: mm
+    mesh_position:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_radial:
+        value: 0.0160681526
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_tangential:
+        value: 0.00608642143
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.0171822598
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 364.098668
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 26.376014
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4604-B1
+  title: At the limit
+  kind: boundary
+  source: 'The first case with its own deflection as the limit: 100 % and no warning.'
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 2000
+      unit: N
+    core_diameter:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 240
+      unit: mm
+    allowable_deflection:
+      value: 0.0113924035381
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      required_core_diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4604-B2
+  title: Above the limit
+  kind: boundary
+  source: With half of that limit the core has to grow by 2^(1/4).
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 2000
+      unit: N
+    core_diameter:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 240
+      unit: mm
+    allowable_deflection:
+      value: 0.00569620176907
+      unit: mm
+  expect:
+    warnings:
+    - deflection_too_large
+    results:
+      utilization:
+        value: 200.0
+        unit: percent
+        rel_tol: 1.0e-06
+      required_core_diameter:
+        value: 59.4603558
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4604-R1
+  title: Mesh outside the bearings
+  kind: reject
+  source: The mesh at 260 mm is beyond the right bearing.
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 2000
+      unit: N
+    core_diameter:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 240
+      unit: mm
+    mesh_position:
+      value: 260
+      unit: mm
+  expect_error: invalid_value
+- id: M-4604-R2
+  title: Axial force without a lever arm
+  kind: reject
+  source: The axial force needs the diameter of the worm.
+  inputs:
+    tangential_force:
+      value: 1500
+      unit: N
+    radial_force:
+      value: 2000
+      unit: N
+    axial_force:
+      value: 5000
+      unit: N
+    core_diameter:
+      value: 50
+      unit: mm
+    bearing_span:
+      value: 240
+      unit: mm
+  expect_error: missing_input
