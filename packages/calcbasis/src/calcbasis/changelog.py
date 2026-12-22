@@ -147,7 +147,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "(G-8110, G-8111, G-9403, G-9505, L-4201, P-507, P-628, P-629, V-6306, V-6307, V-8402 and "
         "V-8404 to V-8407); frequencies given in Hz, 1/s or rpm were always right.",
         "reason": "The unit library takes a radian as a pure number, so 10 rad/s was read as 10 Hz without an error.",
-        "pr": 0,
+        "pr": 461,
     },
 ]
 
