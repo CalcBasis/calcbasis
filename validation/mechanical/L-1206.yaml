@@ -1,0 +1,149 @@
+calculation: mechanical/L-1206
+cases:
+- id: L-1206-V1
+  title: Office beam over 40 m²
+  kind: hand_calculation
+  source: '6.3.1.2(10): αA = 5/7 x 0.7 + 10/40 = 0.5 + 0.25 = 0.75; 3.0 x 0.75 = 2.25.'
+  inputs:
+    category: B
+    psi_0: 0.7
+    loaded_area:
+      value: 40
+      unit: m^2
+    imposed_load:
+      value: 3.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      area_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_load:
+        value: 2.25
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1206-V2
+  title: Column under five office floors
+  kind: hand_calculation
+  source: '6.3.1.2(11): αn = (2 + 3 x 0.7)/5 = 0.82; 3.0 x 0.82 = 2.46.'
+  inputs:
+    category: B
+    psi_0: 0.7
+    storeys_above: 5
+    imposed_load:
+      value: 3.0
+      unit: kN/m^2
+  expect:
+    warnings:
+    - accompanying
+    results:
+      storey_factor:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_load:
+        value: 2.46
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1206-V3
+  title: Assembly beam over 200 m², floor at 0.6
+  kind: hand_calculation
+  source: αA = 0.5 + 10/200 = 0.55 < 0.6, so 0.6 for category C.
+  inputs:
+    category: C
+    psi_0: 0.7
+    loaded_area:
+      value: 200
+      unit: m^2
+  expect:
+    results:
+      area_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1206-V4
+  title: Dwelling beam over 200 m², no floor
+  kind: hand_calculation
+  source: 'Category A has no 0.6 floor: αA = 0.5 + 0.05 = 0.55.'
+  inputs:
+    category: A
+    psi_0: 0.7
+    loaded_area:
+      value: 200
+      unit: m^2
+  expect:
+    results:
+      area_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1206-V5
+  title: Column under ten floors, area and storeys
+  kind: hand_calculation
+  source: 'αA = 0.5 + 10/25 = 0.9; αn = (2 + 8 x 0.7)/10 = 0.76; reduced load uses αn: 2.0 x 0.76 = 1.52.'
+  inputs:
+    category: A
+    psi_0: 0.7
+    loaded_area:
+      value: 25
+      unit: m^2
+    storeys_above: 10
+    imposed_load:
+      value: 2.0
+      unit: kN/m^2
+  expect:
+    results:
+      area_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_factor:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_load:
+        value: 1.52
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1206-B1
+  title: Small area capped at 1.0
+  kind: boundary
+  source: αA = 0.5 + 10/8 = 1.75, capped at 1.0.
+  inputs:
+    category: B
+    psi_0: 0.7
+    loaded_area:
+      value: 8
+      unit: m^2
+  expect:
+    results:
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1206-B2
+  title: Two storeys above, no reduction
+  kind: boundary
+  source: 'αn applies for n > 2 only: 1.0.'
+  inputs:
+    category: B
+    psi_0: 0.7
+    storeys_above: 2
+  expect:
+    warnings:
+    - no_storey_reduction
+    results:
+      storey_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1206-R1
+  title: Neither area nor storeys
+  kind: reject
+  source: One of loaded_area and storeys_above is needed.
+  inputs:
+    category: B
+    psi_0: 0.7
+  expect_error: missing_input

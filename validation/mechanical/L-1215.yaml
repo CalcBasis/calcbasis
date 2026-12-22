@@ -1,0 +1,125 @@
+calculation: mechanical/L-1215
+cases:
+- id: L-1215-V1
+  title: FL3 forklift, pneumatic tyres
+  kind: published
+  source: 'Table 6.6: Qk 63 kN; φ = 1.40: 88.2 kN; per wheel 44.1; H = 0.3 x 63 = 18.9 kN.'
+  inputs:
+    forklift_class: FL3
+    tyres: pneumatic
+  expect:
+    warnings:
+    - layout
+    results:
+      axle_load:
+        value: 63.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dynamic_axle_load:
+        value: 88.2
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 44.1
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 18.9
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1215-V2
+  title: FL1 forklift, solid tyres
+  kind: published
+  source: 'Qk 26 kN; φ = 2.00: 52 kN; H = 7.8 kN; Table 6.5 a = 0.85 m.'
+  inputs:
+    forklift_class: FL1
+    tyres: solid
+  expect:
+    results:
+      dynamic_axle_load:
+        value: 52.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 7.8
+        unit: kN
+        rel_tol: 1.0e-06
+      axle_track:
+        value: 0.85
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1215-V3
+  title: FL4 forklift, solid tyres
+  kind: published
+  source: Qk 90 kN; 2.00 x 90 = 180 kN; H = 27 kN; net weight 60 kN, hoisting 40 kN.
+  inputs:
+    forklift_class: FL4
+    tyres: solid
+  expect:
+    results:
+      dynamic_axle_load:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+      net_weight:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      hoisting_load:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1215-V4
+  title: FL6 forklift, pneumatic tyres
+  kind: published
+  source: Qk 170 kN; 1.40 x 170 = 238 kN; b 2.30 m, l 5.10 m.
+  inputs:
+    forklift_class: FL6
+    tyres: pneumatic
+  expect:
+    results:
+      dynamic_axle_load:
+        value: 238.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overall_width:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+      overall_length:
+        value: 5.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-1215-B1
+  title: FL5 forklift, pneumatic tyres
+  kind: boundary
+  source: Qk 140 kN; 196 kN; per wheel 98 kN; H = 42 kN.
+  inputs:
+    forklift_class: FL5
+    tyres: pneumatic
+  expect:
+    results:
+      dynamic_axle_load:
+        value: 196.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 98.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 42.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1215-R1
+  title: Class above FL6
+  kind: reject
+  source: Above 110 kN net weight needs a more accurate analysis (6.3.2.3(5)).
+  inputs:
+    forklift_class: FL7
+    tyres: solid
+  expect_error: invalid_value
