@@ -1,0 +1,15 @@
+---
+/** Hub on a shaft and the range of its interference. Slots: d, D, l, u1, u2, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Left: a hub in section on a shaft that carries a torque. Right: a column with a lower and an upper limit; the zone between them is free to use.">
+  <Defs />
+  <rect x="84" y="34" width="110" height="62" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><rect x="84" y="164" width="110" height="62" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><rect x="36" y="96" width="206" height="68" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><path d="M84 96 H194 M84 164 H194" stroke="#b93a0a" stroke-width="2.4" fill="none" />
+  <path d="M226 158 A12 30 0 0 0 226 102" stroke="#b93a0a" stroke-width="2.4" fill="none" marker-end="url(#af)" />
+  <path d="M316 60 H388 V120 H316 Z" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d="M316 120 H388 V216 H316 Z" fill="url(#hatch)" stroke="none" /><path d="M316 22 H388 V60 H316 Z" fill="#f0d3c6" stroke="none" /><path d="M308 60 H396 M308 120 H396" stroke="#b93a0a" stroke-width="2.4" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="16.0" y1="130.0" x2="262.0" y2="130.0" stroke-dasharray="12 4 2 4" /><line x1="56.0" y1="96.0" x2="56.0" y2="164.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M84 34 H8 M84 226 H8" stroke-dasharray="2 4" /><line x1="16.0" y1="34.0" x2="16.0" y2="226.0" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M84 226 V254 M194 226 V254" stroke-dasharray="2 4" /><line x1="84.0" y1="248.0" x2="194.0" y2="248.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="304.0" y1="216.0" x2="432.0" y2="216.0"  /><line x1="316.0" y1="226.0" x2="316.0" y2="10.0" marker-end="url(#ah)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="62" y="124" /><Sym s={l.D} x="22" y="124" /><Sym s={l.l} x="139" y="243" anchor="middle" /></g><g class="sym load halo"><Sym s={l.u1} x="304" y="125" anchor="end" /><Sym s={l.u2} x="304" y="65" anchor="end" /><Sym s={l.T} x="210" y="120" anchor="middle" /></g>
+</svg>

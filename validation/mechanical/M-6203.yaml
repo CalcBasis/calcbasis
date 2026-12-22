@@ -1,0 +1,425 @@
+calculation: mechanical/M-6203
+cases:
+- id: M-6203-V1
+  title: Pitch 12.7 mm, 50.8 mm wide
+  kind: hand_calculation
+  source: Hand calculation; the smallest width by a separate root search.
+  inputs:
+    power:
+      value: 7.0
+      unit: kW
+    service_factor: 1.3
+    teeth_in_mesh: 11.0
+    belt_width:
+      value: 50.8
+      unit: mm
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 7.366
+        unit: m/s
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 9.1
+        unit: kW
+        rel_tol: 1.0e-06
+      base_power:
+        value: 15.2887512
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 1235.40592
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 24.4160802
+        unit: N
+        rel_tol: 1.0e-06
+      required_width:
+        value: 48.3716645
+        unit: mm
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.629877311
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_power:
+        value: 9.62342094
+        unit: kW
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.5609681
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6203-V2
+  title: Few teeth in mesh
+  kind: hand_calculation
+  source: Hand calculation; the smallest width by a separate root search.
+  inputs:
+    power:
+      value: 5.0
+      unit: kW
+    teeth_in_mesh: 4.7
+    belt_width:
+      value: 38.1
+      unit: mm
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect:
+    warnings:
+    - few_teeth
+    results:
+      belt_speed:
+        value: 7.366
+        unit: m/s
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 5.0
+        unit: kW
+        rel_tol: 1.0e-06
+      base_power:
+        value: 15.2887512
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 678.794461
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 24.4160802
+        unit: N
+        rel_tol: 1.0e-06
+      required_width:
+        value: 45.1170666
+        unit: mm
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.453759578
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_power:
+        value: 4.12149082
+        unit: kW
+        rel_tol: 1.0e-06
+      utilization:
+        value: 121.315325
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6203-V3
+  title: Width only
+  kind: hand_calculation
+  source: Hand calculation; the smallest width by a separate root search.
+  inputs:
+    power:
+      value: 0.3
+      unit: kW
+    pitch:
+      value: 5.0
+      unit: mm
+    small_teeth: 20.0
+    small_speed:
+      value: 3000.0
+      unit: rpm
+    teeth_in_mesh: 8.0
+    allowable_tension:
+      value: 250.0
+      unit: N
+    mass_per_length:
+      value: 0.06
+      unit: kg/m
+    base_width:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      belt_speed:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 0.3
+        unit: kW
+        rel_tol: 1.0e-06
+      base_power:
+        value: 1.2425
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 60.0
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 1.5
+        unit: N
+        rel_tol: 1.0e-06
+      required_width:
+        value: 7.19443411
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6203-W1
+  title: Belt too narrow
+  kind: hand_calculation
+  source: Hand calculation; the smallest width by a separate root search.
+  inputs:
+    power:
+      value: 15.0
+      unit: kW
+    teeth_in_mesh: 10.0
+    belt_width:
+      value: 25.4
+      unit: mm
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect:
+    warnings:
+    - belt_too_narrow
+    results:
+      belt_speed:
+        value: 7.366
+        unit: m/s
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 15.0
+        unit: kW
+        rel_tol: 1.0e-06
+      base_power:
+        value: 15.2887512
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 2036.38338
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 24.4160802
+        unit: N
+        rel_tol: 1.0e-06
+      required_width:
+        value: 74.9379216
+        unit: mm
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.285812863
+        unit: '1'
+        rel_tol: 1.0e-06
+      rated_power:
+        value: 4.36117523
+        unit: kW
+        rel_tol: 1.0e-06
+      utilization:
+        value: 343.943988
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6203-W2
+  title: More than the widest belt carries
+  kind: hand_calculation
+  source: Hand calculation; the smallest width by a separate root search.
+  inputs:
+    power:
+      value: 30.0
+      unit: kW
+    teeth_in_mesh: 10.0
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect:
+    warnings:
+    - wider_than_base
+    results:
+      belt_speed:
+        value: 7.366
+        unit: m/s
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      base_power:
+        value: 15.2887512
+        unit: kW
+        rel_tol: 1.0e-06
+      effective_pull:
+        value: 4072.76677
+        unit: N
+        rel_tol: 1.0e-06
+      centrifugal_tension:
+        value: 24.4160802
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6203-B1
+  title: Base width at the base power
+  kind: boundary
+  source: The needed width is the base width.
+  inputs:
+    power:
+      value: 15.2887511532
+      unit: kW
+    teeth_in_mesh: 6.0
+    belt_width:
+      value: 76.2
+      unit: mm
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      mesh_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6203-R1
+  title: One tooth in mesh
+  kind: reject
+  source: The belt would jump.
+  inputs:
+    power:
+      value: 5.0
+      unit: kW
+    teeth_in_mesh: 1.4
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect_error: out_of_scope
+- id: M-6203-R2
+  title: Wider than the base width
+  kind: reject
+  source: The rating ends at the base width.
+  inputs:
+    power:
+      value: 5.0
+      unit: kW
+    teeth_in_mesh: 8.0
+    belt_width:
+      value: 100.0
+      unit: mm
+    pitch:
+      value: 12.7
+      unit: mm
+    small_teeth: 24.0
+    small_speed:
+      value: 1450.0
+      unit: rpm
+    allowable_tension:
+      value: 2100.0
+      unit: N
+    mass_per_length:
+      value: 0.45
+      unit: kg/m
+    base_width:
+      value: 76.2
+      unit: mm
+  expect_error: out_of_scope

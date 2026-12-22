@@ -204,6 +204,11 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "E_ε": r"E_{\varepsilon}",
+    "ΔHRC": r"\Delta HRC",
+    "ΔU": r"\Delta U",
+    "ΔU_z": r"\Delta U_z",
+    "λ_L": r"\lambda_L",
     "ε_tr": r"\varepsilon_{tr}",
     "ε_α0": r"\varepsilon_{\alpha 0}",
     "κ_w": r"\kappa_w",
@@ -613,6 +618,40 @@ MACHINE = {
             r"a = 1 + \left( \frac{s_S}{S} \right)^2, \quad b = 1 + \left( \frac{s_{\sigma}}{\sigma_m} \right)^2",
             r"R = \Phi(\beta), \quad P_f = 1 - R, \quad n_c = \frac{S}{\sigma_m}",
             r"S_{req} = n_{req} \sigma_m, \quad \beta(n_{req}) = \beta_{req} = \Phi^{-1}(R_{req})",
+        ],
+    },
+    "mechanical/M-1201": {
+        "group": "machine-fatigue",
+        "slug": "m-1201-shoulder-fillet",
+        "featured_case": "M-1201-V1",
+        "guidance": (
+            "Use this wherever a shaft changes its diameter. The stress bunches up in the fillet, and most "
+            "broken shafts start to crack there. A larger radius helps most. A tiny radius can triple the "
+            "stress even at a small step. Take the factor to the notch factor calculation next when the load "
+            "changes."
+        ),
+        "formulas_latex": [
+            r"K_t, K_b, K_{\tau} = f\left( \frac{r}{d}, \frac{D}{d} \right), \quad 0.01 \le \frac{r}{d} \le 0.5, \; 1.01 \le \frac{D}{d} \le 3",
+            r"\sigma_t = \frac{4 F}{\pi d^2}, \quad \sigma_b = \frac{32 M}{\pi d^3}, \quad \tau = \frac{16 T}{\pi d^3}",
+            r"\sigma_{tk} = K_t \sigma_t, \quad \sigma_{bk} = K_b \sigma_b, \quad \tau_k = K_{\tau} \tau",
+            r"\sigma_v = \sqrt{(|\sigma_{tk}| + \sigma_{bk})^2 + 3 \tau_k^2}, \quad S_F = \frac{R_e}{\sigma_v}",
+        ],
+    },
+    "mechanical/M-1202": {
+        "group": "machine-fatigue",
+        "slug": "m-1202-shaft-groove",
+        "featured_case": "M-1202-V1",
+        "guidance": (
+            "Use this for grooves with a round bottom, such as run-outs for grinding or thread cutting. A "
+            "groove is worse than a shoulder of the same depth and radius, because the force has to squeeze "
+            "in and spread out again. Make the radius as large as the groove allows. Grooves for retaining "
+            "rings have sharp corners and lie outside this calculation."
+        ),
+        "formulas_latex": [
+            r"K_t, K_b, K_{\tau} = f\left( \frac{r}{d}, \frac{D}{d} \right), \quad 0.01 \le \frac{r}{d} \le 0.5, \; 1.01 \le \frac{D}{d} \le 3",
+            r"\sigma_t = \frac{4 F}{\pi d^2}, \quad \sigma_b = \frac{32 M}{\pi d^3}, \quad \tau = \frac{16 T}{\pi d^3}",
+            r"\sigma_{tk} = K_t \sigma_t, \quad \sigma_{bk} = K_b \sigma_b, \quad \tau_k = K_{\tau} \tau",
+            r"\sigma_v = \sqrt{(|\sigma_{tk}| + \sigma_{bk})^2 + 3 \tau_k^2}, \quad S_F = \frac{R_e}{\sigma_v}",
         ],
     },
     "mechanical/M-1204": {
@@ -1038,6 +1077,25 @@ MACHINE = {
             r"h_{req} = \lambda_{req}\, \sigma",
             r"f_{\eta} = \left( \frac{\lambda_{req}}{\lambda} \right)^{1/n}, \quad n = 0.68 \text{ (point) or } 0.70 \text{ (line)}",
             r"\sigma_{lim} = \frac{h_{min}}{\lambda_{req}}",
+        ],
+    },
+    "mechanical/M-1416": {
+        "group": "contact-lubrication",
+        "slug": "m-1416-film-corrections",
+        "featured_case": "M-1416-V4",
+        "guidance": (
+            "Use this after a film thickness from a calculation for cool, plentiful oil. At high speed the "
+            "oil warms up before it enters the contact, gets thinner and builds less film. When little oil "
+            "lies in front of the contact, the film shrinks again. The flooded distance tells how far ahead "
+            "the oil must reach for a full film."
+        ),
+        "formulas_latex": [
+            r"L = \frac{\beta \eta_0 u^2}{K_f}",
+            r"C_t = \frac{1 - 13.2 \frac{p_H}{E'} L^{0.42}}{1 + 0.213 \left( 1 + 2.23 A_c^{0.83} \right) L^{0.64}}",
+            r"m = \frac{x_i}{b}, \quad m_c = 1 + 3.06 \left[ \left( \frac{R_x}{b} \right)^2 \frac{C_t h_c}{R_x} \right]^{0.58}",
+            r"m_m = 1 + 3.34 \left[ \left( \frac{R_x}{b} \right)^2 \frac{C_t h_{min}}{R_x} \right]^{0.56}, \quad m_f = \max(m_c, m_m), \quad x_f = m_f b",
+            r"C_{sc} = \left( \frac{m - 1}{m_c - 1} \right)^{0.29} \le 1, \quad C_s = \left( \frac{m - 1}{m_m - 1} \right)^{0.25} \le 1",
+            r"h_{c,r} = C_t C_{sc} h_c, \quad h_{min,r} = C_t C_s h_{min}, \quad p = C_t C_s",
         ],
     },
     "mechanical/M-1417": {
@@ -1750,6 +1808,27 @@ MACHINE = {
             r"\sigma_s = p_{max} \ \text{(solid)}, \quad \sigma_s = \frac{2\, p_{max}}{1 - q^2} \ \text{(hollow)}",
         ],
     },
+    "mechanical/M-2402": {
+        "group": "interference-fits",
+        "slug": "m-2402-required-interference",
+        "featured_case": "M-2402-V1",
+        "guidance": (
+            "Use this to choose the fit for a hub that is pressed or shrunk onto a shaft. Start from the load "
+            "and read off the smallest interference that still holds it. Rough surfaces lose part of it, "
+            "because their peaks are flattened. The upper limit keeps the hub from yielding. Pick a shaft "
+            "tolerance that lies between the two deviations."
+        ),
+        "formulas_latex": [
+            r"F_R = S_r \sqrt{\left( \frac{2 T}{d} \right)^2 + F_a^2}, \quad p_{min} = \frac{F_R}{\mu \pi d l}",
+            r"Q = \frac{d}{D}, \quad q = \frac{d_i}{d}",
+            r"Z_{min} = p_{min} d \left[ \frac{1}{E_h} \left( \frac{1 + Q^2}{1 - Q^2} + \nu_h \right) + \frac{1}{E_s} \left( \frac{1 + q^2}{1 - q^2} - \nu_s \right) \right]",
+            r"G = k_G (Rz_s + Rz_h) + \Delta U, \quad U_{min} = Z_{min} + G",
+            r"\text{hub: } p_{max} = \frac{R_{eh}}{S_F} \frac{1 - Q^2}{\sqrt{3 + Q^4}}",
+            r"\text{solid shaft: } p_{max} = \frac{R_{es}}{S_F}; \quad \text{hollow: } p_{max} = \frac{R_{es}}{S_F} \frac{1 - q^2}{2}",
+            r"U_{max} = Z_{min} \frac{p_{max}}{p_{min}} + G, \quad \Delta U_z = U_{max} - U_{min}",
+            r"ei = U_{min} + T_h, \quad es = U_{max}, \quad T_s = es - ei",
+        ],
+    },
     "mechanical/M-2403": {
         "group": "interference-fits",
         "slug": "m-2403-yielding-press-fit",
@@ -2326,6 +2405,24 @@ MACHINE = {
             r"\theta_i = \frac{360^\circ}{Z (1 + \gamma)}, \quad \theta_e = \frac{360^\circ}{Z (1 - \gamma)}",
         ],
     },
+    "mechanical/M-3111": {
+        "group": "rolling-bearings",
+        "slug": "m-3111-hot-hardness",
+        "featured_case": "M-3111-V1",
+        "guidance": (
+            "Use this for bearings in ovens, turbines and hot gearboxes. Steel gets softer as it warms, and "
+            "soft raceways tire sooner: one point of Rockwell hardness costs about a tenth of the life. "
+            "Common bearing steel does well up to about 120 °C. Above that, tool steels keep their hardness "
+            "better. Below 58 HRC the bearing should be made of another steel."
+        ),
+        "formulas_latex": [
+            r"\Delta HRC = \alpha (t - 22)^{\beta}, \quad HRC_t = HRC_0 - \Delta HRC",
+            r"\text{AISI 52100: } \alpha = 0.00092, \; \beta = 1.6, \; t \le 260 \text{ °C}",
+            r"\text{AISI M-50: } \alpha = 0.00133, \; \beta = 1.4, \; t \le 538 \text{ °C}",
+            r"LF = e^{0.1 (HRC_t - 60)}, \quad f_t = LF^{1/p}",
+            r"C_t = f_t C, \quad L_t = LF \cdot L_{10h}",
+        ],
+    },
     "mechanical/M-3113": {
         "group": "rolling-bearings",
         "slug": "m-3113-bearing-load-distribution",
@@ -2361,6 +2458,26 @@ MACHINE = {
             r"\delta = \delta_i + \delta_e, \quad K_n = \frac{Q}{\delta^{1.5}}, \quad c_n = \frac{1.5 Q}{\delta}",
         ],
     },
+    "mechanical/M-3118": {
+        "group": "rolling-bearings",
+        "slug": "m-3118-hybrid-bearing",
+        "featured_case": "M-3118-V4",
+        "guidance": (
+            "Use this before you swap steel balls for ceramic ones. Ceramic balls are light and run cool, "
+            "which helps at high speed. But they are stiffer, so the contact gets smaller and the stress in "
+            "the steel rings goes up. At the same load the calculated life falls. In light, fast spindles "
+            "that rarely matters; under heavy or static load it does."
+        ),
+        "formulas_latex": [
+            r"e = \frac{2 a_s}{a_s + a_c}, \quad a_s = \frac{1 - \nu_s^2}{E_s}, \quad a_c = \frac{1 - \nu_c^2}{E_c}",
+            r"\text{balls: } s = e^{2/3}, \; LF_r = s^{-9}; \quad \text{rollers: } s = e^{1/2}, \; LF_r = s^{-8}",
+            r"x = \lambda_L^{-1.11}",
+            r"\text{deep groove, roller: } LF = LF_r \left( \frac{1 + 2 x}{1 + x} \right)^{1/1.11}",
+            r"\text{angular contact: } LF = LF_r \left( \frac{2 + x}{1 + x} \right)^{1/1.11}",
+            r"f_C = LF^{1/p}, \; p = 3 \text{ or } 4; \quad f_0 = s^{-3} \text{ or } s^{-2} \quad \text{(balls or rollers)}",
+            r"L_h = LF \cdot L_s, \quad C_h = f_C C, \quad C_{0h} = f_0 C_0, \quad p_h = s p_s",
+        ],
+    },
     "mechanical/M-3201": {
         "group": "rolling-bearings",
         "slug": "m-3201-bearing-friction-heat",
@@ -2375,6 +2492,22 @@ MACHINE = {
             r"P_V = 2 \pi M n",
             r"\Delta t = \frac{P_V + P_o}{k A}, \quad t = t_a + \Delta t",
             r"P_{lim} = k A (t_{lim} - t_a) - P_o",
+        ],
+    },
+    "mechanical/M-3208": {
+        "group": "rolling-bearings",
+        "slug": "m-3208-grease-life",
+        "featured_case": "M-3208-V1",
+        "guidance": (
+            "Use this to plan when a bearing needs new grease. Grease often gives up long before the steel "
+            "does. Heat is its worst enemy: about 15 °C more halves its life. High speed shortens it too. "
+            "Refill at a part of the calculated life, a third or a half, since single bearings differ a lot."
+        ),
+        "formulas_latex": [
+            r"DN = \frac{N (d + D)}{2}, \quad u = \frac{k_f DN}{300000}, \quad f_N = 10^{-10^{-6} k_f DN}",
+            r"\log L_G = -2.60 + \frac{2450}{t + 273} - 10^{-6} k_f DN, \quad t \ge 70 \text{ °C}",
+            r"t_f = c L_G",
+            r"t_{max} = \frac{2450}{\log L_w + 2.60 + 10^{-6} k_f DN} - 273",
         ],
     },
     "mechanical/M-3212": {
@@ -2676,6 +2809,24 @@ MACHINE = {
             r"pv = p_{max} v, \quad P_R = R v, \quad U = \frac{p_{max}}{p_{zul}}",
         ],
     },
+    "mechanical/M-3501": {
+        "group": "linear-motion",
+        "slug": "m-3501-linear-guide-life",
+        "featured_case": "M-3501-V1",
+        "guidance": (
+            "Use this to size the rails of a machine slide. Take the load on one carriage, not on the whole "
+            "table. Shocks and vibration cost a lot: doubling the load cuts the life of a ball guide to an "
+            "eighth. Check whether the maker rates the guide for 50 or for 100 km, since the numbers are not "
+            "alike."
+        ),
+        "formulas_latex": [
+            r"f = \frac{f_H f_T f_C}{f_W}",
+            r"L = L_0 \left( \frac{f C}{P} \right)^p, \quad p = 3 \text{ (balls)}, \; \tfrac{10}{3} \text{ (rollers)}, \quad L_{10} = L_0 \left( \frac{C}{P} \right)^p",
+            r"v_m = 2 s n, \quad L_h = \frac{1000 L}{60 v_m}",
+            r"C_{req} = \frac{P}{f} \left( \frac{L_w}{L_0} \right)^{1/p}, \quad C' = C \left( \frac{L_0}{L_0'} \right)^{1/p}",
+            r"S_0 = \frac{f_H f_T f_C C_0}{P_{max}}",
+        ],
+    },
     "mechanical/M-3503": {
         "group": "linear-motion",
         "slug": "m-3503-linear-carriage-loads",
@@ -2695,6 +2846,24 @@ MACHINE = {
             r"H_i = h_0 + h_1 x_i, \quad \sum H_i = \sum F_{yj}, \quad \sum H_i x_i = M_z",
             r"P = \max(|V_i| + |H_i|), \quad S_0 = \frac{C_0}{P}, \quad L = L_0 \left( \frac{C}{P} \right)^p",
             r"p = 3 \text{ (ball)}, \quad p = \frac{10}{3} \text{ (roller)}",
+        ],
+    },
+    "mechanical/M-3507": {
+        "group": "linear-motion",
+        "slug": "m-3507-ball-spline-life",
+        "featured_case": "M-3507-V3",
+        "guidance": (
+            "Use this for shafts that slide along their nut and carry torque at once, as in robots and "
+            "drilling heads. If torque acts alone, compare it with the torque rating. If a side load joins "
+            "it, both are turned into one equal side load. A tilting moment on a single nut is hard on the "
+            "balls; two nuts apart from each other take it far better."
+        ),
+        "formulas_latex": [
+            r"P_E = P_r + K M + \frac{4 T}{i d_p \cos \alpha}",
+            r"\text{torque alone: } L_{10} = 50 \left( \frac{C_T}{T} \right)^3 \text{ km}; \quad \text{otherwise } 50 \left( \frac{C}{P_E} \right)^3 \text{ km}",
+            r"L = L_{10} \left( \frac{f_T f_C}{f_W} \right)^3",
+            r"S_0 = \frac{f_T f_C C_{0T}}{k_{max} T} \text{ or } \frac{f_T f_C C_0}{k_{max} P_E}",
+            r"v_m = 2 s n, \quad L_h = \frac{1000 L}{60 v_m}",
         ],
     },
     "mechanical/M-4002": {
@@ -3248,6 +3417,29 @@ MACHINE = {
             r"F_n = \frac{\sqrt{F_{t1}^2 + F_{x1}^2} \cos \rho'}{\cos \alpha_n}, \quad F_r = F_n \sin \alpha_n",
             r"\mu \ge \mu_s = \tan \gamma \cos \alpha_n \quad \text{(self-locking)}",
             r"v_g = \frac{\pi n_1 d_1}{60 \cos \gamma}, \quad P_v = P_{in} (1 - \eta)",
+        ],
+    },
+    "mechanical/M-4603": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4603-worm-gear-rating",
+        "featured_case": "M-4603-V1",
+        "guidance": (
+            "Use this to rate a worm gear for power and life. The wheel is usually of bronze and wears before "
+            "the steel worm does. The smallest of the four torques counts. Read the speed and material "
+            "factors from the standard for your materials and speeds. Then check separately that the box can "
+            "get rid of its heat."
+        ),
+        "formulas_latex": [
+            r"\tan \gamma = \frac{z_1}{q}, \quad d_1 = q m, \quad d_2 = z_2 m, \quad n_2 = \frac{n_1 z_1}{z_2}",
+            r"v_s = \frac{\pi d_1 n_1}{60000 \cos \gamma}",
+            r"k_c = \left( \frac{27000}{1000 + t} \right)^{1/3}, \quad k_b = \left( \frac{26200}{200 + t} \right)^{1/7}, \quad t \text{ in h}",
+            r"Y = \frac{Y_z b}{2 m \sqrt{q + 1}}",
+            r"T_{c1} = 0.00191 k_c X_{c1} S_{c1} Y d_2^{1.8} m, \quad T_{c2}: X_{c2} S_{c2}",
+            r"l_r = (d_{a1} + 2 c) \arcsin \frac{b}{d_{a1} + 2 c}, \quad d_{a1} = m (q + 2), \quad c = 0.2 m \cos \gamma",
+            r"T_{b1} = 0.0018 k_b X_{b1} S_{b1} m l_r d_2 \cos \gamma, \quad T_{b2}: X_{b2} S_{b2}",
+            r"T_{zul} = \min(T_{c1}, T_{c2}, T_{b1}, T_{b2}), \quad P_2 = \frac{\pi T_{zul} n_2}{30000}, \quad S = \frac{T_{zul}}{T_2}",
+            r"T_m = \min(0.00382 S_{c2} Y d_2^{1.8} m, \; 0.004 S_{b2} l_r d_2 m \cos \gamma)",
+            r"\eta = \frac{\tan \gamma}{\tan(\gamma + \arctan \mu)}",
         ],
     },
     "mechanical/M-4604": {
@@ -3827,6 +4019,26 @@ MACHINE = {
             r"L_1 = L_0 + s_1, \quad L_2 = L_0 + s_2",
         ],
     },
+    "mechanical/M-5204": {
+        "group": "springs",
+        "slug": "m-5204-extension-spring-fatigue",
+        "featured_case": "M-5204-V1",
+        "guidance": (
+            "Use this for a pull spring that works all day. Such springs often break not in the coils but at "
+            "the hook, where the wire is bent sharply and the force also bends it. Give the hook a large "
+            "radius and the bend at its foot too. The smallest of the three safeties decides. If the hook is "
+            "the weak spot, a smaller load swing helps more than thicker coils."
+        ),
+        "formulas_latex": [
+            r"\text{coils: } \tau = k\!\left( \frac{D}{d} \right) \frac{8 D F}{\pi d^3}; \quad \text{bend: } \tau_t = k\!\left( \frac{2 r_t}{d} \right) \frac{8 D F}{\pi d^3}",
+            r"k(w) = \frac{4 w - 1}{4 w - 4} + \frac{0.615}{w}",
+            r"\text{hook: } \sigma = q \frac{32 F r_h}{\pi d^3} + \frac{4 F}{\pi d^2}",
+            r"q = \frac{(r_n - r_i) d}{8 (r_h - r_n) r_i}, \quad r_i = r_h - \frac{d}{2}, \quad r_n = \frac{r_h + \sqrt{r_h^2 - d^2 / 4}}{2}",
+            r"\tau_W = \frac{\tau_{Da}}{1 - \tau_{Dm} / \tau_B}, \quad S_K = \frac{1 - \tau_1 / \tau_B}{\tau_a (1 / \tau_W + 1 / \tau_B)}, \quad S_B: \tau_t",
+            r"\sigma_W = \frac{\sigma_{Da}}{1 - \sigma_{Dm} / R_m}, \quad S_A = \frac{1 - \sigma_1 / R_m}{\sigma_a (1 / \sigma_W + 1 / R_m)}",
+            r"S_h = \min(S_K, S_A, S_B), \quad F_{zul} = F_1 + (F_2 - F_1) \frac{S_h}{S}",
+        ],
+    },
     "mechanical/M-5301": {
         "group": "springs",
         "slug": "m-5301-torsion-spring-rate",
@@ -3857,6 +4069,25 @@ MACHINE = {
             r"D_{i\varphi} = D_{\varphi} - d, \quad D_{e\varphi} = D_{\varphi} + d",
             r"L_{K0} = (n + 1) d + n a, \quad L_K = (n_{\varphi} + 1) d + n a",
             r"S_d = D_{i\varphi} - D_d, \quad \varphi_d = 360^\circ n \left( \frac{D}{D_d + d} - 1 \right)",
+        ],
+    },
+    "mechanical/M-5303": {
+        "group": "springs",
+        "slug": "m-5303-torsion-spring-fatigue",
+        "featured_case": "M-5303-V1",
+        "guidance": (
+            "Use this for springs in hinges, levers and clips that turn back and forth many times. The wire "
+            "is bent, and the stress is highest at the inner side of the coil. A tightly wound spring suffers "
+            "more there. Load the spring so that it winds up, not so that it opens. The legs need their own "
+            "check if they are bent sharply."
+        ),
+        "formulas_latex": [
+            r"q = \frac{(r_n - r_i) d}{8 (r - r_n) r_i}, \quad r = \frac{D}{2}, \quad r_i = r - \frac{d}{2}, \quad r_n = \frac{r + \sqrt{r^2 - d^2 / 4}}{2}",
+            r"\sigma_1 = q \frac{32 M_1}{\pi d^3}, \quad \sigma_2 = q \frac{32 M_2}{\pi d^3}, \quad w = \frac{D}{d}",
+            r"\sigma_a = \frac{\sigma_2 - \sigma_1}{2}, \quad \sigma_m = \frac{\sigma_2 + \sigma_1}{2}",
+            r"\sigma_W = \frac{\sigma_{Da}}{1 - \sigma_{Dm} / R_m}, \quad \sigma_A = \sigma_W \left( 1 - \frac{\sigma_m}{R_m} \right)",
+            r"S_h = \frac{1 - \sigma_1 / R_m}{\sigma_a (1 / \sigma_W + 1 / R_m)}, \quad S_v = \frac{1}{\sigma_a / \sigma_W + \sigma_m / R_m}",
+            r"M_{zul} = M_1 + (M_2 - M_1) \frac{S_h}{S}, \quad S_S = \frac{R_e \pi d^3}{32 M_2}",
         ],
     },
     "mechanical/M-5305": {
@@ -4142,6 +4373,22 @@ MACHINE = {
             r"\varphi = \frac{T}{k_{\varphi}}, \quad f_a = \frac{F_a}{k_a}, \quad f_r = \frac{F_r}{k_r}, \quad \gamma = \frac{\sqrt{\tau_t^2 + \tau_a^2}}{G}",
         ],
     },
+    "mechanical/M-5603": {
+        "group": "isolation-buffers",
+        "slug": "m-5603-shore-hardness-modulus",
+        "featured_case": "M-5603-V1",
+        "guidance": (
+            "Use this when a data sheet states only the hardness of a rubber and you need its stiffness for a "
+            "mount, a seal or a buffer. A small needle measures how far the rubber gives way. The two "
+            "relations differ, and real compounds scatter around both. So treat the modulus as a first "
+            "estimate and test the part when the stiffness matters."
+        ),
+        "formulas_latex": [
+            r"S = 100 \, \mathrm{erf}\!\left( 3.186 \cdot 10^{-4} \sqrt{E_{BS}} \right), \quad E_{BS} \text{ in Pa}",
+            r"E_G = \frac{0.0981 (56 + 7.62336 S)}{0.137505 (254 - 2.54 S)} \text{ in MPa}",
+            r"G = \frac{E_{BS}}{3}",
+        ],
+    },
     "mechanical/M-5604": {
         "group": "isolation-buffers",
         "slug": "m-5604-vibration-isolation",
@@ -4231,6 +4478,25 @@ MACHINE = {
             r"T_m = \frac{T_A J_2 + T_L J_1}{J_1 + J_2}",
             r"T_S = S T_m, \quad u_S = \frac{T_S}{T_{Kmax}}",
             r"u_n = \frac{n}{n_{max}}",
+        ],
+    },
+    "mechanical/M-7002": {
+        "group": "couplings",
+        "slug": "m-7002-elastic-coupling-selection",
+        "featured_case": "M-7002-V1",
+        "guidance": (
+            "Use this to pick a coupling with a rubber or plastic insert from a catalogue. The steady torque "
+            "alone is not enough. Starting a motor gives a kick, and the coupling feels the share of it that "
+            "has to speed up the other side. Heat softens the insert, and many starts per hour tire it. All "
+            "three ratings must hold. For piston engines look at the vibration of the whole drive first."
+        ),
+        "formulas_latex": [
+            r"T_N = \frac{30 P}{\pi n}, \quad T_{KN,req} = T_N S_t",
+            r"M_A = \frac{J_L}{J_A + J_L}, \quad M_L = \frac{J_A}{J_A + J_L}",
+            r"T_{SA} = T_{AS} M_A S_A, \quad T_{SL} = T_{LS} M_L S_A",
+            r"T_{Kmax,req} = \max(T_{SA}, T_{SL}) S_z S_t + T_N S_t",
+            r"T_{KW,req} = T_W S_t",
+            r"u_N = \frac{T_{KN,req}}{T_{KN}}, \quad u_{max} = \frac{T_{Kmax,req}}{T_{Kmax}}, \quad u_W = \frac{T_{KW,req}}{T_{KW}}, \quad u = \max(u_N, u_{max}, u_W)",
         ],
     },
     "mechanical/M-7003": {
@@ -4578,6 +4844,27 @@ MACHINE = {
             r"S_L = \left( \frac{L_h}{L_w} \right)^{1/m}",
         ],
     },
+    "mechanical/M-6011": {
+        "group": "belt-drives",
+        "slug": "m-6011-round-belt-drive",
+        "featured_case": "M-6011-V1",
+        "guidance": (
+            "Use this for small drives and roller conveyors with a stretchy round belt welded to length. No "
+            "tensioner is needed: the belt is cut a few percent too short and pulls itself tight. Shorter "
+            "belts carry more but load the shafts more. Keep the pulleys large enough, since a thick belt on "
+            "a small pulley is bent hard. A crossed belt turns the second pulley the other way."
+        ),
+        "formulas_latex": [
+            r"\sin \gamma = \frac{|D_2 - D_1|}{2 C}, \quad \text{crossed: } \frac{D_1 + D_2}{2 C}",
+            r"\text{open: } L = 2 C \cos \gamma + \frac{\pi}{2} (D_1 + D_2) + \gamma |D_2 - D_1|, \quad \beta = \pi - 2 \gamma",
+            r"\text{crossed: } L = 2 C \cos \gamma + \frac{\pi + 2 \gamma}{2} (D_1 + D_2), \quad \beta = \pi + 2 \gamma",
+            r"L_0 = \frac{L}{1 + \varepsilon}, \quad F_0 = E_{\varepsilon} \varepsilon \frac{\pi d^2}{4}, \quad F_s = 2 F_0 \sin \frac{\beta}{2}",
+            r"v = \frac{\pi D_1 n_1}{60}, \quad \mu' = \frac{\mu}{\sin(\varphi / 2)}, \quad m = e^{\mu' \beta}",
+            r"F_{max} = 2 (F_0 - q v^2) \frac{m - 1}{m + 1}, \quad T_{max} = \frac{F_{max} D_1}{2}, \quad P_{max} = F_{max} v",
+            r"F_u = \frac{P}{v}, \quad S = \frac{F_{max}}{F_u}, \quad F_1 = F_0 + \frac{F_u}{2}",
+            r"\varepsilon_b = \frac{d}{\min(D_1, D_2)}, \quad \varepsilon_t = \varepsilon + \varepsilon_b",
+        ],
+    },
     "mechanical/M-6103": {
         "group": "belt-drives",
         "slug": "m-6103-v-belt-count",
@@ -4594,6 +4881,25 @@ MACHINE = {
             r"N_0 = \frac{P_a}{P_1}, \quad N = \lceil N_0 \rceil",
             r"\beta = 2 \arccos \frac{D - d}{2 C}",
             r"v = \frac{\pi d n}{60}, \quad S = \frac{D}{d}",
+        ],
+    },
+    "mechanical/M-6104": {
+        "group": "belt-drives",
+        "slug": "m-6104-v-belt-tensioning",
+        "featured_case": "M-6104-V1",
+        "guidance": (
+            "Use this to set the tension of V-belts in the workshop. Press on the middle of the free span "
+            "with a spring scale and read how far it gives way. If the force is too small, the belt slips and "
+            "gets hot; if it is too large, the bearings suffer. Set new belts tighter, because they stretch a "
+            "little in the first hours. You can also pluck the belt and measure its tone."
+        ),
+        "formulas_latex": [
+            r"a = \sqrt{\left( \frac{l}{2} \right)^2 + f^2}, \quad f = 0.016 l \text{ if not given}",
+            r"\Delta F = \frac{EA (2 a - l)}{L}",
+            r"F_p = \frac{2 (F_0 + \Delta F) f}{a}, \quad F_0 = \frac{F_p a}{2 f} - \Delta F",
+            r"F_{pw} = \frac{2 (F_w + \Delta F) f}{a}, \quad F_{pn} = \frac{2 (k_n F_0 + \Delta F) f}{a}",
+            r"F_s = 2 z F_0 \sin \frac{\beta}{2}, \quad F_z = z F_0, \quad f_1 = \frac{1}{2 l} \sqrt{\frac{F_0}{q}}",
+            r"p = \frac{F_0}{F_w}, \quad c = \frac{2 \Delta F f}{a F_p}",
         ],
     },
     "mechanical/M-6108": {
@@ -4629,6 +4935,25 @@ MACHINE = {
             r"L = 2 C \cos \gamma + \frac{\pi}{2} (d_1 + d_2) + \gamma |d_2 - d_1|",
             r"z_b = \frac{L}{p} \quad \text{(whole number)}",
             r"\beta = 180^\circ - 2 \gamma, \quad z_e = \left\lfloor \frac{z_{min}\, \beta}{360^\circ} \right\rfloor",
+        ],
+    },
+    "mechanical/M-6203": {
+        "group": "belt-drives",
+        "slug": "m-6203-synchronous-belt-width",
+        "featured_case": "M-6203-V1",
+        "guidance": (
+            "Use this to find how wide a timing belt must be. Take the allowable tension and the mass of the "
+            "belt from the standard or the maker, for the base width of that pitch. A wide belt carries a "
+            "little more per millimetre than a narrow one. With fewer than six teeth in mesh the belt carries "
+            "clearly less, so use a larger small pulley or a longer centre distance."
+        ),
+        "formulas_latex": [
+            r"v = \frac{p z_1 n_1}{60}, \quad P_0 = (T_a - m v^2) v, \quad F_c = m v^2",
+            r"k_z = 1 \; (z_m \ge 6), \quad k_z = 1 - 0.2 (6 - z_m) \; (z_m < 6), \quad z_m \text{ rounded down}",
+            r"k_w = \left( \frac{b_s}{b_{so}} \right)^{1.14}",
+            r"P = \left( k_z k_w T_a - \frac{b_s}{b_{so}} m v^2 \right) v",
+            r"P_d = K P_n, \quad F_u = \frac{P_d}{v}, \quad u = \frac{P_d}{P}",
+            r"b_{min}: \; P(b_{min}) = P_d",
         ],
     },
     "mechanical/M-6206": {

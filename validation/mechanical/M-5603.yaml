@@ -1,0 +1,138 @@
+calculation: mechanical/M-5603
+cases:
+- id: M-5603-V1
+  title: Shore A 60
+  kind: hand_calculation
+  source: Inverse error function (SciPy) and Gent's relation in his own arrangement.
+  inputs:
+    hardness: 60.0
+  expect:
+    no_warnings: true
+    results:
+      modulus_bs:
+        value: 3.48908725
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_gent:
+        value: 3.6050727
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 1.16302908
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5603-V2
+  title: Shore A 45
+  kind: hand_calculation
+  source: Inverse error function (SciPy) and Gent's relation in his own arrangement.
+  inputs:
+    hardness: 45.0
+  expect:
+    no_warnings: true
+    results:
+      modulus_bs:
+        value: 1.76007974
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_gent:
+        value: 2.03789936
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 0.586693248
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5603-V3
+  title: Shore A 80
+  kind: hand_calculation
+  source: Inverse error function (SciPy) and Gent's relation in his own arrangement.
+  inputs:
+    hardness: 80.0
+  expect:
+    no_warnings: true
+    results:
+      modulus_bs:
+        value: 8.09003932
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_gent:
+        value: 9.35137495
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 2.69667977
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5603-V4
+  title: Hardness from a modulus of 4 MPa
+  kind: hand_calculation
+  source: Inverse error function (SciPy) and Gent's relation in his own arrangement.
+  inputs:
+    modulus:
+      value: 4.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      hardness_bs:
+        value: 63.2484455
+        unit: '1'
+        rel_tol: 1.0e-06
+      hardness_gent:
+        value: 62.5723012
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5603-W1
+  title: Soft rubber
+  kind: hand_calculation
+  source: Inverse error function (SciPy) and Gent's relation in his own arrangement.
+  inputs:
+    hardness: 30.0
+  expect:
+    warnings:
+    - gent_too_soft
+    results:
+      modulus_bs:
+        value: 0.731345538
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_gent:
+        value: 1.14237173
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5603-B1
+  title: There and back
+  kind: boundary
+  source: The modulus of Shore A 70 gives back 70.
+  inputs:
+    modulus:
+      value: 5.29128620062
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      hardness_bs:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5603-R1
+  title: Hard plastic
+  kind: reject
+  source: The scale A ends below this hardness.
+  inputs:
+    hardness: 98.0
+  expect_error: out_of_scope
+- id: M-5603-R2
+  title: Both given
+  kind: reject
+  source: Only one of the two may be given.
+  inputs:
+    hardness: 60.0
+    modulus:
+      value: 3.0
+      unit: MPa
+  expect_error: conflicting_inputs
