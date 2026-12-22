@@ -1,0 +1,166 @@
+calculation: mechanical/L-3213
+cases:
+- id: L-3213-V1
+  title: Short circular mast
+  kind: hand_calculation
+  source: 'l = 10 m < 15: λ = 10/1 = 10: ψ = 0.695 (φ = 1).'
+  inputs:
+    section: circular
+    length:
+      value: 10
+      unit: m
+    width:
+      value: 1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      effective_slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_effect_factor:
+        value: 0.695
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-V2
+  title: Chimney 60 m, 2 m
+  kind: hand_calculation
+  source: 0.7 x 30 = 21; ψ = 0.695 + 0.22 log(2.1)/log(7).
+  inputs:
+    section: circular
+    length:
+      value: 60
+      unit: m
+    width:
+      value: 2
+      unit: m
+  expect:
+    results:
+      effective_slenderness:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_effect_factor:
+        value: 0.778881682
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-V3
+  title: Rectangular member of intermediate length
+  kind: hand_calculation
+  source: 'l = 32.5 m is midway: k = 1.7; λ = 1.7 x 20 = 34.'
+  inputs:
+    section: other
+    length:
+      value: 32.5
+      unit: m
+    width:
+      value: 1.625
+      unit: m
+  expect:
+    results:
+      effective_slenderness:
+        value: 34.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_effect_factor:
+        value: 0.833357156
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-V4
+  title: Lattice with φ = 0.5
+  kind: hand_calculation
+  source: 'λ = 2 x 10/2 = 10: curve 0.5 gives 0.91.'
+  inputs:
+    section: other
+    length:
+      value: 10
+      unit: m
+    width:
+      value: 2
+      unit: m
+    solidity: 0.5
+  expect:
+    results:
+      end_effect_factor:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-V5
+  title: Solidity between curves
+  kind: hand_calculation
+  source: 'λ = 10, φ = 0.7 midway between 0.5 and 0.9: (0.91 + 0.875)/2.'
+  inputs:
+    section: other
+    length:
+      value: 10
+      unit: m
+    width:
+      value: 2
+      unit: m
+    solidity: 0.7
+  expect:
+    results:
+      end_effect_factor:
+        value: 0.8925
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-V6
+  title: Member between end plates
+  kind: hand_calculation
+  source: 'l/b = 20 raised to 70: ψ = 0.915.'
+  inputs:
+    section: other
+    length:
+      value: 10
+      unit: m
+    width:
+      value: 0.5
+      unit: m
+    position: end_plates
+  expect:
+    results:
+      effective_slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_effect_factor:
+        value: 0.915
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-B1
+  title: Upper limit 70
+  kind: boundary
+  source: 2 x 14/0.2 = 140, limited to 70.
+  inputs:
+    section: other
+    length:
+      value: 14
+      unit: m
+    width:
+      value: 0.2
+      unit: m
+  expect:
+    results:
+      effective_slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_effect_factor:
+        value: 0.915
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3213-R1
+  title: Solidity above 1
+  kind: reject
+  source: φ is at most 1.
+  inputs:
+    section: other
+    length:
+      value: 14
+      unit: m
+    width:
+      value: 0.2
+      unit: m
+    solidity: 1.2
+  expect_error: out_of_scope

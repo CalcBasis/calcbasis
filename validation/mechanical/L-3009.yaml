@@ -1,0 +1,182 @@
+calculation: mechanical/L-3009
+cases:
+- id: L-3009-V1
+  title: Low wide building
+  kind: hand_calculation
+  source: 'h = 12 ≤ b = 30: one part, z_e = 12.'
+  inputs:
+    building_height:
+      value: 12
+      unit: m
+    building_width:
+      value: 30
+      unit: m
+    level:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reference_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      parts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3009-V2
+  title: Lower part of a two-part wall
+  kind: hand_calculation
+  source: 'b = 20 < h = 35 ≤ 40: at z = 10, z_e = b = 20.'
+  inputs:
+    building_height:
+      value: 35
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 10
+      unit: m
+  expect:
+    results:
+      reference_height:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+      parts:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3009-V3
+  title: Upper part of a two-part wall
+  kind: hand_calculation
+  source: 'z = 25 > b: z_e = h = 35.'
+  inputs:
+    building_height:
+      value: 35
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 25
+      unit: m
+  expect:
+    results:
+      reference_height:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3009-V4
+  title: Tower with four strips
+  kind: hand_calculation
+  source: >-
+    h = 100, b = 20: middle 20 to 80 m in strips of 15 m; z = 40 lies in 35 to 50: z_e = 50; 2 + 4 parts.
+  inputs:
+    building_height:
+      value: 100
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 40
+      unit: m
+    strips: 4
+  expect:
+    results:
+      reference_height:
+        value: 50.0
+        unit: m
+        rel_tol: 1.0e-06
+      parts:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_height:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3009-V5
+  title: Top part of the tower
+  kind: hand_calculation
+  source: 'z = 85 > h - b = 80: z_e = 100.'
+  inputs:
+    building_height:
+      value: 100
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 85
+      unit: m
+    strips: 4
+  expect:
+    results:
+      reference_height:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3009-B1
+  title: Exactly h = 2b
+  kind: boundary
+  source: 'h = 40 = 2b: still two parts.'
+  inputs:
+    building_height:
+      value: 40
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 30
+      unit: m
+  expect:
+    results:
+      parts:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3009-B2
+  title: Level on a strip boundary
+  kind: boundary
+  source: 'z = 35 is the top of the first strip: z_e = 35.'
+  inputs:
+    building_height:
+      value: 100
+      unit: m
+    building_width:
+      value: 20
+      unit: m
+    level:
+      value: 35
+      unit: m
+    strips: 4
+  expect:
+    results:
+      reference_height:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3009-R1
+  title: Level above the building
+  kind: reject
+  source: z must not exceed h.
+  inputs:
+    building_height:
+      value: 20
+      unit: m
+    building_width:
+      value: 10
+      unit: m
+    level:
+      value: 25
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,125 @@
+calculation: mechanical/L-3206
+cases:
+- id: L-3206-V1
+  title: I-section 300 x 150
+  kind: hand_calculation
+  source: f_x = 2 x 1.0 x 0.3 = 0.6; f_y = 2 x 1.0 x 0.15 = 0.3 kN/m; over 6 m 3.6 and 1.8 kN.
+  inputs:
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 150
+      unit: mm
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    length:
+      value: 6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      line_load_x:
+        value: 0.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      line_load_y:
+        value: 0.3
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wind_force_x:
+        value: 3.6
+        unit: kN
+        rel_tol: 1.0e-06
+      wind_force_y:
+        value: 1.8
+        unit: kN
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3206-V2
+  title: Angle with end effect 0.8
+  kind: hand_calculation
+  source: c_f = 1.6; f = 1.6 x 0.75 x 0.1 = 0.12 kN/m.
+  inputs:
+    width:
+      value: 100
+      unit: mm
+    depth:
+      value: 100
+      unit: mm
+    velocity_pressure:
+      value: 0.75
+      unit: kN/m^2
+    end_effect_factor: 0.8
+  expect:
+    results:
+      force_coefficient:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load_x:
+        value: 0.12
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3206-V3
+  title: National value 1.8
+  kind: hand_calculation
+  source: f = 1.8 x 1 x 0.2 = 0.36.
+  inputs:
+    width:
+      value: 200
+      unit: mm
+    depth:
+      value: 100
+      unit: mm
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    basic_coefficient: 1.8
+  expect:
+    results:
+      line_load_x:
+        value: 0.36
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3206-B1
+  title: End-effect factor 1
+  kind: boundary
+  source: Explicit 1.0 equals the default.
+  inputs:
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 150
+      unit: mm
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    end_effect_factor: 1
+  expect:
+    results:
+      line_load_x:
+        value: 0.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3206-R1
+  title: End-effect factor above 1
+  kind: reject
+  source: ψ_λ is at most 1.
+  inputs:
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 150
+      unit: mm
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+    end_effect_factor: 1.2
+  expect_error: out_of_scope

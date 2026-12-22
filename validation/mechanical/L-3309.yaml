@@ -1,0 +1,201 @@
+calculation: mechanical/L-3309
+cases:
+- id: L-3309-V1
+  title: Square mast
+  kind: hand_calculation
+  source: >-
+    Sc = 2 x 0.05 x 100/(1.25 x 0.16) = 50; a_G = 1.2; v_CG = 100/1.2 x 2 x 0.4 = 66.6667; 1.25 x 30/66.6667 = 0.5625.
+  inputs:
+    section: rectangular
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+    depth:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      onset_velocity:
+        value: 66.6666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      scruton_number:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3309-V2
+  title: Unknown section
+  kind: hand_calculation
+  source: 'a_G = 10: v_CG = 100/10 x 0.8 = 8 m/s: utilization 37.5/8 = 4.6875.'
+  inputs:
+    section: unknown
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+  expect:
+    warnings:
+    - galloping
+    results:
+      onset_velocity:
+        value: 8.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.6875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3309-V3
+  title: Rectangle d/b = 1.25 near vortex resonance
+  kind: hand_calculation
+  source: 'a_G = 1.45; v_CG = 80/1.45 = 55.17241; over v_crit 50 = 1.103448: interaction.'
+  inputs:
+    section: rectangular
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+    depth:
+      value: 0.5
+      unit: m
+    critical_velocity:
+      value: 50
+      unit: m/s
+  expect:
+    warnings:
+    - interaction
+    results:
+      factor:
+        value: 1.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      onset_velocity:
+        value: 55.1724138
+        unit: m/s
+        rel_tol: 1.0e-06
+      interaction_ratio:
+        value: 1.10344828
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3309-V4
+  title: Given factor
+  kind: hand_calculation
+  source: 'a_G = 4: v_CG = 25 x 0.8 = 20.'
+  inputs:
+    section: given
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 10
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+    instability_factor: 4
+  expect:
+    results:
+      onset_velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3309-B1
+  title: d/b = 2, end of the table
+  kind: boundary
+  source: 'a_G = 2: v_CG = 40.'
+  inputs:
+    section: rectangular
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+    depth:
+      value: 0.8
+      unit: m
+  expect:
+    results:
+      factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      onset_velocity:
+        value: 40.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3309-R1
+  title: d/b = 3
+  kind: reject
+  source: No extrapolation of Table E.7.
+  inputs:
+    section: rectangular
+    width:
+      value: 0.4
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 100
+      unit: kg/m
+    depth:
+      value: 1.2
+      unit: m
+  expect_error: out_of_scope

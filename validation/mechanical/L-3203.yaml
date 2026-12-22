@@ -1,0 +1,138 @@
+calculation: mechanical/L-3203
+cases:
+- id: L-3203-V1
+  title: Billboard 6 x 3 m on posts
+  kind: hand_calculation
+  source: F = 1.8 x 0.8 x 18 = 25.92 kN; z_e = 5 + 1.5 = 6.5 m; M = 168.48; e = 1.5 m; T = 38.88 kN·m.
+  inputs:
+    width:
+      value: 6
+      unit: m
+    height:
+      value: 3
+      unit: m
+    clearance:
+      value: 5
+      unit: m
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      wind_force:
+        value: 25.92
+        unit: kN
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 6.5
+        unit: m
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 168.48
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torsional_moment:
+        value: 38.88
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3203-V2
+  title: Tall sign close to the ground
+  kind: hand_calculation
+  source: 'b/h = 0.5 ≤ 1, so 1.8 also holds with z_g = 0.2 < h/4: F = 1.8 x 1.0 x 8 = 14.4 kN.'
+  inputs:
+    width:
+      value: 2
+      unit: m
+    height:
+      value: 4
+      unit: m
+    clearance:
+      value: 0.2
+      unit: m
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+  expect:
+    results:
+      wind_force:
+        value: 14.4
+        unit: kN
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3203-V3
+  title: Structural factor 1.1
+  kind: hand_calculation
+  source: 25.92 x 1.1 = 28.512 kN.
+  inputs:
+    width:
+      value: 6
+      unit: m
+    height:
+      value: 3
+      unit: m
+    clearance:
+      value: 5
+      unit: m
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+    structural_factor: 1.1
+  expect:
+    results:
+      wind_force:
+        value: 28.512
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3203-B1
+  title: Square board standing on the ground
+  kind: boundary
+  source: 'b/h = 1 is still allowed: F = 1.8 x 1 x 4 = 7.2 kN, z_e = 1 m.'
+  inputs:
+    width:
+      value: 2
+      unit: m
+    height:
+      value: 2
+      unit: m
+    clearance:
+      value: 0
+      unit: m
+    velocity_pressure:
+      value: 1
+      unit: kN/m^2
+  expect:
+    results:
+      wind_force:
+        value: 7.2
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 7.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-3203-R1
+  title: Wide board near the ground
+  kind: reject
+  source: 'b/h = 2 and z_g = h/4: treated as a wall (7.4.3(3)).'
+  inputs:
+    width:
+      value: 6
+      unit: m
+    height:
+      value: 3
+      unit: m
+    clearance:
+      value: 0.75
+      unit: m
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect_error: out_of_scope

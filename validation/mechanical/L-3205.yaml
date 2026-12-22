@@ -1,0 +1,193 @@
+calculation: mechanical/L-3205
+cases:
+- id: L-3205-V1
+  title: Square hollow section, sharp corners
+  kind: hand_calculation
+  source: 'd/b = 1: c_f,0 = 2.1; f = 2.1 x 1.0 x 0.2 = 0.42 kN/m; x 5 m = 2.1 kN.'
+  inputs:
+    width:
+      value: 0.2
+      unit: m
+    depth:
+      value: 0.2
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    length:
+      value: 5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_coefficient:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.42
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 2.1
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3205-V2
+  title: Square with rounded corners and end effect
+  kind: hand_calculation
+  source: 'r/b = 0.1: ψ_r = 0.75; c_f = 2.1 x 0.75 x 0.8 = 1.26.'
+  inputs:
+    width:
+      value: 0.2
+      unit: m
+    depth:
+      value: 0.2
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    corner_radius:
+      value: 20
+      unit: mm
+    end_effect_factor: 0.8
+  expect:
+    results:
+      corner_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.26
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3205-V3
+  title: Rectangle between two points
+  kind: hand_calculation
+  source: 'd/b = √2 is midway between 1 and 2 on a log axis: (2.1 + 1.65)/2 = 1.875.'
+  inputs:
+    width:
+      value: 1
+      unit: m
+    depth:
+      value: 1.4142135623730951
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      basic_coefficient:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3205-V4
+  title: Long rectangle
+  kind: hand_calculation
+  source: 'd/b = 20 > 10: 0.9; f = 0.9 x 0.5 x 1 = 0.45.'
+  inputs:
+    width:
+      value: 1
+      unit: m
+    depth:
+      value: 20
+      unit: m
+    velocity_pressure:
+      value: 0.5
+      unit: kN/m^2
+  expect:
+    results:
+      basic_coefficient:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.45
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3205-V5
+  title: Flat plate
+  kind: hand_calculation
+  source: 'd/b = 0.05 < 0.2: 2.0 with the 25 % note.'
+  inputs:
+    width:
+      value: 1
+      unit: m
+    depth:
+      value: 0.05
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    warnings:
+    - plate_like
+    results:
+      basic_coefficient:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3205-B1
+  title: Peak of the figure
+  kind: boundary
+  source: 'd/b = 0.7: 2.4.'
+  inputs:
+    width:
+      value: 1
+      unit: m
+    depth:
+      value: 0.7
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      basic_coefficient:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3205-B2
+  title: Corner radius at the kink
+  kind: boundary
+  source: 'r/b = 0.2: ψ_r = 0.5; c_f = 1.05.'
+  inputs:
+    width:
+      value: 0.2
+      unit: m
+    depth:
+      value: 0.2
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    corner_radius:
+      value: 40
+      unit: mm
+  expect:
+    results:
+      corner_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3205-R1
+  title: Rounded rectangle
+  kind: reject
+  source: ψ_r is for square sections.
+  inputs:
+    width:
+      value: 0.2
+      unit: m
+    depth:
+      value: 0.3
+      unit: m
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    corner_radius:
+      value: 20
+      unit: mm
+  expect_error: out_of_scope

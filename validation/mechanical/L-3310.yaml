@@ -1,0 +1,144 @@
+calculation: mechanical/L-3310
+cases:
+- id: L-3310-V1
+  title: Twin chimneys at two diameters
+  kind: hand_calculation
+  source: Sc = 2 x 0.05 x 750/(1.25 x 1) = 60; √(2 x 60/3) = √40; v = 3.5 x 1 x 1 x 6.324555 = 22.135944.
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 2
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 750
+      unit: kg/m
+  expect:
+    no_warnings: true
+    results:
+      scruton_number:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 22.1359436
+        unit: m/s
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3310-V2
+  title: Compared with the mean velocity
+  kind: hand_calculation
+  source: '22.135944/30 = 0.737865: below 1.25.'
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 2
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 750
+      unit: kg/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+  expect:
+    warnings:
+    - galloping
+    results:
+      velocity_ratio:
+        value: 0.737864787
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3310-V3
+  title: Stiffer pair
+  kind: hand_calculation
+  source: >-
+    a/b = 1.5, Sc = 18 x 1.0: 2 x 0.05 x 900/(1.25 x 4) = 18; √(1.5 x 18/3) = 3; v = 3.5 x 4 x 2 x 3 = 84.
+  inputs:
+    diameter:
+      value: 2
+      unit: m
+    spacing:
+      value: 3
+      unit: m
+    natural_frequency:
+      value: 4
+      unit: Hz
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 900
+      unit: kg/m
+    mean_velocity:
+      value: 30
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      scruton_number:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 84.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3310-B1
+  title: Touching cylinders
+  kind: boundary
+  source: 'a/b = 1: √(60/3) = √20; v = 3.5 √20.'
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 1
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 750
+      unit: kg/m
+  expect:
+    results:
+      critical_velocity:
+        value: 15.6524758
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3310-R1
+  title: Spacing of three diameters
+  kind: reject
+  source: Valid for a/b < 3.
+  inputs:
+    diameter:
+      value: 1
+      unit: m
+    spacing:
+      value: 3
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    log_decrement: 0.05
+    equivalent_mass:
+      value: 750
+      unit: kg/m
+  expect_error: out_of_scope

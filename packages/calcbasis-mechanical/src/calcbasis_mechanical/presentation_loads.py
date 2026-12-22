@@ -21,7 +21,14 @@ LOAD_GROUPS = {
         "name": "Wind actions to EN 1991-1-4",
         "name_zh": "风荷载（欧标 EN 1991-1-4）",
         "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by "
-        "terrain category, with the recommended values of the code as defaults.",
+        "terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding and "
+        "galloping, with the recommended values of the code as defaults.",
+    },
+    "snow-eurocode": {
+        "name": "Snow loads to EN 1991-1-3",
+        "name_zh": "雪荷载（欧标 EN 1991-1-3）",
+        "description": "Roof snow load, shape coefficients for pitched, multi-span and cylindrical roofs, drifts "
+        "at steps and obstructions, and local effects of Eurocode 1 with the recommended values as defaults.",
     },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
@@ -106,6 +113,49 @@ LOAD_SYMBOLS = {
     "ΔG": r"\Delta G",
     "h_w/3": r"h_w/3",
     "ψ_a": r"\psi_a",
+    "μ_i": r"\mu_i",
+    "μ_1": r"\mu_1",
+    "μ_2": r"\mu_2",
+    "μ_3": r"\mu_3",
+    "μ_w": r"\mu_w",
+    "μ_end": r"\mu_{end}",
+    "μ_1(α_1)": r"\mu_1(\alpha_1)",
+    "μ_1(α_2)": r"\mu_1(\alpha_2)",
+    "0.5 μ_1(α_1)": r"0.5\,\mu_1(\alpha_1)",
+    "0.5 μ_1(α_2)": r"0.5\,\mu_1(\alpha_2)",
+    "μ_2(ᾱ)": r"\mu_2(\bar\alpha)",
+    "ᾱ": r"\bar\alpha",
+    "μ_3,max": r"\mu_{3,max}",
+    "0.5 μ_3": r"0.5\,\mu_3",
+    "β_e": r"\beta_e",
+    "F_s e": r"F_s e",
+    "C_esl": r"C_{esl}",
+    "s_Ad": r"s_{Ad}",
+    "b_α": r"b_\alpha",
+    "h_strip": r"h_{strip}",
+    "c_s c_d": r"c_s c_d",
+    "1.25 v_m": r"1.25\, v_m",
+    "1.25 v_m/v_CG": r"1.25\, v_m / v_{CG}",
+    "v_CG/v_crit": r"v_{CG} / v_{crit}",
+    "a_G,used": r"a_{G,used}",
+    "c_pe,D": r"c_{pe,D}",
+    "c_pe,E": r"c_{pe,E}",
+    "c_pe,1": r"c_{pe,1}",
+    "c_pe,10": r"c_{pe,10}",
+    "c_pi,2": r"c_{pi,2}",
+    "c_f,0": r"c_{f,0}",
+    "c_f,x": r"c_{f,x}",
+    "c_f,z": r"c_{f,z}",
+    "f_w,x": r"f_{w,x}",
+    "f_w,y": r"f_{w,y}",
+    "F_w,x": r"F_{w,x}",
+    "F_w,y": r"F_{w,y}",
+    "F_w,z": r"F_{w,z}",
+    "ψ_λ": r"\psi_\lambda",
+    "ψ_r": r"\psi_r",
+    "v_CIG/v_m": r"v_{CIG} / v_m",
+    "α_1": r"\alpha_1",
+    "α_2": r"\alpha_2",
 }
 
 LOADS = {
@@ -337,6 +387,19 @@ LOADS = {
             r"c_r = k_r \ln\frac{z}{z_0}, \quad z \ge z_{min}",
         ],
     },
+    "mechanical/L-3003": {
+        "group": "wind-eurocode",
+        "slug": "l-3003-en-orography-factor",
+        "featured_case": "L-3003-V1",
+        "guidance": (
+            "Use this for a site on or near an isolated hill, ridge, cliff or escarpment, to raise the mean wind velocity by the orography factor."
+        ),
+        "formulas_latex": [
+            r"\Phi = H/L_u, \quad L_e = L_u\ (\Phi < 0.3),\ H/0.3\ (\Phi \ge 0.3)",
+            r"c_o = 1\ (\Phi < 0.05), \quad 1 + 2 s \Phi\ (\Phi < 0.3), \quad 1 + 0.6 s\ (\Phi \ge 0.3)",
+            r"s = A\, e^{B x/L_u}\ (x \le 0), \quad s = A\, e^{B x/L_d}\ \text{(hills, } x > 0)",
+        ],
+    },
     "mechanical/L-3004": {
         "group": "wind-eurocode",
         "slug": "l-3004-en-mean-wind-turbulence",
@@ -372,6 +435,244 @@ LOADS = {
             r"I_v = \frac{k_I}{c_o \ln(z/z_0)}",
             r"q_p = (1 + 7 I_v)\, \frac{\rho\, v_m^2}{2}",
             r"c_e = \frac{q_p}{q_b}, \quad q_b = \frac{\rho\, v_b^2}{2}",
+        ],
+    },
+    "mechanical/L-3007": {
+        "group": "wind-eurocode",
+        "slug": "l-3007-en-displacement-height",
+        "featured_case": "L-3007-V1",
+        "guidance": (
+            "Use this for a building behind closely spaced lower buildings, or for a low structure beside a much taller one."
+        ),
+        "formulas_latex": [
+            r"h_{dis} = \min(0.8 h_{ave},\ 0.6 h)\ (x \le 2 h_{ave}), \quad \min(1.2 h_{ave} - 0.2 x,\ 0.6 h)\ (x < 6 h_{ave})",
+            r"z_n = \tfrac{1}{2} r\ (x \le r), \quad z_n = \tfrac{1}{2}\left[r - (1 - 2h/r)(x - r)\right]\ (r < x < 2r)",
+            r"r = \min(h_{high},\ 2 d_{large})",
+        ],
+    },
+    "mechanical/L-3009": {
+        "group": "wind-eurocode",
+        "slug": "l-3009-en-reference-height",
+        "featured_case": "L-3009-V1",
+        "guidance": (
+            "Use this to find the height at which to take the velocity pressure for each part of a windward wall of a tall building."
+        ),
+        "formulas_latex": [
+            r"h \le b:\ z_e = h",
+            r"b < h \le 2b:\ z_e = b\ (z \le b),\ h\ (z > b)",
+            r"h > 2b:\ z_e = b,\ b + i\,(h - 2b)/n,\ h",
+        ],
+    },
+    "mechanical/L-3102": {
+        "group": "wind-eurocode",
+        "slug": "l-3102-en-cpe-loaded-area",
+        "featured_case": "L-3102-V1",
+        "guidance": (
+            "Use this for cladding, purlins and fixings whose loaded area lies between 1 and 10 square metres."
+        ),
+        "formulas_latex": [
+            r"c_{pe} = c_{pe,1} - (c_{pe,1} - c_{pe,10}) \log_{10} A",
+            r"w_e = q_p\, c_{pe}",
+        ],
+    },
+    "mechanical/L-3109": {
+        "group": "wind-eurocode",
+        "slug": "l-3109-en-internal-pressure",
+        "featured_case": "L-3109-V1",
+        "guidance": (
+            "Use this for the internal pressure that acts together with the external pressure on walls and roofs."
+        ),
+        "formulas_latex": [
+            r"c_{pi} = 0.75\, c_{pe}\ (R_A = 2), \quad 0.90\, c_{pe}\ (R_A \ge 3)",
+            r"c_{pi}(\mu):\ 0.35 \to -0.3\ (h/d \le 0.25),\ 0.35 \to -0.5\ (h/d \ge 1)",
+            r"w_i = q_p\, c_{pi}",
+        ],
+    },
+    "mechanical/L-3111": {
+        "group": "wind-eurocode",
+        "slug": "l-3111-en-lack-of-correlation",
+        "featured_case": "L-3111-V1",
+        "guidance": ("Use this for the overall wind force on a building from windward and leeward walls together."),
+        "formulas_latex": [
+            r"k_c = 0.85\ (h/d \le 1), \quad 1.0\ (h/d \ge 5)",
+            r"c_{net} = k_c\,(c_{pe,D} - c_{pe,E})",
+            r"w_{net} = q_p\, c_{net}",
+        ],
+    },
+    "mechanical/L-3203": {
+        "group": "wind-eurocode",
+        "slug": "l-3203-en-signboard",
+        "featured_case": "L-3203-V1",
+        "guidance": (
+            "Use this for the wind force, torsion and overturning moment of a free-standing sign or billboard."
+        ),
+        "formulas_latex": [
+            r"F_w = c_s c_d\, c_f\, q_p\, b\, h, \quad c_f = 1.8",
+            r"z_e = z_g + h/2, \quad M_w = F_w z_e",
+            r"e = \pm 0.25\, b, \quad T_w = F_w e",
+        ],
+    },
+    "mechanical/L-3204": {
+        "group": "wind-eurocode",
+        "slug": "l-3204-en-wind-friction",
+        "featured_case": "L-3204-V1",
+        "guidance": (
+            "Use this for wind blowing along a long building, where friction on walls and roof adds to the longitudinal force."
+        ),
+        "formulas_latex": [
+            r"x_{fr} = \min(2b,\ 4h)",
+            r"A_{fr} = \left[2 h_e + 2\sqrt{(b/2)^2 + (h - h_e)^2}\right](d - x_{fr})",
+            r"F_{fr} = c_{fr}\, q_p\, A_{fr}",
+        ],
+    },
+    "mechanical/L-3205": {
+        "group": "wind-eurocode",
+        "slug": "l-3205-en-rectangular-section-force",
+        "featured_case": "L-3205-V1",
+        "guidance": (
+            "Use this for square and rectangular hollow sections, columns and slender buildings with wind normal to a face."
+        ),
+        "formulas_latex": [
+            r"c_f = c_{f,0}\, \psi_r\, \psi_\lambda",
+            r"c_{f,0}(d/b):\ 2.0\ (0.2),\ 2.4\ (0.7),\ 2.1\ (1),\ 1.65\ (2),\ 1.0\ (5),\ 0.9\ (10)",
+            r"\psi_r = 1 - 2.5\, r/b \ge 0.5",
+            r"f_w = c_f\, q_p\, b, \quad F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3206": {
+        "group": "wind-eurocode",
+        "slug": "l-3206-en-sharp-edged-force",
+        "featured_case": "L-3206-V1",
+        "guidance": ("Use this for exposed rolled sections such as beams, angles and channels in open frames."),
+        "formulas_latex": [
+            r"c_f = c_{f,0}\, \psi_\lambda, \quad c_{f,0} = 2.0",
+            r"f_{w,x} = c_f\, q_p\, b",
+            r"f_{w,y} = c_f\, q_p\, d",
+            r"F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3208": {
+        "group": "wind-eurocode",
+        "slug": "l-3208-en-cylinder-force",
+        "featured_case": "L-3208-V1",
+        "guidance": ("Use this for the wind load on pipes, chimneys, tanks and round members."),
+        "formulas_latex": [
+            r"Re = \dfrac{b\, v_p}{\nu}, \quad v_p = \sqrt{\dfrac{2 q_p}{\rho}}",
+            r"c_{f,0} = \max\left\{\min\left[1.2,\ \dfrac{0.11}{(Re/10^6)^{1.4}}\right],\ 1.2 + \dfrac{0.18 \log(10\, k/b)}{1 + 0.4 \log(Re/10^6)},\ 0.4\right\}",
+            r"c_f = c_{f,0}\, \psi_\lambda",
+            r"f_w = c_f\, q_p\, b, \quad F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3209": {
+        "group": "wind-eurocode",
+        "slug": "l-3209-en-cylinder-row-factor",
+        "featured_case": "L-3209-V1",
+        "guidance": ("Use this when several stacks, silos or vessels of the same diameter stand in a row."),
+        "formulas_latex": [
+            r"\kappa = 1.15\ (a/b < 3.5), \quad \dfrac{210 - a/b}{180}\ (3.5 \le a/b \le 30), \quad 1.0",
+            r"c_f = c_{f,0}\, \psi_\lambda\, \kappa",
+            r"f_w = c_f\, q_p\, b",
+        ],
+    },
+    "mechanical/L-3210": {
+        "group": "wind-eurocode",
+        "slug": "l-3210-en-sphere-force",
+        "featured_case": "L-3210-V1",
+        "guidance": (
+            "Use this for the wind force on spherical tanks and other spheres, including the uplift near the ground."
+        ),
+        "formulas_latex": [
+            r"Re = \dfrac{b}{\nu}\sqrt{\dfrac{2 q_p}{\rho}}",
+            r"c_{f,x}:\ 0.6 \to 0.2,\ 0.3,\ 0.4\ (k/b = 10^{-5},\ 10^{-4},\ 10^{-3}); \quad \times 1.6\ (z_g \le b/2)",
+            r"c_{f,z} = 0\ (z_g > b/2), \quad 0.6\ (z_g \le b/2)",
+            r"F_w = c_f\, q_p\, \dfrac{\pi b^2}{4}, \quad z_e = z_g + \dfrac{b}{2}",
+        ],
+    },
+    "mechanical/L-3212": {
+        "group": "wind-eurocode",
+        "slug": "l-3212-en-flag-force",
+        "featured_case": "L-3212-V1",
+        "guidance": (
+            "Use this for the force that a flag or banner puts on its pole, including the effect of fluttering for free flags."
+        ),
+        "formulas_latex": [
+            r"A_{ref} = h l, \quad 0.5\, h l\ \text{(tapered)}",
+            r"c_f = 1.8\ \text{(fixed)}",
+            r"c_f = 0.02 + 0.7\, \dfrac{m_f}{\rho h}\left(\dfrac{A_{ref}}{h^2}\right)^{-1.25}\ \text{(free)}",
+            r"F_w = c_f\, q_p\, A_{ref}",
+        ],
+    },
+    "mechanical/L-3213": {
+        "group": "wind-eurocode",
+        "slug": "l-3213-en-end-effect-factor",
+        "featured_case": "L-3213-V1",
+        "guidance": ("Use this to reduce the force coefficient of members, masts and chimneys with a free end."),
+        "formulas_latex": [
+            r"\text{circular: } \lambda = \min(k\, l/b,\ 70), \quad k = 1.0 \to 0.7",
+            r"\text{other: } \lambda = \min(k\, l/b,\ 70), \quad k = 2.0 \to 1.4",
+            r"\text{end plates: } \lambda = \max(k\, l/b,\ 70)",
+            r"\psi_\lambda = f(\lambda, \varphi)",
+        ],
+    },
+    "mechanical/L-3301": {
+        "group": "wind-eurocode",
+        "slug": "l-3301-en-cscd-unity",
+        "featured_case": "L-3301-V1",
+        "guidance": (
+            "Use this first to see whether the dynamic response can be left out before going into the detailed procedure."
+        ),
+        "formulas_latex": [
+            r"\text{building: } h < 15\ \text{m}",
+            r"\text{framed building: } h < 100\ \text{m},\ h < 4d",
+            r"\text{chimney: } h < 60\ \text{m},\ h < 6.5 b",
+            r"\text{facade or roof element: } n_1 > 5\ \text{Hz}",
+        ],
+    },
+    "mechanical/L-3305": {
+        "group": "wind-eurocode",
+        "slug": "l-3305-en-fundamental-frequency",
+        "featured_case": "L-3305-V1",
+        "guidance": ("Use this for a first estimate of the natural frequency that the dynamic wind checks need."),
+        "formulas_latex": [
+            r"n_1 = \dfrac{1}{2\pi}\sqrt{\dfrac{g}{x_1}}",
+            r"n_1 = \dfrac{46}{h}",
+            r"n_1 = \dfrac{\varepsilon_1 b}{h_{eff}^2}\sqrt{\dfrac{W_s}{W_t}}, \quad h_{eff} = h_1 + \dfrac{h_2}{3}",
+            r"n_{1,0} = 0.492\sqrt{\dfrac{t^3 E}{\mu_s (1 - \nu^2) b^4}}",
+        ],
+    },
+    "mechanical/L-3306": {
+        "group": "wind-eurocode",
+        "slug": "l-3306-en-vortex-shedding",
+        "featured_case": "L-3306-V1",
+        "guidance": (
+            "Use this for slender chimneys, masts and members to see whether vortex shedding has to be investigated."
+        ),
+        "formulas_latex": [
+            r"v_{crit} = \dfrac{b\, n_y}{St}",
+            r"v_{crit} > 1.25\, v_m",
+            r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
+            r"Re = \dfrac{b\, v_{crit}}{\nu}",
+        ],
+    },
+    "mechanical/L-3309": {
+        "group": "wind-eurocode",
+        "slug": "l-3309-en-galloping",
+        "featured_case": "L-3309-V1",
+        "guidance": ("Use this for flexible members with non-circular sections that may gallop across the wind."),
+        "formulas_latex": [
+            r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
+            r"v_{CG} = \dfrac{2\, Sc\, n_y\, b}{a_G}",
+            r"v_{CG} > 1.25\, v_m",
+        ],
+    },
+    "mechanical/L-3310": {
+        "group": "wind-eurocode",
+        "slug": "l-3310-en-interference-galloping",
+        "featured_case": "L-3310-V1",
+        "guidance": ("Use this for twin or grouped chimneys and masts that stand closer than three diameters."),
+        "formulas_latex": [
+            r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
+            r"v_{CIG} = 3.5\, n_y\, b \sqrt{\dfrac{(a/b)\, Sc}{a_{IG}}}, \quad a/b < 3",
         ],
     },
     "mechanical/L-4001": {
@@ -546,6 +847,110 @@ LOADS = {
             r"T_1 = 0.35 + 0.85 \times 10^{-3} \frac{H^2}{D_0}, \ 0.25 + 0.99 \times 10^{-3} \frac{H^2}{D_0}, \ 0.56 + 0.40 \times 10^{-3} \frac{H^2}{D_0}",
             r"T_1 = (0.10 \sim 0.15)\, n \ \text{(steel)}, \quad (0.05 \sim 0.10)\, n \ \text{(concrete)}",
             r"T_1 = 0.25 + 0.53 \times 10^{-3} \frac{H^2}{\sqrt[3]{B}}, \quad 0.03 + 0.03 \frac{H}{\sqrt[3]{B}}",
+        ],
+    },
+    "mechanical/L-5102": {
+        "group": "snow-eurocode",
+        "slug": "l-5102-en-roof-snow-load",
+        "featured_case": "L-5102-V1",
+        "guidance": (
+            "Use this to turn the ground snow load into the roof snow load with the shape, exposure and thermal coefficients, including the exceptional snow and exceptional drift situations."
+        ),
+        "formulas_latex": [
+            r"s = \mu_i C_e C_t s_k, \quad s = \mu_i C_e C_t C_{esl} s_k, \quad s = \mu_i s_k",
+            r"C_e = 0.8,\ 1.0,\ 1.2; \quad C_{esl} = 2.0",
+        ],
+    },
+    "mechanical/L-5104": {
+        "group": "snow-eurocode",
+        "slug": "l-5104-en-pitched-roof-snow",
+        "featured_case": "L-5104-V1",
+        "guidance": (
+            "Use this for the snow shape coefficient of monopitch and pitched roofs and the two drifted cases with half the load on one slope."
+        ),
+        "formulas_latex": [
+            r"\mu_1 = 0.8\ (\alpha \le 30^\circ),\ 0.8(60 - \alpha)/30,\ 0\ (\alpha \ge 60^\circ)",
+            r"\text{(ii) } 0.5\mu_1(\alpha_1) \mid \mu_1(\alpha_2); \quad \text{(iii) } \mu_1(\alpha_1) \mid 0.5\mu_1(\alpha_2)",
+        ],
+    },
+    "mechanical/L-5105": {
+        "group": "snow-eurocode",
+        "slug": "l-5105-en-multispan-roof-snow",
+        "featured_case": "L-5105-V1",
+        "guidance": (
+            "Use this for the extra snow in the valleys of multi-span roofs from the mean slope of the two sides."
+        ),
+        "formulas_latex": [
+            r"\bar\alpha = (\alpha_1 + \alpha_2)/2",
+            r"\mu_2 = 0.8 + 0.8\bar\alpha/30\ (\bar\alpha \le 30^\circ),\ 1.6\ (30^\circ < \bar\alpha \le 60^\circ)",
+        ],
+    },
+    "mechanical/L-5106": {
+        "group": "snow-eurocode",
+        "slug": "l-5106-en-cylindrical-roof-snow",
+        "featured_case": "L-5106-V1",
+        "guidance": (
+            "Use this for barrel-vault and arched roofs: the drifted coefficient from the rise-to-span ratio and the width over which it acts."
+        ),
+        "formulas_latex": [
+            r"\mu_3 = 0.2 + 10h/b \le 2.0\ (\beta \le 60^\circ)",
+            r"R = \dfrac{b^2/4 + h^2}{2h}, \quad l_s = 2R\sin(\min(60^\circ, \beta_e))",
+        ],
+    },
+    "mechanical/L-5107": {
+        "group": "snow-eurocode",
+        "slug": "l-5107-en-abutting-roof-drift",
+        "featured_case": "L-5107-V1",
+        "guidance": (
+            "Use this for the snow drift on a lower roof next to a taller building, including snow sliding off a steep upper roof."
+        ),
+        "formulas_latex": [
+            r"\mu_w = \dfrac{b_1 + b_2}{2h} \le \dfrac{\gamma h}{s_k}, \ 0.8 \le \mu_w \le 4; \quad l_s = 2h,\ 5 \le l_s \le 15\ \text{m}",
+            r"\mu_2 = \mu_s + \mu_w, \quad \mu_s = 0\ (\alpha \le 15^\circ)",
+        ],
+    },
+    "mechanical/L-5108": {
+        "group": "snow-eurocode",
+        "slug": "l-5108-en-obstruction-drift",
+        "featured_case": "L-5108-V1",
+        "guidance": ("Use this for snow drifting against parapets, plant rooms and other obstructions on flat roofs."),
+        "formulas_latex": [
+            r"\mu_1 = 0.8, \quad \mu_2 = \gamma h/s_k,\ 0.8 \le \mu_2 \le 2.0",
+            r"l_s = 2h,\ 5 \le l_s \le 15\ \text{m}",
+        ],
+    },
+    "mechanical/L-5109": {
+        "group": "snow-eurocode",
+        "slug": "l-5109-en-snow-overhang",
+        "featured_case": "L-5109-V1",
+        "guidance": (
+            "Use this for the extra line load at the edge of a cantilevered roof from snow overhanging the eaves."
+        ),
+        "formulas_latex": [
+            r"s_e = k s^2/\gamma, \quad \gamma = 3\ \text{kN/m}^3",
+            r"k = 3/d \le d\gamma",
+        ],
+    },
+    "mechanical/L-5110": {
+        "group": "snow-eurocode",
+        "slug": "l-5110-en-snowguard-force",
+        "featured_case": "L-5110-V1",
+        "guidance": ("Use this for the force on snowguards or other obstacles from snow sliding down a pitched roof."),
+        "formulas_latex": [
+            r"F_s = s\,b\sin\alpha",
+            r"F = F_s e",
+        ],
+    },
+    "mechanical/L-5113": {
+        "group": "snow-eurocode",
+        "slug": "l-5113-en-snow-density",
+        "featured_case": "L-5113-V1",
+        "guidance": (
+            "Use this for the bulk weight density of snow by age and the snow depth that goes with a snow load."
+        ),
+        "formulas_latex": [
+            r"\gamma = 1.0,\ 2.0,\ 2.5\text{–}3.5,\ 4.0\ \text{kN/m}^3",
+            r"d = s/\gamma",
         ],
     },
     "mechanical/L-5202": {

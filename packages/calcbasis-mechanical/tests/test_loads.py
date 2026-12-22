@@ -400,3 +400,51 @@ def test_gb_active_coefficient_reduces_to_rankine_and_coulomb():
         math.cos(d) * (1 + math.sqrt(math.sin(p + d) * math.sin(p - b) / (math.cos(d) * math.cos(b)))) ** 2
     )
     assert active_coefficient(r(90), b, p, d, 1.0, 0.0) == pytest.approx(coulomb)
+
+
+def test_en_snow_shape_coefficients_are_continuous():
+    from calcbasis_mechanical.loads._en_snow import mu1, mu2
+
+    assert [mu1(a) for a in (0, 30, 45, 60, 75)] == pytest.approx([0.8, 0.8, 0.4, 0.0, 0.0])
+    assert [mu2(a) for a in (0, 15, 30, 45)] == pytest.approx([0.8, 1.2, 1.6, 1.6])
+
+
+def test_en_orography_factor_is_continuous_at_the_joins():
+    from calcbasis_mechanical.loads.l3003_en_orography_factor import location_factor
+
+    for z in (0.0, 5.0, 30.0, 120.0):
+        up = location_factor("cliff", 0.0, z, 100.0, None, 100.0)
+        assert location_factor("cliff", 1e-9, z, 100.0, None, 100.0) == pytest.approx(up)
+        assert location_factor("hill", 1e-9, z, 100.0, 80.0, 100.0) == pytest.approx(up)
+        near = location_factor("cliff", 10.0 - 1e-9, z, 100.0, None, 100.0)
+        assert location_factor("cliff", 10.0 + 1e-9, z, 100.0, None, 100.0) == pytest.approx(near)
+
+
+def test_en_displacement_and_neighbour_heights_are_continuous():
+    from calcbasis_mechanical.loads.l3007_en_displacement_height import displacement, neighbour_height
+
+    assert displacement(15.0, 30.0 + 1e-9, 100.0) == pytest.approx(displacement(15.0, 30.0, 100.0))
+    assert displacement(15.0, 90.0 - 1e-9, 100.0) == pytest.approx(0.0, abs=1e-6)
+    for x in (60.0, 120.0):
+        below, above = (neighbour_height(80.0, 30.0, 12.0, x + e)[0] for e in (-1e-9, 1e-9))
+        assert below == pytest.approx(above)
+
+
+def test_en_cylinder_coefficient_matches_the_corners_of_figure_7_28():
+    from calcbasis_mechanical.loads._en_wind import cylinder_coefficient
+
+    assert cylinder_coefficient(1.0e5, 1e-3) == pytest.approx(1.2)
+    assert cylinder_coefficient(4.0e5, 1e-5) == pytest.approx(0.4, abs=0.01)
+    ends = [cylinder_coefficient(1e7, k) for k in (1e-2, 1e-3, 1e-4, 1e-5)]
+    assert ends == pytest.approx([1.07, 0.94, 0.81, 0.69], abs=0.01)
+
+
+def test_en_end_effect_factor_rises_with_slenderness_and_falls_with_solidity():
+    from calcbasis_mechanical.loads.l3213_en_end_effect_factor import end_effect
+
+    for phi in (0.1, 0.5, 0.9, 0.95, 1.0):
+        values = [end_effect(lam, phi) for lam in (1, 3, 10, 30, 70, 200)]
+        assert values == sorted(values)
+    for lam in (1, 10, 70):
+        values = [end_effect(lam, phi) for phi in (0.1, 0.5, 0.9, 0.95, 1.0)]
+        assert values == sorted(values, reverse=True)

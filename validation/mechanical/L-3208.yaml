@@ -1,0 +1,203 @@
+calculation: mechanical/L-3208
+cases:
+- id: L-3208-V1
+  title: Galvanised chimney 1.5 m
+  kind: hand_calculation
+  source: >-
+    v = 40 m/s; Re = 1.5 x 40/15e-6 = 4e6; k/b = 0.2/1500; c_f,0 = 1.2 + 0.18 log(10 k/b)/(1 + 0.4 log 4).
+  inputs:
+    diameter:
+      value: 1.5
+      unit: m
+    surface_roughness:
+      value: 0.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    length:
+      value: 30
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reynolds_number:
+        value: 4000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      peak_velocity:
+        value: 40.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      basic_coefficient:
+        value: 0.782929546
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1.17439432
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 35.2318296
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-3208-V2
+  title: Re = 10⁶ with k/b = 10⁻³
+  kind: hand_calculation
+  source: 'log(Re/10⁶) = 0 and log(10⁻²) = -2: c_f,0 = 1.2 - 0.36 = 0.84.'
+  inputs:
+    diameter:
+      value: 0.375
+      unit: m
+    surface_roughness:
+      value: 0.375
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      reynolds_number:
+        value: 1000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_coefficient:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3208-V3
+  title: Small pipe below the drag crisis
+  kind: hand_calculation
+  source: 'b = 60 mm: Re = 1.6e5; 0.11/0.16^1.4 = 1.43 > 1.2: c_f,0 = 1.2; f = 0.072 kN/m.'
+  inputs:
+    diameter:
+      value: 0.06
+      unit: m
+    surface_roughness:
+      value: 0.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      reynolds_number:
+        value: 160000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.072
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-3208-V4
+  title: Falling branch
+  kind: hand_calculation
+  source: 'b = 75 mm: Re = 2e5; 0.11/0.2^1.4 = 1.047; the roughness curve is lower.'
+  inputs:
+    diameter:
+      value: 0.075
+      unit: m
+    surface_roughness:
+      value: 0.002
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      basic_coefficient:
+        value: 1.04700967
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3208-V5
+  title: Stranded cable with end effect
+  kind: hand_calculation
+  source: 1.2 x 0.9 = 1.08.
+  inputs:
+    diameter:
+      value: 0.05
+      unit: m
+    surface_roughness:
+      value: 2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    cylinder: stranded_cable
+    end_effect_factor: 0.9
+  expect:
+    results:
+      basic_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3208-B1
+  title: Smooth cylinder at the floor
+  kind: boundary
+  source: >-
+    Re = 4.2e5 (b = 0.1575 m), k/b < 10⁻⁵: 0.11/0.42^1.4 = 0.3706; 1.2 - 0.72/(1 + 0.4 log 0.42) = 0.352: floor
+    0.4.
+  inputs:
+    diameter:
+      value: 0.1575
+      unit: m
+    surface_roughness:
+      value: 0
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      basic_coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3208-B2
+  title: Pipe near a wall
+  kind: boundary
+  source: 'z_g = 0.05 < 1.5 b: special advice.'
+  inputs:
+    diameter:
+      value: 0.06
+      unit: m
+    surface_roughness:
+      value: 0.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+    clearance:
+      value: 0.05
+      unit: m
+  expect:
+    warnings:
+    - near_surface
+    results:
+      basic_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3208-R1
+  title: Zero diameter
+  kind: reject
+  source: The diameter must be positive.
+  inputs:
+    diameter:
+      value: 0
+      unit: m
+    surface_roughness:
+      value: 0.2
+      unit: mm
+    velocity_pressure:
+      value: 1.0
+      unit: kN/m^2
+  expect_error: out_of_scope

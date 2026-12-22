@@ -1,0 +1,242 @@
+calculation: mechanical/L-3003
+cases:
+- id: L-3003-V1
+  title: Crest of a hill at ground level
+  kind: hand_calculation
+  source: 'Φ = 30/150 = 0.2; (A.12) at z = 0: s = 1.0124; c_o = 1 + 2 x 1.0124 x 0.2 = 1.40496.'
+  inputs:
+    feature: hill
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 150
+      unit: m
+    downwind_length:
+      value: 200
+      unit: m
+    distance_from_crest:
+      value: 0
+      unit: m
+    height:
+      value: 0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      orography_factor:
+        value: 1.40496
+        unit: '1'
+        rel_tol: 1.0e-06
+      location_factor:
+        value: 1.0124
+        unit: '1'
+        rel_tol: 1.0e-06
+      upwind_slope:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3003-V2
+  title: Upwind slope, 50 m before the crest
+  kind: hand_calculation
+  source: >-
+    z/Le = 15/150 = 0.1: A = 0.8385411, B = 0.003542 - 0.10577 + 2.6456 = 2.543372; s = A exp(-B/3); c_o = 1 + 0.4
+    s.
+  inputs:
+    feature: hill
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 150
+      unit: m
+    downwind_length:
+      value: 200
+      unit: m
+    distance_from_crest:
+      value: -50
+      unit: m
+    height:
+      value: 15
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      location_factor:
+        value: 0.359197664
+        unit: '1'
+        rel_tol: 1.0e-06
+      orography_factor:
+        value: 1.14367907
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3003-V3
+  title: Downwind of a steep cliff
+  kind: hand_calculation
+  source: >-
+    Φ = 30/60 = 0.5, Le = 30/0.3 = 100 m; z/Le = 0.1, x/Le = 1: logs -1 and 0, so s = C = -0.8030 + 0.4236 + 0.5738
+    + 0.1606 = 0.355; c_o = 1.213.
+  inputs:
+    feature: cliff
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 60
+      unit: m
+    distance_from_crest:
+      value: 100
+      unit: m
+    height:
+      value: 10
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      location_factor:
+        value: 0.355
+        unit: '1'
+        rel_tol: 1.0e-06
+      orography_factor:
+        value: 1.213
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 100.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3003-V4
+  title: Cliff at x = Le/10 with z = Le
+  kind: hand_calculation
+  source: >-
+    log(z/Le) = 0: A = -0.0791, B = -0.1156, C = 0.1606; log(x/Le) = -1: s = -0.0791 + 0.1156 + 0.1606 = 0.1971;
+    Φ = 0.2: c_o = 1.07884.
+  inputs:
+    feature: cliff
+    feature_height:
+      value: 20
+      unit: m
+    upwind_length:
+      value: 100
+      unit: m
+    distance_from_crest:
+      value: 10
+      unit: m
+    height:
+      value: 100
+      unit: m
+  expect:
+    results:
+      location_factor:
+        value: 0.1971
+        unit: '1'
+        rel_tol: 1.0e-06
+      orography_factor:
+        value: 1.07884
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3003-V5
+  title: Lee slope of a hill
+  kind: hand_calculation
+  source: 'z = 0, x/Ld = 0.4: s = 1.0124 exp(-1.7637 x 0.4); c_o = 1 + 0.4 s.'
+  inputs:
+    feature: hill
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 150
+      unit: m
+    downwind_length:
+      value: 200
+      unit: m
+    distance_from_crest:
+      value: 80
+      unit: m
+    height:
+      value: 0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      location_factor:
+        value: 0.499995465
+        unit: '1'
+        rel_tol: 1.0e-06
+      orography_factor:
+        value: 1.19999819
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3003-B1
+  title: Shallow slope
+  kind: boundary
+  source: 'Φ = 5/200 = 0.025 < 0.05: c_o = 1 (A.1).'
+  inputs:
+    feature: cliff
+    feature_height:
+      value: 5
+      unit: m
+    upwind_length:
+      value: 200
+      unit: m
+    distance_from_crest:
+      value: 0
+      unit: m
+    height:
+      value: 0
+      unit: m
+  expect:
+    warnings:
+    - shallow
+    results:
+      orography_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3003-B2
+  title: Far above the hill
+  kind: boundary
+  source: 'z/Le = 2.5 > 2: s = 0, c_o = 1.'
+  inputs:
+    feature: hill
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 150
+      unit: m
+    distance_from_crest:
+      value: 0
+      unit: m
+    height:
+      value: 375
+      unit: m
+  expect:
+    results:
+      orography_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      location_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-3003-R1
+  title: Lee side without downwind length
+  kind: reject
+  source: Ld is needed past the crest of a hill.
+  inputs:
+    feature: hill
+    feature_height:
+      value: 30
+      unit: m
+    upwind_length:
+      value: 150
+      unit: m
+    distance_from_crest:
+      value: 20
+      unit: m
+    height:
+      value: 5
+      unit: m
+  expect_error: missing_input
