@@ -1,0 +1,192 @@
+calculation: mechanical/L-5107
+cases:
+- id: L-5107-V1
+  title: Flat upper roof, 4 m step
+  kind: hand_calculation
+  source: μw = (20 + 10)/8 = 3.75 ≤ 2 x 4/1 = 8, within 0.8–4; μs = 0; ls = 8 m; b2 = 10 ≥ ls.
+  inputs:
+    height_step:
+      value: 4
+      unit: m
+    upper_width:
+      value: 20
+      unit: m
+    lower_width:
+      value: 10
+      unit: m
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      mu_w:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu_s:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mu2:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 3.75
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5107-V2
+  title: Capped by γh/sk
+  kind: hand_calculation
+  source: 'h = 2, sk = 2: (30 + 10)/4 = 10 > γh/sk = 2 → 2; ls = 4 → 5 m.'
+  inputs:
+    height_step:
+      value: 2
+      unit: m
+    upper_width:
+      value: 30
+      unit: m
+    lower_width:
+      value: 10
+      unit: m
+    ground_snow_load:
+      value: 2.0
+      unit: kN/m^2
+  expect:
+    results:
+      mu_w:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5107-V3
+  title: Sliding from a 25° upper slope, short lower roof
+  kind: hand_calculation
+  source: >-
+    μw = 26/8 = 3.25; μs = 2 x 0.5 x 0.8 x 10/8 = 1.0; μ2 = 4.25; b2 = 6 < 8: end 4.25 − 3.45 x 6/8 = 1.6625.
+  inputs:
+    height_step:
+      value: 4
+      unit: m
+    upper_width:
+      value: 20
+      unit: m
+    lower_width:
+      value: 6
+      unit: m
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+    upper_slope:
+      value: 25
+      unit: deg
+    upper_slope_width:
+      value: 10
+      unit: m
+  expect:
+    warnings:
+    - sliding
+    - short_lower_roof
+    results:
+      mu_w:
+        value: 3.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu_s:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu2:
+        value: 4.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu_end:
+        value: 1.6625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5107-V4
+  title: Upper limit of μw
+  kind: hand_calculation
+  source: (60 + 20)/(2 x 8) = 5 > 4 → 4; γh/sk = 16; ls = 16 → 15 m.
+  inputs:
+    height_step:
+      value: 8
+      unit: m
+    upper_width:
+      value: 60
+      unit: m
+    lower_width:
+      value: 20
+      unit: m
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    results:
+      mu_w:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5107-B1
+  title: 15° upper slope, no sliding
+  kind: boundary
+  source: 'α ≤ 15°: μs = 0.'
+  inputs:
+    height_step:
+      value: 4
+      unit: m
+    upper_width:
+      value: 20
+      unit: m
+    lower_width:
+      value: 10
+      unit: m
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+    upper_slope:
+      value: 15
+      unit: deg
+    upper_slope_width:
+      value: 10
+      unit: m
+  expect:
+    results:
+      mu_s:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: L-5107-R1
+  title: Zero step
+  kind: reject
+  source: h must be positive.
+  inputs:
+    height_step:
+      value: 0
+      unit: m
+    upper_width:
+      value: 20
+      unit: m
+    lower_width:
+      value: 10
+      unit: m
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+  expect_error: out_of_scope

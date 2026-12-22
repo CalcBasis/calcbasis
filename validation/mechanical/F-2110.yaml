@@ -1,0 +1,155 @@
+calculation: mechanical/F-2110
+cases:
+- id: F-2110-V1
+  title: Piston of 20 mm at 250 bar
+  kind: hand_calculation
+  source: 7.85398 kN on the piston press the slipper with 8.25816 kN and the piston sideways with 2.55191 kN. A pressure
+    that changes in a straight line along 40 mm and balances force and moment reaches 19.9368 MPa at the edge.
+  inputs:
+    pressure: 250 bar
+    piston_diameter: 20 mm
+    pitch_circle_diameter: 80 mm
+    swash_angle: 18 deg
+    speed: 1500 rpm
+    slipper_outer_diameter: 28 mm
+    slipper_inner_diameter: 14 mm
+    guide_length: 40 mm
+    overhang: 15 mm
+    allowable_pv: 200 MPa*m/s
+  expect:
+    no_warnings: true
+    results:
+      slipper_force:
+        value: 8.258165
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 2.55191333
+        unit: kN
+        rel_tol: 1.0e-06
+      slipper_pressure:
+        value: 17.8820106
+        unit: MPa
+        rel_tol: 1.0e-06
+      slipper_speed:
+        value: 6.28318531
+        unit: m/s
+        rel_tol: 1.0e-06
+      slipper_pv:
+        value: 112.355986
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      bore_pressure:
+        value: 3.18989166
+        unit: MPa
+        rel_tol: 1.0e-06
+      bore_edge_pressure:
+        value: 19.9368229
+        unit: MPa
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 2.04153066
+        unit: m/s
+        rel_tol: 1.0e-06
+      bore_pv:
+        value: 6.51226163
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      pv_ratio:
+        value: 0.561779932
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2110-V2
+  title: Slipper relieved by 95 %
+  kind: hand_calculation
+  source: Oil carries 95 % of the slipper force; 0.89410 MPa are left. Now the bore has the larger pv value of 6.5123.
+  inputs:
+    pressure: 250 bar
+    piston_diameter: 20 mm
+    pitch_circle_diameter: 80 mm
+    swash_angle: 18 deg
+    speed: 1500 rpm
+    slipper_outer_diameter: 28 mm
+    slipper_inner_diameter: 14 mm
+    guide_length: 40 mm
+    overhang: 15 mm
+    carried_share: 0.95
+    allowable_pv: 6 MPa*m/s
+  expect:
+    warnings:
+    - pv_too_high
+    results:
+      slipper_pressure:
+        value: 0.894100531
+        unit: MPa
+        rel_tol: 1.0e-06
+      slipper_pv:
+        value: 5.61779932
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      pv_ratio:
+        value: 1.08537694
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2110-B1
+  title: Plate upright
+  kind: boundary
+  source: At zero angle there is no side force and no stroke.
+  inputs:
+    pressure: 250 bar
+    piston_diameter: 20 mm
+    pitch_circle_diameter: 80 mm
+    swash_angle: 0 deg
+    speed: 1500 rpm
+    slipper_outer_diameter: 28 mm
+    slipper_inner_diameter: 14 mm
+    guide_length: 40 mm
+    overhang: 15 mm
+  expect:
+    results:
+      side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bore_edge_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      piston_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+      slipper_force:
+        value: 7.85398163
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-2110-R1
+  title: Pocket larger than the slipper
+  kind: reject
+  source: The two diameters are swapped.
+  inputs:
+    pressure: 250 bar
+    piston_diameter: 20 mm
+    pitch_circle_diameter: 80 mm
+    swash_angle: 18 deg
+    speed: 1500 rpm
+    slipper_outer_diameter: 14 mm
+    slipper_inner_diameter: 28 mm
+    guide_length: 40 mm
+    overhang: 15 mm
+  expect_error: out_of_scope
+- id: F-2110-R2
+  title: Plate at 70 degrees
+  kind: reject
+  source: No swash plate machine is tilted that far.
+  inputs:
+    pressure: 250 bar
+    piston_diameter: 20 mm
+    pitch_circle_diameter: 80 mm
+    swash_angle: 70 deg
+    speed: 1500 rpm
+    slipper_outer_diameter: 28 mm
+    slipper_inner_diameter: 14 mm
+    guide_length: 40 mm
+    overhang: 15 mm
+  expect_error: out_of_scope
