@@ -473,6 +473,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3206": "g-3206-gb-rolled-beam-stability",
         "mechanical/G-8409": "g-8409-en-fire-beam-column",
         "mechanical/G-4106": "g-4106-en-interaction-method-1",
+        "mechanical/G-4109": "g-4109-en-general-method",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

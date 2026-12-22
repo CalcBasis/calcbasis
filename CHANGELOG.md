@@ -17,6 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-22
 
 - `mechanical/G-4106` 1.0.0 · added · First release.
+- `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.
 
 ## 2026-12-21
