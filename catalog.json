@@ -529,7 +529,7 @@
     }
   },
   "counts": {
-    "available": 1868,
+    "available": 1869,
     "hosted": 156,
     "planned": 0
   },
@@ -178877,6 +178877,335 @@
       "featured_case": "G-6407-V1"
     },
     {
+      "id": "mechanical/G-6408",
+      "name": "Bolted end plate of a round tube in tension: plate thickness and bolts",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of a round blank end plate and the number of bolts for a circular hollow section in axial tension, with prying, by the method that the Steel Tube Institute recommends.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Design wall thickness of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolt_offset",
+          "description": "Distance from the tube wall to the bolt circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the bolt circle to the edge of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "axial_force",
+          "description": "Factored axial tension, P_u.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "plate_tensile_strength",
+          "description": "Specified minimum tensile strength of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_up",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 300.0,
+            "hard_min_exclusive": false,
+            "hard_max": 900.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{up}}"
+        },
+        {
+          "name": "bolt_design_strength",
+          "description": "Design tensile strength of one bolt with the resistance factor, φ·B_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "B_c"
+        },
+        {
+          "name": "bolts",
+          "description": "Number of bolts you want to use.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate you want to use.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Bolt diameter, to check the spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "plate_thickness_needed",
+          "description": "Least thickness of the plate.",
+          "unit": "mm",
+          "symbol": "t_p,min",
+          "symbol_latex": "t_{p,\\min}"
+        },
+        {
+          "name": "bolts_needed",
+          "description": "Least number of bolts, not below 4.",
+          "unit": "1",
+          "symbol": "n_min",
+          "symbol_latex": "n_{min}"
+        },
+        {
+          "name": "bolt_count_calculated",
+          "description": "Number of bolts before rounding up.",
+          "unit": "1",
+          "symbol": "n_calc",
+          "symbol_latex": "n_{\\mathrm{calc}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger use of plate and bolts, for what you entered.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Force in each bolt with prying.",
+          "unit": "kN",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "bolt_circle",
+          "description": "Diameter of the bolt circle.",
+          "unit": "mm",
+          "symbol": "D_b",
+          "symbol_latex": "D_b"
+        },
+        {
+          "name": "plate_diameter",
+          "description": "Outside diameter of the plate.",
+          "unit": "mm",
+          "symbol": "D_p",
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "bolt_spacing",
+          "description": "Straight distance between bolts.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Yield line factor of the plate.",
+          "unit": "1",
+          "symbol": "f_3",
+          "symbol_latex": "f_{3}"
+        },
+        {
+          "name": "prying_factor",
+          "description": "Bolt force over load per bolt.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_1 = D/2 + b + a, r_2 = D/2 + b, r_3 = (D − t)/2",
+          "latex": "r_1 = \\frac{D}{2} + b + a, \\quad r_2 = \\frac{D}{2} + b, \\quad r_3 = \\frac{D - t}{2}"
+        },
+        {
+          "text": "k_1 = ln(r_2/r_3), k_3 = k_1 + 2",
+          "latex": "k_1 = \\ln\\frac{r_2}{r_3}, \\quad k_3 = k_1 + 2"
+        },
+        {
+          "text": "f_3 = [k_3 + √(k_3² − 4·k_1)]/(2·k_1)",
+          "latex": "f_3 = \\frac{k_3 + \\sqrt{k_3^2 - 4 k_1}}{2 k_1}"
+        },
+        {
+          "text": "P_u ≤ 0.38·F_up·t_p²·π·f_3",
+          "latex": "P_u \\le 0.38 F_{up} t_p^2 \\pi f_3"
+        },
+        {
+          "text": "q = 1 − 1/f_3 + 1/[f_3·ln(r_1/r_2)]",
+          "latex": "q = 1 - \\frac{1}{f_3} + \\frac{1}{f_3 \\ln(r_1/r_2)}"
+        },
+        {
+          "text": "n ≥ P_u·q/B_c",
+          "latex": "n \\ge \\frac{P_u q}{B_c}"
+        },
+        {
+          "text": "s = 2·r_2·sin(π/n)",
+          "latex": "s = 2 r_2 \\sin\\frac{\\pi}{n}"
+        }
+      ],
+      "assumptions": [
+        "Static tension along the axis. The plate is a full disc and the bolts are evenly spaced.",
+        "The factor 0.38 is one half of the resistance factor 0.75, rounded.",
+        "Without a number of bolts, the bolt force and the spacing are for n_min."
+      ],
+      "limitations": [
+        "Ring flanges, gusset stiffeners, bending and fatigue are not covered.",
+        "The weld must be able to yield the tube wall. It is not checked.",
+        "For slotted tube ends see mechanical/G-6207, for flanges to GB 50135 mechanical/G-6316."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Steel Tube Institute, Round HSS Bolted End-Plate Connections under Axial Tension Loading (J. A. Packer)",
+          "license_status": "method_cited",
+          "publisher": "Steel Tube Institute",
+          "section": "equations (1) to (6) and the worked example",
+          "url": "https://steeltubeinstitute.org/wp-content/uploads/2023/01/HSS_Article_Round-HSS-Bolted-End-Plate-011322.pdf",
+          "note": "Read as extracted text on 2026-12-22, with the web page of the article. Some equations are damaged in the text; they were restored so that the printed example is met: f_3 = 5.23, plate 0.608 in, 5.59 bolts. The method goes back to Igarashi (1985). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-6207",
+        "mechanical/G-6316",
+        "mechanical/G-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6408.yaml"
+      },
+      "name_zh": "圆管端板连接受拉：端板厚度与螺栓数（含撬力）",
+      "keywords": [
+        "round HSS end plate tension",
+        "CHS flange plate bolts",
+        "tube splice end plate thickness",
+        "circular hollow section bolted flange",
+        "blank flange plate pipe brace",
+        "prying force round flange",
+        "圆管 端板 螺栓 受拉",
+        "钢管 法兰板 厚度 螺栓数",
+        "管端 端板连接"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6408-round-tube-end-plate",
+      "guidance": "Use this for a round tube in tension with a plain round plate welded to its end. For a slotted tube end use mechanical/G-6207, and for flanges to GB 50135 use mechanical/G-6316.",
+      "updated": "2026-12-22T22:50:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6408-V1"
+    },
+    {
       "id": "mechanical/G-6501",
       "name": "Classification of joints and column bases by stiffness: rigid, semi-rigid, nominally pinned (EN 1993-1-8 5.2.2)",
       "version": "1.0.0",
@@ -190198,7 +190527,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7305-sag-rod-forces",
       "guidance": "Use this for the rods between purlins of a sloping roof and for the diagonal rods that end them. The bending of the purlin itself is in mechanical/G-7301.",
-      "updated": "2026-12-22T22:46:39+00:00",
+      "updated": "2026-12-22T22:47:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -227912,7 +228241,7 @@
       "group": "steel-systems",
       "slug": "g-9301-spreader-beam",
       "guidance": "Use this to size a lifting beam or a spreader beam. The design factor is yours to choose from the rule for your lifting device. Lugs and pins are in mechanical/B-705.",
-      "updated": "2026-12-22T22:46:39+00:00",
+      "updated": "2026-12-22T22:47:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -233269,7 +233598,7 @@
       "group": "steel-systems",
       "slug": "g-9606-bending-radius-strain",
       "guidance": "Use this to judge a bent flange or a member that shall be curved cold. Enter the radius, or a chord and its offset measured on the member. For the inside radius of cold-formed sheet use mechanical/G-9605.",
-      "updated": "2026-12-22T22:46:39+00:00",
+      "updated": "2026-12-22T22:47:33+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -285,6 +285,7 @@ from . import (  # noqa: F401
     g6405_gb_rectangular_tube_joints,
     g6406_gb_tube_joint_geometry,
     g6407_gb_tube_joint_stiffness,
+    g6408_round_tube_end_plate,
     g6501_en_joint_stiffness_class,
     g6502_en_joint_strength_class,
     g6504_en_joint_rotation_capacity,

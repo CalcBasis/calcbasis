@@ -8781,4 +8781,21 @@ STEEL = {
             r"R_{min} = \frac{E y_{max}}{\mu_{lim} F_y}",
         ],
     },
+    "mechanical/G-6408": {
+        "group": "steel-joints",
+        "slug": "g-6408-round-tube-end-plate",
+        "featured_case": "G-6408-V1",
+        "guidance": (
+            'Use this for a round tube in tension with a plain round plate welded to its end. For a slotted tube end use mechanical/G-6207, and for flanges to GB 50135 use mechanical/G-6316.'
+        ),
+        "formulas_latex": [
+            r"r_1 = \frac{D}{2} + b + a, \quad r_2 = \frac{D}{2} + b, \quad r_3 = \frac{D - t}{2}",
+            r"k_1 = \ln\frac{r_2}{r_3}, \quad k_3 = k_1 + 2",
+            r"f_3 = \frac{k_3 + \sqrt{k_3^2 - 4 k_1}}{2 k_1}",
+            r"P_u \le 0.38 F_{up} t_p^2 \pi f_3",
+            r"q = 1 - \frac{1}{f_3} + \frac{1}{f_3 \ln(r_1/r_2)}",
+            r"n \ge \frac{P_u q}{B_c}",
+            r"s = 2 r_2 \sin\frac{\pi}{n}",
+        ],
+    },
 }
