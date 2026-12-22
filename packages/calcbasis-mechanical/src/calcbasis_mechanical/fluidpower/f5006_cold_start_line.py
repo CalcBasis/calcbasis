@@ -51,7 +51,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Cold start: pressure drop of thick oil and the viscosity a line can stand",
+        name="Cold start of a hydraulic line: flow of thick oil and highest viscosity",
         version="1.0.0",
         summary=(
             "Pressure drop of a hydraulic line with cold oil, the flow it still lets through at the pressure you "
@@ -60,7 +60,7 @@ register(
         keywords=(
             "cold start hydraulic",
             "maximum viscosity cold start",
-            "thick oil pressure drop",
+            "thick oil in pipe",
             "suction line cold oil",
             "winter start",
             "冷启动压降",

@@ -178,7 +178,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-4409`](#mechanicalf-4409) | Open-centre servo valve: load flow, centre flow and gains | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-5002`](#mechanicalf-5002) | Hydraulic line bore from flow and velocity | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-5003`](#mechanicalf-5003) | Hydraulic line loss with fittings | `open` | available | 1.0.0 | 7 |
-| [`mechanical/F-5006`](#mechanicalf-5006) | Cold start: pressure drop of thick oil and the viscosity a line can stand | `open` | available | 1.0.0 | 4 |
+| [`mechanical/F-5006`](#mechanicalf-5006) | Cold start of a hydraulic line: flow of thick oil and highest viscosity | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-5106`](#mechanicalf-5106) | Hydraulic hose assembly length with a bend | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-5109`](#mechanicalf-5109) | Hydraulic hose volumetric expansion and effective bulk modulus | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-5112`](#mechanicalf-5112) | Burst hydraulic hose: reaction force, whip and jet speed | `open` | available | 1.0.0 | 4 |
@@ -10948,7 +10948,7 @@ Related: `mechanical/F-5002`, `mechanical/F-1103`, `mechanical/P-304`
 
 ## mechanical/F-5006
 
-**Cold start: pressure drop of thick oil and the viscosity a line can stand**
+**Cold start of a hydraulic line: flow of thick oil and highest viscosity**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
