@@ -1419,6 +1419,18 @@ _PLANNED = (
         keywords=('concrete filled HSS beam-column', 'composite column N-M interaction', 'AISC 360 I5', 'plastic stress distribution method', 'CFT column bending', '钢管混凝土柱 压弯 美标', '组合柱 N-M 曲线', '矩形钢管混凝土 压弯相关'),
         related=('mechanical/G-7601', 'mechanical/G-7606', 'mechanical/G-7604', 'mechanical/G-4001'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-4005',
+        name='I-shaped beam-column: classification, compression, bending and interaction (AISC 360 E, F, H)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-16, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.'
+        ),
+        methods=('AISC 360-16 chapters E (E3, E4, E7), F (F2 to F6) and H (H1.1, H1.3)',),
+        keywords=('AISC beam-column design', 'combined compression and bending W shape', 'AISC 360 H1-1a H1-1b', 'AISC 360 H1.3', 'steel column with moment check', 'wide flange beam-column', '美标 梁柱 成套校核', '压弯构件 美标', 'H型钢 压弯 AISC'),
+        related=('mechanical/G-4001', 'mechanical/G-4002', 'mechanical/G-2101', 'mechanical/G-3001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

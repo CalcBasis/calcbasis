@@ -2595,6 +2595,13 @@ PIPING = {
             "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
         ),
     },
+    "mechanical/G-4005": {
+        "group": "steel-combined",
+        "slug": "g-4005-aisc-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

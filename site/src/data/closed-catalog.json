@@ -7327,7 +7327,7 @@
             "hard_max": 10000.0,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "yield_strength",
@@ -10924,7 +10924,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "web_thickness",
@@ -10938,7 +10938,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{w}"
+          "symbol_latex": "t_w"
         },
         {
           "name": "end_moment_left",
@@ -11685,7 +11685,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "web_thickness",
@@ -11699,7 +11699,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{w}"
+          "symbol_latex": "t_w"
         },
         {
           "name": "yield_strength",
@@ -12459,6 +12459,650 @@
               "arc_length": {
                 "value": 7.85398,
                 "unit": "m",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-4005",
+      "name": "I-shaped beam-column: classification, compression, bending and interaction (AISC 360 E, F, H)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete check of a doubly symmetric rolled or built-up I shape in compression and bending about one or both axes by AISC 360-16, LRFD or ASD: section class, column strength with slender plates (E3, E4, E7), major-axis bending by the section of chapter F that applies (F2 to F5), minor-axis bending (F6), and the interaction ratio by H1.1 and, where it is permitted, H1.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "fabrication",
+          "description": "rolled: hot-rolled shape. built_up: welded from three plates.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled",
+            "built_up"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "Rolled shapes only. Fillet radius r between web and flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fillet, as for a welded section",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress F_y. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "effective_length_x",
+          "description": "Effective length L_cx for buckling about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cx}"
+        },
+        {
+          "name": "effective_length_y",
+          "description": "Effective length about the minor axis; without it L_cx is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cy",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cy}"
+        },
+        {
+          "name": "effective_length_z",
+          "description": "Effective length for torsional buckling; without it L_cy is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cz",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cz}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Unbraced length L_b of the beam; without it L_cy is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "cb",
+          "description": "Lateral-torsional buckling modification factor C_b (G-3013).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the conservative value",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant J from a section table; without it Σb·t³/3 is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required compression P_r.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "moment_x",
+          "description": "Required major-axis moment M_rx, with second-order effects.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rx",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{rx}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Required minor-axis moment M_ry, with second-order effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ry",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending about the major axis only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{ry}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Interaction ratio: H1.1, or H1.3 where permitted and lower.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "interaction_h11",
+          "description": "Interaction ratio by H1.1.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "interaction_in_plane",
+          "description": "H1.3(a), in-plane instability, where H1.3 is permitted.",
+          "unit": "1",
+          "symbol": "U_in",
+          "symbol_latex": "U_{\\mathrm{in}}"
+        },
+        {
+          "name": "interaction_out_of_plane",
+          "description": "H1.3(b), out-of-plane buckling, where permitted.",
+          "unit": "1",
+          "symbol": "U_out",
+          "symbol_latex": "U_{\\mathrm{out}}"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Available compressive strength P_c.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "flexural_strength_x",
+          "description": "Available major-axis flexural strength M_cx.",
+          "unit": "kN*m",
+          "symbol": "M_cx",
+          "symbol_latex": "M_{cx}"
+        },
+        {
+          "name": "flexural_strength_y",
+          "description": "Available minor-axis flexural strength M_cy.",
+          "unit": "kN*m",
+          "symbol": "M_cy",
+          "symbol_latex": "M_{cy}"
+        },
+        {
+          "name": "axial_mode",
+          "description": "Governing column buckling: 1 major axis, 2 minor axis, 3 torsional.",
+          "unit": "1"
+        },
+        {
+          "name": "flexure_section",
+          "description": "Section of chapter F used for M_cx: 2, 3, 4 or 5.",
+          "unit": "1"
+        },
+        {
+          "name": "flange_class",
+          "description": "Flange in flexure: 0 compact, 1 noncompact, 2 slender.",
+          "unit": "1"
+        },
+        {
+          "name": "web_class",
+          "description": "Web in flexure: 0 compact, 1 noncompact, 2 slender.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_area",
+          "description": "Effective area A_e in compression.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "area",
+          "description": "Gross area A_g.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Second moment of area I_x.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of area I_y.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic modulus Z_x.",
+          "unit": "mm**3",
+          "symbol": "Z_x",
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic modulus Z_y.",
+          "unit": "mm**3",
+          "symbol": "Z_y",
+          "symbol_latex": "Z_y"
+        },
+        {
+          "name": "torsion_constant_used",
+          "description": "Torsion constant J used.",
+          "unit": "mm**4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "slenderness",
+          "description": "Largest L_c/r.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "axial_strength_x",
+          "description": "Available strength for buckling about x.",
+          "unit": "kN",
+          "symbol": "P_cx",
+          "symbol_latex": "P_{cx}"
+        },
+        {
+          "name": "axial_strength_y",
+          "description": "Available strength for buckling about y.",
+          "unit": "kN",
+          "symbol": "P_cy",
+          "symbol_latex": "P_{cy}"
+        },
+        {
+          "name": "axial_strength_z",
+          "description": "Available strength for torsional buckling.",
+          "unit": "kN",
+          "symbol": "P_cz",
+          "symbol_latex": "P_{cz}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_e = π²E/(L_c/r)²; (π²E·C_w/L_cz² + G·J)/(I_x + I_y)",
+          "latex": "F_e = \\frac{\\pi^2 E}{(L_c/r)^2} \\quad \\text{or} \\quad \\frac{\\pi^2 E C_w / L_{cz}^2 + G J}{I_x + I_y}"
+        },
+        {
+          "text": "F_y/F_e ≤ 2.25: F_cr = 0.658^(F_y/F_e)·F_y, else 0.877F_e",
+          "latex": "F_{cr} = 0.658^{F_y/F_e} F_y \\; \\left( \\frac{F_y}{F_e} \\le 2.25 \\right), \\quad 0.877 F_e \\text{ above}"
+        },
+        {
+          "text": "P_n = F_cr·A_e; A_e = A_g − Σ(b − b_e)t",
+          "latex": "P_n = F_{cr} A_e, \\quad A_e = A_g - \\sum (b - b_e) t"
+        },
+        {
+          "text": "M_nx from F2, F3, F4 or F5 by the class; M_ny from F6",
+          "latex": "M_{nx}: \\text{F2, F3, F4 or F5}, \\quad M_{ny}: \\text{F6}"
+        },
+        {
+          "text": "P_c = 0.90P_n or P_n/1.67; M_c = 0.90M_n or M_n/1.67",
+          "latex": "P_c = 0.90 P_n \\text{ or } \\frac{P_n}{1.67}, \\quad M_c = 0.90 M_n \\text{ or } \\frac{M_n}{1.67}"
+        },
+        {
+          "text": "P_r/P_c ≥ 0.2: P_r/P_c + (8/9)(M_rx/M_cx + M_ry/M_cy)",
+          "latex": "\\frac{P_r}{P_c} \\ge 0.2: \\quad \\frac{P_r}{P_c} + \\frac{8}{9} \\left( \\frac{M_{rx}}{M_{cx}} + \\frac{M_{ry}}{M_{cy}} \\right) \\le 1"
+        },
+        {
+          "text": "P_r/P_c < 0.2: P_r/(2P_c) + M_rx/M_cx + M_ry/M_cy",
+          "latex": "\\frac{P_r}{P_c} < 0.2: \\quad \\frac{P_r}{2 P_c} + \\frac{M_{rx}}{M_{cx}} + \\frac{M_{ry}}{M_{cy}} \\le 1"
+        },
+        {
+          "text": "H1.3(b): (P_r/P_cy)(1.5 − 0.5P_r/P_cy) + (M_rx/(C_b·M_cx))²",
+          "latex": "\\frac{P_r}{P_{cy}} \\left( 1.5 - 0.5 \\frac{P_r}{P_{cy}} \\right) + \\left( \\frac{M_{rx}}{C_b M_{cx}} \\right)^2 \\le 1"
+        }
+      ],
+      "assumptions": [
+        "E = 29,000 ksi and G = 11,200 ksi; C_w = I_y·h_o²/4.",
+        "h is the clear web depth less the fillets of a rolled shape.",
+        "Flange limits in compression are 0.56√(E/F_y) for rolled and 0.64√(k_c·E/F_y) for built-up sections; the web limit is 1.49√(E/F_y).",
+        "Torsional buckling is always checked.",
+        "H1.3 is used for a rolled compact shape with L_cz ≤ L_cy, M_ry below 0.05M_cy and P_r not above the out-of-plane strength. In H1.3(b) M_cx is taken with C_b = 1; in H1.3(a) it is the yielding strength."
+      ],
+      "limitations": [
+        "Doubly symmetric I shapes only. HSS, channels, tees, axial tension with bending, shear (G-3401) and bolt holes are not covered.",
+        "Required moments must include second-order effects (chapter C).",
+        "Slender webs are taken as having no closely spaced transverse stiffeners.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Tables B4.1a and B4.1b; E3, E4 (E4-2), E7 (E7-1 to E7-5); F2 to F6; F13.2 (F13-4); H1.1 (H1-1a), (H1-1b); H1.3 (H1-3)",
+          "note": "Read from the AISC free PDF on 2026-12-22 (chapter H on pages 16.1-77 to 16.1-80, F13.2 on page 16.1-68, E4 on page 16.1-35). Chapter E and F strengths use the same functions as the open calculations G-2101, G-2102, G-5010 and G-3001 to G-3005. φ_c = φ_b = 0.90, Ω_c = Ω_b = 1.67. Method cited; text not reproduced."
+        },
+        {
+          "title": "Section properties of an I shape with fillets",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Exact area, second moments and plastic moduli of three rectangles and four circular fillets. The fillet is a square of side r less a quarter circle. The torsion constant is the sum of b·t³/3 and leaves the fillets out, which is conservative."
+        }
+      ],
+      "related": [
+        "mechanical/G-4001",
+        "mechanical/G-4002",
+        "mechanical/G-2101",
+        "mechanical/G-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 4,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "AISC beam-column design",
+        "combined compression and bending W shape",
+        "AISC 360 H1-1a H1-1b",
+        "AISC 360 H1.3",
+        "steel column with moment check",
+        "wide flange beam-column",
+        "美标 梁柱 成套校核",
+        "压弯构件 美标",
+        "H型钢 压弯 AISC"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4005-aisc-beam-column-check",
+      "guidance": "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service.",
+      "updated": "2026-12-22T16:01:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2a8eab07f00b465e",
+      "featured_case": "G-4005-V1",
+      "featured_cases": [
+        {
+          "id": "G-4005-V1",
+          "title": "Welded I shape 400 × 300 × 20 × 12, compression and biaxial bending, LRFD",
+          "kind": "hand_calculation",
+          "source": "b_f/2t_f = 7.5 and h/t_w = 30: compact. P_c = 4098.591 kN (minor axis or torsion governs), L_p = 3147.4 mm, L_r = 10300.6 mm, M_cx = 792.1000 kN·m by F2-2, M_cy = 283.4741 kN·m by F6-1. H1-1a with P_r = 1500 kN, M_rx = 250 kN·m, M_ry = 40 kN·m: 0.771955.",
+          "inputs": {
+            "design_basis": "LRFD",
+            "fabrication": "built_up",
+            "depth": "400 mm",
+            "flange_width": "300 mm",
+            "flange_thickness": "20 mm",
+            "web_thickness": "12 mm",
+            "yield_strength": "345 MPa",
+            "effective_length_x": "6000 mm",
+            "effective_length_y": "4000 mm",
+            "axial_force": "1500 kN",
+            "moment_x": "250 kN*m",
+            "moment_y": "40 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.771955,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "interaction_h11": {
+                "value": 0.771955,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_strength": {
+                "value": 4098.59,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "flexural_strength_x": {
+                "value": 792.1,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "flexural_strength_y": {
+                "value": 283.474,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "axial_mode": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "flexure_section": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "flange_class": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "web_class": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "effective_area": {
+                "value": 16320.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "area": {
+                "value": 16320.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "inertia_x": {
+                "value": 480256000.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "inertia_y": {
+                "value": 90051800.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_x": {
+                "value": 2668800.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "plastic_modulus_y": {
+                "value": 912960.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-05
+              },
+              "torsion_constant_used": {
+                "value": 1818880.0,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 53.8485,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_strength_x": {
+                "value": 4633.46,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "axial_strength_y": {
+                "value": 4098.59,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "axial_strength_z": {
+                "value": 4352.34,
+                "unit": "kN",
                 "rel_tol": 1e-05
               }
             }
@@ -14868,7 +15512,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{w}"
+          "symbol_latex": "t_w"
         },
         {
           "name": "fillet",
@@ -16387,7 +17031,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "web_thickness",
@@ -16401,7 +17045,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{w}"
+          "symbol_latex": "t_w"
         },
         {
           "name": "opening_length",
@@ -16857,7 +17501,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "web_thickness",
@@ -16871,7 +17515,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{w}"
+          "symbol_latex": "t_w"
         },
         {
           "name": "opening_diameter",
@@ -17996,7 +18640,7 @@
       "group": "steel-joints",
       "slug": "g-6402-aisc-hss-truss-connections",
       "guidance": "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service.",
-      "updated": "2026-12-22T15:47:18+00:00",
+      "updated": "2026-12-22T15:56:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18631,7 +19275,7 @@
       "group": "steel-joints",
       "slug": "g-6403-aisc-hss-moment-connections",
       "guidance": "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service.",
-      "updated": "2026-12-22T15:47:18+00:00",
+      "updated": "2026-12-22T15:56:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24499,7 +25143,7 @@
       "group": "steel-composite",
       "slug": "g-7603-aisc-filled-beam-column",
       "guidance": "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service.",
-      "updated": "2026-12-22T15:47:18+00:00",
+      "updated": "2026-12-22T15:56:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28722,7 +29366,7 @@
           "description": "Missing area of the governing stretch.",
           "unit": "mm**2",
           "symbol": "A_e",
-          "symbol_latex": "A_{e}"
+          "symbol_latex": "A_e"
         },
         {
           "name": "level1_failure_pressure",
@@ -42212,7 +42856,7 @@
             "hard_max": 100000000.0,
             "unit": "mm^2"
           },
-          "symbol_latex": "A_{e}"
+          "symbol_latex": "A_e"
         },
         {
           "name": "area_between",
@@ -48040,7 +48684,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{f}"
+          "symbol_latex": "b_f"
         },
         {
           "name": "collar_thickness",
