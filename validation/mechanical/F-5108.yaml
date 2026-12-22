@@ -1,0 +1,111 @@
+calculation: mechanical/F-5108
+cases:
+- id: F-5108-V1
+  title: Hose of 2 m with an elbow at each end
+  kind: hand_calculation
+  source: 'Hose: v = 5.87830 m/s, Re = 2428.0, 0.7122693 bar. Ends: v = 10.09306 m/s, K = 0.383176 + 0.9 + friction over
+    60 mm, 1.2915419 bar for both.'
+  inputs:
+    flow: 100 L/min
+    bore: 19 mm
+    length: 2 m
+    fitting_bore: 14.5 mm
+    fitting_length: 60 mm
+    end_k: 0.9
+    kinematic_viscosity: 46 mm**2/s
+    allowed_loss: 0.5 bar
+  expect:
+    warnings:
+    - transition_flow
+    - hose_too_small
+    results:
+      hose_loss:
+        value: 0.712269271
+        unit: bar
+        rel_tol: 1.0e-06
+      fitting_loss:
+        value: 1.29154194
+        unit: bar
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 2.00381121
+        unit: bar
+        rel_tol: 1.0e-06
+      fitting_share:
+        value: 0.644542726
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_length:
+        value: 3.62655528
+        unit: m
+        rel_tol: 1.0e-06
+      hose_velocity:
+        value: 5.87829891
+        unit: m/s
+        rel_tol: 1.0e-06
+      fitting_velocity:
+        value: 10.0930602
+        unit: m/s
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.333968536
+        unit: kW
+        rel_tol: 1.0e-06
+      use:
+        value: 4.00762243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-5108-P1
+  title: Contraction and expansion at an area ratio of 0.64
+  kind: published
+  source: 'NPTEL table 14.1 gives 0.14 for the contraction, Clarkson (1 - 0.64)² = 0.1296 for the expansion: 0.2696 per
+    end; the straight line gives 0.3096.'
+  inputs:
+    flow: 60 L/min
+    bore: 12.5 mm
+    length: 0 m
+    fitting_bore: 10 mm
+    ends: 1
+    kinematic_viscosity: 20 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      fitting_loss:
+        value: 0.19012069
+        unit: bar
+        rel_tol: 0.15
+- id: F-5108-B1
+  title: Ends as wide as the hose
+  kind: boundary
+  source: Without a step only the hose is left.
+  inputs:
+    flow: 30 L/min
+    bore: 12 mm
+    length: 5 m
+    fitting_bore: 12 mm
+    kinematic_viscosity: 46 mm**2/s
+  expect:
+    results:
+      fitting_loss:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      fitting_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      total_loss:
+        value: 1.96585828
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-5108-R1
+  title: Bores swapped
+  kind: reject
+  source: The ends are wider than the hose.
+  inputs:
+    flow: 30 L/min
+    bore: 12 mm
+    length: 5 m
+    fitting_bore: 15 mm
+    kinematic_viscosity: 46 mm**2/s
+  expect_error: out_of_scope
