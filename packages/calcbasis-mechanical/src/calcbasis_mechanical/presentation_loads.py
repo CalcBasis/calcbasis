@@ -9,7 +9,8 @@ LOAD_GROUPS = {
         "name": "Design basis, dead and live loads",
         "name_zh": "荷载基础、恒载与活载",
         "description": "Return periods and probabilities of exceedance, conversion of wind and snow values "
-        "between return periods, and the dead and live loads that every structure starts from.",
+        "between return periods, the dead and live loads that every structure starts from, and "
+        "temperature actions.",
     },
     "wind-asce": {
         "name": "Wind loads to ASCE 7",
@@ -21,8 +22,8 @@ LOAD_GROUPS = {
         "name": "Wind actions to EN 1991-1-4",
         "name_zh": "风荷载（欧标 EN 1991-1-4）",
         "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by "
-        "terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding and "
-        "galloping, with the recommended values of the code as defaults.",
+        "terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding, "
+        "galloping, divergence and acceleration, with the recommended values of the code as defaults.",
     },
     "snow-eurocode": {
         "name": "Snow loads to EN 1991-1-3",
@@ -45,12 +46,31 @@ LOAD_GROUPS = {
     "wind-gb": {
         "name": "Wind loads to GB 50009",
         "name_zh": "风荷载（国标 GB 50009）",
-        "description": "Height variation factor and characteristic wind load of the Chinese load code "
-        "GB 50009 from the basic wind pressure and the ground roughness category.",
+        "description": "Height variation factor, characteristic wind load, vibration factors, cross-wind resonance, load "
+        "cases and accelerations of the Chinese load code GB 50009.",
     },
 }
 
 LOAD_SYMBOLS = {
+    "w_e − w_i": r"w_e - w_i",
+    "σ_a,x": r"\sigma_{a,x}",
+    "Φ_1,x": r"\Phi_{1,x}",
+    "N_calc": r"N_{calc}",
+    "v_crit/v_0": r"v_{crit} / v_0",
+    "2 v_m/v_div": r"2\, v_m / v_{div}",
+    "dc_M/dθ": r"dc_M/d\theta",
+    "c_M'": r"c_M'",
+    "x_t/d": r"x_t/d",
+    "v_H/v_cr": r"v_H / v_{cr}",
+    "H_1/H": r"H_1 / H",
+    "φ_j(z)": r"\varphi_j(z)",
+    "0.6 F_Dk": r"0.6\, F_{Dk}",
+    "φ_L1(z)": r"\varphi_{L1}(z)",
+    "ζ_1 + ζ_a1": r"\zeta_1 + \zeta_{a1}",
+    "η_a,used": r"\eta_{a,used}",
+    "ΔT_a": r"\Delta T_a",
+    "ΔT_k,rise": r"\Delta T_{k,rise}",
+    "ΔT_k,drop": r"\Delta T_{k,drop}",
     "ψ_red q_k": r"\psi_{red} q_k",
     "q_a,d + max(s_k, q_r)": r"q_{a,d} + \max(s_k, q_r)",
     "max(s_k, q_r)": r"\max(s_k, q_r)",
@@ -488,6 +508,20 @@ LOADS = {
             r"w_i = q_p\, c_{pi}",
         ],
     },
+    "mechanical/L-3110": {
+        "group": "wind-eurocode",
+        "slug": "l-3110-en-double-skin-pressure",
+        "featured_case": "L-3110-V1",
+        "guidance": (
+            "Use this for rainscreen cladding and other walls or roofs with a closed cavity, to get the wind pressure on each skin."
+        ),
+        "formulas_latex": [
+            r"w_e = q_p\, c_{pe}, \quad w_i = q_{p,i}\, c_{pi}",
+            r"\text{outer permeable: } w_{outer} = \tfrac{2}{3} w_e\ (w_e > 0),\ \tfrac{1}{3} w_e\ (w_e < 0), \quad w_{inner} = w_e - w_i",
+            r"\text{inner permeable: } w_{outer} = w_e - w_i, \quad w_{inner} = \tfrac{1}{3} w_i",
+            r"\text{both impermeable: rigid skin } w_e - w_i, \quad \text{softer outer skin } w_e",
+        ],
+    },
     "mechanical/L-3111": {
         "group": "wind-eurocode",
         "slug": "l-3111-en-lack-of-correlation",
@@ -628,6 +662,20 @@ LOADS = {
             r"\text{facade or roof element: } n_1 > 5\ \text{Hz}",
         ],
     },
+    "mechanical/L-3304": {
+        "group": "wind-eurocode",
+        "slug": "l-3304-en-along-wind-acceleration",
+        "featured_case": "L-3304-V1",
+        "guidance": (
+            "Use this for the serviceability check of a flexible building, tower or chimney, when you know the resonant response R."
+        ),
+        "formulas_latex": [
+            r"\sigma_{a,x} = \dfrac{c_f\, \rho\, b\, I_v\, v_m^2}{m_{1,x}}\, R\, K_x\, \Phi_{1,x}",
+            r"K_x = \dfrac{(2\zeta + 1)\{(\zeta + 1)[\ln(z_s/z_0) + 0.5] - 1\}}{(\zeta + 1)^2 \ln(z_s/z_0)}",
+            r"k_p = \max\left\{\sqrt{2 \ln(600\, n_{1,x})} + \dfrac{0.6}{\sqrt{2 \ln(600\, n_{1,x})}},\ 3\right\}",
+            r"a_{max} = k_p\, \sigma_{a,x}, \quad \Phi_{1,x} = (z/h)^{\zeta}",
+        ],
+    },
     "mechanical/L-3305": {
         "group": "wind-eurocode",
         "slug": "l-3305-en-fundamental-frequency",
@@ -654,6 +702,19 @@ LOADS = {
             r"Re = \dfrac{b\, v_{crit}}{\nu}",
         ],
     },
+    "mechanical/L-3308": {
+        "group": "wind-eurocode",
+        "slug": "l-3308-en-vortex-load-cycles",
+        "featured_case": "L-3308-V1",
+        "guidance": (
+            "Use this for the number of stress cycles in the fatigue check of a chimney or mast that vibrates across the wind."
+        ),
+        "formulas_latex": [
+            r"T = 3.2 \cdot 10^7\, T_{life}",
+            r"v_0 = 0.2\, v_m",
+            r"N = 2\, T\, n_y\, \varepsilon_0 \left(\dfrac{v_{crit}}{v_0}\right)^2 \exp\left[-\left(\dfrac{v_{crit}}{v_0}\right)^2\right] \ge 10^4",
+        ],
+    },
     "mechanical/L-3309": {
         "group": "wind-eurocode",
         "slug": "l-3309-en-galloping",
@@ -673,6 +734,18 @@ LOADS = {
         "formulas_latex": [
             r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
             r"v_{CIG} = 3.5\, n_y\, b \sqrt{\dfrac{(a/b)\, Sc}{a_{IG}}}, \quad a/b < 3",
+        ],
+    },
+    "mechanical/L-3311": {
+        "group": "wind-eurocode",
+        "slug": "l-3311-en-divergence-velocity",
+        "featured_case": "L-3311-V1",
+        "guidance": ("Use this for thin signboards, canopies and similar plates that can twist in the wind."),
+        "formulas_latex": [
+            r"v_{div} = \sqrt{\dfrac{2\, k_\theta}{\rho\, d^2\, dc_M/d\theta}}",
+            r"\dfrac{dc_M}{d\theta} = -6.3 \left(\dfrac{b}{d}\right)^2 - 0.38\, \dfrac{b}{d} + 1.6",
+            r"v_{div} > 2\, v_m",
+            r"\text{prone if } b/d < 0.25,\ x_t \ge d/4,\ n_\theta < 2\, n_b",
         ],
     },
     "mechanical/L-4001": {
@@ -849,6 +922,47 @@ LOADS = {
             r"T_1 = 0.25 + 0.53 \times 10^{-3} \frac{H^2}{\sqrt[3]{B}}, \quad 0.03 + 0.03 \frac{H}{\sqrt[3]{B}}",
         ],
     },
+    "mechanical/L-4205": {
+        "group": "wind-gb",
+        "slug": "l-4205-gb-circular-vortex-resonance",
+        "featured_case": "L-4205-V1",
+        "guidance": (
+            "Use this for chimneys, towers and other round structures, to see whether vortex resonance must be designed for."
+        ),
+        "formulas_latex": [
+            r"v_{cr} = \dfrac{D}{T_j\, St}, \quad St = 0.2",
+            r"Re = 69000\, v_{cr} D",
+            r"v_H = \sqrt{\dfrac{2000\, \mu_H w_0}{\rho}}",
+            r"Re \ge 3.5 \cdot 10^6, \quad 1.2\, v_H > v_{cr}",
+            r"H_1 = H \left(\dfrac{v_{cr}}{1.2\, v_H}\right)^{1/\alpha}",
+            r"w_{Lk} = \dfrac{|\lambda_j|\, v_{cr}^2\, \varphi_j(z)}{12800\, \zeta_j}",
+        ],
+    },
+    "mechanical/L-4208": {
+        "group": "wind-gb",
+        "slug": "l-4208-gb-wind-load-combinations",
+        "featured_case": "L-4208-V1",
+        "guidance": (
+            "Use this for tall buildings that need cross-wind or torsional wind loads, to get the three load cases."
+        ),
+        "formulas_latex": [
+            r"F_{Dk} = (w_{k1} - w_{k2})\, B",
+            r"F_{Lk} = w_{Lk}\, B",
+            r"T_{Tk} = w_{Tk}\, B^2",
+            r"(1)\ F_{Dk}; \quad (2)\ 0.6\, F_{Dk} + F_{Lk}; \quad (3)\ T_{Tk}",
+        ],
+    },
+    "mechanical/L-4209": {
+        "group": "wind-gb",
+        "slug": "l-4209-gb-wind-acceleration",
+        "featured_case": "L-4209-V1",
+        "guidance": ("Use this for the comfort check of a tall building under wind of a chosen return period."),
+        "formulas_latex": [
+            r"a_{D,z} = \dfrac{2\, g\, I_{10}\, w_R\, \mu_s\, \mu_z\, B_z\, \eta_a\, B}{m}",
+            r"\eta_a \approx \sqrt{\dfrac{\pi}{6 \zeta_1} \dfrac{x_1^2}{(1 + x_1^2)^{4/3}}}, \quad x_1 = \dfrac{30 f_1}{\sqrt{k_w w_0}}",
+            r"a_{L,z} = \dfrac{2.8\, g\, w_R\, \mu_H B}{m}\, \varphi_{L1}(z) \sqrt{\dfrac{\pi\, S_{F_L} C_{sm}}{4(\zeta_1 + \zeta_{a1})}}",
+        ],
+    },
     "mechanical/L-5102": {
         "group": "snow-eurocode",
         "slug": "l-5102-en-roof-snow-load",
@@ -983,6 +1097,35 @@ LOADS = {
             r"\mu_r = 1.0\ (\alpha \le 25^\circ) \ \ldots\ 0\ (\alpha \ge 60^\circ)",
             r"\text{duopitch, non-uniform: } 0.75\,\mu_r,\ 1.25\,\mu_r",
             r"\mu_r = \frac{l}{8 f},\ 0.4 \le \mu_r \le 1.0; \quad \mu_{r,m} = 0.2 + 10 \frac{f}{l} \le 2.0",
+        ],
+    },
+    "mechanical/L-5402": {
+        "group": "load-basis",
+        "slug": "l-5402-gb-uniform-temperature",
+        "featured_case": "L-5402-V1",
+        "guidance": (
+            "Use this for the temperature rise and drop that a building frame or an outdoor steel structure is designed for."
+        ),
+        "formulas_latex": [
+            r"\text{exposed: } T_{s,max} = T_{max} + \Delta T_a, \quad T_{s,min} = T_{min} - \Delta T_a",
+            r"\text{enclosed: } T_s = \dfrac{T_{out} + T_{in}}{2}",
+            r"\Delta T_{k,rise} = T_{s,max} - T_{0,min}",
+            r"\Delta T_{k,drop} = T_{s,min} - T_{0,max}",
+        ],
+    },
+    "mechanical/L-5405": {
+        "group": "load-basis",
+        "slug": "l-5405-restrained-thermal-stress",
+        "featured_case": "L-5405-V1",
+        "guidance": (
+            "Use this for the thermal movement of a structural member and the force on its supports when it cannot move freely."
+        ),
+        "formulas_latex": [
+            r"\delta_0 = \alpha\, \Delta T\, L",
+            r"\kappa = \dfrac{1}{1 + E A/(k_r L)}, \quad \kappa = 1\ \text{(rigid ends)}",
+            r"\sigma = -\kappa\, E\, \dfrac{|\delta_0| - g}{L}\, \mathrm{sign}(\delta_0), \quad \sigma = 0\ (|\delta_0| \le g)",
+            r"N = \sigma A",
+            r"\delta = \delta_0 + \dfrac{\sigma L}{E}",
         ],
     },
     "mechanical/L-8003": {

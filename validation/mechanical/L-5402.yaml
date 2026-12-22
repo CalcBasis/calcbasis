@@ -1,0 +1,208 @@
+calculation: mechanical/L-5402
+cases:
+- id: L-5402-V1
+  title: Outdoor concrete frame
+  kind: hand_calculation
+  source: rise 36 - 10 = 26; drop -13 - 25 = -38.
+  inputs:
+    exposure: exposed
+    max_air_temperature:
+      value: 36
+      unit: degC
+    min_air_temperature:
+      value: -13
+      unit: degC
+    min_closure_temperature:
+      value: 10
+      unit: degC
+    max_closure_temperature:
+      value: 25
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 26.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: -38.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      max_structure_temperature:
+        value: 36.0
+        unit: degC
+        rel_tol: 1.0e-06
+      min_structure_temperature:
+        value: -13.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: L-5402-V2
+  title: Outdoor steel with 5 K allowance
+  kind: hand_calculation
+  source: rise 41 - 10 = 31; drop -18 - 25 = -43.
+  inputs:
+    exposure: exposed
+    max_air_temperature:
+      value: 36
+      unit: degC
+    min_air_temperature:
+      value: -13
+      unit: degC
+    min_closure_temperature:
+      value: 10
+      unit: degC
+    max_closure_temperature:
+      value: 25
+      unit: degC
+    metal_allowance:
+      value: 5
+      unit: delta_degC
+  expect:
+    results:
+      temperature_rise:
+        value: 31.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: -43.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: L-5402-V3
+  title: Enclosed building
+  kind: hand_calculation
+  source: summer (36 + 26)/2 = 31, winter (-13 + 20)/2 = 3.5; rise 21, drop -21.5.
+  inputs:
+    exposure: enclosed
+    max_air_temperature:
+      value: 36
+      unit: degC
+    min_air_temperature:
+      value: -13
+      unit: degC
+    min_closure_temperature:
+      value: 10
+      unit: degC
+    max_closure_temperature:
+      value: 25
+      unit: degC
+    indoor_summer_temperature:
+      value: 26
+      unit: degC
+    indoor_winter_temperature:
+      value: 20
+      unit: degC
+  expect:
+    results:
+      max_structure_temperature:
+        value: 31.0
+        unit: degC
+        rel_tol: 1.0e-06
+      min_structure_temperature:
+        value: 3.5
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 21.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: -21.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: L-5402-V4
+  title: Closed in the heat
+  kind: hand_calculation
+  source: 'rise 34 - 35 = -1: no temperature rise; drop 0 - 38 = -38.'
+  inputs:
+    exposure: exposed
+    max_air_temperature:
+      value: 34
+      unit: degC
+    min_air_temperature:
+      value: 0
+      unit: degC
+    min_closure_temperature:
+      value: 35
+      unit: degC
+    max_closure_temperature:
+      value: 38
+      unit: degC
+  expect:
+    warnings:
+    - no_temperature_rise
+    results:
+      temperature_rise:
+        value: -1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: -38.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: L-5402-B1
+  title: Closure at one temperature
+  kind: boundary
+  source: 'T_0,min = T_0,max = 20: rise 10, drop -20; their distance is the full annual range 30.'
+  inputs:
+    exposure: exposed
+    max_air_temperature:
+      value: 30
+      unit: degC
+    min_air_temperature:
+      value: 0
+      unit: degC
+    min_closure_temperature:
+      value: 20
+      unit: degC
+    max_closure_temperature:
+      value: 20
+      unit: degC
+  expect:
+    results:
+      temperature_rise:
+        value: 10.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: -20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: L-5402-R1
+  title: Closure range reversed
+  kind: reject
+  source: T_0,min is above T_0,max.
+  inputs:
+    exposure: exposed
+    max_air_temperature:
+      value: 36
+      unit: degC
+    min_air_temperature:
+      value: -13
+      unit: degC
+    min_closure_temperature:
+      value: 25
+      unit: degC
+    max_closure_temperature:
+      value: 10
+      unit: degC
+  expect_error: invalid_value
+- id: L-5402-R2
+  title: Enclosed without indoor temperatures
+  kind: reject
+  source: Indoor temperatures are needed.
+  inputs:
+    exposure: enclosed
+    max_air_temperature:
+      value: 36
+      unit: degC
+    min_air_temperature:
+      value: -13
+      unit: degC
+    min_closure_temperature:
+      value: 10
+      unit: degC
+    max_closure_temperature:
+      value: 25
+      unit: degC
+  expect_error: missing_input

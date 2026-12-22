@@ -1,0 +1,241 @@
+calculation: mechanical/L-4205
+cases:
+- id: L-4205-V1
+  title: Steel chimney 3 m x 80 m
+  kind: hand_calculation
+  source: >-
+    v_cr = 3/(1 x 0.2) = 15 m/s; Re = 69000 x 45 = 3.105e6, between the limits; μ_H = 8^0.3 = 1.866066; v_H = √(800
+    μ_H) = 38.6375.
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 3
+      unit: m
+    total_height:
+      value: 80
+      unit: m
+    natural_period:
+      value: 1
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 15.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 3105000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.86606598
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_velocity:
+        value: 38.6374532
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 2.57583021
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4205-V2
+  title: Strong resonance with the equivalent load
+  kind: hand_calculation
+  source: >-
+    v_cr = 4/(1 x 0.2) = 20 m/s, Re = 5.52e6; H_1/H = (20/46.365)^(1/0.15) = 0.003686; w = 1.56 x 400 x 1/(12800
+    x 0.01) = 4.875 kPa at the top.
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 4
+      unit: m
+    total_height:
+      value: 80
+      unit: m
+    natural_period:
+      value: 1
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    lambda_factor: 1.56
+    mode_shape: 1.0
+    damping_ratio: 0.01
+  expect:
+    warnings:
+    - strong_resonance
+    results:
+      critical_velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 5520000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_height_ratio:
+        value: 0.00367791527
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_start_height:
+        value: 0.294233222
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_wind_load:
+        value: 4.875
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4205-V3
+  title: Second mode, negative factor and shape
+  kind: hand_calculation
+  source: >-
+    T = 0.5 s: v_cr = 40 m/s; H_1/H = (40/46.365)^(1/0.15) = 0.373552; w = 0.3 x 1600 x 0.7/(12800 x 0.01) = 2.625
+    kPa as a magnitude.
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 4
+      unit: m
+    total_height:
+      value: 80
+      unit: m
+    natural_period:
+      value: 0.5
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    lambda_factor: -0.3
+    mode_shape: -0.7
+    damping_ratio: 0.01
+  expect:
+    results:
+      start_height_ratio:
+        value: 0.373652901
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_wind_load:
+        value: 2.625
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4205-V4
+  title: Slim pole in light wind
+  kind: hand_calculation
+  source: v_cr = 0.3/(0.5 x 0.2) = 3 m/s; Re = 62100 < 3e5; v_cr below 15 m/s.
+  inputs:
+    terrain_roughness: A
+    diameter:
+      value: 0.3
+      unit: m
+    total_height:
+      value: 15
+      unit: m
+    natural_period:
+      value: 0.5
+      unit: s
+    basic_wind_pressure:
+      value: 0.4
+      unit: kPa
+  expect:
+    warnings:
+    - subcritical_resonance
+    results:
+      critical_velocity:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 62100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_velocity:
+        value: 30.0956308
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-4205-V5
+  title: Transcritical but the wind is too weak
+  kind: hand_calculation
+  source: 'T = 0.4 s: v_cr = 50 m/s > 1.2 x 38.6375 = 46.365: no resonance.'
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 4
+      unit: m
+    total_height:
+      value: 80
+      unit: m
+    natural_period:
+      value: 0.4
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 0.772749063
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4205-B1
+  title: Subcritical with v_cr of 15 m/s
+  kind: boundary
+  source: 'D = 0.27 m, T = 0.09 s: v_cr = 15 m/s, Re = 279450; 15 m/s is enough, no measure needed.'
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 0.27
+      unit: m
+    total_height:
+      value: 10
+      unit: m
+    natural_period:
+      value: 0.09
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 15.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 279450.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_velocity:
+        value: 28.2842712
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-4205-R1
+  title: Incomplete load inputs
+  kind: reject
+  source: λ_j, φ_j(z) and ζ_j go together.
+  inputs:
+    terrain_roughness: B
+    diameter:
+      value: 4
+      unit: m
+    total_height:
+      value: 80
+      unit: m
+    natural_period:
+      value: 1
+      unit: s
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    lambda_factor: 1.5
+  expect_error: missing_input

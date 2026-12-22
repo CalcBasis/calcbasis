@@ -448,3 +448,30 @@ def test_en_end_effect_factor_rises_with_slenderness_and_falls_with_solidity():
     for lam in (1, 10, 70):
         values = [end_effect(lam, phi) for phi in (0.1, 0.5, 0.9, 0.95, 1.0)]
         assert values == sorted(values, reverse=True)
+
+
+def test_en_mode_coefficient_is_the_closed_form_of_the_integral():
+    import math
+
+    from calcbasis_mechanical.loads.l3304_en_along_wind_acceleration import mode_coefficient
+
+    # expression (B.11) with v_m ~ ln(z/z0), phi = (z/h)^zeta and z_s = 0.6 h, integrated numerically; the
+    # approximation (B.12) replaces the integral of ln^2, so they agree within a few per cent
+    for zeta in (1.0, 1.5, 2.0):
+        for r in (100.0, 1000.0):
+            h = r / 0.6
+            n = 20000
+            top = bottom = 0.0
+            for i in range(n):
+                z = 1.0 + (h - 1.0) * (i + 0.5) / n
+                top += math.log(z) ** 2 * (z / h) ** zeta
+                bottom += (z / h) ** (2 * zeta)
+            assert mode_coefficient(zeta, r) == pytest.approx(top / bottom / math.log(r) ** 2, rel=0.05)
+
+
+def test_gb_acceleration_factor_is_just_below_the_code_table():
+    from calcbasis_mechanical.loads.l4209_gb_wind_acceleration import resonance_factor
+
+    # single points of GB 50009 Table J.1.2
+    for x, zeta, table in ((5, 0.01, 4.14), (20, 0.02, 1.90), (100, 0.03, 0.91), (160, 0.05, 0.61), (300, 0.05, 0.49)):
+        assert 0.97 * table < resonance_factor(x, zeta) <= table

@@ -1,0 +1,127 @@
+calculation: mechanical/L-3308
+cases:
+- id: L-3308-V1
+  title: Steel chimney, 50 years
+  kind: hand_calculation
+  source: v_0 = 6 m/s; ratio 1.5; T = 1.6e9 s; N = 2 x 1.6e9 x 1 x 0.3 x 2.25 e^-2.25 = 2.2766e8.
+  inputs:
+    natural_frequency:
+      value: 1
+      unit: Hz
+    critical_velocity:
+      value: 9
+      unit: m/s
+    mean_velocity:
+      value: 30
+      unit: m/s
+    design_life: 50
+  expect:
+    no_warnings: true
+    results:
+      reference_velocity:
+        value: 6.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_cycles:
+        value: 227662325.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_cycles:
+        value: 227662325.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3308-V2
+  title: Bandwidth factor 0.15
+  kind: hand_calculation
+  source: Half of V1.
+  inputs:
+    natural_frequency:
+      value: 1
+      unit: Hz
+    critical_velocity:
+      value: 9
+      unit: m/s
+    mean_velocity:
+      value: 30
+      unit: m/s
+    design_life: 50
+    bandwidth_factor: 0.15
+  expect:
+    results:
+      load_cycles:
+        value: 113831163.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3308-V3
+  title: High critical velocity
+  kind: hand_calculation
+  source: 'ratio 5: 2 x 3.2e8 x 0.5 x 0.3 x 25 e^-25 = 0.0333 cycles; the minimum 10^4 is used.'
+  inputs:
+    natural_frequency:
+      value: 0.5
+      unit: Hz
+    critical_velocity:
+      value: 25
+      unit: m/s
+    mean_velocity:
+      value: 25
+      unit: m/s
+    design_life: 10
+  expect:
+    warnings:
+    - minimum_cycles
+    results:
+      load_cycles:
+        value: 10000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_cycles:
+        value: 0.0333310653
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3308-B1
+  title: Most cycles
+  kind: boundary
+  source: 'v_crit = v_0 is the maximum of x² e^(-x²): N = 9.6e8/e.'
+  inputs:
+    natural_frequency:
+      value: 1
+      unit: Hz
+    critical_velocity:
+      value: 6
+      unit: m/s
+    mean_velocity:
+      value: 30
+      unit: m/s
+    design_life: 50
+  expect:
+    results:
+      load_cycles:
+        value: 353164264.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3308-R1
+  title: Bandwidth outside the range
+  kind: reject
+  source: ε_0 lies between 0.1 and 0.3.
+  inputs:
+    natural_frequency:
+      value: 1
+      unit: Hz
+    critical_velocity:
+      value: 9
+      unit: m/s
+    mean_velocity:
+      value: 30
+      unit: m/s
+    design_life: 50
+    bandwidth_factor: 0.4
+  expect_error: out_of_scope
