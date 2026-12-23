@@ -1,0 +1,208 @@
+calculation: mechanical/C-3003
+cases:
+- id: C-3003-V1
+  title: Neighbour at 4 m
+  kind: cross_check
+  source: Own part from strips, neighbour from point loads summed over its area.
+  inputs:
+    loads:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 150.0
+        unit: kPa
+    - x:
+        value: 4.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 200.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 10.0
+        unit: MPa
+    experience_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    results:
+      own_settlement:
+        value: 37.2388043
+        unit: mm
+        rel_tol: 1.0e-05
+      neighbour_settlement:
+        value: 2.18421593
+        unit: mm
+        rel_tol: 0.001
+      settlement:
+        value: 39.4230202
+        unit: mm
+        rel_tol: 0.001
+      base_stress:
+        value: 7.75714884
+        unit: kPa
+        rel_tol: 1.0e-06
+      calculation_depth:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3003-V2
+  title: Footing cut into two halves
+  kind: cross_check
+  source: Two halves side by side settle like one base; its value is that of the integrated strips.
+  inputs:
+    loads:
+    - x:
+        value: -0.5
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 1.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 150.0
+        unit: kPa
+    - x:
+        value: 0.5
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 1.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 150.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 10.0
+        unit: MPa
+  expect:
+    results:
+      settlement:
+        value: 46.5485054
+        unit: mm
+        rel_tol: 1.0e-05
+      own_settlement:
+        value: 23.2742527
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-3003-B1
+  title: No neighbour
+  kind: boundary
+  source: Only the own footing.
+  inputs:
+    loads:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 2.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 150.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 10.0
+        unit: MPa
+  expect:
+    results:
+      settlement:
+        value: 46.5485054
+        unit: mm
+        rel_tol: 1.0e-05
+      neighbour_settlement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-3003-R1
+  title: Load without a size
+  kind: reject
+  source: Zero width.
+  inputs:
+    loads:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      width:
+        value: 0.0
+        unit: m
+      length:
+        value: 2.0
+        unit: m
+      pressure:
+        value: 150.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+  expect_error: out_of_scope

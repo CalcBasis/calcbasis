@@ -1,0 +1,249 @@
+calculation: mechanical/C-4201
+cases:
+- id: C-4201-V1
+  title: Square column on a square footing
+  kind: hand_calculation
+  source: P_u = 1.4·900 + 1.7·600 = 2280 kN.
+  inputs:
+    dead_load:
+      value: 900.0
+      unit: kN
+    live_load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      factored_load:
+        value: 2280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factored_pressure:
+        value: 253.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 166.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 7.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_overhang_l:
+        value: 1.275
+        unit: m
+        rel_tol: 1.0e-06
+      shear_overhang_b:
+        value: 0.775
+        unit: m
+        rel_tol: 1.0e-06
+      punching_perimeter:
+        value: 3.8
+        unit: m
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 2051.36667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4201-V2
+  title: Round column of 600 mm on a rectangular footing
+  kind: hand_calculation
+  source: The square of the same area has sides of 531.7 mm.
+  inputs:
+    dead_load:
+      value: 1000.0
+      unit: kN
+    live_load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    effective_depth:
+      value: 450.0
+      unit: mm
+    column_shape: polygon_or_circle
+    column_area:
+      value: 282743.338823
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      square_length:
+        value: 531.736155
+        unit: mm
+        rel_tol: 1.0e-06
+      square_width:
+        value: 531.736155
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_overhang_l:
+        value: 1.73413192
+        unit: m
+        rel_tol: 1.0e-06
+      moment_overhang_b:
+        value: 0.984131922
+        unit: m
+        rel_tol: 1.0e-06
+      punching_perimeter:
+        value: 3.92694462
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4201-V3
+  title: Footing too small for the soil
+  kind: hand_calculation
+  source: 1500 kN on 200 kPa need 7.5 m².
+  inputs:
+    dead_load:
+      value: 900.0
+      unit: kN
+    live_load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 2.5
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    warnings:
+    - soil_pressure_exceeded
+    results:
+      needed_area:
+        value: 7.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4201-B1
+  title: Overhang of exactly d/2
+  kind: boundary
+  source: The perimeter for punching meets the edge.
+  inputs:
+    dead_load:
+      value: 500.0
+      unit: kN
+    live_load:
+      value: 0.0
+      unit: kN
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+  expect:
+    warnings:
+    - thick_footing
+    results:
+      punching_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_overhang_l:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      punching_perimeter:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4201-R1
+  title: Round column without its area
+  kind: reject
+  source: The area is needed.
+  inputs:
+    dead_load:
+      value: 500.0
+      unit: kN
+    live_load:
+      value: 0.0
+      unit: kN
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    column_shape: polygon_or_circle
+  expect_error: missing_input
+- id: C-4201-R2
+  title: Column larger than the footing
+  kind: reject
+  source: Check the units.
+  inputs:
+    dead_load:
+      value: 500.0
+      unit: kN
+    live_load:
+      value: 0.0
+      unit: kN
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    column_length:
+      value: 1200.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value

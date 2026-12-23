@@ -1,0 +1,290 @@
+calculation: mechanical/C-1404
+cases:
+- id: C-1404-V1
+  title: Footing strip of 12 in.
+  kind: cross_check
+  source: Equilibrium in inch units by bisection.
+  inputs:
+    moment:
+      value: 54.2327179333
+      unit: kN*m
+    width:
+      value: 304.8
+      unit: mm
+    height:
+      value: 609.6
+      unit: mm
+    tension_cover:
+      value: 76.2
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      steel_by_moment:
+        value: 277.255506
+        unit: mm**2
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 16.0523104
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 18.8850711
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 334.450944
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 334.450944
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1404-V2
+  title: Beam of 3000 psi concrete
+  kind: cross_check
+  source: Bisection; ρ_b = 0.0214 for these grades.
+  inputs:
+    moment:
+      value: 406.745384499
+      unit: kN*m
+    width:
+      value: 355.6
+      unit: mm
+    height:
+      value: 609.6
+      unit: mm
+    tension_cover:
+      value: 63.5
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    member: beam
+  expect:
+    no_warnings: true
+    results:
+      tension_steel:
+        value: 2329.15348
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.19940037
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 2.1380102
+        unit: percent
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 647.310533
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1404-V3
+  title: Beam with compression steel
+  kind: hand_calculation
+  source: The concrete carries M_1 at 75 % of the balanced ratio; a couple of steel carries the rest.
+  inputs:
+    moment:
+      value: 610.118076749
+      unit: kN*m
+    width:
+      value: 355.6
+      unit: mm
+    height:
+      value: 609.6
+      unit: mm
+    tension_cover:
+      value: 63.5
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    member: beam
+    compression_cover:
+      value: 63.5
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      singly_moment:
+        value: 513.68776
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_steel:
+        value: 560.498879
+        unit: mm**2
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 413.685438
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 3650.57986
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1404-B1
+  title: Lightly loaded beam
+  kind: boundary
+  source: '10.5.3: one third more steel than needed is enough.'
+  inputs:
+    moment:
+      value: 27.1163589666
+      unit: kN*m
+    width:
+      value: 304.8
+      unit: mm
+    height:
+      value: 584.2
+      unit: mm
+    tension_cover:
+      value: 76.2
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    member: beam
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      tension_steel:
+        value: 192.746323
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1404-B2
+  title: Slab with Grade 40 bars
+  kind: boundary
+  source: 0.0020 of the whole section.
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 75.0
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 275.790291727
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      minimum_steel:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1404-B3
+  title: Slab with 75 000 psi bars
+  kind: boundary
+  source: 0.0018·60/75 = 0.00144, just above 0.0014.
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 75.0
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 517.106796988
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      minimum_steel:
+        value: 432.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1404-R1
+  title: Moment too large for the concrete
+  kind: reject
+  source: No compression_cover given.
+  inputs:
+    moment:
+      value: 610.118076749
+      unit: kN*m
+    width:
+      value: 355.6
+      unit: mm
+    height:
+      value: 609.6
+      unit: mm
+    tension_cover:
+      value: 63.5
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    member: beam
+  expect_error: out_of_scope
+- id: C-1404-R2
+  title: Bars above 80 000 psi
+  kind: reject
+  source: 9.4 does not allow them.
+  inputs:
+    moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 75.0
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 689.475729317
+      unit: MPa
+  expect_error: out_of_scope

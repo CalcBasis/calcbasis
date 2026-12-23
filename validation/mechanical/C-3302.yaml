@@ -1,0 +1,196 @@
+calculation: mechanical/C-3302
+cases:
+- id: C-3302-V1
+  title: Telecom tower of 80 m
+  kind: hand_calculation
+  source: 400 mm and 0.005; tilt (60 − 35)/12000.
+  inputs:
+    structure: tower
+    height:
+      value: 80.0
+      unit: m
+    settlement:
+      value: 90.0
+      unit: mm
+    edge_settlement_1:
+      value: 60.0
+      unit: mm
+    edge_settlement_2:
+      value: 35.0
+      unit: mm
+    base_size:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_settlement:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.00208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt_utilization:
+        value: 41.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      settlement_utilization:
+        value: 22.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3302-V2
+  title: Wide fractionating tower that leans
+  kind: hand_calculation
+  source: 'Inside diameter above 3.2 m: 0.0025.'
+  inputs:
+    structure: fractionating_tower
+    vessel_diameter:
+      value: 4.0
+      unit: m
+    edge_settlement_1:
+      value: 20.0
+      unit: mm
+    edge_settlement_2:
+      value: 50.0
+      unit: mm
+    base_size:
+      value: 9.0
+      unit: m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowed_settlement:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt_utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3302-V3
+  title: Wind turbine on separate footings
+  kind: hand_calculation
+  source: 0.003·6 m = 18 mm on highly compressible soil.
+  inputs:
+    structure: wind_turbine
+    ground: high_compressibility
+    settlement_difference:
+      value: 9.0
+      unit: mm
+    footing_spacing:
+      value: 6.0
+      unit: m
+  expect:
+    results:
+      allowed_settlement:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      difference_utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3302-B1
+  title: Tower of exactly 100 m
+  kind: boundary
+  source: Still in the row up to 100 m.
+  inputs:
+    structure: tower
+    height:
+      value: 100.0
+      unit: m
+  expect:
+    results:
+      allowed_settlement:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3302-B2
+  title: Tower of 400 m
+  kind: boundary
+  source: Last row.
+  inputs:
+    structure: tower
+    height:
+      value: 400.0
+      unit: m
+  expect:
+    results:
+      allowed_settlement:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3302-B3
+  title: Free frame
+  kind: boundary
+  source: 0.005·l on every soil; 3.2 m still counts as narrow.
+  inputs:
+    structure: fractionating_tower
+    frame: free
+    vessel_diameter:
+      value: 3.2
+      unit: m
+    settlement_difference:
+      value: 30.0
+      unit: mm
+    footing_spacing:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_difference:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3302-R1
+  title: Tower above 400 m
+  kind: reject
+  source: No values in Table 7.2.5.
+  inputs:
+    structure: tower
+    height:
+      value: 450.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-3302-R2
+  title: One edge settlement only
+  kind: reject
+  source: The tilt needs both edges and the size.
+  inputs:
+    structure: wind_turbine
+    edge_settlement_1:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input

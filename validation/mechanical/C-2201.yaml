@@ -1,0 +1,512 @@
+calculation: mechanical/C-2201
+cases:
+- id: C-2201-V1
+  title: Strip footing, Example 8-1 of the FHWA manual
+  kind: published
+  source: 'FHWA NHI-06-089, Example 8-1: c = 500 psf, φ = 20°, 6 ft wide, 5 ft deep, 125 pcf: 13,425 psf with factors
+    rounded to 14.8, 6.4 and 5.4.'
+  inputs:
+    friction_angle:
+      value: 20.0
+      unit: deg
+    cohesion:
+      value: 23.94012949
+      unit: kPa
+    width:
+      value: 1.8288
+      unit: m
+    depth:
+      value: 1.524
+      unit: m
+    unit_weight_above:
+      value: 19.6359325
+      unit: kN/m**3
+    unit_weight_below:
+      value: 19.6359325
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 642.792477
+        unit: kPa
+        rel_tol: 0.003
+      cohesion_part:
+        value: 354.313916
+        unit: kPa
+        rel_tol: 0.003
+      surcharge_part:
+        value: 191.521036
+        unit: kPa
+        rel_tol: 0.002
+      weight_part:
+        value: 96.9575244
+        unit: kPa
+        rel_tol: 0.005
+      n_c:
+        value: 14.8
+        unit: '1'
+        rel_tol: 0.003
+      n_q:
+        value: 6.4
+        unit: '1'
+        rel_tol: 0.001
+      n_gamma:
+        value: 5.4
+        unit: '1'
+        rel_tol: 0.004
+- id: C-2201-V2
+  title: Bearing capacity factors for 30°
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-2: 30.1, 18.4, 22.4.'
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    cohesion:
+      value: 10.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      n_c:
+        value: 30.1
+        unit: '1'
+        rel_tol: 0.002
+      n_q:
+        value: 18.4
+        unit: '1'
+        rel_tol: 0.001
+      n_gamma:
+        value: 22.4
+        unit: '1'
+        rel_tol: 0.001
+- id: C-2201-V3
+  title: Bearing capacity factors for 40°
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-2: 75.3, 64.2, 109.4.'
+  inputs:
+    friction_angle:
+      value: 40.0
+      unit: deg
+    cohesion:
+      value: 10.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      n_c:
+        value: 75.3
+        unit: '1'
+        rel_tol: 0.002
+      n_q:
+        value: 64.2
+        unit: '1'
+        rel_tol: 0.001
+      n_gamma:
+        value: 109.4
+        unit: '1'
+        rel_tol: 0.001
+- id: C-2201-V4
+  title: Effect of the depth, Table 8-3 of the FHWA manual
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-3, B: sand with 30°, 120 pcf, 5 ft wide and 5 ft deep: 17,760 psf.'
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    cohesion:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 1.524
+      unit: m
+    depth:
+      value: 1.524
+      unit: m
+    unit_weight_above:
+      value: 18.8504952
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.8504952
+      unit: kN/m**3
+  expect:
+    results:
+      ultimate_capacity:
+        value: 850.353399
+        unit: kPa
+        rel_tol: 0.002
+- id: C-2201-V5
+  title: Clay under quick loading, Table 8-3 of the FHWA manual
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-3, B: c = 1,000 psf, φ = 0: 5,740 psf.'
+  inputs:
+    friction_angle:
+      value: 0.0
+      unit: deg
+    cohesion:
+      value: 47.88025898
+      unit: kPa
+    width:
+      value: 1.524
+      unit: m
+    depth:
+      value: 1.524
+      unit: m
+    unit_weight_above:
+      value: 18.8504952
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.8504952
+      unit: kN/m**3
+  expect:
+    results:
+      ultimate_capacity:
+        value: 274.832687
+        unit: kPa
+        rel_tol: 0.001
+      weight_part:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      net_ultimate_capacity:
+        value: 246.104531
+        unit: kPa
+        rel_tol: 0.001
+- id: C-2201-V6
+  title: Rectangle with water below the base and an inclined base
+  kind: hand_calculation
+  source: All factors of Tables 8-4, 8-5 and 8-7 by hand; N_q with (1 + sin φ)/(1 − sin φ).
+  inputs:
+    friction_angle:
+      value: 28.0
+      unit: deg
+    cohesion:
+      value: 15.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 19.0
+      unit: kN/m**3
+    length:
+      value: 3.0
+      unit: m
+    water_depth:
+      value: 2.5
+      unit: m
+    base_angle:
+      value: 5.0
+      unit: deg
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    results:
+      ultimate_capacity:
+        value: 1115.92893
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_ultimate_capacity:
+        value: 1082.58911
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_part:
+        value: 483.608883
+        unit: kPa
+        rel_tol: 1.0e-06
+      surcharge_part:
+        value: 490.758116
+        unit: kPa
+        rel_tol: 1.0e-06
+      weight_part:
+        value: 141.561929
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_q:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_gamma:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_q:
+        value: 0.911652012
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_c:
+        value: 0.905212598
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_capacity:
+        value: 446.371571
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2201-V7
+  title: Square footing, local shear, water above the base
+  kind: hand_calculation
+  source: 'c and tan φ times 0.67; water at half the depth: C_wq = 0.75.'
+  inputs:
+    friction_angle:
+      value: 32.0
+      unit: deg
+    cohesion:
+      value: 5.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 19.0
+      unit: kN/m**3
+    length:
+      value: 2.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    depth_factor:
+      value: 1.2
+      unit: '1'
+    shear: local
+  expect:
+    results:
+      ultimate_capacity:
+        value: 519.180001
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_ultimate_capacity:
+        value: 473.215337
+        unit: kPa
+        rel_tol: 1.0e-06
+      cohesion_part:
+        value: 87.5097158
+        unit: kPa
+        rel_tol: 1.0e-06
+      surcharge_part:
+        value: 386.740263
+        unit: kPa
+        rel_tol: 1.0e-06
+      weight_part:
+        value: 44.9300219
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_q:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_gamma:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_q:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_c:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_angle:
+        value: 22.7172309
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-2201-B1
+  title: Square footing on clay
+  kind: boundary
+  source: (2 + π)·50·1.2 + 18 with φ = 0; the sides are swapped.
+  inputs:
+    friction_angle:
+      value: 0.0
+      unit: deg
+    cohesion:
+      value: 50.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    length:
+      value: 2.0
+      unit: m
+    base_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    results:
+      ultimate_capacity:
+        value: 326.495559
+        unit: kPa
+        rel_tol: 1.0e-06
+      shape_c:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_q:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2201-B2
+  title: Ten times as long as wide
+  kind: boundary
+  source: Counts as a strip.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    cohesion:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 1.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    length:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      shape_gamma:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      surcharge_part:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2201-B3
+  title: Water at the ground
+  kind: boundary
+  source: Both water factors 0.5.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    cohesion:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    water_depth:
+      value: 0.0
+      unit: m
+  expect:
+    results:
+      water_q:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_gamma:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2201-R1
+  title: No strength
+  kind: reject
+  source: c = 0 and φ = 0.
+  inputs:
+    friction_angle:
+      value: 0.0
+      unit: deg
+    cohesion:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+  expect_error: invalid_value
+- id: C-2201-R2
+  title: Friction angle above the table
+  kind: reject
+  source: 50°.
+  inputs:
+    friction_angle:
+      value: 50.0
+      unit: deg
+    cohesion:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+  expect_error: out_of_scope

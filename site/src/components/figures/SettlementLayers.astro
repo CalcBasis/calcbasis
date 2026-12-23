@@ -1,0 +1,14 @@
+---
+/** Footing on layers with the stress over the depth. Slots: p, b, zn, dz, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="Section through a footing on three soil layers. The stress gets smaller with the depth.">
+  <Defs />
+  <rect x="10" y="20" width="420" height="110" fill="#efe6d5" /><rect x="10" y="130" width="420" height="70" fill="#e2d0a6" /><rect x="10" y="200" width="420" height="100" fill="#efe6d5" /><path d="M10 20 H430" stroke="#7d6b45" stroke-width="2" /><path d="M10 130 H430 M10 200 H430" stroke="#7d6b45" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="130" y="20" width="180" height="60" fill="#fff" stroke="none" /><path d="M140 80 V56 H204 V2 H236 V56 H300 V80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M220 80 L290.0 80.0 L290.0 84.8 L290.0 89.5 L289.8 94.2 L289.6 99.0 L289.3 103.8 L288.8 108.5 L288.2 113.2 L287.5 118.0 L286.7 122.8 L285.7 127.5 L284.6 132.2 L283.5 137.0 L282.3 141.8 L281.0 146.5 L279.7 151.2 L278.4 156.0 L277.1 160.8 L275.8 165.5 L274.4 170.2 L273.1 175.0 L271.9 179.8 L270.6 184.5 L269.4 189.2 L268.2 194.0 L267.1 198.8 L265.9 203.5 L264.9 208.2 L263.8 213.0 L262.8 217.8 L261.8 222.5 L260.9 227.2 L260.0 232.0 L259.1 236.8 L258.2 241.5 L257.4 246.2 L256.6 251.0 L255.8 255.8 L255.1 260.5 L254.4 265.2 L253.7 270.0 L220 270 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M220 246 H249 V270 H220 Z" fill="url(#hatch)" stroke="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M140 84 V112 M300 84 V112" /><line x1="142" y1="104" x2="298" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M136 80 H40 M216 270 H40" stroke-dasharray="3 3" /><line x1="50" y1="82" x2="50" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M260 246 H360 M260 270 H360" stroke-dasharray="3 3" /><line x1="350" y1="247" x2="350" y2="269" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={170} y={98} /><Sym s={l.zn} x={22} y={176} /><Sym s={l.dz} x={362} y={264} /></g><g class="sym load"><Sym s={l.p} x={304} y={72} /></g>
+</svg>

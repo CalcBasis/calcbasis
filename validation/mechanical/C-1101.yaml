@@ -1,0 +1,196 @@
+calculation: mechanical/C-1101
+cases:
+- id: C-1101-V1
+  title: Moist sand
+  kind: hand_calculation
+  source: Block with 1 m³ of grains, 0.7 m³ of voids, 60 % full of water.
+  inputs:
+    unit_weight:
+      value: 17.9980870588
+      unit: kN/m**3
+    water_content:
+      value: 15.5555555556
+      unit: percent
+    specific_gravity:
+      value: 2.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      void_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      porosity:
+        value: 41.1764706
+        unit: percent
+        rel_tol: 1.0e-06
+      saturation:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      dry_unit_weight:
+        value: 15.5752676
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      saturated_unit_weight:
+        value: 19.6133
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      buoyant_unit_weight:
+        value: 9.80665
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      full_water_content:
+        value: 25.9259259
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1101-V2
+  title: Soft clay
+  kind: hand_calculation
+  source: Block with 1 m³ of grains, 1.1 m³ of voids, 95 % full of water.
+  inputs:
+    unit_weight:
+      value: 17.5819225
+      unit: kN/m**3
+    water_content:
+      value: 38.4191176471
+      unit: percent
+    specific_gravity:
+      value: 2.72
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      void_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      porosity:
+        value: 52.3809524
+        unit: percent
+        rel_tol: 1.0e-06
+      saturation:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      dry_unit_weight:
+        value: 12.7019467
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      saturated_unit_weight:
+        value: 17.8387633
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      buoyant_unit_weight:
+        value: 8.03211333
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      full_water_content:
+        value: 40.4411765
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1101-B1
+  title: Dry sand
+  kind: boundary
+  source: No water at all.
+  inputs:
+    unit_weight:
+      value: 14.4375680556
+      unit: kN/m**3
+    water_content:
+      value: 0.0
+      unit: percent
+    specific_gravity:
+      value: 2.65
+      unit: '1'
+  expect:
+    results:
+      void_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      dry_unit_weight:
+        value: 14.4375681
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: C-1101-B2
+  title: Voids full of water
+  kind: boundary
+  source: Saturation of 100 %; the unit weight is the saturated one.
+  inputs:
+    unit_weight:
+      value: 18.7960772871
+      unit: kN/m**3
+    water_content:
+      value: 30.1886792453
+      unit: percent
+    specific_gravity:
+      value: 2.65
+      unit: '1'
+  expect:
+    results:
+      saturation:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-05
+      saturated_unit_weight:
+        value: 18.7960792
+        unit: kN/m**3
+        rel_tol: 1.0e-05
+- id: C-1101-B3
+  title: Just above saturation
+  kind: boundary
+  source: 102 % from the scatter of the tests.
+  inputs:
+    unit_weight:
+      value: 18.8832493889
+      unit: kN/m**3
+    water_content:
+      value: 30.7924528302
+      unit: percent
+    specific_gravity:
+      value: 2.65
+      unit: '1'
+  expect:
+    warnings:
+    - above_saturation
+    results:
+      saturation:
+        value: 102.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1101-R1
+  title: Too much water for the voids
+  kind: reject
+  source: 22 kN/m³ with 30 % of water.
+  inputs:
+    unit_weight:
+      value: 22.0
+      unit: kN/m**3
+    water_content:
+      value: 30.0
+      unit: percent
+    specific_gravity:
+      value: 2.7
+      unit: '1'
+  expect_error: invalid_value
+- id: C-1101-R2
+  title: Denser than the grains
+  kind: reject
+  source: 29 kN/m³ with 2 % of water.
+  inputs:
+    unit_weight:
+      value: 29.0
+      unit: kN/m**3
+    water_content:
+      value: 2.0
+      unit: percent
+    specific_gravity:
+      value: 2.65
+      unit: '1'
+  expect_error: invalid_value

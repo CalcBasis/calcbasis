@@ -1,0 +1,13 @@
+---
+/** Load on the ground and a point beside it. Slots: P, z, r, psi, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Section through the ground with a load on its surface and a point at a depth beside it.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="190" fill="#efe6d5" /><path d="M10 60 H430" stroke="#7d6b45" stroke-width="2" /><line x1="150" y1="8" x2="150" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M150 62 L290 200" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="7 4" /><rect x="276" y="186" width="28" height="28" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" /><line x1="290" y1="152" x2="290" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 64 V236" stroke-dasharray="8 3 2 3" /><path d="M272 200 H60" stroke-dasharray="3 3" /><line x1="68" y1="62" x2="68" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M290 218 V236" /><line x1="152" y1="230" x2="288" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 124 A62 62 0 0 0 194 106" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.z} x={46} y={136} /><Sym s={l.r} x={216} y={222} /><Sym s={l.psi} x={164} y={146} /></g><g class="sym load"><Sym s={l.P} x={160} y={28} /><Sym s={l.s} x={300} y={166} /></g>
+</svg>

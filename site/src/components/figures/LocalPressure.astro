@@ -1,0 +1,14 @@
+---
+/** Load on a small area of a concrete block, with the area it spreads to. Slots: F, a, b, ca, cb, Ab. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="Left: a column presses on a block of concrete and the load spreads out below. Right: view from above with the loaded area and the larger area around it.">
+  <Defs />
+  <rect x="20" y="110" width="180" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M85 110 H135 L180 200 H40 Z" fill="#f3ddd3" /><path d="M85 110 L40 200 M135 110 L180 200" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="85" y="50" width="50" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><line x1="110" y1="14" x2="110" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="236" y="70" width="184" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="258" y="82" width="140" height="136" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="303" y="127" width="50" height="46" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M303 123 V44 M353 123 V44 M420 66 V44" /><line x1="305" y1="52" x2="351" y2="52" marker-start="url(#ah)" marker-end="url(#ah)" />{l.ca && <g><line x1="355" y1="52" x2="418" y2="52" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M299 127 H214 M299 173 H214" />{l.b && <g><line x1="224" y1="129" x2="224" y2="171" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.cb && <g><path d="M299 230 H214" /><line x1="224" y1="175" x2="224" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.a} x={323} y={42} /><Sym s={l.b} x={211} y={154} /><Sym s={l.ca} x={378} y={42} /><Sym s={l.cb} x={206} y={206} /><Sym s={l.Ab} x={364} y={206} /></g><g class="sym load"><Sym s={l.F} x={122} y={28} /></g>
+</svg>

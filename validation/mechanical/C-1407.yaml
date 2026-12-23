@@ -1,0 +1,320 @@
+calculation: mechanical/C-1407
+cases:
+- id: C-1407-V1
+  title: Footing strip to EN 1992
+  kind: hand_calculation
+  source: 0.12·1.609·(0.370·30)^(1/3) = 0.431 MPa, above the least value of 0.391.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 232.596764
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.430734748
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.60858062
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.37037037
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1407-V2
+  title: Footing strip of 12 in. to ACI
+  kind: hand_calculation
+  source: 0.85·2·√4000·12·21 = 27.09 kip.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 304.8
+      unit: mm
+    effective_depth:
+      value: 533.4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 120.521873
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.741306657
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-V3
+  title: Values of Table 6.3 of the Hong Kong code
+  kind: published
+  source: '0.75 % at 200 mm: the table prints 0.68 for C25.'
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 200.0
+      unit: mm
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.68
+        unit: MPa
+        rel_tol: 0.01
+      stress_limit:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.18920712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1407-V4
+  title: Table 19 of IS 456
+  kind: published
+  source: 'M25 with 0.50 %: the table prints 0.49; the slab is above 300 mm.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    shear:
+      value: 150.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    height:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 0.49
+        unit: MPa
+        rel_tol: 0.01
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 1.55
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-V5
+  title: Example 10 of SP 16
+  kind: published
+  source: 'M15, 0.8 %, 300 × 562.5 mm: the example prints 92.8 kN for 180 kN.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    shear:
+      value: 180.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 562.5
+      unit: mm
+    steel_area:
+      value: 1350.0
+      unit: mm**2
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      capacity:
+        value: 92.8
+        unit: kN
+        rel_tol: 0.01
+      shear_stress:
+        value: 1.06666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-V6
+  title: Thin slab to IS 456
+  kind: hand_calculation
+  source: '200 mm: k = 1.20; M20 with 0.75 % prints 0.56.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    shear:
+      value: 80.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 160.0
+      unit: mm
+    steel_area:
+      value: 1200.0
+      unit: mm**2
+    height:
+      value: 200.0
+      unit: mm
+  expect:
+    results:
+      depth_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.672
+        unit: MPa
+        rel_tol: 0.01
+- id: C-1407-B1
+  title: Much steel in C100 concrete, Hong Kong
+  kind: boundary
+  source: ρ_l counts up to 3 %, f_ck up to 80 MPa, k at least 0.67, stress limit 7 MPa.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 100.0
+      unit: MPa
+    shear:
+      value: 500.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 2500.0
+      unit: mm
+    steel_area:
+      value: 100000.0
+      unit: mm**2
+  expect:
+    results:
+      depth_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 0.899944289
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 7.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-B2
+  title: Thick slab with little steel to EN 1992
+  kind: boundary
+  source: The least value 0.035·k^1.5·√f_ck decides.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    results:
+      shear_strength:
+        value: 0.333754878
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-B3
+  title: 12 000 psi concrete to ACI
+  kind: boundary
+  source: √f'c counts up to 100 psi.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 82.737087518
+      unit: MPa
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 700.0
+      unit: mm
+  expect:
+    warnings:
+    - thick_slab
+    results:
+      shear_strength:
+        value: 1.17210874
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1407-R1
+  title: No bending steel given
+  kind: reject
+  source: EN 1992 needs it.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+  expect_error: missing_input
