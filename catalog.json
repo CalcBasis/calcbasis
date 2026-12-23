@@ -549,7 +549,7 @@
     }
   },
   "counts": {
-    "available": 2063,
+    "available": 2067,
     "hosted": 230,
     "planned": 0
   },
@@ -205339,7 +205339,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7145-special-bolted-moment-frame",
       "guidance": "Use this for one-storey platforms and mezzanines with hollow section columns and C-beams, joined by eight snug-tight bolts. It gives the moment that beam and column must carry elastically in an earthquake. The storey drift comes from the building code.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207006,7 +207006,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7151-cold-formed-round-tube",
       "guidance": "Use this for round tubes that are cold-formed from sheet, with a thin wall. For open C- and Z-sections use mechanical/G-7118 and mechanical/G-7119. Thicker walls give the strength of a tube without local buckling.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207206,7 +207206,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7152-cold-formed-fatigue",
       "guidance": "Use this for sheet steel members and their welds, screws and bolts under repeated load, such as crane, machine or vehicle loads. For hot-rolled members and plates use the fatigue calculations of the welding and steel groups.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207496,7 +207496,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7153-resistance-factor-from-tests",
       "guidance": "Use this when no formula covers a part, or to check a design formula against tests. Enter at least three tests of the same kind. For tests against a formula, enter the strength that the formula gives for the measured sizes and steel.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207803,7 +207803,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7154-cold-formed-inelastic-reserve",
       "guidance": "Use this for stocky sections whose elastic buckling moments lie well above the yield moment. mechanical/G-7106 stops at the yield moment. The distortional buckling moment of C- and Z-sections can come from mechanical/G-7124.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208126,7 +208126,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7155-cold-formed-column-holes",
       "guidance": "Use this for studs and columns with punched web holes. Take the elastic buckling loads from a model that has the holes. For a column without holes use mechanical/G-7105 or mechanical/G-7118.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208442,7 +208442,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7156-cold-formed-beam-holes",
       "guidance": "Use this for joists and purlins with punched web holes. Take the elastic buckling moments from a model that has the holes. For a beam without holes use mechanical/G-7106 or mechanical/G-7119.",
-      "updated": "2026-12-23T01:56:04+00:00",
+      "updated": "2026-12-23T01:56:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -208459,6 +208459,1103 @@
         }
       ],
       "featured_case": "G-7156-V1"
+    },
+    {
+      "id": "mechanical/G-7157",
+      "name": "Yield stress increase from cold work of forming (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Average yield stress of a cold-formed section or flange, from the yield stress and the tensile strength of the sheet, the bend radius and the share of the corners in the area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "virgin_yield",
+          "description": "Yield stress of the sheet before forming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yv",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yv}}"
+        },
+        {
+          "name": "virgin_tensile",
+          "description": "Tensile strength of the sheet before forming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_uv",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{uv}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Inside bend radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "corners",
+          "description": "Number of corners in the area used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bend_angle",
+          "description": "Angle through which each corner is bent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 120.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Right-angled bends.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "area",
+          "description": "Area of the full section for compression or tension, of the controlling flange for bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "flat_yield",
+          "description": "Yield stress of the flat parts from tests. Left out: that of the sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yf}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "average_yield",
+          "description": "Average yield stress for design.",
+          "unit": "MPa",
+          "symbol": "F_ya",
+          "symbol_latex": "F_{\\mathrm{ya}}"
+        },
+        {
+          "name": "increase",
+          "description": "Average over yield stress of the sheet.",
+          "unit": "1",
+          "symbol": "F_ya/F_yv",
+          "symbol_latex": "F_{\\mathrm{ya/F_yv}}"
+        },
+        {
+          "name": "corner_yield",
+          "description": "Yield stress of the corners.",
+          "unit": "MPa",
+          "symbol": "F_yc",
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "corner_area",
+          "description": "Area of the corners.",
+          "unit": "mm^2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "corner_share",
+          "description": "Share of the corners.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "corner_factor",
+          "description": "Factor for the corners.",
+          "unit": "1",
+          "symbol": "B_c",
+          "symbol_latex": "B_c"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent for the bend radius.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_ya = C·F_yc + (1 − C)·F_yf ≤ F_uv",
+          "latex": "F_{ya} = C F_{yc} + (1 - C) F_{yf} \\le F_{uv}"
+        },
+        {
+          "text": "F_yc = B_c·F_yv/(R/t)^m, R/t ≤ 7, F_uv/F_yv ≥ 1.2",
+          "latex": "F_{yc} = \\frac{B_c F_{yv}}{(R / t)^m}, \\quad \\frac{R}{t} \\le 7, \\quad \\frac{F_{uv}}{F_{yv}} \\ge 1.2"
+        },
+        {
+          "text": "B_c = 3.69·(F_uv/F_yv) − 0.819·(F_uv/F_yv)² − 1.79",
+          "latex": "B_c = 3.69 \\frac{F_{uv}}{F_{yv}} - 0.819 \\left( \\frac{F_{uv}}{F_{yv}} \\right)^2 - 1.79"
+        },
+        {
+          "text": "m = 0.192·(F_uv/F_yv) − 0.068",
+          "latex": "m = 0.192 \\frac{F_{uv}}{F_{yv}} - 0.068"
+        },
+        {
+          "text": "C = A_c/A, A_c = n·(θ/180°)·π·(R + t/2)·t",
+          "latex": "C = \\frac{A_c}{A}, \\quad A_c = n \\frac{\\theta}{180^\\circ} \\pi \\left( R + \\frac{t}{2} \\right) t"
+        }
+      ],
+      "assumptions": [
+        "All corners have the same radius and angle.",
+        "F_yv and F_uv are the values specified for the sheet, or measured on it."
+      ],
+      "limitations": [
+        "Only for sections without a strength reduction from local or distortional buckling at the yield stress.",
+        "Not together with the inelastic reserve in bending. Welding can undo the gain and needs tests."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "A3.3.1, A3.3.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7119",
+        "mechanical/G-7154"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7157.yaml"
+      },
+      "name_zh": "冷弯效应：转角冷作硬化后的平均屈服强度（AISI S100）",
+      "keywords": [
+        "cold work of forming yield stress increase",
+        "average yield stress corners cold-formed section",
+        "corner yield strength R/t AISI S100 A3.3.2",
+        "Fya Fyc virgin steel",
+        "冷弯效应 屈服强度 提高 冷弯型钢",
+        "转角 屈服强度 平均屈服强度 AISI S100",
+        "冷作硬化 薄壁型钢 强度 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7157-cold-work-yield-stress",
+      "guidance": "Use this for compact cold-formed sections, where the corners are a large share of the area. Take the result as the yield stress in mechanical/G-7118 or mechanical/G-7119, but only if local and distortional buckling do not reduce the strength.",
+      "updated": "2026-12-23T02:00:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7157-V1"
+    },
+    {
+      "id": "mechanical/G-7158",
+      "name": "Effective width of a compression flange with intermediate stiffeners (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a uniformly compressed flange of steel deck, hat or panel sections with one or more intermediate stiffeners of any size and place, for local buckling between them and buckling of the whole flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flat_width",
+          "description": "Total flat width of the element between its webs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "largest_sub_width",
+          "description": "Largest flat width between stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the element with its stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "adjoining_width",
+          "description": "Smallest width of the adjoining elements, such as the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "stress",
+          "description": "Uniform compressive stress in the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "stiffeners",
+          "description": "Stiffeners, one row each.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from the edge of the element.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "c"
+            },
+            {
+              "name": "area",
+              "description": "Area of the stiffener.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_s",
+              "unit": "mm^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm^2"
+              },
+              "symbol_latex": "A_s"
+            },
+            {
+              "name": "inertia",
+              "description": "Moment of inertia about the plane of the flat parts.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_sp",
+              "unit": "mm^4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm^4"
+              },
+              "symbol_latex": "I_{\\mathrm{sp}}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Distance between supports that keep the whole flange from buckling. Left out: none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_br",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{br}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width, at the centroid of the element.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "reduction",
+          "description": "Reduction factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "governing_mode",
+          "description": "1 = local between the stiffeners, 2 = whole flange with them.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckling_coefficient",
+          "description": "Plate buckling coefficient.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "distortional_coefficient",
+          "description": "Coefficient for the whole flange.",
+          "unit": "1",
+          "symbol": "k_d",
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "local_coefficient",
+          "description": "Coefficient between the stiffeners.",
+          "unit": "1",
+          "symbol": "k_loc",
+          "symbol_latex": "k_{\\mathrm{loc}}"
+        },
+        {
+          "name": "modifier",
+          "description": "Factor for the restraint by the webs.",
+          "unit": "1",
+          "symbol": "R_w",
+          "symbol_latex": "R_{w}"
+        },
+        {
+          "name": "wave_ratio",
+          "description": "Half-wave length over width.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_e = ρ·A_g/t, ρ = 1 (λ ≤ 0.673), (1 − 0.22/λ)/λ above",
+          "latex": "b_e = \\frac{\\rho A_g}{t}, \\quad \\rho = 1\\ (\\lambda \\le 0.673),\\ \\frac{1 - 0.22 / \\lambda}{\\lambda}\\ \\text{above}"
+        },
+        {
+          "text": "λ = √(f/F_cr), F_cr = k·π²·E/(12·(1 − 0.3²))·(t/b_o)²",
+          "latex": "\\lambda = \\sqrt{\\frac{f}{F_{cr}}}, \\quad F_{cr} = \\frac{k \\pi^2 E}{12 (1 - 0.3^2)} \\left( \\frac{t}{b_o} \\right)^2"
+        },
+        {
+          "text": "k = min(R_w·k_d, k_loc), k_loc = 4·(b_o/b_p)²",
+          "latex": "k = \\min(R_w k_d, k_{loc}), \\quad k_{loc} = 4 \\left( \\frac{b_o}{b_p} \\right)^2"
+        },
+        {
+          "text": "R_w = 2 (b_o/h < 1), (11 − b_o/h)/5 ≥ 0.5 above",
+          "latex": "R_w = 2\\ \\left( \\frac{b_o}{h} < 1 \\right),\\ \\frac{11 - b_o / h}{5} \\ge 0.5\\ \\text{above}"
+        },
+        {
+          "text": "k_d = [(1 + β²)² + 2·Σγ_i·ω_i]/[β²·(1 + 2·Σδ_i·ω_i)]",
+          "latex": "k_d = \\frac{(1 + \\beta^2)^2 + 2 \\sum \\gamma_i \\omega_i}{\\beta^2 (1 + 2 \\sum \\delta_i \\omega_i)}"
+        },
+        {
+          "text": "β = (2·Σγ_i·ω_i + 1)^0.25, L_br/b_o if that is less",
+          "latex": "\\beta = \\left( 2 \\sum \\gamma_i \\omega_i + 1 \\right)^{0.25} \\le \\frac{L_{br}}{b_o}"
+        },
+        {
+          "text": "γ_i = 10.92·I_sp,i/(b_o·t³), δ_i = A_s,i/(b_o·t), ω_i = sin²(π·c_i/b_o)",
+          "latex": "\\gamma_i = \\frac{10.92 I_{sp,i}}{b_o t^3}, \\quad \\delta_i = \\frac{A_{s,i}}{b_o t}, \\quad \\omega_i = \\sin^2 \\left( \\frac{\\pi c_i}{b_o} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The element is uniformly compressed and has a web on both edges.",
+        "For deflections, enter the stress under service load instead of the stress at the strength."
+      ],
+      "limitations": [
+        "Flanges with a lip on one edge need the extra rules of section 1.4.2.",
+        "The stiffeners run along the member over its full length."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 1, 1.4.1, 1.4.1.1, 1.4.1.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7117",
+        "mechanical/G-7119",
+        "mechanical/G-7159"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7158.yaml"
+      },
+      "name_zh": "带中间加劲肋受压翼缘的有效宽度（AISI S100）",
+      "keywords": [
+        "effective width intermediate stiffeners",
+        "multiple stiffened compression flange steel deck",
+        "AISI S100 1.4.1 plate buckling coefficient stiffener",
+        "hat section panel flange stiffener distortional buckling",
+        "中间加劲肋 有效宽度 冷弯型钢",
+        "压型钢板 受压翼缘 加劲 有效宽度 AISI S100",
+        "多道加劲肋 板件 屈曲系数 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7158-intermediate-stiffener-width",
+      "guidance": "Use this for the compression flange of steel deck, hat sections and panels with ribs along the span. For flat elements without ribs, or with a lip on one edge, use mechanical/G-7117.",
+      "updated": "2026-12-23T02:00:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7158-V1"
+    },
+    {
+      "id": "mechanical/G-7159",
+      "name": "Flange curling of cold-formed beams with wide thin flanges (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Movement of a wide thin flange towards the neutral axis of a bent cold-formed beam, and the greatest flange width for a chosen limit of that movement.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_width",
+          "description": "Flange width beyond the web, or half the distance between the webs of a box or hat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_f"
+        },
+        {
+          "name": "thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "average_stress",
+          "description": "Average stress over the full flange: greatest stress times effective over actual width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_av",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{av}}"
+        },
+        {
+          "name": "curling_limit",
+          "description": "Allowed movement, for example 5 % of the depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "curling",
+          "description": "Movement of the flange.",
+          "unit": "mm",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "width_limit",
+          "description": "Greatest flange width for the limit.",
+          "unit": "mm",
+          "symbol": "w_f,max",
+          "symbol_latex": "w_{f,\\max}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Movement over limit.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "curling_ratio",
+          "description": "Movement over depth.",
+          "unit": "1",
+          "symbol": "c_f/d",
+          "symbol_latex": "c_{\\mathrm{f/d}}"
+        },
+        {
+          "name": "reference_width",
+          "description": "Width at which the movement is 1 % of the depth.",
+          "unit": "mm",
+          "symbol": "w_0",
+          "symbol_latex": "w_0"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "w_0 = √(0.061·t·d·E/f_av), E = 203000 MPa",
+          "latex": "w_0 = \\sqrt{\\frac{0.061 t d E}{f_{av}}}, \\quad E = 203000\\ \\text{MPa}"
+        },
+        {
+          "text": "c_f = (d/100)·(w_f/w_0)⁴",
+          "latex": "c_f = \\frac{d}{100} \\left( \\frac{w_f}{w_0} \\right)^4"
+        },
+        {
+          "text": "w_f,max = w_0·(100·c_lim/d)^0.25",
+          "latex": "w_{f,max} = w_0 \\left( \\frac{100 c_{lim}}{d} \\right)^{0.25}"
+        },
+        {
+          "text": "η = c_f/c_lim",
+          "latex": "\\eta = \\frac{c_f}{c_{lim}}"
+        }
+      ],
+      "assumptions": [
+        "The flange is of constant thickness, in tension or compression, with or without edge stiffener.",
+        "The formula of the specification for the width is solved for the movement."
+      ],
+      "limitations": [
+        "An approximate rule for appearance and use. The specification sets no limit for the movement.",
+        "Intermediate stiffeners reduce the movement and are not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "L3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7119",
+        "mechanical/G-7158",
+        "mechanical/G-7160"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7159.yaml"
+      },
+      "name_zh": "宽薄翼缘的卷曲变形与翼缘宽度限值（AISI S100）",
+      "keywords": [
+        "flange curling cold-formed beam",
+        "wide thin flange movement toward neutral axis",
+        "AISI S100 L3 flange width limit",
+        "deck panel flange curl deflection",
+        "翼缘卷曲 冷弯型钢 宽翼缘",
+        "薄壁梁 翼缘 向中和轴 变形 AISI S100",
+        "压型钢板 宽翼缘 卷曲 限值"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7159-flange-curling",
+      "guidance": "Use this for pans, panels and hat sections with very wide thin flanges, where the flange moves towards the neutral axis in bending. Get the effective width for the average stress from mechanical/G-7117 or mechanical/G-7158.",
+      "updated": "2026-12-23T02:00:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7159-V1"
+    },
+    {
+      "id": "mechanical/G-7160",
+      "name": "Deflection of cold-formed steel beams: effective moment of inertia (AISI S100 DSM)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective moment of inertia of a cold-formed beam under service load by the Direct Strength Method, and the deflection of a simple span with uniform load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Moment under service load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "gross_inertia",
+          "description": "Gross moment of inertia.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_g",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Gross section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_f",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "local_buckling_moment",
+          "description": "Elastic local buckling moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_crl",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_moment",
+          "description": "Elastic distortional buckling moment, for flanges with edge stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_crd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crd}}"
+        },
+        {
+          "name": "lateral_buckling_moment",
+          "description": "Elastic lateral-torsional buckling moment. Left out: fully braced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_cre",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{cre}}"
+        },
+        {
+          "name": "span",
+          "description": "Simple span with uniform load, for the deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_inertia",
+          "description": "Effective moment of inertia.",
+          "unit": "cm^4",
+          "symbol": "I_eff",
+          "symbol_latex": "I_{\\mathrm{eff}}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at mid-span.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Span over deflection.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "inertia_ratio",
+          "description": "Effective over gross moment of inertia.",
+          "unit": "1",
+          "symbol": "M_d/M",
+          "symbol_latex": "M_{\\mathrm{d/M}}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "Yield moment.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Local slenderness in service.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "local_moment",
+          "description": "Moment of the local buckling curve.",
+          "unit": "kN*m",
+          "symbol": "M_nl",
+          "symbol_latex": "M_{\\mathrm{nl}}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "Distortional slenderness in service.",
+          "unit": "1",
+          "symbol": "λ_d",
+          "symbol_latex": "λ_{d}"
+        },
+        {
+          "name": "distortional_moment",
+          "description": "Moment of the distortional curve.",
+          "unit": "kN*m",
+          "symbol": "M_nd",
+          "symbol_latex": "M_{\\mathrm{nd}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_eff = I_g·M_d/M ≤ I_g, M_d = min(M_nl, M_nd), M ≤ M_y = S_f·F_y",
+          "latex": "I_{eff} = \\frac{I_g M_d}{M} \\le I_g, \\quad M_d = \\min(M_{nl}, M_{nd}), \\quad M \\le M_y = S_f F_y"
+        },
+        {
+          "text": "M_ne = M (M_cre ≥ 2.78·M), M_cre (M_cre ≤ 0.56·M)",
+          "latex": "M_{ne} = M\\ (M_{cre} \\ge 2.78 M),\\ M_{cre}\\ (M_{cre} \\le 0.56 M)"
+        },
+        {
+          "text": "M_ne = (10/9)·M·[1 − 10·M/(36·M_cre)] between",
+          "latex": "M_{ne} = \\frac{10}{9} M \\left( 1 - \\frac{10 M}{36 M_{cre}} \\right)\\ \\text{between}"
+        },
+        {
+          "text": "M_nl = M_ne (λ_l ≤ 0.776), λ_l = √(M_ne/M_crl)",
+          "latex": "M_{nl} = M_{ne}\\ (\\lambda_l \\le 0.776), \\quad \\lambda_l = \\sqrt{\\frac{M_{ne}}{M_{crl}}}"
+        },
+        {
+          "text": "M_nl = [1 − 0.15·(M_crl/M_ne)^0.4]·(M_crl/M_ne)^0.4·M_ne above",
+          "latex": "M_{nl} = \\left[ 1 - 0.15 \\left( \\frac{M_{crl}}{M_{ne}} \\right)^{0.4} \\right] \\left( \\frac{M_{crl}}{M_{ne}} \\right)^{0.4} M_{ne}\\ \\text{above}"
+        },
+        {
+          "text": "M_nd = M (λ_d ≤ 0.673), (1 − 0.22/λ_d)/λ_d·M above, λ_d = √(M/M_crd)",
+          "latex": "\\begin{aligned} &M_{nd} = M\\ (\\lambda_d \\le 0.673),\\ \\frac{1 - 0.22 / \\lambda_d}{\\lambda_d} M\\ \\text{above} \\\\ &\\lambda_d = \\sqrt{\\frac{M}{M_{crd}}} \\end{aligned}"
+        },
+        {
+          "text": "δ = 5·M·L²/(48·E·I_eff), E = 203000 MPa",
+          "latex": "\\delta = \\frac{5 M L^2}{48 E I_{eff}}, \\quad E = 203000\\ \\text{MPa}"
+        }
+      ],
+      "assumptions": [
+        "These are the strength curves with the service moment in place of the yield moment, as the specification says.",
+        "The effective inertia at the greatest moment is used along the whole span. That is safe."
+      ],
+      "limitations": [
+        "Members without holes. Shear deflection and slip in connections are not counted.",
+        "The deflection is for a simple span with uniform load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "L2, F2.1, F3.2.1, F4.1",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7106",
+        "mechanical/G-7119",
+        "mechanical/G-7159"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7160.yaml"
+      },
+      "name_zh": "冷弯薄壁型钢梁的挠度：正常使用下的有效惯性矩（AISI S100 直接强度法）",
+      "keywords": [
+        "cold-formed steel beam deflection effective moment of inertia",
+        "serviceability Direct Strength Method AISI S100 L2",
+        "Ieff purlin joist service moment",
+        "light gauge steel joist deflection local buckling",
+        "冷弯型钢 梁 挠度 有效惯性矩",
+        "檩条 搁栅 正常使用 挠度 直接强度法",
+        "薄壁梁 刚度折减 局部屈曲 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7160-cold-formed-deflection",
+      "guidance": "Use this for joists and purlins whose web or flange buckles locally already under service load. Take the elastic buckling moments from a finite strip analysis, the same as for mechanical/G-7106.",
+      "updated": "2026-12-23T02:00:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7160-V1"
     },
     {
       "id": "mechanical/G-7201",

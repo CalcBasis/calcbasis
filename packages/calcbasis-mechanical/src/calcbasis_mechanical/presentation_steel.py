@@ -9759,4 +9759,67 @@ STEEL = {
             r"\begin{aligned} &M_n = \min(M_{nl}, M_{nd}) \\ &M_a = 0.90 M_n\ \text{(LRFD, LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)} \end{aligned}",
         ],
     },
+    "mechanical/G-7157": {
+        "group": "steel-cold-formed",
+        "slug": "g-7157-cold-work-yield-stress",
+        "featured_case": "G-7157-V1",
+        "guidance": (
+            "Use this for compact cold-formed sections, where the corners are a large share of the area. Take the result as the yield stress in mechanical/G-7118 or mechanical/G-7119, but only if local and distortional buckling do not reduce the strength."
+        ),
+        "formulas_latex": [
+            r"F_{ya} = C F_{yc} + (1 - C) F_{yf} \le F_{uv}",
+            r"F_{yc} = \frac{B_c F_{yv}}{(R / t)^m}, \quad \frac{R}{t} \le 7, \quad \frac{F_{uv}}{F_{yv}} \ge 1.2",
+            r"B_c = 3.69 \frac{F_{uv}}{F_{yv}} - 0.819 \left( \frac{F_{uv}}{F_{yv}} \right)^2 - 1.79",
+            r"m = 0.192 \frac{F_{uv}}{F_{yv}} - 0.068",
+            r"C = \frac{A_c}{A}, \quad A_c = n \frac{\theta}{180^\circ} \pi \left( R + \frac{t}{2} \right) t",
+        ],
+    },
+    "mechanical/G-7158": {
+        "group": "steel-cold-formed",
+        "slug": "g-7158-intermediate-stiffener-width",
+        "featured_case": "G-7158-V1",
+        "guidance": (
+            "Use this for the compression flange of steel deck, hat sections and panels with ribs along the span. For flat elements without ribs, or with a lip on one edge, use mechanical/G-7117."
+        ),
+        "formulas_latex": [
+            r"b_e = \frac{\rho A_g}{t}, \quad \rho = 1\ (\lambda \le 0.673),\ \frac{1 - 0.22 / \lambda}{\lambda}\ \text{above}",
+            r"\lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{b_o} \right)^2",
+            r"k = \min(R_w k_d, k_{loc}), \quad k_{loc} = 4 \left( \frac{b_o}{b_p} \right)^2",
+            r"R_w = 2\ \left( \frac{b_o}{h} < 1 \right),\ \frac{11 - b_o / h}{5} \ge 0.5\ \text{above}",
+            r"k_d = \frac{(1 + \beta^2)^2 + 2 \sum \gamma_i \omega_i}{\beta^2 (1 + 2 \sum \delta_i \omega_i)}",
+            r"\beta = \left( 2 \sum \gamma_i \omega_i + 1 \right)^{0.25} \le \frac{L_{br}}{b_o}",
+            r"\gamma_i = \frac{10.92 I_{sp,i}}{b_o t^3}, \quad \delta_i = \frac{A_{s,i}}{b_o t}, \quad \omega_i = \sin^2 \left( \frac{\pi c_i}{b_o} \right)",
+        ],
+    },
+    "mechanical/G-7159": {
+        "group": "steel-cold-formed",
+        "slug": "g-7159-flange-curling",
+        "featured_case": "G-7159-V1",
+        "guidance": (
+            "Use this for pans, panels and hat sections with very wide thin flanges, where the flange moves towards the neutral axis in bending. Get the effective width for the average stress from mechanical/G-7117 or mechanical/G-7158."
+        ),
+        "formulas_latex": [
+            r"w_0 = \sqrt{\frac{0.061 t d E}{f_{av}}}, \quad E = 203000\ \text{MPa}",
+            r"c_f = \frac{d}{100} \left( \frac{w_f}{w_0} \right)^4",
+            r"w_{f,max} = w_0 \left( \frac{100 c_{lim}}{d} \right)^{0.25}",
+            r"\eta = \frac{c_f}{c_{lim}}",
+        ],
+    },
+    "mechanical/G-7160": {
+        "group": "steel-cold-formed",
+        "slug": "g-7160-cold-formed-deflection",
+        "featured_case": "G-7160-V1",
+        "guidance": (
+            "Use this for joists and purlins whose web or flange buckles locally already under service load. Take the elastic buckling moments from a finite strip analysis, the same as for mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"I_{eff} = \frac{I_g M_d}{M} \le I_g, \quad M_d = \min(M_{nl}, M_{nd}), \quad M \le M_y = S_f F_y",
+            r"M_{ne} = M\ (M_{cre} \ge 2.78 M),\ M_{cre}\ (M_{cre} \le 0.56 M)",
+            r"M_{ne} = \frac{10}{9} M \left( 1 - \frac{10 M}{36 M_{cre}} \right)\ \text{between}",
+            r"M_{nl} = M_{ne}\ (\lambda_l \le 0.776), \quad \lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}",
+            r"M_{nl} = \left[ 1 - 0.15 \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} \right] \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} M_{ne}\ \text{above}",
+            r"\begin{aligned} &M_{nd} = M\ (\lambda_d \le 0.673),\ \frac{1 - 0.22 / \lambda_d}{\lambda_d} M\ \text{above} \\ &\lambda_d = \sqrt{\frac{M}{M_{crd}}} \end{aligned}",
+            r"\delta = \frac{5 M L^2}{48 E I_{eff}}, \quad E = 203000\ \text{MPa}",
+        ],
+    },
 }

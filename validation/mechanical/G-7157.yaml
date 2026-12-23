@@ -1,0 +1,154 @@
+calculation: mechanical/G-7157
+cases:
+- id: G-7157-V1
+  title: Lipped C-section of 2 mm with four corners
+  kind: hand_calculation
+  source: 'Corner area as a quarter ring: n·π/4·((R + t)² − R²).'
+  inputs:
+    virgin_yield: 345 MPa
+    virgin_tensile: 450 MPa
+    thickness: 2 mm
+    bend_radius: 3 mm
+    corners: 4
+    area: 420 mm^2
+  expect:
+    no_warnings: true
+    results:
+      average_yield:
+        value: 366.201
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.06145
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_yield:
+        value: 522.145
+        unit: MPa
+        rel_tol: 1.0e-05
+      corner_area:
+        value: 50.2655
+        unit: mm^2
+        rel_tol: 1.0e-05
+      corner_share:
+        value: 0.11968
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_factor:
+        value: 1.62966
+        unit: '1'
+        rel_tol: 1.0e-05
+      exponent:
+        value: 0.182435
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7157-V2
+  title: Flange with two bends of 60° and tested flats
+  kind: hand_calculation
+  source: The flats have their own yield stress.
+  inputs:
+    virgin_yield: 250 MPa
+    virgin_tensile: 330 MPa
+    thickness: 1.5 mm
+    bend_radius: 4 mm
+    corners: 2
+    area: 110 mm^2
+    bend_angle: 60 deg
+    flat_yield: 262 MPa
+  expect:
+    no_warnings: true
+    results:
+      average_yield:
+        value: 273.217
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.09287
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_yield:
+        value: 344.687
+        unit: MPa
+        rel_tol: 1.0e-05
+      corner_area:
+        value: 14.9226
+        unit: mm^2
+        rel_tol: 1.0e-05
+      corner_share:
+        value: 0.13566
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_factor:
+        value: 1.65377
+        unit: '1'
+        rel_tol: 1.0e-05
+      exponent:
+        value: 0.18544
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7157-V3
+  title: Limits of the formula
+  kind: boundary
+  source: F_uv/F_yv = 1.2 and R/t = 7.
+  inputs:
+    virgin_yield: 350 MPa
+    virgin_tensile: 420 MPa
+    thickness: 1 mm
+    bend_radius: 7 mm
+    corners: 4
+    area: 300 mm^2
+  expect:
+    no_warnings: true
+    results:
+      average_yield:
+        value: 353.487
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.00996
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_yield:
+        value: 372.196
+        unit: MPa
+        rel_tol: 1.0e-05
+      corner_area:
+        value: 47.1239
+        unit: mm^2
+        rel_tol: 1.0e-05
+      corner_share:
+        value: 0.15708
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_factor:
+        value: 1.45864
+        unit: '1'
+        rel_tol: 1.0e-05
+      exponent:
+        value: 0.1624
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7157-V4
+  title: Too little strain hardening
+  kind: reject
+  source: 450/400 = 1.125 is below 1.2.
+  inputs:
+    virgin_yield: 400 MPa
+    virgin_tensile: 450 MPa
+    thickness: 2 mm
+    bend_radius: 3 mm
+    corners: 4
+    area: 420 mm^2
+  expect_error: out_of_scope
+- id: G-7157-V5
+  title: More corners than section
+  kind: reject
+  source: The corner area cannot exceed the area.
+  inputs:
+    virgin_yield: 345 MPa
+    virgin_tensile: 450 MPa
+    thickness: 2 mm
+    bend_radius: 3 mm
+    corners: 4
+    area: 40 mm^2
+  expect_error: invalid_value

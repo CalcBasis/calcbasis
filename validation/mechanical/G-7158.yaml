@@ -1,0 +1,276 @@
+calculation: mechanical/G-7158
+cases:
+- id: G-7158-V1
+  title: Two equal stiffeners at the third points
+  kind: hand_calculation
+  source: The short form of 1.4.1.1 for n equal stiffeners gives the same k_d.
+  inputs:
+    flat_width: 180 mm
+    largest_sub_width: 50 mm
+    thickness: 1 mm
+    gross_area: 190 mm^2
+    adjoining_width: 100 mm
+    stress: 250 MPa
+    stiffeners:
+    - position: 60 mm
+      area: 20 mm^2
+      inertia: 300 mm^4
+    - position: 120 mm
+      area: 20 mm^2
+      inertia: 300 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 116.051
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 116.051
+        unit: mm^2
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.610793
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 23.3401
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_coefficient:
+        value: 12.6848
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_coefficient:
+        value: 51.84
+        unit: '1'
+        rel_tol: 1.0e-05
+      modifier:
+        value: 1.84
+        unit: '1'
+        rel_tol: 1.0e-05
+      wave_ratio:
+        value: 2.73067
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 132.169
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.37532
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7158-V2
+  title: One strong stiffener at mid-width
+  kind: hand_calculation
+  source: Buckling between the stiffeners governs.
+  inputs:
+    flat_width: 120 mm
+    largest_sub_width: 55 mm
+    thickness: 0.8 mm
+    gross_area: 110 mm^2
+    adjoining_width: 150 mm
+    stress: 300 MPa
+    stiffeners:
+    - position: 60 mm
+      area: 15 mm^2
+      inertia: 900 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 83.264
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 66.6112
+        unit: mm^2
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.605556
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 19.0413
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_coefficient:
+        value: 28.8218
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_coefficient:
+        value: 19.0413
+        unit: '1'
+        rel_tol: 1.0e-05
+      modifier:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      wave_ratio:
+        value: 4.23253
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 155.27
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.39001
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7158-V3
+  title: Three small stiffeners of two sizes with cross braces
+  kind: hand_calculation
+  source: L_br/b_o = 1.5 is below β.
+  inputs:
+    flat_width: 250 mm
+    largest_sub_width: 60 mm
+    thickness: 1 mm
+    gross_area: 290 mm^2
+    adjoining_width: 40 mm
+    stress: 280 MPa
+    stiffeners:
+    - position: 60 mm
+      area: 18 mm^2
+      inertia: 200 mm^4
+    - position: 125 mm
+      area: 25 mm^2
+      inertia: 400 mm^4
+    - position: 190 mm
+      area: 18 mm^2
+      inertia: 200 mm^4
+    brace_spacing: 375 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 118.274
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 118.274
+        unit: mm^2
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.407843
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 19.5719
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_coefficient:
+        value: 20.602
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_coefficient:
+        value: 69.4444
+        unit: '1'
+        rel_tol: 1.0e-05
+      modifier:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      wave_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 57.4549
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 2.20758
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7158-V4
+  title: 'Thick plate at low stress: fully effective'
+  kind: boundary
+  source: 'λ is below 0.673: ρ = 1.'
+  inputs:
+    flat_width: 100 mm
+    largest_sub_width: 45 mm
+    thickness: 2 mm
+    gross_area: 220 mm^2
+    adjoining_width: 100 mm
+    stress: 100 MPa
+    stiffeners:
+    - position: 50 mm
+      area: 30 mm^2
+      inertia: 600 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 110.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 220.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 15.9044
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_coefficient:
+        value: 7.9522
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_coefficient:
+        value: 19.7531
+        unit: '1'
+        rel_tol: 1.0e-05
+      modifier:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      wave_ratio:
+        value: 2.0418
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 1167.21
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.292701
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7158-V5
+  title: Stiffener outside the element
+  kind: reject
+  source: c must be below b_o.
+  inputs:
+    flat_width: 180 mm
+    largest_sub_width: 50 mm
+    thickness: 1 mm
+    gross_area: 190 mm^2
+    adjoining_width: 100 mm
+    stress: 250 MPa
+    stiffeners:
+    - position: 200 mm
+      area: 20 mm^2
+      inertia: 300 mm^4
+  expect_error: invalid_value
