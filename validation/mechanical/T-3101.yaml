@@ -1,0 +1,223 @@
+calculation: mechanical/T-3101
+cases:
+- id: T-3101-V1
+  title: Tank of 30 m on a wall of 1.2 m
+  kind: hand_calculation
+  source: The balance gives 638 mm; equal pressure is checked by hand below wall and fill.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_height:
+      value: 1.2
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+  expect:
+    warnings:
+    - consider_footing
+    results:
+      balanced_width:
+        value: 637.322633
+        unit: mm
+        rel_tol: 1.0e-06
+      used_width:
+        value: 637.322633
+        unit: mm
+        rel_tol: 1.0e-06
+      hoop_tension:
+        value: 1336.25413
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 8098.50987
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shrinkage_steel:
+        value: 1911.9679
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoop_steel:
+        value: 8098.50987
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 159.652262
+        unit: kPa
+        rel_tol: 1.0e-06
+      fill_pressure:
+        value: 159.652262
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-3101-V2
+  title: Given width, granular fill, oil
+  kind: hand_calculation
+  source: 350 mm wide, K = 0.3, G = 0.8.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_height:
+      value: 1.2
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+    wall_width:
+      value: 350.0
+      unit: mm
+    earth_pressure_ratio: 0.3
+    specific_gravity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 43.565062
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 197.446106
+        unit: kPa
+        rel_tol: 1.0e-06
+      vertical_steel:
+        value: 525.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_width:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3101-X1
+  title: Hoop force from half a ring
+  kind: cross_check
+  source: The side pressure is summed over the depth and over half the ring; two cuts carry it.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_height:
+      value: 1.2
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+    wall_width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 89.0836086
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_tension:
+        value: 1336.25413
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-3101-B1
+  title: 'Small tank: 300 mm count'
+  kind: boundary
+  source: The balance asks for less than 300 mm; the shrinkage steel governs.
+  inputs:
+    diameter:
+      value: 3.0
+      unit: m
+    shell_load:
+      value: 8.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_height:
+      value: 1.2
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      used_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_steel:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoop_steel:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-3101-B2
+  title: Wall too thin
+  kind: boundary
+  source: 250 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_height:
+      value: 1.2
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+    wall_width:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      vertical_steel:
+        value: 375.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: T-3101-R1
+  title: High wall and little liquid
+  kind: reject
+  source: 0.5 m of water cannot balance the extra weight of 3 m of concrete.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 0.5
+      unit: m
+    wall_height:
+      value: 3.0
+      unit: m
+    steel_stress:
+      value: 165.0
+      unit: MPa
+  expect_error: out_of_scope

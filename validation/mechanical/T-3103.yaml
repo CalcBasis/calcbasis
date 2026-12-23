@@ -1,0 +1,320 @@
+calculation: mechanical/T-3103
+cases:
+- id: T-3103-V1
+  title: Twelve points on a tank of 30 m
+  kind: hand_calculation
+  source: 7.85 m apart, so only neighbours count; average 0.667 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    points:
+    - elevation:
+        value: 0.0
+        unit: mm
+    - elevation:
+        value: 1.0
+        unit: mm
+    - elevation:
+        value: 2.0
+        unit: mm
+    - elevation:
+        value: 3.0
+        unit: mm
+    - elevation:
+        value: 3.0
+        unit: mm
+    - elevation:
+        value: 2.0
+        unit: mm
+    - elevation:
+        value: 1.0
+        unit: mm
+    - elevation:
+        value: 0.0
+        unit: mm
+    - elevation:
+        value: -1.0
+        unit: mm
+    - elevation:
+        value: -2.0
+        unit: mm
+    - elevation:
+        value: -1.0
+        unit: mm
+    - elevation:
+        value: 0.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mean_elevation:
+        value: 0.666666667
+        unit: mm
+        rel_tol: 1.0e-06
+      point_spacing:
+        value: 7.85398163
+        unit: m
+        rel_tol: 1.0e-06
+      largest_local_difference:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 2.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.4444444
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3103-V2
+  title: No ringwall, small tank
+  kind: hand_calculation
+  source: '10 m tank: points 2.62 m apart, limit 3 mm in 3 m.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    foundation: no_ringwall
+    points:
+    - elevation:
+        value: 100.0
+        unit: mm
+    - elevation:
+        value: 104.0
+        unit: mm
+    - elevation:
+        value: 109.0
+        unit: mm
+    - elevation:
+        value: 111.0
+        unit: mm
+    - elevation:
+        value: 108.0
+        unit: mm
+    - elevation:
+        value: 103.0
+        unit: mm
+    - elevation:
+        value: 98.0
+        unit: mm
+    - elevation:
+        value: 95.0
+        unit: mm
+    - elevation:
+        value: 93.0
+        unit: mm
+    - elevation:
+        value: 92.0
+        unit: mm
+    - elevation:
+        value: 94.0
+        unit: mm
+    - elevation:
+        value: 97.0
+        unit: mm
+  expect:
+    warnings:
+    - out_of_tolerance
+    results:
+      largest_local_difference:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 10.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      total_limit:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3103-V3
+  title: Three neighbours within 9 m
+  kind: hand_calculation
+  source: 'Same heights on 10 m with a ringwall: up to three steps count. The largest difference is found by comparing
+    all pairs.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    points:
+    - elevation:
+        value: 100.0
+        unit: mm
+    - elevation:
+        value: 104.0
+        unit: mm
+    - elevation:
+        value: 109.0
+        unit: mm
+    - elevation:
+        value: 111.0
+        unit: mm
+    - elevation:
+        value: 108.0
+        unit: mm
+    - elevation:
+        value: 103.0
+        unit: mm
+    - elevation:
+        value: 98.0
+        unit: mm
+    - elevation:
+        value: 95.0
+        unit: mm
+    - elevation:
+        value: 93.0
+        unit: mm
+    - elevation:
+        value: 92.0
+        unit: mm
+    - elevation:
+        value: 94.0
+        unit: mm
+    - elevation:
+        value: 97.0
+        unit: mm
+  expect:
+    warnings:
+    - out_of_tolerance
+    results:
+      largest_local_difference:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3103-B1
+  title: Sloping foundation, step of exactly 3 mm
+  kind: boundary
+  source: The slope is taken off; one point is 3 mm high.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    points:
+    - elevation:
+        value: 20.0
+        unit: mm
+      design_elevation:
+        value: 20.0
+        unit: mm
+    - elevation:
+        value: 17.3205080757
+        unit: mm
+      design_elevation:
+        value: 17.3205080757
+        unit: mm
+    - elevation:
+        value: 10.0
+        unit: mm
+      design_elevation:
+        value: 10.0
+        unit: mm
+    - elevation:
+        value: 1.22464679915e-15
+        unit: mm
+      design_elevation:
+        value: 1.22464679915e-15
+        unit: mm
+    - elevation:
+        value: -7.0
+        unit: mm
+      design_elevation:
+        value: -10.0
+        unit: mm
+    - elevation:
+        value: -17.3205080757
+        unit: mm
+      design_elevation:
+        value: -17.3205080757
+        unit: mm
+    - elevation:
+        value: -20.0
+        unit: mm
+      design_elevation:
+        value: -20.0
+        unit: mm
+    - elevation:
+        value: -17.3205080757
+        unit: mm
+      design_elevation:
+        value: -17.3205080757
+        unit: mm
+    - elevation:
+        value: -10.0
+        unit: mm
+      design_elevation:
+        value: -10.0
+        unit: mm
+    - elevation:
+        value: -3.67394039744e-15
+        unit: mm
+      design_elevation:
+        value: -3.67394039744e-15
+        unit: mm
+    - elevation:
+        value: 10.0
+        unit: mm
+      design_elevation:
+        value: 10.0
+        unit: mm
+    - elevation:
+        value: 17.3205080757
+        unit: mm
+      design_elevation:
+        value: 17.3205080757
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_local_difference:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 2.75
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_point:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3103-R1
+  title: Points too far apart
+  kind: reject
+  source: Eight points on 30 m are 11.8 m apart.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    points:
+    - elevation:
+        value: 0.0
+        unit: mm
+    - elevation:
+        value: 1.0
+        unit: mm
+    - elevation:
+        value: 2.0
+        unit: mm
+    - elevation:
+        value: 3.0
+        unit: mm
+    - elevation:
+        value: 3.0
+        unit: mm
+    - elevation:
+        value: 2.0
+        unit: mm
+    - elevation:
+        value: 1.0
+        unit: mm
+    - elevation:
+        value: 0.0
+        unit: mm
+  expect_error: invalid_value

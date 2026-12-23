@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,244** in total: 2,015 open source, 229 closed source in the hosted service |
-| **Verification cases** | **13,584**: 1,018 from published literature, 6,060 hand calculations, 479 cross-checks, 2,594 boundary and 3,433 reject cases |
+| **Calculations** | **2,253** in total: 2,024 open source, 229 closed source in the hosted service |
+| **Verification cases** | **13,636**: 1,018 from published literature, 6,081 hand calculations, 483 cross-checks, 2,610 boundary and 3,444 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -176,21 +176,23 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 70 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 79 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Tank capacity, volume and mass](https://calcbasis.com/calculations/mechanical/tank-geometry/) | 4 |
-| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 16 |
+| [Tank capacity, volume and mass](https://calcbasis.com/calculations/mechanical/tank-geometry/) | 5 |
+| [Tank shells](https://calcbasis.com/calculations/mechanical/tank-shells/) | 17 |
 | [Tank bottoms](https://calcbasis.com/calculations/mechanical/tank-bottoms/) | 2 |
-| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 10 |
+| [Tank foundations](https://calcbasis.com/calculations/mechanical/tank-foundations/) | 4 |
+| [Tank roofs](https://calcbasis.com/calculations/mechanical/tank-roofs/) | 11 |
 | [Floating roofs](https://calcbasis.com/calculations/mechanical/tank-floating-roofs/) | 6 |
-| [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 6 |
+| [Wind and anchorage of tanks](https://calcbasis.com/calculations/mechanical/tank-wind/) | 7 |
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
 | [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
+| [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 1 |
 
 Capacity, working volume, diameter and height, volume of cone and dome roofs and bottoms, mass of steel and liquid and
 the pressure on the ground, allowable stresses for product and water test, shell course thickness by the 1-foot method,
@@ -204,7 +206,9 @@ flooded compartments, drains, legs and vents. For tanks in service: smallest she
 corroded areas and pits, safe liquid level, corrosion rate and inspection intervals, brittle fracture, water test
 after repairs, hot taps and shape tolerances, to API 653 (3rd edition with Addendum 1). Alarm and fill levels to
 API RP 2350, stainless steel shells, heat treatment and movement of openings, filling and settlement in the water test,
-rafters, girders and columns of supported roofs, the Housner model, and allowable compression to API 620.
+rafters, girders and columns of supported roofs, the Housner model, and allowable compression to API 620. Volume at a gauged level, shell plate
+layout, roof loads and their combinations, wind girders as walkways, ringwall foundations with ground pressure, level
+tolerances and uplift, and silo wall pressure by Janssen (IS 9178).
 
 </details>
 
@@ -518,7 +522,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,015 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,024 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
