@@ -18,9 +18,10 @@ UNITOPS_GROUPS = {
         "name": "Evaporators",
         "name_zh": "蒸发",
         "description": (
-            "Boiling points and heat of dilution of solutions, single effect and batch evaporators, their "
-            "coefficient from plant data and end point, several effects, flash evaporation, forced "
-            "circulation, cleaning, product losses, the condenser, and evaporation ponds."
+            "Properties of seawater and salt brine, boiling points and heat of dilution, single effect "
+            "and batch evaporators, plant data and end point, several effects with vapour bleeding, flash "
+            "and multistage flash evaporation, vapour recompression, forced circulation, cleaning, "
+            "product losses, blowdown, the condenser, and ponds."
         ),
     },
     "crystallization": {
@@ -38,9 +39,9 @@ UNITOPS_GROUPS = {
         "name_zh": "干燥",
         "description": (
             "Moisture on wet and dry basis, drying rate and time, scale-up of tests, drying by diffusion, "
-            "air flow, heat and leak air of dryers with recirculation, reheating, heat recovery or a heat "
-            "pump, tray, belt, bin, steam tube, vacuum paddle and microwave dryers, and dilution air for "
-            "solvents."
+            "air flow, heat and leak air of dryers with recirculation, reheating, heat recovery, a heat "
+            "pump, direct firing or superheated steam, tray, belt, tunnel, bin, fluidized bed, flash, "
+            "steam tube, vacuum paddle, microwave and solar dryers, and solvent recovery."
         ),
     },
     "extraction-leaching": {
@@ -48,14 +49,20 @@ UNITOPS_GROUPS = {
         "name_zh": "萃取与浸取",
         "description": (
             "Distribution ratio, loading of an extractant, effect of the pH, mixture point, single stage, "
-            "crosscurrent, countercurrent and fractional liquid-liquid extraction, height of columns, "
-            "best solvent flow and its loss, the leaching and washing of solids, and supercritical "
-            "extraction."
+            "crosscurrent, countercurrent and fractional liquid-liquid extraction also with a curved "
+            "equilibrium line, height of columns, best solvent flow and its loss, the leaching and "
+            "washing of solids, and supercritical extraction."
         ),
     },
 }
 
 UNITOPS_SYMBOLS = {
+    "Δt_c": r"\Delta t_c",
+    "c_Ca": r"c_{Ca}",
+    "c_SO4": r"c_{SO4}",
+    "t_wd": r"t_{wd}",
+    "t_wi": r"t_{wi}",
+    "u_mf": r"u_{mf}",
     "Δt_d": r"\Delta t_d",
     "Δt_l": r"\Delta t_l",
     "L_16": r"L_{16}",
@@ -253,6 +260,42 @@ UNITOPS = {
             r"m_v = m_s\, \Delta X, \quad m_2 = m_s (1 + X_2)",
         ],
     },
+    "mechanical/D-1201": {
+        "group": "evaporators",
+        "slug": "d-1201-seawater-properties",
+        "featured_case": "D-1201-V1",
+        "guidance": (
+            "Use this for heat exchangers, evaporators and pumps with seawater or its brine. The "
+            "viscosity and the boiling point rise are in mechanical/D-1202. For a solution of sodium "
+            "chloride use mechanical/D-1206."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \rho = 999.9 + 2.034 \cdot 10^{-2} t - 6.162 \cdot 10^{-3} t^2 + 2.261 \cdot 10^{-5} t^3 - 4.657 \cdot 10^{-8} t^4 \\ + S (802.0 - 2.001 t + 1.677 \cdot 10^{-2} t^2 - 3.060 \cdot 10^{-5} t^3 - 1.613 \cdot 10^{-5} S t^2) \end{gathered}",
+            r"c_p = 1000 (A + B T + C T^2 + D T^3)",
+            r"\begin{gathered} \log_{10} (1000 \lambda) = \log_{10} (240 + 0.2 S) \\ + 0.434 \left( 2.3 - \frac{343.5 + 37 S}{T} \right) \left( 1 - \frac{T}{647 + 30 S} \right)^{1/3} \end{gathered}",
+            r"h = h_w(t) - S\, \Delta h(t, S)",
+            r"p_v = p_s(t) \exp (-0.45818\, S - 2.0443\, S^2)",
+            r"\begin{gathered} r = (2501 - 2.369 t + 2.678 \cdot 10^{-4} t^2 - 8.103 \cdot 10^{-6} t^3 - 2.079 \cdot 10^{-8} t^4) (1 - S) \\ c = \rho S \end{gathered}",
+        ],
+    },
+    "mechanical/D-1202": {
+        "group": "evaporators",
+        "slug": "d-1202-seawater-boiling-point-viscosity",
+        "featured_case": "D-1202-V1",
+        "guidance": (
+            "Use this for the boiling temperature of seawater in an evaporator or a flash stage, for "
+            "pressure drops and for the least pressure of reverse osmosis. Density and specific heat are "
+            "in mechanical/D-1201."
+        ),
+        "formulas_latex": [
+            r"\mu = \mu_w (1 + A S + B S^2), \quad \mu_w = 1000 \left[ 4.2844 \cdot 10^{-5} + \frac{1}{0.157 (t + 64.993)^2 - 91.296} \right]",
+            r"\begin{gathered} A = 1.541 + 1.998 \cdot 10^{-2} t - 9.52 \cdot 10^{-5} t^2 \\ B = 7.974 - 7.561 \cdot 10^{-2} t + 4.724 \cdot 10^{-4} t^2 \end{gathered}",
+            r"\begin{gathered} \Delta t_b = (17.95 + 0.2823 t - 4.584 \cdot 10^{-4} t^2) S^2 \\ + (6.56 + 5.267 \cdot 10^{-2} t + 1.536 \cdot 10^{-4} t^2) S \end{gathered}",
+            r"t_s = t - \Delta t_b \quad \text{or} \quad t = t_s(p) + \Delta t_b",
+            r"\nu = \frac{1000 \mu}{\rho}, \quad Pr = \frac{c_p \mu}{1000 \lambda}",
+            r"\pi_o = \varphi(t, S) \frac{S}{(1 - S) M_s} \cdot \frac{\rho_w R T}{10^6}",
+        ],
+    },
     "mechanical/D-1203": {
         "group": "evaporators",
         "slug": "d-1203-duhring-rule",
@@ -301,6 +344,24 @@ UNITOPS = {
             r"t_m = t_{sat}(p_m) + \Delta t_b, \quad t_b = t_{sat}(p_b) + \Delta t_b",
             r"\Delta t_m = t_m - t_1, \quad \Delta t_h = t_b - t_1",
             r"\Delta t_e = t_h - t_m, \quad x_h = \frac{\Delta t_m}{t_h - t_1}",
+        ],
+    },
+    "mechanical/D-1206": {
+        "group": "evaporators",
+        "slug": "d-1206-sodium-chloride-brine",
+        "featured_case": "D-1206-V1",
+        "guidance": (
+            "Use this for salt evaporators and crystallizers. Give the temperature, or the pressure at "
+            "which the brine boils. The salt that crystallizes follows from mechanical/D-3001. For the "
+            "mix of salts in the sea use mechanical/D-1201."
+        ),
+        "formulas_latex": [
+            r"x_s = 0.2628 + 62.75 \cdot 10^{-6} t + 1.084 \cdot 10^{-6} t^2, \quad s = \frac{x_s}{1 - x_s}",
+            r"\rho = \sum_i \sum_j a_{ij} x^j t^i, \quad h = \sum_i \sum_j b_{ij} x^j t^i",
+            r"a_w = \frac{P(t, x)}{P(t, 0)}, \quad P = \sum_i \sum_j c_{ij} x^j t^i",
+            r"p_v = a_w\, p_s(t)",
+            r"\Delta t_b = t - t_s(p_v)",
+            r"y_s = \frac{x / (1 - x)}{s}, \quad c = \rho x",
         ],
     },
     "mechanical/D-1207": {
@@ -464,6 +525,23 @@ UNITOPS = {
             r"q_C = \frac{V_1\, r(t_C)}{3600}",
         ],
     },
+    "mechanical/D-2107": {
+        "group": "evaporators",
+        "slug": "d-2107-vapor-bleeding",
+        "featured_case": "D-2107-V1",
+        "guidance": (
+            "Use this when vapour of an evaporator can heat juice, feed or a building instead of live "
+            "steam. The later the effect, the more it saves. Compare with an added effect in "
+            "mechanical/D-2109."
+        ),
+        "formulas_latex": [
+            r"S_0 = \frac{W}{n}",
+            r"S_x = \frac{B_1 (n - i_1) + B_2 (n - i_2)}{n}",
+            r"S = S_0 + S_x, \quad R_S = \frac{W}{S}, \quad R_0 = n",
+            r"S_n = B_1 + B_2 - S_x = \frac{B_1 i_1 + B_2 i_2}{n}, \quad y_s = \frac{S_n}{B_1 + B_2}",
+            r"V_c = S - B_1 - B_2",
+        ],
+    },
     "mechanical/D-2108": {
         "group": "evaporators",
         "slug": "d-2108-condensate-flash-chain",
@@ -512,6 +590,77 @@ UNITOPS = {
             r"V = F f_v, \quad L = F - V",
             r"k_c = \frac{1}{1 - f_v}, \quad x_L = k_c\, x_F",
             r"q_v = \frac{V\, r(t_v)}{3600}",
+        ],
+    },
+    "mechanical/D-2202": {
+        "group": "evaporators",
+        "slug": "d-2202-multistage-flash",
+        "featured_case": "D-2202-V1",
+        "guidance": (
+            "Use this for a first design of a flash desalination plant with brine circulation. Take the "
+            "boiling point rise from mechanical/D-1202. A single flash is in mechanical/D-2201, and the "
+            "blowdown alone in mechanical/D-2206."
+        ),
+        "formulas_latex": [
+            r"\Delta t_s = \frac{t_0 - t_n}{n}, \quad y = \frac{c_p \Delta t_s}{1000\, r_m}, \quad r_m = r \left( \frac{t_0 + t_n}{2} \right)",
+            r"R = \frac{D}{1 - (1 - y)^n}, \quad R_R = \frac{R}{D}",
+            r"q = \frac{R \frac{c_p}{1000} (\Delta t_s + \Delta t_c + \Delta t_l)}{3600}, \quad e_D = \frac{3600\, q}{D}",
+            r"S = \frac{3600\, q}{r(t_S)}, \quad R_G = \frac{D}{S}",
+            r"F = \frac{D S_b}{S_b - S_f}, \quad B = F - D",
+            r"S_r = S_b (1 - y)^n",
+        ],
+    },
+    "mechanical/D-2206": {
+        "group": "evaporators",
+        "slug": "d-2206-brine-blowdown",
+        "featured_case": "D-2206-V1",
+        "guidance": (
+            "Use this for any plant that takes fresh water out of salt water. Give the brine salinity, "
+            "the factor or the recovery. Add the ions and the solubility product to see how far calcium "
+            "sulfate is from forming scale."
+        ),
+        "formulas_latex": [
+            r"N = \frac{S_b}{S_f} \quad \text{or} \quad N = \frac{1}{1 - y}",
+            r"F = \frac{D N}{N - 1}, \quad B = F - D",
+            r"y = 1 - \frac{1}{N}, \quad S_b = N S_f, \quad m_s = F S_f",
+            r"R_K = \frac{c_{Ca}}{40.078} \cdot \frac{c_{SO4}}{96.06} \cdot \frac{N^2}{K_s}",
+            r"N_{max} = \left[ \frac{K_s}{(c_{Ca} / 40.078) (c_{SO4} / 96.06)} \right]^{0.5}",
+        ],
+    },
+    "mechanical/D-2301": {
+        "group": "evaporators",
+        "slug": "d-2301-mechanical-vapor-recompression",
+        "featured_case": "D-2301-V1",
+        "guidance": (
+            "Use this to size the compressor or fan of an MVR evaporator. The surface follows from the "
+            "difference between the condensing and the boiling temperature with mechanical/D-2001. For a "
+            "steam ejector use mechanical/D-2303."
+        ),
+        "formulas_latex": [
+            r"p_1 = p_s(t_1 - \Delta t_b) (1 - y_p), \quad p_2 = p_s(t_2), \quad R_p = \frac{p_2}{p_1}",
+            r"s(t_i, p_2) = s(t_1, p_1)",
+            r"w = \frac{h(t_i, p_2) - h(t_1, p_1)}{\eta_s}, \quad h(t_d, p_2) = h(t_1, p_1) + w",
+            r"P_s = \frac{G w}{3600}, \quad P_e = \frac{P_s}{\eta_m}, \quad e = \frac{1000\, P_e}{G}",
+            r"m_w = \frac{G [h(t_d, p_2) - h''(t_2)]}{h''(t_2) - h_w}",
+            r"q = \frac{G [h(t_d, p_2) - h'(t_2)]}{3600}, \quad R_e = \frac{q}{P_e}, \quad S = \frac{3600\, q}{r(t_2)}",
+        ],
+    },
+    "mechanical/D-2303": {
+        "group": "evaporators",
+        "slug": "d-2303-thermal-vapor-recompression",
+        "featured_case": "D-2303-V1",
+        "guidance": (
+            "Use this when high pressure steam is at hand and part of the vapour can be raised to the "
+            "pressure of the heater. The fit holds at the design point of the ejector. With electric "
+            "power instead use mechanical/D-2301."
+        ),
+        "formulas_latex": [
+            r"p_v = p_s(t_v), \quad p_d = p_s(t_d)",
+            r"R_a = 0.296\, \frac{p_d^{1.19}}{p_v^{1.04}} \left( \frac{p_m}{p_v} \right)^{0.015} \frac{f_p}{f_t}",
+            r"f_p = 3 \cdot 10^{-7} p_m^2 - 0.0009\, p_m + 1.6101",
+            r"f_t = 2 \cdot 10^{-8} t_v^2 - 0.0006\, t_v + 1.0047",
+            r"G_m = R_a G_v, \quad G_d = G_m + G_v, \quad R_v = \frac{1}{R_a}",
+            r"\begin{gathered} R_c = \frac{p_d}{p_v}, \quad R_x = \frac{p_m}{p_v}, \quad y_s = \frac{G_v}{G_d} \\ q = \frac{G_d r(t_d)}{3600} \end{gathered}",
         ],
     },
     "mechanical/D-2307": {
@@ -978,6 +1127,24 @@ UNITOPS = {
             r"L_e = \frac{L_1}{f_o} \ \text{(surface)}, \quad L_e = \frac{L_1}{f_o^{0.5}} \ \text{(diffusion)}",
         ],
     },
+    "mechanical/D-4012": {
+        "group": "drying",
+        "slug": "d-4012-through-bed-drying",
+        "featured_case": "D-4012-V1",
+        "guidance": (
+            "Use this for belts and trays with holes, where the air passes the layer. For air along the "
+            "surface use mechanical/D-4004. Take the coefficient from a test, because layers differ much."
+        ),
+        "formulas_latex": [
+            r"a = \frac{6 (1 - \varepsilon)}{d_p / 1000}, \quad m_A = \frac{\rho_b z}{1000}",
+            r"N_t = \frac{\alpha\, a\, z / 1000}{1000\, G_A (1.006 + 1.86\, W_1)}, \quad y_a = 1 - \exp (-N_t)",
+            r"t_2 = t_1 - (t_1 - t_w) y_a",
+            r"R_c = \frac{3600\, G_A (1.006 + 1.86\, W_1) (t_1 - t_w) y_a}{r(t_w)}",
+            r"t_c = \frac{m_A (X_1 - X_c)}{R_c}",
+            r"t_f = \frac{m_A (X_c - X_e)}{R_c} \ln \frac{X_c - X_e}{X_2 - X_e}",
+            r"t_d = t_c + t_f, \quad m_w = m_A (X_1 - X_2)",
+        ],
+    },
     "mechanical/D-4101": {
         "group": "drying",
         "slug": "d-4101-dryer-mass-heat-balance",
@@ -1092,6 +1259,41 @@ UNITOPS = {
             r"y_l = \frac{m_v (2501 + 1.86\, t_c - 4.186\, t_c)}{3600\, q_e}",
         ],
     },
+    "mechanical/D-4107": {
+        "group": "drying",
+        "slug": "d-4107-direct-fired-air",
+        "featured_case": "D-4107-V1",
+        "guidance": (
+            "Use this to compare a flame in the air stream with an indirect heater. Take the heating "
+            "value, the water and the air of the fuel from its analysis. The air that the dryer needs is "
+            "in mechanical/D-4101."
+        ),
+        "formulas_latex": [
+            r"B_f = \frac{G_0 (1.006 + 1.86\, W_0) (t_1 - t_0)}{H_u \eta_b - [1.86\, w_f + 1.006 (1 - w_f)] (t_1 - 25)}",
+            r"G_1 = G_0 + B_f (1 - w_f), \quad W_1 = \frac{G_0 W_0 + B_f w_f}{G_1}, \quad \Delta W = W_1 - W_0",
+            r"q_f = \frac{B_f H_u}{3600}",
+            r"\lambda_a = \frac{G_0}{B_f l_{min}}",
+            r"p_v = \frac{p W_1}{0.621945 + W_1}, \quad \varphi_1 = \frac{p_v}{p_s(t_1)}",
+            r"Q_1 = G_1 v(t_1, W_1)",
+        ],
+    },
+    "mechanical/D-4108": {
+        "group": "drying",
+        "slug": "d-4108-superheated-steam-drying",
+        "featured_case": "D-4108-V1",
+        "guidance": (
+            "Use this to compare drying in superheated steam with hot air. The surplus steam carries "
+            "nearly all of the heat, so the saving depends on a use for it. For hot air use "
+            "mechanical/D-4101."
+        ),
+        "formulas_latex": [
+            r"q = \frac{\left[ m_v (h(t_2, p) - 4.186\, t_F) + G_s \frac{c_s}{1000} (t_s - t_F) \right] (1 + y_q)}{3600}, \quad t_s = t_s(p)",
+            r"G_1 = \frac{3600\, q}{h(t_1, p) - h(t_2, p)}, \quad R_G = \frac{G_1}{m_v}",
+            r"G_x = m_v, \quad q_r = \frac{m_v r(t_s)}{3600}",
+            r"e_w = \frac{3600\, q}{m_v}, \quad e_n = \frac{3600 (q - q_r)}{m_v}",
+            r"Q_1 = G_1 v(t_1, p), \quad Q_2 = (G_1 + m_v) v(t_2, p)",
+        ],
+    },
     "mechanical/D-4110": {
         "group": "drying",
         "slug": "d-4110-dryer-leak-air",
@@ -1144,6 +1346,23 @@ UNITOPS = {
             r"A = n_t l w \cdot 10^{-6}, \quad q_s = \frac{m_t (1 - x_1)}{l w \cdot 10^{-6}}, \quad y_t = \frac{t_d}{t_d + t_h}",
         ],
     },
+    "mechanical/D-4302": {
+        "group": "drying",
+        "slug": "d-4302-tunnel-dryer",
+        "featured_case": "D-4302-V1",
+        "guidance": (
+            "Use this for bricks, fruit or timber on trucks that pass a tunnel against or with the air. "
+            "For one batch in air of constant state use mechanical/D-4004, and for trays "
+            "mechanical/D-4301."
+        ),
+        "formulas_latex": [
+            r"R(X) = \frac{3.6\, \alpha [t(X) - t_w]}{r(t_w)} \min \left( 1, \frac{X}{X_c} \right)",
+            r"t(X) = t_1 - \frac{G_s r(t_w)}{G (1.006 + 1.86\, W_1)} \Delta X, \quad \Delta X = X - X_2 \ \text{or} \ X_1 - X",
+            r"t_d = m_A \int_{X_2}^{X_1} \frac{dX}{R(X)}",
+            r"W_2 = W_1 + \frac{G_s}{G} (X_1 - X_2)",
+            r"M = G_s t_d, \quad L = \frac{M}{m_L}, \quad u_s = \frac{G_s}{m_L}, \quad m_v = G_s (X_1 - X_2)",
+        ],
+    },
     "mechanical/D-4303": {
         "group": "drying",
         "slug": "d-4303-belt-dryer-size",
@@ -1178,6 +1397,58 @@ UNITOPS = {
             r"t_d = \frac{m_v}{24\, G (W_2 - W_1)}",
             r"P_f = \frac{Q\, \Delta p}{3600 \cdot 1000\, \eta_f}, \quad E_f = 24\, P_f t_d, \quad e_f = \frac{E_f}{m_v}",
             r"\Delta t_f = \frac{\Delta p\, v(t_1, W_1)}{1000\, \eta_f (1.006 + 1.86\, W_1)}",
+        ],
+    },
+    "mechanical/D-4308": {
+        "group": "drying",
+        "slug": "d-4308-solar-dryer-area",
+        "featured_case": "D-4308-V1",
+        "guidance": (
+            "Use this for a first size of a solar dryer for crops, fruit or timber. Take the radiation on "
+            "the plane of the collector for the month of use. The time a layer of grain takes is in "
+            "mechanical/D-4306."
+        ),
+        "formulas_latex": [
+            r"m_w = \frac{m_1 (x_1 - x_2)}{1 - x_2}",
+            r"Q_e = \frac{m_w r(t_1)}{1000}, \quad Q_n = Q_e + \frac{m_1 \left[ (1 - x_1) \frac{c_s}{1000} + 4.186\, x_1 \right] (t_1 - t_0)}{1000}",
+            r"A = \frac{1000\, Q_n}{3600\, H_d \eta_c \eta_d n_d}",
+            r"q = \frac{H_d \eta_c A}{H_s}, \quad G = \frac{3600\, q}{1.006 (t_1 - t_0)}",
+            r"R_A = \frac{m_w}{A n_d}, \quad \eta_t = \frac{1000\, Q_e}{3600\, A n_d H_d}",
+        ],
+    },
+    "mechanical/D-4401": {
+        "group": "drying",
+        "slug": "d-4401-fluidized-bed-dryer",
+        "featured_case": "D-4401-V1",
+        "guidance": (
+            "Use this for granules and crystals that fluidize well. Take the minimum velocity from "
+            "mechanical/S-6302 and the terminal velocity from mechanical/S-1001. Check the holding time "
+            "against a drying test."
+        ),
+        "formulas_latex": [
+            r"m_v = F_1 (1 - x_1) \left( \frac{x_1}{1 - x_1} - \frac{x_2}{1 - x_2} \right)",
+            r"\begin{gathered} G (1.006 + 1.86\, W_0) (t_1 - t_b) = \Big\{ m_v (2501 + 1.86\, t_b - 4.186\, t_F) \\ + G_s \left[ \frac{c_s}{1000} + \frac{4.186\, x_2}{1 - x_2} \right] (t_b - t_F) \Big\} (1 + y_q) \end{gathered}",
+            r"W_2 = W_0 + \frac{m_v}{G}, \quad Q_2 = G v(t_b, W_2)",
+            r"A = \frac{Q_2}{3600\, u}, \quad D = \left( \frac{4 A}{\pi} \right)^{0.5}, \quad N_u = \frac{u}{u_{mf}}",
+            r"\Delta p_b = \frac{9.80665\, m_A}{1000}, \quad t_h = \frac{60\, m_A A}{F_1 - m_v}",
+            r"q = \frac{G (1.006 + 1.86\, W_0) (t_1 - t_0)}{3600}, \quad R_A = \frac{m_v}{A}",
+        ],
+    },
+    "mechanical/D-4405": {
+        "group": "drying",
+        "slug": "d-4405-flash-dryer-tube",
+        "featured_case": "D-4405-V1",
+        "guidance": (
+            "Use this for powders and filter cake with surface water. Take the air from mechanical/D-4101 "
+            "and the settling velocity of the largest wet particles from mechanical/S-1001. For more "
+            "residence time use mechanical/D-4401."
+        ),
+        "formulas_latex": [
+            r"W_2 = W_1 + \frac{m_v}{G}",
+            r"Q_1 = G v(t_1, W_1), \quad Q_2 = G v(t_2, W_2)",
+            r"d_{max} = 1000 \left[ \frac{4 \min (Q_1, Q_2)}{3600\, \pi (u_t + u_x)} \right]^{0.5}",
+            r"\begin{gathered} u_1 = \frac{\min (Q_1, Q_2)}{3600\, A_i}, \quad u_2 = \frac{\max (Q_1, Q_2)}{3600\, A_i} \\ A_i = \frac{\pi}{4} \left( \frac{d_i}{1000} \right)^2 \end{gathered}",
+            r"R_s = \frac{G_s}{G}, \quad u_p = u_1 - u_t, \quad t_k = \frac{L}{u_p}",
         ],
     },
     "mechanical/D-4503": {
@@ -1234,6 +1505,23 @@ UNITOPS = {
             r"\rho_v = \frac{1000\, y M}{V_m}",
             r"a_s = \frac{n (1/y - 1) V_m}{k_p m_s}",
             r"f_p = \frac{n V_m}{Q_p y_h}",
+        ],
+    },
+    "mechanical/D-4603": {
+        "group": "drying",
+        "slug": "d-4603-solvent-recovery-loop",
+        "featured_case": "D-4603-V1",
+        "guidance": (
+            "Use this for a dryer that runs under nitrogen and gives its solvent to a condenser. Take the "
+            "vapour pressures from a table. For a loop with air, where the explosion limit counts, use "
+            "mechanical/D-4602 first."
+        ),
+        "formulas_latex": [
+            r"Y_2 = \frac{M_v}{M_g} \cdot \frac{p_2}{p - p_2}, \quad Y_1 = \frac{M_v}{M_g} \cdot \frac{\varphi_1 p_1}{p - \varphi_1 p_1}",
+            r"G = \frac{m_v}{Y_1 - Y_2}, \quad y_c = 1 - \frac{Y_2}{Y_1}",
+            r"q_l = \frac{m_v r_v}{3600}",
+            r"q_s = \frac{G \left( \frac{c_g}{1000} + Y_1 \frac{c_v}{1000} \right) (t_1 - t_2)}{3600}, \quad q = q_l + q_s",
+            r"z_2 = \frac{p_2}{p}, \quad m_p = G_p Y_2, \quad m_r = m_v - m_p",
         ],
     },
     "mechanical/D-5001": {
@@ -1355,6 +1643,23 @@ UNITOPS = {
             r"X_R = X_0 + \frac{(X_F - X_0)(E_f - 1)}{E_f^{N + 1} - 1} \ \text{if } N_g \text{ is given}",
             r"m_e = F_c (X_F - X_R), \quad Y_E = Y_S + \frac{m_e}{S_c}, \quad y_e = \frac{X_F - X_R}{X_F}",
             r"S_{min} = \frac{F_c}{K}\, \frac{X_F - X_R}{X_F - X_0}, \quad r_S = \frac{S_c}{S_{min}}",
+        ],
+    },
+    "mechanical/D-5106": {
+        "group": "extraction-leaching",
+        "slug": "d-5106-curved-equilibrium-stages",
+        "featured_case": "D-5106-V1",
+        "guidance": (
+            "Use this when the solvent fills up, as extractants for metals do. Get the isotherm from two "
+            "measured points with mechanical/D-5006. With a constant distribution ratio mechanical/D-5103 "
+            "is quicker."
+        ),
+        "formulas_latex": [
+            r"Y^*(X) = \frac{Y_m K_L X}{1 + K_L X}",
+            r"R_{min} = \frac{X_F - X_R}{Y^*(X_F) - Y_S}, \quad R_u = R \ \text{or} \ f_R R_{min}",
+            r"Y_E = Y_S + \frac{X_F - X_R}{R_u}, \quad Q_S = R_u Q_F",
+            r"\begin{gathered} Y_j = Y_{j+1} + \eta [Y^*(X_j) - Y_{j+1}] \\ X_{j-1} = X_R + R_u (Y_j - Y_S) \end{gathered}",
+            r"y_L = \frac{Y_E}{Y_m}, \quad y = 1 - \frac{X_R}{X_F}, \quad m_e = Q_F (X_F - X_R)",
         ],
     },
     "mechanical/D-5108": {

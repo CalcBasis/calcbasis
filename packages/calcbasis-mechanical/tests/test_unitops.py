@@ -266,3 +266,47 @@ def test_another_effect_saves_less_the_more_there_are():
     )  # fmt: skip
     saved = [_run("D-2109", effects=n, **given)["saved_share"] for n in (3, 4, 5)]
     assert saved[0] > saved[1] > saved[2]
+
+
+def test_curved_equilibrium_meets_the_formula_for_a_constant_ratio():
+    """With a huge capacity the isotherm is straight: the raffinate that D-5103 gives must take as many stages."""
+    given = dict(feed_flow="100 m**3/h", feed_concentration="3 kg/m**3", phase_ratio=1)
+    for stages in (2, 4, 6):
+        left = 3.0 * (2.0 - 1.0) / (2.0 ** (stages + 1) - 1.0)  # Kremser with an extraction factor of 2
+        result = _run(
+            "D-5106", raffinate_concentration=f"{left * (1 + 1e-6)} kg/m**3", greatest_loading="1e9 kg/m**3",
+            equilibrium_constant="2e-9 m**3/kg", **given,
+        )  # fmt: skip
+        assert result["stages"] == stages
+
+
+def test_seawater_boils_at_the_temperature_found_for_its_pressure():
+    for salinity in (0.0, 0.035, 0.1):
+        hot = _run("D-1202", salinity=salinity, boiling_pressure="30 kPa")
+        again = _run("D-1202", salinity=salinity, temperature=f"{hot['seawater_temperature']} degC")
+        assert again["boiling_point_rise"] == pytest.approx(hot["boiling_point_rise"])
+        assert hot["seawater_temperature"] - hot["boiling_point_rise"] == pytest.approx(hot["pure_water_temperature"])
+
+
+def test_salt_brine_lowers_the_vapour_pressure_steadily():
+    activity = [_run("D-1206", temperature="60 degC", salt_fraction=x)["water_activity"] for x in (0, 0.05, 0.15, 0.25)]
+    assert activity[0] == pytest.approx(1.0)
+    assert activity == sorted(activity, reverse=True)
+
+
+def test_counterflow_tunnel_ends_faster_than_parallel_flow():
+    given = dict(
+        air_temperature="90 degC", air_humidity_ratio=0.015, dry_air_flow="15000 kg/h", dry_solid_flow="300 kg/h",
+        initial_moisture=1.0, critical_moisture=0.4, final_moisture=0.03, solid_per_area="8 kg/m**2",
+        coefficient="30 W/(m**2*K)", solid_per_length="60 kg/m",
+    )  # fmt: skip
+    counter, parallel = (_run("D-4302", arrangement=x, **given) for x in ("counterflow", "parallel"))
+    assert counter["falling_time"] < parallel["falling_time"]
+    assert counter["constant_time"] > parallel["constant_time"]
+    assert counter["air_outlet_temperature"] == pytest.approx(parallel["air_outlet_temperature"])
+
+
+def test_recompression_takes_more_power_for_a_greater_lift():
+    given = dict(vapor_flow="1000 kg/h", boiling_temperature="90 degC", isentropic_efficiency=0.75)
+    power = [_run("D-2301", condensing_temperature=f"{t} degC", **given)["shaft_power"] for t in (95, 100, 110)]
+    assert 0 < power[0] < power[1] < power[2]

@@ -416,31 +416,34 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 81 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 98 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 21 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 29 |
 | [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 17 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 19 |
-| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 17 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 27 |
+| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 18 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
-humidification, and the vapour pressure of water. Evaporators: boiling point rise by solute and static head,
-heat of dilution, single effect, batch time and end point, the coefficient from plant data, temperatures and
-estimate for several effects, one effect more, flash also of condensate, forced circulation, barometric
-condenser with its leg and vent, entrainment, evaporation ponds. Crystallization: solubility curve, yield also
-for hydrates, under vacuum, with an antisolvent and from a melt, purity after recrystallization and washing,
-supersaturation, growth, crystal size and its spread, scale-up, circulation, heat balance, cooling time,
-scraped surface units. Drying: moisture basis, constant and falling rate, diffusion, scale-up of a test, air,
-heat and leak air of dryers, efficiency, return air, reheating, heat recovery, heat pumps, tray, belt, bin,
-steam tube, vacuum paddle and microwave dryers, dilution air for solvents. Extraction: mixture point and lever
-rule, crosscurrent, countercurrent and fractional extraction, loading of an extractant, pH also for metals,
-column height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time, diffusion out
-of particles, supercritical extraction.
+humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
+boiling point rise by solute and static head, heat of dilution, single effect, batch time and end point, the
+coefficient from plant data, temperatures and estimate for several effects, one effect more, vapour bleeding,
+flash also in many stages and of condensate, mechanical and thermal vapour recompression, brine blowdown,
+forced circulation, barometric condenser with its leg and vent, entrainment, evaporation ponds.
+Crystallization: solubility curve, yield also for hydrates, under vacuum, with an antisolvent and from a melt,
+purity after recrystallization and washing, supersaturation, growth, crystal size and its spread, scale-up,
+circulation, heat balance, cooling time, scraped surface units. Drying: moisture basis, constant and falling
+rate, diffusion, scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat
+recovery, heat pumps, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin, fluidized
+bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of solvents.
+Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction also with a
+curved equilibrium line, loading of an extractant, pH also for metals, column height, best solvent flow,
+solvent loss, leaching, countercurrent washing, leaching time, diffusion out of particles, supercritical
+extraction.
 
 </details>
 

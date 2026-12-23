@@ -1,0 +1,126 @@
+calculation: mechanical/D-4012
+cases:
+- id: D-4012-V1
+  title: Pellets of 6 mm
+  kind: cross_check
+  source: The air is marched through the bed in 20 000 steps, the falling rate is summed over the moisture; wet bulb from
+    PsychroLib.
+  inputs:
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_mass_velocity: 1.2 kg/(m**2*s)
+    coefficient: 120 W/(m**2*K)
+    particle_size: 6 mm
+    bed_voidage: 0.45
+    bed_depth: 50 mm
+    dry_bulk_density: 500 kg/m**3
+    initial_moisture: 1.2
+    critical_moisture: 0.4
+    final_moisture: 0.08
+    equilibrium_moisture: 0.03
+  expect:
+    no_warnings: true
+    results:
+      wet_bulb_result:
+        value: 31.8282186
+        unit: degC
+        rel_tol: 0.0002
+      air_outlet_temperature:
+        value: 35.1179278
+        unit: degC
+        rel_tol: 0.0003
+      evaporation_rate:
+        value: 81.9051408
+        unit: kg/(m**2*hour)
+        rel_tol: 0.0005
+      constant_time:
+        value: 0.244184917
+        unit: hour
+        rel_tol: 0.0005
+      falling_time:
+        value: 0.226038193
+        unit: hour
+        rel_tol: 0.0005
+      dry_load:
+        value: 25.0
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      water_removed:
+        value: 28.0
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      surface_per_volume:
+        value: 550.0
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: D-4012-B1
+  title: Deep bed
+  kind: boundary
+  source: The air leaves at the wet bulb temperature; nothing but surface water is removed.
+  inputs:
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_mass_velocity: 1.2 kg/(m**2*s)
+    coefficient: 120 W/(m**2*K)
+    particle_size: 6 mm
+    bed_voidage: 0.45
+    bed_depth: 500 mm
+    dry_bulk_density: 500 kg/m**3
+    initial_moisture: 1.2
+    critical_moisture: 0.4
+    final_moisture: 0.5
+    equilibrium_moisture: 0.03
+  expect:
+    results:
+      air_outlet_temperature:
+        value: 31.8282186
+        unit: degC
+        rel_tol: 0.0002
+      evaporation_rate:
+        value: 87.9085199
+        unit: kg/(m**2*hour)
+        rel_tol: 0.0005
+      falling_time:
+        value: 0.0
+        unit: hour
+        abs_tol: 1.0e-09
+      drying_time:
+        value: 1.99070579
+        unit: hour
+        rel_tol: 0.0005
+- id: D-4012-R1
+  title: Drier than equilibrium
+  kind: reject
+  source: It never gets there.
+  inputs:
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_mass_velocity: 1.2 kg/(m**2*s)
+    coefficient: 120 W/(m**2*K)
+    particle_size: 6 mm
+    bed_voidage: 0.45
+    bed_depth: 50 mm
+    dry_bulk_density: 500 kg/m**3
+    initial_moisture: 1.2
+    critical_moisture: 0.4
+    final_moisture: 0.02
+    equilibrium_moisture: 0.03
+  expect_error: invalid_value
+- id: D-4012-R2
+  title: No solid
+  kind: reject
+  source: All voids.
+  inputs:
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_mass_velocity: 1.2 kg/(m**2*s)
+    coefficient: 120 W/(m**2*K)
+    particle_size: 6 mm
+    bed_voidage: 1
+    bed_depth: 50 mm
+    dry_bulk_density: 500 kg/m**3
+    initial_moisture: 1.2
+    critical_moisture: 0.4
+    final_moisture: 0.08
+    equilibrium_moisture: 0.03
+  expect_error: out_of_scope

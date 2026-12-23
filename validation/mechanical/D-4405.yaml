@@ -1,0 +1,141 @@
+calculation: mechanical/D-4405
+cases:
+- id: D-4405-V1
+  title: Tube for 16 m/s
+  kind: cross_check
+  source: Volumes from PsychroLib; the cold end decides.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 80 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+  expect:
+    no_warnings: true
+    results:
+      greatest_diameter:
+        value: 350.73784
+        unit: mm
+        rel_tol: 0.0002
+      lowest_velocity:
+        value: 16.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      highest_velocity:
+        value: 19.0471071
+        unit: m/s
+        rel_tol: 0.0002
+      inlet_volume_flow:
+        value: 6625.01176
+        unit: m**3/h
+        rel_tol: 0.0002
+      outlet_volume_flow:
+        value: 5565.15944
+        unit: m**3/h
+        rel_tol: 0.0002
+      outlet_humidity:
+        value: 0.07
+        unit: '1'
+        rel_tol: 1.0e-06
+      solid_loading:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      particle_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: D-4405-V2
+  title: Tube of 350 mm, 15 m long
+  kind: cross_check
+  source: The largest particles rise at the velocity left over.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 80 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+    tube_diameter: 350 mm
+    tube_length: 15 m
+  expect:
+    no_warnings: true
+    results:
+      lowest_velocity:
+        value: 16.0675308
+        unit: m/s
+        rel_tol: 0.0002
+      contact_time:
+        value: 1.48993833
+        unit: second
+        rel_tol: 0.0004
+- id: D-4405-B1
+  title: Wide tube with little margin
+  kind: boundary
+  source: Below the margin asked for, but above the settling velocity.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 80 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+    tube_diameter: 420.885408 mm
+  expect:
+    warnings:
+    - small_margin
+    results:
+      lowest_velocity:
+        value: 11.1111111
+        unit: m/s
+        rel_tol: 0.0004
+- id: D-4405-R1
+  title: Tube too wide
+  kind: reject
+  source: Particles fall back.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 80 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+    tube_diameter: 900 mm
+  expect_error: out_of_scope
+- id: D-4405-R2
+  title: Air gets hotter
+  kind: reject
+  source: Exchanged temperatures.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 190 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+  expect_error: invalid_value
+- id: D-4405-R3
+  title: Oversaturated air
+  kind: reject
+  source: 0.07 kg/kg do not fit at 40 °C.
+  inputs:
+    dry_air_flow: 5000 kg/h
+    inlet_humidity: 0.02
+    evaporation: 250 kg/h
+    dry_solid_flow: 2000 kg/h
+    air_inlet_temperature: 180 degC
+    air_outlet_temperature: 40 degC
+    terminal_velocity: 6 m/s
+    excess_velocity: 10 m/s
+  expect_error: out_of_scope
