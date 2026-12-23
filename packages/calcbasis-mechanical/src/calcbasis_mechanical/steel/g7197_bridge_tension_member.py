@@ -82,7 +82,7 @@ register(
             "shear lag factor cross-frame angle",
             "punched hole reduction factor R_p",
             "钢桥 受拉构件 承载力",
-            "净截面 断裂 剪力滞系数 桥梁桁架",
+            "桥梁桁架 斜杆 受拉 剪力滞系数",
             "横联 角钢 受拉 AASHTO",
         ),
         inputs=(
