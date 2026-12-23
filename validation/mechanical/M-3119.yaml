@@ -1,0 +1,375 @@
+calculation: mechanical/M-3119
+cases:
+- id: M-3119-P1
+  title: Thrust factor for an axial load of 30 %
+  kind: published
+  source: 'THK, Selecting a Spherical Plain Bearing, table 2: Y = 1.5 for F_a/F_r up to 0.3.'
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    axial_load:
+      value: 6
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      thrust_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load:
+        value: 29.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3119-P2
+  title: Warm open bearing with alternating load
+  kind: published
+  source: 'THK, Selecting a Spherical Plain Bearing, table 1: b_1 = 5, b_2 = 1, b_3 = 0.7 at 180 °C. Figure 1: b_4
+    = 2 at about 90 mm; figure 2: b_5 = 2.1 at C/P = 10.'
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 10
+      unit: kN
+    ball_diameter:
+      value: 90.5
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    load_direction: alternating
+    regular_lubrication: 'yes'
+    temperature:
+      value: 180
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      direction_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lubrication_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      dimension_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3119-H1
+  title: Dry bearing with pressure and speed
+  kind: hand_calculation
+  source: C/P = 5, b_5 between the marks at 4 and 6 on the log scale. V = π·40·15·20/5400 = 6.98 mm/s, p = 20 000/(40·20)
+    = 25 MPa.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    frequency:
+      value: 20
+      unit: 1/min
+    static_load_rating:
+      value: 500
+      unit: kN
+    outer_ring_width:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 0.336214947
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 280.179123
+        unit: h
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 1.68107474
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 6.98131701
+        unit: mm/s
+        rel_tol: 1.0e-06
+      pv_value:
+        value: 0.174532925
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+- id: M-3119-H2
+  title: Turning bearing
+  kind: hand_calculation
+  source: 'A full turn counts as β = 90°: V = π·D_a·f/60 = 170 mm/s, below 300 mm/s.'
+  inputs:
+    dynamic_load_rating:
+      value: 250
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 65
+      unit: mm
+    motion: rotating
+    frequency:
+      value: 50
+      unit: 1/min
+    regular_lubrication: 'yes'
+    outer_ring_width:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 2.16931445
+        unit: '1'
+        rel_tol: 1.0e-06
+      dimension_factor:
+        value: 1.505
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 170.169602
+        unit: mm/s
+        rel_tol: 1.0e-06
+      pv_value:
+        value: 0.261799388
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+- id: M-3119-B1
+  title: Ends of the scales
+  kind: boundary
+  source: C/P = 0.4 gives 0.46; 300 mm gives 5.48; F_a/F_r = 0.5 gives 3.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 100
+      unit: kN
+    axial_load:
+      value: 50
+      unit: kN
+    ball_diameter:
+      value: 300
+      unit: mm
+    half_angle:
+      value: 90
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      material_factor:
+        value: 0.46
+        unit: '1'
+        rel_tol: 1.0e-06
+      dimension_factor:
+        value: 5.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      life:
+        value: 0.000896284444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3119-B2
+  title: Very light load, fast and hot
+  kind: boundary
+  source: C/P = 100 is beyond the scale, so b_5 stays at 2.83. V = 698 mm/s.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 1
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    frequency:
+      value: 2000
+      unit: 1/min
+    outer_ring_width:
+      value: 10
+      unit: mm
+    static_load_rating:
+      value: 2
+      unit: kN
+  expect:
+    warnings:
+    - light_load
+    - sliding_speed
+    - pv_value
+    - static_safety
+    results:
+      material_factor:
+        value: 2.83
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 698.131701
+        unit: mm/s
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3119-R1
+  title: Too much axial load
+  kind: reject
+  source: F_a/F_r = 0.6 is beyond the table.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    axial_load:
+      value: 12
+      unit: kN
+  expect_error: out_of_scope
+- id: M-3119-R2
+  title: Sealed bearing at 100 °C
+  kind: reject
+  source: The table gives no factor.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    sealed: 'yes'
+    temperature:
+      value: 100
+      unit: degC
+  expect_error: out_of_scope
+- id: M-3119-R3
+  title: No swing angle
+  kind: reject
+  source: An oscillating bearing needs it.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+  expect_error: missing_input
+- id: M-3119-R4
+  title: Swing angle of a turning bearing
+  kind: reject
+  source: The two inputs do not fit together.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+    motion: rotating
+  expect_error: conflicting_inputs
+- id: M-3119-R5
+  title: Load far above the rating
+  kind: reject
+  source: C/P = 0.33 is below the scale.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 300
+      unit: kN
+    ball_diameter:
+      value: 40
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+  expect_error: out_of_scope
+- id: M-3119-R6
+  title: Bearing larger than the scale
+  kind: reject
+  source: 400 mm is beyond 300 mm.
+  inputs:
+    dynamic_load_rating:
+      value: 100
+      unit: kN
+    radial_load:
+      value: 20
+      unit: kN
+    ball_diameter:
+      value: 400
+      unit: mm
+    half_angle:
+      value: 15
+      unit: deg
+  expect_error: out_of_scope

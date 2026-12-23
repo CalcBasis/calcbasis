@@ -1,0 +1,329 @@
+calculation: mechanical/M-8203
+cases:
+- id: M-8203-P1
+  title: 70 Shore A at a gap of 0.010 in
+  kind: published
+  source: 'ERIKS, Technical Handbook O-rings, figure 1-21: the 70 Shore A curve crosses the gap of 0.010 in at the
+    mark of 55 bar. Table 3.B-1a: 0.15 mm for cords of 3 to 4 mm.'
+  inputs:
+    pressure:
+      value: 50
+      unit: bar
+    diametral_clearance:
+      value: 0.254
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+  expect:
+    warnings:
+    - clearance_large
+    results:
+      extrusion_pressure:
+        value: 55.0
+        unit: bar
+        rel_tol: 0.03
+      recommended_clearance:
+        value: 0.15
+        unit: mm
+        rel_tol: 1.0e-06
+      back_up_rings:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-8203-P2
+  title: 90 Shore A at a gap of 0.010 in
+  kind: published
+  source: 'ERIKS, Technical Handbook O-rings, figure 1-21: the 90 Shore A curve crosses the gap of 0.010 in near
+    the mark of 100 bar.'
+  inputs:
+    pressure:
+      value: 50
+      unit: bar
+    diametral_clearance:
+      value: 0.254
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    hardness: '90'
+  expect:
+    warnings:
+    - clearance_large
+    results:
+      extrusion_pressure:
+        value: 100.0
+        unit: bar
+        rel_tol: 0.06
+- id: M-8203-P3
+  title: Highest pressure of a moving ring
+  kind: published
+  source: 'ERIKS, Technical Handbook O-rings, page 147: reciprocating up to 50 bar without a back-up ring, higher
+    with one.'
+  inputs:
+    pressure:
+      value: 51
+      unit: bar
+    diametral_clearance:
+      value: 0.1
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    motion: reciprocating
+  expect:
+    warnings:
+    - back_up_ring_needed
+    results:
+      pressure_without_rings:
+        value: 50.0
+        unit: bar
+        rel_tol: 1.0e-06
+      back_up_rings:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8203-H1
+  title: Pressure from both sides, two rings
+  kind: hand_calculation
+  source: '0.0762 mm = 0.003 in lies on a point of the table: 114 bar. At 140 bar the largest gap is 0.002 in =
+    0.0508 mm. Two rings of 1.4 mm.'
+  inputs:
+    pressure:
+      value: 140
+      unit: bar
+    diametral_clearance:
+      value: 0.0762
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    pressure_sides: both
+    groove_width:
+      value: 4.8
+      unit: mm
+    ring_thickness:
+      value: 1.4
+      unit: mm
+  expect:
+    warnings:
+    - back_up_ring_needed
+    results:
+      extrusion_pressure:
+        value: 114.0
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_clearance:
+        value: 0.0508
+        unit: mm
+        rel_tol: 1.0e-06
+      back_up_rings:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      groove_width_result:
+        value: 7.6
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_utilisation:
+        value: 1.22807018
+        unit: '1'
+        rel_tol: 1.0e-06
+      clearance_utilisation:
+        value: 0.508
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8203-H2
+  title: Silicone ring
+  kind: hand_calculation
+  source: 'Half of each gap: 0.0508 mm counts as 0.004 in (99 bar); at 54 bar the largest gap is 0.005 in = 0.127
+    mm.'
+  inputs:
+    pressure:
+      value: 54
+      unit: bar
+    diametral_clearance:
+      value: 0.0508
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    silicone: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      extrusion_pressure:
+        value: 99.0
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_clearance:
+        value: 0.127
+        unit: mm
+        rel_tol: 1.0e-06
+      recommended_clearance:
+        value: 0.075
+        unit: mm
+        rel_tol: 1.0e-06
+      back_up_rings:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-8203-H3
+  title: Between two points of the curve
+  kind: hand_calculation
+  source: '0.011 in: (54 + 44)/2 = 49 bar.'
+  inputs:
+    pressure:
+      value: 30
+      unit: bar
+    diametral_clearance:
+      value: 0.2794
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+  expect:
+    warnings:
+    - clearance_large
+    results:
+      extrusion_pressure:
+        value: 49.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: M-8203-B1
+  title: No gap
+  kind: boundary
+  source: The curve starts at 205 bar. Static seals go up to 70 bar without a ring.
+  inputs:
+    pressure:
+      value: 70
+      unit: bar
+    diametral_clearance:
+      value: 0
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      extrusion_pressure:
+        value: 205.0
+        unit: bar
+        rel_tol: 1.0e-06
+      back_up_rings:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      clearance_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-8203-B2
+  title: Gap wider than the diagram
+  kind: boundary
+  source: '1 mm: the ring extrudes even at 10 bar.'
+  inputs:
+    pressure:
+      value: 5
+      unit: bar
+    diametral_clearance:
+      value: 1
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+  expect:
+    warnings:
+    - gap_too_wide
+    - clearance_large
+    results:
+      extrusion_pressure:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      back_up_rings:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8203-B3
+  title: Very high pressure with a thick, hot cord
+  kind: boundary
+  source: Above 400 bar the guide asks for a special construction.
+  inputs:
+    pressure:
+      value: 700
+      unit: bar
+    diametral_clearance:
+      value: 0.05
+      unit: mm
+    cord_diameter:
+      value: 7
+      unit: mm
+    hardness: '90'
+    temperature:
+      value: 100
+      unit: degC
+  expect:
+    warnings:
+    - special_construction
+    - hot
+    - other_section
+    - back_up_ring_needed
+    results:
+      largest_clearance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      recommended_clearance:
+        value: 0.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8203-R1
+  title: Pressure above the guide
+  kind: reject
+  source: 3000 bar is beyond 2000 bar.
+  inputs:
+    pressure:
+      value: 3000
+      unit: bar
+    diametral_clearance:
+      value: 0.254
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+  expect_error: out_of_scope
+- id: M-8203-R2
+  title: Very thin cord
+  kind: reject
+  source: The table starts at 1 mm.
+  inputs:
+    pressure:
+      value: 50
+      unit: bar
+    diametral_clearance:
+      value: 0.254
+      unit: mm
+    cord_diameter:
+      value: 0.8
+      unit: mm
+  expect_error: out_of_scope
+- id: M-8203-R3
+  title: Groove without the ring thickness
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pressure:
+      value: 50
+      unit: bar
+    diametral_clearance:
+      value: 0.254
+      unit: mm
+    cord_diameter:
+      value: 3.53
+      unit: mm
+    groove_width:
+      value: 4.8
+      unit: mm
+  expect_error: missing_input

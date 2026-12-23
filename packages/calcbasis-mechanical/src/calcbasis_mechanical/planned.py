@@ -5079,6 +5079,114 @@ _PLANNED = (
         keywords=("double enveloping worm gear", "globoid worm", "hourglass worm", "cone drive geometry", "Globoidschnecke", "base circle worm gear", "环面蜗杆", "包络环面蜗杆", "直廓环面蜗杆", "球面蜗杆尺寸",),
         related=("mechanical/M-4601", "mechanical/M-4602", "mechanical/M-4603",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1106",
+        name="SAE carbon and alloy steels: strength by condition and bar size",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile and yield strength, elongation, reduction of area, Brinell hardness and Izod energy of 11 SAE steels from 1018 to 8620, hot rolled, annealed, normalized, quenched and tempered or case hardened, for bars up to 4 in."
+        ),
+        methods=("EMJ reference book, mechanical properties of steel bars",),
+        keywords=("SAE steel properties", "AISI steel strength", "4140 4142 strength", "4340 strength", "8620 core strength", "mass effect", "quenched and tempered strength by size", "1018 yield strength", "美标钢材性能", "美标碳钢 合金钢 强度", "调质钢 尺寸效应", "4140 屈服强度", "SAE 钢 硬度",),
+        related=("mechanical/M-2017", "mechanical/M-1103", "mechanical/M-1105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2207",
+        name="Parallel keys: surface pressure and safety after method B of DIN 6892",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure on shaft keyway, hub keyway and key for the lasting and the maximum torque, with chamfers, uneven load along the key, stepped hubs, one or two keys and the friction of the fit, and the safety of each part."
+        ),
+        methods=("DIN 6892 method B as given in the eAssistant handbook",),
+        keywords=("parallel key calculation", "DIN 6892 method B", "key surface pressure", "keyway bearing stress", "feather key strength", "load distribution factor key", "two keys", "平键强度", "平键挤压应力", "键连接计算", "DIN 6892", "键槽压强",),
+        related=("mechanical/M-2201", "mechanical/M-2203", "mechanical/M-4205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4205",
+        name="Application factor K_A of gear drives (DIN 3990-1 and ship rules)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Application factor for the shocks of the driving and the driven machine, from the names of the machines or their shock class, or from the ship rules for main and auxiliary gears, and the equivalent torque."
+        ),
+        methods=("DIN 3990-1 table and ship rules for the application factor",),
+        keywords=("application factor", "K_A", "service factor gear", "shock factor", "DIN 3990", "ISO 6336-6 application factor", "gear overload factor", "使用系数", "工况系数", "KA", "齿轮使用系数", "冲击系数",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4204", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4215",
+        name="Thin gear rims and internal gears: fillet stresses and safety against rim cracks (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rim bending, tension and tooth bending at the 75° tangent of the root fillets of a thin rim, an internal gear or a planet, the permissible stress ranges, and the simple thin rim factor Y_B for comparison."
+        ),
+        methods=("DNV Classification Notes 41.2, thin rims",),
+        keywords=("thin rim gear", "rim thickness factor", "internal gear root stress", "annulus stress", "ring gear strength", "planet gear rim", "Y_B factor", "薄轮缘齿轮", "内齿圈强度", "齿圈断裂", "轮缘厚度系数", "行星齿轮轮缘",),
+        related=("mechanical/M-4213", "mechanical/M-4214", "mechanical/M-4217", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4216",
+        name="Gear life under a load spectrum (Miner sum, DNV 41.2 curves)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Damage sums of the flanks and the tooth root of one gear for a table of torques and load cycles, the real safety factors for this spectrum, the life compared with the planned one, and equivalent torques."
+        ),
+        methods=("DNV Classification Notes 41.2, load spectrum",),
+        keywords=("gear load spectrum", "gear cumulative damage", "Palmgren-Miner gear", "ISO 6336-6", "gear service life", "equivalent torque gear", "齿轮载荷谱", "齿轮累积损伤", "齿轮寿命", "变载荷齿轮", "等效扭矩",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4217", "mechanical/M-1306", "mechanical/M-1308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4217",
+        name="Gear static strength under rare peak loads (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Static safety of the flanks and the tooth root of one gear for up to 1000 peak loads, such as starting, braking or short circuit, from the stresses of the normal rating, and the largest overload that the gear can take."
+        ),
+        methods=("DNV Classification Notes 41.2, static strength",),
+        keywords=("gear static strength", "gear overload", "peak torque gear", "gear yielding", "static safety factor gear", "jacking gear", "ISO 6336 static", "齿轮静强度", "齿轮过载", "尖峰载荷", "启动扭矩校核", "齿根屈服",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4214", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4506",
+        name="Spiral bevel gears: contact stress and safety against pitting (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact stress of a spiral bevel gear pair on its virtual helical gears at mid-face, the pitting strength of pinion and wheel with oil, speed, roughness, hardness and life, the safety factors and the torque limit."
+        ),
+        methods=("DNV Classification Notes 41.2, bevel gears",),
+        keywords=("bevel gear contact strength", "spiral bevel gear pitting", "ISO 10300-2", "DNV classification note 41.2", "bevel gear surface durability", "marine bevel gear", "锥齿轮接触强度", "弧齿锥齿轮", "螺旋锥齿轮点蚀", "伞齿轮齿面强度", "船用齿轮",),
+        related=("mechanical/M-4507", "mechanical/M-4505", "mechanical/M-4502", "mechanical/M-4504", "mechanical/M-4212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4507",
+        name="Spiral bevel gears: tooth root stress and safety against breakage (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tooth root stress of a spiral bevel gear pair on its virtual spur gears at mid-face, the root strength of pinion and wheel with notch, surface, size, load reversal and life, the safety factors and the torque limit."
+        ),
+        methods=("DNV Classification Notes 41.2, bevel gears",),
+        keywords=("bevel gear bending strength", "spiral bevel tooth root stress", "ISO 10300-3", "DNV classification note 41.2", "bevel gear tooth breakage", "marine bevel gear", "锥齿轮弯曲强度", "弧齿锥齿轮", "螺旋锥齿轮断齿", "伞齿轮齿根强度", "船用齿轮",),
+        related=("mechanical/M-4506", "mechanical/M-4505", "mechanical/M-4502", "mechanical/M-4504", "mechanical/M-4213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6408",
+        name="Wire ropes over sheaves: bending cycles until discard and breakage (Feyrer)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of simple bending cycles that a running wire rope lasts, as mean value and with at most 10 % failures, for 11 rope constructions, from rope force, sheave diameter, bending length and groove."
+        ),
+        methods=("Feyrer bending cycle formula for wire ropes over sheaves",),
+        keywords=("wire rope bending fatigue", "rope life over sheaves", "Feyrer equation", "bending cycles wire rope", "rope discard number", "crane rope life", "D/d ratio rope life", "钢丝绳弯曲寿命", "钢丝绳疲劳寿命", "弯曲次数", "滑轮直径比", "钢丝绳报废",),
+        related=("mechanical/M-6409", "mechanical/M-6413", "mechanical/M-6410",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -204,6 +204,13 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "C_0a": r"C_{0a}",
+    "F_pr": r"F_{pr}",
+    "T_pr": r"T_{pr}",
+    "n_cr": r"n_{cr}",
+    "n_max": r"n_{max}",
+    "η_i": r"\eta_i",
+    "η_p": r"\eta_p",
     "u_φ": r"u_{\varphi}",
     "Δa": r"\Delta a",
     "Δa_1": r"\Delta a_1",
@@ -541,6 +548,92 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1106": {
+        "group": "machine-fatigue",
+        "slug": "m-1106-sae-steel-strength",
+        "guidance": (
+            "Use this to look up what strength a common SAE steel reaches in a bar of your size. Compare "
+            "conditions before you choose the steel, because a thick bar gains much less from quenching than "
+            "a thin one. The values are typical, so use the standard or the certificate for the final check. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2207": {
+        "group": "shafts",
+        "slug": "m-2207-parallel-key-method-b",
+        "guidance": (
+            "Use this when the simple check of a key is too coarse: for long keys, stepped hubs, an "
+            "interference fit or high torque peaks. Take the key sizes from the parallel key table first. "
+            "Check the fatigue strength of the shaft at the end of the keyway as well. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-4205": {
+        "group": "cylindrical-gears",
+        "slug": "m-4205-gear-application-factor",
+        "guidance": (
+            "Use this to choose the application factor before you rate a gear. Name the machines, or give "
+            "the class of their shocks when a machine is not in the list. A measured torque or a load "
+            "spectrum is better than the table. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4215": {
+        "group": "cylindrical-gears",
+        "slug": "m-4215-thin-gear-rim-stress",
+        "guidance": (
+            "Use this for internal gears, planets and rims thinner than about 3.5 modules, where a crack can "
+            "run through the rim instead of the tooth. Get the root stress and the moment arm from the gear "
+            "root calculations first. Make the rim thicker when the safety is too small. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-4216": {
+        "group": "cylindrical-gears",
+        "slug": "m-4216-gear-load-spectrum-life",
+        "guidance": (
+            "Use this when a gear runs with changing torque and one application factor would be too rough. "
+            "Rate the gear once at a reference torque, then enter the torque classes with their load cycles. "
+            "Do it for pinion and wheel, because their numbers of cycles differ. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-4217": {
+        "group": "cylindrical-gears",
+        "slug": "m-4217-gear-static-strength",
+        "guidance": (
+            "Use this for starting torques, emergency stops and short circuits that happen only a few times "
+            "in the life of a gear. Take the two stresses from the normal gear rating. Loads that come back "
+            "more than a thousand times belong in a load spectrum. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4506": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4506-spiral-bevel-contact-strength",
+        "guidance": (
+            "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry "
+            "first, and take the load factors from the design or from measurements. Check the tooth root as "
+            "well, because it often decides for hard gears. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4507": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4507-spiral-bevel-root-strength",
+        "guidance": (
+            "Use this to check the teeth of spiral bevel gears against breakage. Use the same geometry and "
+            "torque as for the contact strength. The tool data matter much, because a larger tip radius of "
+            "the tool lowers the stress in the root. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6408": {
+        "group": "ropes-hoists",
+        "slug": "m-6408-wire-rope-bending-life",
+        "guidance": (
+            "Use this to choose sheaves and rope for a hoist, or to plan when a rope has to be replaced. "
+            "Count how often the most used part of the rope bends in one trip. A larger sheave helps more "
+            "than a stronger rope. Keep the inspections that the rules ask for. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/M-1112": {
         "group": "machine-fatigue",
         "slug": "m-1112-friction-coefficients",
@@ -1814,6 +1907,25 @@ MACHINE = {
             "part of the hosted service."
         ),
     },
+    "mechanical/M-6107": {
+        "group": "belt-drives",
+        "slug": "m-6107-ribbed-belt-drive",
+        "featured_case": "M-6107-P1",
+        "guidance": (
+            "Use this after you have chosen the profile and the pulleys. Look up the power of one rib in the "
+            "table of your belt maker, with the small pulley, its speed and the speed ratio. The result is "
+            "the number of ribs, the tension to set and the load on the bearings. If the belt gets wider than "
+            "the small pulley, take a larger pulley."
+        ),
+        "formulas_latex": [
+            r"z = \frac{P c_2}{P_N c_1 c_3}",
+            r"c_1 = 1 \text{ at } 180^\circ, \ 0.98 \text{ at } 150^\circ, \ 0.93 \text{ at } 119^\circ, \ 0.80 \text{ at } 77^\circ",
+            r"c_3 = 1 + 2.4 \left[ \left( \frac{L_b}{L_0} \right)^{0.09} - 1 \right]",
+            r"v = \frac{\pi (d_k + 2 h_b) n_k}{60000}",
+            r"T = \frac{500 (2.03 - c_1) P c_2}{c_1 z v} + k v^2",
+            r"S_a = 2 T z \sin\frac{\beta}{2}, \quad T_1 = 1.3 \, T",
+        ],
+    },
     "mechanical/M-6201": {
         "group": "belt-drives",
         "slug": "m-6201-synchronous-belt-dimensions",
@@ -1853,6 +1965,23 @@ MACHINE = {
             "two, that is cheaper than a special ring. Check hot or swelling media with mechanical/M-8204. "
             "It is part of the hosted service."
         ),
+    },
+    "mechanical/M-8203": {
+        "group": "seals",
+        "slug": "m-8203-oring-extrusion-gap",
+        "featured_case": "M-8203-H1",
+        "guidance": (
+            "Use this when an O-ring has to hold more than about 50 bar, or when the gap between the parts is "
+            "large. Give the widest gap that the tolerances allow. If a back-up ring is needed, put it on the "
+            "side away from the pressure. For pressure from both sides, put one on each side."
+        ),
+        "formulas_latex": [
+            r"p_e(S) = 99,\ 54,\ 28,\ 13 \text{ bar (70 Shore A)} \text{ at } S = 0.10,\ 0.25,\ 0.41,\ 0.51 \text{ mm}",
+            r"p_e \to p_e(2S), \quad S_p \to \frac{S_p}{2} \text{ (silicone)}",
+            r"S_t = 0.10,\ 0.13,\ 0.15,\ 0.18,\ 0.25 \text{ mm for } d_2 \le 2,\ 3,\ 4,\ 6 \text{ mm and above}",
+            r"n = 0 \text{ for } p \le \min(p_e,\ p_0), \quad p_0 = 70 \text{ bar (static)},\ 50 \text{ bar (moving)}",
+            r"b_1 = b + n s",
+        ],
     },
     "mechanical/M-1003": {
         "group": "fits-tolerances",
@@ -4237,6 +4366,25 @@ MACHINE = {
             r"L_h = LF \cdot L_s, \quad C_h = f_C C, \quad C_{0h} = f_0 C_0, \quad p_h = s p_s",
         ],
     },
+    "mechanical/M-3119": {
+        "group": "rolling-bearings",
+        "slug": "m-3119-spherical-plain-bearing-life",
+        "featured_case": "M-3119-H1",
+        "guidance": (
+            "Use this to choose a steel spherical plain bearing for a cylinder end, a linkage or a lever. The "
+            "life is a number of swings and is only a rough value. Grease at regular times counts for a "
+            "factor of 12, so say if the bearing gets it. Take the load rating from the same maker as the "
+            "method."
+        ),
+        "formulas_latex": [
+            r"G = b_1 b_2 b_3 b_4 b_5 \, \frac{3}{D_a \beta} \cdot \frac{C}{P} \cdot 10^8",
+            r"b_1 = 1 \text{ or } 5, \quad b_2 = 1 \text{ or } 0.08, \quad b_3 = 1 \text{ or } 0.7",
+            r"b_4 = 1 \text{ (40 mm)},\ 2.19 \text{ (100 mm)},\ 5.48 \text{ (300 mm)}",
+            r"b_5 = 0.46,\ 1,\ 2.10,\ 2.83 \text{ for } \frac{C}{P} = 0.4,\ 1,\ 10,\ 30",
+            r"P = F_r + Y F_a, \quad Y = 0.8,\ 1,\ 1.5,\ 2.5,\ 3",
+            r"f_s = \frac{C_0}{P}, \quad p = \frac{P}{D_a B}, \quad V = \frac{\pi D_a \beta f}{90 \cdot 60}",
+        ],
+    },
     "mechanical/M-3201": {
         "group": "rolling-bearings",
         "slug": "m-3201-bearing-friction-heat",
@@ -4739,6 +4887,25 @@ MACHINE = {
             r"H_i = h_0 + h_1 x_i, \quad \sum H_i = \sum F_{yj}, \quad \sum H_i x_i = M_z",
             r"P = \max(|V_i| + |H_i|), \quad S_0 = \frac{C_0}{P}, \quad L = L_0 \left( \frac{C}{P} \right)^p",
             r"p = 3 \text{ (ball)}, \quad p = \frac{10}{3} \text{ (roller)}",
+        ],
+    },
+    "mechanical/M-3506": {
+        "group": "linear-motion",
+        "slug": "m-3506-planetary-roller-screw",
+        "featured_case": "M-3506-H1",
+        "guidance": (
+            "Use this when a ball screw is too weak or too slow and a roller screw is planned. Take the load "
+            "ratings from the catalogue. Look at the life, the torque and the heat first, then at the speed "
+            "of the nut, the critical speed and the buckling of the shaft. A vertical axis needs a brake that "
+            "holds the holding torque."
+        ),
+        "formulas_latex": [
+            r"L_{10} = \left( \frac{C_a}{F_m} \right)^3 \cdot 10^6, \quad F_m = \frac{F_{min} + 2 F}{3}",
+            r"\eta = \frac{1}{1 + \pi d_0 \mu / P_h}, \quad \eta_p = 0.9 \, \eta, \quad \mu = 0.010 \ (\alpha \le 7^\circ),\ 0.007 \alpha - 0.04 \ (\alpha > 7^\circ)",
+            r"T = \frac{F P_h}{2000 \pi \eta_p} + \frac{F_{pr} P_h}{1000 \pi} \left( \frac{1}{\eta_p} - 1 \right), \quad P = \frac{\pi n T}{30000}",
+            r"T_B = \frac{F P_h}{2000 \pi} \left( 2 - \frac{1}{\eta} \right)",
+            r"n_{cr} = 490 \cdot 10^5 \, \frac{f_1 d_2}{l_1^2}, \quad n_p = 0.8 \, n_{cr}",
+            r"F_c = \frac{34000 \, f_3 d_2^4}{l_2^2}, \quad R_s = \frac{165 \, d_2^2}{l_2}",
         ],
     },
     "mechanical/M-3507": {
@@ -8656,6 +8823,24 @@ MACHINE = {
             r"f_0 = \frac{V_R}{V_N}, \quad f_1 = f_0 \frac{g}{m}, \quad b_{req} = b \frac{f_1}{f_{max}}",
             r"C_0 = 1 - \frac{t}{d_{20}}, \quad C_1 = 1 - \frac{t \, m^{1/3}}{d_{20} \, g^{1/3}}",
             r"q_{max} = \frac{m}{f_0 (1 + \alpha_R \Delta t)^3} - 1",
+        ],
+    },
+    "mechanical/M-8205": {
+        "group": "seals",
+        "slug": "m-8205-oring-friction",
+        "featured_case": "M-8205-H1",
+        "guidance": (
+            "Use this to estimate how hard an O-ring brakes a piston or a rod. The friction coefficient "
+            "decides the result, so measure it or try a low and a high value. The force to start after days "
+            "at rest is much higher than the running friction. If the friction is too high, use less squeeze, "
+            "a softer ring or a PTFE seal."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{d_2 - t}{d_2}, \quad E = 10^{0.0235 H - 0.6403} \text{ MPa}",
+            r"b_0 = d_2 \sqrt{\frac{6}{\pi} \left( 1.25 \, \varepsilon^{1.5} + 50 \, \varepsilon^6 \right)}, \quad p_m = \frac{b_0}{d_2} \cdot \frac{E}{2 (1 - \nu^2)}",
+            r"b_1 = b_0 + d_2 \, \frac{2 (1 - \nu^2) \cdot 0.083 \, s p}{E} \le d_2, \quad s = \frac{\nu}{1 - \nu}",
+            r"q_0 = \frac{\pi}{4} b_0 p_m, \quad q_p = s \, p \, b_1",
+            r"F_f = \mu \pi D n (q_0 + q_p), \quad F_1 = 2 F_f, \quad F_2 = 5 F_f, \quad Q = F_f v",
         ],
     },
     "mechanical/M-8207": {

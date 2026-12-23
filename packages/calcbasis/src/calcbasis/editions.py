@@ -212,6 +212,13 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-23",
     ),
     Edition(
+        "DNV Classification Notes No. 41.2 (May 2012)",
+        r"DNV Classification Notes No\. ?41\.2\b",
+        "DNV-CG-0036 (August 2021)",
+        "https://standards.globalspec.com/std/13364847/dnvgl-cg-0036",
+        "2026-12-23",
+    ),
+    Edition(
         "BS 5950-1:2000",
         r"BS 5950(?:-1:2000)?\b",
         "BS EN 1993 (Eurocode 3)",

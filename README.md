@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,875** in total: 2,454 open source, 421 closed source in the hosted service |
-| **Verification cases** | **16,505**: 1,354 from published literature, 7,090 hand calculations, 700 cross-checks, 3,175 boundary and 4,186 reject cases |
+| **Calculations** | **2,889** in total: 2,459 open source, 430 closed source in the hosted service |
+| **Verification cases** | **16,554**: 1,363 from published literature, 7,101 hand calculations, 701 cross-checks, 3,187 boundary and 4,202 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -318,7 +318,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 386 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 391 open, more being added</summary>
 
 <br>
 
@@ -330,14 +330,14 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
 | [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 14 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 34 |
-| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 3 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
+| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 33 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 14 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
-| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 18 |
+| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 40 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
@@ -345,7 +345,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |
 | [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 3 |
 | [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 6 |
-| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 6 |
+| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 |
 | [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 21 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
@@ -618,7 +618,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,454 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,459 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
