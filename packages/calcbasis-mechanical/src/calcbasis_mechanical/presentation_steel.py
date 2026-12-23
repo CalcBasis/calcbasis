@@ -12439,4 +12439,347 @@ STEEL = {
             r"k = \frac{K_F E A_c}{L_w}, \quad k_h = k \cos^2 \alpha",
         ],
     },
+    "mechanical/G-5011": {
+        "group": "steel-plates",
+        "slug": "g-5011-gb-web-stresses",
+        "featured_case": "G-5011-V1",
+        "guidance": (
+            "Use this to see which stress makes a web panel weak. Closer stiffeners raise the shear and the local critical stress, but not the bending one."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{235/f_y}",
+            r"\lambda_{n,b} = \frac{2 h_c}{177 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{2 h_c}{138 t_w \varepsilon_k} \text{ (free)}",
+            r"\sigma_{cr} = \begin{cases} f & \lambda_{n,b} \le 0.85 \\ (1 - 0.75(\lambda_{n,b} - 0.85)) f & \lambda_{n,b} \le 1.25 \\ 1.1 f/\lambda_{n,b}^2 & \lambda_{n,b} > 1.25 \end{cases}",
+            r"\lambda_{n,s} = \frac{h_0/t_w}{37 \eta \varepsilon_k \sqrt{4 + 5.34 (h_0/a)^2}}, \quad a \le h_0",
+            r"\lambda_{n,s} = \frac{h_0/t_w}{37 \eta \varepsilon_k \sqrt{5.34 + 4 (h_0/a)^2}}, \quad a > h_0",
+            r"\tau_{cr} = \begin{cases} f_v & \lambda_{n,s} \le 0.8 \\ (1 - 0.59(\lambda_{n,s} - 0.8)) f_v & \lambda_{n,s} \le 1.2 \\ 1.1 f_v/\lambda_{n,s}^2 & \lambda_{n,s} > 1.2 \end{cases}",
+            r"\lambda_{n,c} = \frac{h_0/t_w}{28 \varepsilon_k \sqrt{10.9 + 13.4 (1.83 - a/h_0)^3}}, \quad a \le 1.5 h_0",
+            r"\lambda_{n,c} = \frac{h_0/t_w}{28 \varepsilon_k \sqrt{18.9 - 5 a/h_0}}, \quad a > 1.5 h_0",
+            r"\sigma_{c,cr} = \begin{cases} f & \lambda_{n,c} \le 0.9 \\ (1 - 0.79(\lambda_{n,c} - 0.9)) f & \lambda_{n,c} \le 1.2 \\ 1.1 f/\lambda_{n,c}^2 & \lambda_{n,c} > 1.2 \end{cases}",
+        ],
+    },
+    "mechanical/G-5012": {
+        "group": "steel-plates",
+        "slug": "g-5012-gb-web-panel",
+        "featured_case": "G-5012-V1",
+        "guidance": (
+            "Check the panel with the largest moment and the panel next to the support. If the bending part is large, add a longitudinal stiffener. If the shear part is large, move the stiffeners closer."
+        ),
+        "formulas_latex": [
+            r"\eta_w = \left(\frac{\sigma}{\sigma_{cr}}\right)^2 + \left(\frac{\tau}{\tau_{cr}}\right)^2 + \frac{\sigma_c}{\sigma_{c,cr}} \le 1",
+            r"\tau = \frac{V}{h_0 t_w}",
+            r"\sigma_{cr}, \tau_{cr}, \sigma_{c,cr}: \text{see G-5011}",
+        ],
+    },
+    "mechanical/G-5013": {
+        "group": "steel-plates",
+        "slug": "g-5013-gb-longitudinal-stiffener-panels",
+        "featured_case": "G-5013-V1",
+        "guidance": (
+            "Use this for deep crane girders and plate girders. Place the longitudinal stiffener about a fifth to a quarter of the web depth below the compressed edge."
+        ),
+        "formulas_latex": [
+            r"\eta_1 = \frac{\sigma}{\sigma_{cr1}} + \left(\frac{\sigma_c}{\sigma_{c,cr1}}\right)^2 + \left(\frac{\tau}{\tau_{cr1}}\right)^2 \le 1",
+            r"\lambda_{n,b1} = \frac{h_1}{75 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{h_1}{64 t_w \varepsilon_k} \text{ (free)}",
+            r"\lambda_{n,c1} = \frac{h_1}{56 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{h_1}{40 t_w \varepsilon_k} \text{ (free)}",
+            r"\text{short stiffeners: } \lambda_{n,c1} = \frac{a_1}{87 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{a_1}{73 t_w \varepsilon_k} \text{ (free)}",
+            r"a_1 > 1.2 h_1: \ \lambda_{n,c1} \text{ divided by } \sqrt{0.4 + 0.5 a_1/h_1}",
+            r"\eta_2 = \left(\frac{\sigma_2}{\sigma_{cr2}}\right)^2 + \left(\frac{\tau}{\tau_{cr2}}\right)^2 + \frac{0.3 \sigma_c}{\sigma_{c,cr2}} \le 1",
+            r"h_2 = h_0 - h_1, \quad \sigma_2 = \sigma \frac{h_c - h_1}{h_c}, \quad \lambda_{n,b2} = \frac{h_2}{194 t_w \varepsilon_k}",
+            r"I_z = 3 h_0 t_w^3",
+            r"I_y = \begin{cases} 1.5 h_0 t_w^3 & a \le 0.85 h_0 \\ (2.5 - 0.45 a/h_0)(a/h_0)^2 h_0 t_w^3 & a > 0.85 h_0 \end{cases}",
+        ],
+    },
+    "mechanical/G-6109": {
+        "group": "steel-joints",
+        "slug": "g-6109-gb-portal-end-plate",
+        "featured_case": "G-6109-V1",
+        "guidance": (
+            "The bolts outside the flange usually set the plate thickness. Ribs or a smaller bolt distance make the plate thinner."
+        ),
+        "formulas_latex": [
+            r"t_1 = \sqrt{\frac{6 e_f N_t}{b f_p}}",
+            r"t_3 = \sqrt{\frac{3 e_w N_t}{(0.5 a + e_w) f_p}}",
+            r"\text{extended: } t_2 = \sqrt{\frac{6 e_f e_w N_t}{(e_w b + 2 e_f (e_f + e_w)) f_p}}",
+            r"\text{flush: } t_2 = \sqrt{\frac{12 e_f e_w N_t}{(e_w b + 4 e_f (e_f + e_w)) f_p}}",
+            r"t_4 = \sqrt{\frac{6 e_f e_w N_t}{(e_w (b + 2 b_s) + 4 e_f^2) f_p}}",
+            r"t_n = \max(t_1, t_2, t_3, t_4, 16 \text{ mm}, 0.8 d)",
+            r"\sigma_w = \frac{\max(0.4 P, N_{t2})}{e_w t_w}",
+            r"\tau = \frac{M}{d_b d_c t_c}",
+        ],
+    },
+    "mechanical/G-7208": {
+        "group": "steel-plates",
+        "slug": "g-7208-gb-tapered-web",
+        "featured_case": "G-7208-V1",
+        "guidance": (
+            "Use this for the thin webs of light portal frames. The effective width gives the section for the bending check, the shear strength covers tapered panels."
+        ),
+        "formulas_latex": [
+            r"h_w = \frac{h_{w1} + h_{w0}}{2}, \quad \beta = \frac{\sigma_2}{\sigma_1}, \quad h_c = h_w \ (\beta \ge 0), \ \frac{h_w}{1 - \beta} \ (\beta < 0)",
+            r"k_\sigma = \frac{16}{\sqrt{(1 + \beta)^2 + 0.112 (1 - \beta)^2} + 1 + \beta}",
+            r"\lambda_p = \frac{h_w/t_w}{28.1 \sqrt{k_\sigma} \sqrt{235/f_y}}",
+            r"\rho = \frac{1}{(0.243 + \lambda_p^{1.25})^{0.9}} \le 1, \quad h_e = \rho h_c",
+            r"h_{e1} = \frac{2 h_e}{5 - \beta} \ (\beta \ge 0), \quad 0.4 h_e \ (\beta < 0)",
+            r"\alpha = \frac{a}{h_{w1}}, \quad \gamma_p = \frac{h_{w1}}{h_{w0}} - 1, \quad \chi_{tap} = 1 - 0.35 \alpha^{0.2} \gamma_p^{2/3}",
+            r"\omega_1 = 0.41 - 0.897 \alpha + 0.363 \alpha^2 - 0.041 \alpha^3, \quad \eta_s = 1 - \omega_1 \sqrt{\gamma_p}",
+            r"k_\tau = \begin{cases} 4 + 5.34/\alpha^2 & \alpha < 1 \\ \eta_s (5.34 + 4/\alpha^2) & \alpha \ge 1 \\ 5.34 \eta_s & \text{no stiffeners} \end{cases}",
+            r"\lambda_s = \frac{h_{w1}/t_w}{37 \sqrt{k_\tau} \sqrt{235/f_y}}",
+            r"\varphi_{ps} = \frac{1}{(0.51 + \lambda_s^{3.2})^{1/2.6}} \le 1",
+            r"V_d = \chi_{tap} \varphi_{ps} h_{w1} t_w f_v \le h_{w0} t_w f_v",
+            r"\varphi_s = \frac{1}{\sqrt[3]{0.738 + \lambda_s^6}} \le 1, \quad N_s = V - 0.9 \varphi_s h_w t_w f_v",
+        ],
+    },
+    "mechanical/G-7209": {
+        "group": "steel-stability",
+        "slug": "g-7209-gb-fly-brace",
+        "featured_case": "G-7209-V1",
+        "guidance": (
+            "Use this for the diagonal braces between purlins and the inner flange of a rafter or column. Braces in pairs share the force."
+        ),
+        "formulas_latex": [
+            r"\text{single: } N = \frac{A_f f_f}{60 \cos\theta}",
+            r"\text{pair: } N = \frac{A_f f_f}{120 \cos\theta}",
+            r"N_p = N \cos\theta",
+            r"\lambda = \frac{l}{i}",
+            r"N_R = \psi \varphi A f",
+        ],
+    },
+    "mechanical/G-7210": {
+        "group": "steel-systems",
+        "slug": "g-7210-gb-portal-limits",
+        "featured_case": "G-7210-V1",
+        "guidance": (
+            "Use characteristic loads without load factors. The span of a rafter is the full span of the frame."
+        ),
+        "formulas_latex": [
+            r"[u] = \frac{h}{n_u}",
+            r"[v] = \frac{L}{n_v}",
+            r"\text{cantilever: } [v] = \frac{2L}{n_v}",
+            r"\text{girt of a masonry wall: } [v] = \min\left(\frac{L}{180}, 50 \text{ mm}\right)",
+        ],
+    },
+    "mechanical/G-7719": {
+        "group": "steel-stability",
+        "slug": "g-7719-gb-braced-rafter",
+        "featured_case": "G-7719-V1",
+        "guidance": (
+            "Use this near the columns, where the lower flange of the rafter is compressed. Stiffer purlins and closer braces raise the critical moment."
+        ),
+        "formulas_latex": [
+            r"M_{cr} = \frac{G J + 2 e \sqrt{k_b (E I_y e_1^2 + E I_\omega)}}{2 (e_1 - \beta_x)}",
+            r"\frac{1}{k_b l_{kk}} = \delta_1 + \delta_2 + \delta_3",
+            r"\delta_1 = \frac{(1 - 2\beta) l_p}{2 E A_p}",
+            r"\delta_2 = \frac{(a + h)(3 - 4\beta) \beta l_p^2 \tan\alpha}{6 E I_p}",
+            r"\delta_3 = \frac{l_k^2}{\beta l_p E A_k \cos\alpha}",
+            r"\beta_x = \frac{0.45 h (I_1 - I_2)}{I_y}",
+            r"I_\omega = \frac{I_1 I_2 h^2}{I_1 + I_2} \text{ when not entered}",
+            r"l_k = \frac{\beta l_p}{\cos\alpha} \text{ when not entered}",
+        ],
+    },
+    "mechanical/G-7405": {
+        "group": "steel-stainless",
+        "slug": "g-7405-aisc-stainless-column",
+        "featured_case": "G-7405-V1",
+        "guidance": (
+            "Take the four coefficients from Table E3.1 of AISC 370 for your type of member. A section with slender parts also needs the effective area from G-7720."
+        ),
+        "formulas_latex": [
+            r"F_e = \frac{\pi^2 E}{(L_c/r)^2}",
+            r"\frac{F_y}{F_e} \le \left(\frac{\beta_0}{\pi}\right)^2: \ F_{cr} = F_y",
+            r"\frac{F_y}{F_e} \le 3.20: \ F_{cr} = 1.2 \beta_1^{(F_y/F_e)^{\alpha}} F_y",
+            r"\frac{F_y}{F_e} > 3.20: \ F_{cr} = \beta_2 F_e",
+            r"P_n = F_{cr} A_g, \text{ or } F_{cr} A_e \text{ with slender parts}",
+            r"\phi P_n = 0.90 P_n, \quad P_n/\Omega = P_n/1.67",
+        ],
+    },
+    "mechanical/G-7720": {
+        "group": "steel-stainless",
+        "slug": "g-7720-aisc-stainless-width",
+        "featured_case": "G-7720-V1",
+        "guidance": (
+            "First find the critical stress of the member on its gross area with G-7405. Then come here for each slender part, and put the effective area back into G-7405."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{b}{t}, \quad \lambda_r = c_r \sqrt{\frac{E}{F_y}}, \quad \lambda_{lim} = \lambda_r \sqrt{\frac{F_y}{F_{cr}}}",
+            r"F_{el} = \frac{k \pi^2 E}{12 (1 - \nu^2) \lambda^2}, \quad k = 4 \text{ (stiffened)}, \ 0.425 \text{ (unstiffened)}",
+            r"\lambda \le \lambda_{lim}: \ b_e = b",
+            r"\text{general: } b_e = 0.772 b \left(1 - 0.10 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"\text{cold-formed tube: } b_e = b \left(1 - 0.22 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"A_e = A_g - n (b - b_e) t",
+        ],
+    },
+    "mechanical/G-7721": {
+        "group": "steel-stainless",
+        "slug": "g-7721-aisc-stainless-beam",
+        "featured_case": "G-7721-V1",
+        "guidance": (
+            "Take the three coefficients from Table F2.1 of AISC 370 for austenitic or duplex steel. If the unbraced length sets the strength, a brace at midspan helps most."
+        ),
+        "formulas_latex": [
+            r"r_{ts}^2 = \frac{\sqrt{I_y C_w}}{S_x}",
+            r"X = \frac{J c}{S_x h_o}, \quad c = 1 \text{ (I-shape)}, \ \frac{h_o}{2} \sqrt{\frac{I_y}{C_w}} \text{ (channel)}",
+            r"L_p = \beta_{p,LT} r_{ts} \sqrt{\frac{E}{F_y}}",
+            r"L_y = 1.95 \beta_{y,LT} r_{ts} \frac{\beta_{LT} E}{F_y} \sqrt{X + \sqrt{X^2 + 6.76 \left(\frac{F_y}{\beta_{LT} E}\right)^2}}",
+            r"L_r = 1.95 r_{ts} \frac{\beta_{LT} E}{0.3 F_y} \sqrt{X + \sqrt{X^2 + 6.76 \left(\frac{0.3 F_y}{\beta_{LT} E}\right)^2}}",
+            r"L_b \le L_p: \ M_n = M_p = F_y Z_x",
+            r"L_b \le L_y: \ M_n = C_b \left(M_p - (M_p - M_y) \frac{L_b - L_p}{L_y - L_p}\right) \le M_p",
+            r"L_b \le L_r: \ M_n = C_b \left(M_y - 0.7 M_y m^{0.6 - 0.4 m}\right) \le M_p, \quad m = \frac{L_b - L_y}{L_r - L_y}",
+            r"L_b > L_r: \ M_n = \beta_{LT} F_{cr} S_x \le M_p",
+            r"F_{cr} = \frac{C_b \pi^2 E}{(L_b/r_{ts})^2} \sqrt{1 + 0.078 X \left(\frac{L_b}{r_{ts}}\right)^2}",
+            r"\phi M_n = 0.90 M_n, \quad M_n/\Omega = M_n/1.67",
+        ],
+    },
+    "mechanical/G-7722": {
+        "group": "steel-stainless",
+        "slug": "g-7722-aisc-stainless-shear",
+        "featured_case": "G-7722-V1",
+        "guidance": (
+            "Try the web without stiffeners first. Stiffeners closer than the web depth raise the strength of a slender web most."
+        ),
+        "formulas_latex": [
+            r"k_v = 5.34 \text{ without stiffeners or } a/h > 3, \quad 5 + \frac{5}{(a/h)^2} \text{ with them}",
+            r"\lambda_v = 0.59 \sqrt{\frac{k_v E}{F_y}}",
+            r"\frac{h}{t_w} \le \lambda_v: \ C_{v1} = 1.2",
+            r"\frac{h}{t_w} > \lambda_v: \ C_{v1} = \frac{1.55 \sqrt{k_v E/F_y}}{0.7 \sqrt{k_v E/F_y} + h/t_w}",
+            r"V_n = 0.6 F_y d t_w C_{v1}",
+            r"\phi V_n = 0.90 V_n, \quad V_n/\Omega = V_n/1.67",
+        ],
+    },
+    "mechanical/G-8105": {
+        "group": "steel-systems",
+        "slug": "g-8105-sensitive-floor-walking",
+        "featured_case": "G-8105-V1",
+        "guidance": (
+            "Use this for laboratories, operating rooms and floors with microscopes. A heavier floor lowers the response to footfall impulses more than a stiffer one does."
+        ),
+        "formulas_latex": [
+            r"W \text{ in lbf}, \quad a, A \text{ as a part of } g, \quad V \text{ in } 10^{-6} \text{ in/s}",
+            r"f_n \le f_L: \ a_p = \frac{21.5}{\beta W} e^{-\gamma f_n}",
+            r"A_{NB} = \frac{7.2}{\beta W} e^{-\gamma f_n}, \quad V_{1/3} = \frac{175 \cdot 10^6}{\beta W \sqrt{f_n}} e^{-\gamma f_n}",
+            r"f_n > f_U: \ a_p = \frac{308}{W} \frac{f_{step}^{1.43}}{f_n^{0.3}}",
+            r"A_{NB} = \frac{7.93}{\beta W} \frac{f_{step}^{2.43}}{f_n^{1.3}} \left(1 - e^{-2 \pi \beta f_n/f_{step}}\right)",
+            r"V_{1/3} = \frac{252 \cdot 10^6}{\beta W} \frac{f_{step}^{2.43}}{f_n^{1.8}} \left(1 - e^{-2 \pi \beta f_n/f_{step}}\right)",
+            r"f_L < f_n \le f_U: \text{ linear between resonance at } f_L \text{ and impulse at } f_U",
+            r"\text{at the equipment: value at mid-bay} \cdot \phi_e \phi_w",
+        ],
+    },
+    "mechanical/G-8007": {
+        "group": "steel-beams",
+        "slug": "g-8007-brick-lintel-limits",
+        "featured_case": "G-8007-V1",
+        "guidance": (
+            "Use service loads with the weight of the brick and the lintel. If the deflection is too large, a deeper vertical leg helps most."
+        ),
+        "formulas_latex": [
+            r"\Delta = \frac{5 w L^4}{384 E I}",
+            r"\Delta_{lim} = \min\left(\frac{L}{600}, 7.62 \text{ mm}\right)",
+            r"I_{req} = I \frac{\Delta}{\Delta_{lim}}, \quad w_{lim} = w \frac{\Delta_{lim}}{\Delta}",
+            r"\delta_{lim} = \frac{25.4}{16} = 1.59 \text{ mm}",
+            r"R = \frac{w L}{2}, \quad F = \frac{R}{f_m b} \ge 76.2 \text{ mm}",
+        ],
+    },
+    "mechanical/G-9108": {
+        "group": "steel-systems",
+        "slug": "g-9108-steel-weight-estimate",
+        "featured_case": "G-9108-V1",
+        "guidance": (
+            "Use this to compare grids before sizing members. Change the spans and beam depths and watch which part of the weight moves."
+        ),
+        "formulas_latex": [
+            r"k = \frac{W}{A h} = \frac{1 - \omega}{2} + \frac{\omega}{6}",
+            r"M_1 = \frac{q s L_1^2}{8}, \quad M_2 = \frac{q L_1 L_2^2}{8}",
+            r"\text{strength: } A = \frac{M}{f k h}",
+            r"\text{deflection: } I = \frac{5 p L^3 n_d}{384 E}, \quad A = \frac{2 I}{k h^2}",
+            r"p = q_s s \text{ (secondary)}, \quad q_s L_1 \text{ (primary)}",
+            r"g_1 = \frac{\rho A_1}{s}, \quad g_2 = \frac{\rho A_2}{L_1}",
+            r"g_c = \frac{\rho H q (n + 1)}{2 \chi f}",
+            r"g = (g_1 + g_2 + g_c + g_b)(1 + c), \quad G = g A",
+        ],
+    },
+    "mechanical/G-4601": {
+        "group": "steel-combined",
+        "slug": "g-4601-aisc-asd-member",
+        "featured_case": "G-4601-V1",
+        "guidance": (
+            "Use this to check an old building against the rules it was designed with. If a member fails here, check it again with the present AISC 360 before you strengthen it."
+        ),
+        "formulas_latex": [
+            r"F, f \text{ in ksi}, \quad l \text{ in inches}, \quad E = 29000 \text{ ksi}",
+            r"C_c = \sqrt{\frac{2 \pi^2 E}{F_y}}",
+            r"\frac{Kl}{r} \le C_c: \ F_a = \frac{(1 - \rho^2/2) F_y}{5/3 + 3 \rho/8 - \rho^3/8}, \quad \rho = \frac{Kl/r}{C_c}",
+            r"\frac{Kl}{r} > C_c: \ F_a = \frac{12 \pi^2 E}{23 (Kl/r)^2}",
+            r"l \le L_c = \min\left(\frac{76 b_f}{\sqrt{F_y}}, \frac{20000}{(d/A_f) F_y}\right), \text{ compact}: \ F_b = 0.66 F_y",
+            r"l \le L_u = \max\left(r_T \sqrt{\frac{102000 C_b}{F_y}}, \frac{20000 C_b}{(d/A_f) F_y}\right): \ F_b = 0.60 F_y",
+            r"\left(\frac{l}{r_T}\right)^2 \le \frac{510000 C_b}{F_y}: \ F_{b1} = \left(\frac{2}{3} - \frac{F_y (l/r_T)^2}{1530000 C_b}\right) F_y",
+            r"\left(\frac{l}{r_T}\right)^2 > \frac{510000 C_b}{F_y}: \ F_{b1} = \frac{170000 C_b}{(l/r_T)^2}",
+            r"l > L_u: \ F_b = \max\left(F_{b1}, \frac{12000 C_b}{l d/A_f}\right) \le 0.60 F_y",
+            r"F_{by} = 0.75 F_y \text{ (compact)}",
+            r"\frac{f_a}{F_a} + \sum \frac{C_m f_b}{(1 - f_a/F_e) F_b} \le 1, \quad F_e = \frac{12 \pi^2 E}{23 (Kl/r)^2}",
+            r"\frac{f_a}{0.60 F_y} + \sum \frac{f_b}{F_b} \le 1",
+            r"\frac{f_a}{F_a} \le 0.15: \ \frac{f_a}{F_a} + \sum \frac{f_b}{F_b} \le 1",
+            r"F_v = \frac{F_y C_v}{2.89} \le 0.40 F_y",
+            r"C_v = \frac{45000 k}{F_y (h/t)^2}, \text{ or } \frac{190}{h/t} \sqrt{\frac{k}{F_y}} \text{ when above } 0.8",
+        ],
+    },
+    "mechanical/G-3110": {
+        "group": "steel-beams",
+        "slug": "g-3110-eurocode-2022-ltb",
+        "featured_case": "G-3110-V1",
+        "guidance": (
+            "Get the critical moment first. Compare the result with G-3105 to see what the new rule changes for your beam."
+        ),
+        "formulas_latex": [
+            r"\lambda_{LT} = \sqrt{\frac{W_y f_y}{M_{cr}}}",
+            r"N_{cr,z} = \frac{\pi^2 E I_z}{L_{cr,z}^2}, \quad \lambda_z = \sqrt{\frac{A f_y}{N_{cr,z}}}",
+            r"\text{rolled}, \ h/b > 1.2, \ t_f \le 40 \text{ mm}: \ \alpha_{LT} = 0.12 \sqrt{\frac{W_{el,y}}{W_{el,z}}} \le 0.34",
+            r"\Phi_{LT} = 0.5 \left(1 + f_M \left(\left(\frac{\lambda_{LT}}{\lambda_z}\right)^2 \alpha_{LT} (\lambda_z - 0.2) + \lambda_{LT}^2\right)\right)",
+            r"\chi_{LT} = \frac{f_M}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - f_M \lambda_{LT}^2}} \le 1",
+            r"f_M = 1.0 \text{ (uniform)}, \ 1.05 \text{ (uniform load)}, \ 1.10 \text{ (point load)}",
+            r"\text{one end fixed}, \ m = \frac{M_0}{M_h} < 1.47: \ f_M = 1.25 + 0.5 m^2 - 0.275 m^4",
+            r"\text{one end fixed}, \ m \ge 1.47: \ f_M = 1.05",
+            r"M_{b,Rd} = \frac{\chi_{LT} W_y f_y}{\gamma_{M1}}",
+        ],
+    },
+    "mechanical/G-2207": {
+        "group": "steel-stability",
+        "slug": "g-2207-eurocode-2022-changes",
+        "featured_case": "G-2207-V1",
+        "guidance": (
+            "Use this before you move a design to the new Eurocode 3. Webs in compression can drop a class, while class 3 beams gain bending resistance."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{235}{f_y}}",
+            r"\text{web in bending: } 72 \varepsilon, \ 83 \varepsilon, \ 121 \varepsilon \text{ (present } 124 \varepsilon)",
+            r"\text{web in compression: } 28 \varepsilon, \ 34 \varepsilon, \ 38 \varepsilon \text{ (present } 33 \varepsilon, 38 \varepsilon, 42 \varepsilon)",
+            r"\text{flange outstand: } 9 \varepsilon, \ 10 \varepsilon, \ 14 \varepsilon",
+            r"\beta = \max\left(\frac{c_w/(t_w \varepsilon) - 83}{38}, \frac{c_f/(t_f \varepsilon) - 10}{4}, 0\right)",
+            r"W_{ep} = W_{pl} - (W_{pl} - W_{el}) \beta, \quad M_{ep,Rd} = \frac{W_{ep} f_y}{\gamma_{M0}}",
+            r"e_0 = \frac{\alpha}{\varepsilon} \beta_0 L",
+            r"\beta_0 = \frac{1}{110} (y), \ \frac{1}{200} (z) \text{ elastic}; \quad \frac{1}{75} (y), \ \frac{1}{68} (z) \text{ plastic}",
+            r"e_{0,LT} = \beta_{LT} \frac{L}{\varepsilon}, \quad \beta_{LT} = \frac{1}{250} \text{ to } \frac{1}{100}",
+            r"\varphi_0 = \frac{1}{200} \text{ (plastic)}, \ \frac{1}{400} \text{ (elastic)}",
+            r"\text{first order analysis: } \alpha_{cr,ns} \ge k_0 \text{ and } \alpha_{cr,sw} \ge 10",
+        ],
+    },
+    "mechanical/G-9303": {
+        "group": "steel-systems",
+        "slug": "g-9303-pinned-lifting-plate",
+        "featured_case": "G-9303-V1",
+        "guidance": (
+            "Keep the pin close to the size of the hole. If the plate dishes, a thicker plate or a shorter end distance helps."
+        ),
+        "formulas_latex": [
+            r"b_e = \frac{W - D_h}{2}",
+            r"C_r = 1 - 0.275 \sqrt{1 - \frac{D_p^2}{D_h^2}}",
+            r"b_{eff} = 0.6 b_e \frac{F_u}{F_y} \sqrt{\frac{D_h}{b_e}} \le b_e",
+            r"P_t = 2 b_{eff} t F_u C_r",
+            r"P_b = F_u C_r t \left(1.13 a + \frac{0.92 b_e}{1 + b_e/D_h}\right)",
+            r"\varphi = 55^\circ \frac{D_p}{D_h}, \quad l_v = a + \frac{D_p}{2} (1 - \cos \varphi)",
+            r"P_v = 2 \cdot 0.7 F_u l_v t",
+            r"P_p = 1.25 F_y D_p t, \text{ half of it above 20,000 turns}",
+            r"P_a = \frac{\min(P_t, P_b, P_v, P_p)}{N_d}",
+            r"s_d = \frac{a/t}{0.19 (D_p/D_h) \sqrt{E/F_y}}",
+        ],
+    },
 }

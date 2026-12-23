@@ -4671,6 +4671,138 @@ _PLANNED = (
         keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
         related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7206',
+        name='In-plane stability of a tapered portal frame column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'In-plane stability check and effective length factor of a tapered portal frame column with a pinned base, with the rotational restraint of a tapered rafter and the effect of leaning columns, by GB 51022-2015 clause 7.1.3 and appendix A.'
+        ),
+        methods=('GB 51022-2015, 7.1.3 and appendix A',),
+        keywords=('GB 51022 7.1.3', 'tapered column effective length factor', 'portal frame column in-plane stability', 'GB 51022 appendix A', 'tapered portal frame column', '变截面柱 计算长度系数', '门式刚架柱 平面内稳定', '楔形柱 计算长度', 'GB 51022 附录A', '摇摆柱 放大系数'),
+        related=('mechanical/G-7207', 'mechanical/G-7208', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7207',
+        name='Out-of-plane stability of a tapered rafter or column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lateral torsional buckling of a tapered welded I-section under a linear moment, alone or with axial force, for portal frame rafters and columns between lateral supports, by GB 51022-2015 clauses 7.1.4 and 7.1.5.'
+        ),
+        methods=('GB 51022-2015, 7.1.4 and 7.1.5',),
+        keywords=('GB 51022 7.1.4', 'GB 51022 7.1.5', 'tapered beam lateral torsional buckling', 'tapered column out-of-plane stability', 'portal frame rafter stability', '变截面梁 整体稳定', '楔形梁 整体稳定系数', '门式刚架 平面外稳定', '变截面柱 平面外稳定', '楔形变截面 临界弯矩'),
+        related=('mechanical/G-7206', 'mechanical/G-7208', 'mechanical/G-3205', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7518',
+        name='Large web opening in a composite steel beam (SCI P355)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks of a composite beam at a large unstiffened circular or rectangular web opening by SCI P355: bending, shear, Vierendeel bending of the Tees with local composite action, and shear, bending and buckling of the web-post between openings.'
+        ),
+        methods=('SCI P355, section 3 and appendix A',),
+        keywords=('SCI P355 web openings', 'composite beam with web opening', 'cellular beam web post buckling', 'Vierendeel bending Tee', 'castellated beam opening check', 'rectangular opening in steel beam web', 'service opening beam web', '开孔组合梁', '腹板开洞 空腹弯矩', '蜂窝梁 孔间腹板屈曲', '组合梁 腹板开孔 SCI P355'),
+        related=('mechanical/G-7501', 'mechanical/G-7510', 'mechanical/G-5407'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8108',
+        name='Floor response factor from walking (SCI P354 simplified method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Response factor R of a steel framed floor under one walking person by the simplified method of SCI P354: modal mass, weighted rms acceleration for low and high frequency floors, and the number of crossings from the vibration dose value.'
+        ),
+        methods=('SCI P354, chapter 7 (simplified assessment)',),
+        keywords=('SCI P354 response factor', 'floor vibration response factor', 'BS 6472 multiplying factor', 'walking vibration steel floor UK', 'modal mass composite floor', 'vibration dose value floor', 'VDV crossings', '楼盖振动 响应系数', '英国法 楼板振动 SCI P354', '人行振动 模态质量'),
+        related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6104',
+        name='Extended moment end plate, four or eight tension bolts',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of an extended end-plate moment connection by yield lines, with thick and thin plates, bolt prying and the column flange, for four bolts, four bolts with a stiffener and eight bolts with a stiffener.'
+        ),
+        methods=('Sumner (2003), extended end plates, and Borgsmiller (1995)',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'extended end plate', 'four bolt extended end plate 4E', 'eight bolt extended stiffened 8ES', 'thick plate thin plate end plate', 'bolt prying moment end plate', 'AISC Design Guide 4', 'column flange bending end plate', '外伸端板 抗弯连接', '端板厚度 屈服线', '厚板法 薄板法 端板', '八栓 外伸端板'),
+        related=('mechanical/G-6105', 'mechanical/G-6108', 'mechanical/G-6102', 'mechanical/G-6103'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6105',
+        name='Flush and multiple row extended moment end plates',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of a flush end plate with two, four or six tension bolts, and of an extended end plate with one outer row and two or three inner rows, by yield lines with bolt prying.'
+        ),
+        methods=('Borgsmiller (1995), simplified method for moment end plates',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'flush end plate', 'flush moment end plate two bolt', 'multiple row extended end plate', 'MRE 1/3 end plate', 'AISC Design Guide 16', 'metal building end plate connection', 'end plate thickness yield line', '平齐端板 抗弯', '多排螺栓 外伸端板', '门式刚架 端板 美标', '平端板 撬力'),
+        related=('mechanical/G-6104', 'mechanical/G-6109', 'mechanical/G-6110'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6108',
+        name='Seismic moment joints: reduced beam section and WUF-W (FEMA-350)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.'
+        ),
+        methods=('FEMA-350, sections 3.2 to 3.5',),
+        keywords=('reduced beam section connection', 'RBS dogbone', 'WUF-W connection', 'prequalified seismic moment connection', 'AISC 358', 'FEMA 350', 'special moment frame joint', 'probable plastic moment at hinge', 'panel zone doubler plate seismic', 'continuity plate requirement', '狗骨式节点', '骨形连接', '抗震 梁柱刚接 预认证', '梁端塑性铰 弯矩', '翼缘削弱型节点'),
+        related=('mechanical/G-6103', 'mechanical/G-6104', 'mechanical/G-8303'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6110',
+        name='Haunched moment joint: haunch flange, sharp end and welds (SCI P398)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces in the haunch of a bolted eaves, apex or beam-to-column joint: compression at the column, force at the sharp end, transverse force on the beam web, stiffeners and welds, SCI P398 step 8.'
+        ),
+        methods=('SCI P398, step 8',),
+        keywords=('haunched connection', 'eaves haunch design', 'portal frame haunch', 'apex haunch', 'haunch flange force', 'SCI P398 haunch', 'SCI P399 haunch', 'haunch sharp end weld', '加腋节点', '门式刚架 檐口 加腋', '屋脊节点 加腋', '加腋 翼缘 受力', '梁端加腋'),
+        related=('mechanical/G-6106', 'mechanical/G-6105', 'mechanical/G-7207'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6202',
+        name='Bracing gusset with a moved work point or shifted beam shear',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces on the edges of a bracing gusset when the brace does not aim at the crossing of the beam and column axes, or when part of the vertical force is moved from the beam to the column, with the moments that the beam and the column must take.'
+        ),
+        methods=('SCNZ CON1301 (2013), uniform force method',),
+        keywords=('uniform force method special case', 'non-concentric work point', 'gusset eccentric brace', 'special case 1', 'special case 2 minimise beam shear', 'work point at gusset corner', '支撑节点板 工作点偏移', '均力法 特殊情况', '节点板 偏心支撑力 附加弯矩', '支撑 梁端剪力转移'),
+        related=('mechanical/G-6201', 'mechanical/G-6209', 'mechanical/G-6208'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6209',
+        name='Vertical bracing gusset: complete check (uniform force method, AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.'
+        ),
+        methods=('AISC 360-16, chapter J, with the uniform force method',),
+        keywords=('vertical bracing connection', 'gusset plate design', 'uniform force method complete check', 'corner gusset', 'Whitmore section', 'block shear gusset', 'gusset weld', 'web crippling at gusset', 'AISC Design Guide 29', '支撑节点板 成套设计', '垂直支撑 节点设计', '节点板 焊缝 验算', '支撑连接 美标'),
+        related=('mechanical/G-6201', 'mechanical/G-6202', 'mechanical/G-6203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8214',
+        name='Crane runway girder: complete check (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a simply supported welded crane girder: forces from the moving wheels of one or two cranes, bending with the lateral force, shear, wheel load on the web, combined stress, overall stability, deflection and fatigue, GB 50017-2017 with the loads of GB 50009-2012 and GB 55001-2021.'
+        ),
+        methods=('GB 50017-2017, GB 50009-2012 and GB 55001-2021',),
+        keywords=('crane girder design', 'crane runway beam', 'runway girder complete check', 'GB 50017 crane girder', 'crane beam deflection', 'crane beam fatigue', 'moving wheel loads girder', '吊车梁 成套校核', '吊车梁设计', '吊车梁 验算', '行车梁 计算', '吊车梁 强度 稳定 挠度 疲劳', '轮压 吊车梁'),
+        related=('mechanical/G-8205', 'mechanical/G-8211', 'mechanical/G-8207', 'mechanical/G-5206'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
