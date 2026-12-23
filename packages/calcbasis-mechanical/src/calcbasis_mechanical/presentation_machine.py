@@ -434,6 +434,344 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1001": {
+        "group": "fits-tolerances",
+        "slug": "m-1001-standard-tolerance-it-grade",
+        "guidance": (
+            "Use this to turn an IT grade into micrometres, or to see which grade a drawing tolerance asks "
+            "for. For a full class such as H7 take mechanical/M-1002. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1002": {
+        "group": "fits-tolerances",
+        "slug": "m-1002-hole-shaft-limit-deviations",
+        "guidance": (
+            "Use this for the limits of one hole or one shaft, for example H7 or g6. Run it twice and pass "
+            "the four deviations to mechanical/M-1003 for the clearance or interference of the fit. The "
+            "letter is always given in small letters; the feature says whether it is a hole. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/M-1007": {
+        "group": "fits-tolerances",
+        "slug": "m-1007-general-tolerances-iso-2768",
+        "guidance": (
+            "Use this when a drawing only says ISO 2768-m or a similar note and a dimension has no "
+            "tolerance. Class m is the usual one for machined parts. If the part has to fit with another, "
+            "state a tolerance of its own instead. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1008": {
+        "group": "fits-tolerances",
+        "slug": "m-1008-general-geometrical-tolerances",
+        "guidance": (
+            "Use this to read an older drawing with a note such as ISO 2768-mK. ISO has withdrawn this part, "
+            "so state flatness, squareness and run-out yourself on a new drawing. For lengths and angles "
+            "take mechanical/M-1007. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1207": {
+        "group": "shafts",
+        "slug": "m-1207-relief-groove",
+        "guidance": (
+            "Use this where a shaft step is ground and the wheel needs room at the corner. Take type E when "
+            "only the shaft surface is ground, type F when the face is ground as well, and the larger radius "
+            "when the step carries a changing load. For the notch factors take mechanical/M-1202 and "
+            "mechanical/M-1208. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2019": {
+        "group": "shafts",
+        "slug": "m-2019-centre-hole",
+        "guidance": (
+            "Use this to draw the centre hole of a shaft that is turned or ground between centres. Take type "
+            "B when the part is ground later or taken up again for repair, because its outer cone protects "
+            "the seat. A heavy cut needs a larger hole than the mass alone asks for, so look at the mean "
+            "pressure. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2201": {
+        "group": "shafts",
+        "slug": "m-2201-parallel-key-dimensions",
+        "guidance": (
+            "Use this first when a hub is to sit on a shaft with a key: it gives the section, both groove "
+            "depths and the tolerances for the drawing. Then check with mechanical/M-2205 whether the key "
+            "carries the torque; if not, take a longer hub or two keys. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2203": {
+        "group": "shafts",
+        "slug": "m-2203-woodruff-key-dimensions",
+        "guidance": (
+            "Use this for a small shaft or a tapered shaft end with a Woodruff key. The key turns in its "
+            "groove and cannot tilt, but the groove is deep. If the pressure is too high, take a parallel "
+            "key from mechanical/M-2201 instead of a larger Woodruff key. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2304": {
+        "group": "shafts",
+        "slug": "m-2304-straight-sided-spline-dimensions",
+        "guidance": (
+            "Use this to draw a straight-sided spline and its hub. Take the light series for a fixed hub, "
+            "the medium series for a hub that slides without load. Then check the pressure with "
+            "mechanical/M-2307. For a new design an involute spline from mechanical/M-2301 often carries "
+            "more. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2305": {
+        "group": "shafts",
+        "slug": "m-2305-serration-dimensions",
+        "guidance": (
+            "Use this for lever shafts and torsion bars, where many fine teeth let the hub be set in small "
+            "steps. A serration centres on its flanks and does not slide. For a sliding hub take "
+            "mechanical/M-2304. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2501": {
+        "group": "shafts",
+        "slug": "m-2501-dowel-taper-pin-dimensions",
+        "guidance": (
+            "Use this to choose a locating pin and to write its size on the drawing. A parallel pin m6 sits "
+            "tight in a reamed hole H7. A taper pin can be taken out and put back many times, but both parts "
+            "must be reamed together. For the load of a pin through a shaft take mechanical/M-2503. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-2505": {
+        "group": "shafts",
+        "slug": "m-2505-circlip-groove-dimensions",
+        "guidance": (
+            "Use this to choose a circlip and draw its groove. A rounded or chamfered part, such as a "
+            "bearing ring, lowers the load of the ring a lot, so give the chamfer. A sharp-edged washer "
+            "between them brings the load back. For a ring that is not in the table take mechanical/M-2506. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3002": {
+        "group": "rolling-bearings",
+        "slug": "m-3002-radial-bearing-dimensions",
+        "guidance": (
+            "Use this to turn a dimension series and a bore into outside diameter and width, or to compare "
+            "how much room the series take. A deep groove ball bearing of the kind 62 has the dimension "
+            "series 02, one of the kind 63 has 03. For the tolerances of the same sizes take "
+            "mechanical/M-3009. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3008": {
+        "group": "rolling-bearings",
+        "slug": "m-3008-bearing-clearance-groups",
+        "guidance": (
+            "Use this to see how much clearance C3 or another group really means for your bore. A tight fit "
+            "and a warm inner ring take clearance away: find that loss with mechanical/M-3212 and give it "
+            "here. A small positive clearance should remain in a ball bearing. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-3009": {
+        "group": "rolling-bearings",
+        "slug": "m-3009-bearing-tolerance-classes",
+        "guidance": (
+            "Use this for the limits of a bearing when you choose the shaft and the housing, or when you "
+            "compare classes for a spindle. Give the diameter series of a radial bearing as well; the "
+            "roundness limits depend on it. Combine the bore limits with the shaft tolerance from "
+            "mechanical/M-1002 to get the fit. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3213": {
+        "group": "rolling-bearings",
+        "slug": "m-3213-bearing-seat-fillet",
+        "guidance": (
+            "Use this when you draw the shoulder next to a rolling bearing. The fillet must be smaller than "
+            "the least chamfer of the ring, and the shoulder must be higher than the largest chamfer. If the "
+            "shaft needs a larger radius for its strength, put a spacer ring between or use a relief groove "
+            "from mechanical/M-1207. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4208": {
+        "group": "cylindrical-gears",
+        "slug": "m-4208-gear-dynamic-factor",
+        "guidance": (
+            "Use this first of the load factors: K_v enters the face load factor, the transverse factor and "
+            "both strength checks. A resonance ratio near 1 means another number of teeth or another speed. "
+            "For the American method take mechanical/M-4305. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4209": {
+        "group": "cylindrical-gears",
+        "slug": "m-4209-face-load-factor",
+        "guidance": (
+            "Use this when the shaft layout and the accuracy of the teeth are known. It often decides more "
+            "about the life of a gear pair than the material. If the factor is above 1.5, move the bearings "
+            "closer, use a thicker shaft, or correct the helix. The mesh stiffness comes from "
+            "mechanical/M-4211. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4210": {
+        "group": "cylindrical-gears",
+        "slug": "m-4210-transverse-load-factor",
+        "guidance": (
+            "Use this after mechanical/M-4208 and mechanical/M-4209 and before the strength checks. For "
+            "accurate gears under full load the factor is 1; it grows with coarse teeth and light load. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4211": {
+        "group": "cylindrical-gears",
+        "slug": "m-4211-mesh-stiffness",
+        "guidance": (
+            "Use this for the load factors of a gear rating, or as the spring of the mesh in a torsional "
+            "vibration model. Around 14 N/(mm·µm) for one tooth pair and 20 for the mesh is usual for steel "
+            "spur gears. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4212": {
+        "group": "cylindrical-gears",
+        "slug": "m-4212-gear-contact-rating",
+        "guidance": (
+            "Use this to check the flanks of a designed gear pair for lasting operation. It needs the load "
+            "factors from mechanical/M-4208 to mechanical/M-4210. For a first size take mechanical/M-4204, "
+            "for the bare stress mechanical/M-4203. Always check the tooth root with mechanical/M-4213 too. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4213": {
+        "group": "cylindrical-gears",
+        "slug": "m-4213-gear-bending-rating",
+        "guidance": (
+            "Use this to check the teeth of a designed gear pair against breaking off. A larger module "
+            "raises this safety, while the flank safety of mechanical/M-4212 depends on the centre distance. "
+            "For a first estimate take mechanical/M-4202, for the American method mechanical/M-4309. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-4214": {
+        "group": "cylindrical-gears",
+        "slug": "m-4214-tooth-form-factor",
+        "guidance": (
+            "Use this to compare racks, profile shifts and numbers of teeth by the stress in the tooth root, "
+            "or to check the factors of another program. The product Y_F·Y_S decides; the full check is "
+            "mechanical/M-4213. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5002": {
+        "group": "springs",
+        "slug": "m-5002-oil-tempered-wire",
+        "guidance": (
+            "Use this for the strength of oil hardened and tempered spring wire. Take the VD grades for "
+            "valve springs with many millions of strokes, TD for a medium number and FD for static load. For "
+            "patented cold drawn wire take mechanical/M-5001, for stainless wire mechanical/M-5003. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-5003": {
+        "group": "springs",
+        "slug": "m-5003-stainless-spring-wire",
+        "guidance": (
+            "Use this for springs in wet, corrosive or clean surroundings. Grade 1 is the common choice, "
+            "grade 3 resists chlorides better but is weaker. Tempering after coiling raises the strength and "
+            "the modulus, so give the state in which the spring works. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5111": {
+        "group": "springs",
+        "slug": "m-5111-compression-spring-tolerance",
+        "guidance": (
+            "Use this to write the tolerances on the drawing of a cold coiled compression spring, or to see "
+            "how much the force of a bought spring can scatter. The normal grade is enough for most "
+            "machines. Ask for the close grade only where the force matters, and leave the maker the free "
+            "length or the number of coils to adjust. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5205": {
+        "group": "springs",
+        "slug": "m-5205-extension-spring-tolerance",
+        "guidance": (
+            "Use this to write the tolerances on the drawing of a cold coiled extension spring. The angle "
+            "between the hooks scatters a lot on a long spring, so state it only where the hooks must line "
+            "up. For the force and stress of the spring take mechanical/M-5201. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-5402": {
+        "group": "springs",
+        "slug": "m-5402-standard-disc-spring-series",
+        "guidance": (
+            "Use this to pick a disc spring that can be bought. Series A gives the most load on a small "
+            "diameter, series C the most travel. Then build the stack with mechanical/M-5401. Keep the "
+            "deflection below three quarters of the cone height, and preload the stack a little so that no "
+            "cracks start at the upper edge. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6101": {
+        "group": "belt-drives",
+        "slug": "m-6101-v-belt-pulley-grooves",
+        "guidance": (
+            "Use this to draw a V-belt pulley once the belt section and the diameter are known. The groove "
+            "angle is smaller than the belt angle, because the belt gets wider at the inside when it bends. "
+            "For the number of belts take mechanical/M-6103, for the tension mechanical/M-6104. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/M-6102": {
+        "group": "belt-drives",
+        "slug": "m-6102-v-belt-rating",
+        "guidance": (
+            "Use this for the power that one classical V-belt carries. Give the belt length as well when you "
+            "know it, because a short belt or a small arc of contact carries less. The count of belts with "
+            "the service factor is mechanical/M-6103. For a new drive also look at narrow belts in "
+            "mechanical/M-6106, which need less width. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6106": {
+        "group": "belt-drives",
+        "slug": "m-6106-narrow-v-belt-drive",
+        "guidance": (
+            "Use this to choose a drive with narrow V-belts from the power, the speed and the two pulleys. "
+            "Try a larger small pulley first when many belts come out. Three to six belts are a good drive. "
+            "For the pulley grooves take mechanical/M-6101 and for the belt tension mechanical/M-6104. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-6201": {
+        "group": "belt-drives",
+        "slug": "m-6201-synchronous-belt-dimensions",
+        "guidance": (
+            "Use this to read a code such as 420 L 050, or to find the standard belt next to the length that "
+            "you need. The length between two pulleys comes from mechanical/M-6202, the width for the power "
+            "from mechanical/M-6203. For the pulley take mechanical/M-6205. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-6205": {
+        "group": "belt-drives",
+        "slug": "m-6205-synchronous-pulley-dimensions",
+        "guidance": (
+            "Use this for the drawing of a synchronous belt pulley. Put flanges at least on the small "
+            "pulley, so the belt cannot run off. Take more teeth than the least number where there is room, "
+            "because the belt then bends less. The belt itself is in mechanical/M-6201. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-6301": {
+        "group": "chain-drives",
+        "slug": "m-6301-roller-chain-dimensions",
+        "guidance": (
+            "Use this to look up a chain by its number, to draw it or to check its breaking safety. The "
+            "breaking load does not tell how much power the chain can transmit. For the wheel take "
+            "mechanical/M-6302, for the length mechanical/M-6303 and for the forces mechanical/M-6307. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-8201": {
+        "group": "seals",
+        "slug": "m-8201-o-ring-size-groove",
+        "guidance": (
+            "Use this to find an O-ring for a bore or a rod and to draw its groove. Take the thickest ring "
+            "that fits, unless the space is short. If no ring fits, change the diameter by a millimetre or "
+            "two, that is cheaper than a special ring. Check hot or swelling media with mechanical/M-8204. "
+            "It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1003": {
         "group": "fits-tolerances",
         "slug": "m-1003-fit-clearance-interference",

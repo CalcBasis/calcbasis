@@ -16,6 +16,41 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-23
 
+- `mechanical/M-1001` 1.0.0 · added · First release.
+- `mechanical/M-1002` 1.0.0 · added · First release.
+- `mechanical/M-1007` 1.0.0 · added · First release.
+- `mechanical/M-1008` 1.0.0 · added · First release.
+- `mechanical/M-1207` 1.0.0 · added · First release.
+- `mechanical/M-2019` 1.0.0 · added · First release.
+- `mechanical/M-2201` 1.0.0 · added · First release.
+- `mechanical/M-2203` 1.0.0 · added · First release.
+- `mechanical/M-2304` 1.0.0 · added · First release.
+- `mechanical/M-2305` 1.0.0 · added · First release.
+- `mechanical/M-2501` 1.0.0 · added · First release.
+- `mechanical/M-2505` 1.0.0 · added · First release.
+- `mechanical/M-3002` 1.0.0 · added · First release.
+- `mechanical/M-3008` 1.0.0 · added · First release.
+- `mechanical/M-3009` 1.0.0 · added · First release.
+- `mechanical/M-3213` 1.0.0 · added · First release.
+- `mechanical/M-4208` 1.0.0 · added · First release.
+- `mechanical/M-4209` 1.0.0 · added · First release.
+- `mechanical/M-4210` 1.0.0 · added · First release.
+- `mechanical/M-4211` 1.0.0 · added · First release.
+- `mechanical/M-4212` 1.0.0 · added · First release.
+- `mechanical/M-4213` 1.0.0 · added · First release.
+- `mechanical/M-4214` 1.0.0 · added · First release.
+- `mechanical/M-5002` 1.0.0 · added · First release.
+- `mechanical/M-5003` 1.0.0 · added · First release.
+- `mechanical/M-5111` 1.0.0 · added · First release.
+- `mechanical/M-5205` 1.0.0 · added · First release.
+- `mechanical/M-5402` 1.0.0 · added · First release.
+- `mechanical/M-6101` 1.0.0 · added · First release.
+- `mechanical/M-6102` 1.0.0 · added · First release.
+- `mechanical/M-6106` 1.0.0 · added · First release.
+- `mechanical/M-6201` 1.0.0 · added · First release.
+- `mechanical/M-6205` 1.0.0 · added · First release.
+- `mechanical/M-6301` 1.0.0 · added · First release.
+- `mechanical/M-8201` 1.0.0 · added · First release.
 - `mechanical/S-2105` 1.0.0 · added · First release.
 - `mechanical/S-2205` 1.0.0 · added · First release.
 - `mechanical/S-2302` 1.0.0 · added · First release.

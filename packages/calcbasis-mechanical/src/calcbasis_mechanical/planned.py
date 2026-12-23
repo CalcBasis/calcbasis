@@ -2031,6 +2031,426 @@ _PLANNED = (
         keywords=("tray performance diagram", "operating range of a tray", "sieve tray turndown", "tray operating window", "turndown ratio", "distillation tray hydraulics", "负荷性能图", "塔板操作弹性", "筛板塔操作范围", "塔板负荷性能图", "漏液线液泛线",),
         related=("mechanical/S-4001", "mechanical/S-4003", "mechanical/S-4004", "mechanical/S-4005",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1001",
+        name="Standard tolerance IT01 to IT18 of a nominal size (ISO 286-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tolerance in micrometres of any IT grade for sizes up to 3150 mm, or the coarsest grade that stays within an allowed tolerance, with the values of the standard table."
+        ),
+        methods=("ISO 286-1 table of standard tolerances",),
+        keywords=("IT grade", "standard tolerance", "IT7 tolerance", "ISO 286 tolerance table", "tolerance grade", "international tolerance grade", "标准公差", "公差等级", "IT7 公差值", "标准公差数值表",),
+        related=("mechanical/M-1002", "mechanical/M-1003", "mechanical/M-1007", "mechanical/M-1013",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1002",
+        name="Limit deviations of a tolerance class for holes and shafts, such as H7 or g6 (ISO 286)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Upper and lower limit deviation, limits of size and tolerance of any class from a to zc and from A to ZC for sizes up to 3150 mm, and the margin of a measured size to the nearer limit."
+        ),
+        methods=("ISO 286-1 fundamental deviations and standard tolerances",),
+        keywords=("H7 tolerance", "g6 shaft limits", "limit deviations", "fundamental deviation", "ISO 286 hole and shaft table", "tolerance class", "极限偏差", "基本偏差", "孔轴公差带", "H7 上下偏差", "k6 偏差",),
+        related=("mechanical/M-1001", "mechanical/M-1003", "mechanical/M-1017", "mechanical/M-1014",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1007",
+        name="General tolerances for lengths, edges and angles (ISO 2768-1, classes f, m, c, v)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviation of a dimension that has no tolerance on the drawing: lengths and diameters, chamfers and edge radii, and angles, with the resulting limits of size."
+        ),
+        methods=("ISO 2768-1 tables of general tolerances",),
+        keywords=("ISO 2768-m", "general tolerance", "untoleranced dimensions", "ISO 2768 medium", "chamfer tolerance", "angle tolerance", "一般公差", "未注公差", "线性尺寸未注公差", "角度未注公差", "GB/T 1804",),
+        related=("mechanical/M-1008", "mechanical/M-1001", "mechanical/M-1010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1008",
+        name="General geometrical tolerances: flatness, squareness, symmetry, run-out (ISO 2768-2, H, K, L)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Straightness, flatness, perpendicularity, symmetry, circular run-out, circularity and parallelism that apply when a drawing says, for example, ISO 2768-mK and the feature has no geometrical tolerance."
+        ),
+        methods=("ISO 2768-2 tables of general geometrical tolerances",),
+        keywords=("ISO 2768-mK", "general geometrical tolerances", "flatness tolerance", "perpendicularity tolerance", "symmetry tolerance", "circular run-out", "未注几何公差", "未注形位公差", "平面度 未注公差", "垂直度 未注公差", "GB/T 1184",),
+        related=("mechanical/M-1007", "mechanical/M-1016", "mechanical/M-1015",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1207",
+        name="Relief groove (undercut) at a shoulder: types E, F, G and H (DIN 509)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Radius, depth and width of the relief groove for a shaft diameter, its size before grinding, and the countersink that the mating part needs."
+        ),
+        methods=("DIN 509 table of undercuts, types E, F, G and H",),
+        keywords=("relief groove", "undercut DIN 509", "DIN 509 E F", "IS 3428", "grinding undercut", "shaft shoulder undercut dimensions", "thread relief shoulder groove", "砂轮越程槽", "退刀槽尺寸", "卸载槽", "轴肩退刀槽", "GB/T 6403.5",),
+        related=("mechanical/M-1202", "mechanical/M-1201", "mechanical/M-3213", "mechanical/M-2019",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2019",
+        name="Centre hole size for a shaft: types A, B and R (ISO 6411, DIN 332)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Centre hole for turning and grinding between centres, chosen by the diameter or mass of the workpiece: pilot, mouth, depth, length to part off, and the pressure under an axial force."
+        ),
+        methods=("ISO 6411 and DIN 332 tables of centre holes",),
+        keywords=("centre hole dimensions", "center hole size", "ISO 6411", "DIN 332", "IS 2473", "center drill size for shaft", "60 degree centre hole", "中心孔尺寸", "中心钻规格", "A型中心孔", "B型中心孔", "GB/T 145",),
+        related=("mechanical/M-2018", "mechanical/M-1018", "mechanical/M-1207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2201",
+        name="Parallel key and keyway dimensions for a shaft diameter (DIN 6885-1, ISO/R 773)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Key section, depth of the keyway in shaft and hub, width tolerances for three fits, corner radii, range of lengths and a preferred length for the hub, for shafts from over 6 mm to 500 mm."
+        ),
+        methods=("ISO R773 and R774 table of parallel keys",),
+        keywords=("parallel key size", "keyway dimensions", "keyway depth", "DIN 6885", "key size for shaft diameter", "keyway tolerance", "P9 N9 JS9 keyway", "平键尺寸", "键槽尺寸", "键槽深度", "轴径 键宽 键高", "GB/T 1096", "GB/T 1095",),
+        related=("mechanical/M-2205", "mechanical/M-2210", "mechanical/M-2208", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2203",
+        name="Woodruff key: size, keyway and tolerances for a shaft (ISO 3912, DIN 6888)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Woodruff key for a shaft diameter with the groove depths, tolerances and radii for the drawing, and the pressure and shear stress of the key under a torque."
+        ),
+        methods=("ISO 3912 table of Woodruff keys",),
+        keywords=("Woodruff key size", "half moon key", "Woodruff keyway dimensions", "ISO 3912", "DIN 6888", "IS 2294", "semicircular key", "半圆键尺寸", "半圆键键槽", "半圆键选用", "GB/T 1098", "GB/T 1099.1",),
+        related=("mechanical/M-2201", "mechanical/M-2205", "mechanical/M-1202", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2304",
+        name="Straight-sided spline: dimensions, tolerances and fit (ISO 14)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of teeth, major diameter, tooth width and all limit deviations of a straight-sided spline that is centred on the minor diameter, light and medium series, d from 11 to 112 mm."
+        ),
+        methods=("ISO 14 tables of straight-sided splines",),
+        keywords=("straight sided spline dimensions", "parallel spline", "spline shaft size table", "ISO 14", "DIN ISO 14", "IS 2327", "6 spline shaft", "矩形花键尺寸", "矩形花键公差", "花键轴标准", "GB/T 1144",),
+        related=("mechanical/M-2307", "mechanical/M-2305", "mechanical/M-2301", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2305",
+        name="Straight-sided serrations: dimensions and tolerances (IS 3654, DIN 5481)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of teeth, diameters, pitch, angle and tolerances of a serrated shaft and hub from 7 x 8 to 120 x 125 mm, and the flank pressure under a torque."
+        ),
+        methods=("IS 3654 and DIN 5481 tables of serrations",),
+        keywords=("serrated shaft dimensions", "serration table", "DIN 5481", "IS 3654", "serration teeth number", "torsion bar serration", "三角花键尺寸", "细齿花键", "锯齿花键", "扭杆花键",),
+        related=("mechanical/M-2304", "mechanical/M-2307", "mechanical/M-2301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2501",
+        name="Parallel and taper pins: dimensions and tolerances (ISO 2338, ISO 2339)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limit deviations, end shape, standard length and length limits of parallel pins and of taper pins 1:50 from 0.6 to 50 mm, with the large end of the taper pin, the mass and the shear stress."
+        ),
+        methods=("ISO 2338 and ISO 2339 tables of pins",),
+        keywords=("dowel pin size", "parallel pin dimensions", "taper pin dimensions", "ISO 2338", "ISO 2339", "DIN 7", "DIN 1", "taper pin 1:50", "圆柱销尺寸", "圆锥销尺寸", "定位销规格", "GB/T 119.1", "GB/T 117",),
+        related=("mechanical/M-2503", "mechanical/M-2504", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2505",
+        name="Circlips for shafts and bores: groove, ring and axial load (DIN 471, DIN 472)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Groove diameter, width and tolerances, ring dimensions, room for fitting and axial load capacity of normal and heavy circlips for shafts of 3 to 300 mm and bores of 8 to 300 mm."
+        ),
+        methods=("DIN 471 and DIN 472 tables of retaining rings",),
+        keywords=("circlip size", "retaining ring groove dimensions", "DIN 471", "DIN 472", "snap ring groove", "circlip load capacity", "external circlip", "internal circlip", "弹性挡圈尺寸", "轴用弹性挡圈", "孔用弹性挡圈", "卡簧槽尺寸", "GB/T 894", "GB/T 893", "轴用挡圈", "孔用挡圈", "挡圈沟槽",),
+        related=("mechanical/M-2506", "mechanical/M-2507", "mechanical/M-2508", "mechanical/M-1202",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3002",
+        name="Boundary dimensions of radial rolling bearings by dimension series (ISO 15)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Outside diameter, width and smallest chamfer of a radial rolling bearing from its bore, diameter series and width series, with the next bores of the series and the rules for sizes above the plan."
+        ),
+        methods=("ISO 15 general plan of boundary dimensions",),
+        keywords=("bearing dimensions", "bearing size table", "bearing outside diameter", "bearing width", "dimension series", "diameter series", "width series", "ISO 15", "deep groove ball bearing dimensions", "cylindrical roller bearing dimensions", "GB/T 273.3", "轴承外形尺寸", "轴承尺寸表", "轴承外径 宽度", "直径系列", "宽度系列", "尺寸系列",),
+        related=("mechanical/M-3009", "mechanical/M-3008", "mechanical/M-3003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3008",
+        name="Radial internal clearance of rolling bearings: C2, CN, C3, C4, C5 (ISO 5753)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least and largest radial clearance of deep groove ball, self-aligning ball and cylindrical roller bearings by bore and clearance group, before and after a loss from fit and heat."
+        ),
+        methods=("ISO 5753 tables of radial internal clearance",),
+        keywords=("bearing internal clearance table", "C3 clearance", "C4 bearing clearance", "bearing clearance group", "ISO 5753", "IS 5935", "CN clearance", "radial internal clearance", "轴承游隙表", "C3 游隙", "径向游隙", "游隙组别", "GB/T 4604.1",),
+        related=("mechanical/M-3212", "mechanical/M-3010", "mechanical/M-3011", "mechanical/M-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3009",
+        name="Rolling bearing tolerances by class: normal, 6, 5, 4, 2 (ISO 492, ISO 199)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limits of bore, outside diameter and width, roundness and run-out of radial, tapered roller and thrust bearings for the tolerance classes normal (P0), 6 (P6), 6X, 5 (P5), 4 (P4) and 2 (P2)."
+        ),
+        methods=("ISO 492 and ISO 199 tables of bearing tolerances",),
+        keywords=("bearing tolerance class", "bearing tolerances", "ISO 492", "ISO 199", "ABEC", "P6 P5 P4 bearing", "bearing bore tolerance", "bearing outside diameter tolerance", "bearing run-out", "tapered roller bearing tolerance", "thrust bearing tolerance", "GB/T 307.1", "轴承公差等级", "轴承精度等级", "轴承内径公差", "轴承外径公差", "轴承跳动",),
+        related=("mechanical/M-3002", "mechanical/M-3008", "mechanical/M-3010", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3213",
+        name="Rolling bearing seat: largest fillet radius, chamfers and shoulder contact (ISO 582)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest fillet radius of shaft and housing at a rolling bearing, the largest chamfers of the ring, and the contact that is left on a shoulder of given height."
+        ),
+        methods=("ISO 582 table of chamfer limits",),
+        keywords=("bearing fillet radius", "ISO 582", "IS 5934", "bearing chamfer dimension", "rs min bearing", "shaft shoulder for bearing", "ra max fillet", "abutment height", "轴承倒角尺寸", "轴肩圆角半径", "轴承安装圆角", "挡肩高度", "GB/T 274",),
+        related=("mechanical/M-1207", "mechanical/M-1201", "mechanical/M-3212", "mechanical/M-1003",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4208",
+        name="Dynamic factor K_v of cylindrical gears (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Extra tooth load from vibration of a spur or helical pair: resonance speed of the pair, position of the running speed against it, and the factor from pitch and profile deviations, tip relief, mesh stiffness and masses."
+        ),
+        methods=("ISO 6336-1 method B with the resonance speed",),
+        keywords=("dynamic factor", "K_v", "internal dynamic load", "gear resonance speed", "ISO 6336-1 method B", "动载系数", "齿轮动载荷", "齿轮临界转速", "动载系数Kv",),
+        related=("mechanical/M-4211", "mechanical/M-4209", "mechanical/M-4305", "mechanical/M-4412",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4209",
+        name="Face load factors K_Hβ and K_Fβ of cylindrical gears (ISO 6336 method C2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Uneven load over the face width from bending and twisting of the pinion shaft and from helix deviations, with the effect of crowning, helix correction, end relief and running in, for contact and for tooth root stress."
+        ),
+        methods=("ISO 6336-1 method C2 for the mesh misalignment",),
+        keywords=("face load factor", "K_Hbeta", "K_Fbeta", "load distribution along the face width", "crowning", "helix deviation", "齿向载荷分布系数", "齿向载荷", "偏载", "鼓形", "螺旋线修形", "齿面偏载", "载荷偏向一端", "轴弯曲",),
+        related=("mechanical/M-4211", "mechanical/M-4208", "mechanical/M-4210", "mechanical/M-4306",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4210",
+        name="Transverse load factors K_Hα and K_Fα of cylindrical gears (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Uneven sharing of the load between the tooth pairs in contact, from the base pitch deviation left after running in, the mesh stiffness and the line load, with the limits for contact and tooth root stress."
+        ),
+        methods=("ISO 6336-1 method B for the load sharing between tooth pairs",),
+        keywords=("transverse load factor", "K_Halpha", "K_Falpha", "load sharing between teeth", "base pitch deviation", "齿间载荷分配系数", "齿间载荷", "基节偏差", "齿距误差", "两对齿受力不均",),
+        related=("mechanical/M-4007", "mechanical/M-4209", "mechanical/M-4211", "mechanical/M-4212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4211",
+        name="Tooth and mesh stiffness of cylindrical gears (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stiffness of one tooth pair and mean stiffness of the mesh of a steel spur or helical pair, from the numbers of teeth, the profile shifts, the rack and the gear bodies. The dynamic and load distribution factors use it."
+        ),
+        methods=("ISO 6336-1 method B for the mesh stiffness",),
+        keywords=("mesh stiffness", "gear tooth stiffness", "single stiffness c'", "c gamma", "ISO 6336-1", "啮合刚度", "齿轮刚度", "单对齿刚度", "轮齿刚度", "啮合刚度",),
+        related=("mechanical/M-4007", "mechanical/M-4208", "mechanical/M-4209", "mechanical/M-4210",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4212",
+        name="Gear contact stress and safety against pitting (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact stress of an external spur or helical pair with all load factors, the pitting strength of pinion and wheel with oil, speed, roughness and life, the safety factors, and the torque that the flanks can carry."
+        ),
+        methods=("ISO 6336-2 method B",),
+        keywords=("gear contact stress", "pitting safety factor", "surface durability", "ISO 6336-2", "sigma_H", "S_H", "齿面接触强度", "接触应力", "点蚀", "接触疲劳安全系数", "齿轮校核",),
+        related=("mechanical/M-4213", "mechanical/M-4203", "mechanical/M-4208", "mechanical/M-4209", "mechanical/M-4210",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4213",
+        name="Gear tooth root stress and safety against breakage (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tooth root stress of an external spur or helical pair with form, notch and load factors, the root strength of pinion and wheel with notch sensitivity, roughness, size and life, the safety factors, and the torque limit."
+        ),
+        methods=("ISO 6336-3 method B",),
+        keywords=("tooth root stress", "gear bending strength", "tooth breakage safety factor", "ISO 6336-3", "sigma_F", "S_F", "齿根弯曲强度", "弯曲应力", "断齿", "弯曲疲劳安全系数", "齿轮校核", "断齿", "齿根折断",),
+        related=("mechanical/M-4214", "mechanical/M-4212", "mechanical/M-4202", "mechanical/M-4309",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4214",
+        name="Form factor Y_F and stress correction factor Y_S of gear teeth (ISO 6336 method B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shape of the tooth root for both gears of an external pair: width of the 30° section, lever arm of the load at the outer point of single pair contact, fillet radius, and the two factors for the tooth root stress."
+        ),
+        methods=("ISO 6336-3 method B, 30 degree tangent at the root fillet",),
+        keywords=("form factor", "Y_F", "Y_S", "stress correction factor", "30 degree tangent", "tooth root section", "齿形系数", "应力修正系数", "齿根危险截面", "30度切线", "滚刀齿顶圆角", "齿形系数",),
+        related=("mechanical/M-4213", "mechanical/M-4013", "mechanical/M-4202", "mechanical/M-4007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5002",
+        name="Strength of oil tempered spring wire: FDC, TDC, VDC, CrV and SiCr (EN 10270-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lowest and highest tensile strength of oil hardened and tempered spring steel wire by grade and diameter, with the diameter tolerance, the reduction of area and the torsion test."
+        ),
+        methods=("EN 10270-2 tables of oil tempered spring wire",),
+        keywords=("oil tempered spring wire", "EN 10270-2", "IS 4454-2", "VDSiCr strength", "FDSiCr", "valve spring wire", "chrome silicon wire tensile strength", "chrome vanadium spring wire", "油淬火回火弹簧钢丝", "油淬火钢丝抗拉强度", "阀门弹簧钢丝", "GB/T 18983",),
+        related=("mechanical/M-5001", "mechanical/M-5003", "mechanical/M-5004", "mechanical/M-5101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5003",
+        name="Strength of stainless spring wire: 302, 304 and 316 types (EN 10270-3, ISO 6931-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lowest and highest tensile strength of cold drawn stainless spring wire of three grades by diameter, with the moduli for the spring rate and the tolerances of the wire."
+        ),
+        methods=("EN 10270-3 and ISO 6931-1 tables of stainless spring wire",),
+        keywords=("stainless spring wire strength", "EN 10270-3", "ISO 6931-1", "IS 4454-4", "302 stainless spring wire", "316 spring wire tensile strength", "1.4310 wire", "shear modulus of stainless spring wire", "不锈弹簧钢丝", "不锈钢弹簧丝抗拉强度", "304 弹簧钢丝", "GB/T 24588",),
+        related=("mechanical/M-5001", "mechanical/M-5002", "mechanical/M-5101", "mechanical/M-5201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5111",
+        name="Compression spring tolerances: coil diameter, load, free length and ends (DIN 2095, EN 15800)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviations of a cold coiled compression spring in three grades: coil diameter, load at a length, free length, spring rate, squareness and parallelism of ground ends."
+        ),
+        methods=("DIN 2095 and EN 15800 tolerances of compression springs",),
+        keywords=("compression spring tolerance", "DIN 2095", "EN 15800", "IS 7906-2", "spring load tolerance", "spring free length tolerance", "coil diameter tolerance", "squareness of spring ends", "压缩弹簧公差", "弹簧负荷公差", "弹簧自由高度公差", "弹簧制造精度", "GB/T 1239.2",),
+        related=("mechanical/M-5101", "mechanical/M-5103", "mechanical/M-5205", "mechanical/M-5102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5205",
+        name="Extension spring tolerances: coil diameter, load, free length and hook angle (DIN 2097)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviations of a cold coiled extension spring in three grades: coil diameter, load, free length with and without initial tension, spring rate and the angle between the hooks."
+        ),
+        methods=("DIN 2097 tolerances of extension springs",),
+        keywords=("extension spring tolerance", "DIN 2097", "IS 7907-2", "tension spring load tolerance", "hook position tolerance", "free length tolerance of extension spring", "拉伸弹簧公差", "拉簧负荷公差", "钩环角度偏差", "拉簧自由长度公差", "GB/T 1239.1",),
+        related=("mechanical/M-5201", "mechanical/M-5203", "mechanical/M-5202", "mechanical/M-5111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5402",
+        name="Standard disc springs: series A, B and C (DIN 2093)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Dimensions, tolerances, load and stresses of the standard disc springs from 8 to 250 mm, by diameter or as the smallest spring that carries a load."
+        ),
+        methods=("DIN 2093 tables of disc springs",),
+        keywords=("DIN 2093", "disc spring size table", "Belleville washer sizes", "EN 16983", "disc spring series A B C", "standard disc spring", "IS 12511", "碟形弹簧尺寸", "碟簧系列", "碟簧选型", "GB/T 1972",),
+        related=("mechanical/M-5401", "mechanical/M-5404", "mechanical/M-5405", "mechanical/M-5407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6101",
+        name="V-belt pulley groove dimensions (IS 3142, ISO 4183)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Groove angle, widths, depths, spacing and face width of a pulley for the belts Z, A, B, C, D, E, SPZ, SPA, SPB and SPC, with the outside diameter and the nearest standard pitch diameters."
+        ),
+        methods=("IS 3142 and ISO 4183 tables of pulley grooves",),
+        keywords=("V-belt pulley dimensions", "sheave groove dimensions", "pulley groove angle", "SPA pulley groove", "SPB pulley groove", "ISO 4183", "DIN 2211", "IS 3142", "V 带轮槽尺寸", "带轮轮槽", "带轮槽角", "皮带轮尺寸", "GB/T 13575.1",),
+        related=("mechanical/M-6103", "mechanical/M-6104", "mechanical/M-6105", "mechanical/M-6109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6102",
+        name="Power rating of classical V-belts Z, A, B, C, D, E (IS 2494-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Power that one classical V-belt carries for a pulley diameter, speed and speed ratio, with the factors for belt length and arc of contact."
+        ),
+        methods=("IS 2494-1 tables of power ratings",),
+        keywords=("V-belt power rating", "basic power rating V-belt", "kW per belt", "classical V-belt", "A section belt rating", "B section belt rating", "additional power per belt", "belt length correction factor", "arc of contact factor", "IS 2494", "ISO 5292", "DIN 2218", "GB/T 13575.1", "V带额定功率", "单根V带功率", "普通V带", "三角带功率",),
+        related=("mechanical/M-6103", "mechanical/M-6101", "mechanical/M-6106", "mechanical/M-6104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6106",
+        name="Narrow V-belt drive SPZ, SPA, SPB, SPC: number of belts (IS 14261)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of narrow V-belts for a drive, with the power of one belt, the standard belt length, the centre distance and all factors taken from the standard."
+        ),
+        methods=("IS 14261 tables of power ratings",),
+        keywords=("narrow V-belt", "wedge belt selection", "SPZ belt power rating", "SPA belt power rating", "SPB belt power rating", "SPC belt power rating", "number of belts", "V-belt drive design", "service factor V-belt", "IS 14261", "ISO 5292", "DIN 7753", "窄V带选型", "窄V带", "窄V带功率", "SPA带", "SPB带",),
+        related=("mechanical/M-6101", "mechanical/M-6104", "mechanical/M-6103", "mechanical/M-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6201",
+        name="Synchronous belt dimensions MXL, XL, L, H, XH, XXH (ISO 5296-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pitch, tooth form, standard length, width, height and tolerances of a trapezoidal synchronous belt with inch pitch, with the force for measuring its length."
+        ),
+        methods=("ISO 5296-1 tables of synchronous belts",),
+        keywords=("timing belt dimensions", "synchronous belt pitch", "MXL belt", "XL belt", "L belt 9.525", "H belt 12.7", "XH belt", "timing belt length table", "timing belt tooth profile", "ISO 5296", "GB/T 11616", "同步带尺寸", "同步带齿形", "同步带节距", "梯形齿同步带",),
+        related=("mechanical/M-6205", "mechanical/M-6202", "mechanical/M-6203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6205",
+        name="Synchronous belt pulley dimensions MXL to XXH (ISO 5294)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pitch and outside diameter, tooth space, least face width, flanges and tolerances of a pulley for trapezoidal synchronous belts with inch pitch."
+        ),
+        methods=("ISO 5294 tables of synchronous belt pulleys",),
+        keywords=("timing pulley dimensions", "synchronous pulley", "timing pulley outside diameter", "timing pulley tooth space", "pulley flange height", "timing pulley tolerance", "XL pulley", "L pulley", "H pulley", "ISO 5294", "GB/T 11361", "同步带轮尺寸", "同步带轮挡边", "同步带轮外径", "同步带轮齿形",),
+        related=("mechanical/M-6201", "mechanical/M-6202", "mechanical/M-6203", "mechanical/M-6109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6301",
+        name="Roller chain dimensions and breaking load (ISO 606, 05B to 72B and 08A to 48A)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pitch, rollers, pins, plates, width over the pins and least breaking load of short-pitch roller chains with one to three strands, with length limits, safety against breaking and pressure in the pins."
+        ),
+        methods=("ISO 606 tables of short-pitch roller chains",),
+        keywords=("roller chain dimensions", "ISO 606", "ANSI roller chain size", "08B chain", "16A chain breaking load", "chain pitch", "duplex chain width", "滚子链尺寸", "滚子链 抗拉强度", "链条节距", "GB/T 1243", "08B 链条",),
+        related=("mechanical/M-6302", "mechanical/M-6303", "mechanical/M-6307", "mechanical/M-6310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-8201",
+        name="O-ring size and groove for a piston, rod or face (ISO 3601 metric sizes)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the standard metric O-ring for a bore, a rod or a face groove from 8 to 670 mm and gives the groove diameter, depth, width, radii, clearance, stretch and squeeze."
+        ),
+        methods=("ISO 3601 metric sizes and groove dimensions",),
+        keywords=("O-ring size chart", "O-ring selection", "O-ring groove dimensions", "ISO 3601", "IS 9975", "o ring for piston", "o ring for rod", "face seal o ring groove", "O 形圈尺寸", "O 形圈选型", "O 形圈沟槽尺寸", "密封圈规格", "GB/T 3452.1", "GB/T 3452.3",),
+        related=("mechanical/M-8204", "mechanical/M-8207",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
