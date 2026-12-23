@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2013,
+    "available": 2015,
     "hosted": 229,
     "planned": 0
   },
@@ -477150,6 +477150,396 @@
       ]
     },
     {
+      "id": "mechanical/S-2104",
+      "name": "Horizontal separator with two barrels",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Size of a double-barrel separator: an upper barrel only for the gas, in which droplets settle over the full diameter, and a lower barrel that holds the liquid. For gas with little liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas at the pressure and temperature in the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas (air at 20 °C: 0.018 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Flow of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "droplet_diameter",
+          "description": "Droplets that have to settle in the upper barrel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "retention_time",
+          "description": "Time the liquid stays in the lower barrel, see mechanical/S-1101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "filled_share",
+          "description": "Share of the lower barrel filled with liquid. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "half full",
+            "unit": "1"
+          },
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length over diameter wanted for the upper barrel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "middle of the usual 3 to 5",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{L}"
+        },
+        {
+          "name": "upper_diameter",
+          "description": "Inside diameter of an upper barrel you have.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "length",
+          "description": "Settling length you have, between inlet and gas outlet. Both barrels are taken as this long.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "lower_diameter",
+          "description": "Inside diameter of a lower barrel you have.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{k}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upper_barrel",
+          "description": "Inside diameter of the upper barrel, given or needed.",
+          "unit": "mm",
+          "symbol": "D_u",
+          "symbol_latex": "D_{u}"
+        },
+        {
+          "name": "length_needed",
+          "description": "Length over which the droplets just settle.",
+          "unit": "m",
+          "symbol": "L_n",
+          "symbol_latex": "L_n"
+        },
+        {
+          "name": "barrel_length",
+          "description": "Settling length used, given or needed.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "lower_barrel_needed",
+          "description": "Least inside diameter of the lower barrel for the retention time.",
+          "unit": "mm",
+          "symbol": "D_m",
+          "symbol_latex": "D_{m}"
+        },
+        {
+          "name": "lower_barrel",
+          "description": "Inside diameter of the lower barrel, given or needed.",
+          "unit": "mm",
+          "symbol": "D_l",
+          "symbol_latex": "D_{l}"
+        },
+        {
+          "name": "liquid_time",
+          "description": "Time the liquid stays in the lower barrel.",
+          "unit": "min",
+          "symbol": "t_l",
+          "symbol_latex": "t_l"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity in the upper barrel.",
+          "unit": "m/s",
+          "symbol": "v_g",
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "k_value",
+          "description": "Gas velocity as K value, to compare with mechanical/S-1003.",
+          "unit": "m/s",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "settling_velocity",
+          "description": "Falling velocity of the droplet.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "time_ratio",
+          "description": "Length over the length needed; above 1 the droplets settle.",
+          "unit": "1",
+          "symbol": "S_t",
+          "symbol_latex": "S_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = √[4·g·d·(ρ_l − ρ_g)/(3·C_D·ρ_g)], C_D as in mechanical/S-1001",
+          "latex": "w = \\sqrt{\\frac{4 g d (\\rho_l - \\rho_g)}{3\\, C_D(Re)\\, \\rho_g}}"
+        },
+        {
+          "text": "D_u = √[4·Q_g/(π·x_L·w)], or D_g",
+          "latex": "D_u = \\sqrt{\\frac{4 Q_g}{\\pi x_L w}} \\ \\text{or} \\ D_g"
+        },
+        {
+          "text": "v_g = 4·Q_g/(π·D_u²), K = v_g·√[ρ_g/(ρ_l − ρ_g)]",
+          "latex": "v_g = \\frac{4 Q_g}{\\pi D_u^2}, \\quad K = v_g \\sqrt{\\frac{\\rho_g}{\\rho_l - \\rho_g}}"
+        },
+        {
+          "text": "L_n = v_g·D_u/w = 4·Q_g/(π·D_u·w), S_t = L/L_n",
+          "latex": "L_n = \\frac{v_g D_u}{w} = \\frac{4 Q_g}{\\pi D_u w}, \\quad S_t = \\frac{L}{L_n}"
+        },
+        {
+          "text": "D_m = √[4·Q_l·t_r/(π·x_f·L)]",
+          "latex": "D_m = \\sqrt{\\frac{4 Q_l t_r}{\\pi x_f L}}"
+        },
+        {
+          "text": "t_l = x_f·π·D_l²·L/(4·Q_l)",
+          "latex": "t_l = \\frac{x_f \\pi D_l^2 L}{4 Q_l}"
+        }
+      ],
+      "assumptions": [
+        "The gas fills the whole upper barrel, because the liquid drains into the lower one at once.",
+        "Droplets start at the top of the upper barrel and move with the gas while they fall."
+      ],
+      "limitations": [
+        "The pipes between the barrels, the gas that they return and the heads are not sized.",
+        "A half-full single barrel of the same diameter needs the same settling length, but its gas is twice as fast and passes over open liquid. The gain of the second barrel is the calm liquid, not a shorter vessel.",
+        "A mesh pad or vanes catch smaller droplets; compare the K value with mechanical/S-1003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fundamentals of separation of gases, liquids, and solids",
+          "license_status": "method_cited",
+          "publisher": "Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+          "year": 2018,
+          "section": "Vessel configuration and separator sizing methods",
+          "url": "https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+          "note": "Read for what two barrels are for: gas and liquid capacity in two separate diameters, no re- entrainment, gas with very low liquid rates. Its example for this type prints no results."
+        },
+        {
+          "title": "PEH: Oil and Gas Separators (Petroleum Engineering Handbook, online)",
+          "license_status": "method_cited",
+          "publisher": "Society of Petroleum Engineers",
+          "section": "Horizontal separators, figure 2.21",
+          "url": "https://petrowiki.spe.org/PEH:Oil_and_Gas_Separators",
+          "note": "Read for the use of a second barrel at low liquid rates and for the usual length of 3 to 5 diameters."
+        },
+        {
+          "title": "CalcBasis derivation from continuity, geometry and the balance of forces",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        },
+        {
+          "title": "Clift and Gauvin (1970) drag coefficient of a smooth sphere, as documented in the fluids library",
+          "license_status": "open_license",
+          "publisher": "C. Bell and contributors (open source, MIT licence)",
+          "section": "fluids.drag, function Clift_Gauvin",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Read in the library documentation, which gives a range up to a Reynolds number of 200,000. The original paper was not read. The same documentation quotes example 7-1 of the GPSA handbook, used as a verification case."
+        },
+        {
+          "title": "Fundamentals of Air Pollution Engineering",
+          "license_status": "method_cited",
+          "publisher": "R. C. Flagan and J. H. Seinfeld; California Institute of Technology",
+          "year": 1988,
+          "section": "Sections 5.1 and 5.3.4: drag coefficient and settling of a sphere outside Stokes' law",
+          "url": "https://authors.library.caltech.edu/25069/1/AirPollution88.pdf",
+          "note": "Read for the force balance on a settling sphere and the limits of Stokes' law."
+        }
+      ],
+      "related": [
+        "mechanical/S-2101",
+        "mechanical/S-1101",
+        "mechanical/S-1003",
+        "mechanical/S-1206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-2104.yaml"
+      },
+      "name_zh": "双筒体卧式气液分离器",
+      "keywords": [
+        "double barrel separator",
+        "two barrel separator",
+        "dual barrel horizontal separator",
+        "liquid pot separator",
+        "separator with liquid barrel",
+        "双筒体分离器",
+        "双筒卧式分离器",
+        "带集液筒的卧式分离器",
+        "集液包 两相分离器",
+        "上筒体 下筒体",
+        "two-barrel gas scrubber",
+        "liquid pot below separator",
+        "上下筒体",
+        "双筒分离器尺寸"
+      ],
+      "group": "gas-liquid-separators",
+      "slug": "s-2104-double-barrel-separator",
+      "guidance": "Use this when a horizontal separator has much gas and little liquid, and fast gas over open liquid would tear droplets off. Check the liquid surface of a single barrel with mechanical/S-2105 first.",
+      "updated": "2026-12-23T01:44:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "S-2104-V1"
+    },
+    {
       "id": "mechanical/S-2105",
       "name": "Gas velocity that tears droplets off a liquid surface",
       "version": "1.0.0",
@@ -486185,6 +486575,297 @@
         }
       ],
       "featured_case": "S-4013-V1"
+    },
+    {
+      "id": "mechanical/S-4101",
+      "name": "Packed column diameter from the general flooding correlation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of a column with random packing for a chosen distance to flooding, or how close to flooding a column you have runs. From the packing factor and the flooding line of the generalized correlation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_flow",
+          "description": "Gas flow at the pressure and temperature in the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_g",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas in the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "liquid_flow",
+          "description": "Liquid flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_l",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid (water at 20 °C: 1 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "packing_factor",
+          "description": "Packing factor of the packing from the maker (65 1/ft = 213 1/m).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_p",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "flooding_share",
+          "description": "Gas load wanted over the gas load at flooding, usually 0.6 to 0.75. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "value of the source's example",
+            "unit": "1"
+          },
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of a column you have.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_diameter",
+          "description": "Inside diameter for the chosen distance to flooding.",
+          "unit": "m",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter, given or needed.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "flooding_approach",
+          "description": "Gas load over the gas load at flooding.",
+          "unit": "1",
+          "symbol": "x_a",
+          "symbol_latex": "x_{a}"
+        },
+        {
+          "name": "flooding_velocity",
+          "description": "Gas velocity in the empty column at flooding.",
+          "unit": "m/s",
+          "symbol": "u_f",
+          "symbol_latex": "u_{f}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity in the empty column.",
+          "unit": "m/s",
+          "symbol": "u_g",
+          "symbol_latex": "u_{g}"
+        },
+        {
+          "name": "liquid_load",
+          "description": "Liquid flow per cross-section.",
+          "unit": "m/h",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "flow_parameter",
+          "description": "Flow parameter of liquid and gas.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "capacity_ordinate",
+          "description": "Ordinate of the flooding line.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "X = [Q_l·ρ_l/(Q_g·ρ_g)]·√(ρ_g/ρ_l), at least 0.01 in Y",
+          "latex": "X = \\frac{Q_l \\rho_l}{Q_g \\rho_g} \\sqrt{\\frac{\\rho_g}{\\rho_l}} \\quad \\text{(at least 0.01 in } Y \\text{)}"
+        },
+        {
+          "text": "Y = 10^[−1.668 − 1.085·lg X − 0.297·(lg X)²]",
+          "latex": "Y = 10^{-1.668 - 1.085 \\lg X - 0.297 (\\lg X)^2}"
+        },
+        {
+          "text": "u_f = √{Y·g·(ρ_l − ρ_g)/[ρ_g·F_p·(1000/ρ_l)·μ_l^0.2]}, ρ in kg/m³, μ_l in mPa·s",
+          "latex": "u_f = \\sqrt{\\frac{Y g (\\rho_l - \\rho_g)}{\\rho_g F_p\\, (1000 / \\rho_l)\\, \\mu_l^{0.2}}} \\quad (\\mathrm{kg/m^3},\\ \\mathrm{mPa\\,s})"
+        },
+        {
+          "text": "D_n = √[4·Q_g/(π·x_f·u_f)]",
+          "latex": "D_n = \\sqrt{\\frac{4 Q_g}{\\pi x_f u_f}}"
+        },
+        {
+          "text": "u_g = 4·Q_g/(π·D²), x_a = u_g/u_f, B = 4·Q_l/(π·D²)",
+          "latex": "u_g = \\frac{4 Q_g}{\\pi D^2}, \\quad x_a = \\frac{u_g}{u_f}, \\quad B = \\frac{4 Q_l}{\\pi D^2}"
+        }
+      ],
+      "assumptions": [
+        "Counter-current flow, evenly spread liquid, no foam."
+      ],
+      "limitations": [
+        "The line was fitted to a chart. The source gives no limits for it; its own example was reproduced at a flow parameter of 0.05.",
+        "The first source words the density ratio as liquid to water, the second as water to liquid. The second form is used; for water both are the same.",
+        "Use the packing factor of the general chart, not the dry packing factor of mechanical/S-4103.",
+        "Check the wetting of the packing with mechanical/S-4106: with little liquid a wider column does not help."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EPA Air Pollution Control Cost Manual, Section 5.2, Chapter 1: Wet scrubbers for acid gas",
+          "license_status": "method_cited",
+          "publisher": "US Environmental Protection Agency",
+          "section": "Equations 1.17 to 1.22, Section 1.6 and Appendix C",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/cs5-2ch1.pdf",
+          "note": "Read for the flooding line, the share of 0.60 to 0.75 and the example with 0.207, 0.681 lb/(s ft²), 60 ft² and 8.74 ft. The table of the example confirms the coefficients of the line."
+        },
+        {
+          "title": "Separation processes: packed column design (lecture slides)",
+          "license_status": "method_cited",
+          "publisher": "M. Fermeglia, University of Trieste",
+          "year": 2021,
+          "section": "Slides 17 to 21",
+          "url": "https://moodle2.units.it/pluginfile.php/396008/mod_resource/content/3/10_PackedColumnDesign.pdf",
+          "note": "Read for the exponent 0.2 of the viscosity, the ratio of the densities of water and liquid and the limit of 80 per cent of flooding."
+        }
+      ],
+      "related": [
+        "mechanical/S-4102",
+        "mechanical/S-4103",
+        "mechanical/S-4106",
+        "mechanical/S-4107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/S-4101.yaml"
+      },
+      "name_zh": "填料塔塔径（埃克特通用关联图泛点线）",
+      "keywords": [
+        "packed column flooding diameter",
+        "generalized pressure drop correlation",
+        "Eckert",
+        "GPDC",
+        "flooding line",
+        "packing factor flooding",
+        "scrubber tower diameter",
+        "填料塔塔径",
+        "埃克特通用关联图",
+        "通用压降关联图",
+        "泛点线",
+        "泛点气速 填料因子",
+        "Sherwood Leva Eckert chart",
+        "packed tower diameter from packing factor",
+        "泛点率",
+        "泛点关联图"
+      ],
+      "group": "packed-columns",
+      "slug": "s-4101-packed-column-flooding-diameter",
+      "guidance": "Use this for a first diameter of a column with random packing when only the packing factor is known. With the three constants of a packing, mechanical/S-4102 also gives the pressure loss.",
+      "updated": "2026-12-23T01:44:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "S-4101-V1"
     },
     {
       "id": "mechanical/S-4102",

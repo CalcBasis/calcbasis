@@ -708,6 +708,43 @@ BED_SUPPORT = Source(
     note="Read for the two rules: balls at most twice as large as those of the next layer, and layers at least "
     "100 mm deep.",
 )
+DOUBLE_BARREL = Source(
+    title="Fundamentals of separation of gases, liquids, and solids",
+    publisher="Laurance Reid Gas Conditioning Conference, University of Oklahoma",
+    year=2018,
+    license_status="method_cited",
+    section="Vessel configuration and separator sizing methods",
+    url="https://ou.edu/content/dam/pacs/laurance-reid/documents/general/fundamentals_2018_for_website.pdf",
+    note="Read for what two barrels are for: gas and liquid capacity in two separate diameters, no re- "
+    "entrainment, gas with very low liquid rates. Its example for this type prints no results.",
+)
+TWO_BARRELS = Source(
+    title="PEH: Oil and Gas Separators (Petroleum Engineering Handbook, online)",
+    publisher="Society of Petroleum Engineers",
+    license_status="method_cited",
+    section="Horizontal separators, figure 2.21",
+    url="https://petrowiki.spe.org/PEH:Oil_and_Gas_Separators",
+    note="Read for the use of a second barrel at low liquid rates and for the usual length of 3 to 5 diameters.",
+)
+PACKED_FLOODING = Source(
+    title="EPA Air Pollution Control Cost Manual, Section 5.2, Chapter 1: Wet scrubbers for acid gas",
+    publisher="US Environmental Protection Agency",
+    license_status="method_cited",
+    section="Equations 1.17 to 1.22, Section 1.6 and Appendix C",
+    url="https://www.epa.gov/sites/default/files/2020-11/documents/cs5-2ch1.pdf",
+    note="Read for the flooding line, the share of 0.60 to 0.75 and the example with 0.207, 0.681 lb/(s ft²), "
+    "60 ft² and 8.74 ft. The table of the example confirms the coefficients of the line.",
+)
+PACKED_SLIDES = Source(
+    title="Separation processes: packed column design (lecture slides)",
+    publisher="M. Fermeglia, University of Trieste",
+    year=2021,
+    license_status="method_cited",
+    section="Slides 17 to 21",
+    url="https://moodle2.units.it/pluginfile.php/396008/mod_resource/content/3/10_PackedColumnDesign.pdf",
+    note="Read for the exponent 0.2 of the viscosity, the ratio of the densities of water and liquid and the "
+    "limit of 80 per cent of flooding.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",

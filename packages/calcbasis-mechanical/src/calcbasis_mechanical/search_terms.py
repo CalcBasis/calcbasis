@@ -1030,6 +1030,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/S-2101": ("drum too short for droplets", "分液罐长度"),
     "mechanical/S-2102": ("gas space above liquid", "气相截面积", "液位占比"),
+    "mechanical/S-2104": ("two-barrel gas scrubber", "liquid pot below separator", "上下筒体", "双筒分离器尺寸"),
     "mechanical/S-2105": (
         "卧式分离器液面液滴",
         "气速把液滴带走",
@@ -1088,6 +1089,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/S-4011": ("light key heavy key", "轻关键组分", "重关键组分", "debutanizer stages"),
     "mechanical/S-4012": ("benzene toluene column", "苯甲苯精馏", "图解法求理论板"),
     "mechanical/S-4013": ("tower shell length trays", "塔有多高", "塔体高度"),
+    "mechanical/S-4101": (
+        "Sherwood Leva Eckert chart",
+        "packed tower diameter from packing factor",
+        "泛点率",
+        "泛点关联图",
+    ),
     "mechanical/S-4102": ("packed tower flood point", "填料泛点", "填料塔泛点"),
     "mechanical/S-4103": ("scrubber tower size", "洗涤塔塔径", "喷淋塔直径"),
     "mechanical/S-4105": ("plate height packing", "理论板高度", "传质单元换算"),
