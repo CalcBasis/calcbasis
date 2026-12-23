@@ -1,0 +1,225 @@
+calculation: mechanical/A-5104
+cases:
+- id: A-5104-V1
+  title: Plate with open ribs
+  kind: cross_check
+  source: Smallest value of the plate formula over all half wavelengths up to L.
+  inputs:
+    section: open_stiffeners
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    pitch:
+      value: 200.0
+      unit: mm
+    pitch_inertia:
+      value: 600000.0
+      unit: mm**4
+    thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 693.203559
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stiffness_across_used:
+        value: 3.28205128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stiffness_twist_used:
+        value: 2.304
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5104-V2
+  title: Isotropic plate as a check
+  kind: cross_check
+  source: 'B_x = B_y = H = D: compression 4·π²·D/b; shear 9.34·π²·D/(b²·t) for a square plate by theory, which the
+    formula meets within 1 %.'
+  inputs:
+    section: own
+    length:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    pitch_inertia:
+      value: 4688.64468864
+      unit: mm**4
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffness_across:
+      value: 3282051.28205
+      unit: N*mm
+    stiffness_twist:
+      value: 3282051.28205
+      unit: N*mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 129.570191
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_shear_stress:
+        value: 37.8182995
+        unit: MPa
+        rel_tol: 0.01
+      twist_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5104-V3
+  title: Truss core panel
+  kind: hand_calculation
+  source: 'Sheets of 3 and 2 mm, 50 mm apart: B_y = E·3·2·2500/5. φ is above 1, so the directions are swapped.'
+  inputs:
+    section: truss_core
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    pitch_inertia:
+      value: 300000.0
+      unit: mm**4
+    thickness:
+      value: 3.0
+      unit: mm
+    second_thickness:
+      value: 2.0
+      unit: mm
+    sheet_distance:
+      value: 50.0
+      unit: mm
+    pitch_torsion:
+      value: 500000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stiffness_across_used:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 6810.02704
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_shear_stress:
+        value: 2407.33469
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-5104-V4
+  title: Corrugated sheet
+  kind: cross_check
+  source: Smallest value of the plate formula over all half wavelengths up to L. Pitch 200, developed 260 mm.
+  inputs:
+    section: corrugated
+    length:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 800.0
+      unit: mm
+    pitch:
+      value: 200.0
+      unit: mm
+    pitch_inertia:
+      value: 80000.0
+      unit: mm**4
+    thickness:
+      value: 2.0
+      unit: mm
+    developed_width:
+      value: 260.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffness_across_used:
+        value: 0.0394477318
+        unit: kN*m
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 32.0913821
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5104-B1
+  title: Planks with tongue and groove
+  kind: boundary
+  source: 'No stiffness across: always one half wave.'
+  inputs:
+    section: tongue_and_groove
+    length:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    pitch_inertia:
+      value: 300000.0
+      unit: mm**4
+    thickness:
+      value: 3.0
+      unit: mm
+    pitch_torsion:
+      value: 2000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 10889.4635
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_across_used:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: A-5104-R1
+  title: Torsion constant missing
+  kind: reject
+  source: A hollow panel needs it.
+  inputs:
+    section: truss_core
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    pitch_inertia:
+      value: 300000.0
+      unit: mm**4
+    thickness:
+      value: 3.0
+      unit: mm
+    sheet_distance:
+      value: 50.0
+      unit: mm
+  expect_error: missing_input

@@ -1,0 +1,286 @@
+calculation: mechanical/A-4002
+cases:
+- id: A-4002-V1
+  title: Channel of 6061-T6, web in compression
+  kind: hand_calculation
+  source: λ = 50, N_E = π²·70000·1000/(1.2·2500) = 230.3 kN; both edges by hand.
+  inputs:
+    section: channel
+    hardening: weak
+    axial_force:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 1.0
+      unit: kN*m
+    area:
+      value: 1000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 20000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    effective_length:
+      value: 1.0
+      unit: m
+    total_factor_in_plane: 0.8
+    design_strength:
+      value: 200.0
+      unit: MPa
+    modulus_other:
+      value: 10000.0
+      unit: mm**3
+  expect:
+    warnings:
+    - no_out_of_plane_check
+    results:
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_force:
+        value: 230.290769
+        unit: kN
+        rel_tol: 1.0e-06
+      in_plane_stress:
+        value: 78.4836607
+        unit: MPa
+        rel_tol: 1.0e-06
+      tip_stress:
+        value: 85.8052623
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.429026312
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4002-V2
+  title: The same channel, tips in compression
+  kind: hand_calculation
+  source: Only one check, with γ = 1.05 at the tips.
+  inputs:
+    section: channel
+    hardening: weak
+    axial_force:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 1.0
+      unit: kN*m
+    area:
+      value: 1000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 10000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    effective_length:
+      value: 1.0
+      unit: m
+    total_factor_in_plane: 0.8
+    design_strength:
+      value: 200.0
+      unit: MPa
+    compressed_side: tips
+  expect:
+    warnings:
+    - no_out_of_plane_check
+    results:
+      in_plane_stress:
+        value: 126.873639
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.634368197
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4002-V3
+  title: I-section, strong hardening
+  kind: hand_calculation
+  source: λ = 40; 100 + 59.3 MPa out of the plane.
+  inputs:
+    section: i_section
+    hardening: strong
+    axial_force:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 8.0
+      unit: kN*m
+    area:
+      value: 2000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 150000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 75.0
+      unit: mm
+    effective_length:
+      value: 3.0
+      unit: m
+    total_factor_in_plane: 0.8
+    design_strength:
+      value: 200.0
+      unit: MPa
+    total_factor_out_of_plane: 0.5
+    beam_factor: 0.9
+    equivalent_moment: 0.8
+  expect:
+    no_warnings: true
+    results:
+      in_plane_utilization:
+        value: 0.556326045
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_of_plane_utilization:
+        value: 0.796296296
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.796296296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4002-V4
+  title: Box post against G-7407
+  kind: cross_check
+  source: mechanical/G-7407 with no moment about y gives the same two values.
+  inputs:
+    section: closed
+    hardening: weak
+    axial_force:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 6.0
+      unit: kN*m
+    area:
+      value: 2000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 100000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    effective_length:
+      value: 2.0
+      unit: m
+    total_factor_in_plane: 0.820384891343
+    design_strength:
+      value: 200.0
+      unit: MPa
+    total_factor_out_of_plane: 0.583064336575
+  expect:
+    no_warnings: true
+    results:
+      in_plane_utilization:
+        value: 0.639637204
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_of_plane_utilization:
+        value: 0.63876915
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4002-B1
+  title: No moment
+  kind: boundary
+  source: 'Column alone: 160 kN on 0.8·1000 mm² give 200 MPa.'
+  inputs:
+    section: closed
+    hardening: weak
+    axial_force:
+      value: 160.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    area:
+      value: 1000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 20000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    effective_length:
+      value: 1.0
+      unit: m
+    total_factor_in_plane: 0.8
+    design_strength:
+      value: 200.0
+      unit: MPa
+    total_factor_out_of_plane: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4002-R1
+  title: Force beyond the Euler load
+  kind: reject
+  source: λ = 200 gives N_E = 14.4 kN.
+  inputs:
+    section: channel
+    hardening: weak
+    axial_force:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 1.0
+      unit: kN*m
+    area:
+      value: 1000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 10000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    effective_length:
+      value: 4.0
+      unit: m
+    total_factor_in_plane: 0.2
+    design_strength:
+      value: 200.0
+      unit: MPa
+    compressed_side: tips
+  expect_error: out_of_scope
+- id: A-4002-R2
+  title: Channel without its second modulus
+  kind: reject
+  source: modulus_other is missing.
+  inputs:
+    section: channel
+    hardening: weak
+    axial_force:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 1.0
+      unit: kN*m
+    area:
+      value: 1000.0
+      unit: mm**2
+    modulus_compressed:
+      value: 20000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    effective_length:
+      value: 1.0
+      unit: m
+    total_factor_in_plane: 0.8
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: missing_input

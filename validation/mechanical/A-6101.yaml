@@ -1,0 +1,428 @@
+calculation: mechanical/A-6101
+cases:
+- id: A-6101-V1
+  title: M16 class 8.8 in a lap joint
+  kind: hand_calculation
+  source: '0.6·800·157/1.25; e_1 = 3·d_0 and e_2 = 1.5·d_0: 2.5·250·16·10/1.25.'
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 60.288
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 90.432
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor_across:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor_along:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6101-V2
+  title: Inner bolts, two shear planes in the shank
+  kind: hand_calculation
+  source: 'p_1 = 45: 45/54 − 1/4 = 7/12; p_2 = 45: 1.4·2.5 − 1.7 = 1.8.'
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    shear_planes:
+      value: 2
+      unit: '1'
+    shear_plane: shank
+    pitch:
+      value: 45.0
+      unit: mm
+    row_spacing:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 154.415562
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor_along:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor_across:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 33.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6101-V3
+  title: Shear with tension and punching
+  kind: hand_calculation
+  source: 'd_m = 25.9, t_p = 10: 0.6·π·25.9·10·250/1.25.'
+  inputs:
+    shear:
+      value: 24.0
+      unit: kN
+    tension:
+      value: 40.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    head_diameter:
+      value: 25.9
+      unit: mm
+    head_plate_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      punching_resistance:
+        value: 97.6406997
+        unit: kN
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.714032959
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6101-V4
+  title: Countersunk stainless bolt, cut threads
+  kind: hand_calculation
+  source: Shear 0.7·0.85·0.5·700·157; tension 0.63·0.85; thickness 10 − 4.
+  inputs:
+    shear:
+      value: 10.0
+      unit: kN
+    tension:
+      value: 5.0
+      unit: kN
+    fastener: stainless_steel
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 700.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    head: countersunk
+    threads: cut
+    countersink_depth:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - punching_not_checked
+    results:
+      shear_resistance:
+        value: 26.1562
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 47.08116
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6101-V5
+  title: Aluminium rivet
+  kind: hand_calculation
+  source: 0.6·200·π·81; α_b = 200/250.
+  inputs:
+    shear:
+      value: 5.0
+      unit: kN
+    fastener: aluminium_rivet
+    diameter:
+      value: 18.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    fastener_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 24.4290245
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor_along:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6101-V6
+  title: Long slot across the force
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.5: α_b ≤ 0.66, bearing × 0.65, shear × 0.7.'
+  inputs:
+    shear:
+      value: 10.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    hole: long_slot
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 34.32
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 42.2016
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6101-B1
+  title: Bearing at its limit
+  kind: boundary
+  source: 80 kN of 80 kN with two shear planes.
+  inputs:
+    shear:
+      value: 80.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    shear_planes:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6101-R1
+  title: Aluminium bolt in a slot
+  kind: reject
+  source: Not allowed.
+  inputs:
+    shear:
+      value: 10.0
+      unit: kN
+    fastener: aluminium_bolt
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 310.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+    hole: long_slot
+  expect_error: out_of_scope
+- id: A-6101-R2
+  title: Hole smaller than the bolt
+  kind: reject
+  source: 15 mm for 16 mm.
+  inputs:
+    shear:
+      value: 10.0
+      unit: kN
+    fastener: steel_4.6_5.6_8.8
+    diameter:
+      value: 16.0
+      unit: mm
+    hole_diameter:
+      value: 15.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    fastener_strength:
+      value: 800.0
+      unit: MPa
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    plate_strength:
+      value: 250.0
+      unit: MPa
+    end_distance:
+      value: 54.0
+      unit: mm
+    edge_distance:
+      value: 27.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,165 @@
+calculation: mechanical/A-4004
+cases:
+- id: A-4004-V1
+  title: Equal end moments to one side
+  kind: published
+  source: 'GB 50429-2007, 8.2.1: 0.65 + 0.35 = 1.'
+  inputs:
+    case: end_moments
+    first_moment:
+      value: 10.0
+      unit: kN*m
+    second_moment:
+      value: 10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-4004-V2
+  title: Half the moment at the other end, double curvature
+  kind: hand_calculation
+  source: 0.65 − 0.175 = 0.475.
+  inputs:
+    case: end_moments
+    first_moment:
+      value: 5.0
+      unit: kN*m
+    second_moment:
+      value: -10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 0.475
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      larger_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 4.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-4004-V3
+  title: Load across, double curvature
+  kind: published
+  source: 'GB 50429-2007, 8.2.1: 0.85.'
+  inputs:
+    case: end_moments_and_load
+    first_moment:
+      value: 10.0
+      unit: kN*m
+    second_moment:
+      value: -4.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4004-V4
+  title: Load across, single curvature
+  kind: published
+  source: 'GB 50429-2007, 8.2.1: 1.0.'
+  inputs:
+    case: end_moments_and_load
+    first_moment:
+      value: -10.0
+      unit: kN*m
+    second_moment:
+      value: -4.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4004-V5
+  title: Column of a sway frame
+  kind: published
+  source: 'GB 50429-2007, 8.2.1: 1.0.'
+  inputs:
+    case: cantilever_or_sway
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4004-B1
+  title: Full double curvature
+  kind: boundary
+  source: 0.65 − 0.35 = 0.3, the lowest value.
+  inputs:
+    case: end_moments
+    first_moment:
+      value: 10.0
+      unit: kN*m
+    second_moment:
+      value: -10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4004-B2
+  title: Moment at one end only
+  kind: boundary
+  source: 0.65.
+  inputs:
+    case: end_moments
+    first_moment:
+      value: 10.0
+      unit: kN*m
+    second_moment:
+      value: 0.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_moment:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4004-R1
+  title: No moments
+  kind: reject
+  source: Both are zero.
+  inputs:
+    case: end_moments
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    second_moment:
+      value: 0.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: A-4004-R2
+  title: End moments missing
+  kind: reject
+  source: Not given.
+  inputs:
+    case: end_moments_and_load
+  expect_error: missing_input

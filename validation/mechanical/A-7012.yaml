@@ -1,0 +1,85 @@
+calculation: mechanical/A-7012
+cases:
+- id: A-7012-V1
+  title: Best casting
+  kind: published
+  source: 'EN 1999-1-3:2007+A1:2011, table I.1, 71-7: 108.9, 71 and 40.6 MPa.'
+  inputs:
+    pore_diameter:
+      value: 0.2
+      unit: mm
+    place: plain
+  expect:
+    warnings:
+    - special_casting
+    results:
+      category:
+        value: 71.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_start:
+        value: 108.9
+        unit: MPa
+        rel_tol: 0.005
+      cut_off:
+        value: 40.6
+        unit: MPa
+        rel_tol: 0.005
+- id: A-7012-V2
+  title: Bolted casting
+  kind: published
+  source: 'EN 1999-1-3:2007+A1:2011, table I.2, 16-4: 33.8, 12.7 and 6.0 MPa.'
+  inputs:
+    pore_diameter:
+      value: 1.8
+      unit: mm
+    place: at_bolts
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 16.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_1:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_start:
+        value: 33.8
+        unit: MPa
+        rel_tol: 0.005
+      limit:
+        value: 12.7
+        unit: MPa
+        rel_tol: 0.005
+      cut_off:
+        value: 6.0
+        unit: MPa
+        rel_tol: 0.01
+- id: A-7012-B1
+  title: Pores of 2 mm
+  kind: boundary
+  source: 'Last quality level: 25.'
+  inputs:
+    pore_diameter:
+      value: 2.0
+      unit: mm
+    place: plain
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7012-R1
+  title: Pores of 3 mm
+  kind: reject
+  source: Outside the table.
+  inputs:
+    pore_diameter:
+      value: 3.0
+      unit: mm
+    place: plain
+  expect_error: out_of_scope

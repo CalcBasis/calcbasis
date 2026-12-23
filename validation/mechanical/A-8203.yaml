@@ -1,0 +1,157 @@
+calculation: mechanical/A-8203
+cases:
+- id: A-8203-V1
+  title: Bending and shear at 150 °C
+  kind: hand_calculation
+  source: '6063-T6: 0.84·50·1.1 = 46.2 kNm; web at 250 °C: 0.38·100·1.1 = 41.8 kN.'
+  inputs:
+    alloy: 6063_T6
+    temperature:
+      value: 150.0
+      unit: degC
+    web_temperature:
+      value: 250.0
+      unit: degC
+    moment:
+      value: 23.1
+      unit: kN*m
+    shear_force:
+      value: 10.45
+      unit: kN
+    bending_resistance:
+      value: 50.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bending_fire:
+        value: 46.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_fire:
+        value: 41.8
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8203-V2
+  title: Sideways buckling decides
+  kind: hand_calculation
+  source: '6063-T6: 0.84·30·1.1 = 27.72 kNm.'
+  inputs:
+    alloy: 6063_T6
+    temperature:
+      value: 150.0
+      unit: degC
+    moment:
+      value: 13.86
+      unit: kN*m
+    bending_resistance:
+      value: 50.0
+      unit: kN*m
+    buckling_resistance:
+      value: 30.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      buckling_fire:
+        value: 27.72
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8203-V3
+  title: Hot lower flange
+  kind: hand_calculation
+  source: '6082-T6: 1000·100·(0.90 + 0.65)·250 = 38.75 kNm.'
+  inputs:
+    alloy: 6082_T6
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    zones:
+    - zone_area:
+        value: 1000.0
+        unit: mm**2
+      zone_lever:
+        value: 100.0
+        unit: mm
+      zone_temperature:
+        value: 100.0
+        unit: degC
+    - zone_area:
+        value: 1000.0
+        unit: mm**2
+      zone_lever:
+        value: 100.0
+        unit: mm
+      zone_temperature:
+        value: 200.0
+        unit: degC
+  expect:
+    no_warnings: true
+    results:
+      bending_fire:
+        value: 38.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8203-B1
+  title: Room temperature
+  kind: boundary
+  source: 'The factor is 1; only the partial factor changes: 50·1.1.'
+  inputs:
+    alloy: 6063_T6
+    temperature:
+      value: 20.0
+      unit: degC
+    bending_resistance:
+      value: 50.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_fire:
+        value: 55.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8203-R1
+  title: No cold resistance
+  kind: reject
+  source: Nothing to reduce.
+  inputs:
+    alloy: 6063_T6
+    temperature:
+      value: 150.0
+      unit: degC
+    moment:
+      value: 10.0
+      unit: kN*m
+  expect_error: missing_input

@@ -1,0 +1,130 @@
+calculation: mechanical/A-6105
+cases:
+- id: A-6105-V1
+  title: M20 8.8 in a double lap joint
+  kind: hand_calculation
+  source: F_p,C = 0.7·0.8·245 = 137.2 kN; 2·0.33·137.2/1.25.
+  inputs:
+    shear:
+      value: 60.0
+      unit: kN
+    category: ultimate
+    bolt_strength:
+      value: 800.0
+      unit: MPa
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    friction_faces:
+      value: 2
+      unit: '1'
+    total_thickness:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      preload_used:
+        value: 137.2
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_factor_used:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_resistance:
+        value: 72.4416
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6105-V2
+  title: Service loads with tension
+  kind: hand_calculation
+  source: 137.2 − 0.8·30 = 113.2; 0.40·113.2/1.1.
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    category: service
+    bolt_strength:
+      value: 800.0
+      unit: MPa
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    tension:
+      value: 30.0
+      unit: kN
+    total_thickness:
+      value: 32.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slip_resistance:
+        value: 41.1636364
+        unit: kN
+        rel_tol: 1.0e-06
+      partial_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6105-B1
+  title: Thinnest joint of the table
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.6: 0.27 from 12 mm.'
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    category: ultimate
+    bolt_strength:
+      value: 800.0
+      unit: MPa
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    total_thickness:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slip_factor_used:
+        value: 0.27
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_resistance:
+        value: 29.6352
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6105-R1
+  title: Soft alloy
+  kind: reject
+  source: The code asks for more than 200 MPa.
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    category: ultimate
+    bolt_strength:
+      value: 800.0
+      unit: MPa
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    total_thickness:
+      value: 12.0
+      unit: mm
+  expect_error: out_of_scope

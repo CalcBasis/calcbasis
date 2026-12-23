@@ -1,0 +1,284 @@
+calculation: mechanical/A-2204
+cases:
+- id: A-2204-V1
+  title: Cruciform strut twists
+  kind: hand_calculation
+  source: 'Pure twist: G·I_t/i_s² = 27000·20000/1000 = 540 kN.'
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    section: radiating
+    area:
+      value: 1000.0
+      unit: mm**2
+    inertia_y:
+      value: 500000.0
+      unit: mm**4
+    inertia_z:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 20000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    shear_centre_y:
+      value: 0.0
+      unit: mm
+    shear_centre_z:
+      value: 0.0
+      unit: mm
+    length_y:
+      value: 500.0
+      unit: mm
+    length_z:
+      value: 500.0
+      unit: mm
+    length_twist:
+      value: 500.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force_twist:
+        value: 540.0
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 540.0
+        unit: kN
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.638284739
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.987352298
+        unit: '1'
+        rel_tol: 1.0e-06
+      polar_radius:
+        value: 31.6227766
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2204-V2
+  title: Channel, shear centre off the centroid
+  kind: cross_check
+  source: Lowest eigenvalue of the 3 × 3 buckling matrices (bending about y coupled with twist), then the root equation
+    for χ.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    section: general
+    area:
+      value: 800.0
+      unit: mm**2
+    inertia_y:
+      value: 800000.0
+      unit: mm**4
+    inertia_z:
+      value: 150000.0
+      unit: mm**4
+    torsion_constant:
+      value: 5000.0
+      unit: mm**4
+    warping_constant:
+      value: 200000000.0
+      unit: mm**6
+    shear_centre_y:
+      value: 30.0
+      unit: mm
+    shear_centre_z:
+      value: 0.0
+      unit: mm
+    length_y:
+      value: 1500.0
+      unit: mm
+    length_z:
+      value: 1500.0
+      unit: mm
+    length_twist:
+      value: 1500.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 46.0581539
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.221237337
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 35.3979738
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_force_y:
+        value: 245.643487
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_force_z:
+        value: 46.0581539
+        unit: kN
+        rel_tol: 1.0e-06
+      critical_force_twist:
+        value: 94.0890404
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2204-V3
+  title: No axis of symmetry
+  kind: cross_check
+  source: Lowest eigenvalue with both offsets.
+  inputs:
+    force:
+      value: 5.0
+      unit: kN
+    section: general
+    area:
+      value: 800.0
+      unit: mm**2
+    inertia_y:
+      value: 800000.0
+      unit: mm**4
+    inertia_z:
+      value: 150000.0
+      unit: mm**4
+    torsion_constant:
+      value: 5000.0
+      unit: mm**4
+    warping_constant:
+      value: 200000000.0
+      unit: mm**6
+    shear_centre_y:
+      value: 30.0
+      unit: mm
+    shear_centre_z:
+      value: -18.0
+      unit: mm
+    length_y:
+      value: 1500.0
+      unit: mm
+    length_z:
+      value: 1500.0
+      unit: mm
+    length_twist:
+      value: 1500.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 40.3310855
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2204-B1
+  title: Stocky cruciform strut
+  kind: boundary
+  source: 'λ_T below 0.6: χ = 1, resistance 1000·220/1.1.'
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    section: radiating
+    area:
+      value: 1000.0
+      unit: mm**2
+    inertia_y:
+      value: 500000.0
+      unit: mm**4
+    inertia_z:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    shear_centre_y:
+      value: 0.0
+      unit: mm
+    shear_centre_z:
+      value: 0.0
+      unit: mm
+    length_y:
+      value: 400.0
+      unit: mm
+    length_z:
+      value: 400.0
+      unit: mm
+    length_twist:
+      value: 400.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2204-R1
+  title: Effective area above the gross area
+  kind: reject
+  source: 1200 above 1000 mm².
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    section: general
+    area:
+      value: 1000.0
+      unit: mm**2
+    inertia_y:
+      value: 500000.0
+      unit: mm**4
+    inertia_z:
+      value: 500000.0
+      unit: mm**4
+    torsion_constant:
+      value: 20000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    shear_centre_y:
+      value: 0.0
+      unit: mm
+    shear_centre_z:
+      value: 0.0
+      unit: mm
+    length_y:
+      value: 800.0
+      unit: mm
+    length_z:
+      value: 800.0
+      unit: mm
+    length_twist:
+      value: 800.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    effective_area:
+      value: 1200.0
+      unit: mm**2
+  expect_error: invalid_value

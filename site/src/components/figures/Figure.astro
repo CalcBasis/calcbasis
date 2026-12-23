@@ -542,6 +542,13 @@ import FlashDryer from './FlashDryer.astro';
 import GasLoop from './GasLoop.astro';
 import StageSteps from './StageSteps.astro';
 import SolarDryer from './SolarDryer.astro';
+import AluWeldSection from './AluWeldSection.astro';
+import AluRibs from './AluRibs.astro';
+import AluTrussLengths from './AluTrussLengths.astro';
+import AluPanel from './AluPanel.astro';
+import AluClip from './AluClip.astro';
+import AluCurve from './AluCurve.astro';
+import AluWebLoad from './AluWebLoad.astro';
 import GearInOil from './GearInOil.astro';
 import ThrustBallSlip from './ThrustBallSlip.astro';
 import TrackRollerStud from './TrackRollerStud.astro';
@@ -559,6 +566,17 @@ import NucleusBarrier from './NucleusBarrier.astro';
 import PoolSurface from './PoolSurface.astro';
 import BoardShrink from './BoardShrink.astro';
 import MoistureDecay from './MoistureDecay.astro';
+import AluSn from './AluSn.astro';
+import AluHotStrength from './AluHotStrength.astro';
+import AluFireHeating from './AluFireHeating.astro';
+import AluFireSection from './AluFireSection.astro';
+import AluSheetScrew from './AluSheetScrew.astro';
+import AluStagger from './AluStagger.astro';
+import AluBuiltUp from './AluBuiltUp.astro';
+import AluShearLag from './AluShearLag.astro';
+import AluGirder from './AluGirder.astro';
+import AluRibPlate from './AluRibPlate.astro';
+import AluPin from './AluPin.astro';
 import SplineShaftTorsion from './SplineShaftTorsion.astro';
 import FootingPressure from './FootingPressure.astro';
 import FootingDepth from './FootingDepth.astro';
@@ -621,7 +639,7 @@ const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fil
   'eccentric-joint': EccentricJoint, 'gasket-flange': GasketFlange, 'pipe-bend': PipeBend, 'pipe-blank': PipeBlank, 'moody-chart': MoodyChart,
   'pipe-anchors': PipeAnchors, 'surge-line': SurgeLine, 'guided-cantilever': GuidedCantilever, 'expansion-loop': ExpansionLoop, 'flex-layout': FlexLayout,
   'pipe-span': PipeSpan, 'insulated-pipe': InsulatedPipe, 'pump-suction': PumpSuction, 'nozzle': Nozzle, 'relief-valve': ReliefValve,
-  'i-section': ISection, 'box-section': BoxSection, 'column-buckling': ColumnBuckling, 'beam-ltb': BeamLtb, 'alu-haz': AluHaz, 'alu-plates': AluPlates, 'alu-plate-stress': AluPlateStress, 'alu-channel': AluChannel, 'alu-load-height': AluLoadHeight,
+  'i-section': ISection, 'box-section': BoxSection, 'column-buckling': ColumnBuckling, 'beam-ltb': BeamLtb, 'alu-haz': AluHaz, 'alu-plates': AluPlates, 'alu-plate-stress': AluPlateStress, 'alu-channel': AluChannel, 'alu-load-height': AluLoadHeight, 'alu-weld-section': AluWeldSection, 'alu-ribs': AluRibs, 'alu-truss-lengths': AluTrussLengths, 'alu-panel': AluPanel, 'alu-clip': AluClip, 'alu-curve': AluCurve, 'alu-web-load': AluWebLoad, 'alu-sn': AluSn, 'alu-hot-strength': AluHotStrength, 'alu-fire-heating': AluFireHeating, 'alu-fire-section': AluFireSection, 'alu-sheet-screw': AluSheetScrew, 'alu-stagger': AluStagger, 'alu-built-up': AluBuiltUp, 'alu-shear-lag': AluShearLag, 'alu-girder': AluGirder, 'alu-rib-plate': AluRibPlate, 'alu-pin': AluPin,
   'footing-pressure': FootingPressure, 'footing-depth': FootingDepth, 'rock-footing': RockFooting, 'weak-layer': WeakLayer, 'plain-footing': PlainFooting, 'wall-footing': WallFooting, 'footing-punch': FootingPunch, 'footing-shear': FootingShear, 'footing-moment': FootingMoment, 'footing-bars': FootingBars, 'footing-details': FootingDetails,
   'vessel-head': VesselHead, 'vessel-cone': VesselCone, 'vessel-level': VesselLevel, 'tank-level': TankLevel, 'tank-shapes': TankShapes, 'tank-courses': TankCourses, 'tank-stress': TankStress, 'tank-bottom-edge': TankBottomEdge, 'tank-shell-load': TankShellLoad, 'tank-roof': TankRoof, 'tank-girder': TankGirder, 'tank-wind': TankWind, 'tank-bottom-plates': TankBottomPlates, 'tank-rolling-ladder': TankRollingLadder, 'tank-strap': TankStrap, 'tank-dike': TankDike, 'tank-gap': TankGap, 'tank-horizontal': TankHorizontal, 'tank-buried': TankBuried, 'tank-small-vertical': TankSmallVertical, 'tank-sphere': TankSphere, 'tank-proportions': TankProportions, 'tank-hot-corner': TankHotCorner, 'tank-bleeder': TankBleeder, 'tank-cold': TankCold, 'silo-hopper': SiloHopper, 'tank-plates': TankPlates, 'tank-volume': TankVolume, 'tank-roof-loads': TankRoofLoads, 'tank-ringwall': TankRingwall, 'tank-level-survey': TankLevelSurvey, 'tank-footing': TankFooting, 'tank-walkway': TankWalkway, 'silo-pressure': SiloPressure, 'tank-alarms': TankAlarms, 'tank-holding-time': TankHoldingTime, 'tank-nozzle-move': TankNozzleMove, 'tank-water-test': TankWaterTest, 'tank-rafter-load': TankRafterLoad, 'tank-girder-ring': TankGirderRing, 'tank-roof-column': TankRoofColumn, 'tank-wall-panel': TankWallPanel, 'tank-lift': TankLift, 'tank-opening': TankOpening, 'tank-opening-gaps': TankOpeningGaps, 'tank-rafters': TankRafters, 'tank-floating-roof': TankFloatingRoof, 'tank-roof-drain': TankRoofDrain, 'tank-roof-legs': TankRoofLegs, 'tank-internal-roof': TankInternalRoof, 'tank-vents': TankVents, 'tank-corroded-area': TankCorrodedArea, 'tank-thickness-time': TankThicknessTime, 'tank-bottom-corrosion': TankBottomCorrosion, 'tank-fracture-curve': TankFractureCurve, 'tank-repair': TankRepair, 'tank-hot-tap': TankHotTap, 'tank-shape-errors': TankShapeErrors, 'tank-pressure': TankPressure, 'tank-roof-joint': TankRoofJoint, 'tank-flood': TankFlood, 'tank-ring-section': TankRingSection, 'tank-spectrum': TankSpectrum, 'tank-seismic': TankSeismic, 'tank-slosh': TankSlosh, 'tank-dynamic-hoop': TankDynamicHoop, 'tank-uplift': TankUplift, 'tank-buckle': TankBuckle, 'tank-anchor': TankAnchor, 'tank-slide': TankSlide, 'flat-cover': FlatCover, 'exchanger-temps': ExchangerTemps,
   'i-section': ISection, 'box-section': BoxSection, 'column-buckling': ColumnBuckling, 'beam-ltb': BeamLtb,

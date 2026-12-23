@@ -1,0 +1,135 @@
+calculation: mechanical/A-1503
+cases:
+- id: A-1503-V1
+  title: Internal part of a beam, class A
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 6.2 with ε = 1: 11, 16, 22; β = 15 is class 2.'
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    slenderness_parameter:
+      value: 15.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_1:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_2:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_3:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1503-V2
+  title: Welded outstand, class B
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 6.2: 3, 3.5, 4 times ε = √(250/160) = 1.25; β = 4.8 is class 3.'
+  inputs:
+    member: beam
+    part: outstand
+    buckling_class: B
+    slenderness_parameter:
+      value: 4.8
+      unit: '1'
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    welds: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_1:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_2:
+        value: 4.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_3:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1503-V3
+  title: Slender web
+  kind: hand_calculation
+  source: β = 30 is above 22.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    slenderness_parameter:
+      value: 30.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    warnings:
+    - class_4
+    results:
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.36363636
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1503-B1
+  title: Exactly at the limit of class 3
+  kind: boundary
+  source: β = 6 = β_3.
+  inputs:
+    member: beam
+    part: outstand
+    buckling_class: A
+    slenderness_parameter:
+      value: 6.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1503-R1
+  title: No proof strength
+  kind: reject
+  source: 0 MPa.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    slenderness_parameter:
+      value: 15.0
+      unit: '1'
+    proof_strength:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

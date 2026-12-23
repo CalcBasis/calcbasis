@@ -1,0 +1,200 @@
+calculation: mechanical/A-6007
+cases:
+- id: A-6007-V1
+  title: Compression, exposed
+  kind: hand_calculation
+  source: 2.5·13 = 32.5; 14·6 = 84; 4·6 + 40 = 64 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    member: compression
+    exposure: exposed
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 32.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing_along:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing_across:
+        value: 84.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_end_distance:
+        value: 26.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 19.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_edge_distance:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6007-V2
+  title: Tension, inner row, sheltered
+  kind: hand_calculation
+  source: 1.5·28·6 = 252 mm; max(72, 150) = 150 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    member: tension
+    exposure: sheltered
+    row: inner
+    spacing_along:
+      value: 240.0
+      unit: mm
+    spacing_across:
+      value: 80.0
+      unit: mm
+    end_distance:
+      value: 30.0
+      unit: mm
+    edge_distance:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing_along:
+        value: 252.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_edge_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      failed_checks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6007-V3
+  title: Thick plates
+  kind: hand_calculation
+  source: 14·20 = 280 is above 200; inner row 400 mm.
+  inputs:
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    thickness:
+      value: 20.0
+      unit: mm
+    member: tension
+    exposure: exposed
+    row: inner
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing_along:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing_across:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6007-V4
+  title: Layout with two faults
+  kind: hand_calculation
+  source: 30 mm is below 32.5 mm and 70 mm above 64 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    member: compression
+    exposure: exposed
+    spacing_along:
+      value: 30.0
+      unit: mm
+    edge_distance:
+      value: 70.0
+      unit: mm
+  expect:
+    warnings:
+    - spacing_along_too_small
+    - edge_distance_too_large
+    results:
+      failed_checks:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6007-B1
+  title: Just at the limits
+  kind: boundary
+  source: 32.5, 26 and 19.5 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    member: compression
+    exposure: exposed
+    spacing_along:
+      value: 32.5
+      unit: mm
+    end_distance:
+      value: 26.0
+      unit: mm
+    edge_distance:
+      value: 19.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      failed_checks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6007-B2
+  title: Thin sheet with a large hole
+  kind: boundary
+  source: 2.5·13 = 32.5 mm is above 14·2 = 28 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    member: compression
+    exposure: exposed
+  expect:
+    warnings:
+    - plate_too_thin
+    results:
+      largest_spacing_along:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6007-R1
+  title: Negative thickness
+  kind: reject
+  source: −6 mm.
+  inputs:
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: -6.0
+      unit: mm
+    member: compression
+    exposure: exposed
+  expect_error: out_of_scope
