@@ -1,0 +1,210 @@
+calculation: mechanical/G-1320
+cases:
+- id: G-1320-V1
+  title: Plate 10 mm, two pieces of 2 m × 6 m
+  kind: hand_calculation
+  source: 7.85·10 = 78.5 kg/m²; 78.5·12 = 942 kg.
+  inputs:
+    plate_type: flat
+    thickness: 10 mm
+    length: 6000 mm
+    width: 2000 mm
+    count: 2
+  expect:
+    warnings:
+    - lifting_aid
+    results:
+      mass_per_area:
+        value: 78.5
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.769822
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      piece_area:
+        value: 12.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      piece_mass:
+        value: 942.0
+        unit: kg
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 1884.0
+        unit: kg
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1320-V2
+  title: Ribbed plate 5 mm
+  kind: hand_calculation
+  source: 7.85·5 + 3.0 kg/m² for the pattern.
+  inputs:
+    plate_type: ribbed
+    thickness: 5 mm
+    pattern_mass: 3 kg/m^2
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 42.25
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.414331
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1320-V3
+  title: Perforated plate, 40 % open
+  kind: hand_calculation
+  source: 7.85·2·0.6.
+  inputs:
+    plate_type: perforated
+    thickness: 2 mm
+    open_area: 0.4
+    length: 1000 mm
+    width: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 9.42
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.0923786
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      piece_area:
+        value: 1.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      piece_mass:
+        value: 9.42
+        unit: kg
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 9.42
+        unit: kg
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1320-V4
+  title: Grating 30×3 at 33.3 mm, banded panel 1 m × 1 m
+  kind: hand_calculation
+  source: 7850·(30·3/33.3 + 20/50)/1000 plus two bars of 1 m.
+  inputs:
+    plate_type: grating
+    bar_depth: 30 mm
+    bar_thickness: 3 mm
+    bar_pitch: 33.3 mm
+    cross_bar_area: 20 mm^2
+    cross_bar_pitch: 50 mm
+    length: 1000 mm
+    width: 1000 mm
+    banded: 'yes'
+  expect:
+    warnings:
+    - lifting_aid
+    results:
+      mass_per_area:
+        value: 24.3562
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.238853
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      piece_area:
+        value: 1.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      piece_mass:
+        value: 25.7692
+        unit: kg
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 25.7692
+        unit: kg
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.90991
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1320-V5
+  title: Perforation of zero
+  kind: boundary
+  source: Equal to a flat plate.
+  inputs:
+    plate_type: perforated
+    thickness: 8 mm
+    open_area: 0
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 62.8
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.615858
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1320-V6
+  title: Stainless plate
+  kind: hand_calculation
+  source: 7900·6/1000.
+  inputs:
+    plate_type: flat
+    thickness: 6 mm
+    density: 7900 kg/m^3
+  expect:
+    no_warnings: true
+    results:
+      mass_per_area:
+        value: 47.4
+        unit: kg/m^2
+        rel_tol: 1.0e-05
+      weight_per_area:
+        value: 0.464835
+        unit: kN/m^2
+        rel_tol: 1.0e-05
+      open_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-1320-V7
+  title: Grating without cross bars
+  kind: reject
+  source: Two inputs are missing.
+  inputs:
+    plate_type: grating
+    bar_depth: 30 mm
+    bar_thickness: 3 mm
+    bar_pitch: 33.3 mm
+  expect_error: missing_input
+- id: G-1320-V8
+  title: Bars as thick as the pitch
+  kind: reject
+  source: No opening left.
+  inputs:
+    plate_type: grating
+    bar_depth: 30 mm
+    bar_thickness: 3 mm
+    bar_pitch: 3 mm
+    cross_bar_area: 20 mm^2
+    cross_bar_pitch: 50 mm
+  expect_error: invalid_value

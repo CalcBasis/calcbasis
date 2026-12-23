@@ -1,0 +1,324 @@
+calculation: mechanical/G-7107
+cases:
+- id: G-7107-V1
+  title: 9CS2.5x059 in bending
+  kind: published
+  source: 'AISI design guide CF06-1, 3.2.1: M_y = 126.55 kip·in, M_crl/M_y = 0.67, M_crd/M_y = 0.85, half-wavelengths
+    about 5 and 25 in.'
+  inputs:
+    loading: bending
+    depth: 9 in
+    flange_width: 2.5 in
+    thickness: 0.059 in
+    inside_radius: 0.1875 in
+    yield_strength: 55 ksi
+    lip_length: 0.773 in
+  expect:
+    no_warnings: true
+    results:
+      local_buckling_moment:
+        value: 9.58352
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_buckling_moment:
+        value: 12.1823
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 14.3208
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 0.669204
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 0.850671
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 253.77
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 322.584
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 123.647
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 643.384
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V2
+  title: 9CS2.5x059 in compression
+  kind: published
+  source: 'AISI design guide CF06-1, 3.2.1: P_y = 48.42 kip, P_crl/P_y = 0.12, P_crd/P_y = 0.27. The curve has no
+    second minimum; the flattest point gives 0.26.'
+  inputs:
+    loading: compression
+    depth: 9 in
+    flange_width: 2.5 in
+    thickness: 0.059 in
+    inside_radius: 0.1875 in
+    yield_strength: 55 ksi
+    lip_length: 0.773 in
+  expect:
+    warnings:
+    - distortional_no_minimum
+    results:
+      local_buckling_load:
+        value: 26.7824
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_buckling_load:
+        value: 55.7234
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 215.614
+        unit: kN
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 0.124214
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 0.25844
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 47.1035
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 98.0034
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 169.584
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 566.86
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V3
+  title: Track 550T125-54 in compression
+  kind: published
+  source: 'AISI design guide CF06-1, 3.2.3: P_y = 14.91 kip, P_cr/P_y = 0.37.'
+  inputs:
+    loading: compression
+    depth: 5.698 in
+    flange_width: 1.25 in
+    thickness: 0.0566 in
+    inside_radius: 0.0849 in
+    yield_strength: 33 ksi
+  expect:
+    warnings:
+    - one_mode
+    results:
+      local_buckling_load:
+        value: 24.5729
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_buckling_load:
+        value: 24.5729
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 66.3643
+        unit: kN
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 0.370273
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 0.370273
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 84.2471
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 84.2471
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 143.744
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 143.744
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V4
+  title: Track 550T125-54 in bending
+  kind: published
+  source: 'AISI design guide CF06-1, 3.2.3: M_y = 22.24 kip·in, M_cr/M_y = 1.35.'
+  inputs:
+    loading: bending
+    depth: 5.698 in
+    flange_width: 1.25 in
+    thickness: 0.0566 in
+    inside_radius: 0.0849 in
+    yield_strength: 33 ksi
+  expect:
+    warnings:
+    - one_mode
+    results:
+      local_buckling_moment:
+        value: 3.37926
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_buckling_moment:
+        value: 3.37926
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 2.51523
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 1.34352
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 1.34352
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 305.688
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 305.688
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 96.5269
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 96.5269
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V5
+  title: Channel 200 × 70 × 20 × 2 in bending
+  kind: cross_check
+  source: A section of twice the size has the same ratios and twice the half-wavelengths.
+  inputs:
+    loading: bending
+    depth: 200 mm
+    flange_width: 70 mm
+    thickness: 2 mm
+    inside_radius: 3 mm
+    yield_strength: 350 MPa
+    lip_length: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      local_buckling_moment:
+        value: 24.4821
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_buckling_moment:
+        value: 20.2486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 15.6767
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 1.56168
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 1.29163
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 546.589
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 452.071
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 109.907
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 591.486
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V6
+  title: Highest yield stress of the range
+  kind: boundary
+  source: 'The buckling moment does not depend on F_y: at 700 MPa the ratio is half of that at 350 MPa.'
+  inputs:
+    loading: bending
+    depth: 200 mm
+    flange_width: 70 mm
+    thickness: 2 mm
+    inside_radius: 3 mm
+    yield_strength: 700 MPa
+    lip_length: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      local_buckling_moment:
+        value: 24.4821
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_buckling_moment:
+        value: 20.2486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 31.3535
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_ratio:
+        value: 0.780842
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_ratio:
+        value: 0.645816
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 546.589
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_stress:
+        value: 452.071
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_half_wavelength:
+        value: 109.907
+        unit: mm
+        rel_tol: 1.0e-05
+      distortional_half_wavelength:
+        value: 591.486
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7107-V7
+  title: Lip shorter than its corner
+  kind: reject
+  source: 4 mm lip with a corner of 5 mm.
+  inputs:
+    loading: bending
+    depth: 200 mm
+    flange_width: 70 mm
+    thickness: 2 mm
+    inside_radius: 3 mm
+    yield_strength: 350 MPa
+    lip_length: 4 mm
+  expect_error: invalid_value

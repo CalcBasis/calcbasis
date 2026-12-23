@@ -1,0 +1,196 @@
+calculation: mechanical/G-8005
+cases:
+- id: G-8005-V1
+  title: Storey of 4 m, drift 8 mm
+  kind: hand_calculation
+  source: 4000/400 = 10 mm; 8/10.
+  inputs:
+    element: storey_drift
+    length: 4000 mm
+    deflection: 8 mm
+  expect:
+    warnings:
+    - check_finishes
+    results:
+      limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      actual_divisor:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      divisor:
+        value: 400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V2
+  title: Building of 120 m
+  kind: hand_calculation
+  source: 120000/500.
+  inputs:
+    element: building_top_drift
+    length: 120000 mm
+  expect:
+    warnings:
+    - check_finishes
+    results:
+      limit:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-05
+      divisor:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V3
+  title: Beam with plaster, precamber
+  kind: hand_calculation
+  source: 9000/360 = 25 mm; (32 − 10)/25.
+  inputs:
+    element: beam_brittle_finish
+    length: 9000 mm
+    deflection: 32 mm
+    precamber: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-05
+      actual_divisor:
+        value: 409.091
+        unit: '1'
+        rel_tol: 1.0e-05
+      divisor:
+        value: 360.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V4
+  title: Composite slab, fixed limit
+  kind: boundary
+  source: 7000/350 = 20 mm, equal to the fixed limit.
+  inputs:
+    element: composite_slab_imposed
+    length: 7000 mm
+    deflection: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      actual_divisor:
+        value: 350.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cap:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      divisor:
+        value: 350.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V5
+  title: Deck during construction
+  kind: hand_calculation
+  source: 4500/180 = 25 mm, limited to 20 mm; 22/20.
+  inputs:
+    element: deck_construction
+    length: 4500 mm
+    deflection: 22 mm
+  expect:
+    warnings:
+    - cap_governs
+    - limit_exceeded
+    results:
+      limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-05
+      actual_divisor:
+        value: 204.545
+        unit: '1'
+        rel_tol: 1.0e-05
+      cap:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      divisor:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V6
+  title: Crane girder
+  kind: hand_calculation
+  source: 12000/600.
+  inputs:
+    element: crane_girder_vertical
+    length: 12000 mm
+    deflection: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      actual_divisor:
+        value: 800.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      divisor:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8005-V7
+  title: Unknown element
+  kind: reject
+  source: Purlins have no number in the table.
+  inputs:
+    element: purlin
+    length: 6000 mm
+  expect_error: invalid_value

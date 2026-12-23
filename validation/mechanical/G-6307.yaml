@@ -1,0 +1,296 @@
+calculation: mechanical/G-6307
+cases:
+- id: G-6307-V1
+  title: Lug of 200 x 125 x 32 mm for 150 kN
+  kind: hand_calculation
+  source: p = 150 000/(200·100) = 7.5 MPa; M = 150·75 = 11.25 kN·m; φM_n = 0.9·250·200·32²/4 = 11.52 kN·m.
+  inputs:
+    design_basis: LRFD
+    shear_force: 150 kN
+    lug_width: 200 mm
+    lug_depth: 125 mm
+    lug_thickness: 32 mm
+    grout_thickness: 25 mm
+    bearing_strength: 17 MPa
+    yield_strength: 250 MPa
+    weld_leg: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.976562
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_check:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.441176
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.976562
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.15625
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_utilization:
+        value: 0.906815
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_needed:
+        value: 69.1176
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_needed:
+        value: 31.6228
+        unit: mm
+        rel_tol: 1.0e-05
+      lug_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lug_moment:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_flow:
+        value: 1390.8
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6307-V2
+  title: Part of the shear by friction, ASD
+  kind: hand_calculation
+  source: 120 − 40 = 80 kN on the lug; M = 80·75 = 6 kN·m against 250·200·25²/4/1.67.
+  inputs:
+    design_basis: ASD
+    shear_force: 120 kN
+    lug_width: 200 mm
+    lug_depth: 125 mm
+    lug_thickness: 25 mm
+    grout_thickness: 25 mm
+    bearing_strength: 11 MPa
+    yield_strength: 250 MPa
+    weld_leg: 10 mm
+    friction_resistance: 40 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.28256
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_check:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.363636
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 1.28256
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_utilization:
+        value: 0.860819
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_needed:
+        value: 61.3636
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_needed:
+        value: 28.3125
+        unit: mm
+        rel_tol: 1.0e-05
+      lug_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lug_moment:
+        value: 6.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_flow:
+        value: 880.167
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6307-V3
+  title: Weak weld
+  kind: hand_calculation
+  source: 'Legs of 6 mm: the couple works on 32 + 6 = 38 mm.'
+  inputs:
+    design_basis: LRFD
+    shear_force: 150 kN
+    lug_width: 200 mm
+    lug_depth: 125 mm
+    lug_thickness: 32 mm
+    grout_thickness: 25 mm
+    bearing_strength: 17 MPa
+    yield_strength: 250 MPa
+    weld_leg: 6 mm
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.6594
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_check:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.441176
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.976562
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.15625
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_utilization:
+        value: 1.6594
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_needed:
+        value: 69.1176
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_needed:
+        value: 31.6228
+        unit: mm
+        rel_tol: 1.0e-05
+      lug_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lug_moment:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_flow:
+        value: 1527.02
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6307-V4
+  title: No grout, bearing just used up
+  kind: boundary
+  source: '150 000/(200·44.1176) = 17 MPa: use is 1 without a warning on strength from bearing.'
+  inputs:
+    design_basis: LRFD
+    shear_force: 150 kN
+    lug_width: 200 mm
+    lug_depth: 44.11764705882353 mm
+    lug_thickness: 25 mm
+    grout_thickness: 0 mm
+    bearing_strength: 17 MPa
+    yield_strength: 250 MPa
+    weld_leg: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_check:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.470588
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_utilization:
+        value: 0.393407
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_needed:
+        value: 44.1176
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_needed:
+        value: 17.1499
+        unit: mm
+        rel_tol: 1.0e-05
+      lug_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 17.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lug_moment:
+        value: 3.30882
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_flow:
+        value: 603.374
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6307-V5
+  title: Lug that ends in the grout
+  kind: reject
+  source: 20 mm of lug in 25 mm of grout.
+  inputs:
+    design_basis: LRFD
+    shear_force: 150 kN
+    lug_width: 200 mm
+    lug_depth: 20 mm
+    lug_thickness: 32 mm
+    grout_thickness: 25 mm
+    bearing_strength: 17 MPa
+    yield_strength: 250 MPa
+    weld_leg: 10 mm
+  expect_error: invalid_value
+- id: G-6307-V6
+  title: Friction takes everything
+  kind: reject
+  source: No force is left for the lug.
+  inputs:
+    design_basis: LRFD
+    shear_force: 150 kN
+    lug_width: 200 mm
+    lug_depth: 125 mm
+    lug_thickness: 32 mm
+    grout_thickness: 25 mm
+    bearing_strength: 17 MPa
+    yield_strength: 250 MPa
+    weld_leg: 10 mm
+    friction_resistance: 160 kN
+  expect_error: out_of_scope
