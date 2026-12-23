@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,852** in total: 2,437 open source, 415 closed source in the hosted service |
-| **Verification cases** | **16,361**: 1,316 from published literature, 7,040 hand calculations, 699 cross-checks, 3,148 boundary and 4,158 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **2,866** in total: 2,451 open source, 415 closed source in the hosted service |
+| **Verification cases** | **16,474**: 1,346 from published literature, 7,083 hand calculations, 700 cross-checks, 3,167 boundary and 4,178 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Twelve areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Thirteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -280,6 +280,23 @@ Design strengths, deflection and slenderness limits, strength and width of the h
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
 bending and shear strength, elastic critical moment and lateral buckling, bolts and rivets, punching under bolt heads, butt
 and fillet welds and the metal beside them, to GB 50429-2007.
+
+</details>
+
+<details>
+<summary><b>🧱 Concrete foundations</b> · 14 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 7 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 7 |
+
+Soil pressure below single and strip footings with one edge lifting off, bearing capacity corrected for width and depth,
+from the shear strength and on rock, weak layers below the footing, the height of footings without reinforcement, and
+punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
+GB 55003-2021.
 
 </details>
 
@@ -601,7 +618,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,437 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,451 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

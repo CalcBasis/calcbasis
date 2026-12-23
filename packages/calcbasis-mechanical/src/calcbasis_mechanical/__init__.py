@@ -6,6 +6,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     aluminium,
     cranes,
     fluidpower,
+    foundations,
     loads,
     machine,
     piping,
