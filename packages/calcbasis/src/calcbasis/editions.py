@@ -217,6 +217,13 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-23",
     ),
     Edition(
+        "IS 2911 (Part III):1980",
+        r"IS 2911 \(Part (?:III|3)\):1980\b",
+        "IS 2911 (Part 3):2021",
+        "https://shop.standards.ie/en-ie/standards/is-2911-part-3-2021-180967_saig_bis_bis_3095652",
+        "2026-12-23",
+    ),
+    Edition(
         "IS 2911 (Part 4):1985",
         r"IS 2911 \(Part 4\):1985\b",
         "IS 2911 (Part 4):2013",
