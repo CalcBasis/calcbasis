@@ -1,0 +1,105 @@
+calculation: mechanical/D-4011
+cases:
+- id: D-4011-V1
+  title: Tray with air of 3 m/s
+  kind: cross_check
+  source: Density and wet bulb from PsychroLib, latent heat from the iapws package.
+  inputs:
+    flow_direction: along
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_speed: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      mass_velocity:
+        value: 10730.7429
+        unit: kg/(m**2*hour)
+        rel_tol: 0.0005
+      coefficient:
+        value: 34.2084973
+        unit: W/(m**2*K)
+        rel_tol: 0.0005
+      wet_bulb_result:
+        value: 31.8282186
+        unit: degC
+        rel_tol: 0.0002
+      drying_rate:
+        value: 2.44584746
+        unit: kg/(m**2*hour)
+        rel_tol: 0.001
+- id: D-4011-V2
+  title: Air against the surface
+  kind: cross_check
+  source: As the first case.
+  inputs:
+    flow_direction: across
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_speed: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 31.2151278
+        unit: W/(m**2*K)
+        rel_tol: 0.0005
+      heat_flux:
+        value: 1503.68831
+        unit: W/m**2
+        rel_tol: 0.001
+- id: D-4011-B1
+  title: Saturated air
+  kind: boundary
+  source: It takes up no water.
+  inputs:
+    flow_direction: along
+    air_temperature: 60 degC
+    air_speed: 3 m/s
+    air_relative_humidity: 1
+  expect:
+    results:
+      heat_flux:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+      coefficient:
+        value: 33.8538695
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+- id: D-4011-B2
+  title: Very slow air
+  kind: boundary
+  source: Below the range of the relation.
+  inputs:
+    flow_direction: along
+    air_temperature: 80 degC
+    air_humidity_ratio: 0.01
+    air_speed: 0.1 m/s
+  expect:
+    warnings:
+    - outside_range
+    results:
+      coefficient:
+        value: 2.25131878
+        unit: W/(m**2*K)
+        rel_tol: 0.0005
+- id: D-4011-R1
+  title: Freezing surface
+  kind: reject
+  source: Wet bulb below 0 °C.
+  inputs:
+    flow_direction: along
+    air_temperature: 2 degC
+    air_humidity_ratio: 0.001
+    air_speed: 3 m/s
+  expect_error: out_of_scope
+- id: D-4011-R2
+  title: No humidity
+  kind: reject
+  source: One of the three is needed.
+  inputs:
+    flow_direction: along
+    air_temperature: 80 degC
+    air_speed: 3 m/s
+  expect_error: missing_input

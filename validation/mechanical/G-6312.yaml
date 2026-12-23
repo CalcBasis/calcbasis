@@ -1,0 +1,225 @@
+calculation: mechanical/G-6312
+cases:
+- id: G-6312-V1
+  title: Single roller of 150 mm diameter
+  kind: hand_calculation
+  source: 'Hand calculation through the peak pressure of Hertz that the rule accepts: 1.91·f_u for a line and 2.20·f_u
+    for a point, with E and without the Poisson term. Method of EN 1337-4 and EN 1337-6.'
+  inputs:
+    bearing: roller
+    load: 900.0 kN
+    radius: 75.0 mm
+    contact_length: 600.0 mm
+    rollers: 1
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1281.92
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.702071
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 52.6553
+        unit: mm
+        rel_tol: 1.0e-05
+      line_resistance:
+        value: 2136.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6312-V2
+  title: Four rollers, each limited to two thirds
+  kind: hand_calculation
+  source: 'Hand calculation through the peak pressure of Hertz that the rule accepts: 1.91·f_u for a line and 2.20·f_u
+    for a point, with E and without the Poisson term. Method of EN 1337-4 and EN 1337-6.'
+  inputs:
+    bearing: roller
+    load: 2400.0 kN
+    radius: 60.0 mm
+    contact_length: 500.0 mm
+    rollers: 4
+    tensile_strength: 600.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 3154.29
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.76087
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 45.6522
+        unit: mm
+        rel_tol: 1.0e-05
+      line_resistance:
+        value: 1577.14
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6312-V3
+  title: Line rocker with a partial factor of 1.1
+  kind: hand_calculation
+  source: 'Hand calculation through the peak pressure of Hertz that the rule accepts: 1.91·f_u for a line and 2.20·f_u
+    for a point, with E and without the Poisson term. Method of EN 1337-4 and EN 1337-6.'
+  inputs:
+    bearing: line_rocker
+    load: 1500.0 kN
+    radius: 200.0 mm
+    contact_length: 400.0 mm
+    rollers: 1
+    tensile_strength: 470.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    rotation: 0.02 rad
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1599.59
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.93774
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 187.548
+        unit: mm
+        rel_tol: 1.0e-05
+      line_resistance:
+        value: 3998.98
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6312-V4
+  title: Point rocker on a flat plate
+  kind: hand_calculation
+  source: 'Hand calculation through the peak pressure of Hertz that the rule accepts: 1.91·f_u for a line and 2.20·f_u
+    for a point, with E and without the Poisson term. Method of EN 1337-4 and EN 1337-6.'
+  inputs:
+    bearing: point_on_flat
+    load: 120.0 kN
+    radius: 500.0 mm
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 165.438
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.725348
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 425.837
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_radius:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6312-V5
+  title: Point rocker in a spherical seat
+  kind: hand_calculation
+  source: 'Hand calculation through the peak pressure of Hertz that the rule accepts: 1.91·f_u for a line and 2.20·f_u
+    for a point, with E and without the Poisson term. Method of EN 1337-4 and EN 1337-6.'
+  inputs:
+    bearing: spherical_seat
+    load: 700.0 kN
+    radius: 300.0 mm
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.05
+    seat_radius: 400.0 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 823.169
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.850372
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 293.8
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_radius:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6312-B1
+  title: 'Two rollers: no reduction yet, length twice the diameter'
+  kind: boundary
+  source: 'Up to two rollers the full value counts. Hand calculation through the peak pressure of Hertz that the
+    rule accepts: 1.91·f_u for a line and 2.20·f_u for a point, with E and without the Poisson term. Method of EN
+    1337-4 and EN 1337-6.'
+  inputs:
+    bearing: roller
+    load: 1000.0 kN
+    radius: 100.0 mm
+    contact_length: 400.0 mm
+    rollers: 2
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2278.97
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.438794
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_radius:
+        value: 43.8794
+        unit: mm
+        rel_tol: 1.0e-05
+      line_resistance:
+        value: 2848.71
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-6312-R1
+  title: Line contact without its length
+  kind: reject
+  source: The length is missing.
+  inputs:
+    bearing: roller
+    load: 900.0 kN
+    radius: 75.0 mm
+    rollers: 1
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+  expect_error: missing_input
+- id: G-6312-R2
+  title: Seat smaller than the rocker
+  kind: reject
+  source: The rocker does not fit.
+  inputs:
+    bearing: spherical_seat
+    load: 120.0 kN
+    radius: 500.0 mm
+    tensile_strength: 510.0 MPa
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.0
+    seat_radius: 450 mm
+  expect_error: invalid_value

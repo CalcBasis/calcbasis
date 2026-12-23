@@ -1,0 +1,116 @@
+calculation: mechanical/D-6101
+cases:
+- id: D-6101-V1
+  title: Extractor and separator
+  kind: hand_calculation
+  source: 'As a power of the density: 800⁵·exp(-3000/323.15 - 22) and 300⁵·exp(-3000/313.15 - 22).'
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: -3000 K
+    constant_b: -22
+    separator_density: 300 kg/m**3
+    separator_temperature: 40 degC
+    extract_flow: 2 kg/h
+  expect:
+    no_warnings: true
+    results:
+      solubility:
+        value: 8.49471511
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 0.0106183939
+        unit: '1'
+        rel_tol: 1.0e-06
+      separator_mass_ratio:
+        value: 0.000156110956
+        unit: '1'
+        rel_tol: 1.0e-06
+      separated_share:
+        value: 0.985298063
+        unit: '1'
+        rel_tol: 1.0e-06
+      fluid_flow:
+        value: 191.162867
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-6101-V2
+  title: Density for twice the solubility
+  kind: cross_check
+  source: 2^(1/5) times the density; the effect of the temperature by differences.
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: -3000 K
+    constant_b: -22
+    wanted_solubility: 16.9894302102841 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      density_needed:
+        value: 918.958684
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      temperature_effect:
+        value: 0.0287284991
+        unit: 1/K
+        rel_tol: 1.0e-05
+- id: D-6101-B1
+  title: No effect of the temperature
+  kind: boundary
+  source: With a = 0 only the density counts.
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: 0 K
+    constant_b: -35
+  expect:
+    results:
+      temperature_effect:
+        value: 0.0
+        unit: 1/K
+        abs_tol: 1.0e-09
+      solubility:
+        value: 0.206606066
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: D-6101-R1
+  title: Constants for other units
+  kind: reject
+  source: The solute would weigh more than the fluid.
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: -3000 K
+    constant_b: 0
+  expect_error: out_of_scope
+- id: D-6101-R2
+  title: Separator denser than the extractor
+  kind: reject
+  source: Nothing falls out.
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: -3000 K
+    constant_b: -22
+    separator_density: 900 kg/m**3
+    separator_temperature: 50 degC
+  expect_error: out_of_scope
+- id: D-6101-R3
+  title: Separator without a temperature
+  kind: reject
+  source: Half of the data.
+  inputs:
+    fluid_density: 800 kg/m**3
+    temperature: 50 degC
+    association_number: 5
+    constant_a: -3000 K
+    constant_b: -22
+    separator_density: 300 kg/m**3
+  expect_error: missing_input

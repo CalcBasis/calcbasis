@@ -1,0 +1,17 @@
+---
+/** A desiccant wheel between two air streams. Slots: G, t1, W1, t2, W2 (process air), Gr, t0, tr, Qr, t3, W3 (regeneration air). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 260" role="img" aria-label="A slowly turning wheel takes water from one air stream and gives it to a hot one.">
+  <Defs />
+
+  <path d="M30 60 H450 V120 H30 Z" fill="#eef4f7" stroke="#14232b" stroke-width="1.5" /><path d="M30 140 H450 V200 H30 Z" fill="#f7ece7" stroke="#14232b" stroke-width="1.5" />
+  <ellipse cx="240" cy="130" rx="20" ry="86" fill="#e9dfc4" stroke="#14232b" stroke-width="2" /><path d="M260 130 A20 86 0 0 1 240 216 H222 A20 86 0 0 0 222 44 H240 A20 86 0 0 1 260 130" fill="none" stroke="none" /><line x1="220" y1="130" x2="260" y2="130" stroke="#14232b" stroke-width="1" />
+  <rect x="330" y="146" width="28" height="48" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M334 156 H354 V166 H334 V176 H354 V186 H334" stroke="#b93a0a" stroke-width="1.5" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="50" y1="106" x2="110" y2="106" marker-end="url(#ah)" /><line x1="290" y1="106" x2="360" y2="106" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="440" y1="186" x2="380" y2="186" marker-end="url(#af)" /><line x1="316" y1="186" x2="272" y2="186" marker-end="url(#af)" /><line x1="190" y1="186" x2="130" y2="186" marker-end="url(#af)" /></g>
+  <path d="M206 34 A44 16 0 0 1 274 34" fill="none" stroke="#3a4a52" stroke-width="1.5" marker-end="url(#ah)" />
+  <g class="sym"><Sym s={l.G} x={48} y={84} /><Sym s={l.t1} x={74} y={84} /><Sym s={l.W1} x={102} y={84} /><Sym s={l.t2} x={296} y={84} /><Sym s={l.W2} x={326} y={84} /><Sym s={l.Gr} x={404} y={164} /><Sym s={l.t0} x={434} y={164} anchor="start" /><Sym s={l.tr} x={286} y={164} /><Sym s={l.Qr} x={344} y={222} anchor="middle" /><Sym s={l.t3} x={112} y={164} /><Sym s={l.W3} x={142} y={164} /></g>
+</svg>

@@ -1,0 +1,168 @@
+calculation: mechanical/D-5201
+cases:
+- id: D-5201-V1
+  title: MIBK dispersed in water
+  kind: cross_check
+  source: Liquids of the example of the source; the least speed is found by bisection.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 5 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+  expect:
+    no_warnings: true
+    results:
+      mixer_volume:
+        value: 0.25
+        unit: m**3
+        rel_tol: 1.0e-06
+      tank_diameter:
+        value: 682.784063
+        unit: mm
+        rel_tol: 1.0e-06
+      least_speed:
+        value: 209.702007
+        unit: rpm
+        rel_tol: 1.0e-06
+      mixture_density:
+        value: 934.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      mixture_viscosity:
+        value: 1.60644915
+        unit: mPa*s
+        rel_tol: 1.0e-06
+      power:
+        value: 0.184741473
+        unit: kW
+        rel_tol: 1.0e-06
+      drop_size:
+        value: 331.941747
+        unit: um
+        rel_tol: 1.0e-06
+      weber:
+        value: 11098.7675
+        unit: '1'
+        rel_tol: 1.0e-06
+      interfacial_area:
+        value: 6025.15356
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 115783.895
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5201-V2
+  title: Ten times the time at 240 rpm
+  kind: cross_check
+  source: The Weber number is above 10 000, so the second drop relation holds.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 50 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+    speed: 240 rpm
+  expect:
+    no_warnings: true
+    results:
+      weber:
+        value: 120145.274
+        unit: '1'
+        rel_tol: 1.0e-06
+      drop_size:
+        value: 171.291592
+        unit: um
+        rel_tol: 1.0e-06
+      power_per_volume:
+        value: 3.86312685
+        unit: kW/m**3
+        rel_tol: 1.0e-06
+- id: D-5201-B1
+  title: Exactly the least speed
+  kind: boundary
+  source: Factor 1.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 5 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+    speed_factor: 1
+  expect:
+    results:
+      speed_result:
+        value: 209.702007
+        unit: rpm
+        rel_tol: 1.0e-06
+      power:
+        value: 0.138799003
+        unit: kW
+        rel_tol: 1.0e-06
+- id: D-5201-B2
+  title: Too slow
+  kind: boundary
+  source: The speed is below the least one.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 5 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+    speed: 60 rpm
+  expect:
+    warnings:
+    - not_dispersed
+    results:
+      speed_result:
+        value: 60.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: D-5201-R1
+  title: Equal densities
+  kind: reject
+  source: The liquids would not separate.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 5 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 1000 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+  expect_error: out_of_scope
+- id: D-5201-R2
+  title: Only drops
+  kind: reject
+  source: A share of 1.
+  inputs:
+    continuous_flow: 2 m**3/h
+    dispersed_flow: 1 m**3/h
+    residence_time: 5 min
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    dispersed_viscosity: 0.58 mPa*s
+    interfacial_tension: 15.7 mN/m
+    power_number: 5.7
+    dispersed_share: 1
+  expect_error: out_of_scope
