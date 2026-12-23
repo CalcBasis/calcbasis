@@ -1,0 +1,446 @@
+calculation: mechanical/K-2301
+cases:
+- id: K-2301-V1
+  title: Flange panel under even compression
+  kind: hand_calculation
+  source: K = 8.4/2.1 = 4. The combined stress is the compression.
+  inputs:
+    panel_length:
+      value: 1200.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 18.6184845
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 74.473938
+        unit: MPa
+        rel_tol: 1.0e-06
+      ideal_stress:
+        value: 74.473938
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.86184845
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.5650965
+        unit: percent
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 7.18064494
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2301-V2
+  title: Web panel in bending with shear, load case II
+  kind: hand_calculation
+  source: 'ψ = −1: K = 23.9. K for shear 5.34 + 4/2.25. The elastic value is above the yield strength.'
+  inputs:
+    panel_length:
+      value: 1200.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 80.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    shear_stress:
+      value: 40.0
+      unit: MPa
+    load_case: II
+  expect:
+    warnings:
+    - above_yield
+    results:
+      coefficient:
+        value: 23.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_coefficient:
+        value: 7.11777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 105.830052
+        unit: MPa
+        rel_tol: 1.0e-06
+      ideal_stress:
+        value: 301.234134
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_safety:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      usable_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2301-V3
+  title: Short panel in pure shear
+  kind: hand_calculation
+  source: 'α = 0.75: K = 4 + 5.34/0.5625. The ideal stress is √3 times the critical shear, as printed in IS 807.'
+  inputs:
+    panel_length:
+      value: 600.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    compression_stress:
+      value: 0.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    shear_stress:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 13.4933333
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stress:
+        value: 244.763543
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2301-V4
+  title: Coefficient against a plate series, α = 1, ψ = 0.5
+  kind: cross_check
+  source: 'Ritz series with 8 × 8 sine waves on a simply supported plate: 5.319.'
+  inputs:
+    panel_length:
+      value: 800.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 5.31876275
+        unit: '1'
+        rel_tol: 0.03
+- id: K-2301-V5
+  title: Coefficient against a plate series, α = 1, ψ = 0
+  kind: cross_check
+  source: 'Ritz series with 8 × 8 sine waves on a simply supported plate: 7.812.'
+  inputs:
+    panel_length:
+      value: 800.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 7.81195729
+        unit: '1'
+        rel_tol: 0.03
+- id: K-2301-V6
+  title: Coefficient against a plate series, α = 1, ψ = -0.5
+  kind: cross_check
+  source: 'Ritz series with 8 × 8 sine waves on a simply supported plate: 13.51.'
+  inputs:
+    panel_length:
+      value: 800.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: -0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 13.5136597
+        unit: '1'
+        rel_tol: 0.05
+- id: K-2301-V7
+  title: Coefficient against a plate series, α = 0.667, ψ = -1
+  kind: cross_check
+  source: 'Ritz series with 8 × 8 sine waves on a simply supported plate: 23.88.'
+  inputs:
+    panel_length:
+      value: 533.333333333
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 23.8818187
+        unit: '1'
+        rel_tol: 0.02
+- id: K-2301-V8
+  title: Coefficient against a plate series, α = 0.5, ψ = 0
+  kind: cross_check
+  source: 'Ritz series with 8 × 8 sine waves on a simply supported plate: 11.63.'
+  inputs:
+    panel_length:
+      value: 400.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    stress_ratio:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 11.6260913
+        unit: '1'
+        rel_tol: 0.05
+- id: K-2301-V9
+  title: Shear coefficient against a plate series, square panel
+  kind: cross_check
+  source: 'Ritz series: 9.328. The page gives 9.34.'
+  inputs:
+    panel_length:
+      value: 800.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 10.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 9.32834929
+        unit: '1'
+        rel_tol: 0.02
+- id: K-2301-V10
+  title: Compression and shear together against a plate series
+  kind: cross_check
+  source: Ritz series on a square panel with σ to τ as 2 to 5.
+  inputs:
+    panel_length:
+      value: 800.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    shear_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    warnings:
+    - buckling
+    results:
+      ideal_stress:
+        value: 76.7542133
+        unit: MPa
+        rel_tol: 0.05
+- id: K-2301-V11
+  title: Whole plate, load case III
+  kind: published
+  source: 'IS 807:2006, table 22: 1.35 + 0.075·(0 − 1).'
+  inputs:
+    panel_length:
+      value: 1200.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    panel: whole_plate
+    load_case: III
+    stress_ratio:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      required_safety:
+        value: 1.275
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 7.63636364
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2301-B1
+  title: Safety exactly as required
+  kind: boundary
+  source: σ = 4·σ_c/1.5.
+  inputs:
+    panel_length:
+      value: 1200.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 49.6492919811
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2301-R1
+  title: Panel without stress
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    panel_length:
+      value: 1200.0
+      unit: mm
+    panel_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 0.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value
