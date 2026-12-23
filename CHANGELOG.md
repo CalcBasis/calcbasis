@@ -176,6 +176,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-1104` 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 - `mechanical/D-1105` 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 - `mechanical/D-1106` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
+- `mechanical/D-1106` 1.0.0 · verification · Source note: the derivation from the relation of Clausius and Clapeyron is cited; a note on solubility stood there by mistake. No change to results. ([#555](https://github.com/CalcBasis/calcbasis/pull/555))
 - `mechanical/D-1107` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 - `mechanical/D-1201` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-1202` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))

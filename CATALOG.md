@@ -17391,7 +17391,7 @@ When to use: Use this for the heat of a dryer that takes grain or another solid 
 **Methods and sources**
 
 - Mathematical simulation of corn drying: a new model (T. L. Thompson, R. M. Peart and G. H. Foster, Transactions of the ASAE 11(4), 582-586; copy of USDA ARS, 1968). Status: method_cited. Constants read on the original pages, in °F and Btu/lb, and converted here. <https://www.ars.usda.gov/ARSUserFiles/30200525/34MathematicalSimulationofCornDrying.pdf>
-- Solubility and temperature (CalcBasis). Status: own_derivation. Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant 8.314463 J/(mol·K); the line runs through the two measured points.
+- Heat of vaporization from a vapour pressure curve (CalcBasis). Status: own_derivation. Derived from the relation of Clausius and Clapeyron: at constant moisture, the ratio of the heats of bound and free water is the slope of ln p of the solid over ln p of pure water.
 - IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123 (International Association for the Properties of Water and Steam). Status: method_cited. Used for the boiling temperature, the latent heat and the enthalpy of the vapour. <http://www.iapws.org/relguide/IF97-Rev.html>
 
 **Verification**: 5 cases (2 boundary, 1 cross_check, 1 hand_calculation, 1 reject), in [`validation/mechanical/D-1106.yaml`](validation/mechanical/D-1106.yaml).
@@ -17400,6 +17400,7 @@ Related: `mechanical/D-1103`, `mechanical/D-1107`, `mechanical/D-4101`, `mechani
 
 **History**
 
+- 2026-12-23 · 1.0.0 · verification · Source note: the derivation from the relation of Clausius and Clapeyron is cited; a note on solubility stood there by mistake. No change to results. ([#555](https://github.com/CalcBasis/calcbasis/pull/555))
 - 2026-12-23 · 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 
 ## mechanical/D-1107
