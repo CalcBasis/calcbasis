@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2146,
+    "available": 2150,
     "hosted": 259,
     "planned": 0
   },
@@ -247289,7 +247289,7 @@
       "group": "steel-composite",
       "slug": "g-7623-curved-deck-radial-force",
       "guidance": "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force.",
-      "updated": "2026-12-23T04:25:28+00:00",
+      "updated": "2026-12-23T04:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -250872,7 +250872,7 @@
       "group": "steel-joints",
       "slug": "g-7632-disc-bearing",
       "guidance": "Start with the diameter at the pressure limit and round it up. Take the deflections from the maker. The anchor rods are in mechanical/G-7633.",
-      "updated": "2026-12-23T04:25:28+00:00",
+      "updated": "2026-12-23T04:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -251224,7 +251224,7 @@
       "group": "steel-joints",
       "slug": "g-7633-bearing-anchor-rods",
       "guidance": "Use this once the bearing is chosen. Enter the largest factored horizontal load. Uplift and concrete breakout need their own check.",
-      "updated": "2026-12-23T04:25:28+00:00",
+      "updated": "2026-12-23T04:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -251626,7 +251626,7 @@
       "group": "steel-plates",
       "slug": "g-7634-orthotropic-panel-buckling",
       "guidance": "Use this for the deck or a box flange with closed ribs under compression along the ribs. Add the moment and deflection if wheels also load the panel.",
-      "updated": "2026-12-23T04:25:28+00:00",
+      "updated": "2026-12-23T04:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -251920,7 +251920,7 @@
       "group": "steel-plates",
       "slug": "g-7635-orthotropic-deck-fatigue",
       "guidance": "Take the stresses from a shell model at half and one and a half plate thicknesses from the weld toe. For girder details use mechanical/G-7195.",
-      "updated": "2026-12-23T04:25:28+00:00",
+      "updated": "2026-12-23T04:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -251937,6 +251937,1238 @@
         }
       ],
       "featured_case": "G-7635-V1"
+    },
+    {
+      "id": "mechanical/G-7636",
+      "name": "Joint force of a bridge cross-frame at the girder flange, with lateral flange reactions (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal and vertical force that the gusset and connection plate of a bridge cross-frame pass on at one flange, from the chord and diagonal forces of dead load and of two live load cases.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diagonal_angle",
+          "description": "Angle of the diagonal to the horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "chord_dead",
+          "description": "Force of the chord from dead load. Tension is positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_D",
+          "unit": "kN",
+          "symbol_latex": "C_{D}"
+        },
+        {
+          "name": "diagonal_dead",
+          "description": "Force of the diagonal from dead load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_D",
+          "unit": "kN",
+          "symbol_latex": "D_{D}"
+        },
+        {
+          "name": "chord_live_1",
+          "description": "Chord force from live load with impact, first case.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "kN",
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "diagonal_live_1",
+          "description": "Diagonal force of the same live load position.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "kN",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "chord_live_2",
+          "description": "Chord force from live load, second case.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Only one case.",
+            "unit": "kN"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "diagonal_live_2",
+          "description": "Diagonal force of the second case.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Only one case.",
+            "unit": "kN"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "dead_factor_max",
+          "description": "Largest load factor for dead load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_p,max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "AASHTO LRFD Strength I.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{p,\\max}"
+        },
+        {
+          "name": "dead_factor_min",
+          "description": "Smallest load factor for dead load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_p,min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "AASHTO LRFD Strength I.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{p,\\min}"
+        },
+        {
+          "name": "live_factor",
+          "description": "Load factor for live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.75,
+            "reason": "AASHTO LRFD Strength I.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_L"
+        },
+        {
+          "name": "frame_spacing",
+          "description": "Distance between the cross-frames.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "lateral_moment",
+          "description": "Lateral moment of the flange at the cross-frame, for staggered cross-frames.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_lat",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{lat}}"
+        },
+        {
+          "name": "girder_moment",
+          "description": "Vertical moment of a curved girder at the cross-frame.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_force",
+          "description": "Largest resultant force at the joint.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "horizontal",
+          "description": "Its horizontal part.",
+          "unit": "kN",
+          "symbol": "F_H",
+          "symbol_latex": "F_{H}"
+        },
+        {
+          "name": "vertical",
+          "description": "Its vertical part.",
+          "unit": "kN",
+          "symbol": "F_V",
+          "symbol_latex": "F_{V}"
+        },
+        {
+          "name": "horizontal_1",
+          "description": "Governing horizontal force, first live load case.",
+          "unit": "kN",
+          "symbol": "F_H1",
+          "symbol_latex": "F_{\\mathrm{H1}}"
+        },
+        {
+          "name": "vertical_1",
+          "description": "Vertical force with it.",
+          "unit": "kN",
+          "symbol": "F_V1",
+          "symbol_latex": "F_{\\mathrm{V1}}"
+        },
+        {
+          "name": "horizontal_2",
+          "description": "Governing horizontal force, second live load case.",
+          "unit": "kN",
+          "symbol": "F_H2",
+          "symbol_latex": "F_{\\mathrm{H2}}"
+        },
+        {
+          "name": "vertical_2",
+          "description": "Vertical force with it.",
+          "unit": "kN",
+          "symbol": "F_V2",
+          "symbol_latex": "F_{\\mathrm{V2}}"
+        },
+        {
+          "name": "reaction_stagger",
+          "description": "Lateral reaction of the flange from staggered cross-frames.",
+          "unit": "kN",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "reaction_curvature",
+          "description": "Lateral reaction of the flange from curvature.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "horizontal_dead",
+          "description": "Horizontal dead load force, without factor.",
+          "unit": "kN",
+          "symbol": "H_D",
+          "symbol_latex": "H_{D}"
+        },
+        {
+          "name": "vertical_dead",
+          "description": "Vertical dead load force, without factor.",
+          "unit": "kN",
+          "symbol": "V_D",
+          "symbol_latex": "V_{D}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H_i = C_i + D_i·cos α, V_i = D_i·sin α",
+          "latex": "H_i = C_i + D_i \\cos\\alpha, \\quad V_i = D_i \\sin\\alpha"
+        },
+        {
+          "text": "F_H = γ_p·H_D + γ_L·H_i, F_V = γ_p·V_D + γ_L·V_i",
+          "latex": "F_H = \\gamma_p H_D + \\gamma_L H_i, \\quad F_V = \\gamma_p V_D + \\gamma_L V_i"
+        },
+        {
+          "text": "F = √(F_H² + F_V²), largest for γ_p,max and γ_p,min",
+          "latex": "F = \\sqrt{F_H^2 + F_V^2}, \\text{ largest for } \\gamma_{p,max} \\text{ and } \\gamma_{p,min}"
+        },
+        {
+          "text": "R_s = 1.14·(3.33·M_lat/l)",
+          "latex": "R_s = 1.14 \\cdot \\frac{3.33 M_{lat}}{l}"
+        },
+        {
+          "text": "R_c = 1.1·M·l/(R·D_w)",
+          "latex": "R_c = \\frac{1.1 M l}{R D_w}"
+        }
+      ],
+      "assumptions": [
+        "The chord is horizontal and both members meet at the joint.",
+        "Each live load case holds chord and diagonal forces of the same load position."
+      ],
+      "limitations": [
+        "Do not add the largest force of the chord to the largest force of the diagonal: at an exterior girder one is at its largest when the other is at its smallest.",
+        "The lateral reactions are estimates from a beam over three spans. They count for the welds of the connection plate to the flanges.",
+        "Wearing surface, wind and fatigue need their own combinations.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.4.4 (pages 6.855 to 6.862)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives −37.7 and −126.3 kip horizontal, −12.8 and −46.4 kip vertical."
+        }
+      ],
+      "related": [
+        "mechanical/G-7178",
+        "mechanical/G-7615"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7636.yaml"
+      },
+      "name_zh": "钢桥横联节点力与翼缘侧向反力（AASHTO LRFD）",
+      "keywords": [
+        "cross-frame connection design force bridge",
+        "cross frame equilibrium chord diagonal",
+        "connection plate gusset plate force I-girder bridge",
+        "staggered cross-frame lateral reaction",
+        "minimum dead load factor 0.90 cross-frame",
+        "钢桥 横联 节点力 平衡",
+        "横撑 斜杆 弦杆 节点板 连接 合力",
+        "错开布置 横联 翼缘 侧向反力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7636-cross-frame-joint-force",
+      "guidance": "Take both member forces of a live load case from the same load position. Use the result for the gusset and the welds of the connection plate.",
+      "updated": "2026-12-23T04:30:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7636-V1"
+    },
+    {
+      "id": "mechanical/G-7637",
+      "name": "Pick points for lifting a curved bridge girder: geometry, roll and moments",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Places on a horizontally curved girder where two lift clamps hold it plumb, its centre of gravity, the roll with other pick points, and the clamp load and moments while it hangs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the girder in plan.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "length",
+          "description": "Length of the piece along the arc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the piece for each metre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "used_end_distance",
+          "description": "Distance along the arc from each end to the pick point, if other points are used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_u",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a_{u}"
+        },
+        {
+          "name": "hook_height",
+          "description": "Height of the axis of rotation above the centre of gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_distance",
+          "description": "Distance along the arc from each end to the best pick point.",
+          "unit": "m",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "end_ratio",
+          "description": "The same over the length.",
+          "unit": "1",
+          "symbol": "a/L",
+          "symbol_latex": "\\mathrm{a/L}"
+        },
+        {
+          "name": "pick_spacing",
+          "description": "Straight distance between the pick points.",
+          "unit": "m",
+          "symbol": "s_p",
+          "symbol_latex": "s_p"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance of the centre of gravity from the line through the used points, positive to the outside.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "roll",
+          "description": "Angle at which the girder then hangs.",
+          "unit": "deg",
+          "symbol": "ω",
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "clamp_load",
+          "description": "Load of one clamp.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "end_moment",
+          "description": "Hogging moment at a pick point.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "middle_moment",
+          "description": "Sagging moment in the middle.",
+          "unit": "kN*m",
+          "symbol": "M_m",
+          "symbol_latex": "M_m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centroid_offset",
+          "description": "Distance of the centre of gravity from the chord through the ends.",
+          "unit": "m",
+          "symbol": "x_c",
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "sagitta",
+          "description": "Rise of the arc above that chord.",
+          "unit": "m",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "θ = L/R, r_c = (2·R/θ)·sin(θ/2), x_c = r_c − R·cos(θ/2)",
+          "latex": "\\begin{aligned} \\theta &= \\frac{L}{R}, \\quad r_c = \\frac{2R}{\\theta} \\sin\\frac{\\theta}{2}, \\\\ x_c &= r_c - R \\cos\\frac{\\theta}{2} \\end{aligned}"
+        },
+        {
+          "text": "φ = arccos(r_c/R), a = L/2 − R·φ, s_p = 2·R·sin φ",
+          "latex": "\\begin{aligned} \\varphi &= \\arccos\\frac{r_c}{R}, \\quad a = \\frac{L}{2} - R \\varphi, \\\\ s_p &= 2 R \\sin\\varphi \\end{aligned}"
+        },
+        {
+          "text": "φ_u = (L/2 − a_u)/R, e = r_c − R·cos φ_u, ω = arctan(e/h_o)",
+          "latex": "\\begin{aligned} \\varphi_u &= \\frac{L/2 - a_u}{R}, \\quad e = r_c - R \\cos\\varphi_u, \\\\ \\omega &= \\arctan\\frac{e}{h_o} \\end{aligned}"
+        },
+        {
+          "text": "P = w·L/2, M_a = w·a²/2",
+          "latex": "P = \\frac{w L}{2}, \\quad M_a = \\frac{w a^2}{2}"
+        },
+        {
+          "text": "M_m = (w·L/2)·(L/4 − a)",
+          "latex": "M_m = \\frac{w L}{2} \\left( \\frac{L}{4} - a \\right)"
+        },
+        {
+          "text": "M_a and M_m use a_u if it is given",
+          "latex": "M_a \\text{ and } M_m \\text{ use } a_u \\text{ if it is given}"
+        }
+      ],
+      "assumptions": [
+        "The piece has the same section all along.",
+        "The moments are those of a straight girder of the same length."
+      ],
+      "limitations": [
+        "Real pieces have changing flanges, splice plates and cross-frames. Work out their centre of gravity, and make a trial lift a few inches high.",
+        "Torsion, lateral bending and buckling while hanging are not checked. The manual names the ratio a/L as the key figure for them.",
+        "The roll does not include the twist of the section itself.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.3.2.4.3.2 (pages 6.42 to 6.45)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The manual gives the offset of the centre of gravity and the rule that the pick points lie on a line through it. The rest is geometry and statics."
+        }
+      ],
+      "related": [
+        "mechanical/G-7621",
+        "mechanical/G-7615"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7637.yaml"
+      },
+      "name_zh": "曲线钢梁吊装吊点位置与倾斜",
+      "keywords": [
+        "lifting curved girder pick points",
+        "center of gravity of a circular arc girder",
+        "crane lift clamps curved I-girder erection",
+        "rigid body rotation lifted girder",
+        "曲线梁 吊装 吊点 位置",
+        "弯梁 重心 吊点 计算",
+        "弧形钢梁 起吊 倾斜角"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7637-curved-girder-lifting",
+      "guidance": "Use this to plan the first trial lift of a curved piece. Then enter the real pick points to see how far it hangs out of plumb.",
+      "updated": "2026-12-23T04:30:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7637-V1"
+    },
+    {
+      "id": "mechanical/G-7638",
+      "name": "Partial-length cover plate of a bridge girder: length, end force and fatigue (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least length and largest thickness of a cover plate on a bridge girder flange, the force to be developed beyond its theoretical end, and the fatigue check at its actual end.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "girder_depth",
+          "description": "Total depth of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_cp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{cp}}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_cp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cp}}"
+        },
+        {
+          "name": "plate_length",
+          "description": "Full length of the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cp",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{cp}}"
+        },
+        {
+          "name": "plate_stress",
+          "description": "Factored stress in the middle of the plate thickness at the theoretical end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{cp}}"
+        },
+        {
+          "name": "end_connection",
+          "description": "End of the plate: welds along the sides and across the end, only along the sides, or slip-critical bolts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded_all",
+            "welded_sides",
+            "bolted"
+          ]
+        },
+        {
+          "name": "redundant",
+          "description": "Does the structure have other load paths?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Several girders."
+          }
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range of the fatigue truck with impact at the actual end, without load factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta f"
+        },
+        {
+          "name": "connector_resistance",
+          "description": "Factored resistance of the weld or of the bolts on one side, for each millimetre of length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_w",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "r_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_length",
+          "description": "Least length of the plate.",
+          "unit": "m",
+          "symbol": "L_min",
+          "symbol_latex": "L_{min}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Least over actual length.",
+          "unit": "1",
+          "symbol": "L_min/L_cp",
+          "symbol_latex": "L_{\\mathrm{min/L_cp}}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Thickness over its largest value.",
+          "unit": "1",
+          "symbol": "t_cp/(2·t_f)",
+          "symbol_latex": "t_{\\mathrm{cp/(2·t_f)}}"
+        },
+        {
+          "name": "plate_force",
+          "description": "Force to be developed beyond the theoretical end.",
+          "unit": "kN",
+          "symbol": "F_cp",
+          "symbol_latex": "F_{\\mathrm{cp}}"
+        },
+        {
+          "name": "terminal_distance",
+          "description": "Length beyond the theoretical end that the welds or bolts need.",
+          "unit": "mm",
+          "symbol": "a_t",
+          "symbol_latex": "a_t"
+        },
+        {
+          "name": "fatigue_ratio",
+          "description": "Fatigue I stress range over the threshold.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "threshold",
+          "description": "Fatigue threshold at the end of the plate.",
+          "unit": "MPa",
+          "symbol": "ΔF_TH",
+          "symbol_latex": "\\Delta F_{TH}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_min = d/6 + 3 ft (d in inches, L in feet)",
+          "latex": "L_{min} = \\frac{d}{6} + 3\\ \\text{ft} \\quad (d \\text{ in inches}, L \\text{ in feet})"
+        },
+        {
+          "text": "t_cp ≤ 2·t_f",
+          "latex": "t_{cp} \\le 2 t_f"
+        },
+        {
+          "text": "F_cp = f_cp·b_cp·t_cp",
+          "latex": "F_{cp} = f_{cp} b_{cp} t_{cp}"
+        },
+        {
+          "text": "a_t = F_cp/(2·r_w)",
+          "latex": "a_t = \\frac{F_{cp}}{2 r_w}"
+        },
+        {
+          "text": "1.5·Δf ≤ ΔF_TH",
+          "latex": "1.5 \\Delta f \\le \\Delta F_{TH}"
+        },
+        {
+          "text": "Bolted ends: ΔF_TH = 110 MPa (category B)",
+          "latex": "\\text{Bolted ends: } \\Delta F_{TH} = 110\\ \\text{MPa (category B)}"
+        },
+        {
+          "text": "t_f > 20.3 mm: ΔF_TH = 17.9 MPa (category E′)",
+          "latex": "t_f > 20.3\\ \\text{mm: } \\Delta F_{TH} = 17.9\\ \\text{MPa (category E}'\\text{)}"
+        },
+        {
+          "text": "Wider plate without end weld: also 17.9 MPa",
+          "latex": "\\text{Wider plate without end weld: also } 17.9\\ \\text{MPa}"
+        },
+        {
+          "text": "Other welded ends: ΔF_TH = 31.0 MPa (category E)",
+          "latex": "\\text{Other welded ends: } \\Delta F_{TH} = 31.0\\ \\text{MPa (category E)}"
+        }
+      ],
+      "assumptions": [
+        "The theoretical end is known: there the flange alone just carries the factored moment.",
+        "The two sides share the force. A weld across the end is not counted."
+      ],
+      "limitations": [
+        "The larger of the terminal distance and the distance that meets fatigue counts.",
+        "Only one cover plate on each flange is allowed.",
+        "Only infinite life is checked. For a finite life use the general fatigue check.",
+        "The end of a tapered plate must be at least 76 mm (3 in) wide.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.4.10 (pages 6.300 to 6.302) and 6.5.5.2.2.1.1",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7195",
+        "mechanical/G-5403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7638.yaml"
+      },
+      "name_zh": "钢桥主梁局部盖板：长度、端部传力与疲劳（AASHTO LRFD）",
+      "keywords": [
+        "bridge cover plate terminal distance AASHTO 6.10.12",
+        "cover plate theoretical end cutoff bridge girder",
+        "cover plate end fatigue category E",
+        "end-bolted cover plate",
+        "桥梁 盖板 截断点 延伸长度 AASHTO",
+        "钢桥 翼缘 加强盖板 端部疲劳",
+        "焊接盖板 理论断点 桥梁"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7638-bridge-cover-plate",
+      "guidance": "Find the theoretical end first: there the flange alone carries the factored moment. Extend the plate by the larger of the two distances.",
+      "updated": "2026-12-23T04:30:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7638-V1"
+    },
+    {
+      "id": "mechanical/G-7639",
+      "name": "Thermal movement and guide direction of a bridge bearing (wide, skewed or curved bridge)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Movement of a bridge bearing when the structure warms up or cools down, its parts along and across the girders, the direction of a guide that does not bind, and the friction force on the pier.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "distance_along",
+          "description": "Distance from the fixed point along the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "distance_across",
+          "description": "Distance from the fixed point across the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "m",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Rise of the temperature above the setting temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT_1",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_1"
+        },
+        {
+          "name": "temperature_fall",
+          "description": "Fall of the temperature below the setting temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT_2",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_2"
+        },
+        {
+          "name": "expansion_coefficient",
+          "description": "Coefficient of thermal expansion in millionths for each kelvin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 11.7,
+            "reason": "Steel, 6.5 millionths for each °F.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{6}"
+        },
+        {
+          "name": "clearance",
+          "description": "Play of a guide that runs along the girders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{g}"
+        },
+        {
+          "name": "vertical_load",
+          "description": "Vertical load on the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Coefficient of friction of the sliding surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "Value that the manual uses as an example.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expansion",
+          "description": "Movement away from the fixed point when it warms up.",
+          "unit": "mm",
+          "symbol": "Δ_1",
+          "symbol_latex": "\\Delta_{1}"
+        },
+        {
+          "name": "contraction",
+          "description": "Movement toward the fixed point when it cools down.",
+          "unit": "mm",
+          "symbol": "Δ_2",
+          "symbol_latex": "\\Delta_{2}"
+        },
+        {
+          "name": "total_movement",
+          "description": "Full travel of the bearing.",
+          "unit": "mm",
+          "symbol": "Δ_t",
+          "symbol_latex": "\\Delta_{t}"
+        },
+        {
+          "name": "guide_angle",
+          "description": "Angle between the girders and a guide that points to the fixed point.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "movement_along",
+          "description": "Larger movement, part along the girders.",
+          "unit": "mm",
+          "symbol": "Δ_x",
+          "symbol_latex": "\\Delta_{x}"
+        },
+        {
+          "name": "movement_across",
+          "description": "Larger movement, part across the girders.",
+          "unit": "mm",
+          "symbol": "Δ_y",
+          "symbol_latex": "\\Delta_{y}"
+        },
+        {
+          "name": "friction_force",
+          "description": "Friction force on the pier.",
+          "unit": "kN",
+          "symbol": "H_μ",
+          "symbol_latex": "H_{\\mu}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "distance",
+          "description": "Distance from the fixed point.",
+          "unit": "m",
+          "symbol": "L_r",
+          "symbol_latex": "L_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_r = √(x² + y²), β = arctan(|y|/|x|)",
+          "latex": "L_r = \\sqrt{x^2 + y^2}, \\quad \\beta = \\arctan\\frac{|y|}{|x|}"
+        },
+        {
+          "text": "Δ_1 = α·ΔT_1·L_r, Δ_2 = α·ΔT_2·L_r",
+          "latex": "\\Delta_1 = \\alpha \\Delta T_1 L_r, \\quad \\Delta_2 = \\alpha \\Delta T_2 L_r"
+        },
+        {
+          "text": "Δ_t = Δ_1 + Δ_2",
+          "latex": "\\Delta_t = \\Delta_1 + \\Delta_2"
+        },
+        {
+          "text": "Δ_x = max(Δ_1, Δ_2)·|x|/L_r, Δ_y = max(Δ_1, Δ_2)·|y|/L_r",
+          "latex": "\\begin{aligned} \\Delta_x &= \\max(\\Delta_1, \\Delta_2) \\frac{|x|}{L_r}, \\\\ \\Delta_y &= \\max(\\Delta_1, \\Delta_2) \\frac{|y|}{L_r} \\end{aligned}"
+        },
+        {
+          "text": "H_μ = μ·N",
+          "latex": "H_\\mu = \\mu N"
+        }
+      ],
+      "assumptions": [
+        "The whole superstructure has one temperature and one coefficient of expansion.",
+        "Nothing but the fixed point holds the structure."
+      ],
+      "limitations": [
+        "The temperature range comes from the bridge code or the site.",
+        "Fixed bearings that do not lie on one point, or guides in other directions, give thermal forces. These need a model.",
+        "Shrinkage, creep, the give of the piers and load factors are not included.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.3.3.3.7 (pages 6.137 to 6.146)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 0.74 in for 136 ft and 0.56 in for 102 ft at 70 °F."
+        }
+      ],
+      "related": [
+        "mechanical/G-7628",
+        "mechanical/G-7633"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7639.yaml"
+      },
+      "name_zh": "桥梁支座热位移与导向方向（斜桥、弯桥、宽桥）",
+      "keywords": [
+        "bridge bearing thermal movement direction",
+        "guided bearing orientation toward fixed point",
+        "skewed curved bridge thermal expansion bearing",
+        "sliding bearing friction force on pier",
+        "桥梁支座 温度位移 方向",
+        "斜桥 弯桥 支座 导向 固定点",
+        "活动支座 摩擦力 桥墩"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7639-bearing-thermal-movement",
+      "guidance": "Pick one fixed point and point all guides at it. Run this once for each bearing.",
+      "updated": "2026-12-23T04:30:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7639-V1"
     },
     {
       "id": "mechanical/G-8001",

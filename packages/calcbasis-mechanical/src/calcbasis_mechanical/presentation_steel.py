@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ΔT_1": r"\Delta T_{1}",
+    "ΔT_2": r"\Delta T_{2}",
+    "Δ_1": r"\Delta_{1}",
+    "Δ_2": r"\Delta_{2}",
+    "Δ_t": r"\Delta_{t}",
+    "Δ_x": r"\Delta_{x}",
+    "Δ_y": r"\Delta_{y}",
     "Δσ_I": r"\Delta \sigma_{I}",
     "Δσ_II": r"\Delta \sigma_{II}",
     "ΔF_n": r"\Delta F_{n}",
@@ -11015,6 +11022,69 @@ STEEL = {
             r"\Delta\sigma_{II} = 0.75 (1 + IM) \Delta\sigma \le \Delta F_n",
             r"\Delta F_n = \left( \frac{A_c}{N} \right)^{1/3}",
             r"\begin{aligned} N &= 365 \cdot Y n \cdot ADTT_{SL}, \\ n &= 5 \text{ at the deck plate, else } 1 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7636": {
+        "group": "steel-systems",
+        "slug": "g-7636-cross-frame-joint-force",
+        "featured_case": "G-7636-V1",
+        "guidance": (
+            "Take both member forces of a live load case from the same load position. Use the result for the gusset and the welds of the connection plate."
+        ),
+        "formulas_latex": [
+            r"H_i = C_i + D_i \cos\alpha, \quad V_i = D_i \sin\alpha",
+            r"F_H = \gamma_p H_D + \gamma_L H_i, \quad F_V = \gamma_p V_D + \gamma_L V_i",
+            r"F = \sqrt{F_H^2 + F_V^2}, \text{ largest for } \gamma_{p,max} \text{ and } \gamma_{p,min}",
+            r"R_s = 1.14 \cdot \frac{3.33 M_{lat}}{l}",
+            r"R_c = \frac{1.1 M l}{R D_w}",
+        ],
+    },
+    "mechanical/G-7637": {
+        "group": "steel-systems",
+        "slug": "g-7637-curved-girder-lifting",
+        "featured_case": "G-7637-V1",
+        "guidance": (
+            "Use this to plan the first trial lift of a curved piece. Then enter the real pick points to see how far it hangs out of plumb."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \theta &= \frac{L}{R}, \quad r_c = \frac{2R}{\theta} \sin\frac{\theta}{2}, \\ x_c &= r_c - R \cos\frac{\theta}{2} \end{aligned}",
+            r"\begin{aligned} \varphi &= \arccos\frac{r_c}{R}, \quad a = \frac{L}{2} - R \varphi, \\ s_p &= 2 R \sin\varphi \end{aligned}",
+            r"\begin{aligned} \varphi_u &= \frac{L/2 - a_u}{R}, \quad e = r_c - R \cos\varphi_u, \\ \omega &= \arctan\frac{e}{h_o} \end{aligned}",
+            r"P = \frac{w L}{2}, \quad M_a = \frac{w a^2}{2}",
+            r"M_m = \frac{w L}{2} \left( \frac{L}{4} - a \right)",
+            r"M_a \text{ and } M_m \text{ use } a_u \text{ if it is given}",
+        ],
+    },
+    "mechanical/G-7638": {
+        "group": "steel-plates",
+        "slug": "g-7638-bridge-cover-plate",
+        "featured_case": "G-7638-V1",
+        "guidance": (
+            "Find the theoretical end first: there the flange alone carries the factored moment. Extend the plate by the larger of the two distances."
+        ),
+        "formulas_latex": [
+            r"L_{min} = \frac{d}{6} + 3\ \text{ft} \quad (d \text{ in inches}, L \text{ in feet})",
+            r"t_{cp} \le 2 t_f",
+            r"F_{cp} = f_{cp} b_{cp} t_{cp}",
+            r"a_t = \frac{F_{cp}}{2 r_w}",
+            r"1.5 \Delta f \le \Delta F_{TH}",
+            r"\text{Bolted ends: } \Delta F_{TH} = 110\ \text{MPa (category B)}",
+            r"t_f > 20.3\ \text{mm: } \Delta F_{TH} = 17.9\ \text{MPa (category E}'\text{)}",
+            r"\text{Wider plate without end weld: also } 17.9\ \text{MPa}",
+            r"\text{Other welded ends: } \Delta F_{TH} = 31.0\ \text{MPa (category E)}",
+        ],
+    },
+    "mechanical/G-7639": {
+        "group": "steel-systems",
+        "slug": "g-7639-bearing-thermal-movement",
+        "featured_case": "G-7639-V1",
+        "guidance": ("Pick one fixed point and point all guides at it. Run this once for each bearing."),
+        "formulas_latex": [
+            r"L_r = \sqrt{x^2 + y^2}, \quad \beta = \arctan\frac{|y|}{|x|}",
+            r"\Delta_1 = \alpha \Delta T_1 L_r, \quad \Delta_2 = \alpha \Delta T_2 L_r",
+            r"\Delta_t = \Delta_1 + \Delta_2",
+            r"\begin{aligned} \Delta_x &= \max(\Delta_1, \Delta_2) \frac{|x|}{L_r}, \\ \Delta_y &= \max(\Delta_1, \Delta_2) \frac{|y|}{L_r} \end{aligned}",
+            r"H_\mu = \mu N",
         ],
     },
 }

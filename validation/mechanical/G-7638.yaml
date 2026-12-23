@@ -1,0 +1,199 @@
+calculation: mechanical/G-7638
+cases:
+- id: G-7638-V1
+  title: Narrow plate on a rolled beam
+  kind: hand_calculation
+  source: 'Flange below 0.8 in: category E.'
+  inputs:
+    girder_depth: 36 in
+    flange_width: 12 in
+    flange_thickness: 0.79 in
+    plate_width: 10 in
+    plate_thickness: 0.625 in
+    plate_length: 20 ft
+    plate_stress: 30 ksi
+    end_connection: welded_all
+    stress_range: 1.8 ksi
+    connector_resistance: 5.6 kip/in
+  expect:
+    no_warnings: true
+    results:
+      minimum_length:
+        value: 2.7432
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.39557
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_force:
+        value: 834.042
+        unit: kN
+        rel_tol: 1.0e-05
+      terminal_distance:
+        value: 425.223
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 31.0264
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7638-V2
+  title: Bolted ends on a thick flange
+  kind: hand_calculation
+  source: Category B.
+  inputs:
+    girder_depth: 40 in
+    flange_width: 16 in
+    flange_thickness: 1.25 in
+    plate_width: 14 in
+    plate_thickness: 1 in
+    plate_length: 30 ft
+    plate_stress: 34 ksi
+    end_connection: bolted
+    stress_range: 6 ksi
+    connector_resistance: 18 kip/in
+  expect:
+    no_warnings: true
+    results:
+      minimum_length:
+        value: 2.9464
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.322222
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_force:
+        value: 2117.35
+        unit: kN
+        rel_tol: 1.0e-05
+      terminal_distance:
+        value: 335.844
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_ratio:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 110.316
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7638-V3
+  title: Wide plate without end weld, too short and too thick
+  kind: hand_calculation
+  source: Category E′. The warnings too_short, too_thick and fatigue are given.
+  inputs:
+    girder_depth: 48 in
+    flange_width: 10 in
+    flange_thickness: 0.5 in
+    plate_width: 12 in
+    plate_thickness: 1.125 in
+    plate_length: 9 ft
+    plate_stress: 28 ksi
+    end_connection: welded_sides
+    stress_range: 3 ksi
+    connector_resistance: 7 kip/in
+  expect:
+    warnings:
+    - fatigue
+    - too_short
+    - too_thick
+    results:
+      minimum_length:
+        value: 3.3528
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_force:
+        value: 1681.43
+        unit: kN
+        rel_tol: 1.0e-05
+      terminal_distance:
+        value: 685.8
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_ratio:
+        value: 1.73077
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 17.9264
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7638-V4
+  title: Flange just at 0.8 in
+  kind: boundary
+  source: t_f = 0.8 in still counts as category E.
+  inputs:
+    girder_depth: 30 in
+    flange_width: 10.5 in
+    flange_thickness: 0.8 in
+    plate_width: 9 in
+    plate_thickness: 0.5 in
+    plate_length: 12 ft
+    plate_stress: 25 ksi
+    end_connection: welded_all
+    stress_range: 2 ksi
+  expect:
+    no_warnings: true
+    results:
+      minimum_length:
+        value: 2.4384
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.3125
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_force:
+        value: 500.425
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 31.0264
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7638-V5
+  title: Welded plate on a thick flange without redundancy
+  kind: reject
+  source: Not allowed above 0.8 in.
+  inputs:
+    girder_depth: 40 in
+    flange_width: 16 in
+    flange_thickness: 1.25 in
+    plate_width: 14 in
+    plate_thickness: 1 in
+    plate_length: 30 ft
+    plate_stress: 34 ksi
+    end_connection: welded_all
+    redundant: 'no'
+  expect_error: out_of_scope
