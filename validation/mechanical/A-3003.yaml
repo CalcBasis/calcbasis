@@ -1,0 +1,205 @@
+calculation: mechanical/A-3003
+cases:
+- id: A-3003-V1
+  title: Constant moment
+  kind: hand_calculation
+  source: M_cr² = N_y·(N_y·I_ω/I_y + G·I_t), the textbook formula.
+  inputs:
+    load_case: end_moments_ratio_1
+    length:
+      value: 3.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 13.8305811
+        unit: kN*m
+        rel_tol: 1.0e-06
+      euler_force:
+        value: 107.469026
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3003-V2
+  title: Even load on the top flange
+  kind: hand_calculation
+  source: β_1 = 1.132, β_2 = 0.459, e_a = −100 mm; root of the quadratic equation.
+  inputs:
+    load_case: uniform_load_pinned
+    length:
+      value: 3.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+    load_height:
+      value: -100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 11.0382459
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3003-V3
+  title: Load hung from the bottom flange
+  kind: hand_calculation
+  source: The same with e_a = +100 mm.
+  inputs:
+    load_case: uniform_load_pinned
+    length:
+      value: 3.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+    load_height:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 22.2061692
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3003-V4
+  title: Midspan load with a side support
+  kind: hand_calculation
+  source: l_y = l/2, β_1 = 1.070, β_2 = 0.432; the twist length stays l.
+  inputs:
+    load_case: midspan_load_pinned
+    length:
+      value: 4.0
+      unit: m
+    side_support: 'yes'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+    load_height:
+      value: -100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 29.1471422
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lateral_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-3003-V5
+  title: Unequal flanges
+  kind: hand_calculation
+  source: β_3 = 1.730, β_y = 20 mm.
+  inputs:
+    load_case: midspan_load_pinned
+    length:
+      value: 4.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+    asymmetry:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 15.5371515
+        unit: kN*m
+        rel_tol: 1.0e-06
+      asymmetry_factor:
+        value: 1.73
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3003-B1
+  title: No warping stiffness
+  kind: boundary
+  source: M_cr = √(N_y·G·I_t).
+  inputs:
+    load_case: end_moments_ratio_1
+    length:
+      value: 3.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 9.33005417
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3003-R1
+  title: Height of the load for end moments
+  kind: reject
+  source: There is no load on the span.
+  inputs:
+    load_case: end_moments_ratio_0
+    length:
+      value: 3.0
+      unit: m
+    side_support: 'no'
+    inertia_y:
+      value: 1400000.0
+      unit: mm**4
+    torsion_constant:
+      value: 30000.0
+      unit: mm**4
+    warping_constant:
+      value: 12635000000.0
+      unit: mm**6
+    load_height:
+      value: -100.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,132 @@
+calculation: mechanical/A-1502
+cases:
+- id: A-1502-V1
+  title: 6061-T6 tube 100 × 4
+  kind: published
+  source: 'GB 50429-2007, table 5.2.1-2: 50 for f_02 = 240 MPa.'
+  inputs:
+    hardening: weak
+    welded: 'no'
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    diameter:
+      value: 100.0
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1502-V2
+  title: Welded 5083 tube
+  kind: hand_calculation
+  source: 25·240/110 = 54.55.
+  inputs:
+    hardening: strong
+    welded: 'yes'
+    proof_strength:
+      value: 110.0
+      unit: MPa
+    diameter:
+      value: 120.0
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 54.5454545
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1502-V3
+  title: Tube that is too thin
+  kind: hand_calculation
+  source: 35·240/180 = 46.67 for a welded 6063-T6 tube, D/t = 60.
+  inputs:
+    hardening: weak
+    welded: 'yes'
+    proof_strength:
+      value: 180.0
+      unit: MPa
+    diameter:
+      value: 120.0
+      unit: mm
+    wall_thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      ratio_limit:
+        value: 46.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1502-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 70/2 = 35.
+  inputs:
+    hardening: strong
+    welded: 'no'
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    diameter:
+      value: 70.0
+      unit: mm
+    wall_thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1502-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: 30 mm in a tube of 50 mm.
+  inputs:
+    hardening: weak
+    welded: 'no'
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    diameter:
+      value: 50.0
+      unit: mm
+    wall_thickness:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value

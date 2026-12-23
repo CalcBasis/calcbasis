@@ -1,0 +1,139 @@
+calculation: mechanical/A-1002
+cases:
+- id: A-1002-V1
+  title: Roof beam of 6 m with camber
+  kind: hand_calculation
+  source: 6000/250 = 24 mm; 30 mm less 10 mm camber leaves 20 mm.
+  inputs:
+    member: main_member
+    length:
+      value: 6.0
+      unit: m
+    deflection:
+      value: 30.0
+      unit: mm
+    camber:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      net_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_divisor:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1002-V2
+  title: Purlin of 4 m
+  kind: hand_calculation
+  source: 4000/200 = 20 mm.
+  inputs:
+    member: purlin
+    length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1002-V3
+  title: Cladding cantilever of 0.9 m
+  kind: hand_calculation
+  source: 2·900/180 = 10 mm; 12 mm is too much.
+  inputs:
+    member: cladding
+    length:
+      value: 0.9
+      unit: m
+    cantilever: 'yes'
+    deflection:
+      value: 12.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_deflection:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1002-B1
+  title: Column top exactly at the limit
+  kind: boundary
+  source: 4500/300 = 15 mm.
+  inputs:
+    member: column_top
+    length:
+      value: 4.5
+      unit: m
+    deflection:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1002-B2
+  title: Camber larger than the deflection
+  kind: boundary
+  source: The net deflection is not negative.
+  inputs:
+    member: main_member
+    length:
+      value: 5.0
+      unit: m
+    deflection:
+      value: 8.0
+      unit: mm
+    camber:
+      value: 9.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-1002-R1
+  title: Camber on a column
+  kind: reject
+  source: The sway has no camber.
+  inputs:
+    member: column_top
+    length:
+      value: 4.0
+      unit: m
+    camber:
+      value: 5.0
+      unit: mm
+  expect_error: invalid_value
