@@ -160700,6 +160700,5719 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/T-2002",
+      "name": "API 650 shell thickness by the variable-design-point method",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of all courses of a large storage tank shell for the product and the water test by the variable-design-point method of API 650, with the steel saved against the 1-foot method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Design liquid level above the tank bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "courses",
+          "description": "Shell courses from the bottom up, one row for each course.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_{i}"
+            },
+            {
+              "name": "design_stress",
+              "description": "Allowable stress for the product.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_d",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "S_{d}"
+            },
+            {
+              "name": "test_stress",
+              "description": "Allowable stress for the water test.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_t",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "S_t"
+            },
+            {
+              "name": "corrosion_allowance",
+              "description": "Corrosion allowance.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "CA",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no corrosion allowance",
+                "unit": "mm"
+              },
+              "symbol_latex": "CA"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "test_level",
+          "description": "Water level in the test. Left out, it is the design liquid level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{t}"
+        },
+        {
+          "name": "bottom_thickness",
+          "description": "Nominal thickness chosen for the bottom course. A thicker one changes the second course.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bottom_required",
+          "description": "Smallest nominal thickness of the bottom course.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{req}"
+        },
+        {
+          "name": "thickness_1",
+          "description": "Smallest nominal thickness of course 1.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "thickness_2",
+          "description": "Smallest nominal thickness of course 2.",
+          "unit": "mm",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "thickness_3",
+          "description": "Smallest nominal thickness of course 3.",
+          "unit": "mm",
+          "symbol": "t_3",
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "thickness_4",
+          "description": "Smallest nominal thickness of course 4.",
+          "unit": "mm",
+          "symbol": "t_4",
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "thickness_5",
+          "description": "Smallest nominal thickness of course 5.",
+          "unit": "mm",
+          "symbol": "t_5",
+          "symbol_latex": "t_5"
+        },
+        {
+          "name": "thickness_6",
+          "description": "Smallest nominal thickness of course 6.",
+          "unit": "mm",
+          "symbol": "t_6",
+          "symbol_latex": "t_6"
+        },
+        {
+          "name": "thickness_7",
+          "description": "Smallest nominal thickness of course 7.",
+          "unit": "mm",
+          "symbol": "t_7",
+          "symbol_latex": "t_7"
+        },
+        {
+          "name": "thickness_8",
+          "description": "Smallest nominal thickness of course 8.",
+          "unit": "mm",
+          "symbol": "t_8",
+          "symbol_latex": "t_{8}"
+        },
+        {
+          "name": "thickness_9",
+          "description": "Smallest nominal thickness of course 9.",
+          "unit": "mm",
+          "symbol": "t_9",
+          "symbol_latex": "t_{9}"
+        },
+        {
+          "name": "thickness_10",
+          "description": "Smallest nominal thickness of course 10.",
+          "unit": "mm",
+          "symbol": "t_10",
+          "symbol_latex": "t_{10}"
+        },
+        {
+          "name": "thickness_11",
+          "description": "Smallest nominal thickness of course 11.",
+          "unit": "mm",
+          "symbol": "t_11",
+          "symbol_latex": "t_{11}"
+        },
+        {
+          "name": "thickness_12",
+          "description": "Smallest nominal thickness of course 12.",
+          "unit": "mm",
+          "symbol": "t_12",
+          "symbol_latex": "t_{12}"
+        },
+        {
+          "name": "shell_mass",
+          "description": "Mass of the shell with these thicknesses.",
+          "unit": "t",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "one_foot_mass",
+          "description": "Mass of the shell by the 1-foot method, to compare.",
+          "unit": "t",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "one_foot_bottom",
+          "description": "Bottom course by the 1-foot method, to compare.",
+          "unit": "mm",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_ratio",
+          "description": "L/H, at most 1000/6.",
+          "unit": "mm/m",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "design_1",
+          "description": "Course 1 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d1",
+          "symbol_latex": "t_{d1}"
+        },
+        {
+          "name": "design_2",
+          "description": "Course 2 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d2",
+          "symbol_latex": "t_{d2}"
+        },
+        {
+          "name": "design_3",
+          "description": "Course 3 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d3",
+          "symbol_latex": "t_{d3}"
+        },
+        {
+          "name": "design_4",
+          "description": "Course 4 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d4",
+          "symbol_latex": "t_{d4}"
+        },
+        {
+          "name": "design_5",
+          "description": "Course 5 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d5",
+          "symbol_latex": "t_{d5}"
+        },
+        {
+          "name": "design_6",
+          "description": "Course 6 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d6",
+          "symbol_latex": "t_{d6}"
+        },
+        {
+          "name": "design_7",
+          "description": "Course 7 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d7",
+          "symbol_latex": "t_{d7}"
+        },
+        {
+          "name": "design_8",
+          "description": "Course 8 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d8",
+          "symbol_latex": "t_{d8}"
+        },
+        {
+          "name": "design_9",
+          "description": "Course 9 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d9",
+          "symbol_latex": "t_{d9}"
+        },
+        {
+          "name": "design_10",
+          "description": "Course 10 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d10",
+          "symbol_latex": "t_{d10}"
+        },
+        {
+          "name": "design_11",
+          "description": "Course 11 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d11",
+          "symbol_latex": "t_{d11}"
+        },
+        {
+          "name": "design_12",
+          "description": "Course 12 for the product, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_d12",
+          "symbol_latex": "t_{d12}"
+        },
+        {
+          "name": "test_1",
+          "description": "Course 1 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t1",
+          "symbol_latex": "t_{t1}"
+        },
+        {
+          "name": "test_2",
+          "description": "Course 2 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t2",
+          "symbol_latex": "t_{t2}"
+        },
+        {
+          "name": "test_3",
+          "description": "Course 3 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t3",
+          "symbol_latex": "t_{t3}"
+        },
+        {
+          "name": "test_4",
+          "description": "Course 4 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t4",
+          "symbol_latex": "t_{t4}"
+        },
+        {
+          "name": "test_5",
+          "description": "Course 5 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t5",
+          "symbol_latex": "t_{t5}"
+        },
+        {
+          "name": "test_6",
+          "description": "Course 6 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t6",
+          "symbol_latex": "t_{t6}"
+        },
+        {
+          "name": "test_7",
+          "description": "Course 7 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t7",
+          "symbol_latex": "t_{t7}"
+        },
+        {
+          "name": "test_8",
+          "description": "Course 8 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t8",
+          "symbol_latex": "t_{t8}"
+        },
+        {
+          "name": "test_9",
+          "description": "Course 9 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t9",
+          "symbol_latex": "t_{t9}"
+        },
+        {
+          "name": "test_10",
+          "description": "Course 10 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t10",
+          "symbol_latex": "t_{t10}"
+        },
+        {
+          "name": "test_11",
+          "description": "Course 11 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t11",
+          "symbol_latex": "t_{t11}"
+        },
+        {
+          "name": "test_12",
+          "description": "Course 12 for the water test.",
+          "unit": "mm",
+          "symbol": "t_t12",
+          "symbol_latex": "t_{t12}"
+        },
+        {
+          "name": "point_2",
+          "description": "Height of the design point above the lower edge of course 2, for the product.",
+          "unit": "mm",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "point_3",
+          "description": "Height of the design point above the lower edge of course 3, for the product.",
+          "unit": "mm",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "point_4",
+          "description": "Height of the design point above the lower edge of course 4, for the product.",
+          "unit": "mm",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "point_5",
+          "description": "Height of the design point above the lower edge of course 5, for the product.",
+          "unit": "mm",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "point_6",
+          "description": "Height of the design point above the lower edge of course 6, for the product.",
+          "unit": "mm",
+          "symbol": "x_6",
+          "symbol_latex": "x_{6}"
+        },
+        {
+          "name": "point_7",
+          "description": "Height of the design point above the lower edge of course 7, for the product.",
+          "unit": "mm",
+          "symbol": "x_7",
+          "symbol_latex": "x_{7}"
+        },
+        {
+          "name": "point_8",
+          "description": "Height of the design point above the lower edge of course 8, for the product.",
+          "unit": "mm",
+          "symbol": "x_8",
+          "symbol_latex": "x_{8}"
+        },
+        {
+          "name": "point_9",
+          "description": "Height of the design point above the lower edge of course 9, for the product.",
+          "unit": "mm",
+          "symbol": "x_9",
+          "symbol_latex": "x_{9}"
+        },
+        {
+          "name": "point_10",
+          "description": "Height of the design point above the lower edge of course 10, for the product.",
+          "unit": "mm",
+          "symbol": "x_10",
+          "symbol_latex": "x_{10}"
+        },
+        {
+          "name": "point_11",
+          "description": "Height of the design point above the lower edge of course 11, for the product.",
+          "unit": "mm",
+          "symbol": "x_11",
+          "symbol_latex": "x_{11}"
+        },
+        {
+          "name": "point_12",
+          "description": "Height of the design point above the lower edge of course 12, for the product.",
+          "unit": "mm",
+          "symbol": "x_12",
+          "symbol_latex": "x_{12}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Bottom course: t_1d = min(4.9·D·(H − 0.3)·G/S_d, (1.06 − 0.0696·D/H·√(H·G/S_d))·4.9·H·D·G/S_d) + CA",
+          "latex": "t_{1d} = \\min \\left( \\frac{4.9 D (H - 0.3) G}{S_d}, \\; \\left[ 1.06 - \\frac{0.0696 D}{H} \\sqrt{\\frac{H G}{S_d}} \\right] \\frac{4.9 H D G}{S_d} \\right) + CA"
+        },
+        {
+          "text": "Upper course: t_x = 4.9·D·(H_i − x/1000)·G/S_d, x = min(0.61·√(r·t_u) + 320·C·H_i, 1000·C·H_i, 1.22·√(r·t_u)), solved with t_u = t_x",
+          "latex": "t_x = \\frac{4.9 D (H_i - x / 1000) G}{S_d}, \\quad x = \\min \\left( 0.61 \\sqrt{r t_u} + 320 C H_i, \\; 1000 C H_i, \\; 1.22 \\sqrt{r t_u} \\right), \\quad t_u = t_x"
+        },
+        {
+          "text": "C = √K·(K − 1)/(1 + K^1.5) ≥ 0, K = t_L/t_u, r = 500·D in mm, t_L is the course below without corrosion allowance",
+          "latex": "C = \\frac{\\sqrt{K} (K - 1)}{1 + K^{1.5}} \\ge 0, \\quad K = \\frac{t_L}{t_u}, \\quad r = 500 D"
+        },
+        {
+          "text": "Second course with a = h_1/√(r·t_1): t_2 = t_1 for a ≤ 1.375, t_2a for a ≥ 2.625, otherwise t_2a + (t_1 − t_2a)·(2.1 − a/1.25)",
+          "latex": "a = \\frac{h_1}{\\sqrt{r t_1}}, \\quad t_2 = \\begin{cases} t_1 & a \\le 1.375 \\\\ t_{2a} + (t_1 - t_{2a}) \\left( 2.1 - \\dfrac{a}{1.25} \\right) & 1.375 < a < 2.625 \\\\ t_{2a} & a \\ge 2.625 \\end{cases}"
+        },
+        {
+          "text": "Water test: the same with G = 1, S_t and no CA; t_i = max(t_di + CA, t_ti, smallest thickness for the diameter)",
+          "latex": "t_i = \\max (t_{di} + CA, \\; t_{ti}, \\; t_{min})"
+        },
+        {
+          "text": "λ = L/H = √(500·D·t)/H ≤ 1000/6, t is the corroded bottom course",
+          "latex": "\\lambda = \\frac{\\sqrt{500 D t}}{H} \\le \\frac{1000}{6}"
+        }
+      ],
+      "assumptions": [
+        "H_i counts from the lower edge of the course to the liquid level.",
+        "Each condition uses its own calculated thickness of the course below. A chosen bottom course counts in both."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Only for butt-welded shells with full penetration and the allowable stresses of 5.6.2, not for Appendix A tanks.",
+        "Wind, vacuum and earthquake can ask for more thickness in the upper courses.",
+        "The rounding up to plates you can buy is yours. Only the bottom course can be given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.6.4 and Appendix K",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Formulas in SI units. The two examples of Appendix K and values of Table K-1a are used as checks. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2001",
+        "mechanical/T-1101",
+        "mechanical/T-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "variable design point method",
+        "API 650 5.6.4",
+        "large tank shell thickness",
+        "tank above 61 m diameter",
+        "variable-design-point shell courses",
+        "变设计点法",
+        "大型储罐壁厚",
+        "变点法罐壁",
+        "储罐各圈壁板厚度"
+      ],
+      "group": "tank-shells",
+      "slug": "t-2002-variable-design-point",
+      "guidance": "Use this for tanks wider than 61 m, where API 650 no longer allows the 1-foot method, and for smaller ones to save steel. The bottom helps to hold the lowest course, and each course helps the one above it, so the highest stress sits higher and the plates get thinner. Enter the bottom plate that you buy, because a thicker one thins the second course. It is part of the hosted service.",
+      "updated": "2026-12-23T05:04:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "35950ade1bbdb978",
+      "featured_case": "T-2002-P1",
+      "featured_cases": [
+        {
+          "id": "T-2002-P1",
+          "title": "Bottom course of 85 m and 19.2 m of water, API 650 example K.1",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), K.1: 37.15 mm, 37.85 mm by the 1-foot formula.",
+          "inputs": {
+            "diameter": {
+              "value": 85.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 19.2,
+              "unit": "m"
+            },
+            "specific_gravity": 1.0,
+            "courses": [
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 400.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 208.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 0.0,
+                  "unit": "mm"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bottom_required": {
+                "value": 37.15,
+                "unit": "mm",
+                "rel_tol": 0.002
+              },
+              "one_foot_bottom": {
+                "value": 37.85,
+                "unit": "mm",
+                "rel_tol": 0.002
+              }
+            }
+          }
+        },
+        {
+          "id": "T-2002-V1",
+          "title": "Crude oil tank of 85 m in two steels",
+          "kind": "hand_calculation",
+          "source": "Each course solved by bisection on its own equation.",
+          "inputs": {
+            "diameter": {
+              "value": 85.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 18.0,
+              "unit": "m"
+            },
+            "specific_gravity": 0.9,
+            "courses": [
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 235.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 235.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 235.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 235.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 171.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 171.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 171.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 1.0,
+                  "unit": "m"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 171.0,
+                  "unit": "MPa"
+                },
+                "corrosion_allowance": {
+                  "value": 1.5,
+                  "unit": "mm"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "results": {
+              "thickness_1": {
+                "value": 31.2743917,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_2": {
+                "value": 27.6923189,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_3": {
+                "value": 21.7244606,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_4": {
+                "value": 17.8965939,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_5": {
+                "value": 20.2425,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_6": {
+                "value": 12.4368044,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_7": {
+                "value": 10.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "thickness_8": {
+                "value": 10.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shell_mass": {
+                "value": 761.282137,
+                "unit": "t",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-2105",
+      "name": "API 620 low-pressure tank wall forces and thickness",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Meridional and latitudinal unit forces at one level of a low-pressure storage tank and the thickness for them, for cylinders, spheres, cones, ellipsoids and other shapes, under pressure or vacuum (API 620, 5.10).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the wall at this level.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere",
+            "cone",
+            "ellipsoid",
+            "general"
+          ]
+        },
+        {
+          "name": "level_radius",
+          "description": "Horizontal inside radius of the tank at this level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "gas_pressure",
+          "description": "Gas pressure above the liquid, negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_g",
+          "unit": "kPa",
+          "range": {
+            "hard_min": -101.325,
+            "hard_min_exclusive": false,
+            "hard_max": 103.5,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{g}"
+        },
+        {
+          "name": "liquid_pressure",
+          "description": "Pressure of the liquid at this level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_l",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level above the liquid",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{l}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Vertical forces on the part of the tank above or below this level, W + F. Upwards on a roof is positive, so the weight of a roof is negative. Below the level, downwards is positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "weights neglected",
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "surface_load",
+          "description": "Part of the dead load and snow that acts square to the wall, per area. Negative when it presses inwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_n",
+          "unit": "kPa",
+          "default": {
+            "value": 0.0,
+            "reason": "neglected, as API 620 allows for the usual internal pressure",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{n}"
+        },
+        {
+          "name": "allowable_tension",
+          "description": "Allowable tensile stress S_ts of the plate, API 620 Table 5-1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_ts",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{ts}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency, API 620 Table 5-2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "seamless or fully radiographed butt joints",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance given",
+            "unit": "mm"
+          },
+          "symbol_latex": "CA"
+        },
+        {
+          "name": "tank_radius",
+          "description": "Radius of the whole tank, for the minimum plate. Left out, it is the radius at this level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_t"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall with corrosion allowance, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "sphere_radius",
+          "description": "Radius of a spherical wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "half_angle",
+          "description": "Half of the apex angle of a cone, from the axis to the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "semiaxis_horizontal",
+          "description": "Horizontal semiaxis of an ellipsoid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "semiaxis_vertical",
+          "description": "Vertical semiaxis of an ellipsoid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "meridional_radius",
+          "description": "Radius of curvature in the meridian, for the general shape.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{1}"
+        },
+        {
+          "name": "latitudinal_radius",
+          "description": "Length of the normal from the wall to the axis, for the general shape.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Smallest thickness with corrosion allowance and minimum plate.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{req}"
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness from the forces, with corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_c",
+          "symbol_latex": "t_c"
+        },
+        {
+          "name": "minimum_plate",
+          "description": "Minimum plate of 5.10.4.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{\\min}"
+        },
+        {
+          "name": "meridional_force",
+          "description": "Unit force along the meridian, tension positive.",
+          "unit": "N/mm",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "latitudinal_force",
+          "description": "Unit force around the tank, tension positive.",
+          "unit": "N/mm",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "load_case",
+          "description": "1 = tension in both directions, 2 = tension and compression, 3 = compression in both.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "utilization",
+          "description": "Use of the stress limits by the given wall.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_pressure",
+          "description": "Liquid and gas pressure.",
+          "unit": "kPa",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "meridional_radius_used",
+          "description": "Radius of curvature in the meridian.",
+          "unit": "m",
+          "symbol": "R_1",
+          "symbol_latex": "R_{1}"
+        },
+        {
+          "name": "latitudinal_radius_used",
+          "description": "Length of the normal to the axis.",
+          "unit": "m",
+          "symbol": "R_2",
+          "symbol_latex": "R_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_1 = R_2/2·(P + W/(π·r²)), P = P_l + P_g",
+          "latex": "T_1 = \\frac{R_2}{2} \\left( P + \\frac{W}{\\pi r^2} \\right), \\quad P = P_l + P_g"
+        },
+        {
+          "text": "T_2 = R_2·(P + p_n − T_1/R_1)",
+          "latex": "T_2 = R_2 \\left( P + p_n - \\frac{T_1}{R_1} \\right)"
+        },
+        {
+          "text": "Cylinder: R_1 = ∞, R_2 = r. Cone: R_1 = ∞, R_2 = r/cos α. Sphere: R_1 = R_2 = R_s",
+          "latex": "R_2 = \\begin{cases} r & \\text{cylinder} \\\\ r / \\cos \\alpha & \\text{cone} \\\\ R_s & \\text{sphere} \\end{cases}, \\quad R_1 = \\begin{cases} \\infty & \\text{cylinder, cone} \\\\ R_s & \\text{sphere} \\end{cases}"
+        },
+        {
+          "text": "Ellipsoid: R_2 = √(a⁴/b² + (1 − a²/b²)·r²), R_1 = b²·R_2³/a⁴",
+          "latex": "R_2 = \\sqrt{\\frac{a^4}{b^2} + \\left( 1 - \\frac{a^2}{b^2} \\right) r^2}, \\quad R_1 = \\frac{b^2 R_2^3}{a^4}"
+        },
+        {
+          "text": "Both in tension: t = max(T_1, T_2)/(S_ts·E) + c",
+          "latex": "t = \\frac{\\max (T_1, T_2)}{S_{ts} E} + c"
+        },
+        {
+          "text": "Both in compression: s′ + 0.8·s″ ≤ S_cs(R′), 1.8·s″ ≤ S_cs(R″), s′ is the larger stress",
+          "latex": "s' + 0.8 \\, s'' \\le S_{cs}(R'), \\quad 1.8 \\, s'' \\le S_{cs}(R'')"
+        },
+        {
+          "text": "One of each: s_c ≤ min(S_cs, M·15000 psi), s_t ≤ min(N, E)·S_ts on the curve N² + N·M + M² = 1",
+          "latex": "s_c \\le \\min (S_{cs}, \\; M \\cdot 15000 \\text{ psi}), \\quad s_t \\le \\min (N, E) \\, S_{ts}, \\quad N^2 + N M + M^2 = 1"
+        },
+        {
+          "text": "t_req = max(t, 3/16 in + c, plate of Table 5-6)",
+          "latex": "t_{req} = \\max \\left( t, \\; \\tfrac{3}{16} \\text{ in} + c, \\; t_{5\\text{-}6} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Membrane forces only. The wall is thin and the load is the same all around.",
+        "The stress limits are those of mechanical/T-9102. The thickness is found by trial, which gives equations 18 to 23 of API 620."
+      ],
+      "limitations": [
+        "Follows API 620, 10th edition (2002). Later editions were not read; compare with the edition that applies to your tank.",
+        "Check every horizontal joint, for the full and the empty tank, with pressure and with vacuum.",
+        "The corner between roof and wall or bottom and wall needs the compression ring of mechanical/T-9101.",
+        "A plane that cuts the wall in more than one circle, and toroidal bottoms, are not covered (5.10.2.6).",
+        "Buckling of cylinders and cones under vacuum is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 620, Design and Construction of Large, Welded, Low-Pressure Storage Tanks, 10th edition, February 2002",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2002,
+          "section": "5.10.1 to 5.10.4, Table 5-6, Appendix F.3",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.620.2002.pdf",
+          "note": "Unit forces, thickness and the worked example of a roof under vacuum. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-9102",
+        "mechanical/T-9101",
+        "mechanical/T-2107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 620 wall thickness",
+        "meridional and latitudinal unit forces T1 T2",
+        "low-pressure storage tank shell",
+        "API 620 roof thickness vacuum",
+        "ellipsoidal tank roof membrane forces",
+        "biaxial compression tank roof",
+        "低压储罐壁厚",
+        "低压储罐经向力 纬向力",
+        "API 620 罐顶厚度"
+      ],
+      "group": "tank-shells",
+      "slug": "t-2105-low-pressure-wall",
+      "guidance": "Use this for tanks with more gas pressure than API 650 allows, and for roofs of double curvature under vacuum. Take the tank apart at each horizontal weld and give the vertical force on the part above or below the cut. Run the full tank, the empty tank and the vacuum, because the thickest plate can come from any of them. It is part of the hosted service.",
+      "updated": "2026-12-23T05:05:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "72a076c15658fa23",
+      "featured_case": "T-2105-P1",
+      "featured_cases": [
+        {
+          "id": "T-2105-P1",
+          "title": "Centre of a dome roof under 0.4 psi vacuum",
+          "kind": "published",
+          "source": "API Standard 620, 10th edition (2002), F.3.3.2. The printed forces are rounded.",
+          "inputs": {
+            "shape": "sphere",
+            "sphere_radius": {
+              "value": 30.48,
+              "unit": "m"
+            },
+            "level_radius": {
+              "value": 0.0254,
+              "unit": "m"
+            },
+            "tank_radius": {
+              "value": 9.0,
+              "unit": "m"
+            },
+            "gas_pressure": {
+              "value": -2.75790291727,
+              "unit": "kPa"
+            },
+            "axial_force": {
+              "value": -0.00595313714827,
+              "unit": "kN"
+            },
+            "surface_load": {
+              "value": -2.93716660689,
+              "unit": "kPa"
+            },
+            "allowable_tension": {
+              "value": 110.316116691,
+              "unit": "MPa"
+            },
+            "corrosion_allowance": {
+              "value": 1.6002,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "results": {
+              "meridional_force": {
+                "value": -86.7928595,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              },
+              "latitudinal_force": {
+                "value": -86.7928595,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              },
+              "calculated_thickness": {
+                "value": 21.1836,
+                "unit": "mm",
+                "rel_tol": 0.001
+              },
+              "load_case": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "T-2105-V1",
+          "title": "Cylinder wall at the bottom of 12 m of liquid",
+          "kind": "hand_calculation",
+          "source": "T_1 = R/2·(P + W/A) with the liquid and 300 kN taken as W, T_2 = P·R, t = T_2/(S·E) + c.",
+          "inputs": {
+            "shape": "cylinder",
+            "level_radius": {
+              "value": 12.0,
+              "unit": "m"
+            },
+            "gas_pressure": {
+              "value": 20.0,
+              "unit": "kPa"
+            },
+            "liquid_pressure": {
+              "value": 94.14384,
+              "unit": "kPa"
+            },
+            "axial_force": {
+              "value": -42289.669842,
+              "unit": "kN"
+            },
+            "allowable_tension": {
+              "value": 110.0,
+              "unit": "MPa"
+            },
+            "joint_efficiency": 0.85,
+            "corrosion_allowance": {
+              "value": 2.0,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "latitudinal_force": {
+                "value": 1369.72608,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              },
+              "meridional_force": {
+                "value": 123.978874,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              },
+              "calculated_thickness": {
+                "value": 16.6494768,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "load_case": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-3105",
+      "name": "API 653 tank shell settlement: tilt and out-of-plane",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Splits the measured settlement around a tank shell into uniform settlement, tilt and out-of-plane settlement, and compares the bending of the shell with the limit of API 653, Appendix B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "readings",
+          "description": "Settlement at equally spaced points around the shell, one row for each point, all in one direction.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "settlement",
+              "description": "Settlement of the point, down is positive.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "δ_i",
+              "unit": "mm",
+              "symbol_latex": "\\delta_i"
+            }
+          ],
+          "min_rows": 8,
+          "max_rows": 72
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_height",
+          "description": "Height of the tank shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified smallest yield strength of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206.8,
+            "reason": "30,000 lbf/in², the value of API 653 for plates of unknown steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "usual value for carbon steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "stride",
+          "description": "Use every point (1), every second point (2) and so on for the bending. For readings closer than about 9 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 9.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "readings about 30 ft (9 m) apart",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ignored_points",
+          "description": "Number of points that do not fit and stay out of the cosine curve, at most two. They still count for the bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "all points used for the curve",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{x}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest bending over the limit.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "largest_deflection",
+          "description": "Largest out-of-plane deflection between neighbours.",
+          "unit": "mm",
+          "symbol": "S_max",
+          "symbol_latex": "S_{max}"
+        },
+        {
+          "name": "allowable_deflection",
+          "description": "Allowable out-of-plane deflection.",
+          "unit": "mm",
+          "symbol": "S_all",
+          "symbol_latex": "S_{all}"
+        },
+        {
+          "name": "worst_point",
+          "description": "Number of the worst point in the list.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "tilt_settlement",
+          "description": "Difference across the diameter from the tilt.",
+          "unit": "mm",
+          "symbol": "δ_t",
+          "symbol_latex": "\\delta_t"
+        },
+        {
+          "name": "tilt_slope",
+          "description": "Tilt of the tank.",
+          "unit": "mm/m",
+          "symbol": "s_t",
+          "symbol_latex": "s_{t}"
+        },
+        {
+          "name": "lowest_direction",
+          "description": "Direction of the deepest side, counted from the first point.",
+          "unit": "deg",
+          "symbol": "θ_t",
+          "symbol_latex": "\\theta_t"
+        },
+        {
+          "name": "uniform_settlement",
+          "description": "Settlement that all points share, the smallest reading.",
+          "unit": "mm",
+          "symbol": "δ_u",
+          "symbol_latex": "\\delta_u"
+        },
+        {
+          "name": "fit_quality",
+          "description": "R² of the cosine curve. It must be at least 0.9.",
+          "unit": "1",
+          "symbol": "R²",
+          "symbol_latex": "R^2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_settlement",
+          "description": "Mean of the cosine curve.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "fit_quality_all",
+          "description": "R² with all points in the curve.",
+          "unit": "1",
+          "symbol": "R_a²",
+          "symbol_latex": "R_a^2"
+        },
+        {
+          "name": "largest_offset",
+          "description": "Largest distance from the tilt plane.",
+          "unit": "mm",
+          "symbol": "U_max",
+          "symbol_latex": "U_{max}"
+        },
+        {
+          "name": "arc_length",
+          "description": "Arc between the points that are compared.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ(θ) = a + b·cos θ + c·sin θ, least squares over the N − n_x used points",
+          "latex": "\\delta (\\theta) = a + b \\cos \\theta + c \\sin \\theta"
+        },
+        {
+          "text": "U_i = δ_i − δ(θ_i), θ_i = 2π·(i − 1)/N",
+          "latex": "U_i = \\delta_i - \\delta (\\theta_i), \\quad \\theta_i = \\frac{2 \\pi (i - 1)}{N}"
+        },
+        {
+          "text": "S_i = U_i − (U_{i−k} + U_{i+k})/2, S_max = max|S_i|",
+          "latex": "S_i = U_i - \\frac{U_{i-k} + U_{i+k}}{2}, \\quad S_{max} = \\max |S_i|"
+        },
+        {
+          "text": "S_all = 11·L²·Y/(2·E·H), L = k·π·D/N",
+          "latex": "S_{all} = \\frac{11 \\, L^2 \\, Y}{2 \\, E H}, \\quad L = \\frac{k \\pi D}{N}"
+        },
+        {
+          "text": "R² = 1 − Σ(δ_i − δ(θ_i))²/Σ(δ_i − δ_mean)² ≥ 0.9",
+          "latex": "R^2 = 1 - \\frac{\\sum (\\delta_i - \\delta (\\theta_i))^2}{\\sum (\\delta_i - \\bar{\\delta})^2} \\ge 0.9"
+        },
+        {
+          "text": "δ_t = 2·√(b² + c²), s_t = δ_t/D, η = S_max/S_all",
+          "latex": "\\delta_t = 2 \\sqrt{b^2 + c^2}, \\quad s_t = \\frac{\\delta_t}{D}, \\quad \\eta = \\frac{S_{max}}{S_{all}}"
+        }
+      ],
+      "assumptions": [
+        "The points are equally spaced, and the list goes once around the tank.",
+        "An ignored point is always the one farthest from the curve. The curve is fitted again after each."
+      ],
+      "limitations": [
+        "Follows API 653, 3rd edition with Addendum 1 (2003). Later editions were not read; compare with the edition that applies to your tank.",
+        "An authorized inspector and a tank engineer have to judge the findings. This is only the arithmetic.",
+        "The tilt has no limit here. It raises the liquid on the low side and can jam a floating roof; check the hoop stress with the deeper liquid.",
+        "Settlement of the bottom plates and of the edge is checked in mechanical/T-3106."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 653, Tank Inspection, Repair, Alteration, and Reconstruction, 3rd edition, December 2001, with Addendum 1 (September 2003)",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2003,
+          "section": "B.2.2 and B.3.2, Figures B-3 and B-4",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.653.2003.pdf",
+          "note": "Cosine curve, R² of at least 0.9, spacing of the points and limit of the out-of-plane deflection. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-3106",
+        "mechanical/T-3103",
+        "mechanical/T-7010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 653 Appendix B shell settlement",
+        "out-of-plane settlement tank",
+        "tank tilt optimum cosine curve",
+        "differential settlement tank shell",
+        "tank settlement survey evaluation",
+        "储罐不均匀沉降",
+        "罐壁平面外沉降",
+        "储罐整体倾斜",
+        "在役储罐沉降评定"
+      ],
+      "group": "tank-inspection",
+      "slug": "t-3105-shell-settlement-survey",
+      "guidance": "Use this with the levels from a survey around the tank. Uniform settlement is harmless for the shell, a tilt is mostly harmless too, but bending between neighbouring points makes the shell oval and can jam a floating roof. When R² is below 0.9, leave out the one or two points that do not fit and run it again. It is part of the hosted service.",
+      "updated": "2026-12-23T05:05:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6ca48dfd9e69bb1e",
+      "featured_case": "T-3105-P1",
+      "featured_cases": [
+        {
+          "id": "T-3105-P1",
+          "title": "Example of Figure B-4 with all eight points",
+          "kind": "published",
+          "source": "API Standard 653, 3rd edition with Addendum 1 (2003), Figure B-4 and B.2.2.4 e. The settlements were read from the figure to about 0.02 ft. Diameter and height are not printed, so only R² is compared.",
+          "inputs": {
+            "readings": [
+              {
+                "settlement": {
+                  "value": 399.288,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 335.28,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 274.32,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 109.728,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 213.36,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 259.08,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 335.28,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 381.0,
+                  "unit": "mm"
+                }
+              }
+            ],
+            "diameter": {
+              "value": 22.0,
+              "unit": "m"
+            },
+            "shell_height": {
+              "value": 12.0,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "poor_fit"
+            ],
+            "results": {
+              "fit_quality": {
+                "value": 0.87,
+                "unit": "1",
+                "rel_tol": 0.02
+              }
+            }
+          }
+        },
+        {
+          "id": "T-3105-V1",
+          "title": "Twelve points on a tank of 36 m",
+          "kind": "hand_calculation",
+          "source": "Least squares with numpy, S_i and limit by hand.",
+          "inputs": {
+            "readings": [
+              {
+                "settlement": {
+                  "value": 40.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 52.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 63.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 66.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 60.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 55.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 41.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 33.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 28.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 25.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 27.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "settlement": {
+                  "value": 33.0,
+                  "unit": "mm"
+                }
+              }
+            ],
+            "diameter": {
+              "value": 36.0,
+              "unit": "m"
+            },
+            "shell_height": {
+              "value": 14.0,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "largest_deflection": {
+                "value": 3.10566243,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "worst_point": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "allowable_deflection": {
+                "value": 36.0825687,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 8.60709906,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "fit_quality": {
+                "value": 0.983647287,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "fit_quality_all": {
+                "value": 0.983647287,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tilt_settlement": {
+                "value": 40.1392527,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "lowest_direction": {
+                "value": 91.2362824,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "largest_offset": {
+                "value": 3.15032063,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "mean_settlement": {
+                "value": 43.5833333,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "uniform_settlement": {
+                "value": 25.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-3106",
+      "name": "API 653 tank bottom: edge settlement and bulges",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowable edge settlement of a tank bottom next to the shell, with the direction of the lap welds, and allowable depth of a hollow or bulge in the bottom, by API 653, Appendix B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "edge for a bottom that sinks along the shell, bulge for a hollow or bulge with its own circle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "edge",
+            "bulge"
+          ]
+        },
+        {
+          "name": "settlement",
+          "description": "Measured settlement, or depth or height of the hollow or bulge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "radius",
+          "description": "Width of the settled strip from the shell inwards, or radius of the largest circle inside the bulge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 15.0,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "diameter",
+          "description": "Tank diameter, for the edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "weld_angle",
+          "description": "Angle between a lap weld in the settled strip and the radius: 0 along the radius, 90 along the shell. Left out: no lap weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_settlement",
+          "description": "Allowable settlement or depth.",
+          "unit": "mm",
+          "symbol": "B_all",
+          "symbol_latex": "B_{all}"
+        },
+        {
+          "name": "utilization",
+          "description": "Measured over allowable settlement.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "passes",
+          "description": "1 = within the limit, 0 = repair or closer analysis.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "inspection_limit",
+          "description": "Above this value the welds have to be tested.",
+          "unit": "mm",
+          "symbol": "B_75",
+          "symbol_latex": "B_{75}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "limit_no_weld",
+          "description": "Limit without lap welds or with lap welds along the radius.",
+          "unit": "mm",
+          "symbol": "B_e",
+          "symbol_latex": "B_{e}"
+        },
+        {
+          "name": "limit_parallel_weld",
+          "description": "Limit with lap welds along the shell.",
+          "unit": "mm",
+          "symbol": "B_ew",
+          "symbol_latex": "B_{ew}"
+        },
+        {
+          "name": "repair_weld_limit",
+          "description": "Above this value a repaired shell-to-bottom weld needs an engineer before the water test is waived.",
+          "unit": "mm",
+          "symbol": "B_50",
+          "symbol_latex": "B_{50}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Bulge: B_all = 0.37·R with B in inches and R in feet (30.8 mm per metre)",
+          "latex": "B_{all} = 0.37 \\, R \\quad (B \\text{ in inches}, \\; R \\text{ in feet})"
+        },
+        {
+          "text": "Edge: B_e from Figure B-11, B_ew from Figure B-10, both 2 in up to R = 1.5 ft",
+          "latex": "B_e, \\; B_{ew} = f(D, R), \\quad B_e = B_{ew} = 2 \\text{ in for } R \\le 1.5 \\text{ ft}"
+        },
+        {
+          "text": "B_all = B_e − (B_e − B_ew)·sin α for 20° < α < 70°, B_e below, B_ew above",
+          "latex": "B_{all} = \\begin{cases} B_e & \\alpha \\le 20^\\circ \\\\ B_e - (B_e - B_{ew}) \\sin \\alpha & 20^\\circ < \\alpha < 70^\\circ \\\\ B_{ew} & \\alpha \\ge 70^\\circ \\end{cases}"
+        },
+        {
+          "text": "η = B/B_all, B_75 = 0.75·B_all, B_50 = 0.5·B_e",
+          "latex": "\\eta = \\frac{B}{B_{all}}, \\quad B_{75} = 0.75 \\, B_{all}, \\quad B_{50} = 0.5 \\, B_e"
+        }
+      ],
+      "assumptions": [
+        "The points were read from the printed charts to about 0.05 in (1 mm). Values between the curves are linear, which is slightly on the safe side.",
+        "Tanks wider than 160 ft (48.8 m) use the curve for 160 ft, as in the charts."
+      ],
+      "limitations": [
+        "Follows API 653, 3rd edition with Addendum 1 (2003). Later editions were not read; compare with the edition that applies to your tank.",
+        "An authorized inspector and a tank engineer have to judge the findings. This is only the arithmetic.",
+        "Made for bottoms about 1/4 in (6 mm) thick with little corrosion, up to 3/8 in with reasonable accuracy. Thin spots near a weld need a closer look.",
+        "Measure from the original slope of the bottom, not from a level line, and press the bottom down onto the ground.",
+        "The bulge rule is for bottoms with single-pass lap welds. Next to the shell the strip must not be longer than twice its radius to each side."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 653, Tank Inspection, Repair, Alteration, and Reconstruction, 3rd edition, December 2001, with Addendum 1 (September 2003)",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2003,
+          "section": "B.2.3 to B.2.5, B.3.3 and B.3.4, Figures B-9 to B-11",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.653.2003.pdf",
+          "note": "Limits for bulges and for the settled edge. Curves read from an enlarged scan. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-3105",
+        "mechanical/T-7005",
+        "mechanical/T-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 653 edge settlement",
+        "tank bottom bulge limit",
+        "Figure B-10 edge settlement lap weld",
+        "tank bottom depression depth",
+        "bottom settlement near shell",
+        "罐底边缘沉降",
+        "罐底鼓包",
+        "罐底凹陷允许深度",
+        "在役罐底沉降评定"
+      ],
+      "group": "tank-inspection",
+      "slug": "t-3106-bottom-edge-settlement",
+      "guidance": "Use this inside an empty tank when the bottom has sunk along the shell or has a hollow or a bulge. Put a straight edge on the flat part of the bottom to find where the slope starts. Lap welds that run along the shell crack first, so they get the lower limit. Above 75 % of the limit the welds have to be tested. It is part of the hosted service.",
+      "updated": "2026-12-23T05:05:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "faed9c82be05fbb4",
+      "featured_case": "T-3106-P1",
+      "featured_cases": [
+        {
+          "id": "T-3106-P1",
+          "title": "Tank of 160 ft, strip of 6 ft, no lap weld and lap weld along the shell",
+          "kind": "published",
+          "source": "API Standard 653, 3rd edition with Addendum 1 (2003), Figures B-10 and B-11, ends of the top curves: 6.9 in and 8 in.",
+          "inputs": {
+            "place": "edge",
+            "settlement": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "radius": {
+              "value": 1.8288,
+              "unit": "m"
+            },
+            "diameter": {
+              "value": 48.768,
+              "unit": "m"
+            },
+            "weld_angle": {
+              "value": 0.0,
+              "unit": "deg"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "limit_parallel_weld": {
+                "value": 175.26,
+                "unit": "mm",
+                "rel_tol": 0.01
+              },
+              "limit_no_weld": {
+                "value": 203.2,
+                "unit": "mm",
+                "rel_tol": 0.005
+              },
+              "allowable_settlement": {
+                "value": 203.2,
+                "unit": "mm",
+                "rel_tol": 0.005
+              }
+            }
+          }
+        },
+        {
+          "id": "T-3106-V1",
+          "title": "Lap weld at 45 degrees",
+          "kind": "hand_calculation",
+          "source": "B_e = 5.98 in and B_ew = 4.88 in read at D = 80 ft and R = 6 ft, B = B_e − (B_e − B_ew)·sin 45°.",
+          "inputs": {
+            "place": "edge",
+            "settlement": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "radius": {
+              "value": 1.8288,
+              "unit": "m"
+            },
+            "diameter": {
+              "value": 24.384,
+              "unit": "m"
+            },
+            "weld_angle": {
+              "value": 45.0,
+              "unit": "deg"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "allowable_settlement": {
+                "value": 132.135437,
+                "unit": "mm",
+                "rel_tol": 0.003
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-5202",
+      "name": "API 650 Appendix V stiffening rings: number and spacing",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "How many stiffening rings a storage tank shell needs under vacuum and wind, and how far below the top each ring sits when the courses have different thicknesses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "courses",
+          "description": "Shell courses from the bottom up, one row for each course.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "W_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "W_{i}"
+            },
+            {
+              "name": "thickness",
+              "description": "Nominal thickness of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "external_pressure",
+          "description": "Specified external pressure (vacuum in the tank), without wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_e",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{e}"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Design wind speed, 3-second gust.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "km/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "km/hour"
+          },
+          "default": {
+            "value": 190.0,
+            "reason": "the design wind speed of API 650, 5.2.1 k where the purchaser gives no other",
+            "unit": "km/hour"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the plates at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the shell plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "rings",
+          "description": "Number of rings to place, if not the smallest number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rings_needed",
+          "description": "Smallest number of rings between top and bottom.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_{s}"
+        },
+        {
+          "name": "ring_1",
+          "description": "Distance of ring 1 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_1",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "ring_2",
+          "description": "Distance of ring 2 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_2",
+          "symbol_latex": "y_2"
+        },
+        {
+          "name": "ring_3",
+          "description": "Distance of ring 3 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_3",
+          "symbol_latex": "y_3"
+        },
+        {
+          "name": "ring_4",
+          "description": "Distance of ring 4 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_4",
+          "symbol_latex": "y_4"
+        },
+        {
+          "name": "ring_5",
+          "description": "Distance of ring 5 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_5",
+          "symbol_latex": "y_5"
+        },
+        {
+          "name": "ring_6",
+          "description": "Distance of ring 6 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_6",
+          "symbol_latex": "y_6"
+        },
+        {
+          "name": "ring_7",
+          "description": "Distance of ring 7 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_7",
+          "symbol_latex": "y_7"
+        },
+        {
+          "name": "ring_8",
+          "description": "Distance of ring 8 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_8",
+          "symbol_latex": "y_{8}"
+        },
+        {
+          "name": "ring_9",
+          "description": "Distance of ring 9 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_9",
+          "symbol_latex": "y_{9}"
+        },
+        {
+          "name": "ring_10",
+          "description": "Distance of ring 10 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_10",
+          "symbol_latex": "y_{10}"
+        },
+        {
+          "name": "ring_11",
+          "description": "Distance of ring 11 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_11",
+          "symbol_latex": "y_{11}"
+        },
+        {
+          "name": "ring_12",
+          "description": "Distance of ring 12 from the top of the shell.",
+          "unit": "m",
+          "symbol": "y_12",
+          "symbol_latex": "y_{12}"
+        },
+        {
+          "name": "utilization",
+          "description": "Spacing on the transformed shell over the safe height.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "spacing_thickest",
+          "description": "Largest spacing on the thickest course.",
+          "unit": "m",
+          "symbol": "L_x",
+          "symbol_latex": "L_{x}"
+        },
+        {
+          "name": "one_ring_less",
+          "description": "Thickness of the thinnest course that saves one ring.",
+          "unit": "mm",
+          "symbol": "t_s1",
+          "symbol_latex": "t_{s1}"
+        },
+        {
+          "name": "safe_height",
+          "description": "Largest height without a ring, for the thinnest course.",
+          "unit": "m",
+          "symbol": "H_safe",
+          "symbol_latex": "H_{safe}"
+        },
+        {
+          "name": "transformed_height",
+          "description": "Shell height transformed to the thinnest course.",
+          "unit": "m",
+          "symbol": "H_TS",
+          "symbol_latex": "H_{TS}"
+        },
+        {
+          "name": "transformed_spacing",
+          "description": "Spacing on the thinnest course.",
+          "unit": "m",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "shell_pressure",
+          "description": "Total design pressure on the shell.",
+          "unit": "kPa",
+          "symbol": "P_s",
+          "symbol_latex": "P_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stability_factor",
+          "description": "Stability factor for wind with vacuum.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "decisive_pressure",
+          "description": "Pressure times stability factor that decides.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "thinnest_course",
+          "description": "Thickness of the thinnest course.",
+          "unit": "mm",
+          "symbol": "t_s",
+          "symbol_latex": "t_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H_TS = Σ W_i·(t_s/t_i)^2.5, t_s is the thinnest course",
+          "latex": "H_{TS} = \\sum W_i \\left( \\frac{t_s}{t_i} \\right)^{2.5}"
+        },
+        {
+          "text": "P_s = max(P_e, 1.48·(V/190)² + 0.4·P_e), q = max(ψ·P_s, 3·P_e)",
+          "latex": "P_s = \\max \\left( P_e, \\; 1.48 \\left( \\frac{V}{190} \\right)^2 + 0.4 P_e \\right), \\quad q = \\max (\\psi P_s, \\; 3 P_e)"
+        },
+        {
+          "text": "ψ = 1 for P_e ≤ 0.25 kPa, (P_e + 0.70)/0.95 up to 0.70 kPa, P_e/0.48 ≤ 2.5 above",
+          "latex": "\\psi = \\begin{cases} 1 & P_e \\le 0.25 \\text{ kPa} \\\\ (P_e + 0.70) / 0.95 & P_e \\le 0.70 \\text{ kPa} \\\\ P_e / 0.48 \\le 2.5 & P_e > 0.70 \\text{ kPa} \\end{cases}"
+        },
+        {
+          "text": "H_safe = t_s^2.5·E/(15203·D^1.5·q), N_s = H_TS/H_safe − 1 rounded up",
+          "latex": "H_{safe} = \\frac{t_s^{2.5} E}{15203 \\, D^{1.5} q}, \\quad N_s = \\left\\lceil \\frac{H_{TS}}{H_{safe}} \\right\\rceil - 1"
+        },
+        {
+          "text": "L_s = H_TS/(N + 1), L_x = L_s·(t_x/t_s)^2.5, N = N_g or N_s; η = L_s/H_safe",
+          "latex": "L_s = \\frac{H_{TS}}{N + 1}, \\quad L_x = L_s \\left( \\frac{t_x}{t_s} \\right)^{2.5}, \\quad \\eta = \\frac{L_s}{H_{safe}}"
+        },
+        {
+          "text": "y_k: the point where the transformed height from the top is k·L_s",
+          "latex": "\\int_0^{y_k} \\left( \\frac{t_s}{t(y)} \\right)^{2.5} dy = k L_s"
+        },
+        {
+          "text": "t_s1 = 47.07·(H_TS/N_s·q)^0.4·D^0.6/E^0.4",
+          "latex": "t_{s1} = \\frac{47.07 \\left( \\dfrac{H_{TS}}{N_s} q \\right)^{0.4} D^{0.6}}{E^{0.4}}"
+        }
+      ],
+      "assumptions": [
+        "The rings divide the transformed shell into equal parts. Roof and bottom hold the ends round.",
+        "Nominal thicknesses, unless the purchaser asks for the corroded state."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "From 0.25 kPa to 6.9 kPa of external pressure, and only where the shell buckles elastically (V.8.1.1).",
+        "t_s1 keeps the transformed height. Run the page again with the new plates.",
+        "The size of the rings is in mechanical/T-5203."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "V.8.1, V.8.2.1 and V.10",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Formulas in SI units; the example of V.10 is used as a check. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-5206",
+        "mechanical/T-5203",
+        "mechanical/T-5201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "tank shell stiffener rings vacuum",
+        "API 650 V.8.2.1",
+        "intermediate stiffener spacing external pressure",
+        "transformed shell stiffeners",
+        "vacuum ring spacing tank",
+        "储罐外压加强圈数量",
+        "负压储罐加强圈间距",
+        "罐壁抗真空加强圈"
+      ],
+      "group": "tank-vacuum",
+      "slug": "t-5202-vacuum-ring-spacing",
+      "guidance": "Use this when the page on shell buckling says that the shell is too thin for the vacuum. Rings cut the shell into short pieces that do not buckle. Thin courses need the rings close together, thick ones far apart. Compare the result with thicker plates: one step in thickness often saves several rings. It is part of the hosted service.",
+      "updated": "2026-12-23T05:04:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a15ec9b7449a05ec",
+      "featured_case": "T-5202-P1",
+      "featured_cases": [
+        {
+          "id": "T-5202-P1",
+          "title": "Tank of 75 ft under 0.6 psi, API 650 example V.10",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), V.10 steps 5 to 8: H_TS 43.54 ft, H_safe 5.84 ft, 7 rings, 5.44 ft and 9.77 ft, sixth ring at 32.722 ft and seventh at 38.862 ft from the top.",
+          "inputs": {
+            "diameter": {
+              "value": 22.86,
+              "unit": "m"
+            },
+            "external_pressure": {
+              "value": 4.13685437587,
+              "unit": "kPa"
+            },
+            "wind_speed": {
+              "value": 193.12128,
+              "unit": "km/hour"
+            },
+            "elastic_modulus": {
+              "value": 206842.718795,
+              "unit": "MPa"
+            },
+            "yield_strength": {
+              "value": 248.211262554,
+              "unit": "MPa"
+            },
+            "courses": [
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 10.033,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.3312,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 7.9375,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 7.9375,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 7.9375,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.4384,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 7.9375,
+                  "unit": "mm"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "warnings": [
+              "ring_near_seam"
+            ],
+            "results": {
+              "transformed_height": {
+                "value": 13.270992,
+                "unit": "m",
+                "rel_tol": 0.001
+              },
+              "safe_height": {
+                "value": 1.780032,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "rings_needed": {
+                "value": 7.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "transformed_spacing": {
+                "value": 1.658112,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "spacing_thickest": {
+                "value": 2.977896,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "ring_1": {
+                "value": 1.658112,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "ring_6": {
+                "value": 9.9736656,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "ring_7": {
+                "value": 11.8451376,
+                "unit": "m",
+                "rel_tol": 0.002
+              }
+            }
+          }
+        },
+        {
+          "id": "T-5202-V1",
+          "title": "Wind with a small vacuum decides",
+          "kind": "hand_calculation",
+          "source": "ψ = 1.263, P_s = 1.68 kPa, by hand.",
+          "inputs": {
+            "diameter": {
+              "value": 20.0,
+              "unit": "m"
+            },
+            "external_pressure": {
+              "value": 0.5,
+              "unit": "kPa"
+            },
+            "wind_speed": {
+              "value": 190.0,
+              "unit": "km/hour"
+            },
+            "elastic_modulus": {
+              "value": 200000.0,
+              "unit": "MPa"
+            },
+            "yield_strength": {
+              "value": 250.0,
+              "unit": "MPa"
+            },
+            "courses": [
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 6.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 6.0,
+                  "unit": "mm"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.5,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 6.0,
+                  "unit": "mm"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "results": {
+              "decisive_pressure": {
+                "value": 2.12210526,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "safe_height": {
+                "value": 6.1117687,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "transformed_height": {
+                "value": 8.71784822,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "rings_needed": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 71.3201746,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-5203",
+      "name": "API 650 Appendix V stiffening rings: size and weld",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moment of inertia, area and weld load of a stiffening ring on a storage tank shell under vacuum, for rings between the ends and for the rings at the roof and at the bottom.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "Ring between the ends, at the roof or at the bottom.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "intermediate",
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_pressure",
+          "description": "Total design pressure on the shell, from mechanical/T-5202.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 17.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{s}"
+        },
+        {
+          "name": "transformed_height",
+          "description": "Transformed height of the shell, from mechanical/T-5202.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_TS",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{TS}"
+        },
+        {
+          "name": "thinnest_course",
+          "description": "Thickness of the thinnest course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the shell where the ring sits.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "ring_spacing",
+          "description": "Spacing of the rings, for a ring between the ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "buckling_height",
+          "description": "Height for the number of buckling waves: the whole shell, or the ring spacing.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "whole_shell",
+            "ring_spacing"
+          ],
+          "default": {
+            "value": "whole_shell",
+            "reason": "the text of API 650, V.8.2.2.1; it gives fewer waves and stronger rings"
+          }
+        },
+        {
+          "name": "shell_height",
+          "description": "Height of the shell, for a ring at the top or bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the plates at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Smallest yield strength of ring and plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "roof_area",
+          "description": "Area of the roof strip that helps the top ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from the roof",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "bottom_plate",
+          "description": "Thickness of the bottom plate that helps the bottom ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from the bottom",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "ring_area",
+          "description": "Area of the ring alone, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "region_inertia",
+          "description": "Moment of inertia of ring and shell strip together, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_g",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{g}"
+        },
+        {
+          "name": "first_moment",
+          "description": "First moment of area of the ring, for the weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_s",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "q_{s}"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Thickness of the ring at the weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_inertia",
+          "description": "Moment of inertia needed by ring and shell strip.",
+          "unit": "cm**4",
+          "symbol": "I_req",
+          "symbol_latex": "I_{req}"
+        },
+        {
+          "name": "required_ring_area",
+          "description": "Area needed by the ring alone.",
+          "unit": "mm**2",
+          "symbol": "A_st",
+          "symbol_latex": "A_{st}"
+        },
+        {
+          "name": "utilization",
+          "description": "Needed over given value, the larger one.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "required_region_area",
+          "description": "Area needed by ring and strips.",
+          "unit": "mm**2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "helping_area",
+          "description": "Area of the strips of shell, roof and bottom that help.",
+          "unit": "mm**2",
+          "symbol": "A_h",
+          "symbol_latex": "A_{h}"
+        },
+        {
+          "name": "shell_width",
+          "description": "Width of the shell strip on each side.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "radial_load",
+          "description": "Load of the shell on the ring.",
+          "unit": "kN/m",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "weld_load",
+          "description": "Load on the welds of the ring.",
+          "unit": "kN/m",
+          "symbol": "W_w",
+          "symbol_latex": "W_{w}"
+        },
+        {
+          "name": "smallest_weld",
+          "description": "Smallest leg of the fillet welds.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "waves_squared",
+          "description": "Square of the number of buckling waves, 4 to 100.",
+          "unit": "1",
+          "symbol": "N²",
+          "symbol_latex": "N^2"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable compression.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_c"
+        },
+        {
+          "name": "ring_shear",
+          "description": "Shear in the ring from 2 % of its compression.",
+          "unit": "kN",
+          "symbol": "v_s",
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "weld_shear_flow",
+          "description": "Shear flow in the weld.",
+          "unit": "kN/m",
+          "symbol": "V_s2",
+          "symbol_latex": "V_{s2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N² = √(445·D³/(t_s·H_TS²)), at least 4 and at most 100; with L_s in place of H_TS if you choose the ring spacing",
+          "latex": "N^2 = \\sqrt{\\frac{445 D^3}{t_s H_{TS}^2}}, \\quad 4 \\le N^2 \\le 100"
+        },
+        {
+          "text": "Q = P_s·L_s between the ends, Q = P_s·H/4 at the top and bottom",
+          "latex": "Q = \\begin{cases} P_s L_s & \\text{between the ends} \\\\ P_s H / 4 & \\text{top and bottom} \\end{cases}"
+        },
+        {
+          "text": "I_req = 37.5·Q·D³/(E·(N² − 1)), Q in N/m, D in m, E in MPa, I in cm⁴",
+          "latex": "I_{req} = \\frac{37.5 \\, Q D^3}{E (N^2 - 1)}"
+        },
+        {
+          "text": "A_req = Q·D/(2·f_c), f_c = max(0.4·F_y, 103 MPa), at the top max(0.6·F_y, 140 MPa)",
+          "latex": "A_{req} = \\frac{Q D}{2 f_c}, \\quad f_c = \\begin{cases} \\max (0.6 F_y, \\; 140 \\text{ MPa}) & \\text{top} \\\\ \\max (0.4 F_y, \\; 103 \\text{ MPa}) & \\text{elsewhere} \\end{cases}"
+        },
+        {
+          "text": "w = 13.4·√(D·t), A_h = 2·w·t between the ends, w·t + A_r at the top, w·t + 16·t_b² at the bottom",
+          "latex": "w = 13.4 \\sqrt{D t}, \\quad A_h = \\begin{cases} 2 w t & \\text{between the ends} \\\\ w t + A_r & \\text{top} \\\\ w t + 16 t_b^2 & \\text{bottom} \\end{cases}"
+        },
+        {
+          "text": "A_st = max(A_req − A_h, 0.5·A_req) between the ends and at the top, max(A_req − A_h, 0) at the bottom",
+          "latex": "A_{st} = \\max (A_{req} - A_h, \\; 0.5 A_{req}), \\quad A_{st} = \\max (A_{req} - A_h, \\; 0) \\text{ at the bottom}"
+        },
+        {
+          "text": "W_w = √(Q² + V_s2²), V_s2 = v_s·q_s/I_g, v_s = 0.01·P_s·L_s·D, a_min = min(t, t_g, 6 mm)",
+          "latex": "W_w = \\sqrt{Q^2 + V_{s2}^2}, \\quad V_{s2} = \\frac{v_s q_s}{I_g}, \\quad v_s = 0.01 P_s L_s D, \\quad a_{min} = \\min (t, t_g, 6 \\text{ mm})"
+        }
+      ],
+      "assumptions": [
+        "Ring, shell strip and end plates work together. The roof does not count for the moment of inertia."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "The text of V.8.2.2.1 counts the waves with the transformed height of the shell, the example of V.10 with the ring spacing. The second one can halve the needed moment of inertia. Settle it with the purchaser.",
+        "Half of the needed area at the top follows the example of V.10. The text asks for it only between the ends.",
+        "A ring without an outer flange needs bracing if it sticks out more than 16 times its thickness (V.8.2.5).",
+        "Other loads on the ring, for example from stairs, add to the load on the weld.",
+        "At the top, V.7 can ask for more area because of the load on the roof. See mechanical/T-5204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "V.8.2.2 to V.8.2.5 and V.10",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Formulas in SI units; the example of V.10 is used as a check. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-5202",
+        "mechanical/T-5204",
+        "mechanical/T-5004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 650 V.8.2.2 ring moment of inertia",
+        "tank vacuum stiffener size",
+        "end stiffener tank external pressure",
+        "stiffener attachment weld V.8.2.4",
+        "ring area tank shell vacuum",
+        "外压加强圈惯性矩",
+        "罐壁加强圈截面积",
+        "负压储罐加强圈尺寸"
+      ],
+      "group": "tank-vacuum",
+      "slug": "t-5203-vacuum-ring-size",
+      "guidance": "Use this after the page on ring spacing. The ring must be stiff enough to stay round and strong enough for the pressure from both sides. A strip of the shell helps it. Enter the moment of inertia of ring and strip together to check a section. The rings at the roof and at the bottom are often there already as a top angle or bottom plate. It is part of the hosted service.",
+      "updated": "2026-12-23T05:04:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "46ace2c0414071b2",
+      "featured_case": "T-5203-P1",
+      "featured_cases": [
+        {
+          "id": "T-5203-P1",
+          "title": "Ring between the ends, API 650 example V.10",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), V.10 steps 10 to 14: N² = 100, Q = 69.1 lb/in, 6.36 in⁴, 2.16 in² for the region, at least 1.08 in² for the ring. The areas are scaled from the 14,400 psi of the example to the 103 MPa that V.2 allows as a minimum.",
+          "inputs": {
+            "diameter": {
+              "value": 22.86,
+              "unit": "m"
+            },
+            "shell_pressure": {
+              "value": 4.13685437587,
+              "unit": "kPa"
+            },
+            "transformed_height": {
+              "value": 14.6304,
+              "unit": "m"
+            },
+            "thinnest_course": {
+              "value": 10.033,
+              "unit": "mm"
+            },
+            "shell_thickness": {
+              "value": 10.033,
+              "unit": "mm"
+            },
+            "elastic_modulus": {
+              "value": 206842.718795,
+              "unit": "MPa"
+            },
+            "yield_strength": {
+              "value": 248.211262554,
+              "unit": "MPa"
+            },
+            "place": "intermediate",
+            "ring_spacing": {
+              "value": 2.92608,
+              "unit": "m"
+            },
+            "buckling_height": "ring_spacing"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "waves_squared": {
+                "value": 100.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "radial_load": {
+                "value": 12.1012643,
+                "unit": "kN/m",
+                "rel_tol": 0.002
+              },
+              "required_inertia": {
+                "value": 264.723187,
+                "unit": "cm**4",
+                "rel_tol": 0.005
+              },
+              "required_region_area": {
+                "value": 1343.27655,
+                "unit": "mm**2",
+                "rel_tol": 0.003
+              },
+              "required_ring_area": {
+                "value": 671.638277,
+                "unit": "mm**2",
+                "rel_tol": 0.003
+              }
+            }
+          }
+        },
+        {
+          "id": "T-5203-V1",
+          "title": "Ring with its weld, checked",
+          "kind": "hand_calculation",
+          "source": "0.4·F_y = 100 MPa is below 103 MPa, so 103 MPa counts. Weld from Q and the shear flow.",
+          "inputs": {
+            "diameter": {
+              "value": 20.0,
+              "unit": "m"
+            },
+            "shell_pressure": {
+              "value": 3.0,
+              "unit": "kPa"
+            },
+            "transformed_height": {
+              "value": 9.0,
+              "unit": "m"
+            },
+            "thinnest_course": {
+              "value": 6.0,
+              "unit": "mm"
+            },
+            "shell_thickness": {
+              "value": 6.0,
+              "unit": "mm"
+            },
+            "elastic_modulus": {
+              "value": 200000.0,
+              "unit": "MPa"
+            },
+            "yield_strength": {
+              "value": 250.0,
+              "unit": "MPa"
+            },
+            "place": "intermediate",
+            "ring_spacing": {
+              "value": 1.8,
+              "unit": "m"
+            },
+            "ring_area": {
+              "value": 900.0,
+              "unit": "mm**2"
+            },
+            "region_inertia": {
+              "value": 200.0,
+              "unit": "cm**4"
+            },
+            "first_moment": {
+              "value": 15.0,
+              "unit": "cm**3"
+            },
+            "ring_thickness": {
+              "value": 8.0,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "waves_squared": {
+                "value": 85.5868149,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "required_inertia": {
+                "value": 95.7596052,
+                "unit": "cm**4",
+                "rel_tol": 1e-06
+              },
+              "required_region_area": {
+                "value": 524.271845,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "required_ring_area": {
+                "value": 262.135922,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "weld_load": {
+                "value": 9.73498844,
+                "unit": "kN/m",
+                "rel_tol": 1e-06
+              },
+              "smallest_weld": {
+                "value": 6.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 47.8798026,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-6012",
+      "name": "API 650 Appendix E complete earthquake check of a tank",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete earthquake check of a welded storage tank from ground motion and geometry in one run: accelerations, base shear and moment, hoop stress in all courses, uplift or anchors, shell compression, sliding and freeboard.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Highest design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "courses",
+          "description": "Shell courses from the bottom up, one row for each course, without corrosion allowance.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_{i}"
+            },
+            {
+              "name": "thickness",
+              "description": "Thickness without corrosion allowance.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t_{i}"
+            },
+            {
+              "name": "design_stress",
+              "description": "Allowable stress for the product.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_d",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "S_{d}"
+            },
+            {
+              "name": "yield_strength",
+              "description": "Yield strength.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F_y",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "F_y"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "short_acceleration",
+          "description": "Mapped acceleration for 0.2 s in g.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{S}"
+        },
+        {
+          "name": "one_second_acceleration",
+          "description": "Mapped acceleration for 1 s in g.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{1}"
+        },
+        {
+          "name": "peak_acceleration",
+          "description": "Peak ground acceleration in g, for sites without the two map values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{P}"
+        },
+        {
+          "name": "short_site_factor",
+          "description": "Site factor for short periods.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "long_site_factor",
+          "description": "Site factor for a period of 1 s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{v}"
+        },
+        {
+          "name": "site_class",
+          "description": "Soil of the site.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A_D",
+            "E_F"
+          ],
+          "default": {
+            "value": "A_D",
+            "reason": "soil of site class A to D"
+          }
+        },
+        {
+          "name": "transition_period",
+          "description": "Long-period transition period. Needed with map values, 4 s with a peak acceleration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_L",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{L}"
+        },
+        {
+          "name": "scaling_factor",
+          "description": "Scaling from the map to the design level. Left out: 2/3 with map values, 1 with a peak acceleration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "damping_factor",
+          "description": "Factor from 5 % to 0.5 % damping for sloshing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "the value of API 650, Appendix E",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "use_group",
+          "description": "Seismic use group. It sets the importance factor to 1.0, 1.25 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ],
+          "default": {
+            "value": "I",
+            "reason": "tank without special importance"
+          }
+        },
+        {
+          "name": "vertical",
+          "description": "Count the vertical acceleration of 0.14·S_DS?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "API 650 counts it where the purchaser asks for it"
+          }
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency of the vertical welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "API 650, 5.6.3 has none; Appendix A uses 0.85, or 0.70 without spot radiography",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shell_weight",
+          "description": "Weight of shell and attached parts. Left out, the plates alone count.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "roof_weight",
+          "description": "Weight of the roof that the shell carries.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without a fixed roof",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{r}"
+        },
+        {
+          "name": "roof_centroid",
+          "description": "Height of the centre of the roof. Left out, the top of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "X_{r}"
+        },
+        {
+          "name": "bottom_weight",
+          "description": "Weight of the bottom plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_f",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{f}"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Internal design pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_i",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tank without internal pressure",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{i}"
+        },
+        {
+          "name": "annular_thickness",
+          "description": "Thickness of the bottom plate under the shell, without corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{a}"
+        },
+        {
+          "name": "annular_yield",
+          "description": "Yield strength of the bottom plate. Left out, that of the bottom course.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ya",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{ya}"
+        },
+        {
+          "name": "annular_width",
+          "description": "Width of the thicker plate inside the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_a"
+        },
+        {
+          "name": "anchors",
+          "description": "Number of anchors. Left out, the tank stands without anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{A}"
+        },
+        {
+          "name": "anchor_yield",
+          "description": "Yield strength of the anchors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "anchor_area",
+          "description": "Root area of one anchor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "friction",
+          "description": "Friction between bottom and foundation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.4,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the largest value that API 650 allows",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "freeboard",
+          "description": "Height from the liquid to the lowest part of the roof. Left out, to the top of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "passes",
+          "description": "1 if all checks of this page pass, otherwise 0.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "largest_utilization",
+          "description": "Largest of the utilizations below.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "hoop_utilization",
+          "description": "Hoop stress in the worst course.",
+          "unit": "percent",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "hoop_course",
+          "description": "Number of the worst course, from the bottom.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "stability_utilization",
+          "description": "Anchorage ratio over 1.54, without anchors.",
+          "unit": "percent",
+          "symbol": "η_J",
+          "symbol_latex": "\\eta_J"
+        },
+        {
+          "name": "compression_utilization",
+          "description": "Compression in the bottom course.",
+          "unit": "percent",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "anchor_utilization",
+          "description": "Anchors, if their area is given.",
+          "unit": "percent",
+          "symbol": "η_A",
+          "symbol_latex": "\\eta_A"
+        },
+        {
+          "name": "sliding_utilization",
+          "description": "Base shear over friction.",
+          "unit": "percent",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "required_freeboard",
+          "description": "Freeboard that has to be there.",
+          "unit": "m",
+          "symbol": "h_req",
+          "symbol_latex": "h_{req}"
+        },
+        {
+          "name": "wave_height",
+          "description": "Height of the sloshing wave.",
+          "unit": "m",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "base_shear",
+          "description": "Base shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "ringwall_moment",
+          "description": "Overturning moment at the base of the shell.",
+          "unit": "kN*m",
+          "symbol": "M_rw",
+          "symbol_latex": "M_{rw}"
+        },
+        {
+          "name": "slab_moment",
+          "description": "Overturning moment for a slab or pile cap.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_{s}"
+        },
+        {
+          "name": "anchor_load",
+          "description": "Load on one anchor.",
+          "unit": "kN",
+          "symbol": "P_AB",
+          "symbol_latex": "P_{AB}"
+        },
+        {
+          "name": "required_area",
+          "description": "Root area needed by one anchor.",
+          "unit": "mm**2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "impulsive_acceleration",
+          "description": "Impulsive design acceleration in g.",
+          "unit": "1",
+          "symbol": "A_i",
+          "symbol_latex": "A_{i}"
+        },
+        {
+          "name": "convective_acceleration",
+          "description": "Convective design acceleration in g.",
+          "unit": "1",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "convective_period",
+          "description": "Sloshing period.",
+          "unit": "s",
+          "symbol": "T_C",
+          "symbol_latex": "T_{C}"
+        },
+        {
+          "name": "anchorage_ratio",
+          "description": "Anchorage ratio.",
+          "unit": "1",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "compression_stress",
+          "description": "Compression in the bottom course.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "ring_width",
+          "description": "Width of thicker plate needed inside the shell.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shell_weight_used",
+          "description": "Weight of the shell in this run.",
+          "unit": "kN",
+          "symbol": "W_s,u",
+          "symbol_latex": "W_{s,u}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_C = 1.8·K_s·√D, K_s = 0.578/√tanh(3.68·H/D)",
+          "latex": "T_C = 1.8 K_s \\sqrt{D}, \\quad K_s = \\frac{0.578}{\\sqrt{\\tanh (3.68 H / D)}}"
+        },
+        {
+          "text": "A_i = S_DS·I/R_wi ≥ 0.007, A_c = K·S_D1/T_C·min(1, T_L/T_C)·I/2 ≤ A_i, R_wi = 3.5 without and 4 with anchors",
+          "latex": "A_i = \\frac{S_{DS} I}{R_{wi}} \\ge 0.007, \\quad A_c = \\frac{K S_{D1} I}{2 \\, T_C} \\min \\left( 1, \\frac{T_L}{T_C} \\right) \\le A_i"
+        },
+        {
+          "text": "V = √[(A_i·(W_s + W_r + W_f + W_i))² + (A_c·W_c)²], M_rw from the same weights and their heights",
+          "latex": "V = \\sqrt{\\left[ A_i (W_s + W_r + W_f + W_i) \\right]^2 + (A_c W_c)^2}"
+        },
+        {
+          "text": "σ_h = [N_h + √(N_i² + N_c² + (A_v·N_h)²)]/t ≤ E·min(1.33·S_d, 0.9·F_y) in each course",
+          "latex": "\\sigma_h = \\frac{N_h + \\sqrt{N_i^2 + N_c^2 + (A_v N_h)^2}}{t} \\le E \\min (1.33 S_d, \\; 0.9 F_y)"
+        },
+        {
+          "text": "J = M_rw/(D²·[w_t·(1 − 0.4·A_v) + w_a − 0.4·w_int]) ≤ 1.54 without anchors",
+          "latex": "J = \\frac{M_{rw}}{D^2 \\left[ w_t (1 - 0.4 A_v) + w_a - 0.4 w_{int} \\right]} \\le 1.54"
+        },
+        {
+          "text": "σ_c ≤ F_c in the bottom course; P_AB = (1.273·M_rw/D² − w_t·(1 − 0.4·A_v) + w_int)·π·D/n_A with anchors",
+          "latex": "\\sigma_c \\le F_c, \\quad P_{AB} = \\left[ \\frac{1.273 M_{rw}}{D^2} - w_t (1 - 0.4 A_v) + w_{int} \\right] \\frac{\\pi D}{n_A}"
+        },
+        {
+          "text": "η_s = V/[μ·(W_s + W_r + W_f + W_p)·(1 − 0.4·A_v)], δ_s = 0.5·D·A_f",
+          "latex": "\\eta_s = \\frac{V}{\\mu (W_s + W_r + W_f + W_p)(1 - 0.4 A_v)}, \\quad \\delta_s = 0.5 D A_f"
+        }
+      ],
+      "assumptions": [
+        "The steps are the same as in mechanical/T-6001 to T-6010, one after the other.",
+        "The annular plate counts for no more than the thickness of the bottom course."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Movements of pipes, the foundation and the roof structure are not checked. See mechanical/T-6011 and T-6010.",
+        "The weight from the plates leaves out wind girders, stairs and insulation. Enter shell_weight if they matter.",
+        "Local seismic rules can ask for other ground motions or load factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix E and Appendix EC",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Method. Every step is cross-checked against the single calculations, which carry the examples of Appendix EC. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-6004",
+        "mechanical/T-6006",
+        "mechanical/T-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 650 Appendix E complete check",
+        "tank seismic design all in one",
+        "storage tank earthquake design",
+        "tank seismic verification courses anchors freeboard",
+        "储罐抗震完整校核",
+        "储罐抗震一次算完",
+        "API 650 附录 E 抗震",
+        "储罐地震验算"
+      ],
+      "group": "tank-seismic",
+      "slug": "t-6012-complete-seismic-check",
+      "guidance": "Use this to check a whole tank for an earthquake in one run instead of passing numbers from page to page. Start without anchors. If the anchorage ratio is too high, try a thicker annular plate or a wider tank first, then add anchors. Look at the freeboard as well: a wave that hits the roof is a common damage. It is part of the hosted service.",
+      "updated": "2026-12-23T05:04:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5367d579b45df334",
+      "featured_case": "T-6012-V1",
+      "featured_cases": [
+        {
+          "id": "T-6012-V1",
+          "title": "Low seismic zone with a peak ground acceleration",
+          "kind": "hand_calculation",
+          "source": "T_C, A_i = 2.5·0.1/3.5 and A_c = 1.5·S_D1/T_C·4/T_C/2 by hand; the tank passes.",
+          "inputs": {
+            "diameter": {
+              "value": 20.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 7.0,
+              "unit": "m"
+            },
+            "specific_gravity": 0.9,
+            "courses": [
+              {
+                "height": {
+                  "value": 2.0,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.0,
+                  "unit": "mm"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "yield_strength": {
+                  "value": 250.0,
+                  "unit": "MPa"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.0,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.0,
+                  "unit": "mm"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "yield_strength": {
+                  "value": 250.0,
+                  "unit": "MPa"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.0,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.0,
+                  "unit": "mm"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "yield_strength": {
+                  "value": 250.0,
+                  "unit": "MPa"
+                }
+              },
+              {
+                "height": {
+                  "value": 2.0,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 8.0,
+                  "unit": "mm"
+                },
+                "design_stress": {
+                  "value": 160.0,
+                  "unit": "MPa"
+                },
+                "yield_strength": {
+                  "value": 250.0,
+                  "unit": "MPa"
+                }
+              }
+            ],
+            "roof_weight": {
+              "value": 500.0,
+              "unit": "kN"
+            },
+            "annular_thickness": {
+              "value": 10.0,
+              "unit": "mm"
+            },
+            "peak_acceleration": 0.1,
+            "short_site_factor": 1.0,
+            "long_site_factor": 1.5
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "passes": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "convective_period": {
+                "value": 5.02133776,
+                "unit": "s",
+                "rel_tol": 1e-06
+              },
+              "impulsive_acceleration": {
+                "value": 0.0714285714,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "convective_acceleration": {
+                "value": 0.0223091825,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-9101",
+      "name": "API 620 compression ring at roof or bottom",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ring force, needed steel area and needed width at the corner between a conical or spherical roof or bottom and the cylindrical wall of a low-pressure storage tank, by API 620, 5.12.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tank_radius",
+          "description": "Inside radius of the cylindrical wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "m"
+          },
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure at the corner, gas and liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "head_shape",
+          "description": "Shape of the roof or bottom at the corner.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sphere",
+            "cone"
+          ]
+        },
+        {
+          "name": "sphere_radius",
+          "description": "Radius of a spherical roof or bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "half_angle",
+          "description": "Half of the apex angle of a cone, from the axis to the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_c",
+          "unit": "deg",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_c"
+        },
+        {
+          "name": "head_thickness",
+          "description": "Thickness of the roof or bottom plate at the corner, with corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall at the corner, with corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_c"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance given",
+            "unit": "mm"
+          },
+          "symbol_latex": "CA"
+        },
+        {
+          "name": "head_joints",
+          "description": "Joints of the roof or bottom plates near the corner: butt or lap welds.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "butt",
+            "lap"
+          ]
+        },
+        {
+          "name": "dead_load",
+          "description": "Weight of the roof per plan area. It takes away from the pressure. For a bottom use a negative value for the weight below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "kPa",
+          "default": {
+            "value": 0.0,
+            "reason": "weight neglected, on the safe side for a roof",
+            "unit": "kPa"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "added_area",
+          "description": "Net area of an added angle, bar or girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_a",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing added",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "added_width",
+          "description": "Horizontal width that the added part brings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing added",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{a}"
+        },
+        {
+          "name": "allowable_tension",
+          "description": "Allowable tensile stress S_ts, only used when the corner is pulled.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_ts",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{ts}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency of the radial joints, only used when the corner is pulled.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "fully radiographed butt joints",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Needed over provided area.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "passes",
+          "description": "1 = area and width are enough, 0 = not.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "ring_force",
+          "description": "Force around the corner, negative for compression.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "required_area",
+          "description": "Needed area of the corner without corrosion allowance.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "plate_area",
+          "description": "Area of roof and wall plate that helps.",
+          "unit": "mm**2",
+          "symbol": "A_p",
+          "symbol_latex": "A_{p}"
+        },
+        {
+          "name": "additional_area",
+          "description": "Area that an added part must bring.",
+          "unit": "mm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "required_projection",
+          "description": "Smallest width of the corner seen from above.",
+          "unit": "mm",
+          "symbol": "b_min",
+          "symbol_latex": "b_{min}"
+        },
+        {
+          "name": "projection",
+          "description": "Width of the corner seen from above.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "head_width",
+          "description": "Helping width of the roof or bottom plate.",
+          "unit": "mm",
+          "symbol": "w_h",
+          "symbol_latex": "w_{h}"
+        },
+        {
+          "name": "wall_width",
+          "description": "Helping height of the wall.",
+          "unit": "mm",
+          "symbol": "w_c",
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "meridional_force",
+          "description": "Unit force along the meridian of the roof or bottom.",
+          "unit": "N/mm",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "latitudinal_force",
+          "description": "Unit force around the roof or bottom.",
+          "unit": "N/mm",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "wall_force",
+          "description": "Unit force around the wall.",
+          "unit": "N/mm",
+          "symbol": "T_2s",
+          "symbol_latex": "T_{2s}"
+        },
+        {
+          "name": "head_angle",
+          "description": "Angle between the plate and the vertical.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Sphere: R_2 = R_s, cos α = R_c/R_s. Cone: R_2 = R_c/cos α, α = α_c",
+          "latex": "R_2 = \\begin{cases} R_s, \\; \\cos \\alpha = R_c / R_s & \\text{sphere} \\\\ R_c / \\cos \\alpha, \\; \\alpha = \\alpha_c & \\text{cone} \\end{cases}"
+        },
+        {
+          "text": "T_1 = R_2/2·(P − g), T_2 = R_2·P − T_1 (sphere) or R_2·P (cone), T_2s = P·R_c",
+          "latex": "T_1 = \\frac{R_2}{2} (P - g), \\quad T_2 = \\begin{cases} R_2 P - T_1 & \\text{sphere} \\\\ R_2 P & \\text{cone} \\end{cases}, \\quad T_{2s} = P R_c"
+        },
+        {
+          "text": "w_h = 0.6·√(R_2·(t_h − c)), w_c = 0.6·√(R_c·(t_c − c))",
+          "latex": "w_h = 0.6 \\sqrt{R_2 (t_h - c)}, \\quad w_c = 0.6 \\sqrt{R_c (t_c - c)}"
+        },
+        {
+          "text": "Q = T_2·w_h + T_2s·w_c − T_1·R_c·sin α",
+          "latex": "Q = T_2 w_h + T_{2s} w_c - T_1 R_c \\sin \\alpha"
+        },
+        {
+          "text": "A_c = |Q|/15000 psi for Q < 0, Q/(S_ts·E) for Q > 0",
+          "latex": "A_c = \\begin{cases} |Q| / 15000 \\text{ psi} & Q < 0 \\\\ Q / (S_{ts} E) & Q > 0 \\end{cases}"
+        },
+        {
+          "text": "A_p = w_h·(t_h − c) + w_c·(t_c − c), without the first part for lap welds in compression",
+          "latex": "A_p = w_h (t_h - c) + w_c (t_c - c)"
+        },
+        {
+          "text": "η = A_c/(A_p + A_a), A_r = A_c − A_p ≥ 0, b = w_h·sin α + b_a ≥ b_min = 0.015·R_c",
+          "latex": "\\eta = \\frac{A_c}{A_p + A_a}, \\quad A_r = A_c - A_p \\ge 0, \\quad b = w_h \\sin \\alpha + b_a \\ge 0.015 \\, R_c"
+        }
+      ],
+      "assumptions": [
+        "The pressure is the same on the roof and on the wall next to the corner.",
+        "Lap-welded plates do not help against compression, but their force counts (5.12.2, footnote 18)."
+      ],
+      "limitations": [
+        "Follows API 620, 10th edition (2002). Later editions were not read; compare with the edition that applies to your tank.",
+        "Not for a rounded knuckle; its thickness follows from mechanical/T-2105.",
+        "The centre of the added part must lie close to the corner: at most 1.5 times the mean plate thickness off (5.12.5.2). This is not checked.",
+        "A part that sticks out more than 16 times its thickness needs brackets (5.12.5.8). They are not sized here.",
+        "Wind, snow and vacuum are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 620, Design and Construction of Large, Welded, Low-Pressure Storage Tanks, 10th edition, February 2002",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2002,
+          "section": "5.12.1 to 5.12.5, Appendix F.4",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.620.2002.pdf",
+          "note": "Compression ring region and its three worked examples. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2105",
+        "mechanical/T-4003",
+        "mechanical/T-9102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 620 compression ring",
+        "compression-ring region roof to shell",
+        "low-pressure tank roof corner area",
+        "API 620 5.12.4 circumferential force Q",
+        "dome roof tank compression bar",
+        "低压储罐抗压环",
+        "API 620 抗压环面积",
+        "低压储罐罐顶连接处加强"
+      ],
+      "group": "tank-roofs",
+      "slug": "t-9101-low-pressure-compression-ring",
+      "guidance": "Use this for the corner between a cone or dome roof and the wall of a low-pressure tank. The roof pulls the corner inwards, and the ring of steel there must take this force. If the plates are not enough, thicken them near the corner or add an angle or a bar. Lap-welded roof plates do not count. It is part of the hosted service.",
+      "updated": "2026-12-23T05:05:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "d50d6718412981df",
+      "featured_case": "T-9101-P1",
+      "featured_cases": [
+        {
+          "id": "T-9101-P1",
+          "title": "Dome roof of 30 ft radius on a tank of 30 ft, 5 psi",
+          "kind": "published",
+          "source": "API Standard 620, 10th edition (2002), F.4.1. The printed force is rounded to 133,000 lb.",
+          "inputs": {
+            "tank_radius": {
+              "value": 4.572,
+              "unit": "m"
+            },
+            "pressure": {
+              "value": 34.4737864658,
+              "unit": "kPa"
+            },
+            "head_shape": "sphere",
+            "head_thickness": {
+              "value": 6.35,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 6.35,
+              "unit": "mm"
+            },
+            "corrosion_allowance": {
+              "value": 1.5875,
+              "unit": "mm"
+            },
+            "head_joints": "butt",
+            "allowable_tension": {
+              "value": 110.316116691,
+              "unit": "MPa"
+            },
+            "sphere_radius": {
+              "value": 9.144,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "ring_too_small"
+            ],
+            "results": {
+              "ring_force": {
+                "value": -591.613475,
+                "unit": "kN",
+                "rel_tol": 0.004
+              },
+              "required_area": {
+                "value": 5716.1176,
+                "unit": "mm**2",
+                "rel_tol": 0.004
+              },
+              "plate_area": {
+                "value": 1019.3528,
+                "unit": "mm**2",
+                "rel_tol": 0.005
+              },
+              "additional_area": {
+                "value": 4696.7648,
+                "unit": "mm**2",
+                "rel_tol": 0.004
+              },
+              "head_width": {
+                "value": 124.46,
+                "unit": "mm",
+                "rel_tol": 0.01
+              },
+              "wall_width": {
+                "value": 88.9,
+                "unit": "mm",
+                "rel_tol": 0.01
+              },
+              "required_projection": {
+                "value": 68.58,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "projection": {
+                "value": 107.95,
+                "unit": "mm",
+                "rel_tol": 0.01
+              },
+              "meridional_force": {
+                "value": 157.614152,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              },
+              "wall_force": {
+                "value": 157.614152,
+                "unit": "N/mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "T-9101-V1",
+          "title": "Hemisphere: the corner is pulled",
+          "kind": "hand_calculation",
+          "source": "sin α = 0, so Q = T_2·w_h + T_2s·w_c.",
+          "inputs": {
+            "tank_radius": {
+              "value": 10.0,
+              "unit": "m"
+            },
+            "pressure": {
+              "value": 50.0,
+              "unit": "kPa"
+            },
+            "head_shape": "sphere",
+            "sphere_radius": {
+              "value": 10.0,
+              "unit": "m"
+            },
+            "head_thickness": {
+              "value": 14.0,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 14.0,
+              "unit": "mm"
+            },
+            "corrosion_allowance": {
+              "value": 2.0,
+              "unit": "mm"
+            },
+            "head_joints": "lap",
+            "allowable_tension": {
+              "value": 110.0,
+              "unit": "MPa"
+            },
+            "joint_efficiency": 0.85
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "ring_force": {
+                "value": 155.884573,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "required_area": {
+                "value": 1667.21468,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "plate_area": {
+                "value": 4988.30633,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 33.4224599,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "passes": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-9302",
+      "name": "EN 1991-4 silo discharge: patch load and eccentric outlet",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Uneven pressure on the wall of a slender circular metal silo during discharge by EN 1991-4: patch load, the uniform increase that can replace it, and the pressures of an eccentric flow channel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the silo.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 80.0,
+            "unit": "m"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the vertical wall from the equivalent surface down to the hopper.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the point below the equivalent surface of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Unit weight of the solid, upper value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "wall_friction",
+          "description": "Wall friction coefficient, lower value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Lateral pressure ratio, upper value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "internal_friction",
+          "description": "Angle of internal friction of the solid, upper value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_i",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 70.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_i"
+        },
+        {
+          "name": "patch_factor",
+          "description": "Patch load factor of the solid, EN 1991-4 Table E.1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_op",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{op}"
+        },
+        {
+          "name": "filling_eccentricity",
+          "description": "Largest eccentricity of the pile while filling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "filled in the middle",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{f}"
+        },
+        {
+          "name": "outlet_eccentricity",
+          "description": "Eccentricity of the centre of the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "outlet in the middle",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{o}"
+        },
+        {
+          "name": "assessment_class",
+          "description": "Action assessment class 2 or 3. Class 2 uses the simple flow channel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "channel_ratio",
+          "description": "Radius of the flow channel over radius of the silo, for class 3. Run 0.25, 0.4 and 0.6.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the middle one of the three recommended values; run all three",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "discharge_pressure",
+          "description": "Even horizontal pressure during discharge.",
+          "unit": "kPa",
+          "symbol": "p_he",
+          "symbol_latex": "p_{he}"
+        },
+        {
+          "name": "discharge_friction",
+          "description": "Even wall friction during discharge.",
+          "unit": "kPa",
+          "symbol": "p_we",
+          "symbol_latex": "p_{we}"
+        },
+        {
+          "name": "patch_pressure",
+          "description": "Largest patch pressure, outwards on one side and inwards on the other.",
+          "unit": "kPa",
+          "symbol": "p_pe",
+          "symbol_latex": "p_{pe}"
+        },
+        {
+          "name": "patch_force",
+          "description": "Horizontal force of the patch load.",
+          "unit": "kN",
+          "symbol": "F_pe",
+          "symbol_latex": "F_{pe}"
+        },
+        {
+          "name": "patch_height",
+          "description": "Height of the band with the patch load.",
+          "unit": "m",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "patch_depth",
+          "description": "Depth of the patch for a welded silo in class 2.",
+          "unit": "m",
+          "symbol": "z_p",
+          "symbol_latex": "z_{p}"
+        },
+        {
+          "name": "uniform_pressure",
+          "description": "Even pressure that can replace the patch load in class 2.",
+          "unit": "kPa",
+          "symbol": "p_heu",
+          "symbol_latex": "p_{heu}"
+        },
+        {
+          "name": "uniform_friction",
+          "description": "Even friction that belongs to it.",
+          "unit": "kPa",
+          "symbol": "p_weu",
+          "symbol_latex": "p_{weu}"
+        },
+        {
+          "name": "channel_case",
+          "description": "1 = the case with the flow channel must be checked, 0 = not.",
+          "unit": "1",
+          "symbol": "i_c",
+          "symbol_latex": "i_{c}"
+        },
+        {
+          "name": "channel_pressure",
+          "description": "Pressure in the flow channel.",
+          "unit": "kPa",
+          "symbol": "p_hce",
+          "symbol_latex": "p_{hce}"
+        },
+        {
+          "name": "filling_pressure",
+          "description": "Pressure far from the channel, equal to the filling pressure.",
+          "unit": "kPa",
+          "symbol": "p_hf",
+          "symbol_latex": "p_{hf}"
+        },
+        {
+          "name": "edge_pressure",
+          "description": "Pressure next to the flow channel.",
+          "unit": "kPa",
+          "symbol": "p_hae",
+          "symbol_latex": "p_{hae}"
+        },
+        {
+          "name": "edge_friction",
+          "description": "Wall friction next to the flow channel.",
+          "unit": "kPa",
+          "symbol": "p_wae",
+          "symbol_latex": "p_{wae}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Half angle of the wall that the channel touches.",
+          "unit": "deg",
+          "symbol": "θ_c",
+          "symbol_latex": "\\theta_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "patch_load_factor",
+          "description": "Factor of the discharge patch load.",
+          "unit": "1",
+          "symbol": "C_pe",
+          "symbol_latex": "C_{pe}"
+        },
+        {
+          "name": "filling_patch_pressure",
+          "description": "Patch pressure while filling.",
+          "unit": "kPa",
+          "symbol": "p_pf",
+          "symbol_latex": "p_{pf}"
+        },
+        {
+          "name": "janssen_depth",
+          "description": "Janssen depth of the silo.",
+          "unit": "m",
+          "symbol": "z_o",
+          "symbol_latex": "z_{o}"
+        },
+        {
+          "name": "channel_eccentricity",
+          "description": "Distance of the channel axis from the silo axis.",
+          "unit": "m",
+          "symbol": "e_c",
+          "symbol_latex": "e_{c}"
+        },
+        {
+          "name": "channel_area",
+          "description": "Cross-section of the flow channel.",
+          "unit": "m**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "channel_janssen_depth",
+          "description": "Janssen depth of the channel.",
+          "unit": "m",
+          "symbol": "z_oc",
+          "symbol_latex": "z_{oc}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "z_o = d_c/(4·K·μ), p_hf = γ·K·z_o·(1 − exp(−z/z_o)), p_he = 1.15·p_hf, p_we = 1.1·μ·p_hf",
+          "latex": "z_o = \\frac{d_c}{4 K \\mu}, \\quad p_{hf} = \\gamma K z_o \\left( 1 - e^{-z / z_o} \\right), \\quad p_{he} = 1.15 \\, p_{hf}, \\quad p_{we} = 1.1 \\, \\mu \\, p_{hf}"
+        },
+        {
+          "text": "C_pe = 0.42·C_op·(1 + 2·E²)·(1 − exp(−1.5·(h_c/d_c − 1))), E = 2·max(e_f, e_o)/d_c; p_pf uses 0.21, e_f and p_hf",
+          "latex": "C_{pe} = 0.42 \\, C_{op} (1 + 2 E^2) \\left( 1 - e^{-1.5 (h_c / d_c - 1)} \\right), \\quad E = \\frac{2 \\max (e_f, e_o)}{d_c}"
+        },
+        {
+          "text": "p_pe = C_pe·p_he, s = π·d_c/16, F_pe = π/2·s·d_c·p_pe, z_p = min(z_o, h_c/2)",
+          "latex": "p_{pe} = C_{pe} \\, p_{he}, \\quad s = \\frac{\\pi d_c}{16}, \\quad F_{pe} = \\frac{\\pi}{2} s \\, d_c \\, p_{pe}, \\quad z_p = \\min \\left( z_o, \\frac{h_c}{2} \\right)"
+        },
+        {
+          "text": "p_heu = p_he·(1 + 0.5·C_pe), p_weu = p_we·(1 + C_pe)",
+          "latex": "p_{heu} = p_{he} (1 + 0.5 \\, C_{pe}), \\quad p_{weu} = p_{we} (1 + C_{pe})"
+        },
+        {
+          "text": "Class 2 channel: θ_c = 35°, p_hce = 0, p_hae = 2·p_hf, p_wae = 2·μ·p_hf",
+          "latex": "\\theta_c = 35^\\circ, \\quad p_{hce} = 0, \\quad p_{hae} = 2 p_{hf}, \\quad p_{wae} = 2 \\mu p_{hf} \\quad \\text{(class 2)}"
+        },
+        {
+          "text": "Class 3 channel: e_c = r·(η·(1 − G) + (1 − η)·√(1 − G)), η = μ/tan φ_i, r_c = G·r, cos θ_c = (r² + e_c² − r_c²)/(2·r·e_c)",
+          "latex": "\\begin{gathered} e_c = r \\left[ \\eta (1 - G) + (1 - \\eta) \\sqrt{1 - G} \\right], \\quad \\eta = \\frac{\\mu}{\\tan \\varphi_i} \\\\ r_c = G r, \\quad \\cos \\theta_c = \\frac{r^2 + e_c^2 - r_c^2}{2 r e_c} \\end{gathered}"
+        },
+        {
+          "text": "sin ψ = r/r_c·sin θ_c, A_c = (π − ψ)·r_c² + θ_c·r² − r·r_c·sin(ψ − θ_c)",
+          "latex": "\\sin \\psi = \\frac{r}{r_c} \\sin \\theta_c, \\quad A_c = (\\pi - \\psi) r_c^2 + \\theta_c r^2 - r r_c \\sin (\\psi - \\theta_c)"
+        },
+        {
+          "text": "z_oc = A_c/(K·(2·θ_c·r·μ + 2·r_c·(π − ψ)·tan φ_i)), p_hce = γ·K·z_oc·(1 − exp(−z/z_oc)), p_hae = 2·p_hf − p_hce, p_wae = μ·p_hae",
+          "latex": "\\begin{gathered} z_{oc} = \\frac{A_c}{K \\left[ 2 \\theta_c r \\mu + 2 r_c (\\pi - \\psi) \\tan \\varphi_i \\right]} \\\\ p_{hce} = \\gamma K z_{oc} \\left( 1 - e^{-z / z_{oc}} \\right), \\quad p_{hae} = 2 p_{hf} - p_{hce}, \\quad p_{wae} = \\mu \\, p_{hae} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "Thin metal wall. The patch pressure follows cos θ around the silo.",
+        "The angle ψ is taken in the right quadrant when the channel axis lies beyond the chord at the wall."
+      ],
+      "limitations": [
+        "Read in the edition of 2006 without later corrections. National annexes can differ, also for the three channel sizes.",
+        "These are characteristic values. Partial factors are up to you. The bending of the wall needs a shell analysis.",
+        "The uniform increase is only allowed in class 2 and when the wall is held round at the top and the bottom.",
+        "The flow channel asks for low wall friction, the largest even pressure as well. The largest compression of the wall needs the high friction.",
+        "Concrete silos, square silos, silos below h_c/d_c = 2 and silos with an expanded flow hopper are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-4:2006, Eurocode 1 — Actions on structures — Silos and tanks",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2006,
+          "section": "5.2.1.2, 5.2.1.4, 5.2.2.1, 5.2.2.2, 5.2.2.4, 5.2.3 and 5.2.4, expressions (5.8) to (5.70)",
+          "note": "Formulas read from a public PDF copy. The properties of the solids in Table E.1 are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/L-1304",
+        "mechanical/T-9301",
+        "mechanical/T-9303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "EN 1991-4 patch load",
+        "eccentric discharge silo",
+        "silo flow channel pressure",
+        "silo outlet eccentricity",
+        "discharge factor silo wall",
+        "筒仓偏心卸料",
+        "料仓局部附加压力",
+        "筒仓卸料超压系数"
+      ],
+      "group": "silos",
+      "slug": "t-9302-eccentric-silo-discharge",
+      "guidance": "Use this for a slender metal silo, above all when the outlet is not in the middle. A flow channel at the wall has little pressure, and the solid beside it presses harder. This bends the thin wall and is the most common cause of silo damage. Run three sizes of the channel for class 3 and give the pressures to a shell analysis. It is part of the hosted service.",
+      "updated": "2026-12-23T05:05:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "60ce6565faf31a5e",
+      "featured_case": "T-9302-V1",
+      "featured_cases": [
+        {
+          "id": "T-9302-V1",
+          "title": "Class 2 silo with a small eccentricity",
+          "kind": "hand_calculation",
+          "source": "All expressions by hand.",
+          "inputs": {
+            "diameter": {
+              "value": 8.0,
+              "unit": "m"
+            },
+            "wall_height": {
+              "value": 24.0,
+              "unit": "m"
+            },
+            "depth": {
+              "value": 15.0,
+              "unit": "m"
+            },
+            "unit_weight": {
+              "value": 9.0,
+              "unit": "kN/m**3"
+            },
+            "wall_friction": 0.35,
+            "pressure_ratio": 0.6,
+            "internal_friction": {
+              "value": 34.0,
+              "unit": "deg"
+            },
+            "patch_factor": 0.5,
+            "filling_eccentricity": {
+              "value": 1.0,
+              "unit": "m"
+            },
+            "outlet_eccentricity": {
+              "value": 1.5,
+              "unit": "m"
+            },
+            "assessment_class": "2"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "filling_pressure": {
+                "value": 40.7824687,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "discharge_pressure": {
+                "value": 46.899839,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "discharge_friction": {
+                "value": 15.7012505,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "patch_load_factor": {
+                "value": 0.255666667,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "patch_pressure": {
+                "value": 11.9907255,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "patch_force": {
+                "value": 236.687435,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "patch_height": {
+                "value": 1.57079633,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "uniform_pressure": {
+                "value": 52.8952018,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "uniform_friction": {
+                "value": 19.7155368,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "patch_depth": {
+                "value": 9.52380952,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "channel_pressure": {
+                "value": 0.0,
+                "unit": "kPa",
+                "abs_tol": 1e-09
+              },
+              "edge_pressure": {
+                "value": 81.5649374,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "edge_friction": {
+                "value": 28.5477281,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "contact_angle": {
+                "value": 35.0,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "channel_case": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
