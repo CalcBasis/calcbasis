@@ -1670,6 +1670,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/M-4804",
         "mechanical/M-5001",
         "mechanical/M-5004",
+        "mechanical/M-5007",
         "mechanical/M-5009",
         "mechanical/M-5101",
         "mechanical/M-5102",

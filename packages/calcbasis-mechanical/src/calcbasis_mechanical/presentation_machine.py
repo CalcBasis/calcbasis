@@ -204,6 +204,8 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ΔG": r"\Delta G",
+    "ΔR": r"\Delta R",
     "C_0a": r"C_{0a}",
     "F_pr": r"F_{pr}",
     "T_pr": r"T_{pr}",
@@ -1526,6 +1528,22 @@ MACHINE = {
             "is pressed solid, an extension spring at its largest load. For alternating loads take "
             "mechanical/M-5106. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-5007": {
+        "group": "springs",
+        "slug": "m-5007-spring-modulus-temperature",
+        "featured_case": "M-5007-H1",
+        "guidance": (
+            "Use this when a spring has to keep its force in the cold or the heat, for example in a gauge, a "
+            "valve or a scale. Give the modulus and the coefficient of your wire maker if you have them. The "
+            "change is small, about 0.3 % per 10 °C for steel. Loss of force after a long time at heat is a "
+            "different effect, so check it too."
+        ),
+        "formulas_latex": [
+            r"G_T = G_0 \, \frac{1 + m T}{1 + m T_0} \quad (T,\ T_0 \text{ in } {}^\circ\text{C})",
+            r"R_T = R_0 \, \frac{G_T}{G_0} \left[ 1 + \alpha (T - T_0) \right]",
+            r"\Delta R = \frac{R_T}{R_0} - 1, \quad \Delta s = \frac{R_0}{R_T} - 1",
+        ],
     },
     "mechanical/M-5008": {
         "group": "springs",

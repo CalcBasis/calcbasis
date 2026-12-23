@@ -1042,6 +1042,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-4702": ("fit planets between sun and ring", "行星轮装得进去"),
     "mechanical/M-4703": ("torque on the fixed ring gear", "齿圈固定 扭矩"),
     "mechanical/M-4704": ("planetary gearbox lose power", "行星减速器效率"),
+    "mechanical/M-5007": ("spring stiffness when hot", "弹簧受热会变软吗"),
     "mechanical/M-5009": ("springs side by side or in a row", "弹簧串起来"),
     "mechanical/M-5101": ("coil spring force", "压簧压下"),
     "mechanical/M-5102": ("wire for a spring that carries", "压簧 多粗钢丝"),

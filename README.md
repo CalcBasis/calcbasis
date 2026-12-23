@@ -318,7 +318,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 391 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 392 open, more being added</summary>
 
 <br>
 
@@ -339,7 +339,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 40 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |

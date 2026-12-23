@@ -1,0 +1,19 @@
+---
+/** Modulus of a spring material over temperature, and a spring cold and hot under the same load. Slots: G0, GT, T0, T, R0, RT, m. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="Left: a straight line falls with temperature. Right: the same spring under the same load, shorter when hot.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="48.0" y1="196.0" x2="48.0" y2="34.0" marker-end="url(#ah)" /><line x1="48.0" y1="196.0" x2="248.0" y2="196.0" marker-end="url(#ah)" /><line x1="100.0" y1="196.0" x2="100.0" y2="84.7" stroke-dasharray="2 4" /><line x1="48.0" y1="84.7" x2="100.0" y2="84.7" stroke-dasharray="2 4" /><line x1="196.0" y1="196.0" x2="196.0" y2="119.3" stroke-dasharray="2 4" /><line x1="48.0" y1="119.3" x2="196.0" y2="119.3" stroke-dasharray="2 4" /></g>
+  <line x1="56" y1="68.9" x2="236" y2="133.7" stroke="#b93a0a" stroke-width="2.4" />
+  <circle cx="100" cy="84.7" r="4" fill="#14232b" /><circle cx="196" cy="119.3" r="4" fill="#14232b" />
+  <rect x="278.0" y="196.0" width="146.0" height="12.0" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M289.0 88.0 L316.0 88.0 L297.0 92.5 L335.0 101.5 L297.0 110.5 L335.0 119.5 L297.0 128.5 L335.0 137.5 L297.0 146.5 L335.0 155.5 L297.0 164.5 L335.0 173.5 L297.0 182.5 L335.0 191.5 L316.0 196.0 L343.0 196.0" fill="none" stroke="#5d6d75" stroke-width="4" stroke-linejoin="round" /><path d="M361.0 112.0 L388.0 112.0 L369.0 115.5 L407.0 122.5 L369.0 129.5 L407.0 136.5 L369.0 143.5 L407.0 150.5 L369.0 157.5 L407.0 164.5 L369.0 171.5 L407.0 178.5 L369.0 185.5 L407.0 192.5 L388.0 196.0 L415.0 196.0" fill="none" stroke="#b93a0a" stroke-width="4" stroke-linejoin="round" />
+  <rect x="286.0" y="78.0" width="60.0" height="8.0" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><rect x="358.0" y="102.0" width="60.0" height="8.0" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="316.0" y1="40.0" x2="316.0" y2="75.0" marker-end="url(#af)" /><line x1="388.0" y1="64.0" x2="388.0" y2="99.0" marker-end="url(#af)" /></g>
+  <g class="note"><text x="352" y="30" text-anchor="middle">same load</text><text x="316" y="228" text-anchor="middle">cold</text><text x="388" y="228" text-anchor="middle">hot</text></g>
+  <g class="sym halo"><Sym s={l.G0} x="42" y="88.72" anchor="end" /><Sym s={l.GT} x="42" y="128.28" anchor="end" /><Sym s={l.T0} x="100" y="216" anchor="middle" /><Sym s={l.T} x="196" y="216" anchor="middle" /><Sym s={l.R0} x="342" y="150" /><Sym s={l.RT} x="413" y="160" /></g><g class="sym load halo"><Sym s={l.m} x="160" y="72" /></g>
+</svg>

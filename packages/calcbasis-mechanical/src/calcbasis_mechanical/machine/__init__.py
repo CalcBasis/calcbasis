@@ -226,6 +226,7 @@ from . import (  # noqa: F401
     m4804_rack_drive,
     m5001_spring_wire_strength,
     m5004_spring_wire_strength_formula,
+    m5007_spring_modulus_temperature,
     m5009_spring_combination,
     m5101_compression_spring,
     m5102_compression_spring_design,

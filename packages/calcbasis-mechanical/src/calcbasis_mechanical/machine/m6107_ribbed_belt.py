@@ -154,7 +154,7 @@ register(
             Output("utilisation", "Share of the capacity that is used.", "1", "z_0/z"),
             Output("rib_count_exact", "Number of ribs before rounding.", "1", "z_0", True),
             Output("design_power", "Design power.", "kW", "P_B", True),
-            Output("arc_of_contact", "Arc of contact on the small pulley.", "deg", "β", True),
+            Output("arc_of_contact", "Arc of contact on the small pulley.", "deg", "β"),
             Output("arc_factor", "Factor for the arc of contact.", "1", "c_1", True),
             Output("length_factor", "Factor for the belt length.", "1", "c_3", True),
             Output("span_length", "Free length of the belt between the pulleys.", "mm", "L", True),

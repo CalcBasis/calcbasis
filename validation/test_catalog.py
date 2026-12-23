@@ -2323,6 +2323,7 @@ def test_published_slugs_never_change():
         "mechanical/M-4109": "m-4109-gear-fit-backlash",
         "mechanical/M-4611": "m-4611-crossed-helical-contact",
         "mechanical/M-5006": "m-5006-spring-static-stress",
+        "mechanical/M-5007": "m-5007-spring-modulus-temperature",
         "mechanical/M-5008": "m-5008-spring-relaxation",
         "mechanical/M-5106": "m-5106-spring-fatigue-diagram",
         "mechanical/M-5117": "m-5117-compression-spring-check",
