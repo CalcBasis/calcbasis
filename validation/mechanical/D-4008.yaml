@@ -1,0 +1,162 @@
+calculation: mechanical/D-4008
+cases:
+- id: D-4008-V1
+  title: Readings made with the Page model
+  kind: cross_check
+  source: k = 0.3 and n = 1.2 come back.
+  inputs:
+    readings: &id001
+    - time: 0.5 hour
+      moisture: 0.889825613611428
+    - time: 1 hour
+      moisture: 0.766736398613546
+    - time: 2 hour
+      moisture: 0.551771151815852
+    - time: 3 hour
+      moisture: 0.393312008442601
+    - time: 5 hour
+      moisture: 0.213613265260885
+    - time: 7 hour
+      moisture: 0.140579829141438
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.1
+  expect:
+    no_warnings: true
+    results:
+      page_k:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      page_n:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      page_error:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      best_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      half_time:
+        value: 2.00949458
+        unit: hour
+        rel_tol: 1.0e-06
+- id: D-4008-V2
+  title: Readings with scatter
+  kind: cross_check
+  source: Lines with numpy.
+  inputs:
+    readings:
+    - time: 1 hour
+      moisture: 0.72
+    - time: 2 hour
+      moisture: 0.53
+    - time: 3 hour
+      moisture: 0.4
+    - time: 4 hour
+      moisture: 0.29
+    - time: 6 hour
+      moisture: 0.17
+    - time: 8 hour
+      moisture: 0.09
+    initial_moisture: 1
+  expect:
+    no_warnings: true
+    results:
+      newton_k:
+        value: 0.301491817
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      henderson_k:
+        value: 0.294239313
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      henderson_a:
+        value: 0.961477231
+        unit: '1'
+        rel_tol: 1.0e-06
+      page_n:
+        value: 0.952701394
+        unit: '1'
+        rel_tol: 1.0e-06
+      newton_error:
+        value: 0.0117822286
+        unit: '1'
+        rel_tol: 1.0e-06
+      page_error:
+        value: 0.00387117408
+        unit: '1'
+        rel_tol: 1.0e-06
+      henderson_error:
+        value: 0.00417414575
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4008-B1
+  title: Start among the readings
+  kind: boundary
+  source: The start and a reading at the equilibrium carry no slope and are left out.
+  inputs:
+    readings:
+    - time: 0 hour
+      moisture: 1.0
+    - time: 1 hour
+      moisture: 0.766736398613546
+    - time: 2 hour
+      moisture: 0.551771151815852
+    - time: 3 hour
+      moisture: 0.393312008442601
+    - time: 50 hour
+      moisture: 0.1
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.1
+  expect:
+    warnings:
+    - left_out
+    results:
+      page_n:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4008-R1
+  title: Equilibrium above the readings
+  kind: reject
+  source: No moisture ratio is left.
+  inputs:
+    readings: *id001
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.95
+  expect_error: out_of_scope
+- id: D-4008-R2
+  title: Moisture rises
+  kind: reject
+  source: No drying.
+  inputs:
+    readings:
+    - time: 1 hour
+      moisture: 0.3
+    - time: 2 hour
+      moisture: 0.5
+    - time: 3 hour
+      moisture: 0.7
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.1
+  expect_error: out_of_scope
+- id: D-4008-R3
+  title: Start below the equilibrium
+  kind: reject
+  source: Exchanged values.
+  inputs:
+    readings: *id001
+    initial_moisture: 0.05
+    equilibrium_moisture: 0.1
+  expect_error: invalid_value

@@ -1,0 +1,14 @@
+---
+/** Air over a free water surface. Slots: ts (water), ta, Wa, va (air), mA (evaporation), A (area), hd (fall of the level). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Air passes over calm water and carries vapour away.">
+  <Defs />
+
+  <path d="M60 110 V200 H380 V110" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><line x1="60" y1="120" x2="380" y2="120" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="30" y1="52" x2="130" y2="52" marker-end="url(#af)" /><line x1="30" y1="76" x2="110" y2="76" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M180 112 q-6 -9 0 -17 t0 -17" marker-end="url(#ah)" /><path d="M230 112 q-6 -9 0 -17 t0 -17" marker-end="url(#ah)" /><path d="M280 112 q-6 -9 0 -17 t0 -17" marker-end="url(#ah)" /><path d="M330 112 q-6 -9 0 -17 t0 -17" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.ta} x={30} y={40} /><Sym s={l.Wa} x={60} y={40} /><Sym s={l.va} x={120} y={82} /><Sym s={l.ts} x={92} y={152} /><Sym s={l.mA} x={256} y={66} anchor="middle" /><Sym s={l.A} x={220} y={152} anchor="middle" /><Sym s={l.hd} x={392} y={126} /></g>
+</svg>

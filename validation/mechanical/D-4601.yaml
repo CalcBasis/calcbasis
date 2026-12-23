@@ -1,0 +1,144 @@
+calculation: mechanical/D-4601
+cases:
+- id: D-4601-V1
+  title: Wheel for 3000 kg/h
+  kind: cross_check
+  source: 24 kg/h of water; latent heat from the iapws package. The enthalpy of the dry air is checked as the balance of
+    the whole machine.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0.004
+    regeneration_flow: 1000 kg/h
+    regeneration_temperature: 130 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+  expect:
+    no_warnings: true
+    results:
+      water_removed:
+        value: 24.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 44.2745948
+        unit: degC
+        rel_tol: 0.0005
+      regeneration_heat:
+        value: 28.7194444
+        unit: kW
+        rel_tol: 1.0e-06
+      regeneration_outlet_temperature:
+        value: 73.3204989
+        unit: degC
+        rel_tol: 0.001
+      regeneration_outlet_humidity:
+        value: 0.039
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_water:
+        value: 4307.91667
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      least_regeneration_flow:
+        value: 566.795011
+        unit: kg/h
+        rel_tol: 0.001
+- id: D-4601-V2
+  title: Bed with sorption heat
+  kind: cross_check
+  source: 20 % more heat of sorption, 5 % carried over, and a bed that works 4 h with 0.1 kg/kg.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0.004
+    regeneration_flow: 1000 kg/h
+    regeneration_temperature: 130 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+    sorption_heat: 1.2
+    heat_carry_over: 0.05
+    working_capacity: 0.1
+    cycle_time: 4 hour
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 49.7839449
+        unit: degC
+        rel_tol: 0.0005
+      regeneration_outlet_temperature:
+        value: 57.1195247
+        unit: degC
+        rel_tol: 0.001
+      desiccant_mass:
+        value: 960.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-4601-B1
+  title: Bone dry air
+  kind: boundary
+  source: All of the water is taken out.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0
+    regeneration_flow: 3000 kg/h
+    regeneration_temperature: 130 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+  expect:
+    results:
+      water_removed:
+        value: 36.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 54.1257138
+        unit: degC
+        rel_tol: 0.0005
+- id: D-4601-R1
+  title: Humidities exchanged
+  kind: reject
+  source: The air would get wetter.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0.02
+    regeneration_flow: 1000 kg/h
+    regeneration_temperature: 130 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+  expect_error: invalid_value
+- id: D-4601-R2
+  title: Too little regeneration air
+  kind: reject
+  source: 300 kg/h cannot bring the heat.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0.004
+    regeneration_flow: 300 kg/h
+    regeneration_temperature: 130 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+  expect_error: out_of_scope
+- id: D-4601-R3
+  title: Cold regeneration
+  kind: reject
+  source: No heating.
+  inputs:
+    dry_air_flow: 3000 kg/h
+    inlet_temperature: 25 degC
+    inlet_humidity_ratio: 0.012
+    outlet_humidity_ratio: 0.004
+    regeneration_flow: 1000 kg/h
+    regeneration_temperature: 25 degC
+    ambient_temperature: 30 degC
+    ambient_humidity_ratio: 0.015
+  expect_error: out_of_scope

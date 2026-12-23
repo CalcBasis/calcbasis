@@ -1,0 +1,14 @@
+---
+/** Points of a logarithm with a straight line. Slots: y (quantity on the axis), x (axis), top (value at zero), slope. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 420 270" role="img" aria-label="Measured points on a logarithmic axis with a falling straight line through them.">
+  <Defs />
+
+  <path d="M60 20 V226 H400" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M60 44 L380 218" fill="none" stroke="#b93a0a" stroke-width="2" /><circle cx="100" cy="68" r="4.5" fill="#2f6f8f" /><circle cx="150" cy="102" r="4.5" fill="#2f6f8f" /><circle cx="200" cy="114" r="4.5" fill="#2f6f8f" /><circle cx="250" cy="152" r="4.5" fill="#2f6f8f" /><circle cx="300" cy="168" r="4.5" fill="#2f6f8f" /><circle cx="350" cy="206" r="4.5" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M226 134 H300 V174" /></g><circle cx="60" cy="44" r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.top} x={70} y={38} /><Sym s={l.x} x={392} y={248} anchor="end" /><Sym s={l.slope} x={308} y={156} /><Sym s={l.LD} x={230} y={248} anchor="middle" /><Sym s={l.t} x={392} y={248} anchor="end" /></g><g class="note"><text x="70" y="216">logarithmic</text></g>
+</svg>
