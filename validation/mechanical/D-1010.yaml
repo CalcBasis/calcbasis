@@ -1,0 +1,126 @@
+calculation: mechanical/D-1010
+cases:
+- id: D-1010-P1
+  title: Steam into dry room air
+  kind: published
+  source: 'ASHRAE Handbook, chapter 6, example 5: 2 kg/s of air of 20 °C with a wet bulb of 8 °C and steam of 110 °C (2691
+    kJ/kg) up to a dew point of 13 °C: 21 °C and 0.015 kg/s. The humidity is that of saturated air at 13 °C.'
+  inputs:
+    inlet_temperature: 20 degC
+    inlet_wet_bulb: 8 degC
+    dry_air_flow: 7200 kg/h
+    medium: steam
+    water_temperature: 110 degC
+    outlet_humidity_ratio: 0.0093316858
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 21.0
+        unit: degC
+        rel_tol: 0.01
+      added_water:
+        value: 54.0
+        unit: kg/h
+        rel_tol: 0.03
+      water_enthalpy:
+        value: 2691.0
+        unit: kJ/kg
+        rel_tol: 0.001
+- id: D-1010-V1
+  title: Water spray
+  kind: cross_check
+  source: 4 kg/h into 1000 kg/h; PsychroLib gives the temperature from the enthalpy.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.2
+    dry_air_flow: 1000 kg/h
+    medium: water
+    water_temperature: 15 degC
+    water_flow: 4 kg/h
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature:
+        value: 20.2503207
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_humidity:
+        value: 0.00925658405
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_relative_humidity_result:
+        value: 0.62557283
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_wet_bulb:
+        value: 15.6999694
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-1010-V2
+  title: Spray to 60 %
+  kind: cross_check
+  source: Bisection with PsychroLib.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.2
+    dry_air_flow: 1000 kg/h
+    medium: water
+    water_temperature: 15 degC
+    outlet_relative_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      added_water:
+        value: 3.83748139
+        unit: kg/h
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 20.6436827
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-1010-B1
+  title: Nothing added
+  kind: boundary
+  source: The outlet is the inlet.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.2
+    dry_air_flow: 1000 kg/h
+    medium: water
+    water_temperature: 15 degC
+    outlet_relative_humidity: 0.2
+  expect:
+    results:
+      added_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      outlet_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1010-R1
+  title: Too much water
+  kind: reject
+  source: 20 kg/h do not evaporate in this air.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.2
+    dry_air_flow: 1000 kg/h
+    medium: water
+    water_temperature: 15 degC
+    water_flow: 20 kg/h
+  expect_error: out_of_scope
+- id: D-1010-R2
+  title: Steam below 100 °C
+  kind: reject
+  source: Such steam does not blow into the air.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.2
+    dry_air_flow: 1000 kg/h
+    medium: steam
+    water_temperature: 80 degC
+    water_flow: 1 kg/h
+  expect_error: invalid_value

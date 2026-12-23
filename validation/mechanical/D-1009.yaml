@@ -1,0 +1,118 @@
+calculation: mechanical/D-1009
+cases:
+- id: D-1009-P1
+  title: Air conditioning coil
+  kind: published
+  source: 'ASHRAE Handbook, chapter 6, example 3: 5 m³/s to saturated air of 10 °C take 197 kW; 13.3 to 7.66 g/kg and 5.70
+    kg/s.'
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.5
+    volume_flow: 18000 m**3/h
+    outlet_temperature: 10 degC
+  expect:
+    no_warnings: true
+    results:
+      cooling_duty:
+        value: 197.0
+        unit: kW
+        rel_tol: 0.004
+      outlet_humidity:
+        value: 0.00766
+        unit: '1'
+        rel_tol: 0.005
+      dry_air:
+        value: 20520.0
+        unit: kg/h
+        rel_tol: 0.002
+      condensed_water:
+        value: 115.7328
+        unit: kg/h
+        rel_tol: 0.008
+- id: D-1009-V1
+  title: Outlet at 90 %
+  kind: cross_check
+  source: PsychroLib gives humidities, enthalpies and the dew point.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.5
+    dry_air_flow: 1000 kg/h
+    outlet_temperature: 12 degC
+    outlet_relative_humidity: 0.9
+  expect:
+    no_warnings: true
+    results:
+      cooling_duty:
+        value: 8.9074583
+        unit: kW
+        rel_tol: 1.0e-06
+      condensed_water:
+        value: 5.46410974
+        unit: kg/h
+        rel_tol: 1.0e-06
+      sensible_duty:
+        value: 5.1537849
+        unit: kW
+        rel_tol: 1.0e-06
+      latent_duty:
+        value: 3.7536734
+        unit: kW
+        rel_tol: 1.0e-06
+      sensible_share:
+        value: 0.578592088
+        unit: '1'
+        rel_tol: 1.0e-06
+      inlet_dew_point:
+        value: 18.4466399
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-1009-B1
+  title: Above the dew point
+  kind: boundary
+  source: 'Nothing condenses: only the air cools.'
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.5
+    dry_air_flow: 1000 kg/h
+    outlet_temperature: 20 degC
+  expect:
+    warnings:
+    - no_condensation
+    results:
+      condensed_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      outlet_humidity:
+        value: 0.0133102038
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling_duty:
+        value: 2.86321383
+        unit: kW
+        rel_tol: 1.0e-06
+      sensible_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1009-R1
+  title: Outlet warmer
+  kind: reject
+  source: That is heating.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.5
+    volume_flow: 18000 m**3/h
+    outlet_temperature: 35 degC
+  expect_error: invalid_value
+- id: D-1009-R2
+  title: Outlet more humid
+  kind: reject
+  source: A cooler does not add water.
+  inputs:
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.5
+    volume_flow: 18000 m**3/h
+    outlet_temperature: 25 degC
+    outlet_relative_humidity: 0.9
+  expect_error: invalid_value

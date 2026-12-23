@@ -1,0 +1,154 @@
+calculation: mechanical/D-5002
+cases:
+- id: D-5002-P1
+  title: Two layers from a tie line
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.5-2: 100 kg with 10 % of acetic acid; 12 % in the water layer and
+    4 % in the ether layer: 25 and 75 kg.'
+  inputs:
+    first_mass: 100 kg
+    first_solute: 0.1
+    second_mass: 0.000001 kg
+    second_solute: 0.1
+    raffinate_content: 0.12
+    extract_content: 0.04
+  expect:
+    no_warnings: true
+    results:
+      extract_mass:
+        value: 25.0
+        unit: kg
+        rel_tol: 1.0e-06
+      raffinate_mass:
+        value: 75.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-5002-P2
+  title: Acetic acid, water and isopropyl ether
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.7-1: 200 kg/h with 30 % of acid and 600 kg/h of ether mix to 0.075
+    and 0.75; with 0.9 and 0.017 of ether in the layers about 664 and 136 kg/h.'
+  inputs:
+    first_mass: 200 kg
+    first_solute: 0.3
+    first_solvent: 0
+    second_mass: 600 kg
+    second_solute: 0
+    second_solvent: 1
+    component: solvent
+    raffinate_content: 0.017
+    extract_content: 0.9
+  expect:
+    no_warnings: true
+    results:
+      mixture_solute:
+        value: 0.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixture_solvent:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      extract_mass:
+        value: 664.0
+        unit: kg
+        rel_tol: 0.002
+      raffinate_mass:
+        value: 136.0
+        unit: kg
+        rel_tol: 0.008
+- id: D-5002-P3
+  title: Feed and solvent mixed in one stage
+  kind: published
+  source: 'University at Buffalo, CE 407, lecture 16b: 1000 kg with 30 % and 350 kg of solvent; mixture 0.22, layers 0.095
+    and 0.39 give 775.9 and 574.1 kg from rounded values.'
+  inputs:
+    first_mass: 1000 kg
+    first_solute: 0.3
+    second_mass: 350 kg
+    second_solute: 0
+    raffinate_content: 0.095
+    extract_content: 0.39
+  expect:
+    no_warnings: true
+    results:
+      mixture_solute:
+        value: 0.22
+        unit: '1'
+        rel_tol: 0.02
+      extract_mass:
+        value: 574.1
+        unit: kg
+        rel_tol: 0.02
+      raffinate_mass:
+        value: 775.9
+        unit: kg
+        rel_tol: 0.02
+- id: D-5002-V1
+  title: Short lever
+  kind: hand_calculation
+  source: The mixture of 0.105 lies in the middle of 0.10 and 0.11.
+  inputs:
+    first_mass: 50 kg
+    first_solute: 0.21
+    second_mass: 50 kg
+    second_solute: 0
+    raffinate_content: 0.1
+    extract_content: 0.11
+  expect:
+    warnings:
+    - short_lever
+    results:
+      extract_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      extract_mass:
+        value: 50.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-5002-B1
+  title: Mixture on the raffinate line
+  kind: boundary
+  source: No extract forms.
+  inputs:
+    first_mass: 100 kg
+    first_solute: 0.2
+    second_mass: 100 kg
+    second_solute: 0
+    raffinate_content: 0.1
+    extract_content: 0.3
+  expect:
+    results:
+      extract_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      raffinate_mass:
+        value: 200.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-5002-R1
+  title: Mixture outside the tie line
+  kind: reject
+  source: 0.1 does not lie between 0.2 and 0.3.
+  inputs:
+    first_mass: 100 kg
+    first_solute: 0.2
+    second_mass: 100 kg
+    second_solute: 0
+    raffinate_content: 0.2
+    extract_content: 0.3
+  expect_error: out_of_scope
+- id: D-5002-R2
+  title: More than 100 %
+  kind: reject
+  source: 0.6 and 0.5 do not fit.
+  inputs:
+    first_mass: 100 kg
+    first_solute: 0.6
+    first_solvent: 0.5
+    second_mass: 100 kg
+    second_solute: 0
+    second_solvent: 1
+  expect_error: invalid_value
