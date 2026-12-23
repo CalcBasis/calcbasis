@@ -97,6 +97,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ΔF_TH": r"\Delta F_{TH}",
+    "Δf_I": r"\Delta f_I",
+    "Δf_II": r"\Delta f_{II}",
     "P_anc": r"P_{anc}",
     "k_φ": r"k_\phi",
     "k_φc": r"k_{\phi c}",
@@ -9646,6 +9649,812 @@ STEEL = {
             r"\Sigma = \frac{P}{P_{no}} + \frac{M_x}{M_{nxo}} + \frac{R}{R_n} \le \Sigma_{lim}",
             r"\Sigma_{lim} = \frac{1.49}{1.95}\ \text{(ASD)},\ 1.49 \cdot 0.85\ \text{(LRFD)},\ 1.49 \cdot 0.80\ \text{(LSD)}",
             r"\eta = \frac{\Sigma}{\Sigma_{lim}}",
+        ],
+    },
+    "mechanical/G-7151": {
+        "group": "steel-cold-formed",
+        "slug": "g-7151-cold-formed-round-tube",
+        "featured_case": "G-7151-V1",
+        "guidance": (
+            "Use this for round tubes that are cold-formed from sheet, with a thin wall. For open C- and Z-sections use mechanical/G-7118 and mechanical/G-7119. Thicker walls give the strength of a tube without local buckling."
+        ),
+        "formulas_latex": [
+            r"\kappa = \frac{D}{t} \frac{F_y}{E} \le 0.441, \quad E = 203000\ \text{MPa}",
+            r"F_{cre} = \frac{\pi^2 E}{(K L / r)^2}, \quad \lambda_c = \sqrt{\frac{F_y}{F_{cre}}}",
+            r"F_n = 0.658^{\lambda_c^2} F_y\ (\lambda_c \le 1.5),\ \frac{0.877 F_y}{\lambda_c^2}\ \text{above}",
+            r"A_o = \left( \frac{0.037}{\kappa} + 0.667 \right) A \le A, \quad R = \frac{F_y}{2 F_{cre}} \le 1",
+            r"A_e = A_o + R (A - A_o), \quad P_n = A_e F_n",
+            r"M_n = S_f F_{nb}, \quad F_{nb} = 1.25 F_y\ (\kappa \le 0.0714)",
+            r"F_{nb} = \left( 0.970 + \frac{0.020}{\kappa} \right) F_y\ (\kappa \le 0.318),\ \frac{0.328 F_y}{\kappa}\ \text{above}",
+            r"P_a = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+            r"M_a = 0.95 M_n\ \text{(LRFD)},\ 0.90 M_n\ \text{(LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)}",
+            r"\eta = \frac{P}{P_a} + \frac{M}{M_a}",
+        ],
+    },
+    "mechanical/G-7152": {
+        "group": "steel-cold-formed",
+        "slug": "g-7152-cold-formed-fatigue",
+        "featured_case": "G-7152-V1",
+        "guidance": (
+            "Use this for sheet steel members and their welds, screws and bolts under repeated load, such as crane, machine or vehicle loads. For hot-rolled members and plates use the fatigue calculations of the welding and steel groups."
+        ),
+        "formulas_latex": [
+            r"F_{SR} = \max(F_c, F_{TH}), \quad F_c = \left( \frac{327 C_f}{N} \right)^{0.333}\ \text{(MPa)}",
+            r"C_f, F_{TH}: \text{from table M1-1 for the stress category, or}",
+            r"\text{Fasteners in shear: } C_f = 22 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
+            r"\text{Threads in tension: } C_f = 3.9 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
+            r"N_f = \frac{327 C_f}{f_r^{1/0.333}} \quad (f_r > F_{TH})",
+        ],
+    },
+    "mechanical/G-7153": {
+        "group": "steel-cold-formed",
+        "slug": "g-7153-resistance-factor-from-tests",
+        "featured_case": "G-7153-V1",
+        "guidance": (
+            "Use this when no formula covers a part, or to check a design formula against tests. Enter at least three tests of the same kind. For tests against a formula, enter the strength that the formula gives for the measured sizes and steel."
+        ),
+        "formulas_latex": [
+            r"\varphi = C_\varphi M_m F_m P_m e^{-\beta_o V}, \quad \Omega = \frac{1.6}{\varphi}",
+            r"V = \sqrt{V_M^2 + V_F^2 + C_P V_P^2 + 0.21^2}",
+            r"C_\varphi = 1.52\ \text{(LRFD)},\ 1.42\ \text{(LSD)}",
+            r"\begin{aligned} &\beta_o = 2.5\ \text{(members)},\ 3.5\ \text{(connections), LRFD} \\ &\beta_o = 3.0\ \text{(members)},\ 4.0\ \text{(connections), LSD} \end{aligned}",
+            r"C_P = \left( 1 + \frac{1}{n} \right) \frac{m}{m - 2}, \quad m = n - 1, \quad C_P = 5.7\ \text{for}\ n = 3",
+            r"V_P = \frac{s}{\bar{x}} \ge 0.065, \quad x = R_t\ \text{or}\ \frac{R_t}{R_n}",
+            r"P_m = 1\ \text{without a model, else}\ \frac{1}{n} \sum \frac{R_{t,i}}{R_{n,i}}",
+        ],
+    },
+    "mechanical/G-7154": {
+        "group": "steel-cold-formed",
+        "slug": "g-7154-cold-formed-inelastic-reserve",
+        "featured_case": "G-7154-V1",
+        "guidance": (
+            "Use this for stocky sections whose elastic buckling moments lie well above the yield moment. mechanical/G-7106 stops at the yield moment. The distortional buckling moment of C- and Z-sections can come from mechanical/G-7124."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y, \quad M_p = Z_f F_y",
+            r"\begin{aligned} &M_{ne} = M_p - (M_p - M_y) \frac{\sqrt{M_y / M_{cre}} - 0.23}{0.37} \le M_p \\ &M_{cre} > 2.78 M_y \end{aligned}",
+            r"M_{nl} = M_y + \left( 1 - \frac{1}{C_{yl}^2} \right) (M_p - M_y), \quad C_{yl} = \sqrt{\frac{0.776}{\lambda_l}} \le 3",
+            r"M_{nd} = M_y + \left( 1 - \frac{1}{C_{yd}^2} \right) (M_p - M_y), \quad C_{yd} = \sqrt{\frac{0.673}{\lambda_d}} \le 3",
+            r"\lambda_l = \sqrt{\frac{M_y}{M_{crl}}} \le 0.776, \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}} \le 0.673",
+            r"\begin{aligned} &M_n = \min(M_{ne}, M_{nl}, M_{nd}) \\ &M_a = 0.90 M_n\ \text{(LRFD, LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7155": {
+        "group": "steel-cold-formed",
+        "slug": "g-7155-cold-formed-column-holes",
+        "featured_case": "G-7155-V1",
+        "guidance": (
+            "Use this for studs and columns with punched web holes. Take the elastic buckling loads from a model that has the holes. For a column without holes use mechanical/G-7105 or mechanical/G-7118."
+        ),
+        "formulas_latex": [
+            r"P_y = A_g F_y, \quad P_{ynet} = A_{net} F_y, \quad \lambda_c = \sqrt{\frac{P_y}{P_{cre}}}",
+            r"P_{ne} = 0.658^{\lambda_c^2} P_y\ (\lambda_c \le 1.5),\ \frac{0.877 P_y}{\lambda_c^2}\ \text{above}",
+            r"P_{nl} = \left[ 1 - 0.15 \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} \right] \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} P_{ne} \le P_{ynet}",
+            r"\lambda_l = \sqrt{\frac{P_{ne}}{P_{crl}}}, \quad P_{nl} = \min(P_{ne}, P_{ynet})\ \text{for}\ \lambda_l \le 0.776",
+            r"f(\lambda) = \left( 1 - \frac{0.25}{\lambda^{1.2}} \right) \frac{P_y}{\lambda^{1.2}}, \quad \lambda_d = \sqrt{\frac{P_y}{P_{crd}}}",
+            r"\lambda_{d1} = 0.561 \frac{P_{ynet}}{P_y}, \quad \lambda_{d2} = 0.561 \left[ 14 \left( \frac{P_y}{P_{ynet}} \right)^{0.4} - 13 \right]",
+            r"P_{nd} = P_{ynet}\ (\lambda_d \le \lambda_{d1}),\ f(\lambda_d)\ (\lambda_d > \lambda_{d2})",
+            r"P_{nd} = P_{ynet} - \frac{P_{ynet} - f(\lambda_{d2})}{\lambda_{d2} - \lambda_{d1}} (\lambda_d - \lambda_{d1})\ \text{between}",
+            r"P_n = \min(P_{nl}, P_{nd})",
+            r"P_a = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7156": {
+        "group": "steel-cold-formed",
+        "slug": "g-7156-cold-formed-beam-holes",
+        "featured_case": "G-7156-V1",
+        "guidance": (
+            "Use this for joists and purlins with punched web holes. Take the elastic buckling moments from a model that has the holes. For a beam without holes use mechanical/G-7106 or mechanical/G-7119."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y, \quad M_{ynet} = S_{fnet} F_y",
+            r"M_{ne} = M_y\ (M_{cre} \ge 2.78 M_y),\ M_{cre}\ (M_{cre} \le 0.56 M_y)",
+            r"M_{ne} = \frac{10}{9} M_y \left( 1 - \frac{10 M_y}{36 M_{cre}} \right)\ \text{between}",
+            r"M_{nl} = \left[ 1 - 0.15 \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} \right] \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} M_{ne} \le M_{ynet}",
+            r"\lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}, \quad M_{nl} = \min(M_{ne}, M_{ynet})\ \text{for}\ \lambda_l \le 0.776",
+            r"f(\lambda) = \left( 1 - \frac{0.22}{\lambda} \right) \frac{M_y}{\lambda}\ (\lambda > 0.673), \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}}",
+            r"\begin{aligned} &\lambda_{d1} = 0.673 \left( \frac{M_{ynet}}{M_y} \right)^3 \\ &\lambda_{d2} = 0.673 \left[ 1.7 \left( \frac{M_y}{M_{ynet}} \right)^{2.7} - 0.7 \right] \end{aligned}",
+            r"M_{nd} = M_{ynet}\ (\lambda_d \le \lambda_{d1}),\ f(\lambda_d)\ (\lambda_d > \lambda_{d2})",
+            r"\begin{aligned} &M_{nd} = M_{ynet} - \frac{M_{ynet} - f(\lambda_{d2})}{\lambda_{d2} - \lambda_{d1}} (\lambda_d - \lambda_{d1}) \\ &M_{nd} \le f(\lambda_d)\ \text{between} \end{aligned}",
+            r"\begin{aligned} &M_n = \min(M_{nl}, M_{nd}) \\ &M_a = 0.90 M_n\ \text{(LRFD, LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7157": {
+        "group": "steel-cold-formed",
+        "slug": "g-7157-cold-work-yield-stress",
+        "featured_case": "G-7157-V1",
+        "guidance": (
+            "Use this for compact cold-formed sections, where the corners are a large share of the area. Take the result as the yield stress in mechanical/G-7118 or mechanical/G-7119, but only if local and distortional buckling do not reduce the strength."
+        ),
+        "formulas_latex": [
+            r"F_{ya} = C F_{yc} + (1 - C) F_{yf} \le F_{uv}",
+            r"F_{yc} = \frac{B_c F_{yv}}{(R / t)^m}, \quad \frac{R}{t} \le 7, \quad \frac{F_{uv}}{F_{yv}} \ge 1.2",
+            r"B_c = 3.69 \frac{F_{uv}}{F_{yv}} - 0.819 \left( \frac{F_{uv}}{F_{yv}} \right)^2 - 1.79",
+            r"m = 0.192 \frac{F_{uv}}{F_{yv}} - 0.068",
+            r"C = \frac{A_c}{A}, \quad A_c = n \frac{\theta}{180^\circ} \pi \left( R + \frac{t}{2} \right) t",
+        ],
+    },
+    "mechanical/G-7158": {
+        "group": "steel-cold-formed",
+        "slug": "g-7158-intermediate-stiffener-width",
+        "featured_case": "G-7158-V1",
+        "guidance": (
+            "Use this for the compression flange of steel deck, hat sections and panels with ribs along the span. For flat elements without ribs, or with a lip on one edge, use mechanical/G-7117."
+        ),
+        "formulas_latex": [
+            r"b_e = \frac{\rho A_g}{t}, \quad \rho = 1\ (\lambda \le 0.673),\ \frac{1 - 0.22 / \lambda}{\lambda}\ \text{above}",
+            r"\lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{b_o} \right)^2",
+            r"k = \min(R_w k_d, k_{loc}), \quad k_{loc} = 4 \left( \frac{b_o}{b_p} \right)^2",
+            r"R_w = 2\ \left( \frac{b_o}{h} < 1 \right),\ \frac{11 - b_o / h}{5} \ge 0.5\ \text{above}",
+            r"k_d = \frac{(1 + \beta^2)^2 + 2 \sum \gamma_i \omega_i}{\beta^2 (1 + 2 \sum \delta_i \omega_i)}",
+            r"\beta = \left( 2 \sum \gamma_i \omega_i + 1 \right)^{0.25} \le \frac{L_{br}}{b_o}",
+            r"\gamma_i = \frac{10.92 I_{sp,i}}{b_o t^3}, \quad \delta_i = \frac{A_{s,i}}{b_o t}, \quad \omega_i = \sin^2 \left( \frac{\pi c_i}{b_o} \right)",
+        ],
+    },
+    "mechanical/G-7159": {
+        "group": "steel-cold-formed",
+        "slug": "g-7159-flange-curling",
+        "featured_case": "G-7159-V1",
+        "guidance": (
+            "Use this for pans, panels and hat sections with very wide thin flanges, where the flange moves towards the neutral axis in bending. Get the effective width for the average stress from mechanical/G-7117 or mechanical/G-7158."
+        ),
+        "formulas_latex": [
+            r"w_0 = \sqrt{\frac{0.061 t d E}{f_{av}}}, \quad E = 203000\ \text{MPa}",
+            r"c_f = \frac{d}{100} \left( \frac{w_f}{w_0} \right)^4",
+            r"w_{f,max} = w_0 \left( \frac{100 c_{lim}}{d} \right)^{0.25}",
+            r"\eta = \frac{c_f}{c_{lim}}",
+        ],
+    },
+    "mechanical/G-7160": {
+        "group": "steel-cold-formed",
+        "slug": "g-7160-cold-formed-deflection",
+        "featured_case": "G-7160-V1",
+        "guidance": (
+            "Use this for joists and purlins whose web or flange buckles locally already under service load. Take the elastic buckling moments from a finite strip analysis, the same as for mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"I_{eff} = \frac{I_g M_d}{M} \le I_g, \quad M_d = \min(M_{nl}, M_{nd}), \quad M \le M_y = S_f F_y",
+            r"M_{ne} = M\ (M_{cre} \ge 2.78 M),\ M_{cre}\ (M_{cre} \le 0.56 M)",
+            r"M_{ne} = \frac{10}{9} M \left( 1 - \frac{10 M}{36 M_{cre}} \right)\ \text{between}",
+            r"M_{nl} = M_{ne}\ (\lambda_l \le 0.776), \quad \lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}",
+            r"M_{nl} = \left[ 1 - 0.15 \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} \right] \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} M_{ne}\ \text{above}",
+            r"\begin{aligned} &M_{nd} = M\ (\lambda_d \le 0.673),\ \frac{1 - 0.22 / \lambda_d}{\lambda_d} M\ \text{above} \\ &\lambda_d = \sqrt{\frac{M}{M_{crd}}} \end{aligned}",
+            r"\delta = \frac{5 M L^2}{48 E I_{eff}}, \quad E = 203000\ \text{MPa}",
+        ],
+    },
+    "mechanical/G-7161": {
+        "group": "steel-cold-formed",
+        "slug": "g-7161-global-buckling-holes",
+        "featured_case": "G-7161-V1",
+        "guidance": (
+            "Use this for studs and joists with punched web holes, before mechanical/G-7155 or mechanical/G-7156. Take the gross and net section properties from a section program. For a member without holes enter a hole length of zero and the gross values twice."
+        ),
+        "formulas_latex": [
+            r"X_{avg} = X_g \left( 1 - \frac{L_{net}}{L} \right) + X_n \frac{L_{net}}{L} \quad (X = A, I_x, I_y, J, x_o, y_o)",
+            r"r_o^2 = x_o^2 + y_o^2 + \frac{I_{x,avg} + I_{y,avg}}{A_{avg}}",
+            r"\sigma_{ex} = \frac{\pi^2 E I_{x,avg}}{A_g (KL_x)^2}, \quad \sigma_{ey} = \frac{\pi^2 E I_{y,avg}}{A_g (KL_y)^2}",
+            r"\sigma_t = \frac{1}{A_g r_o^2} \left[ G J_{avg} + \frac{\pi^2 E C_{wn}}{(KL_t)^2} \right]",
+            r"D = (F - \sigma_{ex})(F - \sigma_{ey})(F - \sigma_t)",
+            r"D - F^2 (F - \sigma_{ey}) \frac{x_o^2}{r_o^2} - F^2 (F - \sigma_{ex}) \frac{y_o^2}{r_o^2} = 0",
+            r"P_{cre} = A_g F_{cre}, \quad F_{cre} = \text{smallest root } F",
+            r"M_{cre} = C_s C_b \frac{\pi}{KL_y} \sqrt{E I_{y,avg} \left[ G J_{avg} + \frac{\pi^2 E C_{wn}}{(KL_t)^2} \right]}",
+            r"C_s = 1\ \text{(C, I, box)},\ 0.5\ \text{(Z)}, \quad C_{wn} = 0\ \text{(box)}",
+        ],
+    },
+    "mechanical/G-7162": {
+        "group": "steel-cold-formed",
+        "slug": "g-7162-deck-fastener-wood",
+        "featured_case": "G-7162-V1",
+        "guidance": (
+            "Use this for metal roof and wall panels on wood purlins or framing. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. For steel supports use mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"P_{nf} = \min(P_w, P_s, P_{ss})",
+            r"P_w = k_h p_w G_w, \quad k_h = \frac{h}{h_f} \le 1",
+            r"\text{Screw: } h_f = 7 d,\ h \ge 4 d. \quad \text{Nail: } h \ge \frac{h_f}{3}",
+            r"P_s = k_s t d F_u",
+            r"P_a = 0.55 P_{nf}\ \text{(LRFD)},\ 0.50 P_{nf}\ \text{(LSD)},\ \frac{P_{nf}}{3.00}\ \text{(ASD)}",
+            r"S_f = \frac{1.5 \cdot 28.8}{1000 \sqrt{t}} \quad (t\ \text{in mm},\ S_f\ \text{in mm/kN})",
+        ],
+    },
+    "mechanical/G-7163": {
+        "group": "steel-cold-formed",
+        "slug": "g-7163-perforated-deck-stiffness",
+        "featured_case": "G-7163-V1",
+        "guidance": (
+            "Use this for acoustic roof deck with holes in the webs or flats. For deck without holes use mechanical/G-7132, and for deck with a bottom plate mechanical/G-7164. The strength comes from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"k = 0.9 + p_o^2 - 1.875 p_o\ (0.2 \le p_o \le 0.58), \quad k = 1 - 2.175 p_o\ (p_o < 0.2)",
+            r"s = b_f + 2 w_w + f + (E_p + 2 W_p + F_p) \left( \frac{1}{k} - 1 \right)",
+            r"b \to b K^{1/3}, \quad K = 1 + A^3 \left( \frac{1}{k} - 1 \right)",
+            r"A = \frac{\text{width of the band with holes}}{\text{width of the flat}}",
+            r"G' = \frac{E t K_l}{2.6 \frac{s}{d} + \gamma_c \frac{D}{L} + C}",
+        ],
+    },
+    "mechanical/G-7164": {
+        "group": "steel-cold-formed",
+        "slug": "g-7164-cellular-deck-stiffness",
+        "featured_case": "G-7164-V1",
+        "guidance": (
+            "Use this for cellular floor deck, a fluted sheet on a flat bottom plate. For open deck use mechanical/G-7132, and for perforated open deck mechanical/G-7163."
+        ),
+        "formulas_latex": [
+            r"G' = \frac{E t}{A_a + C}",
+            r"A_a = 2.6 \frac{s}{d} \rho, \quad \rho = \frac{1}{1 + \frac{s t_b}{d_b t}}",
+            r"s = 2 e + 2 w_w + f, \quad w_d = d - (b_f - 2 e)",
+            r"d_b = w_d + w_{dp} \left( \frac{1}{k} - 1 \right)",
+            r"k = 0.9 + p_o^2 - 1.875 p_o\ (0.2 \le p_o \le 0.58), \quad k = 1 - 2.175 p_o\ (p_o < 0.2)",
+            r"C = \frac{E t}{w} \cdot \frac{2 L S_f}{2 \sum \frac{|x_e|}{w} + n_p \sum \frac{|x_p|}{w} + 2 n_s \frac{S_f}{S_s}}",
+            r"S_f \text{ from } t + t_b, \quad S_s \text{ from the thinner sheet}",
+        ],
+    },
+    "mechanical/G-7165": {
+        "group": "steel-cold-formed",
+        "slug": "g-7165-deck-over-insulation",
+        "featured_case": "G-7165-V1",
+        "guidance": (
+            "Use this for metal building roofs and walls with insulation between panel and purlin. Put the reduced screw strengths into mechanical/G-7131. For wood supports use mechanical/G-7167."
+        ),
+        "formulas_latex": [
+            r"P_i = R_i P_{nf}, \quad P_e = R_e P_{nf}",
+            r"g \le 9.53\ \text{mm}: \quad R_i = R_e = 0.95\ \text{(wind)},\ 0.80\ \text{(other)}",
+            r"g > 9.53\ \text{mm}: \quad R_i = 0,\ R_e = 1",
+            r"\text{Lap up and } g > 9.53\ \text{mm}: \quad S_{nf} = \frac{n_s P_{ns}}{L}",
+        ],
+    },
+    "mechanical/G-7166": {
+        "group": "steel-cold-formed",
+        "slug": "g-7166-double-skin-panel-shear",
+        "featured_case": "G-7166-V1",
+        "guidance": (
+            "Use this for a liner panel on the supports with sub-purlins and a second panel above. First get the diaphragm strength of the liner panel from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"S = \min(S_a, S_w)",
+            r"S_w = 0.95 S_{nw}\ \text{(LRFD)},\ 0.80 S_{nw}\ \text{(LSD)},\ \frac{S_{nw}}{1.60}\ \text{(ASD)}",
+            r"\begin{aligned} S_{nw} &= t \tau_y & (\lambda \le 0.815) \\ S_{nw} &= 0.815 t \sqrt{\tau_{cr} \tau_y} & (\lambda \le 1.227) \\ S_{nw} &= t \tau_{cr} & (\lambda > 1.227) \end{aligned}",
+            r"\tau_y = 0.6 F_y, \quad \tau_{cr} = \frac{5.34 \pi^2 E}{12 (1 - \mu^2) (w/t)^2}, \quad \lambda = \sqrt{\frac{\tau_y}{\tau_{cr}}}",
+        ],
+    },
+    "mechanical/G-7167": {
+        "group": "steel-cold-formed",
+        "slug": "g-7167-top-flat-wood-fastener",
+        "featured_case": "G-7167-V1",
+        "guidance": (
+            "Use this for lap screws and nails through the ribs of metal roofing into wood purlins. For fasteners through the bottom flat use mechanical/G-7162."
+        ),
+        "formulas_latex": [
+            r"P_{nf} = \min(\max(P_h, P_{ns}), P_{ss})\ \text{(screw)},\ \min(P_h, P_{ss})\ \text{(nail)}",
+            r"P_h = k_h p_t t, \quad k_h = \frac{h}{h_f} \le 1",
+            r"\text{Screw: } h_f = 7 d,\ h \ge 4 d. \quad \text{Nail: } h \ge \frac{h_f}{3}",
+            r"P_a = 0.55 P_{nf}\ \text{(LRFD)},\ 0.50 P_{nf}\ \text{(LSD)},\ \frac{P_{nf}}{3.00}\ \text{(ASD)}",
+            r"\alpha_s = \frac{P_{ns}}{P_{nf}}",
+        ],
+    },
+    "mechanical/G-7168": {
+        "group": "steel-cold-formed",
+        "slug": "g-7168-cold-formed-frame-stability",
+        "featured_case": "G-7168-V1",
+        "guidance": (
+            "Use this for cold-formed steel frames and racks of columns after AISI S100. For hot-rolled frames after AISC 360 use mechanical/G-4302. Check the member with the results in mechanical/G-7128."
+        ),
+        "formulas_latex": [
+            r"M = B_1 M_{nt} + B_2 M_{lt}, \quad P = P_{nt} + B_2 P_{lt}",
+            r"B_1 = \frac{C_m}{1 - \alpha \frac{P_{nt} + P_{lt}}{P_{e1}}} \ge 1",
+            r"B_2 = \frac{1}{1 - \alpha \frac{P_{st}}{P_{es}}} \ge 1",
+            r"P_{es} = \frac{R_M H F}{\Delta_F}, \quad R_M = 1 - 0.15 \frac{P_{mf}}{P_{st}}",
+            r"P_{e1} = \frac{\pi^2 \kappa E I}{(K_1 L)^2}, \quad \kappa = 0.90 \tau_b",
+            r"\tau_b = 1\ (r_y \le 0.5), \quad \tau_b = 4 r_y (1 - r_y)\ (r_y > 0.5), \quad r_y = \frac{\alpha P}{A_g F_y}",
+            r"C_m = 0.6 - 0.4 r_M \text{, or 1 with load between the ends}",
+            r"N_i = \frac{\alpha Y}{240} \text{, with } \frac{1}{1000} \text{ more in place of } \tau_b",
+            r"\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7169": {
+        "group": "steel-cold-formed",
+        "slug": "g-7169-web-crippling-holes",
+        "featured_case": "G-7169-V1",
+        "guidance": (
+            "Use this for punched studs and joists with a hole near a support or a point load. First get the strength without the hole, for example from mechanical/G-7111."
+        ),
+        "formulas_latex": [
+            r"P_h = R_c P_0",
+            r"\text{End: } R_c = 1.01 - 0.325 \frac{d_h}{h} + 0.083 \frac{x}{h} \le 1, \quad N \ge 25.4\ \text{mm}",
+            r"\text{Interior: } R_c = 0.90 - 0.047 \frac{d_h}{h} + 0.053 \frac{x}{h} \le 1, \quad N \ge 76.2\ \text{mm}",
+            r"x_0 = \text{distance } x \text{ at which } R_c = 1",
+        ],
+    },
+    "mechanical/G-7170": {
+        "group": "steel-cold-formed",
+        "slug": "g-7170-cover-plate-width",
+        "featured_case": "G-7170-V1",
+        "guidance": (
+            "Use this for the flat plate of cellular deck in compression when the welds or screws along the span are far apart. For the spacing that avoids this use mechanical/G-7130."
+        ),
+        "formulas_latex": [
+            r"b = \rho w, \quad F_c = \frac{3.29 E}{(s/t)^2}, \quad s_0 = t \sqrt{\frac{3.29 E}{f}}",
+            r"F_{crl} = \frac{4 \pi^2 E}{12 (1 - \mu^2)} \left( \frac{t}{w} \right)^2",
+            r"f < F_c: \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda}, \quad \lambda = \sqrt{\frac{f}{F_{crl}}}",
+            r"f \ge F_c: \quad \rho = \rho_t \rho_m, \quad \rho_t = \frac{1 - 0.22 / \lambda_t}{\lambda_t}, \quad \lambda_t = \sqrt{\frac{F_c}{F_{crl}}}",
+            r"\rho_m = 8 \frac{F_y}{f} \sqrt{\frac{t F_c}{d f}} \le 1",
+            r"\rho = 1, \ \rho_t = 1 \quad \text{up to } \lambda = 0.673",
+            r"f \ge F_c: \quad w_e = 2 e + \min(0.75 s, w), \quad f_e = \max(\rho_m f, F_c)",
+        ],
+    },
+    "mechanical/G-7171": {
+        "group": "steel-cold-formed",
+        "slug": "g-7171-slotted-hole-effective-width",
+        "featured_case": "G-7171-V1",
+        "guidance": (
+            "Use this for punched studs and joists by the Effective Width Method. For elements without holes or with round holes in compression use mechanical/G-7117, and for the Direct Strength Method mechanical/G-7155 or mechanical/G-7156."
+        ),
+        "formulas_latex": [
+            r"b = \sum \rho c, \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1 \text{ for each strip}",
+            r"\lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{0.43 \pi^2 E}{12 (1 - \mu^2)} \left( \frac{t}{c} \right)^2",
+            r"\text{Compression: } c_a + c_b = w - d_h",
+            r"\text{Bending: } c_a = \min \left( h_c, \frac{w - d_h}{2} \right), \quad h_c = \frac{w}{1 + \psi}, \quad \frac{d_h}{w} \ge 0.38",
+        ],
+    },
+    "mechanical/G-7172": {
+        "group": "steel-cold-formed",
+        "slug": "g-7172-diaphragm-perimeter-load",
+        "featured_case": "G-7172-V1",
+        "guidance": (
+            "Use this when the wind load of the wall enters the deck through its end fasteners, without a collector. Get the connection factor β from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"\left( \frac{q}{N} + \frac{S_a L}{\beta} \right)^2 + \left( \frac{S_a}{N} \right)^2 = (\phi P_{nf})^2",
+            r"S_{nf} = \frac{S_a}{\phi}, \quad r = \frac{S_a}{S_0}, \quad S_0 = S_a \text{ for } q = 0",
+            r"\eta = \frac{1}{\phi P_{nf}} \sqrt{\left( \frac{q}{N} + \frac{v L}{\beta} \right)^2 + \left( \frac{v}{N} \right)^2}",
+            r"m_x = q y_b, \quad \text{with } \frac{1}{\Omega} \text{ for } \phi \text{ in ASD}",
+        ],
+    },
+    "mechanical/G-7173": {
+        "group": "steel-cold-formed",
+        "slug": "g-7173-panel-shear-wall",
+        "featured_case": "G-7173-V1",
+        "guidance": (
+            "Use this for a stud wall with OSB, plywood or gypsum board and no openings. Read the unit strength for your panel, screws and studs from the table of the standard. The deflection is in mechanical/G-7134, and a wall with openings in mechanical/G-7146."
+        ),
+        "formulas_latex": [
+            r"V_n = v_s w k_s, \quad k_s = \frac{2 w}{h} \le 1",
+            r"\text{One face: } v_s = v_1",
+            r"\text{Both faces: } v_s = \max(2 v_{min}, v_{max})",
+            r"\text{Mixed along the wall: } v_s = \max \left( v_{min}, v_{max} \frac{w_s}{w} \right)",
+            r"\begin{aligned} &\text{S240: } V_a = 0.65 V_n\ \text{(LRFD)}, \quad \frac{V_n}{2.00}\ \text{(ASD)}, \\ &0.70 V_n\ \text{(LSD; 0.60 without wood)} \end{aligned}",
+            r"\text{S400: } V_a = 0.60 V_n\ \text{(LRFD)}, \quad \frac{V_n}{2.50}\ \text{(ASD)}, \quad 0.70 V_n\ \text{(LSD)}",
+            r"E_v = \Omega_E V_n, \quad \Omega_E = \frac{1.1 v_1 + v_f}{v_1} \le 1.8, \quad v_f \ge 0.1 v_1",
+            r"\Omega_E = 1.33\ \text{or}\ 1.45\ \text{(Canada)}, \quad 1.5\ \text{(gypsum, fiberboard)}",
+            r"C = \frac{V h}{L}, \quad C_E = \frac{E_v h}{L}",
+        ],
+    },
+    "mechanical/G-7174": {
+        "group": "steel-cold-formed",
+        "slug": "g-7174-wood-panel-diaphragm",
+        "featured_case": "G-7174-V1",
+        "guidance": (
+            "Use this for floors and roofs of plywood or OSB on steel joists. For steel deck use mechanical/G-7131 and mechanical/G-7132. Take the shear modulus from the product standard of the panel."
+        ),
+        "formulas_latex": [
+            r"\delta_b = \delta_1 + \delta_2 + \delta_3 + \delta_4, \quad v = \frac{V}{2 b}",
+            r"\delta = \delta_b\ \text{(blocked)}, \quad 2.5 \delta_b\ \text{(unblocked)}",
+            r"\delta_1 = \frac{0.052 v L^3}{E A_c b}",
+            r"\delta_2 = \omega_1 \omega_2 \frac{v L}{\rho G t_s}",
+            r"\delta_3 = \omega_1^{5/4} \omega_2 \alpha \left( \frac{v}{2 \beta} \right)^2",
+            r"\delta_4 = \frac{\sum \Delta_c X}{2 b}",
+            r"\omega_1 = \frac{s}{152.4}, \quad \omega_2 = \frac{0.838}{t_f}",
+            r"\begin{aligned} &\text{Plywood: } \beta = 2.35,\ \rho = 1.85 \\ &\text{OSB and CSP: } \beta = 1.91,\ \rho = 1.05 \end{aligned}",
+            r"\begin{aligned} &v_a = 0.65 k_d v_n\ \text{(LRFD)}, \quad \frac{k_d v_n}{2.00}\ \text{(ASD)} \\ &k_d = 1,\ 0.75\ \text{(normal)},\ 0.67\ \text{(permanent)} \end{aligned}",
+            r"C = \frac{V L}{8 b}",
+        ],
+    },
+    "mechanical/G-7175": {
+        "group": "steel-cold-formed",
+        "slug": "g-7175-lipped-flange-stiffeners",
+        "featured_case": "G-7175-V1",
+        "guidance": (
+            "Use this for wide C- and Z-section flanges with a lip and one or two stiffeners. Without stiffeners use mechanical/G-7117. For a flange between two webs use mechanical/G-7158."
+        ),
+        "formulas_latex": [
+            r"\frac{b_o}{t} \le 0.328 S: \text{ fully effective}, \quad S = 1.28 \sqrt{\frac{E}{f}}",
+            r"k_l = c_D R_I^n + 0.43 \le 4, \quad n = 0.582 - \frac{b_o / t}{4 S} \ge \frac{1}{3}",
+            r"c_D = 3.57\ (D / b_o \le 0.25), \quad 4.82 - 5 \frac{D}{b_o}\ \text{(up to 0.8)}",
+            r"R_I = \frac{I_s}{I_a} \le 1, \quad I_s = \frac{d^3 t \sin^2 \theta}{12}",
+            r"I_a = 399 t^4 \left( \frac{b_o / t}{S} - 0.328 \right)^3 \le t^4 \left( 115 \frac{b_o / t}{S} + 5 \right)",
+            r"\begin{aligned} &k_l < 4: \quad b_e = \rho b_o\ \text{with}\ k = k_l, \\ &b_1 = \frac{b_e R_I}{2}, \quad b_2 = b_e - b_1 \end{aligned}",
+            r"k_l = 4: \quad b_e = \frac{\rho A_g}{t}, \quad k = \min(R_w k_d, k_{loc}), \quad R_w \le 1",
+            r"k_{loc} = 4 \left( \frac{b_o}{b_p} \right)^2, \quad R_w = \frac{11 - b_o / h}{5} \ge 0.5",
+            r"k_d \text{ as in mechanical/G-7158}, \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1, \quad \lambda = \sqrt{\frac{f}{F_{cr}}}",
+            r"F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{b_o} \right)^2",
+            r"d_s = \rho_l d R_I",
+        ],
+    },
+    "mechanical/G-7176": {
+        "group": "steel-cold-formed",
+        "slug": "g-7176-unstiffened-stress-gradient",
+        "featured_case": "G-7176-V1",
+        "guidance": (
+            "Use this for lips of beams and for channel flanges bent about the weak axis. For an even stress, or a web in bending, use mechanical/G-7117."
+        ),
+        "formulas_latex": [
+            r"b = \rho w, \quad \psi = \left| \frac{f_2}{f_1} \right|, \quad \lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{w} \right)^2",
+            r"\text{Both edges compressed: } \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1",
+            r"\begin{aligned} &k = \frac{0.578}{\psi + 0.34}\ \text{(more at the web)}, \\ &k = 0.57 - 0.21 \psi + 0.07 \psi^2\ \text{(more at the free edge)} \end{aligned}",
+            r"\text{Free edge compressed, tension at the web: } k = 0.57 + 0.21 \psi + 0.07 \psi^2",
+            r"\rho = (1 + \psi) \frac{1 - 0.22 (1 + \psi) / \lambda}{\lambda}\ \text{for}\ \lambda > 0.673 (1 + \psi)",
+            r"\text{Web side compressed, tension at the free edge: } k = 1.70 + 5 \psi + 17.1 \psi^2",
+            r"\rho = (1 - \psi) \frac{1 - 0.22 / \lambda}{\lambda} + \psi\ \text{for}\ \lambda > 0.673,\ \psi < 1",
+            r"\text{Plain C-section: } k = 0.145 \frac{b_o}{h_o} + 1.256, \quad \rho = \frac{0.925}{\sqrt{\lambda}}\ \text{for}\ \lambda > 0.856",
+        ],
+    },
+    "mechanical/G-7177": {
+        "group": "steel-cold-formed",
+        "slug": "g-7177-distortional-buckling-holes",
+        "featured_case": "G-7177-V1",
+        "guidance": (
+            "Use this for punched studs, joists and rack columns. Put the result in the strength checks of mechanical/G-7155 for columns or mechanical/G-7156 for beams. Without holes use mechanical/G-7124."
+        ),
+        "formulas_latex": [
+            r"F_{crd} = \frac{k_{\phi fe} + k_{\phi we} + k_{\phi}}{k_{\phi fg} + k_{\phi wg}}, \quad L = \min(L_{crd}, L_m)",
+            r"\text{Single holes: } t_r = t \left( 1 - \frac{L_h}{L_{crd}} \right)^{1/3}, \quad L_{crd}\ \text{with}\ t",
+            r"\text{Pattern: } t_r = t r_w^{1/3}, \quad L_{crd}\ \text{with}\ t_r",
+            r"k_{\phi we} = \frac{E t_r^3}{6 h_o (1 - \mu^2)}, \quad k_{\phi wg} = \left( \frac{\pi}{L} \right)^2 \frac{t_r h_o^3}{60}\ \text{(compression)}",
+            r"k_{\phi we} = \frac{E t_r^3}{12 (1 - \mu^2)} \left[ \frac{3}{h_o} + \left( \frac{\pi}{L} \right)^2 \frac{19 h_o}{60} + \left( \frac{\pi}{L} \right)^4 \frac{h_o^3}{240} \right]\ \text{(bending)}",
+            r"\begin{aligned} &k_{\phi wg}\ \text{in bending},\ k_{\phi fe}\ \text{and}\ k_{\phi fg}\ \text{as in mechanical/G-7124}, \\ &\text{with}\ t_r\ \text{for the web only} \end{aligned}",
+        ],
+    },
+    "mechanical/G-5405": {
+        "group": "steel-plates",
+        "slug": "g-5405-box-girder-flange",
+        "featured_case": "G-5405-V1",
+        "guidance": (
+            "Use this for the bottom flange over the piers of a box or tub girder. Enter the full width between the webs when there are no stiffeners. The shear stress from torsion lowers the resistance."
+        ),
+        "formulas_latex": [
+            r"f_v = \frac{T}{2 A_o t_f} \le F_{vr} = \frac{0.75 \phi_v F_{yc}}{\sqrt{3}}, \quad \Delta = \sqrt{1 - 3 \left( \frac{f_v}{F_{yc}} \right)^2}",
+            r"\begin{aligned} &k = 4\ (n = 0), \quad \left( \frac{8 I_s}{w t_f^3} \right)^{1/3}\ (n = 1), \\ &\left( \frac{I_s}{1.12 w t_f^3} \right)^{1/3}\ (n = 2), \quad k \le 4 \end{aligned}",
+            r"k_s = \frac{5.34 + 2.84 \left( \frac{I_s}{w t_f^3} \right)^{1/3}}{(n + 1)^2} \le 5.34",
+            r"\lambda_f = \frac{w}{t_f}, \quad \lambda_p = 0.57 \sqrt{\frac{E k}{F_{yc} \Delta}}, \quad \lambda_r = 0.95 \sqrt{\frac{E k}{F_{yr}}}",
+            r"F_{yr} = (\Delta - r) F_{yc} \le F_{yw}",
+            r"\lambda_f \le \lambda_p: \quad F_{cb} = R_b R_h F_{yc} \Delta",
+            r"\lambda_f \le \lambda_r: \quad F_{cb} = R_b R_h F_{yc} \left[ \Delta - \left( \Delta - \frac{\Delta - 0.3}{R_h} \right) \frac{\lambda_f - \lambda_p}{\lambda_r - \lambda_p} \right]",
+            r"\lambda_f > \lambda_r: \quad F_{cb} = \frac{0.9 E R_b k}{\lambda_f^2}",
+            r"\begin{aligned} &F_{nc} = F_{cb} \sqrt{1 - \left( \frac{f_v}{\phi_v F_{cv}} \right)^2}, \\ &F_{cv} = 0.58 F_{yc}\ \text{for}\ \lambda_f \le 1.12 \sqrt{\frac{E k_s}{F_{yc}}} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7178": {
+        "group": "steel-stability",
+        "slug": "g-7178-cross-frame-stiffness",
+        "featured_case": "G-7178-V1",
+        "guidance": (
+            "Use this for cross-frames and diaphragms between bridge girders before the deck hardens. Give the web parts above and below the brace: they often govern. For a narrow group with a long span also check mechanical/G-7179."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{\beta_T} = \frac{1}{\beta_b} + \sum \frac{1}{\beta_i} + \frac{1}{\beta_g} + \frac{2}{\beta_{conn}}",
+            r"\beta_{req} = \frac{2.4 L M_f^2}{\phi n E I_{eff} C_{bb}^2 \cos^2 \theta}, \quad I_{eff} = I_{yc} + \frac{t}{c} I_{yt}",
+            r"M_{br} = \frac{0.005 L_b L M_f^2}{n E I_{eff} C_{bb}^2 h_o \cos \theta}, \quad F = \frac{M_{br}}{h_b}, \quad S = \frac{S_g}{\cos \theta}",
+            r"\text{Tension-only X: } \beta_b = \frac{E S^2 h_b^2}{2 L_d^3 / A_d + S^3 / A_h}, \quad F_d = \frac{2 F L_d}{S}",
+            r"\text{X, both diagonals: } \beta_b = \frac{A_d E S^2 h_b^2}{L_d^3}, \quad F_d = \frac{F L_d}{S}",
+            r"\text{K: } \beta_b = \frac{2 E S^2 h_b^2}{8 L_d^3 / A_d + S^3 / A_h}, \quad F_d = \frac{2 F L_d}{S}",
+            r"\text{Lean-on: } \beta_b = \frac{E S^2 h_b^2}{n_{gc} L_d^3 / A_d + (n_{gc} - 1)^2 S^3 / A_h}",
+            r"\text{Lean-on: } F_d = \frac{n_{gc} F L_d}{S}, \quad F_h = (n_{gc} - 1) F",
+            r"\text{Diaphragm: } \beta_b = \frac{6 E I_b}{S}\ \text{(same sway)}, \quad \frac{2 E I_b}{S}\ \text{(opposite sway)}",
+            r"\beta_i = \frac{3.3 E}{h_i} \left( \frac{h_o}{h_i} \right)^2 \frac{1.5 h_i t_w^3 + t_s b_s^3}{12}",
+            r"\beta_g = \frac{24 (n_g - 1)^2}{n_g} \frac{S_g^2 E I_x}{L^3}\ \text{(12 for lean-on)}",
+        ],
+    },
+    "mechanical/G-7179": {
+        "group": "steel-stability",
+        "slug": "g-7179-girder-system-buckling",
+        "featured_case": "G-7179-V1",
+        "guidance": (
+            "Use this when two to four girders stand alone during erection or deck casting. If the moment is too high, add girders, widen the spacing or add a lateral truss near the ends."
+        ),
+        "formulas_latex": [
+            r"M_{gs} = \frac{\pi^2 S_o E}{L_g^2} \sqrt{I_{eff} I_x}",
+            r"I_{eff} = c_n I_{yc} + \frac{t}{c} I_{yt}",
+            r"c_n = 1, \tfrac{3}{2}, 2 \quad \text{and} \quad S_o = S, 2 S, 3 S \quad \text{for 2, 3 and 4 girders}",
+            r"U = \frac{M_u}{M_{gs}}, \quad L_{max} = \frac{L_g}{\sqrt{U}}",
+        ],
+    },
+    "mechanical/G-7180": {
+        "group": "steel-systems",
+        "slug": "g-7180-tub-girder-lateral-truss",
+        "featured_case": "G-7180-V1",
+        "guidance": (
+            "Use this for tub girders before the deck hardens. Take the panel with the largest torque for the diagonals, and the panel with the largest bending stress as a second run. The bottom flange itself is in mechanical/G-5405."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &t_{eq} = \frac{2.60 s w}{N}, \quad L_d = \sqrt{s^2 + w^2}, \\ &A_t = b_f t_f + \frac{h_w t_w}{4}, \quad h_w = \sqrt{h^2 + \left( \frac{w - b_b}{2} \right)^2} \end{aligned}",
+            r"\text{Warren: } N = \frac{L_d^3}{A_d} + \frac{s^3}{3} \frac{2}{A_t}",
+            r"\text{Pratt: } N = \frac{L_d^3}{A_d} + \frac{w^3}{A_s} + \frac{s^3}{12} \frac{2}{A_t}",
+            r"\text{X: } N = \frac{L_d^3}{2 A_d} + \frac{s^3}{12} \frac{2}{A_t}",
+            r"J = \frac{4 A_o^2}{w / t_{eq} + 2 h_w / t_w + b_b / t_b}, \quad A_o = \frac{h (w + b_b)}{2}",
+            r"J_o = \sum \frac{b t^3}{3}, \quad \theta' = \frac{T}{G J}, \quad G = \frac{E}{2.6}",
+            r"F_{dT} = \frac{q w}{\sin \alpha}\ \text{(X: half)}, \quad q = \frac{T}{2 A_o}",
+            r"F_{sT} = |F_1 - F_2| \sin \alpha\ \text{(Warren)}, \quad F_1 \sin \alpha\ \text{(Pratt)}, \quad 0\ \text{(X)}",
+            r"\text{Warren: } D_b = \frac{f_x s \cos \alpha}{\frac{L_d}{A_d} + \frac{w \sin^2 \alpha}{A_s} + \frac{s^3 \sin^2 \alpha}{2 b_f^3 t_f}}",
+            r"\text{Warren: } S_b = D_b \sin \alpha, \quad f_L = \frac{1.5 s S_b}{b_f^2 t_f}",
+            r"\text{X: } D_b = \frac{f_x s \cos \alpha}{\frac{L_d}{A_d} + \frac{2 w \sin^2 \alpha}{A_s}}, \quad S_b = 2 D_b \sin \alpha",
+            r"\text{Sloping webs: } f = \frac{p}{2} \frac{w - b_b}{2 h}, \quad F_p = f s, \quad f_L = \frac{f s^2}{2 b_f^2 t_f}",
+            r"\text{X: } A_g = 0.03 w\ \text{(inches)}",
+        ],
+    },
+    "mechanical/G-7181": {
+        "group": "steel-joints",
+        "slug": "g-7181-girder-field-splice",
+        "featured_case": "G-7181-V1",
+        "guidance": (
+            "Use this for the forces first, then size the plates and bolts. Run it for the largest positive and the largest negative live load moment, with the controlling flange first. For building beams use mechanical/G-6302 or mechanical/G-6303."
+        ),
+        "formulas_latex": [
+            r"F_{cf} = \frac{1}{2} \left( \frac{|f_{cf}|}{R_h} + \alpha \phi_f F_{yf} \right) \ge 0.75 \alpha \phi_f F_{yf}, \quad P_{cf} = F_{cf} A_e",
+            r"\begin{aligned} &F_{ncf} = R_{cf} \frac{|f_{ncf}|}{R_h} \ge 0.75 \alpha \phi_f F_{yf2}, \\ &R_{cf} = \frac{F_{cf}}{|f_{cf}|}, \quad P_{ncf} = F_{ncf} A_{e2} \end{aligned}",
+            r"\begin{aligned} &M_{uw} = \frac{t_w D^2}{12} |R_h F_{cf} - R_{cf} f_{ncf}|, \\ &H_{uw} = \frac{t_w D}{2} |R_h F_{cf} + R_{cf} f_{ncf}| \end{aligned}",
+            r"F_{cf}\ \text{in}\ M_{uw}\ \text{and}\ H_{uw}\ \text{has the sign of}\ f_{cf}",
+            r"V_{uw} = 1.5 V_u\ (V_u < 0.5 V_r), \quad \frac{V_u + V_r}{2}\ \text{otherwise}",
+            r"M_t = M_{uw} + V_{uw} e",
+            r"\text{Slip: } P_{fs} = 0.8 P_{cf}, \quad P_{fs2} = 0.8 P_{ncf}, \quad V_{ws} = 0.8 V_{uw}",
+            r"\text{Slip: } M_{ts} = \frac{t_w D^2}{12} |f_s - f_{os}| + V_{ws} e, \quad H_s = \frac{t_w D}{2} |f_s + f_{os}|",
+            r"I_p = \frac{n m}{12} \left[ s^2 (n^2 - 1) + g^2 (m^2 - 1) \right], \quad N_b = n m",
+            r"P_r = \sqrt{\left( \frac{V_{uw}}{N_b} + \frac{M_t x}{I_p} \right)^2 + \left( \frac{H_{uw}}{N_b} + \frac{M_t y}{I_p} \right)^2}",
+            r"x = \frac{(m - 1) g}{2}, \quad y = \frac{(n - 1) s}{2}",
+        ],
+    },
+    "mechanical/G-7182": {
+        "group": "steel-plates",
+        "slug": "g-7182-bridge-web-shear",
+        "featured_case": "G-7182-V1",
+        "guidance": (
+            "Use this for the web of a bridge girder. Start with an unstiffened web. If it is not enough, add transverse stiffeners and check the end panel and the first interior panel."
+        ),
+        "formulas_latex": [
+            r"V_p = 0.58 F_{yw} D t_w, \quad V_{cr} = C V_p, \quad V_{ui} = \frac{V_u}{\cos \theta}",
+            r"\begin{aligned} &k = 5\ \text{(unstiffened or } d_o > 3 D), \\ &k = 5 + \frac{5}{(d_o / D)^2}\ \text{(stiffened)} \end{aligned}",
+            r"\frac{D}{t_w} \le 1.12 \sqrt{\frac{E k}{F_{yw}}}: \quad C = 1",
+            r"\frac{D}{t_w} \le 1.40 \sqrt{\frac{E k}{F_{yw}}}: \quad C = \frac{1.12}{D / t_w} \sqrt{\frac{E k}{F_{yw}}}",
+            r"\frac{D}{t_w} > 1.40 \sqrt{\frac{E k}{F_{yw}}}: \quad C = \frac{1.57}{(D / t_w)^2} \frac{E k}{F_{yw}}",
+            r"\text{Unstiffened and end panels: } V_n = C V_p",
+            r"\text{Interior, } r_A \le 2.5: \quad V_n = V_p \left[ C + \frac{0.87 (1 - C)}{\sqrt{1 + (d_o / D)^2}} \right]",
+            r"\text{Interior, } r_A > 2.5: \quad V_n = V_p \left[ C + \frac{0.87 (1 - C)}{\sqrt{1 + (d_o / D)^2} + d_o / D} \right]",
+            r"r_A = \frac{2 D t_w}{\sum A_f}",
+        ],
+    },
+    "mechanical/G-7183": {
+        "group": "steel-stability",
+        "slug": "g-7183-flange-lateral-bending",
+        "featured_case": "G-7183-V1",
+        "guidance": (
+            "Use this for the outer girder during deck casting, for wind on the bottom flange and for curved girders. Then enter the stress as the lateral stress in mechanical/G-7184, which adds the second-order effect."
+        ),
+        "formulas_latex": [
+            r"F_{l,tot} = F_l + p_v \frac{a}{h}, \quad P_{l,tot} = P_l + P_v \frac{a}{h}",
+            r"M_1 = \frac{F_{l,tot} L_b^2}{12}, \quad M_2 = \frac{P_{l,tot} L_b}{8}",
+            r"M_w = \frac{W L_b^2}{10}",
+            r"M_{LAT} = \frac{M L_b^2}{N R D}",
+            r"M_l = M_1 + M_2 + M_w + M_{LAT}",
+            r"f_l = \frac{AF \cdot M_l}{S_f} \le 0.6 F_{yf}, \quad S_f = \frac{t_f b_f^2}{6}",
+        ],
+    },
+    "mechanical/G-7184": {
+        "group": "steel-stability",
+        "slug": "g-7184-girder-compression-flange",
+        "featured_case": "G-7184-V1",
+        "guidance": (
+            "Use this for the top flange during construction and for the bottom flange at the piers. Take the lateral bending stress from mechanical/G-7183 and the factors R_b and R_h from mechanical/G-7185. Keep R_b = 1 during construction."
+        ),
+        "formulas_latex": [
+            r"\lambda_f = \frac{b_{fc}}{2 t_{fc}}, \quad \lambda_{pf} = 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad \lambda_{rf} = 0.56 \sqrt{\frac{E}{F_{yr}}}",
+            r"F_{yr} = \min(0.7 F_{yc}, F_{yw}) \ge 0.5 F_{yc}",
+            r"\text{FLB: } F_{nc} = R_b R_h F_{yc} \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \frac{\lambda_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}} \right]",
+            r"r_t = \frac{b_{fc}}{\sqrt{12 \left( 1 + \frac{D_c t_w}{3 b_{fc} t_{fc}} \right)}}",
+            r"L_p = r_t \sqrt{\frac{E}{F_{yc}}}, \quad L_r = \pi r_t \sqrt{\frac{E}{F_{yr}}}",
+            r"C_b = 1.75 - 1.05 \frac{f_1}{f_2} + 0.3 \left( \frac{f_1}{f_2} \right)^2 \le 2.3",
+            r"\begin{aligned} &\text{LTB: } F_{nc} = C_b R_b R_h F_{yc} \\ &\quad \times \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \frac{L_b - L_p}{L_r - L_p} \right] \end{aligned}",
+            r"\begin{aligned} &L_b > L_r: \quad F_{nc} = F_{cr} = \frac{C_b R_b \pi^2 E}{(L_b / r_t)^2}, \\ &\text{all } F_{nc} \le R_b R_h F_{yc} \end{aligned}",
+            r"\begin{aligned} &AF = \frac{0.85}{1 - f_{bu} / F_{cr}} \ge 1\ \text{for}\ L_b > L_1, \\ &L_1 = 1.2 L_p \sqrt{\frac{C_b R_b F_{yc}}{f_{bu}}} \end{aligned}",
+            r"\begin{aligned} &F_{crw} = \frac{0.9 E k}{(D / t_w)^2} \le R_h F_{yc}\ \text{and}\ \frac{F_{yw}}{0.7}, \\ &k = \frac{9}{(D_c / D)^2} \end{aligned}",
+            r"U_1 = \frac{f_{bu} + f_l / 3}{\phi_f F_{nc}}, \quad f_l = AF \cdot f_{l1}",
+            r"U_2 = \frac{f_{bu} + f_l}{\phi_f R_h F_{yc}}, \quad U_3 = \frac{f_{bu}}{\phi_f F_{crw}}",
+        ],
+    },
+    "mechanical/G-7185": {
+        "group": "steel-plates",
+        "slug": "g-7185-hybrid-load-shedding",
+        "featured_case": "G-7185-V1",
+        "guidance": (
+            "Use this before mechanical/G-7184 when the web is of lower strength than the flanges, or slender. For the European rule on hybrid girders use mechanical/G-5404."
+        ),
+        "formulas_latex": [
+            r"R_h = \frac{12 + \beta (3 \rho - \rho^3)}{12 + 2 \beta}",
+            r"\beta = \frac{2 D_n t_w}{A_{fn}}, \quad \rho = \frac{F_{yw}}{f_n} \le 1",
+            r"R_b = 1 - \frac{a_{wc}}{1200 + 300 a_{wc}} \left( \frac{2 D_c}{t_w} - \lambda_{rw} \right) \le 1",
+            r"a_{wc} = \frac{2 D_c t_w}{b_{fc} t_{fc}}, \quad \lambda_{rw} = 5.7 \sqrt{\frac{E}{F_{yc}}}",
+        ],
+    },
+    "mechanical/G-7186": {
+        "group": "steel-plates",
+        "slug": "g-7186-bridge-transverse-stiffener",
+        "featured_case": "G-7186-V1",
+        "guidance": (
+            "Use this after mechanical/G-7182. Enter the shear, V_cr and V_n of the panel when it uses the tension field. Leave them out for unstiffened strength or end panels."
+        ),
+        "formulas_latex": [
+            r"b_t \ge 50.8\ \text{mm} + \frac{D}{30}\ \text{and}\ \frac{b_f}{4}, \quad t_p \ge \frac{b_t}{16}",
+            r"I_{t1} = \min(d_o, D)\, t_w^3 J, \quad J = \frac{2.5}{(d_o / D)^2} - 2 \ge 0.5",
+            r"I_{t2} = \frac{D^4 \rho_t^{1.3}}{40} \left( \frac{F_{yw}}{E} \right)^{1.5}",
+            r"\rho_t = \frac{F_{yw}}{F_{crs}} \ge 1, \quad F_{crs} = \frac{0.31 E}{(b_t / t_p)^2} \le F_{ys}",
+            r"\text{Without tension field: } I_{t,req} = \min(I_{t1}, I_{t2})",
+            r"\begin{aligned} &\text{With tension field, } I_{t2} > I_{t1}: \\ &I_{t,req} = I_{t1} + (I_{t2} - I_{t1}) \rho_w, \quad \text{otherwise } I_{t2} \end{aligned}",
+            r"\rho_w = \frac{V_u - \phi_v V_{cr}}{\phi_v V_n - \phi_v V_{cr}}",
+            r"\text{Single: } I_t = \frac{t_p b_t^3}{3}",
+            r"\text{Pair: } I_t = \frac{t_p \left[ (2 b_t + t_w)^3 - t_w^3 \right]}{12}",
+        ],
+    },
+    "mechanical/G-7187": {
+        "group": "steel-plates",
+        "slug": "g-7187-bridge-bearing-stiffener",
+        "featured_case": "G-7187-V1",
+        "guidance": (
+            "Use this at every bearing of a bridge girder. Start with one pair of plates as wide as the flange allows. Add a second pair when the bearing on the flange governs."
+        ),
+        "formulas_latex": [
+            r"b_t \le 0.48 t_p \sqrt{\frac{E}{F_{ys}}}",
+            r"R_{sb} = 1.4 A_{pn} F_{ys}, \quad A_{pn} = 2 n (b_t - c) t_p",
+            r"A_s = 2 n b_t t_p + t_w \left[ 18 t_w + (n - 1) s \right]",
+            r"I_s = \frac{n t_p (2 b_t + t_w)^3}{12}, \quad r_s = \sqrt{\frac{I_s}{A_s}}, \quad K l = 0.75 D",
+            r"P_e = \frac{\pi^2 E A_s}{(K l / r_s)^2}, \quad P_o = F_{ys} A_s",
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"R_r = \min(\phi_b R_{sb}, \phi_c P_n)",
+        ],
+    },
+    "mechanical/G-7188": {
+        "group": "steel-composite",
+        "slug": "g-7188-composite-positive-bending",
+        "featured_case": "G-7188-V1",
+        "guidance": (
+            "Use this at midspan of a composite bridge girder. For a tub girder enter both top flanges together and 2/cos θ webs. In a continuous span also enter the section moduli and the moments before the live load."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_s = 0.85 f'_c b_{eff} t_s, \quad P_c = F_{yc} b_c t_c, \\ &P_w = F_{yw} n_w D t_w, \quad P_t = F_{yt} b_t t_t \end{aligned}",
+            r"D_p\ \text{from equal compression and tension}, \quad M_p = \sum P_i d_i",
+            r"\begin{aligned} &D_p \le 0.1 D_t: \quad M_n = M_p, \\ &\text{otherwise } M_n = M_p \left( 1.07 - 0.7 \frac{D_p}{D_t} \right) \end{aligned}",
+            r"\begin{aligned} &F_{yt} = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{M_{AD}}{S_{ST}}, \\ &M_y = M_{D1} + M_{D2} + M_{AD} \end{aligned}",
+            r"\text{Continuous: } M_n \le 1.3 R_h M_y",
+            r"D_p \le 0.42 D_t",
+            r"\frac{2 D_{cp}}{t_w} \le 3.76 \sqrt{\frac{E}{F_{yc}}}",
+            r"U = \frac{M_u + f_l S_{xt} / 3}{\phi_f M_n}, \quad S_{xt} = \frac{M_y}{F_{yt}}",
+        ],
+    },
+    "mechanical/G-7189": {
+        "group": "steel-composite",
+        "slug": "g-7189-bridge-shear-studs",
+        "featured_case": "G-7189-V1",
+        "guidance": (
+            "Use this once for each region between the largest positive moment and a support. Fatigue often governs near the supports. Take the shear range from the fatigue truck with its impact and load factor."
+        ),
+        "formulas_latex": [
+            r"Z_r = 5.5 d^2\ \text{(kip, inches)} = 37.92\ \text{MPa} \cdot d^2",
+            r"V_{sr} = \sqrt{\left( \frac{V_f Q}{I} \right)^2 + F_{fat}^2}, \quad p_f = \frac{n Z_r}{V_{sr}}",
+            r"\begin{aligned} &Q_r = 0.5 \phi_{sc} A_{sc} \sqrt{f'_c E_c} \le \phi_{sc} A_{sc} F_u, \\ &A_{sc} = \frac{\pi d^2}{4} \end{aligned}",
+            r"P_p = \min(0.85 f'_c b_s t_s, P_{2p})",
+            r"\begin{aligned} &P_n = \min(0.45 f'_c b_s t_s, P_{1n})\ \text{(to pier)}, \\ &P_n = 0\ \text{(to end)} \end{aligned}",
+            r"P = \sqrt{(P_p + P_n)^2 + F^2}, \quad N = \frac{P}{Q_r}",
+            r"n_r = \left\lceil \frac{N}{n} \right\rceil, \quad p_s = \frac{L}{n_r - 1}",
+            r"p = \min(p_f, p_s, 610\ \text{mm}) \ge 6 d",
+        ],
+    },
+    "mechanical/G-7190": {
+        "group": "steel-systems",
+        "slug": "g-7190-bridge-load-rating",
+        "featured_case": "G-7190-V1",
+        "guidance": (
+            "Use this for an existing bridge. Take the resistances from mechanical/G-7191, mechanical/G-7188 and mechanical/G-7182 with the section as inspected. Rate for the design load first, then for legal loads when the rating factor is below 1."
+        ),
+        "formulas_latex": [
+            r"RF = \frac{C - \gamma_{DC} DC - \gamma_{DW} DW}{\gamma_L (LL + IM)}",
+            r"\text{Bending: } C = \varphi_c \varphi_s \phi_f M_n, \quad \varphi_c \varphi_s \ge 0.85",
+            r"\text{Shear: } C = \varphi_c \phi_v V_n, \quad \varphi_c \ge 0.85",
+            r"\text{Service II: } C = f_R, \quad \gamma_{DC} = \gamma_{DW} = 1",
+            r"RT = RF \cdot W",
+        ],
+    },
+    "mechanical/G-7191": {
+        "group": "steel-stability",
+        "slug": "g-7191-compact-web-bending",
+        "featured_case": "G-7191-V1",
+        "guidance": (
+            "Use this at the pier of a straight bridge when the web is not slender. It gives more than mechanical/G-7184. When the pier section is still too weak, go on with mechanical/G-7192."
+        ),
+        "formulas_latex": [
+            r"\lambda_w = \frac{2 D_c}{t_w} \le \lambda_{rw} = 5.7 \sqrt{\frac{E}{F_{yc}}}",
+            r"\lambda_{pw,p} = \frac{\sqrt{E / F_{yc}}}{\left( 0.54 \frac{M_p}{R_h M_y} - 0.09 \right)^2} \le \lambda_{rw} \frac{D_{cp}}{D_c}",
+            r"\frac{2 D_{cp}}{t_w} \le \lambda_{pw,p}: \quad R_{pc} = \frac{M_p}{M_{yc}}, \quad R_{pt} = \frac{M_p}{M_{yt}}",
+            r"\text{Otherwise } R_p = \left[ 1 - \left( 1 - \frac{R_h M_y}{M_p} \right) \frac{\lambda_w - \lambda_{pw}}{\lambda_{rw} - \lambda_{pw}} \right] \frac{M_p}{M_y}",
+            r"\lambda_{pw} = \lambda_{pw,p} \frac{D_c}{D_{cp}} \le \lambda_{rw}",
+            r"F_{yr} = \min\left( 0.7 F_{yc},\ R_h F_{yt} \frac{S_{xt}}{S_{xc}},\ F_{yw} \right) \ge 0.5 F_{yc}",
+            r"\text{FLB: } M_{nc} = \left[ 1 - (1 - \rho) \frac{\lambda_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}} \right] R_{pc} M_{yc}",
+            r"\rho = \frac{F_{yr} S_{xc}}{R_{pc} M_{yc}}, \quad \lambda_f = \frac{b_{fc}}{2 t_{fc}}",
+            r"\lambda_{pf} = 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad \lambda_{rf} = 0.95 \sqrt{\frac{k_c E}{F_{yr}}}",
+            r"k_c = \frac{4}{\sqrt{D / t_w}}, \quad 0.35 \le k_c \le 0.76\ \text{(rolled: 0.76)}",
+            r"L_p = r_t \sqrt{\frac{E}{F_{yc}}}, \quad x = \frac{J}{S_{xc} h}, \quad h = D + \frac{t_{fc} + t_{ft}}{2}",
+            r"L_r = 1.95 r_t \frac{E}{F_{yr}} \sqrt{x} \sqrt{1 + \sqrt{1 + 6.76 \left( \frac{F_{yr}}{E x} \right)^2}}",
+            r"\text{LTB: } M_{nc} = C_b \left[ 1 - (1 - \rho) \frac{L_b - L_p}{L_r - L_p} \right] R_{pc} M_{yc}",
+            r"\begin{aligned} &L_b > L_r: \\ &M_{nc} = S_{xc} \frac{C_b \pi^2 E}{(L_b / r_t)^2} \sqrt{1 + 0.078 x \left( \frac{L_b}{r_t} \right)^2} \end{aligned}",
+            r"C_b = 1.75 - 1.05 \frac{M_1}{M_2} + 0.3 \left( \frac{M_1}{M_2} \right)^2 \le 2.3",
+            r"J = \frac{1}{3} \left[ D t_w^3 + \sum b_f t_f^3 \left( 1 - 0.63 \frac{t_f}{b_f} \right) \right]",
+            r"U = \max\left( \frac{M_u + f_l S_{xc} / 3}{\phi_f M_{nc}},\ \frac{M_u}{\phi_f R_{pt} M_{yt}} \right)",
+        ],
+    },
+    "mechanical/G-7192": {
+        "group": "steel-composite",
+        "slug": "g-7192-pier-moment-redistribution",
+        "featured_case": "G-7192-V1",
+        "guidance": (
+            "Use this when the pier section of a continuous straight girder is a little too weak. Take M_n from mechanical/G-7191. Then add the moved moment to the spans and check them with mechanical/G-7188."
+        ),
+        "formulas_latex": [
+            r"M_{pe} = k_{pe} M_n \le M_n",
+            r"\begin{aligned} &k_{pe} = 2.63 - 2.3 c - 0.35 \frac{D}{b_{fc}} + 0.39 c \frac{D}{b_{fc}}, \\ &c = \frac{b_{fc}}{t_{fc}} \sqrt{\frac{F_{yc}}{E}} \end{aligned}",
+            r"M_{rd} = M_e + \frac{f_l S_x}{3} - \phi_f M_{pe}, \quad 0 \le M_{rd} \le 0.2 M_e",
+            r"\frac{D}{t_w} \le 150, \quad \frac{2 D_c}{t_w} \le 6.8 \sqrt{\frac{E}{F_{yc}}}, \quad D_{cp} \le 0.75 D",
+            r"\frac{b_{fc}}{2 t_{fc}} \le 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad b_{fc} \ge \frac{D}{4.25}",
+            r"L_b \le \left( 0.1 - 0.06 \frac{M_1}{M_2} \right) \frac{r_t E}{F_{yc}}",
+            r"V \le \phi_v V_{cr}",
+        ],
+    },
+    "mechanical/G-7193": {
+        "group": "steel-stability",
+        "slug": "g-7193-stepped-flange-buckling",
+        "featured_case": "G-7193-V1",
+        "guidance": (
+            "Use this when the bottom flange changes size between the pier and the first brace. For a uniform flange use mechanical/G-7184. Take R_b and R_h of both sections from mechanical/G-7185."
+        ),
+        "formulas_latex": [
+            r"\alpha_2 = \frac{L_2}{L_b}, \quad \beta = \frac{t_{fc2} b_{fc2}^3}{t_{fc1} b_{fc1}^3}",
+            r"\begin{aligned} &\frac{\tan[k_1 (1 - \alpha_2)]}{k_1} + \frac{\tan(k_2 \alpha_2)}{k_2} = 0, \\ &k_2 = \pi \sqrt{\chi}, \quad k_1 = \pi \sqrt{\chi \beta} \end{aligned}",
+            r"C_b = 1.75 - 1.05 \frac{M_1}{M_2} + 0.3 \left( \frac{M_1}{M_2} \right)^2 \le 2.3",
+            r"F_{cr2} = \chi \frac{C_b R_{b2} \pi^2 E}{(L_b / r_{t2})^2}",
+            r"\frac{M_s}{M_2} = 1 + \alpha_2 \left( \frac{M_1}{M_2} - 1 \right)",
+            r"F_{crs} = F_{cr2} \frac{S_{xc2}}{S_{xcs}} \frac{R_{b1}}{R_{b2}} \frac{M_s}{M_2}",
+            r"F_{cr} \ge \pi^2 F_{yc}: \quad F_{nc} = R_b R_h F_{yc}",
+            r"\begin{aligned} &F_{yr} \le F_{cr} < \pi^2 F_{yc}: \\ &F_{nc} = \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \kappa \right] R_b R_h F_{yc} \end{aligned}",
+            r"\kappa = \frac{\pi \sqrt{F_{yc} / F_{cr}} - 1}{\pi \sqrt{F_{yc} / F_{yr}} - 1}",
+            r"\begin{aligned} &F_{cr} < F_{yr}: \quad F_{nc} = F_{cr}, \\ &F_{yr} = \min(0.7 F_{yc}, F_{yw}) \ge 0.5 F_{yc} \end{aligned}",
+            r"M_{n2} = \min\left( F_{nc2} S_{xc2},\ \frac{F_{ncs} S_{xcs}}{M_s / M_2} \right)",
+        ],
+    },
+    "mechanical/G-7194": {
+        "group": "steel-composite",
+        "slug": "g-7194-bridge-service-stress",
+        "featured_case": "G-7194-V1",
+        "guidance": (
+            "Use this after the strength check of mechanical/G-7188. It often decides the bottom flange of compact composite sections. Leave out the web stress for positive bending with D/t_w up to 150."
+        ),
+        "formulas_latex": [
+            r"f = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{\gamma_L M_{LL}}{S_{ST}}",
+            r"\text{Top flange: } f_t \le 0.95 R_h F_{yt}",
+            r"\text{Bottom flange: } f_b + \frac{f_l}{2} \le 0.95 R_h F_{yb}",
+            r"\text{Compression flange: } f_c \le F_{crw}",
+        ],
+    },
+    "mechanical/G-7195": {
+        "group": "steel-systems",
+        "slug": "g-7195-bridge-fatigue-check",
+        "featured_case": "G-7195-V1",
+        "guidance": (
+            "Use this for welds of stiffeners and connection plates, studs and bolted joints in tension. Take the threshold and the constant A from the detail category table. Check infinite life first."
+        ),
+        "formulas_latex": [
+            r"\Delta f = f_{LL,t} + f_{LL,c}",
+            r"\text{Fatigue I: } \Delta f_I = 1.5 \Delta f \le \Delta F_{TH}",
+            r"\text{Fatigue II: } \Delta f_{II} = 0.75 \Delta f \le \Delta F_n = \left( \frac{A}{N} \right)^{1/3}",
+            r"N = 365 \, Y n \, ADTT_{SL}, \quad ADTT_{SL} = p \cdot ADTT",
+            r"ADTT_{lim} = \frac{A}{(\Delta F_{TH} / 2)^3 \cdot 365 \, Y n}",
+            r"\begin{aligned} &ADTT_{SL} < ADTT_{lim}: \quad U = \min(U_I, U_{II}), \\ &\text{otherwise } U = U_I \end{aligned}",
+            r"Y_f = \frac{A}{(0.75 \Delta f)^3 \cdot 365 \, n \, ADTT_{SL}}",
+            r"\text{No check is needed for } f_{DC} > 1.5 f_{LL,t}",
         ],
     },
 }

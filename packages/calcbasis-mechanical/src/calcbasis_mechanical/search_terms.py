@@ -1012,6 +1012,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-1502": ("square bar twist", "六角扳手扭矩", "方形截面杆扭转"),
     "mechanical/M-1503": ("push rod buckle", "推杆压弯"),
     "mechanical/G-2404": ("格构柱换算长细比",),
+    "mechanical/G-7117": ("effective width of a stiffened flange with a lip",),
     "mechanical/G-8005": ("香港 层间位移限值",),
     "mechanical/M-2003": ("loads of the two bearings of a gear shaft", "齿轮轴两端轴承受力"),
     "mechanical/M-2005": ("shaft diameter for a torque", "按扭矩选轴径", "传动轴直径", "轴径"),

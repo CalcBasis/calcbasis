@@ -1,0 +1,187 @@
+calculation: mechanical/G-7167
+cases:
+- id: G-7167-V1
+  title: No. 10 screw at full depth
+  kind: hand_calculation
+  source: P_h = 5.87·0.45 = 2.64 kN above P_ns = 1.6 kN.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 38 mm
+    strength_factor: 5.87 kN/mm
+    thickness: 0.45 mm
+    fastener_strength: 6 kN
+    stitch_strength: 1.6 kN
+    shear: 1.0 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1.45283
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2.6415
+        unit: kN
+        rel_tol: 1.0e-05
+      sidelap_ratio:
+        value: 0.605716
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.688314
+        unit: '1'
+        rel_tol: 1.0e-05
+      held_strength:
+        value: 2.6415
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7167-V2
+  title: Short screw in thin sheet
+  kind: hand_calculation
+  source: P_h = 25/33.81·5.87·0.4 = 1.74 kN, below P_ns = 1.9 kN.
+  inputs:
+    design_basis: ASD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 25 mm
+    strength_factor: 5.87 kN/mm
+    thickness: 0.4 mm
+    fastener_strength: 6 kN
+    stitch_strength: 1.9 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.633333
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1.9
+        unit: kN
+        rel_tol: 1.0e-05
+      sidelap_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      held_strength:
+        value: 1.73617
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.739426
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7167-V3
+  title: Nail of 3.76 mm
+  kind: hand_calculation
+  source: k_h = 30/41.4.
+  inputs:
+    design_basis: LSD
+    fastener: nail
+    diameter: 3.76 mm
+    penetration: 30 mm
+    strength_factor: 3.03 kN/mm
+    thickness: 0.45 mm
+    fastener_strength: 4 kN
+    full_penetration: 41.4 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.494022
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 0.988043
+        unit: kN
+        rel_tol: 1.0e-05
+      held_strength:
+        value: 0.988043
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.724638
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7167-V4
+  title: Screw at 4·d, strength of the fastener governs
+  kind: boundary
+  source: P_ss = 1.5 kN.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 5 mm
+    penetration: 20 mm
+    strength_factor: 5.87 kN/mm
+    thickness: 0.6 mm
+    fastener_strength: 1.5 kN
+    stitch_strength: 1.4 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.825
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-05
+      sidelap_ratio:
+        value: 0.933333
+        unit: '1'
+        rel_tol: 1.0e-05
+      held_strength:
+        value: 2.01257
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7167-V5
+  title: Screw too short
+  kind: reject
+  source: 15 mm is below 4·d.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 15 mm
+    strength_factor: 5.87 kN/mm
+    thickness: 0.45 mm
+    fastener_strength: 6 kN
+    stitch_strength: 1.6 kN
+  expect_error: out_of_scope
+- id: G-7167-V6
+  title: Screw without the strength between the sheets
+  kind: reject
+  source: stitch_strength is needed.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 38 mm
+    strength_factor: 5.87 kN/mm
+    thickness: 0.45 mm
+    fastener_strength: 6 kN
+  expect_error: missing_input
+- id: G-7167-V7
+  title: Nail without its full depth
+  kind: reject
+  source: full_penetration is needed.
+  inputs:
+    design_basis: LRFD
+    fastener: nail
+    diameter: 3.76 mm
+    penetration: 30 mm
+    strength_factor: 3.03 kN/mm
+    thickness: 0.45 mm
+    fastener_strength: 4 kN
+  expect_error: missing_input

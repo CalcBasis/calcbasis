@@ -1,0 +1,365 @@
+calculation: mechanical/G-7161
+cases:
+- id: G-7161-V1
+  title: C-stud with four punched holes
+  kind: hand_calculation
+  source: 'One axis of symmetry: the quadratic of 2.3.2.1.2 gives the same stress. The moment comes from r_o·A_g·√(σ_ey·σ_t).'
+  inputs:
+    length: 2.4 m
+    hole_length: 400 mm
+    net_warping: 230 cm^6
+    gross_area: 275 mm^2
+    net_area: 228 mm^2
+    gross_inertia_x: 95 cm^4
+    net_inertia_x: 91 cm^4
+    gross_inertia_y: 14 cm^4
+    net_inertia_y: 11.5 cm^4
+    gross_torsion: 92 mm^4
+    net_torsion: 76 mm^4
+    gross_offset_x: -33 mm
+    net_offset_x: -39 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_buckling_load:
+        value: 16.5447
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 2.0271
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 60.1624
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 1193.18
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 171.809
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_t:
+        value: 60.8732
+        unit: MPa
+        rel_tol: 1.0e-05
+      average_area:
+        value: 267.167
+        unit: mm^2
+        rel_tol: 1.0e-05
+      average_inertia_x:
+        value: 94.3333
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_inertia_y:
+        value: 13.5833
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_torsion:
+        value: 89.3333
+        unit: mm^4
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 72.0784
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7161-V2
+  title: The same stud braced at mid-height
+  kind: hand_calculation
+  source: Weak axis and twisting with half the length.
+  inputs:
+    length: 2.4 m
+    hole_length: 400 mm
+    net_warping: 230 cm^6
+    gross_area: 275 mm^2
+    net_area: 228 mm^2
+    gross_inertia_x: 95 cm^4
+    net_inertia_x: 91 cm^4
+    gross_inertia_y: 14 cm^4
+    net_inertia_y: 11.5 cm^4
+    gross_torsion: 92 mm^4
+    net_torsion: 76 mm^4
+    gross_offset_x: -33 mm
+    net_offset_x: -39 mm
+    length_y: 1.2 m
+    length_t: 1.2 m
+    moment_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      axial_buckling_load:
+        value: 59.9544
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 10.2193
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 218.016
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 1193.18
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 687.238
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_t:
+        value: 228.861
+        unit: MPa
+        rel_tol: 1.0e-05
+      average_area:
+        value: 267.167
+        unit: mm^2
+        rel_tol: 1.0e-05
+      average_inertia_x:
+        value: 94.3333
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_inertia_y:
+        value: 13.5833
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_torsion:
+        value: 89.3333
+        unit: mm^4
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 72.0784
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7161-V3
+  title: Section without symmetry
+  kind: hand_calculation
+  source: Roots of the cubic in closed form with cosines.
+  inputs:
+    length: 2 m
+    hole_length: 300 mm
+    net_warping: 150 cm^6
+    gross_area: 300 mm^2
+    net_area: 260 mm^2
+    gross_inertia_x: 80 cm^4
+    net_inertia_x: 76 cm^4
+    gross_inertia_y: 20 cm^4
+    net_inertia_y: 17 cm^4
+    gross_torsion: 100 mm^4
+    net_torsion: 87 mm^4
+    gross_offset_x: -25 mm
+    net_offset_x: -29 mm
+    gross_offset_y: 12 mm
+    net_offset_y: 14 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_buckling_load:
+        value: 19.5065
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 2.84711
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 65.0216
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 1325.67
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 326.408
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_t:
+        value: 66.1349
+        unit: MPa
+        rel_tol: 1.0e-05
+      average_area:
+        value: 294.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      average_inertia_x:
+        value: 79.4
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_inertia_y:
+        value: 19.55
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_torsion:
+        value: 98.05
+        unit: mm^4
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 64.5933
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7161-V4
+  title: Z-section
+  kind: hand_calculation
+  source: Centroid and shear centre coincide. The moment has the factor 0.5.
+  inputs:
+    length: 3 m
+    hole_length: 500 mm
+    net_warping: 600 cm^6
+    gross_area: 320 mm^2
+    net_area: 290 mm^2
+    gross_inertia_x: 140 cm^4
+    net_inertia_x: 136 cm^4
+    gross_inertia_y: 18 cm^4
+    net_inertia_y: 17.5 cm^4
+    gross_torsion: 110 mm^4
+    net_torsion: 100 mm^4
+    section: z
+  expect:
+    no_warnings: true
+    results:
+      axial_buckling_load:
+        value: 28.4489
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 1.19
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 88.9028
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 969.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 124.641
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_t:
+        value: 88.9028
+        unit: MPa
+        rel_tol: 1.0e-05
+      average_area:
+        value: 315.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      average_inertia_x:
+        value: 139.333
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_inertia_y:
+        value: 17.9167
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_torsion:
+        value: 108.333
+        unit: mm^4
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 70.6545
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7161-V5
+  title: Member without holes
+  kind: boundary
+  source: With L_net = 0 the averages are the gross values.
+  inputs:
+    length: 2.4 m
+    hole_length: 0 mm
+    net_warping: 230 cm^6
+    gross_area: 275 mm^2
+    net_area: 228 mm^2
+    gross_inertia_x: 95 cm^4
+    net_inertia_x: 91 cm^4
+    gross_inertia_y: 14 cm^4
+    net_inertia_y: 11.5 cm^4
+    gross_torsion: 92 mm^4
+    net_torsion: 76 mm^4
+    gross_offset_x: -33 mm
+    net_offset_x: -39 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_buckling_load:
+        value: 17.054
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 2.06041
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 62.0144
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 1201.61
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 177.08
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_t:
+        value: 62.7417
+        unit: MPa
+        rel_tol: 1.0e-05
+      average_area:
+        value: 275.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      average_inertia_x:
+        value: 95.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_inertia_y:
+        value: 14.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      average_torsion:
+        value: 92.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 71.0819
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7161-V6
+  title: Holes longer than the member
+  kind: reject
+  source: The hole length is measured within the unbraced length.
+  inputs:
+    length: 0.3 m
+    hole_length: 400 mm
+    net_warping: 230 cm^6
+    gross_area: 275 mm^2
+    net_area: 228 mm^2
+    gross_inertia_x: 95 cm^4
+    net_inertia_x: 91 cm^4
+    gross_inertia_y: 14 cm^4
+    net_inertia_y: 11.5 cm^4
+    gross_torsion: 92 mm^4
+    net_torsion: 76 mm^4
+  expect_error: invalid_value
+- id: G-7161-V7
+  title: Net area above gross area
+  kind: reject
+  source: A hole takes steel away.
+  inputs:
+    length: 2.4 m
+    hole_length: 400 mm
+    net_warping: 230 cm^6
+    gross_area: 275 mm^2
+    net_area: 300 mm^2
+    gross_inertia_x: 95 cm^4
+    net_inertia_x: 91 cm^4
+    gross_inertia_y: 14 cm^4
+    net_inertia_y: 11.5 cm^4
+    gross_torsion: 92 mm^4
+    net_torsion: 76 mm^4
+  expect_error: invalid_value

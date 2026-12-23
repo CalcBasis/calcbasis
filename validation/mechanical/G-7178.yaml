@@ -1,0 +1,657 @@
+calculation: mechanical/G-7178
+cases:
+- id: G-7178-V1
+  title: K-brace between four girders
+  kind: hand_calculation
+  source: 'Bar energies: diagonals 2·F·L_d/S, chord F in each half.'
+  inputs:
+    brace_type: k_brace
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+    tension_side_ratio: 1.1
+  expect:
+    warnings:
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 48941.5
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 24395.3
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.498458
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 128.994
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 85.9958
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 121.616
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 172395.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 68343.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 42500.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2121.32
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V2
+  title: X with both diagonals, web ends without stiffener
+  kind: hand_calculation
+  source: Bar energies; two web parts of 235 mm bend beside the brace.
+  inputs:
+    brace_type: x_tension_compression
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    web_parts:
+    - height: 235 mm
+      stiffener_width: 0 mm
+      stiffener_thickness: 0 mm
+    - height: 235 mm
+      stiffener_width: 0 mm
+      stiffener_thickness: 0 mm
+  expect:
+    warnings:
+    - bracing_too_flexible
+    results:
+      system_stiffness:
+        value: 6916.38
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 25920.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 3.74762
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 137.056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 91.3706
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 102.155
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 236129.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      web_stiffness:
+        value: 7954.35
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 68343.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3354.1
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V3
+  title: Tension-only X, flexible connections
+  kind: hand_calculation
+  source: Bar energies with one diagonal, plus 2/β_conn.
+  inputs:
+    brace_type: x_tension_only
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+    connection_stiffness: 60000 kN*m/rad
+  expect:
+    warnings:
+    - bracing_too_flexible
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 16816.5
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 25920.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.54135
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 137.056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 91.3706
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 204.311
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 86954.6
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 68343.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3354.1
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V4
+  title: Lean-on frame for four girders
+  kind: hand_calculation
+  source: F_d = 4·F·L_d/S, F_h = 3·F, half the girder stiffness.
+  inputs:
+    brace_type: lean_on
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    girders_per_frame: 4
+    brace_depth: 1500 mm
+    diagonal_area: 3500 mm^2
+    horizontal_area: 3500 mm^2
+  expect:
+    warnings:
+    - bracing_too_flexible
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 17527.1
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 25920.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.47886
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 137.056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 274.112
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 408.622
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 35983.1
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 34171.9
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3354.1
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V5
+  title: Lean-on frame with two girders equals the tension-only X
+  kind: cross_check
+  source: The formulas agree for n_gc = 2.
+  inputs:
+    brace_type: lean_on
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+  expect:
+    warnings:
+    - bracing_too_flexible
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 24531.4
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 25920.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.05661
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 137.056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 91.3706
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 204.311
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 86954.6
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 34171.9
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3354.1
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V6
+  title: Diaphragm, deck holds the flanges, full-depth stiffeners
+  kind: hand_calculation
+  source: 6·E·I_b/S. One web part of the full height gives equation 16.
+  inputs:
+    brace_type: diaphragm_same_sway
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    diaphragm_inertia: 60000 cm^4
+    web_parts:
+    - height: 1970 mm
+      stiffener_width: 300 mm
+      stiffener_thickness: 16 mm
+  expect:
+    warnings:
+    - bracing_too_flexible
+    results:
+      system_stiffness:
+        value: 9981.69
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 25920.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 2.59676
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 137.056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 240000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      web_stiffness:
+        value: 12287.3
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 68343.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V7
+  title: Through girders with shallow floor beams
+  kind: hand_calculation
+  source: 2·E·I_b/S with web parts above and below.
+  inputs:
+    brace_type: diaphragm_opposite_sway
+    span: 30 m
+    girder_spacing: 5 m
+    moment: 6000 kN*m
+    brace_count: 6
+    flange_distance: 1500 mm
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 12000 cm^4
+    girder_inertia_x: 1600000.0 cm^4
+    web_thickness: 12 mm
+    diaphragm_inertia: 80000 cm^4
+    web_parts:
+    - height: 900 mm
+      stiffener_width: 240 mm
+      stiffener_thickness: 16 mm
+    - height: 100 mm
+      stiffener_width: 0 mm
+      stiffener_thickness: 0 mm
+  expect:
+    warnings:
+    - bracing_too_flexible
+    results:
+      system_stiffness:
+        value: 9873.47
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 12000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.21538
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 53.5714
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 64000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      web_stiffness:
+        value: 17381.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 35555.6
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 24000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 4.28571
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V8
+  title: Skewed K-braces with a moment gradient
+  kind: hand_calculation
+  source: S = 3/cos 20°, required stiffness over cos² 20°.
+  inputs:
+    brace_type: k_brace
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    girder_count: 4
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+    unbraced_length: 7 m
+    moment_factor: 1.3
+    skew_angle: 20 deg
+  expect:
+    warnings:
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 48994.1
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 17369.1
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.354514
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 90.618
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 60.412
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 82.8993
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 173049.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 68343.8
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2190.45
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V9
+  title: 'Twin girders with a long span: the girders are too flexible'
+  kind: boundary
+  source: β_g alone is below the required stiffness.
+  inputs:
+    brace_type: k_brace
+    span: 60 m
+    girder_spacing: 2 m
+    moment: 9000 kN*m
+    brace_count: 8
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 3000000.0 cm^4
+    web_thickness: 14 mm
+    brace_depth: 1500 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+  expect:
+    warnings:
+    - bracing_too_flexible
+    - system_buckling
+    - web_distortion_ignored
+    results:
+      system_stiffness:
+        value: 1321.13
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 24300.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 18.3934
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 128.49
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 85.6599
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 154.426
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 144335.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      girder_stiffness:
+        value: 1333.33
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 40000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 1802.78
+        unit: mm
+        rel_tol: 1.0e-05
+      unbraced_length_used:
+        value: 6.66667
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7178-V10
+  title: Cross-frame without its depth
+  kind: reject
+  source: brace_depth is needed.
+  inputs:
+    brace_type: k_brace
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    diagonal_area: 2200 mm^2
+    horizontal_area: 2200 mm^2
+  expect_error: missing_input
+- id: G-7178-V11
+  title: Web parts higher than the girder
+  kind: reject
+  source: 1000 + 1000 mm is above 1970 mm.
+  inputs:
+    brace_type: diaphragm_same_sway
+    span: 40 m
+    girder_spacing: 3 m
+    moment: 9000 kN*m
+    brace_count: 5
+    flange_distance: 1970 mm
+    compression_flange_inertia: 15000 cm^4
+    tension_flange_inertia: 25000 cm^4
+    girder_inertia_x: 4500000.0 cm^4
+    web_thickness: 14 mm
+    diaphragm_inertia: 60000 cm^4
+    web_parts:
+    - height: 1000 mm
+      stiffener_width: 300 mm
+      stiffener_thickness: 16 mm
+    - height: 1000 mm
+      stiffener_width: 300 mm
+      stiffener_thickness: 16 mm
+  expect_error: invalid_value

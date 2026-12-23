@@ -1,0 +1,337 @@
+calculation: mechanical/G-7195
+cases:
+- id: G-7195-P1
+  title: Connection plate weld on the bottom flange (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.2.3.1.2: Fatigue I range 11.8 ksi against 12.0 ksi, ratio 0.983. The
+    limit of 745 trucks per day for this detail (constant 44·10⁸ ksi³) comes out as 744. Printed values are rounded.'
+  inputs:
+    tensile_stress: 39.68051828615881 MPa
+    fatigue_threshold: 82.73708751802033 MPa
+    compressive_stress: 14.72067095731845 MPa
+    detail_constant: 1442147313194.7947 MPa^3
+    trucks_per_day: 2000
+    lane_fraction: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.986278
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 0.986278
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 1.27299
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 744.123
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 54.4012
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 81.6018
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 40.8009
+        unit: MPa
+        rel_tol: 1.0e-05
+      single_lane_trucks:
+        value: 1600.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 43800000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 32.0513
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-P2
+  title: Stud weld on the top flange (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.2.3.1.3: range 1.77 ksi against 10.0 ksi, ratio 0.177, Fatigue I tension
+    0.761 ksi above the permanent compression 0.620 ksi. The limit of 1,290 trucks per day comes out as 1,286. Printed
+    values are rounded.'
+  inputs:
+    tensile_stress: 3.4982249393066613 MPa
+    fatigue_threshold: 68.94757293168361 MPa
+    compressive_stress: 4.637181896290225 MPa
+    permanent_compression: 4.274749521764384 MPa
+    detail_constant: 1442147313194.7947 MPa^3
+    trucks_per_day: 2000
+    lane_fraction: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.176991
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 0.176991
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.190369
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 1285.84
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 8.13541
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 12.2031
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 6.10156
+        unit: MPa
+        rel_tol: 1.0e-05
+      single_lane_trucks:
+        value: 1600.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 43800000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 32.0513
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V1
+  title: Finite life with little traffic
+  kind: hand_calculation
+  source: 'Category D: 22·10⁸ ksi³ and 7 ksi. The traffic is below the limit, so Fatigue II may be used.'
+  inputs:
+    tensile_stress: 30 MPa
+    fatigue_threshold: 48.26330105217853 MPa
+    compressive_stress: 6 MPa
+    detail_constant: 721073656597.3973 MPa^3
+    trucks_per_day: 500
+    lane_fraction: 0.85
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.682263
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.11886
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.682263
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 236.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 1874.41
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 54.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 27.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      single_lane_trucks:
+        value: 425.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 11634400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 39.5742
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V2
+  title: Too much traffic for a finite life
+  kind: hand_calculation
+  source: The detail does not reach infinite life, and the traffic is above the limit.
+  inputs:
+    tensile_stress: 30 MPa
+    fatigue_threshold: 48.26330105217853 MPa
+    compressive_stress: 8 MPa
+    detail_constant: 721073656597.3973 MPa^3
+    trucks_per_day: 6000
+    lane_fraction: 0.8
+    cycles_per_truck: 2
+    design_life: 100
+  expect:
+    warnings:
+    - infinite_life_needed
+    - overstressed
+    results:
+      utilisation:
+        value: 1.18102
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.18102
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 2.24064
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 8.88957
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 702.903
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 38.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 57.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 28.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      single_lane_trucks:
+        value: 4800.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 350400000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 12.7196
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V3
+  title: Threshold only
+  kind: hand_calculation
+  source: Without the constant A only the infinite life check is made.
+  inputs:
+    tensile_stress: 20 MPa
+    fatigue_threshold: 82.7 MPa
+    compressive_stress: 5 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.453446
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 0.453446
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 18.75
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V4
+  title: Range exactly at the threshold
+  kind: boundary
+  source: 1.5·50 = 75 MPa.
+  inputs:
+    tensile_stress: 40 MPa
+    fatigue_threshold: 75 MPa
+    compressive_stress: 10 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V5
+  title: Large permanent compression
+  kind: hand_calculation
+  source: The warning no_net_tension is given for f_DC > 1.5·f_LL,t.
+  inputs:
+    tensile_stress: 10 MPa
+    fatigue_threshold: 69 MPa
+    compressive_stress: 40 MPa
+    permanent_compression: 60 MPa
+  expect:
+    warnings:
+    - no_net_tension
+    results:
+      utilisation:
+        value: 1.08696
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.08696
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7195-V6
+  title: No stress range
+  kind: reject
+  source: The range must be above zero.
+  inputs:
+    tensile_stress: 0 MPa
+    fatigue_threshold: 69 MPa
+  expect_error: invalid_value

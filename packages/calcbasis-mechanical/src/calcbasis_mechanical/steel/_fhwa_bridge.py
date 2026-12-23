@@ -1,0 +1,48 @@
+"""Sources shared by the calculations after the FHWA Steel Bridge Design Handbook."""
+
+from __future__ import annotations
+
+from calcbasis import Source
+
+_VOLUMES = {
+    "behavior": (42892, "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)"),
+    "i_girder": (
+        42904,
+        "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+    ),
+    "two_span": (
+        42891,
+        "FHWA-HIF-16-002 Vol. 21, Steel Bridge Design Handbook, Design Example 2A: Two-Span Straight I-Girder Bridge (2015)",
+    ),
+    "wide_flange": (
+        49761,
+        "FHWA-IF-12-052 Vol. 22, Steel Bridge Design Handbook, Design Example 2B: Two-Span Wide-Flange Beam Bridge (2012)",
+    ),
+    "load_rating": (
+        42900,
+        "FHWA-HIF-16-002 Vol. 18, Steel Bridge Design Handbook: Load Rating of Steel Bridges (2015)",
+    ),
+    "fatigue": (42898, "FHWA-HIF-16-002 Vol. 12, Steel Bridge Design Handbook: Design for Fatigue (2015)"),
+    "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
+    "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
+    "straight_tub": (
+        42899,
+        "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
+    ),
+    "curved_tub": (
+        42896,
+        "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
+    ),
+}
+
+
+def fhwa(volume: str, section: str, note: str = "") -> Source:
+    number, title = _VOLUMES[volume]
+    return Source(
+        title=title,
+        publisher="US Federal Highway Administration",
+        url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
+        license_status="public_domain",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )

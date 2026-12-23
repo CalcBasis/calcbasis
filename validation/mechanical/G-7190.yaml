@@ -1,0 +1,210 @@
+calculation: mechanical/G-7190
+cases:
+- id: G-7190-V1
+  title: Inventory rating for moment, shear and service stress
+  kind: hand_calculation
+  source: RF_M = (9000 − 1.25·2400 − 1.5·400)/(1.75·2500) = 5400/4375 = 1.234. RF_V = (1800 − 1.25·400 − 1.5·80)/(1.75·500)
+    = 1.349. RF_ser = (327.75 − 120)/(1.3·110) = 1.453.
+  inputs:
+    live_factor: 1.75
+    moment_capacity: 9000 kN*m
+    moment_components: 2400 kN*m
+    moment_wearing: 400 kN*m
+    moment_live: 2500 kN*m
+    shear_capacity: 1800 kN
+    shear_components: 400 kN
+    shear_wearing: 80 kN
+    shear_live: 500 kN
+    service_stress_capacity: 327.75 MPa
+    service_stress_components: 100 MPa
+    service_stress_wearing: 20 MPa
+    service_stress_live: 110 MPa
+    vehicle_weight: 325 kN
+  expect:
+    no_warnings: true
+    results:
+      rating_factor:
+        value: 1.23429
+        unit: '1'
+        rel_tol: 1.0e-05
+      rated_weight:
+        value: 401.143
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_rating:
+        value: 1.23429
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_rating:
+        value: 1.34857
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stress_rating:
+        value: 1.4528
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_available:
+        value: 5400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_available:
+        value: 1180.0
+        unit: kN
+        rel_tol: 1.0e-05
+      service_stress_available:
+        value: 207.75
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7190-V2
+  title: Operating rating with a worn, less redundant member
+  kind: hand_calculation
+  source: φ_c·φ_s = 0.95·0.90 = 0.855 for moment, and 0.95 for shear.
+  inputs:
+    live_factor: 1.35
+    moment_capacity: 9000 kN*m
+    moment_components: 2400 kN*m
+    moment_wearing: 400 kN*m
+    moment_live: 2500 kN*m
+    shear_capacity: 1800 kN
+    shear_components: 400 kN
+    shear_wearing: 80 kN
+    shear_live: 500 kN
+    service_stress_capacity: 327.75 MPa
+    service_stress_components: 100 MPa
+    service_stress_wearing: 20 MPa
+    service_stress_live: 110 MPa
+    condition_factor: 0.95
+    system_factor: 0.9
+    service_live_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      rating_factor:
+        value: 1.21333
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_rating:
+        value: 1.21333
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_rating:
+        value: 1.61481
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stress_rating:
+        value: 1.88864
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_available:
+        value: 4095.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_available:
+        value: 1090.0
+        unit: kN
+        rel_tol: 1.0e-05
+      service_stress_available:
+        value: 207.75
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7190-V3
+  title: Product of the factors exactly at the lower limit
+  kind: boundary
+  source: φ_c = 0.85 and φ_s = 1 give 0.85.
+  inputs:
+    live_factor: 1.8
+    moment_capacity: 6000 kN*m
+    moment_components: 1500 kN*m
+    moment_wearing: 300 kN*m
+    moment_live: 1500 kN*m
+    vehicle_weight: 250 kN
+    condition_factor: 0.85
+  expect:
+    no_warnings: true
+    results:
+      rating_factor:
+        value: 1.02778
+        unit: '1'
+        rel_tol: 1.0e-05
+      rated_weight:
+        value: 256.944
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_rating:
+        value: 1.02778
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_available:
+        value: 2775.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7190-V4
+  title: Product of the factors below the lower limit
+  kind: hand_calculation
+  source: 0.85·0.85 = 0.7225 is raised to 0.85.
+  inputs:
+    live_factor: 1.8
+    moment_capacity: 6000 kN*m
+    moment_components: 1500 kN*m
+    moment_wearing: 300 kN*m
+    moment_live: 1500 kN*m
+    condition_factor: 0.85
+    system_factor: 0.85
+  expect:
+    warnings:
+    - factor_floor
+    results:
+      rating_factor:
+        value: 1.02778
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_rating:
+        value: 1.02778
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_available:
+        value: 2775.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7190-V5
+  title: Permanent loads use up the capacity
+  kind: hand_calculation
+  source: The rating factor is zero.
+  inputs:
+    live_factor: 1.75
+    shear_capacity: 500 kN
+    shear_components: 350 kN
+    shear_wearing: 60 kN
+    shear_live: 200 kN
+  expect:
+    warnings:
+    - no_live_capacity
+    - rating_below_one
+    results:
+      rating_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_rating:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_available:
+        value: -27.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7190-V6
+  title: Live load without capacity
+  kind: reject
+  source: moment_capacity is needed.
+  inputs:
+    live_factor: 1.75
+    moment_live: 500 kN*m
+  expect_error: missing_input
+- id: G-7190-V7
+  title: No load effect
+  kind: reject
+  source: One rating at least is needed.
+  inputs:
+    live_factor: 1.75
+  expect_error: missing_input
