@@ -1,0 +1,197 @@
+calculation: mechanical/T-4209
+cases:
+- id: T-4209-V1
+  title: Shortest ladder
+  kind: hand_calculation
+  source: 13.7 m of drop at 35° from the vertical; right triangles.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    hinge_height:
+      value: 15.5
+      unit: m
+    lowest_deck:
+      value: 1.8
+      unit: m
+    highest_deck:
+      value: 13.5
+      unit: m
+    hinge_offset:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      used_length:
+        value: 16.7246119
+        unit: m
+        rel_tol: 1.0e-06
+      shortest_length:
+        value: 16.7246119
+        unit: m
+        rel_tol: 1.0e-06
+      angle_lowest:
+        value: 35.0
+        unit: deg
+        rel_tol: 1.0e-06
+      wheel_lowest:
+        value: 9.59284327
+        unit: m
+        rel_tol: 1.0e-06
+      wheel_highest:
+        value: 16.604597
+        unit: m
+        rel_tol: 1.0e-06
+      track_length:
+        value: 7.01175374
+        unit: m
+        rel_tol: 1.0e-06
+      room:
+        value: 38.0
+        unit: m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 18.4726142
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 2.225
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4209-V2
+  title: Ladder of 18 m and 600 kg
+  kind: hand_calculation
+  source: Largest value of the moment from the reactions, sampled along the ladder.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    hinge_height:
+      value: 15.5
+      unit: m
+    lowest_deck:
+      value: 1.8
+      unit: m
+    highest_deck:
+      value: 13.5
+      unit: m
+    hinge_offset:
+      value: 1.0
+      unit: m
+    ladder_length:
+      value: 18.0
+      unit: m
+    ladder_mass:
+      value: 600.0
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      angle_lowest:
+        value: 40.4377509
+        unit: deg
+        rel_tol: 1.0e-06
+      angle_highest:
+        value: 83.6206298
+        unit: deg
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 33.0580066
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 5.166995
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_highest:
+        value: 17.8885438
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-4209-B1
+  title: Ladder too steep
+  kind: boundary
+  source: 15 m over 13.7 m stands 24° from the vertical.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    hinge_height:
+      value: 15.5
+      unit: m
+    lowest_deck:
+      value: 1.8
+      unit: m
+    highest_deck:
+      value: 13.5
+      unit: m
+    hinge_offset:
+      value: 1.0
+      unit: m
+    ladder_length:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - ladder_too_steep
+    results:
+      angle_lowest:
+        value: 24.0298638
+        unit: deg
+        rel_tol: 1.0e-06
+- id: T-4209-B2
+  title: 'Small tank: no room for the track'
+  kind: boundary
+  source: The wheel needs 16.6 m, the tank leaves 13 m.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    hinge_height:
+      value: 15.5
+      unit: m
+    lowest_deck:
+      value: 1.8
+      unit: m
+    highest_deck:
+      value: 13.5
+      unit: m
+    hinge_offset:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - track_too_long
+    results:
+      room:
+        value: 13.0
+        unit: m
+        rel_tol: 1.0e-06
+      wheel_highest:
+        value: 16.604597
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-4209-R1
+  title: Ladder shorter than the drop
+  kind: reject
+  source: 13 m over 13.7 m.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    hinge_height:
+      value: 15.5
+      unit: m
+    lowest_deck:
+      value: 1.8
+      unit: m
+    highest_deck:
+      value: 13.5
+      unit: m
+    hinge_offset:
+      value: 1.0
+      unit: m
+    ladder_length:
+      value: 13.0
+      unit: m
+  expect_error: invalid_value

@@ -19,16 +19,16 @@ TANK_GROUPS = {
         "description": (
             "Allowable stresses also for hot tanks, course thickness by the 1-foot method, for small tanks "
             "and with gas pressure, stainless steel, smallest plates, plate layout and weld length, highest "
-            "liquid level, stress in the water test, movement of the loaded wall, openings, and allowable "
-            "compression by API 620."
+            "liquid level, stress in the water test, movement of the loaded wall, openings, allowable "
+            "compression by API 620, and the zones of storage spheres."
         ),
     },
     "tank-bottoms": {
         "name": "Tank bottoms",
         "name_zh": "罐底",
         "description": (
-            "Bottom plates, their slope, the width of the annular plate under the shell, and filling and "
-            "settlement in the water test."
+            "Bottom plates, their slope, plate layout and weld length, the width of the annular plate under "
+            "the shell, and filling and settlement in the water test."
         ),
     },
     "tank-foundations": {
@@ -53,7 +53,8 @@ TANK_GROUPS = {
         "name_zh": "浮顶",
         "description": (
             "Buoyancy and draft of pontoon and double-deck roofs with rain or flooded compartments, internal "
-            "floating roofs, roof drains, support legs and circulation vents, by API 650, Appendices C and H."
+            "floating roofs, roof drains, support legs, circulation vents and the rolling ladder, by API 650, "
+            "Appendices C and H."
         ),
     },
     "tank-wind": {
@@ -62,7 +63,7 @@ TANK_GROUPS = {
         "description": (
             "Top and intermediate wind girders, their section modulus, supports and use as a walkway, "
             "buckling of the empty shell, overturning and sliding of tanks without anchors, and the anchor "
-            "bolts for pressure, wind and earthquake."
+            "bolts and straps for pressure, wind and earthquake."
         ),
     },
     "tank-vacuum": {
@@ -89,6 +90,22 @@ TANK_GROUPS = {
             "Smallest shell, bottom and annular plates of tanks in service, corroded areas and pits, safe "
             "liquid level, inspection intervals, brittle fracture, water test after repairs, hot taps and "
             "shape tolerances, by API 653."
+        ),
+    },
+    "tank-yards": {
+        "name": "Dikes and tank spacing",
+        "name_zh": "防火堤与储罐间距",
+        "description": (
+            "Volume and wall height of the dike around storage tanks, and the distance between tanks for "
+            "flammable liquids, by the rule of the United States for workplaces."
+        ),
+    },
+    "tank-shop-built": {
+        "name": "Small and buried tanks",
+        "name_zh": "小型储罐与埋地罐",
+        "description": (
+            "Steel thickness of small horizontal and vertical tanks by UL 142, and buried tanks: safety "
+            "against floating and earth cover."
         ),
     },
     "silos": {
@@ -493,6 +510,24 @@ TANKS = {
             r"L_i = \max(600 \text{ mm}, L_f), \quad L = L_i + t_s + a",
         ],
     },
+    "mechanical/T-3006": {
+        "group": "tank-bottoms",
+        "slug": "t-3006-bottom-plate-layout",
+        "featured_case": "T-3006-V1",
+        "guidance": (
+            "Use this for a first count of plates and weld metres for the bottom of a new or repaired tank. "
+            "Try the plate sizes that your mill can deliver. The welds of the bottom are long, and each metre "
+            "must be tested for leaks, so fewer and larger plates save work. Order the ring of thicker plates "
+            "under the shell separately."
+        ),
+        "formulas_latex": [
+            r"D_b = D + 2a, \quad n_s = \left\lceil \frac{D_b - c}{w_p - c} \right\rceil",
+            r"N = \sum_i \left\lceil \frac{B_i - c}{l_p - c} \right\rceil, \quad B_i = \text{widest chord of strip } i",
+            r"L_1 = \sum_{\text{seams}} \sqrt{D_b^2 - 4 y^2}, \quad L_2 = \sum_i (N_i - 1) \, w_p, \quad L = L_1 + L_2",
+            r"A_b = \frac{\pi}{4} D_b^2, \quad A_l = L c, \quad m_n = \rho t_b (A_b + A_l), \quad m_p = \rho t_b N w_p l_p",
+            r"h_c = \frac{s D}{2}",
+        ],
+    },
     "mechanical/T-3101": {
         "group": "tank-foundations",
         "slug": "t-3101-ringwall-foundation",
@@ -836,6 +871,23 @@ TANKS = {
             r"P_a = \frac{F_{cr}}{1.67} \cdot \frac{\pi}{4} (d_o^2 - d_i^2), \quad \eta = \frac{P}{P_a}",
         ],
     },
+    "mechanical/T-4209": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4209-rolling-ladder",
+        "featured_case": "T-4209-V2",
+        "guidance": (
+            "Use this for an open tank with a floating roof. The ladder hangs from the platform and rolls on "
+            "a track on the roof while the roof moves. It is steepest when the roof is low and nearly flat "
+            "when the roof is high. The low position sets the length, the high one the bending and the space "
+            "for the track."
+        ),
+        "formulas_latex": [
+            r"L_{min} = \frac{h_t - h_l}{\cos 35^\circ}, \quad L = L_l \text{ or } L_{min}",
+            r"x_1 = \sqrt{L^2 - (h_t - h_l)^2}, \quad x_2 = \sqrt{L^2 - (h_t - h_u)^2}, \quad \Delta x = x_2 - x_1, \quad x_a = D - 2a",
+            r"\theta_1 = \arcsin \frac{x_1}{L} \ge 35^\circ, \quad \theta_2 = \arcsin \frac{x_2}{L}",
+            r"M = \left( \frac{P L}{4} + \frac{m_l g L}{8} \right) \sin \theta_2, \quad R = \frac{P + m_l g}{2}",
+        ],
+    },
     "mechanical/T-4210": {
         "group": "tank-floating-roofs",
         "slug": "t-4210-internal-roof-buoyancy",
@@ -989,6 +1041,23 @@ TANKS = {
             r"T_b = \frac{U}{N}, \quad A_{req} = \frac{T_b}{\sigma_{all}}, \quad \sigma_b = \frac{T_b}{A_b}, \quad \eta = \frac{\sigma_b}{\sigma_{all}}, \quad P \text{ in kPa}, \; t_h \text{ in mm}, \; D \text{ in m}, \; U \text{ in kN}",
             r"\sigma_{all} = \begin{cases} 105 \text{ MPa} & \text{design pressure} \\ 140 \text{ MPa} & \text{test pressure, pressure with wind} \\ F_y & \text{failure, frangible roof} \\ 0.8 F_y & \text{other cases} \end{cases}",
             r"N_{min} = \max \left( 4, \frac{\pi D}{3 \text{ m}} \right) \text{ rounded up}, \quad s = \frac{\pi D}{N}",
+        ],
+    },
+    "mechanical/T-5105": {
+        "group": "tank-wind",
+        "slug": "t-5105-anchor-strap",
+        "featured_case": "T-5105-V1",
+        "guidance": (
+            "Use this when flat straps hold the tank down instead of bolts. The straps are cast into the "
+            "ringwall and welded to the shell. Weld and concrete are sized for the full yield force of the "
+            "strap, so that the strap stretches before anything breaks. Run it once for each load case, with "
+            "the uplift from the page on anchor loads."
+        ),
+        "formulas_latex": [
+            r"t_b = \frac{U}{N}, \quad A_n = (t - CA)(b - CA), \quad \sigma = \frac{t_b}{A_n}, \quad \eta = \frac{\sigma}{\sigma_{all}}",
+            r"\sigma_{all} = \begin{cases} 105 \text{ MPa} & \text{design pressure} \\ 140 \text{ MPa} & \text{test pressure, pressure with wind} \\ 0.8 \, F_y & \text{wind, earthquake} \\ F_y & \text{failure pressure} \end{cases}",
+            r"t_{req} = \frac{t_b}{\sigma_{all} (b - CA)} + CA, \quad F_1 = F_y A_n, \quad F_2 = F_y t b",
+            r"q = \frac{0.60 \, F_{EXX} \, a_w}{\sqrt{2}}, \quad L_w = \max \left( \frac{2.00 \, t_b}{q}, \frac{F_2}{0.75 \, q} \right), \quad L_s = \frac{L_w - b}{2} \ge 0",
         ],
     },
     "mechanical/T-5201": {
@@ -1445,6 +1514,93 @@ TANKS = {
             r"\eta = \max \frac{e}{e_{max}}",
         ],
     },
+    "mechanical/T-8201": {
+        "group": "tank-yards",
+        "slug": "t-8201-dike-volume",
+        "featured_case": "T-8201-V2",
+        "guidance": (
+            "Use this when you lay out a tank yard. The dike must hold everything that can run out of the "
+            "largest tank. The other tanks take up space inside, so their footprint is deducted. If the wall "
+            "gets too high, make the yard larger. Leave some height free for rain, and check your local fire "
+            "code, which can ask for more."
+        ),
+        "formulas_latex": [
+            r"V_{req} = f \max(V_i), \quad h = H - h_f",
+            r"V_g = L B h + s (L + B) h^2 + \frac{4}{3} s^2 h^3",
+            r"V_d = h \sum \frac{\pi}{4} d_i^2 \quad (\text{all tanks but the largest; all tanks for boilover crude})",
+            r"V_n = V_g - V_d, \quad \eta = \frac{V_{req}}{V_n}, \quad H_{min} = h_f + h \text{ for } V_n = V_{req}",
+            r"F_w = \frac{1000 \, G \, g H^2}{2}",
+        ],
+    },
+    "mechanical/T-8202": {
+        "group": "tank-yards",
+        "slug": "t-8202-tank-spacing",
+        "featured_case": "T-8202-V1",
+        "guidance": (
+            "Use this for a first layout of tanks for fuel, solvents or crude oil. Measure from shell to "
+            "shell, not from the centres. A larger distance slows the spread of a fire and leaves room for "
+            "the fire crew. Many countries have their own fire code with other distances, so use this page "
+            "only where the rule of the United States applies."
+        ),
+        "formulas_latex": [
+            r"s_1 = 3 \text{ ft} = 0.914 \text{ m}",
+            r"s_2 = \begin{cases} (D_1 + D_2) / 6 & \text{stable liquid} \\ (D_1 + D_2) / 2 & \text{unstable liquid} \\ 0 & \text{crude oil production} \end{cases}",
+            r"s_3 = \frac{D_{min}}{2} \text{ for } D_{min} < \frac{D_{max}}{2}",
+            r"s_{req} = \max(s_1, s_2, s_3), \quad e = s_{req} + \frac{D_1 + D_2}{2}, \quad \eta = \frac{s_{req}}{s}",
+        ],
+    },
+    "mechanical/T-9001": {
+        "group": "tank-shop-built",
+        "slug": "t-9001-horizontal-steel-tank",
+        "featured_case": "T-9001-V1",
+        "guidance": (
+            "Use this for a fuel or oil tank that lies on saddles above ground. The steel is much thicker "
+            "than the liquid needs, because the tank must survive transport, rust and dents. Both volume and "
+            "diameter set the plate. Take the wetted area to the page on venting to size the fire vent."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4} D^2 L, \quad 1 \le \lambda = \frac{L}{D} \le 6",
+            r"t_n \, (t_{min}) = \begin{cases} 2.67 \, (2.36) \text{ mm} & 550 \text{ gal}, \; 48 \text{ in} \\ 3.43 \, (3.12) \text{ mm} & 1100 \text{ gal}, \; 64 \text{ in} \\ 4.55 \, (4.24) \text{ mm} & 9000 \text{ gal}, \; 76 \text{ in} \\ 6.35 \, (6.10) \text{ mm} & 35\,000 \text{ gal}, \; 144 \text{ in} \\ 9.53 \, (9.27) \text{ mm} & 50\,000 \text{ gal}, \; 144 \text{ in} \end{cases}",
+            r"p = 1000 \, G g D, \quad \sigma = \frac{p D}{2 \, t_{min}}",
+            r"A = \pi D L + \frac{\pi}{2} D^2, \quad A_w = 0.75 \, A, \quad m = \rho A t_n",
+            r"\eta = \frac{t_{min}}{t}",
+        ],
+    },
+    "mechanical/T-9002": {
+        "group": "tank-shop-built",
+        "slug": "t-9002-buried-tank-flotation",
+        "featured_case": "T-9002-V1",
+        "guidance": (
+            "Use this for a tank in the ground where the ground water can rise or the pit can flood. An empty "
+            "tank then floats like a boat and can break through the surface. Earth, a slab and concrete "
+            "blocks with straps hold it down. Check the worst case: tank empty and water up to the surface."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4} D^2 L, \quad F_b = 1000 \, g V_{wet}",
+            r"W_e = g \left[ \rho_d V_1 + (\rho_w - 1000) V_2 \right], \quad V_1 + V_2 = D L \left( h_e + \frac{D}{2} \right) - \frac{\pi}{8} D^2 L",
+            r"W_s = \rho_c g D L h_s, \quad W_c = (\rho_c - 1000) \, g V_c, \quad W = m_t g + W_e + W_s + W_c",
+            r"S_f = \frac{W}{F_b}, \quad \eta = \frac{S F_b}{W}, \quad \Delta V = \frac{S F_b - W}{(\rho_c - 1000) \, g} \ge 0",
+            r"T = \frac{S F_b - m_t g - W_e - W_s}{2 n} \ge 0",
+        ],
+    },
+    "mechanical/T-9003": {
+        "group": "tank-shop-built",
+        "slug": "t-9003-small-vertical-tank",
+        "featured_case": "T-9003-V1",
+        "guidance": (
+            "Use this for a small standing tank that comes finished from a shop. Up to 1100 gallons one thin "
+            "sheet does for all parts. Larger tanks need thicker steel, most of all in the bottom and low in "
+            "a tall shell. Set the roof slope with care: a thin roof needs exactly 2 in 12. Large tanks built "
+            "on site follow API 650 instead."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4} D^2 H \le 1100 \text{ gal}: \quad t_1 = t_2 = t_b = t_t = 2.67 \text{ mm}",
+            r"V > 1100 \text{ gal}: \quad t_2 = 4.55, \; t_b = 6.35, \; t_t = 3.43 \text{ mm}, \quad t_1 = \begin{cases} t_2 & H \le 25 \text{ ft} \\ 6.35 \text{ mm over } h_1 = H - 25 \text{ ft} & H > 25 \text{ ft} \end{cases}",
+            r"s = \frac{2 h_r}{D} = \frac{1}{6} \text{ below 7 gage}, \quad \frac{1}{12} \le s \le \frac{1}{6} \text{ from 7 gage}",
+            r"p = 1000 \, G g H, \quad \sigma = \frac{p D}{2 \, t_{min}}, \quad A_w = \pi D \min(H, 30 \text{ ft})",
+            r"m = \rho \left[ \pi D \left( h_1 t_1 + (H - h_1) t_2 \right) + \frac{\pi}{4} D^2 t_b + \frac{\pi D}{2} \sqrt{\frac{D^2}{4} + h_r^2} \; t_t \right]",
+        ],
+    },
     "mechanical/T-9102": {
         "group": "tank-shells",
         "slug": "t-9102-api620-compression",
@@ -1461,6 +1617,23 @@ TANKS = {
             r"\frac{s_l + 0.8 s_s}{S_{cs}} \le 1, \quad \frac{1.8 s_s}{S_{cs}} \le 1 \quad (\text{compression in both directions})",
             r"M = \frac{s_c}{15\,000 \text{ psi}}, \quad N = \frac{s_t}{S_{ts}}, \quad N^2 + M N + M^2 = 1 \quad (\text{tension and compression})",
             r"S_{ca} = \min(S_{cs}, \; M(N) \cdot 15\,000 \text{ psi}), \quad S_{ta} = \min(N(M), E) \, S_{ts}",
+        ],
+    },
+    "mechanical/T-9105": {
+        "group": "tank-shells",
+        "slug": "t-9105-sphere-zones",
+        "featured_case": "T-9105-V1",
+        "guidance": (
+            "Use this for a sphere that stores propane, butane or another liquefied gas. The gas presses "
+            "everywhere the same, and the liquid adds pressure below its level. So each ring of plates can "
+            "have its own thickness. Run it a second time for the water test, because water weighs about "
+            "twice as much as propane."
+        ),
+        "formulas_latex": [
+            r"z_i = \frac{D}{2} (1 + \cos \theta_i), \quad P_i = P_0 + 1000 \, G g \, (h_L - z_i), \quad h_L - z_i \ge 0",
+            r"t_i = \frac{P_i R}{2 S E - 0.2 P_i} + CA, \quad R = \frac{D}{2} + CA",
+            r"A_i = \frac{\pi D^2}{2} (\cos \theta_{i-1} - \cos \theta_i), \quad m_s = \sum \rho A_i t_i",
+            r"V = \frac{\pi D^3}{6}, \quad V_L = \frac{\pi h_L^2}{3} \left( \frac{3 D}{2} - h_L \right), \quad \varphi = \frac{V_L}{V}, \quad m_L = 1000 \, G V_L",
         ],
     },
     "mechanical/T-9301": {
@@ -1498,6 +1671,7 @@ TANK_SYMBOLS = {
     "D_LR": r"D_{LR}",
     "D_LS": r"D_{LS}",
     "E_min": r"E_{min}",
+    "F_EXX": r"F_{EXX}",
     "F_by": r"F_{by}",
     "F_cr": r"F_{cr}",
     "F_ty": r"F_{ty}",
@@ -1551,6 +1725,7 @@ TANK_SYMBOLS = {
     "S_ty": r"S_{ty}",
     "T_req": r"T_{req}",
     "V_max": r"V_{max}",
+    "V_req": r"V_{req}",
     "W_CA": r"W_{CA}",
     "W_c/W_p": r"W_c / W_p",
     "W_fd": r"W_{fd}",
@@ -1571,6 +1746,7 @@ TANK_SYMBOLS = {
     "h_min": r"h_{min}",
     "h_rec": r"h_{rec}",
     "h_req": r"h_{req}",
+    "h_smin": r"h_{smin}",
     "n_min": r"n_{min}",
     "p_max": r"p_{max}",
     "p_min": r"p_{min}",
@@ -1579,6 +1755,7 @@ TANK_SYMBOLS = {
     "r_ts": r"r_{ts}",
     "s_max": r"s_{max}",
     "s_min": r"s_{min}",
+    "s_req": r"s_{req}",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
     "t_cz": r"t_{cz}",
@@ -1595,6 +1772,7 @@ TANK_SYMBOLS = {
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
     "ΔT": r"\Delta T",
+    "ΔV": r"\Delta V",
     "ΔW": r"\Delta W",
     "Δ_1": r"\Delta_1",
     "Δ_1a": r"\Delta_{1a}",
@@ -1606,14 +1784,18 @@ TANK_SYMBOLS = {
     "Δs": r"\Delta s",
     "Δs_a": r"\Delta s_a",
     "Δt": r"\Delta t",
+    "Δx": r"\Delta x",
     "α": r"\alpha",
     "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",
     "η_2": r"\eta_2",
     "θ": r"\theta",
+    "θ_1": r"\theta_1",
+    "θ_2": r"\theta_2",
     "θ_C": r"\theta_C",
     "θ_L": r"\theta_L",
+    "θ_i": r"\theta_i",
     "λ": r"\lambda",
     "λ_w": r"\lambda_w",
     "μ": r"\mu",
@@ -1621,7 +1803,9 @@ TANK_SYMBOLS = {
     "ν": r"\nu",
     "ρ": r"\rho",
     "ρ_c": r"\rho_c",
+    "ρ_d": r"\rho_d",
     "ρ_s": r"\rho_s",
+    "ρ_w": r"\rho_w",
     "σ": r"\sigma",
     "σ_1": r"\sigma_1",
     "σ_T": r"\sigma_T",

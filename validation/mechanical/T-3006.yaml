@@ -1,0 +1,168 @@
+calculation: mechanical/T-3006
+cases:
+- id: T-3006-V1
+  title: Tank of 20 m with 50 mm outside the shell
+  kind: hand_calculation
+  source: Strips laid on the circle one after another; widest chord of each strip from 200,001 samples.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    lap:
+      value: 30.0
+      unit: mm
+    projection:
+      value: 50.0
+      unit: mm
+    slope: 0.01
+  expect:
+    no_warnings: true
+    results:
+      strips:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plates:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      long_seams:
+        value: 132.687705
+        unit: m
+        rel_tol: 1.0e-06
+      short_seams:
+        value: 28.8
+        unit: m
+        rel_tol: 1.0e-06
+      total_weld:
+        value: 161.487705
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_area:
+        value: 317.308712
+        unit: m**2
+        rel_tol: 1.0e-06
+      net_mass:
+        value: 15.1734225
+        unit: t
+        rel_tol: 1.0e-06
+      bought_mass:
+        value: 22.788864
+        unit: t
+        rel_tol: 1.0e-06
+      centre_height:
+        value: 0.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-3006-V2
+  title: Butt-welded bottom of 36 m
+  kind: hand_calculation
+  source: 'No lap: twenty strips of 1.8 m, so one seam runs through the centre.'
+  inputs:
+    diameter:
+      value: 36.0
+      unit: m
+    plate_width:
+      value: 1.8
+      unit: m
+    plate_length:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 8.0
+      unit: mm
+    lap:
+      value: 0.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strips:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plates:
+        value: 106.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      long_seams:
+        value: 558.813299
+        unit: m
+        rel_tol: 1.0e-06
+      short_seams:
+        value: 154.8
+        unit: m
+        rel_tol: 1.0e-06
+      lap_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      net_mass:
+        value: 63.922614
+        unit: t
+        rel_tol: 1.0e-06
+- id: T-3006-B1
+  title: One plate covers the bottom
+  kind: boundary
+  source: '2 m bottom from one plate of 2.4 m: no welds.'
+  inputs:
+    diameter:
+      value: 2.0
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    lap:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plates:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strips:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_weld:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-3006-R1
+  title: Lap wider than the plate
+  kind: reject
+  source: Lap given in metres by mistake.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 6.0
+      unit: mm
+    lap:
+      value: 30.0
+      unit: m
+  expect_error: invalid_value
