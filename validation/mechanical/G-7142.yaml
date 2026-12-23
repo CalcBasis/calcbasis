@@ -1,0 +1,233 @@
+calculation: mechanical/G-7142
+cases:
+- id: G-7142-V1
+  title: Z-purlin with the screw in the middle of the flange
+  kind: hand_calculation
+  source: x = 0.5; the same equation in inches gives the nominal strength within 0.4 %.
+  inputs:
+    section_type: Z
+    design_basis: LRFD
+    depth: 203.2 mm
+    flange_width: 63.5 mm
+    flange_flat_width: 52 mm
+    thickness: 1.9 mm
+    area: 680 mm^2
+    span: 7.5 m
+    fastener_distance: 31.75 mm
+    strong_axis_strength: 110 kN
+    axial_force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 60.567
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_strength:
+        value: 60.567
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_nominal:
+        value: 71.2553
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.660426
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 104.787
+        unit: MPa
+        rel_tol: 1.0e-05
+      fastener_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_1:
+        value: 0.935
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_2:
+        value: 1.01759
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_3:
+        value: 16.0048
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7142-V2
+  title: C-purlin, screw 25 mm from the web, strong axis governs
+  kind: hand_calculation
+  source: x = 45/70. ASD, strong axis 40 kN.
+  inputs:
+    section_type: C
+    design_basis: ASD
+    depth: 254 mm
+    flange_width: 70 mm
+    flange_flat_width: 57 mm
+    thickness: 2.4 mm
+    area: 1010 mm^2
+    span: 7.5 m
+    fastener_distance: 25 mm
+    strong_axis_strength: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_strength:
+        value: 56.3462
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_nominal:
+        value: 101.423
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 100.419
+        unit: MPa
+        rel_tol: 1.0e-05
+      fastener_ratio:
+        value: 0.642857
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_1:
+        value: 1.04786
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_2:
+        value: 1.04064
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor_3:
+        value: 13.3826
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7142-V3
+  title: Standing seam roof, d/t = 100
+  kind: hand_calculation
+  source: k_af = 0.72 − 100/250 = 0.32.
+  inputs:
+    section_type: Z
+    design_basis: LRFD
+    depth: 200 mm
+    flange_width: 60 mm
+    flange_flat_width: 48 mm
+    thickness: 2 mm
+    area: 750 mm^2
+    span: 7.5 m
+    panel: standing_seam
+    tested_factor: 0.6
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - strong_axis_open
+    results:
+      available_strength:
+        value: 42.228
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_strength:
+        value: 42.228
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_nominal:
+        value: 49.68
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 66.24
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7142-V4
+  title: Standing seam roof at d/t = 130
+  kind: boundary
+  source: Both parts of the rule give k_af = 0.20.
+  inputs:
+    section_type: Z
+    design_basis: ASD
+    depth: 260 mm
+    flange_width: 65 mm
+    flange_flat_width: 53 mm
+    thickness: 2 mm
+    area: 850 mm^2
+    span: 7.5 m
+    panel: standing_seam
+    tested_factor: 0.6
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - strong_axis_open
+    results:
+      available_strength:
+        value: 19.55
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_strength:
+        value: 19.55
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_axis_nominal:
+        value: 35.19
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 41.4
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7142-V5
+  title: Purlin too slender
+  kind: reject
+  source: d/t = 254/1.4 = 181 is above 170.
+  inputs:
+    section_type: Z
+    design_basis: LRFD
+    depth: 254 mm
+    flange_width: 70 mm
+    flange_flat_width: 57 mm
+    thickness: 1.4 mm
+    area: 600 mm^2
+    span: 7.5 m
+    fastener_distance: 30 mm
+  expect_error: out_of_scope
+- id: G-7142-V6
+  title: Standing seam roof with a C-section
+  kind: reject
+  source: The rule covers Z-sections.
+  inputs:
+    section_type: C
+    design_basis: LRFD
+    depth: 200 mm
+    flange_width: 60 mm
+    flange_flat_width: 48 mm
+    thickness: 2 mm
+    area: 750 mm^2
+    span: 7.5 m
+    panel: standing_seam
+    tested_factor: 0.6
+    yield_strength: 345 MPa
+  expect_error: out_of_scope
+- id: G-7142-V7
+  title: Screw place missing
+  kind: reject
+  source: fastener_distance is needed.
+  inputs:
+    section_type: Z
+    design_basis: LRFD
+    depth: 203.2 mm
+    flange_width: 63.5 mm
+    flange_flat_width: 52 mm
+    thickness: 1.9 mm
+    area: 680 mm^2
+    span: 7.5 m
+  expect_error: missing_input

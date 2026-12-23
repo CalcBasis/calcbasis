@@ -9484,4 +9484,56 @@ STEEL = {
             r"\text{Power-actuated:}\ \phi_{ov} = 0.50,\ 0.40\ \text{(LSD)},\ \Omega_{ov} = 3.00",
         ],
     },
+    "mechanical/G-7141": {
+        "group": "steel-cold-formed",
+        "slug": "g-7141-purlin-uplift-bending",
+        "featured_case": "G-7141-V1",
+        "guidance": (
+            "Use this for roof purlins and wall girts under wind suction, with the panel on the tension flange. Take the local buckling strength from mechanical/G-7119 with full bracing. For axial force in the same purlin use mechanical/G-7142."
+        ),
+        "formulas_latex": [
+            r"M_n = R r M_{nlo}",
+            r"\text{Simple span:}\ R = 0.70\ (d \le 165\ \text{mm}),\ 0.65\ (d \le 216\ \text{mm})",
+            r"\text{Simple span},\ 216 < d \le 305\ \text{mm:}\ R = 0.50\ \text{(Z)},\ 0.40\ \text{(C)}",
+            r"\text{Continuous:}\ R = 0.60\ \text{(C)},\ 0.70\ \text{(Z)}",
+            r"r = 1 - 0.0004 t_i\ \text{(simple span)},\ 1\ \text{(continuous)}",
+            r"M_a = 0.90 M_n\ \text{(LRFD, LSD)}\ \text{or}\ \frac{M_n}{1.67}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7142": {
+        "group": "steel-cold-formed",
+        "slug": "g-7142-purlin-sheathed-compression",
+        "featured_case": "G-7142-V1",
+        "guidance": (
+            "Use this for a purlin or girt that also carries wind or seismic compression along the building. The strong axis strength comes from mechanical/G-7118 with the weak axis braced. With bending at the same time go on to mechanical/G-7128."
+        ),
+        "formulas_latex": [
+            r"\text{Fastened through:}\ P_n = \frac{C_1 C_2 C_3 A E}{29500}, \quad E = 203000\ \text{MPa}",
+            r"C_1 = 0.79 x + 0.54, \quad x = \frac{a}{b}\ \text{(Z)},\ \frac{b - a}{b}\ \text{(C)}",
+            r"C_2 = 1.17 \cdot 0.0394 t + 0.93",
+            r"C_3 = 0.0394 (2.5 b - 1.63 d) + 22.8",
+            r"\text{Standing seam:}\ P_n = k_{af} R F_y A",
+            r"\begin{aligned} k_{af} &= 0.36\ (d/t \le 90) \\ &= 0.72 - \frac{d}{250 t}\ (90 < d/t \le 130) \\ &= 0.20\ \text{above} \end{aligned}",
+            r"P_{ay} = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+            r"P_a = \min(P_{ay}, P_{ax})",
+        ],
+    },
+    "mechanical/G-7143": {
+        "group": "steel-cold-formed",
+        "slug": "g-7143-purlin-roof-anchorage",
+        "featured_case": "G-7143-V1",
+        "guidance": (
+            "Use this for a C- or Z-purlin roof under gravity load, to size the anti-roll clips or other anchors that stop the purlins from rolling. The six coefficients come from tables I6.4.1-1 to I6.4.1-3 of AISI S100. Without a panel on the purlins use mechanical/G-7138."
+        ),
+        "formulas_latex": [
+            r"P_i = C_1 w_i L (\alpha_i \tau \cos \theta - \sigma)",
+            r"\tau = \frac{C_2}{1000} \frac{I_{xy} L}{I_x d} + C_3 \frac{(m + 0.25 b) t}{d^2}, \quad \sigma = C_4 \sin \theta",
+            r"K_{eff,ij} = \left[ \frac{1}{K_a} + \frac{|s_i - s_j|}{C_6 L A_p E} \right]^{-1}",
+            r"K_{sys} = \frac{C_5}{1000} N_p \frac{E L t^2}{d^2}",
+            r"K_{tot,i} = \sum_j K_{eff,ij} + K_{sys}",
+            r"P_{L,j} = \sum_i P_i \frac{K_{eff,ij}}{K_{tot,i}}",
+            r"K_{req} = \Omega \frac{20 |\Sigma P_i|}{d}\ (\Omega = 2.00)\ \text{or}\ \frac{20 |\Sigma P_i|}{\phi d}",
+            r"\phi = 0.75\ \text{(LRFD)},\ 0.70\ \text{(LSD)}",
+        ],
+    },
 }

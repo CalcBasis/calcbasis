@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2038,
+    "available": 2041,
     "hosted": 230,
     "planned": 0
   },
@@ -203321,6 +203321,1246 @@
         }
       ],
       "featured_case": "G-7140-V1"
+    },
+    {
+      "id": "mechanical/G-7141",
+      "name": "C- and Z-purlins under uplift with the roof panel on the tension flange (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending strength of a cold-formed C- or Z-purlin or girt whose tension flange is fastened to the panel and whose compression flange is free, as under wind suction: the R factor with its limits and the effect of the insulation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "panel",
+          "description": "Panel fastened through to the flange, or a standing seam roof with a tested factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "through_fastened",
+            "standing_seam"
+          ],
+          "default": {
+            "value": "through_fastened",
+            "reason": "The case with R factors in the specification."
+          }
+        },
+        {
+          "name": "section_type",
+          "description": "C-section or Z-section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C",
+            "Z"
+          ]
+        },
+        {
+          "name": "span_type",
+          "description": "Simple span, or continuous with laps at the supports. Take simple where the next span differs by more than 20 %.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple",
+            "continuous"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_flat_width",
+          "description": "Flat width of the flange between the bends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the steel without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "span",
+          "description": "Span of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "local_strength",
+          "description": "Nominal bending strength with local buckling only, for F_n = F_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_nlo",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{nlo}}"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the glass fibre blanket between panel and member before it is pressed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No insulation under the panel.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "lap_length",
+          "description": "Continuous member: lap in each direction from the centre of the support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_p"
+        },
+        {
+          "name": "tensile_ratio",
+          "description": "Tensile strength over design yield stress, to check its limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u/F_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{\\mathrm{u/F_y}}"
+        },
+        {
+          "name": "tested_factor",
+          "description": "Standing seam roof: R from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{t}"
+        },
+        {
+          "name": "moment",
+          "description": "Moment from the uplift, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "reduction",
+          "description": "Reduction with the insulation.",
+          "unit": "1",
+          "symbol": "R·r",
+          "symbol_latex": "\\mathrm{R·r}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moment over available strength.",
+          "unit": "1",
+          "symbol": "M/M_a",
+          "symbol_latex": "\\mathrm{M/M}_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "panel_factor",
+          "description": "Reduction factor of the panel.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "insulation_factor",
+          "description": "Factor of the insulation.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_n = R·r·M_nlo",
+          "latex": "M_n = R r M_{nlo}"
+        },
+        {
+          "text": "Simple span: R = 0.70 (d ≤ 165 mm), 0.65 (d ≤ 216 mm)",
+          "latex": "\\text{Simple span:}\\ R = 0.70\\ (d \\le 165\\ \\text{mm}),\\ 0.65\\ (d \\le 216\\ \\text{mm})"
+        },
+        {
+          "text": "Simple span, 216 < d ≤ 305 mm: R = 0.50 (Z), 0.40 (C)",
+          "latex": "\\text{Simple span},\\ 216 < d \\le 305\\ \\text{mm:}\\ R = 0.50\\ \\text{(Z)},\\ 0.40\\ \\text{(C)}"
+        },
+        {
+          "text": "Continuous: R = 0.60 (C), 0.70 (Z)",
+          "latex": "\\text{Continuous:}\\ R = 0.60\\ \\text{(C)},\\ 0.70\\ \\text{(Z)}"
+        },
+        {
+          "text": "r = 1 − 0.0004·t_i for a simple span (t_i in mm), 1 when continuous",
+          "latex": "r = 1 - 0.0004 t_i\\ \\text{(simple span)},\\ 1\\ \\text{(continuous)}"
+        },
+        {
+          "text": "M_a = 0.90·M_n (LRFD, LSD) or M_n/1.67 (ASD)",
+          "latex": "M_a = 0.90 M_n\\ \\text{(LRFD, LSD)}\\ \\text{or}\\ \\frac{M_n}{1.67}\\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "Both flanges have edge stiffeners and are held against moving sideways at the supports.",
+        "Panels are steel, at least 0.46 mm thick with ribs at least 29 mm deep, not more than 305 mm apart, F_y of 340 MPa or more.",
+        "Fasteners are at least No. 12 screws or 4.76 mm rivets with 12.7 mm washers, not standoff screws, spaced 305 mm or less.",
+        "The fasteners sit near the middle of the flange next to the high rib."
+      ],
+      "limitations": [
+        "Not for the part of a continuous member between a support and the inflection point, nor for a cantilever.",
+        "Distortional buckling and combined bending and torsion are inside the R factors and are not checked again.",
+        "Outside the limits of the tests no result is given. Shear, web crippling and the panel need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "I6.2.1, table I6.2.1-1, Appendix A I6.2.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7119",
+        "mechanical/G-7142",
+        "mechanical/G-7143",
+        "mechanical/G-7302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7141.yaml"
+      },
+      "name_zh": "美标 C 形、Z 形檩条：受拉翼缘连屋面板时的受弯承载力（AISI S100 R 系数）",
+      "keywords": [
+        "purlin uplift bending strength R factor",
+        "girt wind suction through-fastened panel",
+        "AISI S100 I6.2.1 tension flange attached to deck",
+        "Z-purlin compression flange unbraced",
+        "standing seam roof purlin R factor AISI S908",
+        "美标 AISI C形 Z形 檩条 风吸力 折减系数 R",
+        "屋面板 自攻钉 受拉翼缘 檩条 受弯承载力 AISI S100",
+        "直立锁边 檩条 折减系数"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7141-purlin-uplift-bending",
+      "guidance": "Use this for roof purlins and wall girts under wind suction, with the panel on the tension flange. Take the local buckling strength from mechanical/G-7119 with full bracing. For axial force in the same purlin use mechanical/G-7142.",
+      "updated": "2026-12-23T01:35:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7141-V1"
+    },
+    {
+      "id": "mechanical/G-7142",
+      "name": "C- and Z-purlins in compression with a roof or wall panel on one flange (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial strength of a cold-formed C- or Z-purlin or girt used as a strut, with one flange fastened to the panel: weak axis strength from the place of the screw and the size of the section, or from a tested factor under a standing seam.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "panel",
+          "description": "Panel fastened through to the flange, or a standing seam roof.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "through_fastened",
+            "standing_seam"
+          ],
+          "default": {
+            "value": "through_fastened",
+            "reason": "The common case for walls and roofs."
+          }
+        },
+        {
+          "name": "section_type",
+          "description": "C-section or Z-section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C",
+            "Z"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_flat_width",
+          "description": "Flat width of the flange between the bends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the steel without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "area",
+          "description": "Full area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "span",
+          "description": "Span of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "fastener_distance",
+          "description": "Panel fastened through: distance of the screw from the outer edge of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress. Needed for a standing seam roof, else only checked against its limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tested_factor",
+          "description": "Standing seam roof: R from uplift tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "strong_axis_strength",
+          "description": "Available strength for buckling about the strong axis, on the same design basis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ax",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ax}}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compression, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available strength, the lower of both axes.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "weak_axis_strength",
+          "description": "Available strength about the weak axis.",
+          "unit": "kN",
+          "symbol": "P_ay",
+          "symbol_latex": "P_{\\mathrm{ay}}"
+        },
+        {
+          "name": "weak_axis_nominal",
+          "description": "Nominal strength about the weak axis.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Axial force over available strength.",
+          "unit": "1",
+          "symbol": "P/P_a",
+          "symbol_latex": "\\mathrm{P/P}_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_stress",
+          "description": "Nominal stress on the full area.",
+          "unit": "MPa",
+          "symbol": "P_n/A",
+          "symbol_latex": "P_{\\mathrm{n/A}}"
+        },
+        {
+          "name": "fastener_ratio",
+          "description": "Place of the screw on the flange.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "factor_1",
+          "description": "Factor of the place of the screw.",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "factor_2",
+          "description": "Factor of the thickness.",
+          "unit": "1",
+          "symbol": "C_2",
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "factor_3",
+          "description": "Factor of flange and depth.",
+          "unit": "1",
+          "symbol": "C_3",
+          "symbol_latex": "C_{3}"
+        },
+        {
+          "name": "slenderness_factor",
+          "description": "Standing seam: factor of d/t.",
+          "unit": "1",
+          "symbol": "k_af",
+          "symbol_latex": "k_{\\mathrm{af}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Fastened through: P_n = C_1·C_2·C_3·A·E/29500, E = 203000 MPa, P_n in N",
+          "latex": "\\text{Fastened through:}\\ P_n = \\frac{C_1 C_2 C_3 A E}{29500}, \\quad E = 203000\\ \\text{MPa}"
+        },
+        {
+          "text": "C_1 = 0.79·x + 0.54, x = a/b (Z) or (b − a)/b (C)",
+          "latex": "C_1 = 0.79 x + 0.54, \\quad x = \\frac{a}{b}\\ \\text{(Z)},\\ \\frac{b - a}{b}\\ \\text{(C)}"
+        },
+        {
+          "text": "C_2 = 1.17·0.0394·t + 0.93",
+          "latex": "C_2 = 1.17 \\cdot 0.0394 t + 0.93"
+        },
+        {
+          "text": "C_3 = 0.0394·(2.5·b − 1.63·d) + 22.8 (mm)",
+          "latex": "C_3 = 0.0394 (2.5 b - 1.63 d) + 22.8"
+        },
+        {
+          "text": "Standing seam: P_n = k_af·R·F_y·A",
+          "latex": "\\text{Standing seam:}\\ P_n = k_{af} R F_y A"
+        },
+        {
+          "text": "k_af = 0.36 (d/t ≤ 90), 0.72 − d/(250·t) (d/t ≤ 130), 0.20 above",
+          "latex": "\\begin{aligned} k_{af} &= 0.36\\ (d/t \\le 90) \\\\ &= 0.72 - \\frac{d}{250 t}\\ (90 < d/t \\le 130) \\\\ &= 0.20\\ \\text{above} \\end{aligned}"
+        },
+        {
+          "text": "P_ay = 0.85·P_n (LRFD), 0.80·P_n (LSD), P_n/1.80 (ASD)",
+          "latex": "P_{ay} = 0.85 P_n\\ \\text{(LRFD)},\\ 0.80 P_n\\ \\text{(LSD)},\\ \\frac{P_n}{1.80}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "P_a = min(P_ay, P_ax)",
+          "latex": "P_a = \\min(P_{ay}, P_{ax})"
+        }
+      ],
+      "assumptions": [
+        "The load acts along the centroid. Flanges have edge stiffeners and are held sideways at the supports.",
+        "Fastened through: steel panel, screws not more than 305 mm apart, rotational stiffness at least 10.3 kN/m per metre (AISI S901).",
+        "Buckling about the strong axis is found apart, with the weak axis taken as braced."
+      ],
+      "limitations": [
+        "Distortional buckling is inside the test-based rule and is not checked again.",
+        "The standing seam rule applies in the United States and Mexico only.",
+        "Bending at the same time needs the interaction check, for example mechanical/G-7128."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "I6.2.3, Appendix A I6.2.4",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7128",
+        "mechanical/G-7141",
+        "mechanical/G-7143"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7142.yaml"
+      },
+      "name_zh": "美标 C 形、Z 形檩条兼作系杆：单侧连屋面板时的轴压承载力（AISI S100）",
+      "keywords": [
+        "purlin axial compression one flange attached to panel",
+        "strut purlin cold-formed through-fastened",
+        "AISI S100 I6.2.3 weak axis strength",
+        "girt compression wall sheathing",
+        "standing seam Z-purlin axial strength kaf",
+        "美标 AISI 檩条 兼作系杆 轴心受压",
+        "单侧翼缘 屋面板 约束 檩条 受压承载力",
+        "刚性系杆檩条 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7142-purlin-sheathed-compression",
+      "guidance": "Use this for a purlin or girt that also carries wind or seismic compression along the building. The strong axis strength comes from mechanical/G-7118 with the weak axis braced. With bending at the same time go on to mechanical/G-7128.",
+      "updated": "2026-12-23T01:35:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7142-V1"
+    },
+    {
+      "id": "mechanical/G-7143",
+      "name": "Anchorage forces and stiffness of a C- or Z-purlin roof under gravity load (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral force in the anchorage devices of a sloped purlin roof whose top flanges carry the panel, shared by the stiffness of anchors, panel and purlins, and the check of the total stiffness against the required one.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "roof_slope",
+          "description": "Angle between the vertical and the web of the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "span",
+          "description": "Span of the purlins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area of the full section about the axis square to the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_x",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "product_of_inertia",
+          "description": "Product of inertia of the full section. Zero for a C-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_xy",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "cm^4"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "C-section.",
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_{\\mathrm{xy}}"
+        },
+        {
+          "name": "shear_centre_distance",
+          "description": "Distance from the shear centre to the middle of the web. Zero for a Z-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Z-section.",
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "panel_area",
+          "description": "Area of the roof panel per metre of width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_p",
+          "unit": "mm^2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2/m"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "purlins",
+          "description": "Purlin lines of the roof slope.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Position along the slope.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "s_i",
+              "unit": "m",
+              "symbol_latex": "s_{i}"
+            },
+            {
+              "name": "line_load",
+              "description": "Vertical gravity load on the purlin.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "w_i",
+              "unit": "kN/m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN/m"
+              },
+              "symbol_latex": "w_{i}"
+            },
+            {
+              "name": "facing",
+              "description": "1 for a top flange that faces up the slope, -1 for one that faces down.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "α_i",
+              "unit": "1",
+              "range": {
+                "hard_min": -1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 1.0,
+                "reason": "Usual for a sloped roof.",
+                "unit": "1"
+              },
+              "symbol_latex": "\\alpha_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "anchors",
+          "description": "Anchorage devices along one line of anchorage.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Position along the slope.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "s_j",
+              "unit": "m",
+              "symbol_latex": "s_{j}"
+            },
+            {
+              "name": "stiffness",
+              "description": "Lateral stiffness at the top of the web.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_a",
+              "unit": "kN/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN/mm"
+              },
+              "symbol_latex": "K_a"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "c1",
+          "description": "C1 of tables I6.4.1-1 to I6.4.1-3 for the roof and the place of the anchors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "c2",
+          "description": "C2 of the same row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "c3",
+          "description": "C3 of the same row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{3}"
+        },
+        {
+          "name": "c4",
+          "description": "C4 of the same row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{4}"
+        },
+        {
+          "name": "c5",
+          "description": "C5 of the same row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{5}"
+        },
+        {
+          "name": "c6",
+          "description": "C6 of the same row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{6}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchor_force",
+          "description": "Greatest force in one anchor, positive when it stops a movement up the slope.",
+          "unit": "kN",
+          "symbol": "P_L",
+          "symbol_latex": "P_L"
+        },
+        {
+          "name": "anchor_force_sum",
+          "description": "Force in all anchors of the line.",
+          "unit": "kN",
+          "symbol": "ΣP_L",
+          "symbol_latex": "\\mathrm{ΣP}_{L}"
+        },
+        {
+          "name": "roof_force",
+          "description": "Lateral force that all purlins bring in.",
+          "unit": "kN",
+          "symbol": "ΣP_i",
+          "symbol_latex": "\\mathrm{ΣP}_{i}"
+        },
+        {
+          "name": "least_stiffness",
+          "description": "Total stiffness at the worst purlin.",
+          "unit": "kN/mm",
+          "symbol": "K_tot",
+          "symbol_latex": "K_{\\mathrm{tot}}"
+        },
+        {
+          "name": "required_stiffness",
+          "description": "Required total stiffness.",
+          "unit": "kN/mm",
+          "symbol": "K_req",
+          "symbol_latex": "K_{\\mathrm{req}}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Required over present stiffness.",
+          "unit": "1",
+          "symbol": "K_req/K_tot",
+          "symbol_latex": "K_{\\mathrm{req/K_tot}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "system_stiffness",
+          "description": "Stiffness of the roof without anchors.",
+          "unit": "kN/mm",
+          "symbol": "K_sys",
+          "symbol_latex": "K_{\\mathrm{sys}}"
+        },
+        {
+          "name": "torsion_factor",
+          "description": "Share of the load that rolls the purlins.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "slope_factor",
+          "description": "Share of the load that pushes down the slope.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_i = C_1·w_i·L·(α_i·τ·cos θ − σ), α_i = 1 (top flange facing up the slope) or −1",
+          "latex": "P_i = C_1 w_i L (\\alpha_i \\tau \\cos \\theta - \\sigma)"
+        },
+        {
+          "text": "τ = C_2/1000·I_xy·L/(I_x·d) + C_3·(m + 0.25·b)·t/d², σ = C_4·sin θ",
+          "latex": "\\tau = \\frac{C_2}{1000} \\frac{I_{xy} L}{I_x d} + C_3 \\frac{(m + 0.25 b) t}{d^2}, \\quad \\sigma = C_4 \\sin \\theta"
+        },
+        {
+          "text": "K_eff,ij = 1/(1/K_a + |s_i − s_j|/(C_6·L·A_p·E))",
+          "latex": "K_{eff,ij} = \\left[ \\frac{1}{K_a} + \\frac{|s_i - s_j|}{C_6 L A_p E} \\right]^{-1}"
+        },
+        {
+          "text": "K_sys = C_5/1000·N_p·E·L·t²/d²",
+          "latex": "K_{sys} = \\frac{C_5}{1000} N_p \\frac{E L t^2}{d^2}"
+        },
+        {
+          "text": "K_tot,i = Σ_j K_eff,ij + K_sys",
+          "latex": "K_{tot,i} = \\sum_j K_{eff,ij} + K_{sys}"
+        },
+        {
+          "text": "P_L,j = Σ_i P_i·K_eff,ij/K_tot,i",
+          "latex": "P_{L,j} = \\sum_i P_i \\frac{K_{eff,ij}}{K_{tot,i}}"
+        },
+        {
+          "text": "K_req = Ω·20·|ΣP_i|/d (ASD, Ω = 2.00) or 20·|ΣP_i|/(φ·d)",
+          "latex": "K_{req} = \\Omega \\frac{20 |\\Sigma P_i|}{d}\\ (\\Omega = 2.00)\\ \\text{or}\\ \\frac{20 |\\Sigma P_i|}{\\phi d}"
+        },
+        {
+          "text": "φ = 0.75 (LRFD), 0.70 (LSD)",
+          "latex": "\\phi = 0.75\\ \\text{(LRFD)},\\ 0.70\\ \\text{(LSD)}"
+        }
+      ],
+      "assumptions": [
+        "Loads are those of the design basis: service loads for ASD, factored loads for LRFD and LSD.",
+        "All bays have the same span and section. Every bay has a line of anchorage.",
+        "The panel carries the force from the purlins to the anchors. Its fasteners there need a check.",
+        "The six coefficients are read by the user from the row of the specification that fits the roof."
+      ],
+      "limitations": [
+        "At end bays and exterior frames P_i may not be below 80 % of the value with C2 to C4 of the other places: run both rows.",
+        "The panel must also keep the top flange within span/360 between the lines of anchorage.",
+        "For uplift, and for bracing without a panel, other rules apply (mechanical/G-7141, mechanical/G-7138)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "I6.4.1 and its commentary",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7138",
+        "mechanical/G-7141",
+        "mechanical/G-7142",
+        "mechanical/G-7305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7143.yaml"
+      },
+      "name_zh": "美标檩条屋面锚固力与锚固刚度（AISI S100 I6.4.1）",
+      "keywords": [
+        "purlin roof anchorage force",
+        "anti-roll clip force Z-purlin",
+        "AISI S100 I6.4.1 lateral restraint",
+        "purlin bracing anchorage gravity load roof slope",
+        "anchorage device stiffness purlin",
+        "檩条 屋面体系 锚固力 抗倾覆",
+        "Z形檩条 防侧倾 锚固装置 刚度",
+        "AISI S100 檩条 侧向约束力 屋面坡度"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7143-purlin-roof-anchorage",
+      "guidance": "Use this for a C- or Z-purlin roof under gravity load, to size the anti-roll clips or other anchors that stop the purlins from rolling. The six coefficients come from tables I6.4.1-1 to I6.4.1-3 of AISI S100. Without a panel on the purlins use mechanical/G-7138.",
+      "updated": "2026-12-23T01:35:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7143-V1"
     },
     {
       "id": "mechanical/G-7201",
