@@ -1,0 +1,208 @@
+calculation: mechanical/A-5301
+cases:
+- id: A-5301-V1
+  title: Stiffeners every 1.5 m
+  kind: hand_calculation
+  source: 1.5·1200³·512/1500² = 589 824 mm⁴; the web alone carries 377.9 kN.
+  inputs:
+    kind: intermediate
+    shear:
+      value: 500.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_factor:
+      value: 0.3
+      unit: '1'
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    spacing:
+      value: 1500.0
+      unit: mm
+    inertia:
+      value: 2000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      inertia_needed:
+        value: 589824.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 122.098006
+        unit: kN
+        rel_tol: 1.0e-06
+      weld_flow:
+        value: 1160.9989
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: A-5301-V2
+  title: Rigid end post
+  kind: hand_calculation
+  source: 4·1215·64/200 = 1555.2 mm²; at least 121.5 mm apart.
+  inputs:
+    kind: end_post
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_factor:
+      value: 0.3
+      unit: '1'
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    post_width:
+      value: 200.0
+      unit: mm
+    flange_distance:
+      value: 1215.0
+      unit: mm
+    stiffener_area:
+      value: 2000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      area_needed:
+        value: 1555.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      width_needed:
+        value: 121.5
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_flow:
+        value: 250.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.7776
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5301-V3
+  title: Stiffeners far apart
+  kind: hand_calculation
+  source: 'a/h_w = 2: 0.75·1200·512.'
+  inputs:
+    kind: intermediate
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_factor:
+      value: 0.3
+      unit: '1'
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    spacing:
+      value: 2400.0
+      unit: mm
+    inertia:
+      value: 2000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      inertia_needed:
+        value: 460800.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: A-5301-B1
+  title: At a/h_w = √2
+  kind: boundary
+  source: Both rules give 0.75·h_w·t_w³.
+  inputs:
+    kind: intermediate
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_factor:
+      value: 0.3
+      unit: '1'
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    spacing:
+      value: 1697.05627485
+      unit: mm
+    inertia:
+      value: 460800.0
+      unit: mm**4
+  expect:
+    results:
+      inertia_needed:
+        value: 460800.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5301-R1
+  title: Spacing missing
+  kind: reject
+  source: An intermediate stiffener needs it.
+  inputs:
+    kind: intermediate
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_factor:
+      value: 0.3
+      unit: '1'
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    inertia:
+      value: 2000000.0
+      unit: mm**4
+  expect_error: missing_input

@@ -1,0 +1,124 @@
+calculation: mechanical/A-8303
+cases:
+- id: A-8303-V1
+  title: Class AA15
+  kind: published
+  source: 'GB 50429-2007, table 10.5.3: 15 and 12 µm.'
+  inputs:
+    environment: normal
+    coating_class: AA15
+    measured_mean:
+      value: 17.0
+      unit: um
+    measured_local:
+      value: 13.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      least_mean:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_local:
+        value: 12.0
+        unit: um
+        rel_tol: 1.0e-06
+      class_reached:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8303-V2
+  title: Class AA20 in dirty air
+  kind: published
+  source: 'GB 50429-2007, table 10.5.3: 20 and 16 µm.'
+  inputs:
+    environment: polluted
+    coating_class: AA20
+  expect:
+    no_warnings: true
+    results:
+      least_mean:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_local:
+        value: 16.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: A-8303-V3
+  title: Good mean, thin spot
+  kind: hand_calculation
+  source: '26 µm in the mean but 14 µm at one spot: only AA15.'
+  inputs:
+    environment: wear
+    coating_class: AA25
+    measured_mean:
+      value: 26.0
+      unit: um
+    measured_local:
+      value: 14.0
+      unit: um
+  expect:
+    warnings:
+    - coating_too_thin
+    results:
+      least_mean:
+        value: 25.0
+        unit: um
+        rel_tol: 1.0e-06
+      least_local:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      class_reached:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8303-V4
+  title: AA15 where the surface wears
+  kind: hand_calculation
+  source: The code asks for AA20 or AA25.
+  inputs:
+    environment: wear
+    coating_class: AA15
+  expect:
+    warnings:
+    - class_too_low
+    results:
+      least_mean:
+        value: 15.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: A-8303-B1
+  title: Just enough
+  kind: boundary
+  source: 25 and 20 µm.
+  inputs:
+    environment: polluted
+    coating_class: AA25
+    measured_mean:
+      value: 25.0
+      unit: um
+    measured_local:
+      value: 20.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      class_reached:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8303-R1
+  title: Unknown class
+  kind: reject
+  source: AA10 is not a class of the table.
+  inputs:
+    environment: normal
+    coating_class: AA10
+  expect_error: invalid_value

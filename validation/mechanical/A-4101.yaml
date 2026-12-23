@@ -1,0 +1,196 @@
+calculation: mechanical/A-4101
+cases:
+- id: A-4101-V1
+  title: I-section, safe exponents
+  kind: hand_calculation
+  source: 'All exponents 1: 0.25 + 0.3 + 0.2.'
+  inputs:
+    section: open
+    force:
+      value: 50.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_strong:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_interaction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4101-V2
+  title: I-section with shape factors
+  kind: hand_calculation
+  source: 'α_y = 1.1, α_z = 1.5: exponents 2, 1.56, 1.21.'
+  inputs:
+    section: open
+    force:
+      value: 50.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+    shape_factor_y:
+      value: 1.1
+      unit: '1'
+    shape_factor_z:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.358007017
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_strong:
+        value: 0.486856156
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_exponent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4101-V3
+  title: Hollow section
+  kind: hand_calculation
+  source: 0.25^1.3 + (0.3^1.7 + 0.2^1.7)^0.6.
+  inputs:
+    section: hollow
+    force:
+      value: 50.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.538751004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4101-V4
+  title: Solid bar with a weld
+  kind: hand_calculation
+  source: 'ω_0 = 0.5: 0.5² + 0.6^1.02.'
+  inputs:
+    section: solid
+    force:
+      value: 50.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    local_weld_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.843901299
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4101-B1
+  title: Axial force alone at the limit
+  kind: boundary
+  source: 200 of 200 kN.
+  inputs:
+    section: hollow
+    force:
+      value: 200.0
+      unit: kN
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      largest_interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4101-R1
+  title: Moment about z without a resistance
+  kind: reject
+  source: M_z,Rd is needed.
+  inputs:
+    section: open
+    force:
+      value: 50.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+  expect_error: missing_input

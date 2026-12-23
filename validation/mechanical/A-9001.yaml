@@ -1,0 +1,204 @@
+calculation: mechanical/A-9001
+cases:
+- id: A-9001-V1
+  title: Flat flange 100 × 1 mm
+  kind: hand_calculation
+  source: λ_p = 2.81.
+  inputs:
+    flange: between_webs
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      effective_share:
+        value: 0.295090178
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 0.295090178
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 29.5090178
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-9001-V2
+  title: Standing seam tray 300 mm with two ribs
+  kind: hand_calculation
+  source: Whole flange with η_s = 1.735, strips of 100 mm, ribs of 8 mm; the smallest share counts.
+  inputs:
+    flange: between_webs_two_ribs
+    width:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    rib_height:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      stiffener_factor:
+        value: 1.735
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_share:
+        value: 0.135734045
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_share:
+        value: 0.295090178
+        unit: '1'
+        rel_tol: 1.0e-06
+      rib_share:
+        value: 0.888497258
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_share:
+        value: 0.135734045
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9001-V3
+  title: Edge flange with a lip
+  kind: hand_calculation
+  source: 'b/t = 30, c/t = 10: η_s = 9.1. The lip itself has b/t = 10.'
+  inputs:
+    flange: one_web_with_lip
+    width:
+      value: 30.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    rib_height:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      stiffener_factor:
+        value: 9.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_share:
+        value: 0.780170179
+        unit: '1'
+        rel_tol: 1.0e-06
+      rib_share:
+        value: 0.777346461
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_share:
+        value: 0.777346461
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9001-V4
+  title: Free edge
+  kind: hand_calculation
+  source: 'b/t = 20: 1/λ_p² limits the share.'
+  inputs:
+    flange: one_web
+    width:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      effective_share:
+        value: 0.336104317
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9001-B1
+  title: Narrow flange
+  kind: boundary
+  source: '17·√(240/200) = 18.62: b/t = 18.6 counts in full.'
+  inputs:
+    flange: between_webs
+    width:
+      value: 18.6
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 18.622567
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9001-R1
+  title: Ribs without their height
+  kind: reject
+  source: rib_height is missing.
+  inputs:
+    flange: between_webs_one_rib
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: missing_input
+- id: A-9001-R2
+  title: Flat flange with a rib height
+  kind: reject
+  source: Contradiction.
+  inputs:
+    flange: between_webs
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    hardening: strong
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    rib_height:
+      value: 5.0
+      unit: mm
+  expect_error: invalid_value

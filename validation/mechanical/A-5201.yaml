@@ -1,0 +1,306 @@
+calculation: mechanical/A-5201
+cases:
+- id: A-5201-V1
+  title: Equal flanges with soft zones
+  kind: cross_check
+  source: 'Own program: direct sum over all strips, measured from the bottom.'
+  inputs:
+    moment:
+      value: 600.0
+      unit: kN*m
+    top_width:
+      value: 300.0
+      unit: mm
+    top_thickness:
+      value: 15.0
+      unit: mm
+    bottom_width:
+      value: 300.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    haz_extent:
+      value: 30.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flange_factor:
+        value: 0.713548508
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_factor:
+        value: 0.39231054
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -0.859783337
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_modulus:
+        value: 6528563.41
+        unit: mm**3
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 4427432.14
+        unit: mm**3
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 1483.76441
+        unit: kN*m
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 1006.23458
+        unit: kN*m
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 720.466895
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5201-V2
+  title: Smaller tension flange with holes
+  kind: cross_check
+  source: 'Own program: direct sum over all strips, measured from the bottom. The neutral axis lies near the top
+    flange, ψ < −1.'
+  inputs:
+    moment:
+      value: 500.0
+      unit: kN*m
+    top_width:
+      value: 300.0
+      unit: mm
+    top_thickness:
+      value: 20.0
+      unit: mm
+    bottom_width:
+      value: 220.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    haz_extent:
+      value: 25.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.6
+      unit: '1'
+    hole_width:
+      value: 40.0
+      unit: mm
+    bay_moment:
+      value: 450.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: -1.26107
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_slenderness:
+        value: 44.2268484
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_modulus:
+        value: 4050437.79
+        unit: mm**3
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 4495389.93
+        unit: mm**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.543151164
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5201-V3
+  title: Larger tension flange
+  kind: cross_check
+  source: 'Own program: direct sum over all strips, measured from the bottom. No softening; more than half of the
+    web is pressed.'
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    top_width:
+      value: 200.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_width:
+      value: 300.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 800.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: -0.662878819
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 0.8125
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_factor:
+        value: 0.499843591
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 2161590.53
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: A-5201-B1
+  title: Stocky girder
+  kind: boundary
+  source: 'Nothing buckles: the elastic modulus of the full section twice.'
+  inputs:
+    moment:
+      value: 50.0
+      unit: kN*m
+    top_width:
+      value: 100.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    bottom_width:
+      value: 100.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    web_depth:
+      value: 200.0
+      unit: mm
+    web_thickness:
+      value: 10.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      net_modulus:
+        value: 261212.121
+        unit: mm**3
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 261212.121
+        unit: mm**3
+        rel_tol: 1.0e-06
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5201-R1
+  title: Bay moment above the largest
+  kind: reject
+  source: 600 above 500.
+  inputs:
+    moment:
+      value: 500.0
+      unit: kN*m
+    top_width:
+      value: 300.0
+      unit: mm
+    top_thickness:
+      value: 15.0
+      unit: mm
+    bottom_width:
+      value: 300.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    bay_moment:
+      value: 600.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: A-5201-R2
+  title: Factor of the soft zone missing
+  kind: reject
+  source: Needed with an extent.
+  inputs:
+    moment:
+      value: 500.0
+      unit: kN*m
+    top_width:
+      value: 300.0
+      unit: mm
+    top_thickness:
+      value: 15.0
+      unit: mm
+    bottom_width:
+      value: 300.0
+      unit: mm
+    bottom_thickness:
+      value: 15.0
+      unit: mm
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    haz_extent:
+      value: 30.0
+      unit: mm
+  expect_error: missing_input

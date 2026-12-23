@@ -1,0 +1,112 @@
+calculation: mechanical/A-7010
+cases:
+- id: A-7010-V1
+  title: Detail with more stress at the toe
+  kind: hand_calculation
+  source: 36·(60/80) = 27; 10·1.3/27.
+  inputs:
+    reference_category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    reference_hot_spot:
+      value: 60.0
+      unit: MPa
+    detail_hot_spot:
+      value: 80.0
+      unit: MPa
+    stress_range:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 27.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.481481481
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 20.6216108
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7010-V2
+  title: Very different details
+  kind: hand_calculation
+  source: 36·(30/90) = 12.
+  inputs:
+    reference_category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    reference_hot_spot:
+      value: 30.0
+      unit: MPa
+    detail_hot_spot:
+      value: 90.0
+      unit: MPa
+  expect:
+    warnings:
+    - unlike_details
+    results:
+      category:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7010-B1
+  title: Same hot spot stress
+  kind: boundary
+  source: The category of the reference.
+  inputs:
+    reference_category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    reference_hot_spot:
+      value: 60.0
+      unit: MPa
+    detail_hot_spot:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7010-R1
+  title: No hot spot stress
+  kind: reject
+  source: 0 MPa.
+  inputs:
+    reference_category:
+      value: 36.0
+      unit: MPa
+    slope:
+      value: 3.4
+      unit: '1'
+    reference_hot_spot:
+      value: 60.0
+      unit: MPa
+    detail_hot_spot:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

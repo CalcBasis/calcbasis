@@ -1,0 +1,139 @@
+calculation: mechanical/A-5002
+cases:
+- id: A-5002-V1
+  title: Slender plate 800 × 8 mm
+  kind: cross_check
+  source: 'β = 40: ρ_c = 0.6625. Direct sum over the two halves with thicknesses 8 and 5.3 mm.'
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 0.6625
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 624063.709
+        unit: mm**3
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 141.832661
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5002-V2
+  title: Class 3
+  kind: hand_calculation
+  source: 'β = 20 between 16 and 22: a third of the way to the plastic modulus.'
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    net_modulus:
+      value: 20000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 31111.1111
+        unit: mm**3
+        rel_tol: 1.0e-06
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 4.64
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5002-B1
+  title: Limit of class 2
+  kind: boundary
+  source: 'β = 16: still the plastic modulus.'
+  inputs:
+    moment:
+      value: 3.0
+      unit: kN*m
+    width:
+      value: 160.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 25600.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5002-R1
+  title: Strengths swapped
+  kind: reject
+  source: f_u below f_o.
+  inputs:
+    moment:
+      value: 3.0
+      unit: kN*m
+    width:
+      value: 160.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value

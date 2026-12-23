@@ -1,0 +1,152 @@
+calculation: mechanical/A-2104
+cases:
+- id: A-2104-V1
+  title: Both ends welded stiff, 6061-T6
+  kind: hand_calculation
+  source: 'Both ends count as pinned: μ = 1 instead of 0.5.'
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: fixed_welded
+    upper_end: fixed_welded
+    temper: other
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - weld_counts_as_pin
+    results:
+      effective_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_without_rule:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2104-V2
+  title: The same in temper T4
+  kind: hand_calculation
+  source: 'Welding takes nothing away: μ = 0.5.'
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: fixed_welded
+    upper_end: fixed_welded
+    temper: o_f_t4
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2104-V3
+  title: Foot bolted, head welded
+  kind: hand_calculation
+  source: μ = π/x with tan(x) = x, x = 4.4934.
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: fixed_bolted
+    upper_end: fixed_welded
+    temper: other
+  expect:
+    warnings:
+    - weld_counts_as_pin
+    results:
+      length_factor:
+        value: 0.69915566
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 1.39831132
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2104-V4
+  title: Bolted post, free at the top
+  kind: hand_calculation
+  source: μ = 2.
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: fixed_bolted
+    upper_end: free
+    temper: other
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2104-B1
+  title: Pinned ends, welded or not
+  kind: boundary
+  source: The rule changes nothing.
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: pinned
+    upper_end: pinned
+    temper: other
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2104-R1
+  title: Free post on a welded foot
+  kind: reject
+  source: 'The foot counts as pinned: nothing holds the post.'
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: fixed_welded
+    upper_end: free
+    temper: other
+  expect_error: out_of_scope
+- id: A-2104-R2
+  title: Pinned foot and free head
+  kind: reject
+  source: Not stable.
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    lower_end: pinned
+    upper_end: free
+    temper: other
+  expect_error: out_of_scope
