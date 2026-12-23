@@ -1,0 +1,173 @@
+calculation: mechanical/D-4005
+cases:
+- id: D-4005-V1
+  title: Constant rate, then a straight line
+  kind: hand_calculation
+  source: 2 kg/h until 14 kg; then the losses follow 5·X, which meets 2 at X = 0.4 and zero at 0.
+  inputs:
+    readings: &id001
+    - time: 0 hour
+      mass: 20 kg
+    - time: 1 hour
+      mass: 18 kg
+    - time: 2 hour
+      mass: 16 kg
+    - time: 3 hour
+      mass: 14 kg
+    - time: 4 hour
+      mass: 12.4 kg
+    - time: 5 hour
+      mass: 11.44 kg
+    - time: 6 hour
+      mass: 10.864 kg
+    - time: 7 hour
+      mass: 10.5184 kg
+    dry_mass: 10 kg
+    drying_area: 1 m**2
+  expect:
+    no_warnings: true
+    results:
+      constant_rate:
+        value: 2.0
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      critical_moisture:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      zero_rate_moisture:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      falling_slope:
+        value: 5.0
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      initial_moisture:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_moisture:
+        value: 0.05184
+        unit: '1'
+        rel_tol: 1.0e-06
+      constant_points:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      falling_points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4005-V2
+  title: Readings with scatter
+  kind: cross_check
+  source: Means and line with numpy.
+  inputs:
+    readings:
+    - time: 0 hour
+      mass: 5 kg
+    - time: 0.5 hour
+      mass: 4.6 kg
+    - time: 1 hour
+      mass: 4.21 kg
+    - time: 1.5 hour
+      mass: 3.8 kg
+    - time: 2 hour
+      mass: 3.5 kg
+    - time: 3 hour
+      mass: 3.1 kg
+    - time: 4 hour
+      mass: 2.88 kg
+    - time: 6 hour
+      mass: 2.7 kg
+    dry_mass: 2.5 kg
+    drying_area: 0.5 m**2
+  expect:
+    no_warnings: true
+    results:
+      constant_rate:
+        value: 1.6
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      critical_moisture:
+        value: 0.59337136
+        unit: '1'
+        rel_tol: 1.0e-06
+      zero_rate_moisture:
+        value: 0.0509436606
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.18
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      water_removed:
+        value: 2.3
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-4005-B1
+  title: Test stopped early
+  kind: boundary
+  source: Only the constant rate is seen.
+  inputs:
+    readings:
+    - time: 0 hour
+      mass: 20 kg
+    - time: 1 hour
+      mass: 18 kg
+    - time: 2 hour
+      mass: 16 kg
+    dry_mass: 10 kg
+    drying_area: 1 m**2
+  expect:
+    warnings:
+    - no_falling_rate
+    results:
+      constant_rate:
+        value: 2.0
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      falling_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-4005-R1
+  title: Times out of order
+  kind: reject
+  source: A reading goes back.
+  inputs:
+    readings:
+    - time: 0 hour
+      mass: 20 kg
+    - time: 2 hour
+      mass: 18 kg
+    - time: 1 hour
+      mass: 16 kg
+    dry_mass: 10 kg
+    drying_area: 1 m**2
+  expect_error: invalid_value
+- id: D-4005-R2
+  title: Lighter than the dry solid
+  kind: reject
+  source: The dry mass is wrong.
+  inputs:
+    readings: *id001
+    dry_mass: 15 kg
+    drying_area: 1 m**2
+  expect_error: invalid_value
+- id: D-4005-R3
+  title: Sample takes up water
+  kind: reject
+  source: No drying.
+  inputs:
+    readings:
+    - time: 0 hour
+      mass: 14 kg
+    - time: 1 hour
+      mass: 16 kg
+    - time: 2 hour
+      mass: 18 kg
+    dry_mass: 10 kg
+    drying_area: 1 m**2
+  expect_error: out_of_scope
