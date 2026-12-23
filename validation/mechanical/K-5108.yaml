@@ -1,0 +1,303 @@
+calculation: mechanical/K-5108
+cases:
+- id: K-5108-V1
+  title: Equal moments
+  kind: hand_calculation
+  source: 'Without load 132 t·m, with load 252 t·m, mean 192. Less 40 t·m of the counter jib: 152/12 = 12.67 t.
+    Both moments are 60 t·m.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ideal_mass:
+        value: 12.6666667
+        unit: t
+        rel_tol: 1.0e-06
+      used_mass:
+        value: 12.6666667
+        unit: t
+        rel_tol: 1.0e-06
+      moment_forward:
+        value: 588.399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_backward:
+        value: 588.399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      best_moment:
+        value: 588.399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      load_moment:
+        value: 1176.798
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-V2
+  title: Trolley counted
+  kind: hand_calculation
+  source: '0.5 t of trolley: 0.5·3 = 1.5 t·m near the mast, 15 t·m at 30 m. Mean of 133.5 and 267: 200.25, less
+    40, over 12.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+    trolley_mass:
+      value: 0.5
+      unit: t
+    trolley_near:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ideal_mass:
+        value: 13.3541667
+        unit: t
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 654.593887
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-V3
+  title: Whole blocks
+  kind: hand_calculation
+  source: 'Blocks of 2.5 t: 12.67/2.5 = 5.07, so five blocks with 12.5 t. 252 − 40 − 150 = 62 t·m forward, 58 t·m
+    backward.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+    block_mass:
+      value: 2.5
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      block_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_mass:
+        value: 12.5
+        unit: t
+        rel_tol: 1.0e-06
+      moment_forward:
+        value: 608.0123
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_backward:
+        value: 568.7857
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-V4
+  title: Chosen counterweight
+  kind: hand_calculation
+  source: '10 t: 252 − 160 = 92 t·m forward, 160 − 132 = 28 t·m backward.'
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+    counterweight_mass:
+      value: 10.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      used_mass:
+        value: 10.0
+        unit: t
+        rel_tol: 1.0e-06
+      moment_forward:
+        value: 902.2118
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_backward:
+        value: 274.5862
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 902.2118
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-V5
+  title: Counter jib too heavy
+  kind: hand_calculation
+  source: 30 t at 8 m is 240 t·m, above the mean of 192.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 30.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - no_counterweight
+    results:
+      ideal_mass:
+        value: -4.0
+        unit: t
+        rel_tol: 1.0e-06
+      used_mass:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      moment_backward:
+        value: 1059.1182
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-B1
+  title: Counter jib balances alone
+  kind: boundary
+  source: 24 t at 8 m is just 192 t·m.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 24.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ideal_mass:
+        value: 0.0
+        unit: t
+        abs_tol: 1.0e-09
+      moment_forward:
+        value: 588.399
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5108-R1
+  title: Counterweight on the slew axis
+  kind: reject
+  source: It has no arm there.
+  inputs:
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_centre:
+      value: 22.0
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_radius:
+      value: 30.0
+      unit: m
+    counter_jib_mass:
+      value: 5.0
+      unit: t
+    counter_jib_centre:
+      value: 8.0
+      unit: m
+    counterweight_radius:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope
