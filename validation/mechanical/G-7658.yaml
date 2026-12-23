@@ -1,0 +1,260 @@
+calculation: mechanical/G-7658
+cases:
+- id: G-7658-V1
+  title: 'Manual example: deck of 43 ft on steel girders'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.4.2.3.3.2: deck of 4,776 in², 47.76 in² in total, 1.11 in²/ft and 10.56 in²
+    over the exterior girder.'
+  inputs:
+    deck_width: 43 ft
+    deck_thickness: 9 in
+    effective_width: 114 in
+    bar_diameter: 0.625 in
+    extra_area: 132 in^2
+    bar_yield: 60 ksi
+  expect:
+    no_warnings: true
+    results:
+      least_area:
+        value: 308.128
+        unit: cm^2
+        rel_tol: 1.0e-05
+      least_area_per_metre:
+        value: 2350.98
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      top_layer_per_metre:
+        value: 1567.32
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      girder_area:
+        value: 68.0749
+        unit: cm^2
+        rel_tol: 1.0e-05
+      top_spacing:
+        value: 126.287
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_spacing:
+        value: 252.575
+        unit: mm
+        rel_tol: 1.0e-05
+      deck_area:
+        value: 30812.8
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7658-V2
+  title: 'Manual example: where the reinforcement may stop'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.5.4.4: 0.399 ksi against 0.432 ksi, 95 ft from the abutment. Moment of 1.3
+    times 1,701 less 170 kip-ft.'
+  inputs:
+    deck_width: 43 ft
+    deck_thickness: 9 in
+    effective_width: 114 in
+    bar_diameter: 0.625 in
+    extra_area: 132 in^2
+    bar_yield: 60 ksi
+    concrete_strength: 4 ksi
+    moment: 2041.3000000000002 kip*ft
+    deck_distance: 21.73 in
+    inertia: 166612 in^4
+    modular_ratio: 8
+  expect:
+    no_warnings: true
+    results:
+      least_area:
+        value: 308.128
+        unit: cm^2
+        rel_tol: 1.0e-05
+      least_area_per_metre:
+        value: 2350.98
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      top_layer_per_metre:
+        value: 1567.32
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      girder_area:
+        value: 68.0749
+        unit: cm^2
+        rel_tol: 1.0e-05
+      top_spacing:
+        value: 126.287
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_spacing:
+        value: 252.575
+        unit: mm
+        rel_tol: 1.0e-05
+      cracking_ratio:
+        value: 0.924417
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_area:
+        value: 30812.8
+        unit: cm^2
+        rel_tol: 1.0e-05
+      deck_stress:
+        value: 2.75341
+        unit: MPa
+        rel_tol: 1.0e-05
+      cracking_limit:
+        value: 2.97854
+        unit: MPa
+        rel_tol: 1.0e-05
+      bar_stress_at_cracking:
+        value: 330.948
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7658-V3
+  title: Provided reinforcement of two layers
+  kind: hand_calculation
+  source: No. 5 bars at 5 in on top and No. 4 bars at 5 in below.
+  inputs:
+    deck_width: 40 ft
+    deck_thickness: 8 in
+    effective_width: 120 in
+    bar_diameter: 0.625 in
+    extra_area: 0 in^2
+    bar_yield: 60 ksi
+    area_per_metre: 2590.8 mm^2/m
+    concrete_strength: 4.5 ksi
+  expect:
+    no_warnings: true
+    results:
+      least_area:
+        value: 247.741
+        unit: cm^2
+        rel_tol: 1.0e-05
+      least_area_per_metre:
+        value: 2032.0
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      top_layer_per_metre:
+        value: 1354.67
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      girder_area:
+        value: 61.9354
+        unit: cm^2
+        rel_tol: 1.0e-05
+      top_spacing:
+        value: 146.112
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_spacing:
+        value: 292.223
+        unit: mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.784314
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_area:
+        value: 24774.1
+        unit: cm^2
+        rel_tol: 1.0e-05
+      reinforcement_share:
+        value: 0.01275
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracking_limit:
+        value: 3.15921
+        unit: MPa
+        rel_tol: 1.0e-05
+      bar_stress_at_cracking:
+        value: 275.313
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7658-V4
+  title: Large bars of low grade, too few
+  kind: boundary
+  source: Warnings large_bars, low_bar_yield, too_little_reinforcement, bars_yield_at_cracking and reinforcement_needed_here.
+  inputs:
+    deck_width: 40 ft
+    deck_thickness: 9 in
+    effective_width: 110 in
+    bar_diameter: 1 in
+    extra_area: 0 in^2
+    bar_yield: 40 ksi
+    area_per_metre: 1269.9999999999998 mm^2/m
+    concrete_strength: 4 ksi
+    moment: 3000 kip*ft
+    deck_distance: 22 in
+    inertia: 150000 in^4
+    modular_ratio: 8
+  expect:
+    warnings:
+    - bars_yield_at_cracking
+    - large_bars
+    - low_bar_yield
+    - reinforcement_needed_here
+    - too_little_reinforcement
+    results:
+      least_area:
+        value: 278.709
+        unit: cm^2
+        rel_tol: 1.0e-05
+      least_area_per_metre:
+        value: 2286.0
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      top_layer_per_metre:
+        value: 1524.0
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      girder_area:
+        value: 63.8708
+        unit: cm^2
+        rel_tol: 1.0e-05
+      top_spacing:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_spacing:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracking_ratio:
+        value: 1.52778
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_area:
+        value: 27870.9
+        unit: cm^2
+        rel_tol: 1.0e-05
+      reinforcement_share:
+        value: 0.00555556
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_stress:
+        value: 4.55054
+        unit: MPa
+        rel_tol: 1.0e-05
+      cracking_limit:
+        value: 2.97854
+        unit: MPa
+        rel_tol: 1.0e-05
+      bar_stress_at_cracking:
+        value: 595.707
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7658-V5
+  title: Moment without the section
+  kind: reject
+  source: The deck stress needs four values.
+  inputs:
+    deck_width: 43 ft
+    deck_thickness: 9 in
+    effective_width: 114 in
+    bar_diameter: 0.625 in
+    extra_area: 0 in^2
+    bar_yield: 60 ksi
+    concrete_strength: 4 ksi
+    moment: 1000 kN*m
+  expect_error: missing_input

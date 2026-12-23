@@ -1,0 +1,215 @@
+calculation: mechanical/G-7622
+cases:
+- id: G-7622-V1
+  title: 'Design example 1: end span of 140 ft'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20, sections 8.2 and 10.2.2.1: 0.91 in for the truck, 0.60 + 0.25·0.91 = 0.83 in,
+    limit 2.10 in, ratio 0.433.'
+  inputs:
+    span: 42.672000000000004 m
+    truck_deflection: 23.114 mm
+    lane_deflection: 15.239999999999998 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 23.114
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 53.34
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.433333
+        unit: '1'
+        rel_tol: 1.0e-05
+      truck_only:
+        value: 23.114
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_and_truck:
+        value: 21.0185
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_only:
+        value: 15.24
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7622-V2
+  title: Simple span of 40 m with three lanes on four girders
+  kind: hand_calculation
+  source: Truck position by a fine search with the Macaulay form, DF = 0.85·3/4.
+  inputs:
+    span: 40 m
+    girder_inertia: 6000000.0 cm^4
+    lanes: 3
+    girders: 4
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 29.317
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.586339
+        unit: '1'
+        rel_tol: 1.0e-05
+      truck_only:
+        value: 29.317
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_and_truck:
+        value: 23.869
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_only:
+        value: 16.5398
+        unit: mm
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.6375
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7622-V3
+  title: 'Long span: the lane load governs'
+  kind: hand_calculation
+  source: The lane load grows with L⁴.
+  inputs:
+    span: 75 m
+    girder_inertia: 20000000.0 cm^4
+    lanes: 2
+    girders: 4
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 59.702
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 93.75
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.636821
+        unit: '1'
+        rel_tol: 1.0e-05
+      truck_only:
+        value: 46.4078
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_and_truck:
+        value: 59.702
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_only:
+        value: 48.1
+        unit: mm
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7622-V4
+  title: 'Short span: not all axles fit on it'
+  kind: boundary
+  source: On 6 m the best place is one heavy axle near mid-span with or without a second one.
+  inputs:
+    span: 6 m
+    girder_inertia: 60000.0 cm^4
+    lanes: 1
+    girders: 3
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.83974
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.378633
+        unit: '1'
+        rel_tol: 1.0e-05
+      truck_only:
+        value: 2.83974
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_and_truck:
+        value: 1.23532
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_only:
+        value: 0.525381
+        unit: mm
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7622-V5
+  title: Stricter limit and five lanes
+  kind: hand_calculation
+  source: 'm = 0.65 and L/1000: the warning limit is given.'
+  inputs:
+    span: 50 m
+    limit_divisor: 1000
+    girder_inertia: 5000000.0 cm^4
+    lanes: 5
+    girders: 5
+  expect:
+    warnings:
+    - limit
+    results:
+      deflection:
+        value: 70.7763
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 1.41553
+        unit: '1'
+        rel_tol: 1.0e-05
+      truck_only:
+        value: 70.7763
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_and_truck:
+        value: 67.1005
+        unit: mm
+        rel_tol: 1.0e-05
+      lane_only:
+        value: 49.4064
+        unit: mm
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7622-V6
+  title: Simple span without stiffness
+  kind: reject
+  source: girder_inertia is needed.
+  inputs:
+    span: 40 m
+  expect_error: missing_input
+- id: G-7622-V7
+  title: Only one of the two deflections
+  kind: reject
+  source: Both are needed.
+  inputs:
+    span: 40 m
+    truck_deflection: 20 mm
+  expect_error: missing_input

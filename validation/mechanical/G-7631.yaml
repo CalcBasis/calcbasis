@@ -1,0 +1,135 @@
+calculation: mechanical/G-7631
+cases:
+- id: G-7631-V1
+  title: Rocker of 24 in diameter on a flat plate
+  kind: hand_calculation
+  source: 8·18·24·50²/29000 = 298 kip.
+  inputs:
+    shape: cylindrical
+    diameter: 24 in
+    yield_strength: 50 ksi
+    service_load: 220 kip
+    elastic_modulus: 29000.0 ksi
+    width: 18 in
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.738426
+        unit: '1'
+        rel_tol: 1.0e-05
+      contact_resistance:
+        value: 1325.26
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_diameter:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7631-V2
+  title: Spherical rocker in a cup
+  kind: hand_calculation
+  source: 1/D_eq = 1/D_1 − 1/D_2.
+  inputs:
+    shape: spherical
+    diameter: 20 in
+    yield_strength: 50 ksi
+    service_load: 150 kip
+    elastic_modulus: 29000.0 ksi
+    mating_surface: concave
+    mating_diameter: 22 in
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.521281
+        unit: '1'
+        rel_tol: 1.0e-05
+      contact_resistance:
+        value: 1279.99
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_diameter:
+        value: 5588.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7631-V3
+  title: Roller on a rounded plate, overloaded
+  kind: hand_calculation
+  source: '1/D_eq = 1/D_1 + 1/D_2: the warning contact is given.'
+  inputs:
+    shape: cylindrical
+    diameter: 6 in
+    yield_strength: 36 ksi
+    service_load: 40 kip
+    elastic_modulus: 29000.0 ksi
+    mating_surface: convex
+    mating_diameter: 60 in
+    width: 20 in
+  expect:
+    warnings:
+    - contact
+    results:
+      load_ratio:
+        value: 1.02559
+        unit: '1'
+        rel_tol: 1.0e-05
+      contact_resistance:
+        value: 173.489
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_diameter:
+        value: 138.545
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7631-V4
+  title: Nearly flat convex surface
+  kind: boundary
+  source: D_2 is very large, so the result tends to that of a flat plate.
+  inputs:
+    shape: cylindrical
+    diameter: 24 in
+    yield_strength: 50 ksi
+    service_load: 220 kip
+    elastic_modulus: 29000.0 ksi
+    mating_surface: convex
+    mating_diameter: 2400000.0 in
+    width: 18 in
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.738433
+        unit: '1'
+        rel_tol: 1.0e-05
+      contact_resistance:
+        value: 1325.25
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_diameter:
+        value: 609.594
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7631-V5
+  title: Cup smaller than the rocker
+  kind: reject
+  source: D_2 must be above D_1.
+  inputs:
+    shape: spherical
+    diameter: 20 in
+    yield_strength: 50 ksi
+    service_load: 150 kip
+    elastic_modulus: 29000.0 ksi
+    mating_surface: concave
+    mating_diameter: 18 in
+  expect_error: invalid_value
+- id: G-7631-V6
+  title: Cylinder without width
+  kind: reject
+  source: width is needed.
+  inputs:
+    shape: cylindrical
+    diameter: 24 in
+    yield_strength: 50 ksi
+    service_load: 100 kip
+  expect_error: missing_input

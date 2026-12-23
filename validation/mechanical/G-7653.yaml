@@ -1,0 +1,267 @@
+calculation: mechanical/G-7653
+cases:
+- id: G-7653-V1
+  title: Curved tub girder of design example 5, section G2-1
+  kind: published
+  source: 'FHWA design example 5 (curved tub girder), pages 68 to 69: areas of 7,921 and 8,750 in² and a stress
+    of 1.55 ksi from factored torques of 330 and 1,051 kip-ft. The webs stand 120 and 81 in apart.'
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    steel_depth: 78.8125 in
+    bottom_thickness: 0.625 in
+    web_thickness: 0.5625 in
+    steel_torque: 330.0 kip*ft
+    composite_torque: 1051.0 kip*ft
+    vertical_shear: 0 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+    composite_depth: 87.0625 in
+  expect:
+    no_warnings: true
+    results:
+      flange_ratio:
+        value: 0.0717343
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 10.7082
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_shear_resistance:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 350.559
+        unit: kN
+        rel_tol: 1.0e-05
+      other_web_shear:
+        value: -350.559
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear_stress:
+        value: 11.898
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 169.993
+        unit: N/mm
+        rel_tol: 1.0e-05
+      web_torsion_shear:
+        value: 350.559
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 51100.9
+        unit: cm^2
+        rel_tol: 1.0e-05
+      composite_area:
+        value: 56450.1
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7653-V2
+  title: Construction stage with equivalent plate
+  kind: hand_calculation
+  source: Torsion constant and twist of the tub with its lateral bracing. Bending shear is added in one web.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    steel_depth: 78.8125 in
+    bottom_thickness: 1 in
+    web_thickness: 0.5625 in
+    steel_torque: 1800 kip*ft
+    composite_torque: 0 kip*ft
+    vertical_shear: 530 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+    top_thickness: 0.05 in
+  expect:
+    no_warnings: true
+    results:
+      flange_ratio:
+        value: 0.0629784
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 9.40116
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_shear_resistance:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 1706.76
+        unit: kN
+        rel_tol: 1.0e-05
+      other_web_shear:
+        value: 721.892
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear_stress:
+        value: 57.9274
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 238.79
+        unit: N/mm
+        rel_tol: 1.0e-05
+      web_torsion_shear:
+        value: 492.432
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3771280.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.0480143
+        unit: deg/m
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 51100.9
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7653-V3
+  title: Vertical webs
+  kind: boundary
+  source: The web shear equals half of the vertical shear plus the torsional shear.
+  inputs:
+    top_width: 100 in
+    bottom_width: 100 in
+    steel_depth: 72 in
+    bottom_thickness: 0.75 in
+    web_thickness: 0.5 in
+    steel_torque: 900 kip*ft
+    composite_torque: 0 kip*ft
+    vertical_shear: 300 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+  expect:
+    no_warnings: true
+    results:
+      flange_ratio:
+        value: 0.046188
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 6.89476
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_shear_resistance:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 907.437
+        unit: kN
+        rel_tol: 1.0e-05
+      other_web_shear:
+        value: 427.029
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear_stress:
+        value: 39.0703
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 131.345
+        unit: N/mm
+        rel_tol: 1.0e-05
+      web_torsion_shear:
+        value: 240.204
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 46451.5
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7653-V4
+  title: Large torque, reversed shear in one web
+  kind: boundary
+  source: Warning flange_shear.
+  inputs:
+    top_width: 96 in
+    bottom_width: 72 in
+    steel_depth: 60 in
+    bottom_thickness: 0.5 in
+    web_thickness: 0.5 in
+    steel_torque: 20000 kip*ft
+    composite_torque: 0 kip*ft
+    vertical_shear: 200 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+  expect:
+    warnings:
+    - flange_shear
+    results:
+      flange_ratio:
+        value: 2.19943
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 328.322
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_shear_resistance:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 6934.08
+        unit: kN
+        rel_tol: 1.0e-05
+      other_web_shear:
+        value: -6026.82
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear_stress:
+        value: 351.304
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 4169.69
+        unit: N/mm
+        rel_tol: 1.0e-05
+      web_torsion_shear:
+        value: 6480.45
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 32516.1
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7653-V5
+  title: Composite torque without a depth
+  kind: reject
+  source: The enclosed area of the composite box is needed.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    steel_depth: 78.8125 in
+    bottom_thickness: 0.625 in
+    web_thickness: 0.5625 in
+    steel_torque: 330 kip*ft
+    composite_torque: 100 kN*m
+    vertical_shear: 0 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+  expect_error: missing_input
+- id: G-7653-V6
+  title: Composite depth below the steel depth
+  kind: reject
+  source: The deck lies above the tub.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    steel_depth: 78.8125 in
+    bottom_thickness: 0.625 in
+    web_thickness: 0.5625 in
+    steel_torque: 330 kip*ft
+    composite_torque: 0 kip*ft
+    vertical_shear: 0 kip
+    flange_yield: 50 ksi
+    shear_modulus: 11200 ksi
+    composite_depth: 70 in
+  expect_error: invalid_value

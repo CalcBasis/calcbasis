@@ -1,0 +1,252 @@
+calculation: mechanical/G-7654
+cases:
+- id: G-7654-V1
+  title: Splice with four holes in an 18 in flange
+  kind: hand_calculation
+  source: Grade 50W steel. Fracture governs, warning fracture_governs.
+  inputs:
+    flange_width: 18 in
+    flange_thickness: 1.375 in
+    holes: 4
+    hole_diameter: 1 in
+    yield_strength: 50 ksi
+    tensile_strength: 70 ksi
+    stress: 42 ksi
+  expect:
+    warnings:
+    - fracture_governs
+    results:
+      stress_limit:
+        value: 315.32
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.918367
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 5034.94
+        unit: kN
+        rel_tol: 1.0e-05
+      acting_stress:
+        value: 289.58
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_hole_width:
+        value: 68.4245
+        unit: mm
+        rel_tol: 1.0e-05
+      net_ratio:
+        value: 0.777778
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_limit:
+        value: 315.32
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_net_ratio:
+        value: 0.85034
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_area:
+        value: 159.677
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7654-V2
+  title: Bracing bolts in a wide flange
+  kind: hand_calculation
+  source: 'Two holes do no harm: yielding governs.'
+  inputs:
+    flange_width: 20 in
+    flange_thickness: 1.5 in
+    holes: 2
+    hole_diameter: 1 in
+    yield_strength: 50 ksi
+    tensile_strength: 70 ksi
+    stress: 45 ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_limit:
+        value: 344.738
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 6672.33
+        unit: kN
+        rel_tol: 1.0e-05
+      acting_stress:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_hole_width:
+        value: 76.0272
+        unit: mm
+        rel_tol: 1.0e-05
+      net_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_limit:
+        value: 364.871
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_net_ratio:
+        value: 0.85034
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_area:
+        value: 193.548
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7654-V3
+  title: Access hole in a box flange
+  kind: hand_calculation
+  source: Hole of 18 in in a flange of 83 in. The limit is 0.33 times the yield strength.
+  inputs:
+    flange_width: 83 in
+    flange_thickness: 0.75 in
+    holes: 1
+    hole_diameter: 18 in
+    yield_strength: 50 ksi
+    tensile_strength: 70 ksi
+    hole_type: access_hole
+    stress: 10 ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_limit:
+        value: 113.763
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.773893
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 3578.04
+        unit: kN
+        rel_tol: 1.0e-05
+      acting_stress:
+        value: 88.0407
+        unit: MPa
+        rel_tol: 1.0e-05
+      net_ratio:
+        value: 0.783133
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_area:
+        value: 314.515
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7654-V4
+  title: Grade HPS 70W flange above the limit
+  kind: boundary
+  source: Warnings fracture_governs and overstressed.
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1.5 in
+    holes: 4
+    hole_diameter: 1 in
+    yield_strength: 70 ksi
+    tensile_strength: 85 ksi
+    stress: 60 ksi
+  expect:
+    warnings:
+    - fracture_governs
+    - overstressed
+    results:
+      stress_limit:
+        value: 369.214
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.12045
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 5716.85
+        unit: kN
+        rel_tol: 1.0e-05
+      acting_stress:
+        value: 413.685
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_hole_width:
+        value: 7.96863
+        unit: mm
+        rel_tol: 1.0e-05
+      net_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_limit:
+        value: 369.214
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_net_ratio:
+        value: 0.980392
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_area:
+        value: 154.838
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7654-V5
+  title: Flange without holes
+  kind: boundary
+  source: The limit is the yield strength.
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1.5 in
+    holes: 0
+    hole_diameter: 1 in
+    yield_strength: 50 ksi
+    tensile_strength: 70 ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_limit:
+        value: 344.738
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 5337.87
+        unit: kN
+        rel_tol: 1.0e-05
+      harmless_hole_width:
+        value: 60.8218
+        unit: mm
+        rel_tol: 1.0e-05
+      net_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fracture_limit:
+        value: 405.412
+        unit: MPa
+        rel_tol: 1.0e-05
+      harmless_net_ratio:
+        value: 0.85034
+        unit: '1'
+        rel_tol: 1.0e-05
+      working_area:
+        value: 154.838
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7654-V6
+  title: Holes wider than the flange
+  kind: reject
+  source: No net section is left.
+  inputs:
+    flange_width: 8 in
+    flange_thickness: 1 in
+    holes: 4
+    hole_diameter: 60 mm
+    yield_strength: 50 ksi
+    tensile_strength: 70 ksi
+  expect_error: invalid_value

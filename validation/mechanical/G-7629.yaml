@@ -1,0 +1,276 @@
+calculation: mechanical/G-7629
+cases:
+- id: G-7629-V1
+  title: 'Manual example: pot of 18 in for 830 kip'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 8.2.4.2.1: σ_s = 3.26 ksi, h_r = 0.84 in, t_w = 0.94 in, t_b = 0.72 in, piston
+    1.08 in, h_w = 0.54 in, c = 0.02 in, ring 0.36 in, concrete 1,866 kip.'
+  inputs:
+    pot_diameter: 18 in
+    service_load: 830 kip
+    horizontal_load: 70 kip
+    rotation: 0.014 rad
+    yield_strength: 50 ksi
+    support: steel
+    minimum_load: 200 kip
+    plate_area: 784 in^2
+    strength_load: 1250 kip
+    concrete_strength: 4 ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.931913
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_thickness:
+        value: 21.3147
+        unit: mm
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 23.8599
+        unit: mm
+        rel_tol: 1.0e-05
+      base_thickness:
+        value: 18.288
+        unit: mm
+        rel_tol: 1.0e-05
+      piston_thickness:
+        value: 27.432
+        unit: mm
+        rel_tol: 1.0e-05
+      rim_height:
+        value: 13.716
+        unit: mm
+        rel_tol: 1.0e-05
+      clearance:
+        value: 0.508
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_width:
+        value: 9.144
+        unit: mm
+        rel_tol: 1.0e-05
+      round_ring_diameter:
+        value: 8.001
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_ratio:
+        value: 0.669911
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 22.4886
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 441.361
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_resistance:
+        value: 8300.03
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7629-V2
+  title: Large pot on grout with a high horizontal load
+  kind: hand_calculation
+  source: Bending of the wall by the horizontal load governs wall and base.
+  inputs:
+    pot_diameter: 30 in
+    service_load: 2200 kip
+    horizontal_load: 600 kip
+    rotation: 0.02 rad
+    yield_strength: 50 ksi
+    support: concrete
+    minimum_load: 500 kip
+    plate_area: 1600 in^2
+    strength_load: 3300 kip
+    concrete_strength: 4 ksi
+    confinement_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.889247
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_thickness:
+        value: 50.7492
+        unit: mm
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 62.217
+        unit: mm
+        rel_tol: 1.0e-05
+      base_thickness:
+        value: 62.217
+        unit: mm
+        rel_tol: 1.0e-05
+      piston_thickness:
+        value: 45.72
+        unit: mm
+        rel_tol: 1.0e-05
+      rim_height:
+        value: 22.86
+        unit: mm
+        rel_tol: 1.0e-05
+      clearance:
+        value: 0.508
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_width:
+        value: 15.24
+        unit: mm
+        rel_tol: 1.0e-05
+      round_ring_diameter:
+        value: 13.335
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_ratio:
+        value: 0.722164
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 21.459
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 718.565
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_resistance:
+        value: 20326.6
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7629-V3
+  title: Pot too small
+  kind: hand_calculation
+  source: The warnings disc_stress and small_load are given.
+  inputs:
+    pot_diameter: 16 in
+    service_load: 900 kip
+    horizontal_load: 80 kip
+    rotation: 0.015 rad
+    yield_strength: 50 ksi
+    support: concrete
+    minimum_load: 100 kip
+  expect:
+    warnings:
+    - disc_stress
+    - small_load
+    results:
+      stress_ratio:
+        value: 1.27892
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_thickness:
+        value: 20.2997
+        unit: mm
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 29.1063
+        unit: mm
+        rel_tol: 1.0e-05
+      base_thickness:
+        value: 24.384
+        unit: mm
+        rel_tol: 1.0e-05
+      piston_thickness:
+        value: 24.384
+        unit: mm
+        rel_tol: 1.0e-05
+      rim_height:
+        value: 12.192
+        unit: mm
+        rel_tol: 1.0e-05
+      clearance:
+        value: 0.508
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_width:
+        value: 8.128
+        unit: mm
+        rel_tol: 1.0e-05
+      round_ring_diameter:
+        value: 7.112
+        unit: mm
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 30.8625
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 459.596
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7629-V4
+  title: No horizontal load
+  kind: boundary
+  source: 'H_u = 0: the wall follows from the rubber pressure alone.'
+  inputs:
+    pot_diameter: 12 in
+    service_load: 300 kip
+    horizontal_load: 0 kip
+    rotation: 0.02 rad
+    yield_strength: 50 ksi
+    support: steel
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.757881
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_thickness:
+        value: 20.2997
+        unit: mm
+        rel_tol: 1.0e-05
+      wall_thickness:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-05
+      base_thickness:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-05
+      piston_thickness:
+        value: 18.288
+        unit: mm
+        rel_tol: 1.0e-05
+      rim_height:
+        value: 9.144
+        unit: mm
+        rel_tol: 1.0e-05
+      clearance:
+        value: 0.508
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_width:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-05
+      round_ring_diameter:
+        value: 5.334
+        unit: mm
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 18.2889
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 265.348
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7629-V5
+  title: Masonry plate without concrete strength
+  kind: reject
+  source: concrete_strength is needed.
+  inputs:
+    pot_diameter: 18 in
+    service_load: 830 kip
+    horizontal_load: 70 kip
+    rotation: 0.014 rad
+    yield_strength: 50 ksi
+    support: steel
+    plate_area: 784 in^2
+  expect_error: missing_input

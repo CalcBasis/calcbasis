@@ -1,0 +1,314 @@
+calculation: mechanical/G-7645
+cases:
+- id: G-7645-V1
+  title: 'Manual example: flange splice bolts'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.2: 39.0 kip per bolt for slip, 55.4 kip for shear and 1,642 kip for bearing
+    of the plate.'
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 2
+    end_bolts: 4
+    inner_bolts: 20
+    threads: excluded
+    plate_thickness: 0.625 in
+    plate_strength: 70 ksi
+    end_clear: 1.03 in
+    inner_clear: 2.0625 in
+    shear: 1000 kip
+    pretension: 39 kip
+    service_shear: 700 kip
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 5916.24
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.751866
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_resistance:
+        value: 246.51
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 5916.24
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 7308.61
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_tension_resistance:
+        value: 128.668
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_resistance:
+        value: 173.481
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 4163.54
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_ratio:
+        value: 0.747863
+        unit: '1'
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7645-V2
+  title: 'Manual example: bracket bolts in tension and shear'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.2.5.5: 28.3 kip nominal and 22.6 kip factored tension with 150 kip on
+    eight bolts, against 21.1 kip. The manual rounds the bolt area to 0.60 in².'
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 1
+    end_bolts: 0
+    inner_bolts: 8
+    threads: included
+    shear: 150 kip
+    bolt_tension: 21.1 kip
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 780.616
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.854753
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_resistance:
+        value: 97.5769
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 780.616
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_tension_resistance:
+        value: 101.292
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.926605
+        unit: '1'
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7645-V3
+  title: Long joint with fillers and oversize holes
+  kind: hand_calculation
+  source: Joint of 60 in, filler ratio 0.5, class A surface.
+  inputs:
+    bolt_diameter: 1 in
+    bolt_strength: 120 ksi
+    shear_planes: 2
+    end_bolts: 4
+    inner_bolts: 36
+    threads: included
+    joint_length: 60 in
+    shear: 1200 kip
+    pretension: 51 kip
+    service_shear: 900 kip
+    hole_type: oversize_or_short_slot
+    surface: class_a
+    filler_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 6117.48
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.87256
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_resistance:
+        value: 152.937
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 6117.48
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_tension_resistance:
+        value: 124.518
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_resistance:
+        value: 127.268
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 5090.72
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_ratio:
+        value: 0.786411
+        unit: '1'
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7645-V4
+  title: Long slots across the force, service tension
+  kind: hand_calculation
+  source: Smaller bearing factors and slip with the joint partly relieved.
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 1
+    end_bolts: 2
+    inner_bolts: 4
+    threads: included
+    plate_thickness: 0.5 in
+    plate_strength: 65 ksi
+    end_clear: 1.25 in
+    inner_clear: 2.0 in
+    shear: 90 kip
+    bolt_tension: 12 kip
+    pretension: 39 kip
+    service_shear: 30 kip
+    service_tension: 8 kip
+    hole_type: long_slot_across
+    surface: class_c
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 585.462
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.683802
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_resistance:
+        value: 97.5769
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 585.462
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 1098.71
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_tension_resistance:
+        value: 142.397
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.374857
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_slip_resistance:
+        value: 31.8537
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_resistance:
+        value: 191.122
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_ratio:
+        value: 0.698227
+        unit: '1'
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7645-V5
+  title: Joint of exactly 50 in
+  kind: boundary
+  source: The factor for long joints applies only above 50 in.
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 2
+    end_bolts: 4
+    inner_bolts: 30
+    threads: excluded
+    joint_length: 50 in
+    shear: 900 kip
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 8381.35
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.477656
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_resistance:
+        value: 246.51
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 8381.35
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_tension_resistance:
+        value: 171.452
+        unit: kN
+        rel_tol: 1.0e-05
+      filler_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7645-V6
+  title: Service tension above the pretension
+  kind: reject
+  source: The joint opens.
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 1
+    end_bolts: 2
+    inner_bolts: 4
+    threads: included
+    pretension: 39 kip
+    service_tension: 40 kip
+  expect_error: out_of_scope
+- id: G-7645-V7
+  title: Bearing without the strength of the plate
+  kind: reject
+  source: The plate strength is needed.
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 1
+    end_bolts: 2
+    inner_bolts: 4
+    threads: included
+    plate_thickness: 12 mm
+  expect_error: missing_input
+- id: G-7645-V8
+  title: No bolts
+  kind: reject
+  source: At least one bolt is needed.
+  inputs:
+    bolt_diameter: 0.875 in
+    bolt_strength: 120 ksi
+    shear_planes: 1
+    end_bolts: 0
+    inner_bolts: 0
+    threads: included
+  expect_error: invalid_value

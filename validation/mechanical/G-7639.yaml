@@ -1,0 +1,188 @@
+calculation: mechanical/G-7639
+cases:
+- id: G-7639-V1
+  title: 'Manual example: girder G1 of 136 ft'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.3.3.3.7: 0.0000065·136·12·70 = 0.74 in. A bearing with 400 kip and 10 % friction
+    gives 40 kip.'
+  inputs:
+    distance_along: 136 ft
+    distance_across: 0 ft
+    temperature_rise: 38.888888888888886 delta_degC
+    temperature_fall: 0.0 delta_degC
+    vertical_load: 400 kip
+  expect:
+    no_warnings: true
+    results:
+      expansion:
+        value: 18.861
+        unit: mm
+        rel_tol: 1.0e-05
+      contraction:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_movement:
+        value: 18.861
+        unit: mm
+        rel_tol: 1.0e-05
+      guide_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      movement_along:
+        value: 18.861
+        unit: mm
+        rel_tol: 1.0e-05
+      movement_across:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      friction_force:
+        value: 177.929
+        unit: kN
+        rel_tol: 1.0e-05
+      distance:
+        value: 41.4528
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7639-V2
+  title: Far corner of a wide skewed bridge
+  kind: hand_calculation
+  source: 'The part across the girders is above the play: the warning binding is given.'
+  inputs:
+    distance_along: 136 ft
+    distance_across: 48 ft
+    temperature_rise: 38.888888888888886 delta_degC
+    temperature_fall: 50.0 delta_degC
+    clearance: 0.0625 in
+    vertical_load: 250 kip
+    friction_coefficient: 0.06
+  expect:
+    warnings:
+    - binding
+    results:
+      expansion:
+        value: 20.0013
+        unit: mm
+        rel_tol: 1.0e-05
+      contraction:
+        value: 25.7159
+        unit: mm
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 45.7172
+        unit: mm
+        rel_tol: 1.0e-05
+      guide_angle:
+        value: 19.44
+        unit: deg
+        rel_tol: 1.0e-05
+      movement_along:
+        value: 24.2499
+        unit: mm
+        rel_tol: 1.0e-05
+      movement_across:
+        value: 8.55878
+        unit: mm
+        rel_tol: 1.0e-05
+      friction_force:
+        value: 66.7233
+        unit: kN
+        rel_tol: 1.0e-05
+      distance:
+        value: 43.9589
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7639-V3
+  title: Bearing on the other side, concrete
+  kind: hand_calculation
+  source: The signs of x and y do not matter. 6.0 millionths for each °F.
+  inputs:
+    distance_along: -90 ft
+    distance_across: -20 ft
+    temperature_rise: 22.22222222222222 delta_degC
+    temperature_fall: 33.333333333333336 delta_degC
+    expansion_coefficient: 10.8
+    clearance: 0.25 in
+  expect:
+    no_warnings: true
+    results:
+      expansion:
+        value: 6.74428
+        unit: mm
+        rel_tol: 1.0e-05
+      contraction:
+        value: 10.1164
+        unit: mm
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 16.8607
+        unit: mm
+        rel_tol: 1.0e-05
+      guide_angle:
+        value: 12.5288
+        unit: deg
+        rel_tol: 1.0e-05
+      movement_along:
+        value: 9.87552
+        unit: mm
+        rel_tol: 1.0e-05
+      movement_across:
+        value: 2.19456
+        unit: mm
+        rel_tol: 1.0e-05
+      distance:
+        value: 28.1012
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7639-V4
+  title: Bearing beside the fixed one on the same pier
+  kind: boundary
+  source: 'x = 0: the guide runs across the girders.'
+  inputs:
+    distance_along: 0 ft
+    distance_across: 30 ft
+    temperature_rise: 33.333333333333336 delta_degC
+    temperature_fall: 33.333333333333336 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      expansion:
+        value: 3.56616
+        unit: mm
+        rel_tol: 1.0e-05
+      contraction:
+        value: 3.56616
+        unit: mm
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 7.13232
+        unit: mm
+        rel_tol: 1.0e-05
+      guide_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-05
+      movement_along:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      movement_across:
+        value: 3.56616
+        unit: mm
+        rel_tol: 1.0e-05
+      distance:
+        value: 9.144
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7639-V5
+  title: Fixed point itself
+  kind: reject
+  source: Both distances are zero.
+  inputs:
+    distance_along: 0 m
+    distance_across: 0 m
+    temperature_rise: 30 delta_degC
+    temperature_fall: 30 delta_degC
+  expect_error: invalid_value

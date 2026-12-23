@@ -1,0 +1,317 @@
+calculation: mechanical/G-7620
+cases:
+- id: G-7620-V1
+  title: Design example 5, girder G2 at the pier
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 25, section 7.9.1: d_o = 15.8 in, I_s = 26.5 in⁴, v = 0.22, δ_1 = 0.36 in²/kip,
+    β = 0.00327 1/in, β·L_b = 0.64, q = 28.3, σ_t = 2.98 ksi and σ_dw = 0.89 ksi. The example rounds v to 0.22 on
+    the way, and without rounding δ_1 = 0.349 in²/kip and q = 27.2.'
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    bottom_thickness: 1.5 in
+    deck_thickness: 9.5 in
+    concrete_modulus: 3834 ksi
+    inertia: 833768 in^4
+    fibre_distance: 60.77 in
+    torque_range: 729 kip*ft
+    frame_spacing: 196 in
+    brace_area: 5 in^2
+    brace_length: 87.9 in
+    elastic_modulus: 29000.0 ksi
+    stiffener_spacing: 62 in
+    stiffener_width: 5.5 in
+    stiffener_thickness: 0.5 in
+    bending_factor: 0.12
+    warping_factor: 0.55
+  expect:
+    no_warnings: true
+    results:
+      foundation_length:
+        value: 0.646665
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_stiffness_ratio:
+        value: 27.1999
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_stress:
+        value: 20.4202
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 6.10703
+        unit: MPa
+        rel_tol: 1.0e-05
+      foundation_parameter:
+        value: 0.129894
+        unit: 1/m
+        rel_tol: 1.0e-05
+      compatibility_shear:
+        value: 0.222608
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_distortion:
+        value: 50.6228
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      brace_distortion:
+        value: 154.041
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      bottom_corner_factor:
+        value: 6.73082
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      top_corner_factor:
+        value: 8.0799
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      web_rigidity:
+        value: 1398.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      effective_web_width:
+        value: 400.598
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_inertia:
+        value: 1101.15
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7620-V2
+  title: Same girder without stiffeners, charts not read yet
+  kind: hand_calculation
+  source: D_c = E·t_w³/10.92. The two chart parameters are returned with the warning read_charts.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    bottom_thickness: 1.5 in
+    deck_thickness: 9.5 in
+    concrete_modulus: 3834 ksi
+    inertia: 833768 in^4
+    fibre_distance: 60.77 in
+    torque_range: 729 kip*ft
+    frame_spacing: 196 in
+    brace_area: 5 in^2
+    brace_length: 87.9 in
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - read_charts
+    results:
+      foundation_length:
+        value: 0.324868
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_stiffness_ratio:
+        value: 427.025
+        unit: '1'
+        rel_tol: 1.0e-05
+      foundation_parameter:
+        value: 0.0652556
+        unit: 1/m
+        rel_tol: 1.0e-05
+      compatibility_shear:
+        value: 0.251632
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_distortion:
+        value: 794.754
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      brace_distortion:
+        value: 2418.37
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      bottom_corner_factor:
+        value: 7.60841
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      top_corner_factor:
+        value: 6.77976
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      web_rigidity:
+        value: 53.4027
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7620-V3
+  title: Stiffeners attached to the flanges
+  kind: hand_calculation
+  source: The corner factor uses the stiffened web, so the stress is lower.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    bottom_thickness: 1.5 in
+    deck_thickness: 9.5 in
+    concrete_modulus: 3834 ksi
+    inertia: 833768 in^4
+    fibre_distance: 60.77 in
+    torque_range: 729 kip*ft
+    frame_spacing: 196 in
+    brace_area: 5 in^2
+    brace_length: 87.9 in
+    elastic_modulus: 29000.0 ksi
+    stiffener_spacing: 62 in
+    stiffener_width: 5.5 in
+    stiffener_thickness: 0.5 in
+    stiffener_attached: 'yes'
+    bending_factor: 0.12
+  expect:
+    no_warnings: true
+    results:
+      foundation_length:
+        value: 0.646665
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_stiffness_ratio:
+        value: 27.1999
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_stress:
+        value: 12.7798
+        unit: MPa
+        rel_tol: 1.0e-05
+      foundation_parameter:
+        value: 0.129894
+        unit: 1/m
+        rel_tol: 1.0e-05
+      compatibility_shear:
+        value: 0.222608
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_distortion:
+        value: 50.6228
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      brace_distortion:
+        value: 154.041
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      bottom_corner_factor:
+        value: 4.21242
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      top_corner_factor:
+        value: 5.05673
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      web_rigidity:
+        value: 1398.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      effective_web_width:
+        value: 400.598
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_inertia:
+        value: 1101.15
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7620-V4
+  title: Box with vertical webs
+  kind: boundary
+  source: 'a = b: c equals the vertical depth.'
+  inputs:
+    top_width: 90 in
+    bottom_width: 90 in
+    web_depth: 70 in
+    web_thickness: 0.5 in
+    bottom_thickness: 1 in
+    deck_thickness: 9 in
+    concrete_modulus: 3600 ksi
+    inertia: 500000 in^4
+    fibre_distance: 50 in
+    torque_range: 600 kip*ft
+    frame_spacing: 240 in
+    brace_area: 6 in^2
+    brace_length: 95 in
+    elastic_modulus: 29000.0 ksi
+    stiffener_spacing: 60 in
+    stiffener_width: 6 in
+    stiffener_thickness: 0.5 in
+    bending_factor: 0.2
+    warping_factor: 0.6
+  expect:
+    no_warnings: true
+    results:
+      foundation_length:
+        value: 0.807478
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_stiffness_ratio:
+        value: 24.7708
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_stress:
+        value: 77.1148
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 9.8365
+        unit: MPa
+        rel_tol: 1.0e-05
+      foundation_parameter:
+        value: 0.13246
+        unit: 1/m
+        rel_tol: 1.0e-05
+      compatibility_shear:
+        value: 0.115244
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_distortion:
+        value: 78.0611
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      brace_distortion:
+        value: 191.699
+        unit: mm^2/kN
+        rel_tol: 1.0e-05
+      bottom_corner_factor:
+        value: 4.90015
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      top_corner_factor:
+        value: 16.3597
+        unit: 1/mm
+        rel_tol: 1.0e-05
+      web_rigidity:
+        value: 1703.61
+        unit: kN*m
+        rel_tol: 1.0e-05
+      effective_web_width:
+        value: 348.854
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_inertia:
+        value: 1298.49
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7620-V5
+  title: Stiffener without spacing
+  kind: reject
+  source: All three stiffener inputs belong together.
+  inputs:
+    top_width: 120 in
+    bottom_width: 81 in
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    bottom_thickness: 1.5 in
+    deck_thickness: 9.5 in
+    concrete_modulus: 3834 ksi
+    inertia: 833768 in^4
+    fibre_distance: 60.77 in
+    torque_range: 729 kip*ft
+    frame_spacing: 196 in
+    brace_area: 5 in^2
+    brace_length: 87.9 in
+    elastic_modulus: 29000.0 ksi
+    stiffener_width: 5.5 in
+  expect_error: missing_input
