@@ -1,0 +1,410 @@
+calculation: mechanical/G-7181
+cases:
+- id: G-7181-P1
+  title: End span field splice, positive live load (FHWA handbook)
+  kind: published
+  source: 'FHWA-IF-12-052 Vol. 14, 10 and 11, case 1: P_cf = 928 kips, P_ncf = 600 kips, V = 448 kips, M_uw = 761
+    kip-ft, H_uw = 500 kips, M_t = 901 kip-ft, worst bolt 35.36 kips. Printed values are rounded.'
+  inputs:
+    controlling_stress: 129.82827983036023 MPa
+    other_stress: -29.509561214760588 MPa
+    yield_strength: 344.73786465841806 MPa
+    controlling_area: 15967.71 mm^2
+    other_area: 10322.56 mm^2
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    shear: 1507.9471275733094 kN
+    shear_resistance: 2473.2112180848376 kN
+    eccentricity: 95.25 mm
+    bolts_per_row: 22
+    bolt_rows: 2
+    bolt_pitch: 73.02499999999999 mm
+    row_spacing: 76.19999999999999 mm
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      controlling_flange_force:
+        value: 4128.51
+        unit: kN
+        rel_tol: 1.0e-05
+      other_flange_force:
+        value: 2668.93
+        unit: kN
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 1221.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_horizontal_force:
+        value: 2223.41
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 1990.58
+        unit: kN
+        rel_tol: 1.0e-05
+      web_bolt_force:
+        value: 157.218
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_controlling_force:
+        value: 3302.8
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_other_force:
+        value: 2135.15
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_shear:
+        value: 1592.46
+        unit: kN
+        rel_tol: 1.0e-05
+      controlling_design_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      other_design_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.9915
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flexure_moment:
+        value: 1031.54
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7181-V1
+  title: The same splice, negative live load
+  kind: hand_calculation
+  source: 'By statics the web stress runs from -37.5 to +35.0 ksi: M_uw = 1199 kip-ft, H_uw = 43 kips. The handbook
+    drops the sign and prints 41 kip-ft and 1251 kips.'
+  inputs:
+    controlling_stress: -115.76297495229677 MPa
+    other_stress: 108.04084678394821 MPa
+    yield_strength: 344.73786465841806 MPa
+    controlling_area: 15967.71 mm^2
+    other_area: 10322.56 mm^2
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    shear: 1507.9471275733094 kN
+    shear_resistance: 2473.2112180848376 kN
+    eccentricity: 95.25 mm
+    bolts_per_row: 22
+    bolt_rows: 2
+    bolt_pitch: 73.02499999999999 mm
+    row_spacing: 76.19999999999999 mm
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      controlling_flange_force:
+        value: 4128.51
+        unit: kN
+        rel_tol: 1.0e-05
+      other_flange_force:
+        value: 2668.93
+        unit: kN
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 1814.54
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_horizontal_force:
+        value: 191.944
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 1990.58
+        unit: kN
+        rel_tol: 1.0e-05
+      web_bolt_force:
+        value: 159.581
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_controlling_force:
+        value: 3302.8
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_other_force:
+        value: 2135.15
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_shear:
+        value: 1592.46
+        unit: kN
+        rel_tol: 1.0e-05
+      controlling_design_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      other_design_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 2.23347
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flexure_moment:
+        value: 1624.94
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7181-V2
+  title: High stress, small shear, slip check
+  kind: hand_calculation
+  source: F_cf = (300 + 345)/2 = 322.5 MPa, V_uw = 1.5·400 = 600 kN.
+  inputs:
+    controlling_stress: 300 MPa
+    other_stress: -220 MPa
+    yield_strength: 345 MPa
+    controlling_area: 15000 mm^2
+    other_area: 12000 mm^2
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    shear: 400 kN
+    shear_resistance: 2500 kN
+    eccentricity: 95 mm
+    service_controlling_stress: 210 MPa
+    service_other_stress: -160 MPa
+    bolts_per_row: 20
+    bolt_rows: 3
+    bolt_pitch: 80 mm
+    row_spacing: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      controlling_flange_force:
+        value: 4837.5
+        unit: kN
+        rel_tol: 1.0e-05
+      other_flange_force:
+        value: 3105.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 2170.02
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_horizontal_force:
+        value: 1083.6
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_bolt_force:
+        value: 146.73
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_controlling_force:
+        value: 3870.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_other_force:
+        value: 2484.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_shear:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_moment:
+        value: 1444.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slip_web_horizontal_force:
+        value: 630.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_bolt_force:
+        value: 96.3704
+        unit: kN
+        rel_tol: 1.0e-05
+      controlling_design_stress:
+        value: 322.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      other_design_stress:
+        value: 258.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.075
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flexure_moment:
+        value: 2113.02
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7181-V3
+  title: Hybrid girder with different flanges
+  kind: hand_calculation
+  source: R_h = 0.97, α = 0.9, other flange of 345 MPa.
+  inputs:
+    controlling_stress: 330 MPa
+    other_stress: -250 MPa
+    yield_strength: 485 MPa
+    controlling_area: 15000 mm^2
+    other_area: 20000 mm^2
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    shear: 1500 kN
+    shear_resistance: 2500 kN
+    eccentricity: 95 mm
+    other_yield_strength: 345 MPa
+    alpha: 0.9
+    hybrid_factor: 0.97
+  expect:
+    no_warnings: true
+    results:
+      controlling_flange_force:
+        value: 5825.3
+        unit: kN
+        rel_tol: 1.0e-05
+      other_flange_force:
+        value: 6066.12
+        unit: kN
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 2726.04
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_horizontal_force:
+        value: 1039.44
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_controlling_force:
+        value: 4660.24
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_other_force:
+        value: 4852.9
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_shear:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      controlling_design_stress:
+        value: 388.353
+        unit: MPa
+        rel_tol: 1.0e-05
+      other_design_stress:
+        value: 303.306
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.17683
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flexure_moment:
+        value: 2536.04
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7181-V4
+  title: Shear at half of the resistance
+  kind: boundary
+  source: 1.5·V_u and (V_u + V_r)/2 meet at 0.75·V_r.
+  inputs:
+    controlling_stress: 200 MPa
+    other_stress: -200 MPa
+    yield_strength: 345 MPa
+    controlling_area: 15000 mm^2
+    other_area: 15000 mm^2
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    shear: 1250 kN
+    shear_resistance: 2500 kN
+    eccentricity: 95 mm
+  expect:
+    no_warnings: true
+    results:
+      controlling_flange_force:
+        value: 4087.5
+        unit: kN
+        rel_tol: 1.0e-05
+      other_flange_force:
+        value: 4087.5
+        unit: kN
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 2238.22
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_horizontal_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 1875.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_controlling_force:
+        value: 3270.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_other_force:
+        value: 3270.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slip_web_shear:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      controlling_design_stress:
+        value: 272.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      other_design_stress:
+        value: 272.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.3625
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flexure_moment:
+        value: 2060.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7181-V5
+  title: Overstressed flange
+  kind: reject
+  source: 360 MPa is above 345 MPa.
+  inputs:
+    controlling_stress: 360 MPa
+    other_stress: -200 MPa
+    yield_strength: 345 MPa
+    controlling_area: 15000 mm^2
+    other_area: 15000 mm^2
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    shear: 1250 kN
+    shear_resistance: 2500 kN
+    eccentricity: 95 mm
+  expect_error: out_of_scope
+- id: G-7181-V6
+  title: Bolt pitch without the other bolt inputs
+  kind: reject
+  source: The three go together.
+  inputs:
+    controlling_stress: 200 MPa
+    other_stress: -200 MPa
+    yield_strength: 345 MPa
+    controlling_area: 15000 mm^2
+    other_area: 15000 mm^2
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    shear: 1250 kN
+    shear_resistance: 2500 kN
+    eccentricity: 95 mm
+    bolt_pitch: 80 mm
+  expect_error: missing_input

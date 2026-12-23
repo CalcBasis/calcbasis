@@ -1,0 +1,717 @@
+calculation: mechanical/G-7191
+cases:
+- id: G-7191-P1
+  title: Wide-flange beam at the pier (FHWA example 2B)
+  kind: published
+  source: 'FHWA-IF-12-052 Vol. 22 (2012), 8.2.1: r_t = 4.092 in, L_p = 98.55 in, L_r = 408.8 in, J = 21.48 in⁴,
+    C_b = 1.38, R_pc = 1.249, M_nc = 4,737 kip-ft. The example uses 0.1 in place of 0.09 in the compact web limit.
+    Printed values are rounded.'
+  inputs:
+    section_type: built_up
+    web_depth: 928.624 mm
+    web_thickness: 16.509999999999998 mm
+    flange_width: 401.32 mm
+    flange_thickness: 30.987999999999996 mm
+    tension_flange_width: 401.32 mm
+    tension_flange_thickness: 30.987999999999996 mm
+    web_compression_depth: 547.6239999999999 mm
+    plastic_web_compression_depth: 694.1819999999999 mm
+    yield_strength: 344.73786465841806 MPa
+    plastic_moment: 6670.850275448545 kN*m
+    yield_moment_compression: 5142.617478021001 kN*m
+    yield_moment_tension: 5146.684931865996 kN*m
+    unbraced_length: 4.572 m
+    moment_ratio: 0.3961244643189864
+    moment: 7276.674928694626 kN*m
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      compression_resistance:
+        value: 6398.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 6399.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.13719
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 6398.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 6398.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.24428
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.24344
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.38114
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2.50319
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 10.388
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 103.939
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 896.698
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.317
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 66.3385
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 64.6223
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-P2
+  title: Plate girder at the pier (FHWA example 2A)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 21 (2015), 7.4: λ_pw = 74.5 and 63.5, r_t = 4.234 in, L_p = 102.0 in, L_r = 401.0
+    in, J = 17.96 in⁴. The example goes on with 47.82 in place of 63.5 and so prints R_pc = 1.113 in place of 1.137.
+    Printed values are rounded.'
+  inputs:
+    section_type: built_up
+    web_depth: 1066.8 mm
+    web_thickness: 12.7 mm
+    flange_width: 406.4 mm
+    flange_thickness: 31.75 mm
+    tension_flange_width: 355.59999999999997 mm
+    tension_flange_thickness: 28.575 mm
+    web_compression_depth: 578.866 mm
+    plastic_web_compression_depth: 679.1959999999999 mm
+    yield_strength: 344.73786465841806 MPa
+    plastic_moment: 6950.261757633841 kN*m
+    yield_moment_compression: 5699.858654785207 kN*m
+    yield_moment_tension: 5876.114988068289 kN*m
+    unbraced_length: 3.048 m
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 6335.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 6547.69
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 6481.64
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 6335.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.13716
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.11429
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2.59011
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 10.3929
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 107.549
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 747.64
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.317
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 91.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 74.5265
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V1
+  title: Compact web, short unbraced length
+  kind: hand_calculation
+  source: 2·D_cp/t_w is below the limit and L_b below L_p, so M_nc = M_p.
+  inputs:
+    section_type: built_up
+    web_depth: 800 mm
+    web_thickness: 16 mm
+    flange_width: 350 mm
+    flange_thickness: 30 mm
+    tension_flange_width: 350 mm
+    tension_flange_thickness: 30 mm
+    web_compression_depth: 400 mm
+    plastic_web_compression_depth: 400 mm
+    yield_strength: 345 MPa
+    plastic_moment: 4060 kN*m
+    yield_moment_compression: 3580 kN*m
+    yield_moment_tension: 3580 kN*m
+    unbraced_length: 1.8 m
+    moment: 3500 kN*m
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 4060.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 4060.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.862069
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 4060.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 4060.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.13408
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.13408
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2.21778
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 9.48201
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 92.1113
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 705.207
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 88.2258
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V2
+  title: 'Long unbraced length: elastic buckling'
+  kind: hand_calculation
+  source: L_b is above L_r.
+  inputs:
+    section_type: built_up
+    web_depth: 800 mm
+    web_thickness: 16 mm
+    flange_width: 300 mm
+    flange_thickness: 25 mm
+    tension_flange_width: 300 mm
+    tension_flange_thickness: 25 mm
+    web_compression_depth: 400 mm
+    plastic_web_compression_depth: 400 mm
+    yield_strength: 345 MPa
+    plastic_moment: 3130 kN*m
+    yield_moment_compression: 2660 kN*m
+    yield_moment_tension: 2660 kN*m
+    unbraced_length: 16 m
+    moment_ratio: 1.0
+    moment: 600 kN*m
+    lateral_stress: 15 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      compression_resistance:
+        value: 618.939
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 3130.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.03169
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 3130.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 618.939
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.17669
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.17669
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 1.83983
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 7.64763
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 76.414
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 405.32
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 80.9382
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V3
+  title: Noncompact compression flange
+  kind: hand_calculation
+  source: b_fc/(2·t_fc) = 12.5 with k_c = 4/√(D/t_w).
+  inputs:
+    section_type: built_up
+    web_depth: 1000 mm
+    web_thickness: 14 mm
+    flange_width: 400 mm
+    flange_thickness: 16 mm
+    tension_flange_width: 400 mm
+    tension_flange_thickness: 16 mm
+    web_compression_depth: 500 mm
+    plastic_web_compression_depth: 500 mm
+    yield_strength: 345 MPa
+    plastic_moment: 3400 kN*m
+    yield_moment_compression: 2950 kN*m
+    yield_moment_tension: 2950 kN*m
+    unbraced_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 2936.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 3400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 2936.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 3400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.15254
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.15254
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2.37999
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 9.27454
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 98.8483
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 197.941
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 71.4286
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 84.952
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V4
+  title: Hybrid girder with a weaker web and tension flange
+  kind: hand_calculation
+  source: F_yr = min(0.7·F_yc, R_h·F_yt·S_xt/S_xc, F_yw).
+  inputs:
+    section_type: built_up
+    web_depth: 1200 mm
+    web_thickness: 16 mm
+    flange_width: 400 mm
+    flange_thickness: 30 mm
+    tension_flange_width: 400 mm
+    tension_flange_thickness: 30 mm
+    web_compression_depth: 600 mm
+    plastic_web_compression_depth: 600 mm
+    yield_strength: 450 MPa
+    plastic_moment: 7600 kN*m
+    yield_moment_compression: 6700 kN*m
+    yield_moment_tension: 5140 kN*m
+    unbraced_length: 5 m
+    moment_ratio: 0.5
+    tension_yield_strength: 345 MPa
+    web_yield_strength: 300 MPa
+    hybrid_factor: 0.96
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 7076.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 6405.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 7076.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 7076.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.0562
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.24619
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2.16295
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 8.83875
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 102.598
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 849.82
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 38.3211
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V5
+  title: Rolled beam with a moment that changes sign
+  kind: hand_calculation
+  source: C_b = 1.75 + 1.05·0.6 + 0.3·0.36 = 2.488, limited to 2.3.
+  inputs:
+    section_type: rolled
+    web_depth: 700 mm
+    web_thickness: 14 mm
+    flange_width: 300 mm
+    flange_thickness: 25 mm
+    tension_flange_width: 300 mm
+    tension_flange_thickness: 25 mm
+    web_compression_depth: 350 mm
+    plastic_web_compression_depth: 350 mm
+    yield_strength: 345 MPa
+    plastic_moment: 2400 kN*m
+    yield_moment_compression: 2080 kN*m
+    yield_moment_tension: 2080 kN*m
+    unbraced_length: 9 m
+    moment_ratio: -0.6
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 2400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 2400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 2400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 2400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.15385
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.15385
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 1.88952
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 8.0849
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 78.4778
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 360.12
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 84.7278
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V6
+  title: Lateral inertia of the flanges at the limit
+  kind: boundary
+  source: The compression flange has exactly 0.3 of the lateral inertia of the tension flange.
+  inputs:
+    section_type: built_up
+    web_depth: 800 mm
+    web_thickness: 16 mm
+    flange_width: 300 mm
+    flange_thickness: 15 mm
+    tension_flange_width: 300 mm
+    tension_flange_thickness: 50 mm
+    web_compression_depth: 500 mm
+    plastic_web_compression_depth: 500 mm
+    yield_strength: 250 MPa
+    plastic_moment: 3400 kN*m
+    yield_moment_compression: 1900 kN*m
+    yield_moment_tension: 3300 kN*m
+    unbraced_length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      compression_resistance:
+        value: 2880.78
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 3379.36
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_moment:
+        value: 3090.47
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_buckling_moment:
+        value: 2880.78
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastification_compression:
+        value: 1.62656
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastification_tension:
+        value: 1.02405
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 1.94099
+        unit: m
+        rel_tol: 1.0e-05
+      noncompact_length:
+        value: 10.8321
+        unit: m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 68.6244
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 1260.66
+        unit: cm^4
+        rel_tol: 1.0e-05
+      onset_stress:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 62.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_web_limit:
+        value: 36.8319
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7191-V7
+  title: Slender web
+  kind: reject
+  source: 2·D_c/t_w = 2000/12 is above 5.7·√(200000/345) = 137.
+  inputs:
+    section_type: built_up
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    tension_flange_width: 450 mm
+    tension_flange_thickness: 30 mm
+    web_compression_depth: 1000 mm
+    plastic_web_compression_depth: 1000 mm
+    yield_strength: 345 MPa
+    plastic_moment: 14500 kN*m
+    yield_moment_compression: 12500 kN*m
+    yield_moment_tension: 12500 kN*m
+    unbraced_length: 5 m
+  expect_error: out_of_scope
+- id: G-7191-V8
+  title: Compression flange much smaller than the tension flange
+  kind: reject
+  source: Less than 0.3 of the lateral inertia.
+  inputs:
+    section_type: built_up
+    web_depth: 800 mm
+    web_thickness: 16 mm
+    flange_width: 200 mm
+    flange_thickness: 20 mm
+    tension_flange_width: 400 mm
+    tension_flange_thickness: 30 mm
+    web_compression_depth: 500 mm
+    plastic_web_compression_depth: 500 mm
+    yield_strength: 345 MPa
+    plastic_moment: 3000 kN*m
+    yield_moment_compression: 2000 kN*m
+    yield_moment_tension: 3000 kN*m
+    unbraced_length: 3 m
+  expect_error: out_of_scope
+- id: G-7191-V9
+  title: Slender compression flange
+  kind: reject
+  source: b_fc/(2·t_fc) = 25.
+  inputs:
+    section_type: built_up
+    web_depth: 1000 mm
+    web_thickness: 14 mm
+    flange_width: 500 mm
+    flange_thickness: 10 mm
+    tension_flange_width: 400 mm
+    tension_flange_thickness: 16 mm
+    web_compression_depth: 500 mm
+    plastic_web_compression_depth: 500 mm
+    yield_strength: 345 MPa
+    plastic_moment: 3400 kN*m
+    yield_moment_compression: 2950 kN*m
+    yield_moment_tension: 2950 kN*m
+    unbraced_length: 2 m
+  expect_error: out_of_scope

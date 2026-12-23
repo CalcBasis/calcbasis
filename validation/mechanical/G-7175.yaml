@@ -1,0 +1,452 @@
+calculation: mechanical/G-7175
+cases:
+- id: G-7175-V1
+  title: 'Flange 90 mm with a small lip: stiffener ignored'
+  kind: hand_calculation
+  source: k_l is below 4, so the rule for a flange with a lip only holds.
+  inputs:
+    flat_width: 90 mm
+    largest_sub_width: 40 mm
+    thickness: 1.6 mm
+    gross_area: 160 mm^2
+    adjoining_width: 200 mm
+    stress: 300 MPa
+    lip_flat_width: 14 mm
+    lip_overall_width: 18 mm
+    stiffeners:
+    - position: 45 mm
+      area: 25 mm^2
+      inertia: 400 mm^4
+  expect:
+    warnings:
+    - stiffener_ignored
+    results:
+      effective_width:
+        value: 55.2207
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 88.3532
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 3.92204
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_side_part:
+        value: 47.4858
+        unit: mm
+        rel_tol: 1.0e-05
+      lip_side_part:
+        value: 7.73493
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.613564
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.36765
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 2.76595
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_coefficient:
+        value: 2.76595
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_inertia:
+        value: 0.0365867
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.130599
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.280146
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 56.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V2
+  title: The same with a large lip
+  kind: hand_calculation
+  source: 'R_I = 1 and D/b_o = 0.249: 3.57 + 0.43 = 4, so the stiffener counts.'
+  inputs:
+    flat_width: 110 mm
+    largest_sub_width: 48 mm
+    thickness: 1.8 mm
+    gross_area: 215 mm^2
+    adjoining_width: 200 mm
+    stress: 250 MPa
+    lip_flat_width: 24.2 mm
+    lip_overall_width: 27.4 mm
+    stiffeners:
+    - position: 55 mm
+      area: 30 mm^2
+      inertia: 700 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 113.036
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 203.465
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 22.6808
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.946349
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.744396
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 9.1833
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_inertia:
+        value: 0.212587
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.207513
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 61.1111
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V3
+  title: 'Weak stiffener: the whole flange buckles'
+  kind: hand_calculation
+  source: k_d is below k_loc.
+  inputs:
+    flat_width: 130 mm
+    largest_sub_width: 60 mm
+    thickness: 1.8 mm
+    gross_area: 250 mm^2
+    adjoining_width: 250 mm
+    stress: 250 MPa
+    lip_flat_width: 29 mm
+    lip_overall_width: 32.4 mm
+    stiffeners:
+    - position: 65 mm
+      area: 20 mm^2
+      inertia: 60 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 91.4019
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 164.523
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 24.2193
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.658094
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.25267
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 4.52933
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_inertia:
+        value: 0.365835
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.244289
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 72.2222
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V4
+  title: Two strong stiffeners and a low web
+  kind: hand_calculation
+  source: R_w = (11 − 130/25)/5 = 1.16, held at 1.
+  inputs:
+    flat_width: 130 mm
+    largest_sub_width: 38 mm
+    thickness: 1.8 mm
+    gross_area: 290 mm^2
+    adjoining_width: 25 mm
+    stress: 250 MPa
+    lip_flat_width: 29 mm
+    lip_overall_width: 32.4 mm
+    stiffeners:
+    - position: 43 mm
+      area: 30 mm^2
+      inertia: 900 mm^4
+    - position: 87 mm
+      area: 30 mm^2
+      inertia: 900 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 143.69
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 258.641
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 24.2193
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.891866
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.820667
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 10.553
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_inertia:
+        value: 0.365835
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.244289
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 72.2222
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V5
+  title: 'Low stress: fully effective'
+  kind: boundary
+  source: 'S = 1.28·√(203000/50) = 81.6: b_o/t = 25 is below 0.328·81.6 = 26.8.'
+  inputs:
+    flat_width: 50 mm
+    largest_sub_width: 22 mm
+    thickness: 2 mm
+    gross_area: 110 mm^2
+    adjoining_width: 150 mm
+    stress: 50 MPa
+    lip_flat_width: 12 mm
+    lip_overall_width: 16 mm
+    stiffeners:
+    - position: 25 mm
+      area: 20 mm^2
+      inertia: 300 mm^4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 110.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lip_inertia:
+        value: 0.0288
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.0
+        unit: cm^4
+        abs_tol: 1.0e-09
+      inertia_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V6
+  title: Sloping lip
+  kind: hand_calculation
+  source: I_s with sin²50°.
+  inputs:
+    flat_width: 90 mm
+    largest_sub_width: 40 mm
+    thickness: 1.6 mm
+    gross_area: 160 mm^2
+    adjoining_width: 200 mm
+    stress: 300 MPa
+    lip_flat_width: 20 mm
+    lip_overall_width: 24 mm
+    stiffeners:
+    - position: 45 mm
+      area: 25 mm^2
+      inertia: 400 mm^4
+    lip_angle: 50 deg
+  expect:
+    warnings:
+    - stiffener_ignored
+    results:
+      effective_width:
+        value: 58.2341
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 93.1746
+        unit: mm^2
+        rel_tol: 1.0e-05
+      effective_lip:
+        value: 8.88656
+        unit: mm
+        rel_tol: 1.0e-05
+      governing_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_side_part:
+        value: 44.2786
+        unit: mm
+        rel_tol: 1.0e-05
+      lip_side_part:
+        value: 13.9555
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.647046
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.27982
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 3.15862
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_coefficient:
+        value: 3.15862
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_inertia:
+        value: 0.0625946
+        unit: cm^4
+        rel_tol: 1.0e-05
+      adequate_inertia:
+        value: 0.130599
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.47929
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 56.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7175-V7
+  title: Wide flange with a small lip
+  kind: reject
+  source: b_o/t = 80 is above 60 for a lip below the adequate one.
+  inputs:
+    flat_width: 128 mm
+    largest_sub_width: 60 mm
+    thickness: 1.6 mm
+    gross_area: 230 mm^2
+    adjoining_width: 200 mm
+    stress: 300 MPa
+    lip_flat_width: 14 mm
+    lip_overall_width: 18 mm
+    stiffeners:
+    - position: 64 mm
+      area: 25 mm^2
+      inertia: 400 mm^4
+  expect_error: out_of_scope
+- id: G-7175-V8
+  title: Overall lip below its flat width
+  kind: reject
+  source: D must include the corner.
+  inputs:
+    flat_width: 90 mm
+    largest_sub_width: 40 mm
+    thickness: 1.6 mm
+    gross_area: 160 mm^2
+    adjoining_width: 200 mm
+    stress: 300 MPa
+    lip_flat_width: 14 mm
+    lip_overall_width: 12 mm
+    stiffeners:
+    - position: 45 mm
+      area: 25 mm^2
+      inertia: 400 mm^4
+  expect_error: invalid_value

@@ -1,0 +1,437 @@
+calculation: mechanical/G-7189
+cases:
+- id: G-7189-P1
+  title: Studs between the span moment and the abutment (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.4: V_sr = 1.05 kips/in, pitch 12.0 in for fatigue, Q_r = 30.60 kips,
+    P = 3,313 kips, 108 studs, pitch 20.6 in. Printed values are rounded (the stud area as 0.60 in²).'
+  inputs:
+    stud_diameter: 22.224999999999998 mm
+    stud_height: 177.79999999999998 mm
+    studs_per_row: 3
+    shear_range: 400.33994537344495 kN
+    deck_first_moment: 43409.332535999994 cm^3
+    inertia: 9480336.688320957 cm^4
+    region: to_end
+    region_length: 18.34896 m
+    effective_width: 2895.6 mm
+    slab_thickness: 228.6 mm
+    concrete_strength: 27.579029172673444 MPa
+    concrete_modulus: 25124.495576305508 MPa
+    steel_force: 14736.958211358035 kN
+  expect:
+    no_warnings: true
+    results:
+      design_pitch:
+        value: 306.548
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 306.548
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 509.693
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 108.026
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 37.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 136.42
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 18.7312
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.183311
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 14737.0
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 133.35
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-P2
+  title: Studs between the span moment and the pier (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.4: P = 3,313 + 1,847 = 5,160 kips, 169 studs, 57 rows, pitch 17.1
+    in. Printed values are rounded.'
+  inputs:
+    stud_diameter: 22.224999999999998 mm
+    stud_height: 177.79999999999998 mm
+    studs_per_row: 3
+    shear_range: 400.33994537344495 kN
+    deck_first_moment: 43409.332535999994 cm^3
+    inertia: 9480336.688320957 cm^4
+    region: to_pier
+    region_length: 24.32304 m
+    effective_width: 2895.6 mm
+    slab_thickness: 228.6 mm
+    concrete_strength: 27.579029172673444 MPa
+    concrete_modulus: 25124.495576305508 MPa
+    steel_force: 14736.958211358035 kN
+    pier_steel_force: 16738.65793822526 kN
+  expect:
+    no_warnings: true
+    results:
+      design_pitch:
+        value: 306.548
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 306.548
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 434.34
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 168.245
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 57.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 136.42
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 18.7312
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.183311
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 22951.9
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 133.35
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-V1
+  title: Curved girder with radial forces
+  kind: hand_calculation
+  source: V_sr and P are vector sums.
+  inputs:
+    stud_diameter: 22 mm
+    stud_height: 150 mm
+    studs_per_row: 4
+    shear_range: 400 kN
+    deck_first_moment: 40000 cm^3
+    inertia: 9000000.0 cm^4
+    region: to_end
+    region_length: 18 m
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    concrete_modulus: 27000 MPa
+    steel_force: 15000 kN
+    radial_force: 3000 kN
+    radial_range: 0.05 kN/mm
+  expect:
+    no_warnings: true
+    results:
+      design_pitch:
+        value: 397.538
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 397.538
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 642.857
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 114.437
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 29.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 133.672
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 18.3538
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.184675
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 15297.1
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 132.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-V2
+  title: Strength governs
+  kind: hand_calculation
+  source: 'Small fatigue range, weak concrete: 0.5·√(f''c·E_c) is below F_u.'
+  inputs:
+    stud_diameter: 19 mm
+    stud_height: 125 mm
+    studs_per_row: 2
+    shear_range: 60 kN
+    deck_first_moment: 30000 cm^3
+    inertia: 8000000.0 cm^4
+    region: to_pier
+    region_length: 15 m
+    effective_width: 2500 mm
+    slab_thickness: 200 mm
+    concrete_strength: 20 MPa
+    concrete_modulus: 20000 MPa
+    steel_force: 12000 kN
+    pier_steel_force: 14000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_pitch:
+        value: 176.471
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 1216.85
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 176.471
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 170.58
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 86.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 76.2107
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 13.6895
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.0225
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 13000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-V3
+  title: Detailing limit governs
+  kind: boundary
+  source: Both pitches are above 610 mm (24 in).
+  inputs:
+    stud_diameter: 22 mm
+    stud_height: 150 mm
+    studs_per_row: 4
+    shear_range: 30 kN
+    deck_first_moment: 20000 cm^3
+    inertia: 9000000.0 cm^4
+    region: to_end
+    region_length: 30 m
+    effective_width: 1500 mm
+    slab_thickness: 200 mm
+    concrete_strength: 25 MPa
+    concrete_modulus: 25000 MPa
+    steel_force: 6000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 11012.3
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 2727.27
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 46.9772
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 127.722
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 18.3538
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.00666667
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 132.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-V4
+  title: Heavy fatigue load with one stud
+  kind: hand_calculation
+  source: 'The pitch is below 6·d: warning too_close.'
+  inputs:
+    stud_diameter: 22 mm
+    stud_height: 150 mm
+    studs_per_row: 1
+    shear_range: 600 kN
+    deck_first_moment: 40000 cm^3
+    inertia: 5000000.0 cm^4
+    region: to_end
+    region_length: 18 m
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    concrete_modulus: 27000 MPa
+    steel_force: 9000 kN
+  expect:
+    warnings:
+    - too_close
+    results:
+      design_pitch:
+        value: 38.2372
+        unit: mm
+        rel_tol: 1.0e-05
+      fatigue_pitch:
+        value: 38.2372
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_pitch:
+        value: 268.657
+        unit: mm
+        rel_tol: 1.0e-05
+      stud_count:
+        value: 67.3291
+        unit: '1'
+        rel_tol: 1.0e-05
+      row_count:
+        value: 68.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 133.672
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 18.3538
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_shear_flow:
+        value: 0.48
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 9000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_pitch:
+        value: 132.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_pitch:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7189-V5
+  title: Stud too short
+  kind: reject
+  source: h/d = 3 is below 4.
+  inputs:
+    stud_diameter: 22 mm
+    stud_height: 66 mm
+    studs_per_row: 3
+    shear_range: 300 kN
+    deck_first_moment: 40000 cm^3
+    inertia: 9000000.0 cm^4
+    region: to_end
+    region_length: 18 m
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    concrete_modulus: 27000 MPa
+    steel_force: 15000 kN
+  expect_error: out_of_scope
+- id: G-7189-V6
+  title: No fatigue shear range
+  kind: reject
+  source: V_f = 0 without a radial range.
+  inputs:
+    stud_diameter: 22 mm
+    stud_height: 150 mm
+    studs_per_row: 3
+    shear_range: 0 kN
+    deck_first_moment: 40000 cm^3
+    inertia: 9000000.0 cm^4
+    region: to_end
+    region_length: 18 m
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    concrete_modulus: 27000 MPa
+    steel_force: 15000 kN
+  expect_error: invalid_value

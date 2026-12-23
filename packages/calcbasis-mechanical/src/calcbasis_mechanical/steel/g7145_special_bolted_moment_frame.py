@@ -229,7 +229,7 @@ register(
             "RBS = (t·F_u) weaker/(t·F_u) stronger, beam with t = t_w + t_p",
             "(V_B/V_B,max)² + (1 − Δ_B/Δ_B,max)^1.43 = 1",
             "Δ_B = Δ − Δ_S − n·V_e/K",
-            "G_S = Σd_i/(h + y_0), G_B = Σ(d_i·R_i/R_0)/(h + y_0), bolts turning about a centre y_0 above the group",
+            "G_S = Σd_i/(h + y_0), G_B = Σ(d_i·R_i/R_0)/(h + y_0), y_0: centre above the group",
             "R_i = 2.1·R_0·(1 − e^(−5·δ_i))^0.55, δ_i in inches",
             "V_bp = V_e/N·t_p/(t_w + t_p)",
         ),
