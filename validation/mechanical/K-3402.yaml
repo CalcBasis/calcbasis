@@ -1,0 +1,371 @@
+calculation: mechanical/K-3402
+cases:
+- id: K-3402-V1
+  title: Trolley in the middle, two rigid legs
+  kind: cross_check
+  source: 'k = 1, N = 5: H = 3·200·100/(2·10·20·5) = 30 kN. Plane frame model with beam elements in the script of
+    this page.'
+  inputs:
+    legs: two_rigid
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust:
+        value: 29.9999998
+        unit: kN
+        rel_tol: 1.0e-05
+      left_corner_moment:
+        value: -300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_corner_moment:
+        value: -300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      girder_moment:
+        value: 700.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      leg_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3402-V2
+  title: Two axles off the middle, girder weight and braking force
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page. Largest moment by a scan along the girder.
+  inputs:
+    legs: two_rigid
+    span:
+      value: 18.0
+      unit: m
+    leg_height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 500000.0
+      unit: cm**4
+    leg_inertia:
+      value: 150000.0
+      unit: cm**4
+    trolley_load:
+      value: 300.0
+      unit: kN
+    wheel_spacing:
+      value: 3.0
+      unit: m
+    trolley_position:
+      value: 5.5
+      unit: m
+    girder_weight:
+      value: 3.0
+      unit: kN/m
+    side_force:
+      value: 25.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      left_foot_force:
+        value: 20.9298237
+        unit: kN
+        rel_tol: 1.0e-05
+      right_foot_force:
+        value: 45.929825
+        unit: kN
+        rel_tol: 1.0e-05
+      left_reaction:
+        value: 222.833333
+        unit: kN
+        rel_tol: 1.0e-05
+      right_reaction:
+        value: 131.166667
+        unit: kN
+        rel_tol: 1.0e-05
+      left_corner_moment:
+        value: -188.368414
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_corner_moment:
+        value: -413.368425
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_moment:
+        value: 847.964915
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-3402-V3
+  title: One hinged leg
+  kind: hand_calculation
+  source: 'A simple beam: 200·20/4 = 1000 and 2·20²/8 = 100 kN·m. No thrust.'
+  inputs:
+    legs: one_hinged
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+    girder_weight:
+      value: 2.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      girder_moment:
+        value: 1100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_corner_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      left_reaction:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3402-V4
+  title: Hinged leg and braking force
+  kind: hand_calculation
+  source: '20 kN go down the stiff left leg: 200 kN·m at its corner. The couple changes the reactions by 10 kN.'
+  inputs:
+    legs: one_hinged
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+    side_force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      left_foot_force:
+        value: -20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_foot_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      left_corner_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 110.0
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_moment:
+        value: 1100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3402-V5
+  title: Very stiff legs
+  kind: hand_calculation
+  source: 'k is close to 0: the girder is almost built in, 200·20/8 = 500 kN·m at the corners.'
+  inputs:
+    legs: two_rigid
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 40000000000000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      left_corner_moment:
+        value: -500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-3402-B1
+  title: Trolley above the left leg
+  kind: boundary
+  source: All load goes down the leg, no moment.
+  inputs:
+    legs: two_rigid
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+    trolley_position:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_reaction:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      girder_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-3402-V6
+  title: Side force lifts a leg
+  kind: hand_calculation
+  source: '300 kN at 10 m on 20 m: 150 kN up, 100 kN down from the trolley.'
+  inputs:
+    legs: one_hinged
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+    side_force:
+      value: 300.0
+      unit: kN
+  expect:
+    warnings:
+    - leg_lifts
+    results:
+      left_reaction:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3402-R1
+  title: Rigid legs without inertia
+  kind: reject
+  source: The stiffness ratio is missing.
+  inputs:
+    legs: two_rigid
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+  expect_error: missing_input
+- id: K-3402-R2
+  title: Trolley outside of the legs
+  kind: reject
+  source: Middle at 19.5 m, axles 2 m apart, span 20 m.
+  inputs:
+    legs: two_rigid
+    span:
+      value: 20.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 200000.0
+      unit: cm**4
+    trolley_load:
+      value: 200.0
+      unit: kN
+    trolley_position:
+      value: 19.5
+      unit: m
+    wheel_spacing:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value

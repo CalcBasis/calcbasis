@@ -1,0 +1,269 @@
+calculation: mechanical/K-3405
+cases:
+- id: K-3405-V1
+  title: Trolley with uneven axles, two overhangs
+  kind: cross_check
+  source: The trolley moves in 20,000 steps from end to end in the script of this page.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_overhang:
+      value: 6.0
+      unit: m
+    right_overhang:
+      value: 4.0
+      unit: m
+    first_wheel:
+      value: 100.0
+      unit: kN
+    second_wheel:
+      value: 60.0
+      unit: kN
+    wheel_spacing:
+      value: 2.0
+      unit: m
+    girder_weight:
+      value: 3.0
+      unit: kN/m
+    end_gap:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 851.532895
+        unit: kN*m
+        rel_tol: 1.0e-05
+      position:
+        value: 9.7632
+        unit: m
+        rel_tol: 0.001
+      left_leg_moment:
+        value: 734.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_leg_moment:
+        value: 304.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 243.5
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 6.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3405-V2
+  title: One point load, no overhang
+  kind: hand_calculation
+  source: P·l/4 = 500 kN·m and q·l²/8 = 150 kN·m.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_overhang:
+      value: 0.0
+      unit: m
+    right_overhang:
+      value: 0.0
+      unit: m
+    first_wheel:
+      value: 100.0
+      unit: kN
+    second_wheel:
+      value: 0.0
+      unit: kN
+    wheel_spacing:
+      value: 0.0
+      unit: m
+    girder_weight:
+      value: 3.0
+      unit: kN/m
+    end_gap:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 650.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      position:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      left_leg_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_reaction:
+        value: 130.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dead_middle:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3405-V3
+  title: Two equal axles on a simple span
+  kind: hand_calculation
+  source: Known result P·(l − s/2)²/(2·l) = 80·18²/40 with the axle at (l − s/2)/2 = 9 m.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_overhang:
+      value: 0.0
+      unit: m
+    right_overhang:
+      value: 0.0
+      unit: m
+    first_wheel:
+      value: 80.0
+      unit: kN
+    second_wheel:
+      value: 80.0
+      unit: kN
+    wheel_spacing:
+      value: 4.0
+      unit: m
+    girder_weight:
+      value: 0.0
+      unit: kN/m
+    end_gap:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 648.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      position:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-3405-B1
+  title: Trolley just reaches the leg
+  kind: boundary
+  source: 'Gap equal to the overhang: only the girder weight bends it at the leg, 3·6²/2.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_overhang:
+      value: 6.0
+      unit: m
+    right_overhang:
+      value: 6.0
+      unit: m
+    first_wheel:
+      value: 100.0
+      unit: kN
+    second_wheel:
+      value: 60.0
+      unit: kN
+    wheel_spacing:
+      value: 2.0
+      unit: m
+    girder_weight:
+      value: 3.0
+      unit: kN/m
+    end_gap:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_leg_moment:
+        value: 54.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_leg_moment:
+        value: 54.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3405-V4
+  title: Long overhang lifts the far leg
+  kind: hand_calculation
+  source: 300·8/10 = 240 kN up at the right leg, 18·1/10 = 1.8 kN of girder weight down.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    left_overhang:
+      value: 8.0
+      unit: m
+    right_overhang:
+      value: 0.0
+      unit: m
+    first_wheel:
+      value: 300.0
+      unit: kN
+    second_wheel:
+      value: 0.0
+      unit: kN
+    wheel_spacing:
+      value: 0.0
+      unit: m
+    girder_weight:
+      value: 1.0
+      unit: kN/m
+    end_gap:
+      value: 0.0
+      unit: m
+  expect:
+    warnings:
+    - leg_lifts
+    results:
+      smallest_reaction:
+        value: -238.2
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 556.2
+        unit: kN
+        rel_tol: 1.0e-06
+      left_leg_moment:
+        value: 2432.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3405-R1
+  title: Trolley longer than the span
+  kind: reject
+  source: Axles 25 m apart on 20 m.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_overhang:
+      value: 6.0
+      unit: m
+    right_overhang:
+      value: 4.0
+      unit: m
+    first_wheel:
+      value: 100.0
+      unit: kN
+    second_wheel:
+      value: 60.0
+      unit: kN
+    wheel_spacing:
+      value: 25.0
+      unit: m
+    girder_weight:
+      value: 3.0
+      unit: kN/m
+    end_gap:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value

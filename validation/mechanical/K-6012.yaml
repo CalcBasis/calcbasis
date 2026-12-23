@@ -1,0 +1,200 @@
+calculation: mechanical/K-6012
+cases:
+- id: K-6012-V1
+  title: Centre closer to the second crane
+  kind: hand_calculation
+  source: 40 % and 60 % of 40 t, 1 t and 2 t of rigging.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 4.0
+      unit: m
+    first_rigging:
+      value: 1.0
+      unit: t
+    second_rigging:
+      value: 2.0
+      unit: t
+    first_rating:
+      value: 25.0
+      unit: t
+    second_rating:
+      value: 40.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      first_share:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      second_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      first_hook_load:
+        value: 166.71305
+        unit: kN
+        rel_tol: 1.0e-06
+      second_hook_load:
+        value: 254.9729
+        unit: kN
+        rel_tol: 1.0e-06
+      first_use:
+        value: 68.0
+        unit: percent
+        rel_tol: 1.0e-06
+      second_use:
+        value: 65.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_use:
+        value: 68.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6012-V2
+  title: Tilt of 5° with the centre 1.5 m below the hooks
+  kind: hand_calculation
+  source: Δ = 1.5·tan 5° moves the centre to one side or the other.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 4.0
+      unit: m
+    tilt:
+      value: 5.0
+      unit: deg
+    centre_height:
+      value: -1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shift:
+        value: 0.131232995
+        unit: m
+        rel_tol: 1.0e-06
+      first_hook_load:
+        value: 162.054224
+        unit: kN
+        rel_tol: 1.0e-06
+      second_hook_load:
+        value: 240.507424
+        unit: kN
+        rel_tol: 1.0e-06
+      first_level:
+        value: 156.9064
+        unit: kN
+        rel_tol: 1.0e-06
+      height_step:
+        value: 0.871557427
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-6012-V3
+  title: Own limit of 75 %
+  kind: hand_calculation
+  source: 24 t on a rating of 30 t are 80 %.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 4.0
+      unit: m
+    second_rating:
+      value: 30.0
+      unit: t
+    use_limit:
+      value: 75.0
+      unit: percent
+  expect:
+    warnings:
+    - above_limit
+    results:
+      second_use:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6012-B1
+  title: Use equal to the limit
+  kind: boundary
+  source: 24 t on 32 t are 75 %.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 4.0
+      unit: m
+    second_rating:
+      value: 32.0
+      unit: t
+    use_limit:
+      value: 75.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      second_use:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6012-V4
+  title: Tall load that turns over
+  kind: hand_calculation
+  source: 5·tan 45° = 5 m is more than the 4 m to the second hook.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 4.0
+      unit: m
+    tilt:
+      value: 45.0
+      unit: deg
+    centre_height:
+      value: 5.0
+      unit: m
+  expect:
+    warnings:
+    - load_turns_over
+    results:
+      shift:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-6012-R1
+  title: Centre below one hook
+  kind: reject
+  source: A distance of zero leaves one crane without load.
+  inputs:
+    load_mass:
+      value: 40.0
+      unit: t
+    first_distance:
+      value: 6.0
+      unit: m
+    second_distance:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

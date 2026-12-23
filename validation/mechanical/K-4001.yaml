@@ -1,0 +1,236 @@
+calculation: mechanical/K-4001
+cases:
+- id: K-4001-V1
+  title: 50 m boom at 60°, ropes at 30°
+  kind: hand_calculation
+  source: 'Moments about the foot: T·25 m = (20·50 + 10·25)·g·0.5. One part of hoist rope pulls with the full load.'
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 60.0
+      unit: deg
+    rope_angle:
+      value: 30.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      luffing_pull:
+        value: 245.16625
+        unit: kN
+        rel_tol: 1.0e-06
+      hoist_rope_pull:
+        value: 196.133
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_head:
+        value: 578.309361
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_foot:
+        value: 663.237441
+        unit: kN
+        rel_tol: 1.0e-06
+      weight_moment:
+        value: 306.457812
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_across:
+        value: 24.516625
+        unit: kN
+        rel_tol: 1.0e-06
+      radius:
+        value: 25.0
+        unit: m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-4001-V2
+  title: Four parts, friction, hoisting factor and side load
+  kind: hand_calculation
+  source: S = 1.2·20·g/(4·0.95). M_s = 5·50 + 0.3·50²/2 = 625 kN·m.
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 60.0
+      unit: deg
+    rope_angle:
+      value: 30.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+    dynamic_factor:
+      value: 1.2
+      unit: '1'
+    rope_parts:
+      value: 4
+      unit: '1'
+    reeving_efficiency:
+      value: 0.95
+      unit: '1'
+    side_force:
+      value: 5.0
+      unit: kN
+    side_wind:
+      value: 0.3
+      unit: kN/m
+    boom_centre:
+      value: 22.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      hoist_rope_pull:
+        value: 61.9367368
+        unit: kN
+        rel_tol: 1.0e-06
+      luffing_pull:
+        value: 278.50886
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 625.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_force:
+        value: 235.3596
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4001-V3
+  title: Level boom held straight up
+  kind: hand_calculation
+  source: 'Ropes at 90°: T = Q + G/2. Only the hoist rope presses along the boom.'
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 0.0
+      unit: deg
+    rope_angle:
+      value: 90.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      luffing_pull:
+        value: 245.16625
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_foot:
+        value: 196.133
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_across:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_force:
+        value: 202.169269
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4001-B1
+  title: Centre of the boom at its head
+  kind: boundary
+  source: 'Load and boom act at one point: T = 30·g·0.5/0.5.'
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 60.0
+      unit: deg
+    rope_angle:
+      value: 30.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+    boom_centre:
+      value: 50.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      luffing_pull:
+        value: 294.1995
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_across:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-4001-R1
+  title: Centre beyond the head
+  kind: reject
+  source: 60 m on a boom of 50 m.
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 60.0
+      unit: deg
+    rope_angle:
+      value: 30.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+    boom_centre:
+      value: 60.0
+      unit: m
+  expect_error: invalid_value
+- id: K-4001-R2
+  title: Ropes almost along the boom
+  kind: reject
+  source: 1° leaves no lever arm.
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_angle:
+      value: 60.0
+      unit: deg
+    rope_angle:
+      value: 1.0
+      unit: deg
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_mass:
+      value: 10.0
+      unit: t
+  expect_error: out_of_scope

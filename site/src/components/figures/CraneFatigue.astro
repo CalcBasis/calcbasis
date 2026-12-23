@@ -1,0 +1,12 @@
+---
+/** Stress in a detail over time. Slots: s1, s2, ds. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Stress in a crane detail that goes up and down with each lift, between the smallest and the largest stress.">
+  <Defs />
+  <path d="M50 20 V250" fill="none" stroke="#14232b" stroke-width="2" /><path d="M50 210 H416" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60 150 L90 70 L130 190 L170 70 L210 190 L250 70 L290 190 L330 70 L370 190 L400 120" fill="none" stroke="#b93a0a" stroke-width="2.5" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M50 70 H404 M50 190 H404" stroke-dasharray="5 4" /><line x1="310" y1="72" x2="310" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.s1} x={10} y={76} /><Sym s={l.s2} x={10} y={190} /></g><g class="sym load"><Sym s={l.ds} x={318} y={150} /></g><g class="note"><text x="60" y="30" text-anchor="start">stress</text><text x="414" y="230" text-anchor="end">time</text><text x="44" y="216" text-anchor="end">0</text></g>
+</svg>

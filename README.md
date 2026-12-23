@@ -80,9 +80,9 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,866** in total: 2,451 open source, 415 closed source in the hosted service |
-| **Verification cases** | **16,475**: 1,346 from published literature, 7,083 hand calculations, 700 cross-checks, 3,168 boundary and 4,178 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **2,894** in total: 2,479 open source, 415 closed source in the hosted service |
+| **Verification cases** | **16,667**: 1,363 from published literature, 7,161 hand calculations, 727 cross-checks, 3,198 boundary and 4,218 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
@@ -219,20 +219,27 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 14 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 42 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 6 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 3 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 5 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 7 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 11 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 6 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 3 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 7 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
 proportions, deflection and camber of box girders (IS 807), outrigger loads and pads, stability of fixed cranes (ISO 4304)
 and mobile cranes (ISO 4305), and rail clamps against the wind.
+Inertia and slewing forces, allowable stresses, welds, fatigue, plate buckling, single, built-up and tapered struts, box
+girder stresses, wheel load below the rail, rail diaphragms, wheel base and end carriages (IS 807).
+Equalizer beams, gantry frames and overhangs, lattice and telescopic booms, luffing cylinders, A-frames, wall jibs, cable
+cranes, tower crane masts, ties and tie rods, crawler ground pressure and lifts with two cranes, from statics.
 
 </details>
 
@@ -618,7 +625,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,451 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,479 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

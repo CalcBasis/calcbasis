@@ -1,0 +1,189 @@
+calculation: mechanical/K-1205
+cases:
+- id: K-1205-V1
+  title: Tower crane, 5 t at 40 m, 0.6 turns per minute
+  kind: hand_calculation
+  source: V = 2.513 m/s. β = 0.006·√150.8. a = V/6 s.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 40.0
+      unit: m
+    slewing_speed:
+      value: 0.6
+      unit: rpm
+    start_time:
+      value: 6.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      head_speed:
+        value: 2.51327412
+        unit: m/s
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 0.073679523
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_force:
+        value: 3.61274647
+        unit: kN
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.41887902
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_force:
+        value: 2.0943951
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 3.61274647
+        unit: kN
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 0.789568352
+        unit: kN
+        rel_tol: 1.0e-06
+      resultant:
+        value: 3.69802045
+        unit: kN
+        rel_tol: 1.0e-06
+      slewing_moment:
+        value: 144.509859
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outward_angle:
+        value: 0.922537762
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-1205-V2
+  title: Outward force from the angular speed
+  kind: cross_check
+  source: The same force as m·ω²·R.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 10.0
+      unit: m
+    slewing_speed:
+      value: 2.0
+      unit: rpm
+    start_time:
+      value: 6.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      outward_force:
+        value: 2.19324542
+        unit: kN
+        rel_tol: 1.0e-06
+      head_speed:
+        value: 2.0943951
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: K-1205-V3
+  title: 'Long start: the simple rule counts'
+  kind: hand_calculation
+  source: In 20 s the acceleration is small.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 40.0
+      unit: m
+    slewing_speed:
+      value: 0.6
+      unit: rpm
+    start_time:
+      value: 20.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 3.61274647
+        unit: kN
+        rel_tol: 1.0e-06
+      start_force:
+        value: 0.628318531
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1205-B1
+  title: Exactly 0.6 m/s² at the jib head
+  kind: boundary
+  source: The upper value of IS 807.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 40.0
+      unit: m
+    slewing_speed:
+      value: 0.6
+      unit: rpm
+    start_time:
+      value: 4.18879020479
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.6
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      start_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1205-V4
+  title: Start in 3 s
+  kind: hand_calculation
+  source: 0.84 m/s².
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 40.0
+      unit: m
+    slewing_speed:
+      value: 0.6
+      unit: rpm
+    start_time:
+      value: 3.0
+      unit: s
+  expect:
+    warnings:
+    - fast_start
+    results:
+      acceleration:
+        value: 0.837758041
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: K-1205-R1
+  title: Crane that does not turn
+  kind: reject
+  source: Zero speed.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    radius:
+      value: 40.0
+      unit: m
+    slewing_speed:
+      value: 0.0
+      unit: rpm
+    start_time:
+      value: 6.0
+      unit: s
+  expect_error: out_of_scope
