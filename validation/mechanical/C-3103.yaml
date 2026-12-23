@@ -1,0 +1,303 @@
+calculation: mechanical/C-3103
+cases:
+- id: C-3103-V1
+  title: Bridge pier of GEC 6, 3 m wide, 380 kPa
+  kind: published
+  source: 'FHWA GEC 6, Appendix B-1, Table B1-3: 30 mm. The manual adds rounded layers.'
+  inputs:
+    layers:
+    - thickness:
+        value: 2.1
+        unit: m
+      blows:
+        value: 24.0
+        unit: '1'
+      soil:
+        value: 4.0
+        unit: '1'
+      initial_stress:
+        value: 65.7
+        unit: kPa
+      stress_increase:
+        value: 209.0
+        unit: kPa
+    - thickness:
+        value: 4.7
+        unit: m
+      blows:
+        value: 36.0
+        unit: '1'
+      soil:
+        value: 2.0
+        unit: '1'
+      initial_stress:
+        value: 132.0
+        unit: kPa
+      stress_increase:
+        value: 60.8
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 30.0
+        unit: '1'
+      soil:
+        value: 2.0
+        unit: '1'
+      initial_stress:
+        value: 193.0
+        unit: kPa
+      stress_increase:
+        value: 26.6
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 26.0
+        unit: '1'
+      soil:
+        value: 1.0
+        unit: '1'
+      initial_stress:
+        value: 222.0
+        unit: kPa
+      stress_increase:
+        value: 15.2
+        unit: kPa
+    blow_count: corrected
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 30.0
+        unit: mm
+        rel_tol: 0.045
+      first_layer_index:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.01
+- id: C-3103-V2
+  title: The same pier, 6.1 m wide, 380 kPa
+  kind: published
+  source: 'FHWA GEC 6, Table B1-3: 41 mm.'
+  inputs:
+    layers:
+    - thickness:
+        value: 2.1
+        unit: m
+      blows:
+        value: 24.0
+        unit: '1'
+      soil:
+        value: 4.0
+        unit: '1'
+      initial_stress:
+        value: 65.7
+        unit: kPa
+      stress_increase:
+        value: 277.4
+        unit: kPa
+    - thickness:
+        value: 4.7
+        unit: m
+      blows:
+        value: 36.0
+        unit: '1'
+      soil:
+        value: 2.0
+        unit: '1'
+      initial_stress:
+        value: 132.0
+        unit: kPa
+      stress_increase:
+        value: 125.4
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 30.0
+        unit: '1'
+      soil:
+        value: 2.0
+        unit: '1'
+      initial_stress:
+        value: 193.0
+        unit: kPa
+      stress_increase:
+        value: 68.4
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 26.0
+        unit: '1'
+      soil:
+        value: 1.0
+        unit: '1'
+      initial_stress:
+        value: 222.0
+        unit: kPa
+      stress_increase:
+        value: 45.6
+        unit: kPa
+    blow_count: corrected
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 41.0
+        unit: mm
+        rel_tol: 0.02
+- id: C-3103-V3
+  title: Blows as measured
+  kind: hand_calculation
+  source: N_c = 20·√(95.76/50) = 27.7; between 69 and 90 on curve 3.
+  inputs:
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      blows:
+        value: 20.0
+        unit: '1'
+      soil:
+        value: 3.0
+        unit: '1'
+      initial_stress:
+        value: 50.0
+        unit: kPa
+      stress_increase:
+        value: 100.0
+        unit: kPa
+    blow_count: measured
+  expect:
+    no_warnings: true
+    results:
+      first_layer_blows:
+        value: 27.6781502
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_layer_index:
+        value: 85.1241155
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 11.2100138
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3103-B1
+  title: 'Shallow layer: twice the blows at most'
+  kind: boundary
+  source: '√(95.76/10) = 3.1 is cut to 2. N_c = 20 on curve 6: 41.'
+  inputs:
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      blows:
+        value: 10.0
+        unit: '1'
+      soil:
+        value: 6.0
+        unit: '1'
+      initial_stress:
+        value: 10.0
+        unit: kPa
+      stress_increase:
+        value: 90.0
+        unit: kPa
+    blow_count: measured
+  expect:
+    no_warnings: true
+    results:
+      first_layer_blows:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 24.3902439
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3103-B2
+  title: Beyond the end of the curve
+  kind: boundary
+  source: '90 blows: 300 at the end of curve 1.'
+  inputs:
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 90.0
+        unit: '1'
+      soil:
+        value: 1.0
+        unit: '1'
+      initial_stress:
+        value: 100.0
+        unit: kPa
+      stress_increase:
+        value: 900.0
+        unit: kPa
+    blow_count: corrected
+  expect:
+    no_warnings: true
+    results:
+      first_layer_index:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3103-R1
+  title: Very loose
+  kind: reject
+  source: Below the curves.
+  inputs:
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 3.0
+        unit: '1'
+      soil:
+        value: 1.0
+        unit: '1'
+      initial_stress:
+        value: 100.0
+        unit: kPa
+      stress_increase:
+        value: 90.0
+        unit: kPa
+    blow_count: corrected
+  expect_error: out_of_scope
+- id: C-3103-R2
+  title: Unknown soil number
+  kind: reject
+  source: 1 to 6 only.
+  inputs:
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      blows:
+        value: 20.0
+        unit: '1'
+      soil:
+        value: 7.0
+        unit: '1'
+      initial_stress:
+        value: 100.0
+        unit: kPa
+      stress_increase:
+        value: 90.0
+        unit: kPa
+    blow_count: corrected
+  expect_error: invalid_value

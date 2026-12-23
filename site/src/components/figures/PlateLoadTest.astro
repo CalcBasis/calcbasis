@@ -1,0 +1,15 @@
+---
+/** Plate load test and its curve. Slots: bp, pt, st, p0, pu, B. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 266" role="img" aria-label="Left: a jack presses a stiff plate on the soil. Right: the settlement grows with the pressure.">
+  <Defs />
+  <rect x="10" y="150" width="200" height="110" fill="#efe6d5" /><path d="M10 150 H210" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="70" y="138" width="80" height="12" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="98" y="92" width="24" height="46" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="16" y="70" width="188" height="22" fill="#dfe4e7" stroke="#14232b" stroke-width="1.5" /><rect x="24" y="92" width="8" height="120" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="188" y="92" width="8" height="120" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><line x1="110" y1="98" x2="110" y2="132" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M250 70 H430 M250 70 V250" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M250 70 L322 104 C360 124 378 160 388 244" fill="none" stroke="#b93a0a" stroke-width="2.5" /><circle cx="322" cy="104" r="5" fill="#14232b" />
+  <text x="430" y="30" text-anchor="end" font-size="13" fill="#3a4a52">pressure</text><text x="258" y="246" text-anchor="start" font-size="13" fill="#3a4a52">settlement</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.bp && <g><path d="M70 154 V186 M150 154 V186" /><line x1="72" y1="178" x2="148" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.pt && <g><path d="M322 104 V62" stroke-dasharray="5 4" /></g>}{l.st && <g><path d="M322 104 H242" stroke-dasharray="5 4" /></g>}{l.pu && <g><path d="M388 244 V62" stroke-dasharray="5 4" /></g>}</g>
+  <g class="sym"><Sym s={l.bp} x={102} y={200} /><Sym s={l.pt} x={312} y={54} /><Sym s={l.st} x={222} y={110} /><Sym s={l.pu} x={380} y={54} /></g>
+</svg>

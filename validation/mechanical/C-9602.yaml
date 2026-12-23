@@ -1,0 +1,218 @@
+calculation: mechanical/C-9602
+cases:
+- id: C-9602-V1
+  title: Added storey, building at rest
+  kind: hand_calculation
+  source: Δp = 200/4 = 50 kPa. Stress below the middle by integration over the base and the depth; ψ = 1.
+  inputs:
+    added_load:
+      value: 200.0
+      unit: kN
+    length:
+      value: 2.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    past_settlement:
+      value: 35.0
+      unit: mm
+    settlement_factor:
+      value: 1.0
+      unit: '1'
+    allowed_future_settlement:
+      value: 20.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      modulus:
+        value: 8.0
+        unit: MPa
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      added_pressure:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      added_settlement:
+        value: 10.9554235
+        unit: mm
+        rel_tol: 1.0e-05
+      final_settlement:
+        value: 45.9554235
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 54.7771176
+        unit: percent
+        rel_tol: 1.0e-05
+- id: C-9602-V2
+  title: Building that still settles
+  kind: hand_calculation
+  source: '80 % reached with 40 mm: 10 mm to come. The added part by integration with 0.8.'
+  inputs:
+    added_load:
+      value: 300.0
+      unit: kN
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    past_settlement:
+      value: 40.0
+      unit: mm
+    consolidation_degree:
+      value: 80.0
+      unit: percent
+    settlement_factor:
+      value: 0.8
+      unit: '1'
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 10.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      remaining_settlement_used:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      added_settlement:
+        value: 14.5120734
+        unit: mm
+        rel_tol: 1.0e-05
+      future_settlement:
+        value: 24.5120734
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9602-V3
+  title: Factor from the table
+  kind: hand_calculation
+  source: 'One layer of 7 MPa: mean modulus 7, ψ_s = 1.0.'
+  inputs:
+    added_load:
+      value: 300.0
+      unit: kN
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    past_settlement:
+      value: 20.0
+      unit: mm
+    remaining_settlement:
+      value: 5.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 9.0
+        unit: m
+      modulus:
+        value: 7.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      used_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 7.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_settlement:
+        value: 17.1451848
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9602-B1
+  title: All of the old settlement has happened
+  kind: boundary
+  source: 'U = 100 %: nothing is left.'
+  inputs:
+    added_load:
+      value: 300.0
+      unit: kN
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    past_settlement:
+      value: 20.0
+      unit: mm
+    consolidation_degree:
+      value: 100.0
+      unit: percent
+    settlement_factor:
+      value: 1.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 9.0
+        unit: m
+      modulus:
+        value: 7.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      remaining_settlement_used:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-9602-R1
+  title: Two statements on the same thing
+  kind: reject
+  source: Remaining settlement and degree.
+  inputs:
+    added_load:
+      value: 300.0
+      unit: kN
+    length:
+      value: 3.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    past_settlement:
+      value: 20.0
+      unit: mm
+    remaining_settlement:
+      value: 5.0
+      unit: mm
+    consolidation_degree:
+      value: 80.0
+      unit: percent
+    layers:
+    - thickness:
+        value: 9.0
+        unit: m
+      modulus:
+        value: 7.0
+        unit: MPa
+  expect_error: invalid_value

@@ -1,0 +1,190 @@
+calculation: mechanical/C-8102
+cases:
+- id: C-8102-V1
+  title: Moment and eccentric force
+  kind: cross_check
+  source: Amplitude of the complex equation F/(K − m·ω² + i·ω·c) with c = 2·ζ·√(K·m). With the moment 5 + 12·0.5,
+    K_ψ and J_ψ.
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    horizontal_force:
+      value: 12.0
+      unit: kN
+    force_eccentricity:
+      value: 0.5
+      unit: m
+    speed:
+      value: 500.0
+      unit: rpm
+    stiffness:
+      value: 1050000.0
+      unit: kN*m/rad
+    damping:
+      value: 0.08
+      unit: '1'
+    inertia:
+      value: 125.0
+      unit: t*m**2
+    point_x:
+      value: 2.0
+      unit: m
+    point_y:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 11.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rotation:
+        value: 1.54107495e-05
+        unit: rad
+        rel_tol: 1.0e-06
+      displacement_x:
+        value: 23.1161242
+        unit: um
+        rel_tol: 1.0e-06
+      displacement_y:
+        value: 30.821499
+        unit: um
+        rel_tol: 1.0e-06
+      total_displacement:
+        value: 38.5268737
+        unit: um
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 14.5867915
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8102-V2
+  title: Ground from the tables
+  kind: cross_check
+  source: Times 0.85.
+  inputs:
+    moment:
+      value: 11.0
+      unit: kN*m
+    speed:
+      value: 500.0
+      unit: rpm
+    stiffness:
+      value: 1050000.0
+      unit: kN*m/rad
+    damping:
+      value: 0.08
+      unit: '1'
+    inertia:
+      value: 125.0
+      unit: t*m**2
+    point_x:
+      value: 2.0
+      unit: m
+    point_y:
+      value: 1.5
+      unit: m
+    stiffness_source: calculated_ground
+  expect:
+    no_warnings: true
+    results:
+      rotation:
+        value: 1.30991371e-05
+        unit: rad
+        rel_tol: 1.0e-06
+- id: C-8102-B1
+  title: Point on the axis
+  kind: boundary
+  source: It does not move.
+  inputs:
+    moment:
+      value: 11.0
+      unit: kN*m
+    speed:
+      value: 500.0
+      unit: rpm
+    stiffness:
+      value: 1050000.0
+      unit: kN*m/rad
+    damping:
+      value: 0.08
+      unit: '1'
+    inertia:
+      value: 125.0
+      unit: t*m**2
+    point_x:
+      value: 0.0
+      unit: m
+    point_y:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_displacement:
+        value: 0.0
+        unit: um
+        abs_tol: 1.0e-09
+- id: C-8102-B2
+  title: Near resonance
+  kind: boundary
+  source: 'r = 1: D = 6.25.'
+  inputs:
+    moment:
+      value: 11.0
+      unit: kN*m
+    speed:
+      value: 875.207488734
+      unit: rpm
+    stiffness:
+      value: 1050000.0
+      unit: kN*m/rad
+    damping:
+      value: 0.08
+      unit: '1'
+    inertia:
+      value: 125.0
+      unit: t*m**2
+    point_x:
+      value: 1.0
+      unit: m
+    point_y:
+      value: 0.0
+      unit: m
+  expect:
+    warnings:
+    - resonance
+    results:
+      dynamic_factor:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8102-R1
+  title: Force through the axis
+  kind: reject
+  source: There is no moment.
+  inputs:
+    horizontal_force:
+      value: 12.0
+      unit: kN
+    speed:
+      value: 500.0
+      unit: rpm
+    stiffness:
+      value: 1050000.0
+      unit: kN*m/rad
+    damping:
+      value: 0.08
+      unit: '1'
+    inertia:
+      value: 125.0
+      unit: t*m**2
+    point_x:
+      value: 1.0
+      unit: m
+    point_y:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value

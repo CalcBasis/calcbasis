@@ -1,0 +1,368 @@
+calculation: mechanical/C-9205
+cases:
+- id: C-9205-V1
+  title: Example of the commentary
+  kind: published
+  source: 'Commentary of GB 50112: α = 0.289, c = 23.1 mm, ψ_w = 0.917, about 0.9 with d_a = 3.0 m.'
+  inputs:
+    site: flat
+    months:
+    - evaporation:
+        value: 21.0
+        unit: mm
+      rain:
+        value: 19.7
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 25.0
+        unit: mm
+      rain:
+        value: 21.8
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 51.8
+        unit: mm
+      rain:
+        value: 33.2
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 70.3
+        unit: mm
+      rain:
+        value: 108.3
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 90.9
+        unit: mm
+      rain:
+        value: 191.8
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 92.7
+        unit: mm
+      rain:
+        value: 213.2
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 116.9
+        unit: mm
+      rain:
+        value: 178.9
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 110.1
+        unit: mm
+      rain:
+        value: 142.0
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 74.7
+        unit: mm
+      rain:
+        value: 82.5
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 46.7
+        unit: mm
+      rain:
+        value: 89.2
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 28.1
+        unit: mm
+      rain:
+        value: 55.9
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+    - evaporation:
+        value: 21.1
+        unit: mm
+      rain:
+        value: 25.7
+        unit: mm
+      temperature:
+        value: 10.0
+        unit: degC
+  expect:
+    no_warnings: true
+    results:
+      cold_half_share:
+        value: 0.289
+        unit: '1'
+        rel_tol: 0.002
+      dry_surplus:
+        value: 23.1
+        unit: mm
+        rel_tol: 1.0e-06
+      wetness_factor_used:
+        value: 0.917
+        unit: '1'
+        rel_tol: 0.001
+      weather_depth:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      strong_depth:
+        value: 1.35
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 1.35
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9205-V2
+  title: Cold winter with frost
+  kind: hand_calculation
+  source: 'January, February and December are left out: α = 190/970, c = 395 mm, ψ_w = 0.5872; below the table,
+    5 m.'
+  inputs:
+    site: flat
+    months:
+    - evaporation:
+        value: 5.0
+        unit: mm
+      rain:
+        value: 4.0
+        unit: mm
+      temperature:
+        value: -8.0
+        unit: degC
+    - evaporation:
+        value: 8.0
+        unit: mm
+      rain:
+        value: 6.0
+        unit: mm
+      temperature:
+        value: -4.0
+        unit: degC
+    - evaporation:
+        value: 30.0
+        unit: mm
+      rain:
+        value: 15.0
+        unit: mm
+      temperature:
+        value: 3.0
+        unit: degC
+    - evaporation:
+        value: 80.0
+        unit: mm
+      rain:
+        value: 30.0
+        unit: mm
+      temperature:
+        value: 12.0
+        unit: degC
+    - evaporation:
+        value: 140.0
+        unit: mm
+      rain:
+        value: 50.0
+        unit: mm
+      temperature:
+        value: 18.0
+        unit: degC
+    - evaporation:
+        value: 170.0
+        unit: mm
+      rain:
+        value: 80.0
+        unit: mm
+      temperature:
+        value: 23.0
+        unit: degC
+    - evaporation:
+        value: 190.0
+        unit: mm
+      rain:
+        value: 150.0
+        unit: mm
+      temperature:
+        value: 25.0
+        unit: degC
+    - evaporation:
+        value: 170.0
+        unit: mm
+      rain:
+        value: 140.0
+        unit: mm
+      temperature:
+        value: 24.0
+        unit: degC
+    - evaporation:
+        value: 110.0
+        unit: mm
+      rain:
+        value: 70.0
+        unit: mm
+      temperature:
+        value: 18.0
+        unit: degC
+    - evaporation:
+        value: 60.0
+        unit: mm
+      rain:
+        value: 30.0
+        unit: mm
+      temperature:
+        value: 11.0
+        unit: degC
+    - evaporation:
+        value: 20.0
+        unit: mm
+      rain:
+        value: 10.0
+        unit: mm
+      temperature:
+        value: 2.0
+        unit: degC
+    - evaporation:
+        value: 6.0
+        unit: mm
+      rain:
+        value: 3.0
+        unit: mm
+      temperature:
+        value: -5.0
+        unit: degC
+  expect:
+    warnings:
+    - very_dry
+    results:
+      cold_half_share:
+        value: 0.195876289
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_surplus:
+        value: 395.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wetness_factor_used:
+        value: 0.587143814
+        unit: '1'
+        rel_tol: 1.0e-06
+      weather_depth:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9205-V3
+  title: Slope of 10°
+  kind: hand_calculation
+  source: d_a = 3.25 m between 3.5 and 3.0; 0.45·3.25 + 4·tan(10°) + 0.30.
+  inputs:
+    wetness_factor:
+      value: 0.85
+      unit: '1'
+    site: slope
+    slope_angle:
+      value: 10.0
+      unit: deg
+    edge_distance:
+      value: 6.0
+      unit: m
+    depth:
+      value: 2.6
+      unit: m
+    base_capacity:
+      value: 180.0
+      unit: kPa
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      weather_depth:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 2.46780792
+        unit: m
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 210.4
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9205-B1
+  title: Slope with the crest 10 m away
+  kind: boundary
+  source: The slope adds 0.30 m only.
+  inputs:
+    wetness_factor:
+      value: 0.6
+      unit: '1'
+    site: slope
+    slope_angle:
+      value: 14.0
+      unit: deg
+    edge_distance:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 2.55
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9205-R1
+  title: Steep slope
+  kind: reject
+  source: 20° is above 14°.
+  inputs:
+    wetness_factor:
+      value: 0.8
+      unit: '1'
+    site: slope
+    slope_angle:
+      value: 20.0
+      unit: deg
+    edge_distance:
+      value: 8.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-9205-R2
+  title: No climate
+  kind: reject
+  source: Neither months nor a coefficient.
+  inputs:
+    site: flat
+  expect_error: missing_input

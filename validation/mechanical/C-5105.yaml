@@ -1,0 +1,265 @@
+calculation: mechanical/C-5105
+cases:
+- id: C-5105-V1
+  title: Panel of 6 by 8 m
+  kind: cross_check
+  source: Needed depth by bisection, area for the shear summed over strips.
+  inputs:
+    net_pressure:
+      value: 350.0
+      unit: kPa
+    short_span:
+      value: 6.0
+      unit: m
+    long_span:
+      value: 8.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 530.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: two_way
+  expect:
+    results:
+      needed_depth:
+        value: 476.559624
+        unit: mm
+        rel_tol: 1.0e-05
+      punching_force:
+        value: 11999.26
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_capacity:
+        value: 13730.1164
+        unit: kN
+        rel_tol: 1.0e-06
+      shear:
+        value: 3864.315
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 3681.8782
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 104.954993
+        unit: percent
+        rel_tol: 1.0e-06
+      least_height:
+        value: 428.571429
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5105-V2
+  title: Square panel with a thick slab
+  kind: cross_check
+  source: Needed depth by bisection, area for the shear summed over strips.
+  inputs:
+    net_pressure:
+      value: 600.0
+      unit: kPa
+    short_span:
+      value: 8.4
+      unit: m
+    long_span:
+      value: 8.4
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1130.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    panel: two_way
+  expect:
+    no_warnings: true
+    results:
+      needed_depth:
+        value: 842.445296
+        unit: mm
+        rel_tol: 1.0e-05
+      punching_force:
+        value: 22619.76
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_capacity:
+        value: 34909.7936
+        unit: kN
+        rel_tol: 1.0e-06
+      shear:
+        value: 5654.94
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 6994.35052
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.8501088
+        unit: percent
+        rel_tol: 1.0e-06
+      least_height:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5105-V3
+  title: One-way panel
+  kind: hand_calculation
+  source: V = 200·3/2 = 300 kN/m; V_R = 0.7·1.43·430 = 430.4 kN/m.
+  inputs:
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    short_span:
+      value: 3.0
+      unit: m
+    long_span:
+      value: 9.0
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 430.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: one_way
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 430.43
+        unit: kN
+        rel_tol: 1.0e-06
+      least_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.6977441
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5105-B1
+  title: Slab of exactly 1/14 of the span
+  kind: boundary
+  source: 7 m over 14 is 500 mm.
+  inputs:
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    short_span:
+      value: 7.0
+      unit: m
+    long_span:
+      value: 7.0
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 430.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: two_way
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5105-B2
+  title: Effective depth exactly as punching needs
+  kind: boundary
+  source: The punching force then equals the capacity.
+  inputs:
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    short_span:
+      value: 6.0
+      unit: m
+    long_span:
+      value: 7.0
+      unit: m
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 499.610695261
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: two_way
+  expect:
+    results:
+      punching_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5105-R1
+  title: Sides swapped
+  kind: reject
+  source: The short side comes first.
+  inputs:
+    net_pressure:
+      value: 350.0
+      unit: kPa
+    short_span:
+      value: 8.0
+      unit: m
+    long_span:
+      value: 6.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 530.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: two_way
+  expect_error: invalid_value
+- id: C-5105-R2
+  title: Slab deeper than half the span
+  kind: reject
+  source: No section lies between the beams.
+  inputs:
+    net_pressure:
+      value: 350.0
+      unit: kPa
+    short_span:
+      value: 1.0
+      unit: m
+    long_span:
+      value: 6.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 530.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    panel: two_way
+  expect_error: out_of_scope

@@ -1,0 +1,290 @@
+calculation: mechanical/C-2205
+cases:
+- id: C-2205-V1
+  title: UFC 3-220-20, Figure 5-19
+  kind: published
+  source: '4 × 8 ft, stiff clay 2000 psf over 400 psf: N_cms 2.53, N_cmc 4.21, N 3.37, q_ult 7240 psf, net allowable
+    2396 psf (rounded there).'
+  inputs:
+    width:
+      value: 1.2192
+      unit: m
+    length:
+      value: 2.4384
+      unit: m
+    depth:
+      value: 1.2192
+      unit: m
+    layer_thickness:
+      value: 1.2192
+      unit: m
+    unit_weight:
+      value: 19.6359329807
+      unit: kN/m**3
+    upper_strength:
+      value: 95.76051796
+      unit: kPa
+    lower_strength:
+      value: 19.152103592
+      unit: kPa
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      n_c:
+        value: 3.37
+        unit: '1'
+        rel_tol: 0.002
+      ultimate_capacity:
+        value: 346.653075
+        unit: kPa
+        rel_tol: 0.002
+      allowable_net:
+        value: 129.085178
+        unit: kPa
+        rel_tol: 0.002
+      strength_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2205-V2
+  title: UFC 3-220-20, Figure 5-23, sand over clay
+  kind: published
+  source: 'Strip 4 ft, 5 ft of sand with φ 34° and K_s 4 over clay of 1600 psf: 14,204 psf, less than 22,250 psf
+    for the sand (with rounded factors).'
+  inputs:
+    method: sand_over_clay
+    width:
+      value: 1.2192
+      unit: m
+    depth:
+      value: 1.2192
+      unit: m
+    layer_thickness:
+      value: 1.524
+      unit: m
+    unit_weight:
+      value: 19.6359329807
+      unit: kN/m**3
+    lower_strength:
+      value: 76.608414368
+      unit: kPa
+    friction_angle:
+      value: 34.0
+      unit: deg
+    punching_coefficient:
+      value: 4.0
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 680.091199
+        unit: kPa
+        rel_tol: 0.002
+      upper_capacity:
+        value: 1065.33576
+        unit: kPa
+        rel_tol: 0.02
+      governs_lower:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2205-V3
+  title: Slip circles, softer clay below
+  kind: cross_check
+  source: Smallest value of a separate search over the circle centres; H/B = 0.75, ratio 0.4.
+  inputs:
+    method: slip_circles
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    layer_thickness:
+      value: 1.5
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    upper_strength:
+      value: 50.0
+      unit: kPa
+    lower_strength:
+      value: 20.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      n_c:
+        value: 4.12556885
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_capacity:
+        value: 224.278443
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: C-2205-V4
+  title: Nearly even clay
+  kind: hand_calculation
+  source: 'Ratio 0.8, strip: 0.9·min(1.5·0.5 + 4.112, 5.14) = 4.3758.'
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+    layer_thickness:
+      value: 1.0
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    upper_strength:
+      value: 50.0
+      unit: kPa
+    lower_strength:
+      value: 40.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      n_c:
+        value: 4.3758
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 218.79
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_net:
+        value: 72.93
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2205-B1
+  title: Stiffer clay below, square footing
+  kind: boundary
+  source: 'The gain is left out: 6.05.'
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    layer_thickness:
+      value: 0.5
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    upper_strength:
+      value: 40.0
+      unit: kPa
+    lower_strength:
+      value: 100.0
+      unit: kPa
+  expect:
+    warnings:
+    - gain_left_out
+    results:
+      n_c:
+        value: 6.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_ultimate_capacity:
+        value: 242.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2205-B2
+  title: Deep second layer
+  kind: boundary
+  source: 'H/B = 4: only the upper clay counts.'
+  inputs:
+    width:
+      value: 1.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+    layer_thickness:
+      value: 4.0
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    upper_strength:
+      value: 50.0
+      unit: kPa
+    lower_strength:
+      value: 5.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      n_c:
+        value: 5.14
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2205-R1
+  title: Short footing on sand
+  kind: reject
+  source: The formula is for strips.
+  inputs:
+    method: sand_over_clay
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    layer_thickness:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    lower_strength:
+      value: 40.0
+      unit: kPa
+    friction_angle:
+      value: 35.0
+      unit: deg
+    punching_coefficient:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: C-2205-R2
+  title: Upper strength missing
+  kind: reject
+  source: Clay over clay needs both.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    layer_thickness:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    lower_strength:
+      value: 40.0
+      unit: kPa
+  expect_error: missing_input

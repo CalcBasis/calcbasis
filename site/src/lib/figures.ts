@@ -31,7 +31,28 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'separator-heights' | 'level-settings' | 'agitator-shaft'
   | 'water-boot' | 'plate-pack' | 'oil-basin' | 'upright-decanter' | 'liquid-distributor' | 'bag-filter' | 'deaerator' | 'batch-vessels'
   | 'flash-tank' | 'three-phase-drum' | 'aerated-tank' | 'jet-tank' | 'cyclone-dimensions' | 'thickener' | 'open-expansion-tank' | 'suction-vessel' | 'seal-drum'
-  | 'tray-column' | 'sieve-tray' | 'packed-tower' | 'stage-diagram' | 'countercurrent-stages' | 'ribbon-mixer' | 'static-mixer' | 'settling-basin' | 'centrifuge-bowl' | 'filter-cake' | 'settling-suspension';
+  | 'tray-column' | 'sieve-tray' | 'packed-tower' | 'stage-diagram' | 'countercurrent-stages' | 'ribbon-mixer' | 'static-mixer' | 'settling-basin' | 'centrifuge-bowl' | 'filter-cake' | 'settling-suspension'
+  | 'rock-envelope' | 'split-footing' | 'micropile-void' | 'under-reamed-pile' | 'frost-pile' | 'low-strain' | 'machine-tool-block' | 'two-columns' | 'grout-hole' | 'pit-wells'
+  | 'needle-beam' | 'tilted-building' | 'blow-record' | 'lifting-loops' | 'drop-pit' | 'shock-pulse' | 'pressed-pile' | 'shear-uplift' | 'thrust-block' | 'quake-wall'
+  | 'encased-base' | 'thickened-footing' | 'enlarged-footing' | 'sloped-pour' | 'benched-pit' | 'ring-cap-piles' | 'ground-anchor' | 'stressed-anchor' | 'anchor-plate' | 'leg-piers'
+  | 'chimney-footing' | 'turbine-base' | 'crane-piles' | 'block-anchors' | 'ground-wetting' | 'treated-depth' | 'slope-footing-depth' | 'fill-layers' | 'preload-fill' | 'drop-hammer'
+  | 'stone-column-bulge' | 'wall-point-load' | 'excavation-base' | 'embedded-footing' | 'turbine-frame' | 'force-by-speed' | 'frame-two-mass' | 'hammer-block' | 'two-mass-hammer' | 'ground-decay'
+  | 'corner-punch' | 'slab-wheels' | 'group-raft' | 'pile-types' | 'test-curve-limit' | 'pile-tests' | 'wall-on-piles' | 'cap-forces' | 'cap-spread' | 'trapezoid-footing'
+  | 'strap-footing' | 'crossing-strips' | 'high-socket' | 'pocket-forces' | 'shear-friction' | 'round-plate' | 'raft-band' | 'raft-bend' | 'box-foundation' | 'capacity-design'
+  | 'chemical-attack' | 'fatigue-cycles' | 'two-layers' | 'footing-on-slope' | 'liquefaction-treatment' | 'cyclic-stress' | 'soft-clay-below' | 'resistance-bars' | 'spt-pile' | 'pile-hammer'
+  | 'driving-stress' | 'auger-pile' | 'micropile-parts' | 'micropile-group' | 'belled-pile' | 'neutral-plane' | 'p-y-curve' | 'pile-rows' | 'cap-passive' | 'load-test-curve'
+  | 'cap-soil' | 'raked-piles' | 'grouted-pile' | 'cone-pile' | 'liquefied-pile' | 'basement-piles' | 'weak-layer-piles' | 'lateral-group' | 'steel-piles' | 'raft-punching'
+  | 'circle-load' | 'pile-stress' | 'plain-section' | 'cone-footing' | 'jointed-rock-base' | 'pad-uplift' | 'base-key' | 'long-slope' | 'guy-plate' | 'frost-lift'
+  | 'pit-rebound' | 'sloping-rock' | 'floor-load' | 'creep-curve' | 'staged-load' | 'drain-field' | 'bridge-settlement' | 'leaning-tower' | 'sand-water' | 'rock-waves'
+  | 'plasticity-chart' | 'energy-curve' | 'test-scatter' | 'cone-test' | 'vane-test' | 'shear-wave-test' | 'plate-load-test' | 'strip-embankment' | 'cracked-slab' | 'inertia-block'
+  | 'exchanger-piers' | 'leg-on-slab' | 'bolt-pockets' | 'anchor-cone' | 'anchor-edge' | 'glued-bar' | 'crane-base' | 'gravity-wall' | 'cantilever-wall' | 'soil-cushion'
+  | 'treated-ground' | 'column-pattern' | 'growth-curve' | 'mass-block' | 'pump-trucks' | 'footing-pit' | 'machine-block' | 'block-layers' | 'pile-springs' | 'block-twist'
+  | 'block-parts' | 'block-size' | 'run-up-curve' | 'frequency-bands' | 'two-orders' | 'cap-moment' | 'tri-cap' | 'cap-cone' | 'cap-corner' | 'cap-truss'
+  | 'cap-edge' | 'rock-anchors' | 'float-anchors' | 'cap-sections' | 'free-pile' | 'round-section' | 'tension-pile' | 'pipe-pile-section' | 'pipe-head' | 'pile-lift'
+  | 'pile-cage' | 'lateral-pile' | 'broms-pile' | 'fixity-pile' | 'head-springs' | 'group-settlement' | 'pile-block' | 'drilled-shaft' | 'negative-friction' | 'uplift-pile'
+  | 'anti-float-piles' | 'pile-group' | 'pile-spacing' | 'pile-cap-plan' | 'layered-pile' | 'open-pile' | 'rock-socket' | 'raft-punch' | 'raft-shear' | 'beam-raft-slab'
+  | 'raft-bars' | 'raft-strips' | 'basement-wall' | 'wall-panel' | 'cracked-wall' | 'uplift-slab' | 'tank-in-ground' | 'round-slab' | 'plate-and-footing' | 'footing-on-springs'
+  | 'beam-on-springs' | 'raft-stiffness' | 'raft-plan' | 'footing-actions' | 'cover-detail' | 'raft-pit' | 'round-footing-tilt' | 'pedestal-section' | 'anchor-lap';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -3222,6 +3243,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { n: 'n_s', f: 'f_ak', i: 'i_s' },
     caption: 'The storeys, the capacity f_ak of the bearing layer and the slope i_s of the layers decide.',
   },
+  'mechanical/C-1002': {
+    figure: 'footing-actions', title: 'Loads that reach a footing',
+    labels: { Ng: 'N_G', Ni: 'N_i', Mi: 'M_i', N2: 'N_k2', e: 'e_k' },
+    caption: 'Left: the permanent load and the variable actions. Right: load and moment together act like one load off the centre.',
+  },
+  'mechanical/C-1003': {
+    figure: 'footing-actions', title: 'Loads that reach a footing',
+    labels: { Ng: 'N_D', Ni: 'N_L', Mi: 'M_W', N2: 'N_s2', e: 'e_s' },
+    caption: 'Left: dead load, live load and the moment from wind. Right: load and moment together act like one load off the centre.',
+  },
   'mechanical/C-1005': {
     figure: 'footing-weight', title: 'Footing, soil and water',
     labels: { d: 'd', hw: 'h_w', A: 'A', G: 'G_k', U: 'U' },
@@ -3242,6 +3273,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { zd: 'z_d', dm: 'd_min', hm: 'h_max' },
     caption: 'The soil freezes from the top. Frozen soil below the base can lift the footing.',
   },
+  'mechanical/C-1009': {
+    figure: 'capacity-design', title: 'Column that yields above a strong footing',
+    labels: { N: 'N_max', M: 'M_Fd', V: 'V_Fd', R: 'R_d' },
+    caption: 'The red zone yields and takes up energy. The footing must stay stronger than this zone.',
+  },
   'mechanical/C-1101': {
     figure: 'phase-block', title: 'Grains, water and air in a soil',
     labels: { g: 'γ', w: 'w', e: 'e', n: 'n' },
@@ -3257,15 +3293,35 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'N' },
     caption: 'A hammer falls on the rods and drives the sampler into the soil. The blows for the last 300 mm count.',
   },
+  'mechanical/C-1104': {
+    figure: 'rock-waves', title: 'Waves through cracked and whole rock',
+    labels: { vm: 'v_pm', vr: 'v_pr', f: 'f_rk' },
+    caption: 'Cracks slow the wave down. The core in the press shows how hard the rock itself is.',
+  },
+  'mechanical/C-1105': {
+    figure: 'plasticity-chart', title: 'Plasticity chart',
+    labels: { wl: 'w_L', ip: 'I_p', ia: 'I_A' },
+    caption: 'Clay lies above the red line and silt below it. To the right of 50 % the soil takes up much water.',
+  },
   'mechanical/C-1106': {
     figure: 'oedometer-curve', title: 'Curve of an oedometer test',
     labels: { e1: 'e_1', e2: 'e_2', p1: 'p_1', p2: 'p_2', a: 'a' },
     caption: 'The steeper the curve between the two pressures, the more the soil is compressed.',
   },
+  'mechanical/C-1107': {
+    figure: 'energy-curve', title: 'Energy of the test and its two lines',
+    labels: { sp: 'σ_p', s0: 'σ_v0', W: 'W', p: 'p' },
+    caption: 'The two dashed lines meet at the old pressure of the clay. From there on it gives way much more.',
+  },
   'mechanical/C-1108': {
     figure: 'soil-modulus', title: 'Soil with and without support at the sides',
     labels: { E: 'E', Es: 'E_s', K0: 'K_0' },
     caption: 'Left: free sides, elastic modulus. Right: in a stiff ring, compression modulus. The ring presses back.',
+  },
+  'mechanical/C-1201': {
+    figure: 'test-scatter', title: 'Tests, mean and characteristic line',
+    labels: { cm: 'c_m', ck: 'c_k', pm: 'φ_m', pk: 'φ_k' },
+    caption: 'Grey lines are the tests and blue is their mean. The red line for the design lies lower.',
   },
   'mechanical/C-1202': {
     figure: 'blow-count', title: 'Test with its corrections',
@@ -3276,6 +3332,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'blow-count', title: 'Blow count at a depth',
     labels: { N: 'N_60', sv: "σ'_v" },
     caption: 'Dense sand has a high friction angle and needs many blows. So does sand deep in the ground.',
+  },
+  'mechanical/C-1204': {
+    figure: 'cone-test', title: 'Cone in the ground',
+    labels: { qc: 'q_c', fs: 'f_s', u2: 'u_2', sv: 'σ_v0' },
+    caption: 'The cone feels the resistance at its tip, the friction on its sleeve and the water pressure behind the tip.',
+  },
+  'mechanical/C-1205': {
+    figure: 'vane-test', title: 'Vane in soft clay',
+    labels: { T: 'T_max', D: 'D', H: 'H', su: 's_u' },
+    caption: 'The blades cut out the dashed cylinder. The clay holds on to its side, top and bottom.',
+  },
+  'mechanical/C-1206': {
+    figure: 'plasticity-chart', title: 'Index tests of a clay',
+    labels: { wl: 'w_L', ip: 'I_p' },
+    caption: 'The two water limits place a clay in this chart. The formulas start from the same numbers.',
+  },
+  'mechanical/C-1207': {
+    figure: 'shear-wave-test', title: 'Wave test and loss of stiffness',
+    labels: { vs: 'v_s', sv: 'σ_v', g: 'γ', G0: 'G_0', G: 'G' },
+    caption: 'The wave hardly strains the soil, so it shows the highest stiffness. Under real loads the soil is softer.',
+  },
+  'mechanical/C-1208': {
+    figure: 'plate-load-test', title: 'Plate test and its curve',
+    labels: { bp: 'b_p', pt: 'f_t', st: 's_t', pu: 'p_u' },
+    caption: 'The black dot marks the pressure that counts as safe. At the end the plate sinks quickly.',
+  },
+  'mechanical/C-1210': {
+    figure: 'rock-envelope', title: 'Strength line of broken rock',
+    labels: { sn: "σ '", tau: 'τ', ci: 'c_i', phi: 'φ_i' },
+    caption: 'The curve is the strength. The dashed line touches it at your stress and gives the friction angle and the cohesion.',
   },
   'mechanical/C-1301': {
     figure: 'soil-column', title: 'Stress that grows with the depth',
@@ -3297,6 +3383,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p2: 'p_2', p1: 'p_1', b: 'b', z: 'z', s1: 'σ_1', s2: 'σ_2' },
     caption: 'The two dots lie below the corners of the loaded area, on the lighter and on the heavier side.',
   },
+  'mechanical/C-1305': {
+    figure: 'circle-load', title: 'Round base with uneven pressure',
+    labels: { p1: 'p_1', p2: 'p_2', d: 'd', x: 'x', z: 'z', s: 'σ_z' },
+    caption: 'The point lies x beside the middle and z below the base. Drawn without a hole.',
+  },
+  'mechanical/C-1306': {
+    figure: 'strip-embankment', title: 'Embankment and a point below',
+    labels: { q: 'q', b: 'b', a: 'a', z: 'z', x: 'x', sz: 'σ_z' },
+    caption: 'The load is full below the crest and falls to zero along the slopes.',
+  },
   'mechanical/C-1307': {
     figure: 'stress-below', title: 'Mean of the stress over the depth',
     labels: { am: 'α_m', b: 'b', z: 'z' },
@@ -3306,6 +3402,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'load-spread', title: 'Simple spread and elastic stress',
     labels: { p: 'p_0', b: 'b', z: 'z', th: 'θ', s: 'σ_θ', sc: 'σ_c' },
     caption: 'The simple rule puts an even stress between the dashed lines. The blue curve shows the elastic stress, drawn downwards.',
+  },
+  'mechanical/C-1310': {
+    figure: 'pile-stress', title: 'Pile that loads the soil below',
+    labels: { Q: 'Q', l: 'l', d: 'd', z: 'z', r: 'r', s: 'σ_z', a: 'α', b: 'β' },
+    caption: 'The arrows on the shaft and at the tip show where the load enters the soil.',
   },
   'mechanical/C-1401': {
     figure: 'rebar-section', title: 'Where the strengths act in a section',
@@ -3352,6 +3453,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F: 'F', a: 'a', b: 'b', ca: 'c_a', cb: 'c_b', Ab: 'A_2' },
     caption: 'The load spreads into the concrete around it, but only as far as the nearest edge allows.',
   },
+  'mechanical/C-1410': {
+    figure: 'plain-section', title: 'Plain concrete with a force beside the middle',
+    labels: { N: 'N', M: 'M', V: 'V', e: 'e_0', h: 'h' },
+    caption: 'Only the red part of the section carries the force. The rest counts for nothing.',
+  },
   'mechanical/C-1411': {
     figure: 'rebar-anchorage', title: 'Straight bar, hook and lap',
     labels: { la: 'l_a', lh: 'l_h', ll: 'l_l', d: 'd' },
@@ -3366,6 +3472,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'slab-bars', title: 'Bars at the bottom of a footing',
     labels: { h: 'h', d: 'd', s: 's_max', db: 'φ', A: 'A_min' },
     caption: 'The bars, drawn as red dots, need the steel A_min on each metre and lie no further apart than s_max.',
+  },
+  'mechanical/C-1414': {
+    figure: 'cracked-slab', title: 'Cracks on the side in tension',
+    labels: { M: 'M_q', w: 'w_max', c: 'c_s', h: 'h', h0: 'h_0', d: 'd' },
+    caption: 'The steel crosses the cracks and keeps them narrow. The width counts at the surface.',
+  },
+  'mechanical/C-1415': {
+    figure: 'cracked-slab', title: 'Cracks of a slab in bending',
+    labels: { M: 'M', w: 'w_k', c: 'c', h: 'h', h0: 'd', d: 'φ', sr: 's_r', x: 'x' },
+    caption: 'Many narrow cracks are better than a few wide ones. The dashed line parts pressure from tension.',
+  },
+  'mechanical/C-1416': {
+    figure: 'cover-detail', title: 'Cover of the bars in a footing',
+    labels: { c: 'c', cs: 'c', f: 'φ' },
+    caption: 'The cover c runs from the surface of the concrete to the outermost bar. It does not include the blinding layer.',
+  },
+  'mechanical/C-1417': {
+    figure: 'chemical-attack', title: 'Footing in salty ground water',
+    labels: { s: 'c_S', cl: 'c_Cl', ph: 'pH' },
+    caption: 'Sulfate and acid eat the concrete. Chloride goes through the cover and makes the steel rust.',
+  },
+  'mechanical/C-1418': {
+    figure: 'fatigue-cycles', title: 'Changing moment and the cracked section',
+    labels: { Mx: 'M_max', Mn: 'M_min', b: 'b', h0: 'h_0', x: 'x_0', As: 'A_s' },
+    caption: 'The concrete in the red zone presses. The bars at the bottom pull, and their stress goes up and down.',
   },
   'mechanical/C-2001': {
     figure: 'footing-pressure', title: 'Soil pressure below an eccentric load',
@@ -3427,6 +3558,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', z: 'z', d: 'd', th: 'θ', pk: 'p_k', pz: 'p_z', pcz: 'p_cz' },
     caption: 'The weak layer gets the spread pressure of the footing and the weight of the soil above it.',
   },
+  'mechanical/C-2108': {
+    figure: 'footing-depth', title: 'Foundation and the soil around it',
+    labels: { b: 'b', d: 'd', gm: 'γ_0', g: 'γ', phi: 'φ_k', c: 'c_k', fa: 'f_ak' },
+    caption: 'The soil above the base holds the soil below in place. Both weights count.',
+  },
   'mechanical/C-2201': {
     figure: 'bearing-failure', title: 'Footing that breaks into the ground',
     labels: { q: 'q_ult', b: 'B_f', d: 'D_f', dw: 'D_W', c: 'c', phi: 'φ', ga: 'γ_a', gb: 'γ' },
@@ -3442,6 +3578,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { V: 'V', H: 'H', b: 'B', d: 'D_f', eta: 'η', be: 'β', g: 'γ' },
     caption: 'A horizontal force, a tilted base and falling ground all make it easier for the soil to slip away to one side.',
   },
+  'mechanical/C-2205': {
+    figure: 'two-layers', title: 'Footing on two layers of soil',
+    labels: { q: 'q_ult', B: 'B', D: 'D', H1: 'H_1', s1: 's_u1', s2: 's_u2' },
+    caption: 'The dashed line is a slip surface. The soft layer weakens the footing as soon as the line reaches it.',
+  },
+  'mechanical/C-2206': {
+    figure: 'footing-on-slope', title: 'Footing beside a slope',
+    labels: { q: 'q_ult', B: 'B_f', D: 'D_f', b: 'b', H: 'H_s', a: 'β' },
+    caption: 'The soil fails toward the slope, where less soil holds it back.',
+  },
+  'mechanical/C-2208': {
+    figure: 'cone-footing', title: 'Footing and cone test',
+    labels: { qc: 'q_c', B: 'B', Df: 'D_f', qd: 'q_d' },
+    caption: 'The cone feels the soil just below the base. This is the soil that must carry the footing.',
+  },
+  'mechanical/C-2209': {
+    figure: 'jointed-rock-base', title: 'Foundation on rock',
+    labels: { p: 'p', B: 'B' },
+    caption: 'The table value depends on the kind of rock and on how many joints cross it.',
+  },
+  'mechanical/C-2210': {
+    figure: 'footing-forces', title: 'Factored loads on a footing',
+    labels: { N: 'V', Q: 'H', F1: 'R_t', Ep: 'R_ep' },
+    caption: 'The ground answers with friction below the base. The soil in front helps only if it stays there.',
+  },
+  'mechanical/C-2211': {
+    figure: 'pad-uplift', title: 'Pad with the earth it lifts',
+    labels: { T: 'T', B: 'B', D: 'D', Wf: 'W_f', Ws: 'W_s', th: 'θ', Bt: 'B_t' },
+    caption: 'The earth between the dashed lines goes up with the pad. Its weight is the main resistance.',
+  },
+  'mechanical/C-2303': {
+    figure: 'slope-edge', title: 'Footing beside a slope',
+    labels: { a: 'x_b', b: 'B_f', d: 'D_f', be: 'ω' },
+    caption: 'At four widths from the crest the slope has no more influence.',
+  },
   'mechanical/C-2304': {
     figure: 'bearing-failure', title: 'Footing that breaks into the ground',
     labels: { q: 'q_d', b: 'B', d: 'D_f', dw: 'D_w', c: 'c', phi: 'φ', ga: 'γ_a', gb: 'γ' },
@@ -3451,6 +3622,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pressure-settlement', title: 'Pressure that the settlement allows',
     labels: { p1: 'p_1', p2: 'p_2', s1: 's_1', s2: 's_2', sa: 's_a', qs: 'q_s' },
     caption: 'The blue line runs from the permissible settlement to the curve and up to the pressure.',
+  },
+  'mechanical/C-2306': {
+    figure: 'jointed-rock-base', title: 'Foundation on rock with joints',
+    labels: { p: 'p', B: 'B_f', S: 'S', dl: 'δ', Df: 'D_f' },
+    caption: 'Close and open joints make the rock weaker. The load should press straight on them.',
   },
   'mechanical/C-2401': {
     figure: 'footing-forces', title: 'Forces along the ground',
@@ -3462,10 +3638,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'F', Q: 'H', M: 'M', G: 'G', b: 'b', h: 'h_H', x: 'x_F' },
     caption: 'The footing tips about the red dot. The loads hold it with their distance from this edge.',
   },
+  'mechanical/C-2403': {
+    figure: 'base-key', title: 'Wall with a key below its base',
+    labels: { V: 'V', H: 'H', B: 'B', a: 'a_k', h: 'h_k', Pp: 'P_p' },
+    caption: 'The dashed line is where the soil must break before the wall can slide.',
+  },
   'mechanical/C-2405': {
     figure: 'slope-edge', title: 'Footing at the top of a slope',
     labels: { a: 'a', b: 'b', d: 'd', be: 'β', H: 'H_s' },
     caption: 'The distance counts from the outer edge of the base to the edge of the slope.',
+  },
+  'mechanical/C-2406': {
+    figure: 'long-slope', title: 'Slice of a long slope',
+    labels: { be: 'β', z: 'z', hw: 'h_w', T: 'τ' },
+    caption: 'Every slice looks the same, so one slice is enough. The red dashed line is the slip plane.',
   },
   'mechanical/C-2407': {
     figure: 'uplift-cone', title: 'Soil body above a footing',
@@ -3477,10 +3663,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F: 'F', ht: 'h_t', b: 'd', Gf: 'G_f', Ve: 'V_e' },
     caption: 'The soil has to shear along the dashed surface before the footing comes up.',
   },
+  'mechanical/C-2409': {
+    figure: 'guy-plate', title: 'Buried plate of a guy rope',
+    labels: { F: 'F', th: 'θ', b: 'b', ht: 'h_t', G: 'G_e', a0: 'α_0' },
+    caption: 'The plate is square to the rope. The dashed body of earth must be lifted before the rope gives way.',
+  },
   'mechanical/C-2412': {
     figure: 'floating-basement', title: 'Basement below the water level',
     labels: { hw: 'h_w', h1: 'h_1', h2: 'h_2', G: 'G', S: 'S', A: 'A', tb: 't_b' },
     caption: 'The water lifts the whole base slab. Its overhang also carries the soil beside the walls.',
+  },
+  'mechanical/C-2414': {
+    figure: 'frost-lift', title: 'Pile and footing in frozen ground',
+    labels: { Gk: 'G_k', zd: 'z_d', d: 'd', Ph: 'P_h', ph: 'p_h', Rt: 'R_ta' },
+    caption: 'Left: the frost pulls the pile up along its sides. Right: the frost pushes from below.',
   },
   'mechanical/C-2501': {
     figure: 'seismic-footing', title: 'Footing in an earthquake',
@@ -3492,10 +3688,40 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { du: 'd_u', dw: 'd_w', db: 'd_b' },
     caption: 'A thick cover and a deep water table keep the building safe, even if the sand below liquefies.',
   },
+  'mechanical/C-2503': {
+    figure: 'liquefaction-treatment', title: 'Treated ground and a pile',
+    labels: { b: 'b', db: 'd_b', dl: 'd_l', hf: 'h_f', wf: 'w_f', ls: 'l_s' },
+    caption: 'The blue layer liquefies. Treat it below the footing, or take piles through it into firm soil.',
+  },
+  'mechanical/C-2505': {
+    figure: 'cyclic-stress', title: 'Sand in an earthquake',
+    labels: { z: 'z', sv: 'σ_e', x: 'x_1', r: 'CRR', a: 'a_g' },
+    caption: 'A point above the red curve liquefies. The curve moves with the size of the earthquake.',
+  },
+  'mechanical/C-2506': {
+    figure: 'cyclic-stress', title: 'Sand in an earthquake',
+    labels: { z: 'z', sv: 'σ_e', t: 'τ_e', x: 'N_1', r: 'r_c', a: 'α' },
+    caption: 'The more blows the test needs, the more shaking the sand can take.',
+  },
+  'mechanical/C-2508': {
+    figure: 'soft-clay-below', title: 'Building above soft clay',
+    labels: { b: 'b', hf: 'h_f', w: 'W_S', fak: 'f_ak' },
+    caption: 'Shaking weakens the soft clay below the firm layer. A thick firm layer protects the building.',
+  },
   'mechanical/C-2509': {
     figure: 'footing-forces', title: 'Forces in an earthquake',
     labels: { N: 'N_Ed', Q: 'V_Ed', F1: 'F_Rd', Ep: 'E_30' },
     caption: 'Friction at the base and a part of the soil pressure in front, both in blue, work against the horizontal force.',
+  },
+  'mechanical/C-2510': {
+    figure: 'footing-forces', title: 'Forces on the strip in an earthquake',
+    labels: { N: 'N_Ed', Q: 'V_Ed' },
+    caption: 'The horizontal force also tilts the footing. The moment M_Ed counts at the middle of the base.',
+  },
+  'mechanical/C-2512': {
+    figure: 'seismic-footing', title: 'Structure in an earthquake',
+    labels: { p: 'p', pm: 'p_max', f: 'f_aE' },
+    caption: 'A tall structure presses hard on one edge. The other edge may lift off only a little, or not at all.',
   },
   'mechanical/C-3001': {
     figure: 'settlement-layers', title: 'Footing on soil layers',
@@ -3512,6 +3738,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { s1: 's_1', sa: 's_a', zn: 'z_n', x2: 'x_j' },
     caption: 'Below the first footing the stress of the neighbour, in blue, comes on top of its own.',
   },
+  'mechanical/C-3004': {
+    figure: 'pit-rebound', title: 'Open pit',
+    labels: { pc: 'p_c', sc: 's_c', b: 'b', z: 'z_n' },
+    caption: 'The dashed line is the bottom as it was dug. Without the soil above, the ground bulges up.',
+  },
+  'mechanical/C-3005': {
+    figure: 'pit-rebound', title: 'Building in the pit',
+    labels: { sc: 's_c', p: 'p', sr: 's_r' },
+    caption: 'The weight of the building presses the raised ground back down.',
+  },
+  'mechanical/C-3006': {
+    figure: 'sloping-rock', title: 'Soil over sloping rock',
+    labels: { b: 'b', h: 'h', i: 'i', sz: 's_z' },
+    caption: 'Where the soil is thick it settles more. The rock below keeps the stress together.',
+  },
+  'mechanical/C-3007': {
+    figure: 'raft-pit', title: 'Raft at the bottom of a pit',
+    labels: { p: 'p', d: 'd', zr: 'z_r', b: 'b', E: 'E_si', E2: 'E_ri' },
+    caption: 'The rebound of the pit reaches down to the dashed line. Every layer has one modulus for first loading and one for rebound.',
+  },
+  'mechanical/C-3008': {
+    figure: 'settlement-layers', title: 'Raft on soil layers',
+    labels: { p: 'p_k', b: 'b', zn: 'z_n' },
+    caption: 'Each layer adds its part. Below the depth z_n the soil hardly settles.',
+  },
+  'mechanical/C-3009': {
+    figure: 'floor-load', title: 'Goods beside a column',
+    labels: { q: 'q_i', p: 'p_i', b: 'b', d: 'd', sg: 's_g', bq: 'b_q' },
+    caption: 'The goods press the inner edge of the footing down, so the column leans into the hall.',
+  },
+  'mechanical/C-3010': {
+    figure: 'round-footing-tilt', title: 'Round footing before and after it settles',
+    labels: { p: 'p_0', M: 'M', d: 'd', di: 'd_i', s1: 's_1', s2: 's_2', s: 's', rm: 'r_m' },
+    caption: 'The dashed line shows the footing before it settled. For a ring, s counts at the red point in the middle of its width.',
+  },
   'mechanical/C-3101': {
     figure: 'settlement-dish', title: 'Ground surface after loading',
     labels: { p: 'p', b: 'B', sc: 'S_c', sk: 'S_k', sr: 'S_r' },
@@ -3522,15 +3783,50 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'B_f', p: 'p', po: 'p_o', dip: 'D_IP', di: 'D_I', izp: 'I_zp' },
     caption: 'The width of the coloured area shows how much a slice of sand at this depth adds to the settlement.',
   },
+  'mechanical/C-3103': {
+    figure: 'sand-water', title: 'Footing and blow test',
+    labels: { N: 'N_i', p: 'Δ σ_i', s: 's' },
+    caption: 'The rod on the right counts the blows in each layer. Many blows mean firm soil that settles little.',
+  },
+  'mechanical/C-3104': {
+    figure: 'sand-water', title: 'Footing on sand with ground water',
+    labels: { p: 'p', B: 'B', dw: 'd_w', s: 's', N: 'N' },
+    caption: 'The rod on the right counts the blows. Water near the base makes the sand weaker.',
+  },
   'mechanical/C-3105': {
     figure: 'clay-layer', title: 'Clay layer under a new load',
     labels: { H: 'H', dp: 'Δ p', p: 'p_i' },
     caption: 'The load presses the layer together. The stresses count at the middle of the layer.',
   },
+  'mechanical/C-3106': {
+    figure: 'clay-layer', title: 'Clay that settles under a load',
+    labels: { H: 'H_t' },
+    caption: 'Below a footing the clay can also move sideways. The water pressure in it is then lower than in the test.',
+  },
+  'mechanical/C-3107': {
+    figure: 'creep-curve', title: 'Settlement over time',
+    labels: { tp: 't_p', t: 't', ss: 's_s' },
+    caption: 'On the red part water leaves the soil. On the blue part the grains slowly find a closer order.',
+  },
+  'mechanical/C-3109': {
+    figure: 'footing-depth', title: 'Footing below the ground',
+    labels: { b: 'B', d: 'D' },
+    caption: 'The soil above the base helps to carry the load, so a deep footing settles less.',
+  },
   'mechanical/C-3201': {
     figure: 'clay-layer', title: 'Water that leaves the clay',
     labels: { H: 'H', Hd: 'H_d' },
     caption: 'The clay settles as fast as the water gets out. With sand on both sides the longest way is half the thickness.',
+  },
+  'mechanical/C-3203': {
+    figure: 'staged-load', title: 'Load in stages and the answer of the ground',
+    labels: { dp: 'Δ p_i', ta: 't_ai', tb: 't_bi', t: 't', U: 'U_t' },
+    caption: 'The red line is the load. The blue line lags behind, because the water needs time to leave.',
+  },
+  'mechanical/C-3204': {
+    figure: 'drain-field', title: 'Drains in soft clay',
+    labels: { l: 'l', de: 'd_e', dw: 'd_w', L: 'L' },
+    caption: 'Water flows sideways to the nearest drain and then up to the sand. The dashed circle is the ground that one drain serves.',
   },
   'mechanical/C-3301': {
     figure: 'frame-settlement', title: 'Two columns that sink by different amounts',
@@ -3542,10 +3838,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', s1: 's_1', s2: 's_2', th: 'tan θ' },
     caption: 'The tilt is the difference between the two edges over the size of the base.',
   },
+  'mechanical/C-3303': {
+    figure: 'bridge-settlement', title: 'Bridge with a pier that sinks',
+    labels: { s: 's_i', dh: 'δ_h', th: 'θ' },
+    caption: 'The dashed line is the deck as it was built. The bend depends on the settlement and the span.',
+  },
+  'mechanical/C-3304': {
+    figure: 'frame-settlement', title: 'Two columns that sink by different amounts',
+    labels: { s2: 's', l: 'L' },
+    caption: 'The dashed lines show the frame before it settled. The largest settlement and the difference both have limits.',
+  },
   'mechanical/C-3305': {
     figure: 'tilted-footing', title: 'Rigid footing under a load and a moment',
     labels: { N: 'N', M: 'M_B', b: 'B', s1: 's_max', s2: 's_min', th: 'θ_B' },
     caption: 'The load pushes the footing down, and the moment makes one edge sink deeper than the other.',
+  },
+  'mechanical/C-3306': {
+    figure: 'leaning-tower', title: 'Tower on ground that gave way',
+    labels: { H: 'H', hg: 'h_g', G: 'G', u: 'u_t', s: 'Δ s', b: 'b', dM: 'Δ M' },
+    caption: 'The weight no longer acts above the middle of the base. This adds the moment shown in red.',
   },
   'mechanical/C-4001': {
     figure: 'plain-footing', title: 'Load that spreads inside the footing',
@@ -3556,6 +3867,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'plain-footing', title: 'Overhang of a plain footing',
     labels: { b2: 'b_2', H: 'H_0', pk: 'p_j' },
     caption: 'The soil pressure below the overhang shears it off along the face of the wall.',
+  },
+  'mechanical/C-4003': {
+    figure: 'plain-footing', title: 'Footing without bars',
+    labels: { b: 'B', b0: 'c_1', b2: 'a', H: 't', pk: 'q_u' },
+    caption: 'The part beside the column bends upward under the soil pressure.',
   },
   'mechanical/C-4004': {
     figure: 'plain-footing', title: 'Overhang of a plain footing',
@@ -3592,10 +3908,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'l', b: 'b', bb: 'b_b', s: 's', lam: 'A_sb' },
     caption: 'The steel A_sb of the short bars lies in a band as wide as the short side, below the column.',
   },
+  'mechanical/C-4105': {
+    figure: 'local-pressure', title: 'Load spreading below a column',
+    labels: { F: 'N', a: 'a', b: 'b', Ab: 'A_b' },
+    caption: 'The dashed line is the area A_b over which the load may spread. It has the same centre as the column.',
+  },
   'mechanical/C-4106': {
     figure: 'footing-details', title: 'Sizes that the rules limit',
     labels: { he: 'h_e', i: 'i', tc: 't_c', c: 'c', ds: 'd_s', b: 'b', h: 'h', s: 's' },
     caption: 'The lean concrete below the footing keeps the bars clean and allows a smaller cover.',
+  },
+  'mechanical/C-4108': {
+    figure: 'resistance-bars', title: 'Effect and resistance in both cases',
+    labels: { s1: 'S_d', r1: 'R_d', s2: 'S_E', r2: 'R_E' },
+    caption: 'Red is the effect of the loads, grey is the resistance. The case with the smaller gap governs.',
   },
   'mechanical/C-4109': {
     figure: 'top-bars', title: 'Slab that is pulled up',
@@ -3642,6 +3968,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { R: 'R', Fs: 'F_s', ze: 'z_e', h: 'h', c1: 'c_1', ce: 'c_e', db: 'φ' },
     caption: 'The soil force R near the edge pulls on the bar with F_s. Only the short end of the bar holds this pull.',
   },
+  'mechanical/C-4304': {
+    figure: 'split-footing', title: 'Footing on rock',
+    labels: { N: 'N_Ed', c: 'c', b: 'b', H: 'H', Fs: 'F_s' },
+    caption: 'The load spreads from the column to the rock. The bars across take the force that pulls the footing apart.',
+  },
   'mechanical/C-4306': {
     figure: 'pad-shear', title: 'Pad footing and its sections',
     labels: { N: 'N', M: 'M', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', d: 'd', b0: 'u' },
@@ -3657,6 +3988,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N1: 'N_1', N2: 'N_2', s: 's', a: 'a', L: 'L', B: 'B', q: 'q_u', xr: 'x_r' },
     caption: 'The line in the middle is the place of the common load. The footing reaches equally far to both sides of it.',
   },
+  'mechanical/C-4402': {
+    figure: 'trapezoid-footing', title: 'Two columns on a footing that gets wider',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', s: 's', L: 'L', B1: 'B_1', B2: 'B_2', xr: 'x_r', q: 'q_s' },
+    caption: 'The dashed line marks the resultant of both loads. The middle of the footing area lies on the same line.',
+  },
+  'mechanical/C-4403': {
+    figure: 'strap-footing', title: 'Edge footing tied to the next footing',
+    labels: { N1: 'N_1', N2: 'N_2', s: 's', e: 'e', b1: 'b_1', b2: 'b_2', R1: 'R_1', R2: 'R_2', V: 'V' },
+    caption: 'The red line is the boundary. The beam lifts the inner footing a little, which holds the edge footing straight.',
+  },
   'mechanical/C-4404': {
     figure: 'strip-beam', title: 'Beam below a row of columns',
     labels: { N: 'N_i', x: 'x_i', p1: 'p_1', p2: 'p_2', Mb: 'M_b', Mt: 'M_t' },
@@ -3666,6 +4007,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'strip-beam', title: 'Beam below a row of columns',
     labels: { N: 'N_i', x: 'x_i', p1: 'p_1', p2: 'p_2', Mb: 'M_b', Mt: 'M_t' },
     caption: 'The soil reaction runs in a straight line from p_1 to p_2 and balances the column loads.',
+  },
+  'mechanical/C-4407': {
+    figure: 'crossing-strips', title: 'Two strips that cross below a column',
+    labels: { N: 'N', Nx: 'N_x', Ny: 'N_y', bx: 'b_x', by: 'b_y', ax: 'a_x', ay: 'a_y' },
+    caption: 'The stiffer strip takes more of the load. The red square belongs to both strips.',
   },
   'mechanical/C-4408': {
     figure: 'strip-section', title: 'Section across the strip footing',
@@ -3677,10 +4023,35 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'N', N2: 'N', l: 'l', q: 'q', h: 'h', As: 'A_s' },
     caption: 'The force N can pull or press. The load q of a wall bends the beam. The same bars A_s lie at the top and at the bottom.',
   },
+  'mechanical/C-4501': {
+    figure: 'pedestal-section', title: 'Pedestal and its section',
+    labels: { N: 'N', M: 'M', h: 'h', b: 'b', as: 'a_s', As: 'A_s1', s: 's' },
+    caption: 'The bars A_s1 stand on each of the two sides across the moment. Bars at half depth only hold the ties.',
+  },
+  'mechanical/C-4502': {
+    figure: 'pedestal-section', title: 'Pedestal and its section',
+    labels: { N: 'P_u', M: 'M_u', h: 'h', b: 'b', as: 'a_s', As: 'd', s: 's' },
+    caption: 'Half of the bars count on each of the two sides across the moment. The ties lie no further apart than s.',
+  },
+  'mechanical/C-4503': {
+    figure: 'anchor-lap', title: 'Anchor beside the bars of a pedestal',
+    labels: { T: 'T_u', ha: 'h_a', ct: 'c_t', ls: 'l_s', lg: 'l_g', g: 'g', th: 'θ' },
+    caption: 'The dashed struts carry the force from the anchor head to the bars. Above that point the bars need the length l_s.',
+  },
   'mechanical/C-4504': {
     figure: 'socket-footing', title: 'Column in its socket',
     labels: { h: 'h', h1: 'h_1', a1: 'a_1', t: 't', h2: 'h_2', H: 'H' },
     caption: 'The gap around the column and the 50 mm below it are filled with fine concrete.',
+  },
+  'mechanical/C-4505': {
+    figure: 'high-socket', title: 'Socket on a high pedestal',
+    labels: { h: 'h', t: 't', H: 'H', h3: 'h_3', b3: 'b_3', Al: 'A_l', As: 'A_s', st: 's_t' },
+    caption: 'The pedestal is an upright concrete post with bars on all sides. The socket on its top holds the column.',
+  },
+  'mechanical/C-4506': {
+    figure: 'pocket-forces', title: 'Column in a pocket',
+    labels: { Fv: 'F_v', Fh: 'F_h', M: 'M', F1: 'F_1', F2: 'F_2', F3: 'F_3', h: 'h', l: 'l', As: 'A_s' },
+    caption: 'The two side forces work against each other and stop the column from tipping. Bars around the top tie the walls together.',
   },
   'mechanical/C-4507': {
     figure: 'starter-bars', title: 'Starter bars in the footing',
@@ -3691,6 +4062,1136 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'embedded-plate', title: 'Plate with anchor bars in concrete',
     labels: { V: 'V', N: 'N', M: 'M', z: 'z', t: 't', d: 'd' },
     caption: 'The bars hold the plate against shear, tension and moment. The distance z lies between the outer layers.',
+  },
+  'mechanical/C-4509': {
+    figure: 'lifting-loops', title: 'Lifting loops',
+    labels: { Gk: 'G_k', T: 'T', al: 'α', d: 'd', ln: 'l_n' },
+    caption: 'Each loop pulls with two legs. Hooks at the ends hold them in the concrete.',
+  },
+  'mechanical/C-4510': {
+    figure: 'encased-base', title: 'Column foot in concrete',
+    labels: { M: 'M', V: 'V', hs: 'h_s', ce: 'c_e', He: 'H_e', Lr: 'L_r', As: 'A_s' },
+    caption: 'The column hands its moment to the concrete at the top ties. The red bars bring it to the foundation.',
+  },
+  'mechanical/C-4511': {
+    figure: 'shear-friction', title: 'Joint between two concrete parts',
+    labels: { Vu: 'V_u', Nc: 'N_c', Avf: 'A_vf', af: 'α_f', Ac: 'A_c' },
+    caption: 'When the upper part slides, it also climbs a little on the rough face. That stretches the bars, and they press the joint together.',
+  },
+  'mechanical/C-4601': {
+    figure: 'round-slab', title: 'Round slab below a ring wall',
+    labels: { N: 'N', M: 'M', p: 'p', r1: 'r_1', r2: 'r_2', r3: 'r_3' },
+    caption: 'All radii run from the centre. The pressure p counts halfway along the outer overhang.',
+  },
+  'mechanical/C-4602': {
+    figure: 'round-slab', title: 'Ring slab below a ring wall',
+    labels: { N: 'N', M: 'M', p: 'p', r1: 'r_1', r2: 'r_2', r3: 'r_3', r4: 'r_4' },
+    caption: 'All radii run from the centre. The pressure p counts halfway along the outer overhang.',
+  },
+  'mechanical/C-4603': {
+    figure: 'round-slab', title: 'Slab of a footing with a ring wall',
+    labels: { N: 'N', M: 'M', p: 'p', r1: 'r_1', r2: 'r_2', r3: 'r_3', r4: 'r_4', h: 'h', h1: 'h_1' },
+    caption: 'The slab is h thick at the wall and h_1 at its outer edge. A round slab has no hole.',
+  },
+  'mechanical/C-4608': {
+    figure: 'round-plate', title: 'Round slab with a column',
+    labels: { N: 'N_c', a: 'a', c: 'c', p: 'p', M0: 'M_0', Mr: 'M_r', r: 'r' },
+    caption: 'The red curve is the bending moment along the slab. It is largest below the column.',
+  },
+  'mechanical/C-5001': {
+    figure: 'plate-and-footing', title: 'Test plate and footing',
+    labels: { p: 'p', s: 's', Bp: 'B_p', b: 'b' },
+    caption: 'The shaded soil feels most of the load. Below a wide footing it reaches much deeper than below the plate.',
+  },
+  'mechanical/C-5002': {
+    figure: 'footing-on-springs', title: 'Soil turned into springs',
+    labels: { B: 'B', t: 't', E: 'E_s', k: 'k_s' },
+    caption: 'The springs stand for the soil. Their stiffness for each square metre is k_s.',
+  },
+  'mechanical/C-5003': {
+    figure: 'footing-on-springs', title: 'Soil turned into springs',
+    labels: { q: 'q', s: 's_i', k: 'k_s' },
+    caption: 'The springs sink by the same amount as the soil under the same pressure.',
+  },
+  'mechanical/C-5004': {
+    figure: 'beam-on-springs', title: 'Beam on springs and its settlement',
+    labels: { P: 'N_i', M: 'M_i', w: 'w_j', k: 'k_s', L: 'L', x: 'x_i', y: 'y' },
+    caption: 'The blue line shows the settlement y of the beam. The soil pressure is highest where it sinks most.',
+  },
+  'mechanical/C-5006': {
+    figure: 'round-plate', title: 'Slab on soft ground',
+    labels: { N: 'N', a: 'a', c: 'c', h: 'h', p: 'p_0', M0: 'M_0', Mr: 'M_r', r: 'r', w: 'w_a' },
+    caption: 'The ground pushes hardest below the column, where the slab sinks most.',
+  },
+  'mechanical/C-5007': {
+    figure: 'raft-stiffness', title: 'Stiff and flexible raft',
+    labels: { d: 'd', b: 'b', l: 'l' },
+    caption: 'A stiff raft spreads the load evenly. Below a flexible raft the pressure gathers at the columns.',
+  },
+  'mechanical/C-5101': {
+    figure: 'raft-plan', title: 'Plan of the raft',
+    labels: { L: 'L', B: 'B', ex: 'e_x', ey: 'e_y', x: 'x_i', N: 'N_i' },
+    caption: 'The thin lines cross at the centre of the raft. The red point is the resultant of all loads.',
+  },
+  'mechanical/C-5102': {
+    figure: 'raft-punch', title: 'Column on a raft with its critical section',
+    labels: { N: 'N', M: 'M_c', p: 'p_n', a: 'h_c', b: 'b_c', c1: 'c_1', c2: 'c_2', h: 'h_0' },
+    caption: 'The dashed rectangle is the critical section, half of the effective depth away from the column. At an edge or a corner it is open on the outer side.',
+  },
+  'mechanical/C-5103': {
+    figure: 'raft-punch', title: 'Core on a raft with its critical section',
+    labels: { N: 'N', M: 'M', p: 'p_n', a: 'a_c', b: 'b_c', h: 'h_0' },
+    caption: 'The block stands for the whole core. The dashed rectangle is the critical section around it.',
+  },
+  'mechanical/C-5104': {
+    figure: 'raft-shear', title: 'Shear beside a support',
+    labels: { l: 'l', c: 'c', h: 'h_0', V: 'V_s', p: 'p_n' },
+    caption: 'The pressure on the shaded part, from the section at h_0 to the middle of the bay, makes the shear.',
+  },
+  'mechanical/C-5105': {
+    figure: 'beam-raft-slab', title: 'Panel between four beams',
+    labels: { l1: 'l_n1', l2: 'l_n2', h: 'h_0', V: 'V_s' },
+    caption: 'The dashed line is the critical section for punching, at half of h_0 from the beams. The pressure on the shaded area makes the shear beside the long beam.',
+  },
+  'mechanical/C-5106': {
+    figure: 'raft-bars', title: 'Raft with its bars',
+    labels: { h: 'h', l: 'l', At: 'A_st', Ab: 'A_sbt', As: 'A_sb' },
+    caption: 'A_sb counts all bottom bars at a column, those that run through and those that stop.',
+  },
+  'mechanical/C-5107': {
+    figure: 'raft-strips', title: 'Column strip and middle strips',
+    labels: { l1: 'l_1', l2: 'l_2', bs: 'b_cs', c1: 'c_1', c2: 'c_2' },
+    caption: 'The shaded band is the column strip. The moments act along l_1.',
+  },
+  'mechanical/C-5108': {
+    figure: 'raft-band', title: 'Bars of the raft beside a column',
+    labels: { hc: 'h_c', bc: 'b_c', be: 'b_e', Ae: 'A_e', M: 'M_e' },
+    caption: 'The red band has the width of the column and a bit more on both sides. Its bars lie closer together.',
+  },
+  'mechanical/C-5110': {
+    figure: 'raft-bend', title: 'Tower and low hall on one raft',
+    labels: { s1: 's_1', sm: 's_m', s2: 's_2', L: 'L', D: 'Δ', sp: 's_p', lp: 'l_p' },
+    caption: 'The dashed line joins the ends of the raft. The deflection is the gap between this line and the middle of the raft.',
+  },
+  'mechanical/C-5201': {
+    figure: 'box-foundation', title: 'Box foundation below a tall building',
+    labels: { L: 'L', B: 'B', H: 'H', h: 'h', ln: 'l_n1', to: 't_o', ti: 't_i', Aw: 'A_w' },
+    caption: 'The walls and slabs make a stiff box. In plan you see how much wall the box has.',
+  },
+  'mechanical/C-5301': {
+    figure: 'corner-punch', title: 'Corner column on a raft',
+    labels: { c1: 'c_1', c2: 'c_2', ax: 'a_x', ay: 'a_y', v: 'v_u', Mx: 'M_x', My: 'M_y' },
+    caption: 'The red line is the critical section. It lies d/2 from the column and runs out to both edges of the raft.',
+  },
+  'mechanical/C-5302': {
+    figure: 'strip-beam', title: 'Strip of a raft below columns',
+    labels: { N: 'P_i', p2: 'p_max', Mb: 'M_i', Mt: 'M_m' },
+    caption: 'The strip bends down below the columns and up between them.',
+  },
+  'mechanical/C-5304': {
+    figure: 'slab-wheels', title: 'Wheels on a slab',
+    labels: { F: 'F_i', p: 'p_i', h: 'h', k: 'k', s: 'σ_b', w: 'w_max' },
+    caption: 'The dashed blue line is the bent slab, drawn far too deep. The red lines mark where the lower face pulls apart most.',
+  },
+  'mechanical/C-5401': {
+    figure: 'basement-wall', title: 'Pressure on a basement wall',
+    labels: { q: 'q', H: 'H', dt: 'd_t', dw: 'd_w', pt: 'p_T', pb: 'p_B', VT: 'V_T' },
+    caption: 'The pressure grows faster below the ground water. The floor at the top holds the wall with the force V_T.',
+  },
+  'mechanical/C-5402': {
+    figure: 'wall-panel', title: 'Wall between cross walls',
+    labels: { L: 'L', H: 'H', pt: 'p_T', pb: 'p_B', h: 'h' },
+    caption: 'Red bars lie on the inside in the middle of the panel. Blue bars lie on the side of the soil along the held edges.',
+  },
+  'mechanical/C-5403': {
+    figure: 'cracked-wall', title: 'Cracks on the face in tension',
+    labels: { M: 'M_q', h: 'h', h0: 'h_0', cs: 'c_s', w: 'w_max' },
+    caption: 'The cracks open towards the face where the bars lie. They are drawn far too wide.',
+  },
+  'mechanical/C-5404': {
+    figure: 'uplift-slab', title: 'Slab between two footings',
+    labels: { hw: 'h_w', l: 'l_1', c: 'c_1', h: 'h', p: 'q_n' },
+    caption: 'The water lifts the slab, and the footings with their columns hold it down.',
+  },
+  'mechanical/C-5406': {
+    figure: 'cracked-wall', title: 'Cracks in a tank wall',
+    labels: { M: 'M', h: 'D', cs: 'c', w: 'w' },
+    caption: 'The cracks open towards the face where the bars lie. They are drawn far too wide.',
+  },
+  'mechanical/C-5407': {
+    figure: 'tank-in-ground', title: 'Empty tank below ground water',
+    labels: { L: 'L', H: 'H', tw: 't_w', tb: 't_b', a: 'a', hw: 'h_w', hr: 'h_r' },
+    caption: 'Water presses on the whole underside of the base slab. The soil on the roof and on the overhang helps to hold the tank.',
+  },
+  'mechanical/C-6001': {
+    figure: 'pile-group', title: 'Cap on three piles',
+    labels: { F: 'F_k', G: 'G_k', M: 'M_x', H: 'H_x', h: 'h', Nmax: 'N_kmax', Nmin: 'N_kmin', N: 'N_k' },
+    caption: 'The load on a pile changes in a straight line from one side of the cap to the other. The pile in the centre gets the mean load.',
+  },
+  'mechanical/C-6002': {
+    figure: 'pile-group', title: 'Loads that are checked',
+    labels: { Nmax: 'N_kmax', N: 'N_k', Hi: 'H_ik' },
+    caption: 'The mean load N_k and the largest load N_kmax each have their own limit.',
+  },
+  'mechanical/C-6003': {
+    figure: 'cap-soil', title: 'Cap on piles and soil',
+    labels: { N: 'N_k', Ra: 'R_a', fc: 'f_ak', s: 's_a', d: 'd', B: 'B_c', l: 'l' },
+    caption: 'The small arrows are the soil that helps the piles. Only a part of its strength counts.',
+  },
+  'mechanical/C-6004': {
+    figure: 'pile-spacing', title: 'Distance between two piles',
+    labels: { s: 's_min', d: 'd', D: 'D' },
+    caption: 'The distance is measured between the centres. D is the diameter of the bell, if there is one.',
+  },
+  'mechanical/C-6005': {
+    figure: 'raked-piles', title: 'Group with raked piles',
+    labels: { V: 'V', H: 'H', M: 'M', x: 'x_i', be: 'β_i', N: 'N_max', Q: 'Q_max' },
+    caption: 'The angle β_i is positive for the row on the right. All loads act at the level of the pile heads.',
+  },
+  'mechanical/C-6007': {
+    figure: 'pile-cap-plan', title: 'Plan of the cap',
+    labels: { L: 'L', B: 'B', s: 's', a: 'a_e', d: 'd' },
+    caption: 'The grid of piles with the column in the centre. The picture shows n_x = 3 and n_y = 2.',
+  },
+  'mechanical/C-6101': {
+    figure: 'layered-pile', title: 'Pile in soil layers',
+    labels: { N: 'N_k', d: 'd', l: 'l_i', qs: 'q_si', qp: 'q_p' },
+    caption: 'Friction acts along the shaft in each layer, and the soil below presses on the tip.',
+  },
+  'mechanical/C-6103': {
+    figure: 'layered-pile', title: 'Bored pile with a bell',
+    labels: { N: 'N_k', d: 'd', D: 'D', l: 'l_i', qs: 'q_si', qp: 'q_p', ls: 'l_s' },
+    caption: 'Below the dashed line, over two diameters above the bell, the friction does not count.',
+  },
+  'mechanical/C-6104': {
+    figure: 'open-pile', title: 'Open tip with its plug of soil',
+    labels: { d: 'd', d1: 'd_1', hb: 'h_b', qs: 'q_si', qp: 'q_p' },
+    caption: 'The plug inside the pile carries a part of the tip resistance. The part grows with the depth h_b in the firm layer.',
+  },
+  'mechanical/C-6105': {
+    figure: 'rock-socket', title: 'Pile socketed into rock',
+    labels: { N: 'N_k', d: 'd', hr: 'h_r', l: 'l_i', qs: 'q_si', f: 'f_rk' },
+    caption: 'The rock carries on the side of the socket and below the tip. ζ_r covers both.',
+  },
+  'mechanical/C-6106': {
+    figure: 'grouted-pile', title: 'Pile with grout around its tip',
+    labels: { N: 'N_k', d: 'd', l: 'l', lg: 'l_g', qs: 'q_si', qp: 'q_pk', z: 'z_g' },
+    caption: 'The red body is the grout. The soil is stronger over the whole length l_g, not only where the grout is.',
+  },
+  'mechanical/C-6107': {
+    figure: 'cone-pile', title: 'Pile and cone test',
+    labels: { N: 'N_k', d: 'd', l: 'l_i', qs: 'q_sm', p1: 'p_1', p2: 'p_2', p: 'p_i' },
+    caption: 'The values p_1 and p_2 are means just above and just below the tip. They set the tip resistance.',
+  },
+  'mechanical/C-6108': {
+    figure: 'liquefied-pile', title: 'Pile through wet sand',
+    labels: { N: 'N_E1', hu: 'd_c', d: 'd', l: 'l_L', qs: 'q_si', psi: 'ψ_l', qp: 'q_pk' },
+    caption: 'In the blue layer the friction falls by the factor ψ_l, down to zero in loose sand.',
+  },
+  'mechanical/C-6109': {
+    figure: 'basement-piles', title: 'Building with a basement on piles',
+    labels: { H: 'H', df: 'd_f', V0: 'V_0', V1: 'V_1' },
+    caption: 'The soil beside the basement takes the part of V_0 that the piles do not take.',
+  },
+  'mechanical/C-6110': {
+    figure: 'weak-layer-piles', title: 'Load that spreads to a weak layer',
+    labels: { F: 'F_k', A: 'B_0', t: 't', z: 'z', th: 'θ', qs: 'q_si', sz: 'σ_z' },
+    caption: 'The dashed line is the block of piles and soil. Below the tips the load spreads at the angle θ.',
+  },
+  'mechanical/C-6111': {
+    figure: 'open-pile', title: 'Pipe pile with an open tip',
+    labels: { d: 'd', t: 't', hb: 'h_b', qs: 'q_si', qp: 'q_p' },
+    caption: 'The concrete ring gets the full tip resistance, the plug only a part of it.',
+  },
+  'mechanical/C-6201': {
+    figure: 'layered-pile', title: 'Driven pile in sand layers',
+    labels: { N: 'N', d: 'b', l: 'Δ d_i', qs: 'φ_i', qp: 'p_t' },
+    caption: 'Each layer holds the shaft by friction. The soil below the toe carries the rest.',
+  },
+  'mechanical/C-6202': {
+    figure: 'layered-pile', title: 'Driven pile in clay layers',
+    labels: { N: 'N', d: 'b', l: 'l_i', qs: 's_ui', qp: 'q_p' },
+    caption: 'The strength of each clay layer, times its factor α_i, holds the shaft.',
+  },
+  'mechanical/C-6203': {
+    figure: 'layered-pile', title: 'Driven pile in soil layers',
+    labels: { N: 'N', d: 'b', l: 'l_i', qs: 'β_i', qp: 'q_p' },
+    caption: 'The friction in each layer is β_i times the effective vertical stress in the middle of the layer.',
+  },
+  'mechanical/C-6204': {
+    figure: 'cone-pile', title: 'Pile and cone test',
+    labels: { d: 'd', l: 'l_i', qs: 'f_m', p1: 'q_c2', p2: 'q_c1', p: 'q_ci' },
+    caption: 'The cone readings just above and just below the tip set the tip resistance.',
+  },
+  'mechanical/C-6205': {
+    figure: 'spt-pile', title: 'Pile and blow counts',
+    labels: { N: 'N', b: 'b', l: 'l_i', L: 'L', Rs: 'R_s', Rp: 'R_p', n: 'N_t' },
+    caption: 'The method counts blows between 3 and 50. Higher counts add nothing.',
+  },
+  'mechanical/C-6207': {
+    figure: 'pile-block', title: 'Group of piles and its block',
+    labels: { N: 'N', D: 'D', B: 'B', s: 's', b: 'b', q1: 's_u1', q2: 's_u2' },
+    caption: 'The dashed line is the block of piles and soil. Its sides and its base hold it.',
+  },
+  'mechanical/C-6208': {
+    figure: 'pile-block', title: 'Group of piles in sand that is pulled up',
+    labels: { T: 'N_t', D: 'D', B: 'B', W: 'W_g' },
+    caption: 'In sand the lifted block widens upward by 1 in 4. In clay its sides are upright and held by the strength s_u.',
+  },
+  'mechanical/C-6210': {
+    figure: 'driving-stress', title: 'Waves in a pile under a blow',
+    labels: { sc: 'σ_dc', st: 'σ_dt', As: 'A_c', n: 'N_b' },
+    caption: 'The pressure is largest near the head. The pull is worst in long concrete piles in soft soil.',
+  },
+  'mechanical/C-6211': {
+    figure: 'pile-hammer', title: 'Hammer and pile',
+    labels: { E: 'E_r', s: 's', P: 'P_a' },
+    caption: 'The dashed line shows where the tip stands after one more blow.',
+  },
+  'mechanical/C-6301': {
+    figure: 'drilled-shaft', title: 'Shaft in clay',
+    labels: { N: 'N', D: 'D', L: 'L', l: 'l_i', t1: 't_1', t2: 't_2', fs: 's_ui', qt: 'q_t' },
+    caption: 'The side of the shaft does not count over the lengths t_1 at the top and t_2 at the bottom.',
+  },
+  'mechanical/C-6302': {
+    figure: 'drilled-shaft', title: 'Shaft in sand',
+    labels: { N: 'N', D: 'D', L: 'L', l: 'l_i', fs: 'γ_i', qt: 'q_t' },
+    caption: 'The friction in each layer follows from the weight γ_i of the soil above, and the tip pressure from the blow count.',
+  },
+  'mechanical/C-6303': {
+    figure: 'rock-socket', title: 'Shaft that ends in rock',
+    labels: { N: 'N', d: 'D_r', hr: 'L_r', qs: 'q_sr', f: 'q_u' },
+    caption: 'Only the part in rock counts here. The soil above adds nothing in this method.',
+  },
+  'mechanical/C-6304': {
+    figure: 'drilled-shaft', title: 'Shaft with side and base resistance',
+    labels: { N: 'Q', D: 'D', fs: 'R_ss', qt: 'R_b' },
+    caption: 'The side works first. The base needs more settlement before it carries its part.',
+  },
+  'mechanical/C-6305': {
+    figure: 'auger-pile', title: 'Finished pile and the screw',
+    labels: { N: 'N', D: 'D', zh: 'z_h', l: 'l_i', L: 'L', Rs: 'R_s', Rb: 'R_b' },
+    caption: 'The concrete flows down through the hollow stem while the screw comes up.',
+  },
+  'mechanical/C-6308': {
+    figure: 'micropile-parts', title: 'Micropile and its two cross sections',
+    labels: { P: 'P', M: 'M', Do: 'D_o', tc: 't_c', Db: 'D_b', Ab: 'A_b' },
+    caption: 'Top right: the part with the steel tube. Bottom right: the part without it.',
+  },
+  'mechanical/C-6309': {
+    figure: 'micropile-group', title: 'Group of micropiles',
+    labels: { P: 'P_G', s: 's', B: 'B_g', D: 'D', Lb: 'L_b', Db: 'D_b', Q: 'Q_b' },
+    caption: 'The dashed line is the block of soil and piles. In soft clay the whole block can sink.',
+  },
+  'mechanical/C-6310': {
+    figure: 'micropile-void', title: 'Micropile through a hole',
+    labels: { P: 'P', do: 'd_o', t: 't', l: 'l', Es: 'E_s' },
+    caption: 'No firm soil holds the pile on the length l, so it can bend out there.',
+  },
+  'mechanical/C-6401': {
+    figure: 'belled-pile', title: 'Bored pile with a wide foot',
+    labels: { N: 'N', D: 'D', Ds: 'D_s', Db: 'D_b', Ls: 'L_s', Ps: 'P_s', Pb: 'P_b' },
+    caption: 'The red arrows in the rock are the bond on the shaft and the push on the foot.',
+  },
+  'mechanical/C-6402': {
+    figure: 'pile-hammer', title: 'Hammer, helmet and pile',
+    labels: { Wh: 'W_h', h: 'h', Wr: 'W_r', Wp: 'W_p', s: 'S', P: 'P_w', L: 'L' },
+    caption: 'S is the depth for ten blows. The block on the pile head is the helmet.',
+  },
+  'mechanical/C-6404': {
+    figure: 'layered-pile', title: 'Pile in clay and sand',
+    labels: { N: 'Q', d: 'D', l: 'l_i', qs: 'c_i', qp: 'P_D' },
+    caption: 'Clay holds the shaft by its strength c_i, sand by friction. P_D is the vertical stress at the tip.',
+  },
+  'mechanical/C-6405': {
+    figure: 'under-reamed-pile', title: 'Pile with bulbs',
+    labels: { P: 'P', D: 'D', Du: 'D_u', d1: 'd_1', sb: 's_b', df: 'd_f', Cp: 'C_p', Cb: 'C_b', Ca: 'C_a' },
+    caption: 'The bulbs press on the soil. Between them pile and soil move as one cylinder.',
+  },
+  'mechanical/C-6406': {
+    figure: 'rock-socket', title: 'Pile that ends in rock',
+    labels: { N: 'P', d: 'D', hr: 'l_s', qs: 'f_s', f: 'q_c' },
+    caption: 'The rock holds the pile at its tip and along the socket.',
+  },
+  'mechanical/C-6501': {
+    figure: 'negative-friction', title: 'Pile in settling soil',
+    labels: { N: 'N_k', p: 'p', d: 'd', l0: 'l_0', ln: 'l_n', qn: 'q_n', qs: 'q_si', qp: 'q_p' },
+    caption: 'The dashed line is the neutral point. Above it the soil pulls the pile down, below it the soil holds the pile.',
+  },
+  'mechanical/C-6502': {
+    figure: 'neutral-plane', title: 'Pile in settling soil',
+    labels: { G: 'G', z: 'z_n', Fn: 'F_n', Nm: 'N_m', Rt: 'R_t', qs: 'q_si', q0: 'q_0' },
+    caption: 'Above the blue line the soil pulls the pile down. Below it the soil holds the pile up.',
+  },
+  'mechanical/C-6503': {
+    figure: 'uplift-pile', title: 'Pile that is pulled up',
+    labels: { N: 'N_k', d: 'd', D: 'D', l: 'l_i', qs: 'q_si', G: 'G_p' },
+    caption: 'Within the dashed column the soil moves up with the bell, so the friction acts on the wider column.',
+  },
+  'mechanical/C-6504': {
+    figure: 'frost-pile', title: 'Pile in frozen soil',
+    labels: { NG: 'N_G', d: 'd', z0: 'z_0', qf: 'q_f', Tuk: 'T_uk', Gp: 'G_p' },
+    caption: 'The frozen soil pulls the pile up. Load, weight and the soil below hold it.',
+  },
+  'mechanical/C-6505': {
+    figure: 'negative-friction', title: 'Pile through wet loess',
+    labels: { N: 'N_k', d: 'd', ln: 'z', qn: 'q_nu', qs: 'q_sa', qp: 'q_pa' },
+    caption: 'Above the depth z the wet soil sinks and pulls the pile down.',
+  },
+  'mechanical/C-6507': {
+    figure: 'anti-float-piles', title: 'Piles below a basement',
+    labels: { pf: 'p_f', N: 'N_k', sx: 's_x', l: 'l', d: 'd', qs: 'q_si' },
+    caption: 'Each pile holds down the part of the slab around it, s_x by s_y wide.',
+  },
+  'mechanical/C-6601': {
+    figure: 'lateral-pile', title: 'Pile with a horizontal load',
+    labels: { H: 'H_k', N: 'N_k', x: 'χ_0a', d: 'd', h: 'h', m: 'm' },
+    caption: 'The dashed line is the bent pile. The soil acts like springs that get stiffer with depth.',
+  },
+  'mechanical/C-6602': {
+    figure: 'lateral-pile', title: 'Pile and the soil layers near its head',
+    labels: { d: 'd', h: 'h', hm: 'h_m', l: 'h_i', m: 'm_i' },
+    caption: 'Only the soil within the main depth h_m counts. The springs show how the soil holds the pile.',
+  },
+  'mechanical/C-6603': {
+    figure: 'lateral-group', title: 'Pile group with a push from the side',
+    labels: { H: 'H_k', P: 'P_c', s: 's_a', d: 'd', h: 'h_c', Ec: 'η_l', mu: 'η_b' },
+    caption: 'The cap holds the pile heads upright. The soil in front of the cap and the friction below it help.',
+  },
+  'mechanical/C-6606': {
+    figure: 'broms-pile', title: 'Short piles in clay and in sand',
+    labels: { P: 'P', e: 'e', L: 'L', B: 'B_b', z0: 'z_0' },
+    caption: 'The red areas show how the soil pushes back. In clay the top of the pile gets no support.',
+  },
+  'mechanical/C-6607': {
+    figure: 'fixity-pile', title: 'Pile and its equal cantilever',
+    labels: { H: 'H', e: 'e', L: 'L', zf: 'z_f', Le: 'L_e' },
+    caption: 'The cantilever on the right moves as far at its head as the real pile on the left.',
+  },
+  'mechanical/C-6608': {
+    figure: 'p-y-curve', title: 'Soil resistance and movement',
+    labels: { y: 'y', p: 'p', pu: 'p_u', yr: 'y_r', D: 'D', z: 'z' },
+    caption: 'Every depth has its own curve. The shape here is that of soft clay under a steady load.',
+  },
+  'mechanical/C-6610': {
+    figure: 'pile-rows', title: 'Rows of piles, seen from above',
+    labels: { H: 'p_G', s: 's', st: 's_t', B: 'B', p1: 'P_1', p2: 'P_2', p3: 'P_3' },
+    caption: 'The front row gets the factor P_1. All rows from the third on get P_3.',
+  },
+  'mechanical/C-6611': {
+    figure: 'cap-passive', title: 'Cap that moves against the soil',
+    labels: { H: 'H', h: 'h', zt: 'z_t', y: 'y', P: 'P', zP: 'z_P' },
+    caption: 'The dashed red line is the wedge of soil that the cap would push up at failure.',
+  },
+  'mechanical/C-6612': {
+    figure: 'head-springs', title: 'Pile and the springs that replace it',
+    labels: { KV: 'K_V', d: 'd', L: 'L', KH: 'K_HH', KM: 'K_MM', Q: 'Q' },
+    caption: 'The springs act at the head of the pile, at the level of the ground.',
+  },
+  'mechanical/C-6701': {
+    figure: 'group-settlement', title: 'Pile group on soil layers',
+    labels: { p: 'p_0', B: 'B_c', l: 'l', d: 'd', zn: 'z_n', E: 'E_si' },
+    caption: 'The load acts at the pile tips over the area of the cap and spreads below them.',
+  },
+  'mechanical/C-6702': {
+    figure: 'group-settlement', title: 'Pile group on soil layers',
+    labels: { p: 'p_0', B: 'b_0', l: 'l', zn: 'z_n' },
+    caption: 'The layers below the pile tips are pressed together. Their sum is the settlement.',
+  },
+  'mechanical/C-6704': {
+    figure: 'cap-soil', title: 'Footing on soil with a few piles',
+    labels: { N: 'F', Ra: 'R_a', fc: 'p_0', d: 'b_p', B: 'B' },
+    caption: 'The piles carry what they can. The soil below the footing carries the rest.',
+  },
+  'mechanical/C-6705': {
+    figure: 'drilled-shaft', title: 'Pile that gets shorter',
+    labels: { N: 'Q', D: 'd', L: 'l' },
+    caption: 'Friction along the pile takes load away, so the lower part is pressed less.',
+  },
+  'mechanical/C-6706': {
+    figure: 'group-settlement', title: 'Pile group in sand',
+    labels: { p: 'p_f', B: 'B', l: 'D', E: 'N' },
+    caption: 'The pressure p_f acts at the pile tips. N is the blow count of the sand below them.',
+  },
+  'mechanical/C-6707': {
+    figure: 'group-raft', title: 'Pile group and the raft that stands for it',
+    labels: { P: 'P', B: 'B', D: 'D_p', z: 'z_r', p: 'p', H: 'H_i' },
+    caption: 'The red line is the raft. Below it the load spreads by 1 to each side for every 2 of depth.',
+  },
+  'mechanical/C-6709': {
+    figure: 'frame-settlement', title: 'Two points that sink by different amounts',
+    labels: { s1: 's_1', s2: 's_2', l: 'l_0' },
+    caption: 'The difference over the distance l_0 is the tilt that the table limits.',
+  },
+  'mechanical/C-6801': {
+    figure: 'free-pile', title: 'Pile under compression',
+    labels: { N: 'N', l0: 'l_0', h: 'h', d: 'd', As: 'A_s', lc: 'l_c' },
+    caption: 'The dashed line shows how a pile can buckle that stands out of the ground.',
+  },
+  'mechanical/C-6803': {
+    figure: 'round-section', title: 'Round section in bending',
+    labels: { D: 'D', Ds: 'D_s', As: 'A_s', a: 'α' },
+    caption: 'The red part of the concrete is pressed. The bars on the other side are pulled.',
+  },
+  'mechanical/C-6804': {
+    figure: 'round-section', title: 'Round section in shear',
+    labels: { D: 'D', b: 'b', h0: 'h_0' },
+    caption: 'The dashed rectangle has the width b and the effective depth h_0 that the code uses.',
+  },
+  'mechanical/C-6805': {
+    figure: 'tension-pile', title: 'Pile in tension',
+    labels: { N: 'N_k', d: 'd', w: 'w_max', bars: 'd_b', c: 'c_s' },
+    caption: 'The concrete cracks across the pile. The bars carry the whole pull there.',
+  },
+  'mechanical/C-6806': {
+    figure: 'pipe-pile-section', title: 'Section of a pipe pile',
+    labels: { d: 'd', t: 't', Dp: 'D_p', Ap: 'A_py' },
+    caption: 'The bars on the circle D_p press the ring of concrete together. The thin circle is the spiral.',
+  },
+  'mechanical/C-6807': {
+    figure: 'pipe-head', title: 'Head of a pipe pile in the cap',
+    labels: { N: 'N_t', La: 'L_a', d: 'd', d1: 'd_1', As: 'A_sd' },
+    caption: 'The darker part is the concrete core. The bars tie it to the pile cap.',
+  },
+  'mechanical/C-6808': {
+    figure: 'steel-piles', title: 'Steel pipe and H pile',
+    labels: { d: 'd', t: 't', h: 'h', b: 'b', tw: 't_w', tf: 't_f' },
+    caption: 'The red lines are the steel that rust takes away. A sealed pipe rusts only on the outside.',
+  },
+  'mechanical/C-6809': {
+    figure: 'pile-lift', title: 'Pile lifted at two points',
+    labels: { L: 'L', a: 'a_1', F: 'F_1', M1: 'M_1', M2: 'M_2', q: 'q' },
+    caption: 'Below the pile stand its bending moments. In the best case M_1 and M_2 are equal.',
+  },
+  'mechanical/C-6810': {
+    figure: 'driving-stress', title: 'Pile under the hammer',
+    labels: { sc: 'σ_p', st: 'σ_t' },
+    caption: 'The blow sends a push down the pile. A pull can come back.',
+  },
+  'mechanical/C-6812': {
+    figure: 'pile-cage', title: 'Bored pile with its cage',
+    labels: { d: 'd', L: 'L', Ls: 'L_s', Ld: 'L_d', db: 'd_b' },
+    caption: 'The ties stand closer over the length L_d. The cage may end above the toe of a friction pile.',
+  },
+  'mechanical/C-6813': {
+    figure: 'pile-types', title: 'Kinds of piles',
+    labels: { N: 'N', A: 'A', s: 'σ_a', As: 'A_s', sp: 'σ_cp', fy: 'f_y' },
+    caption: 'Each kind of pile has its own allowed stress. The load N is the same in this picture.',
+  },
+  'mechanical/C-6814': {
+    figure: 'pile-cage', title: 'Bored pile with its cage',
+    labels: { d: 'D', L: 'L', Ls: 'L_c', Ld: 'l_d', db: 'φ' },
+    caption: 'The spiral is closer over the length l_d. The bars stick out at the top to tie into the cap.',
+  },
+  'mechanical/C-6901': {
+    figure: 'test-curve-limit', title: 'Load and settlement of the tested pile',
+    labels: { Q: 'Q_i', s: 's_i', sl: 's_lim', Qu: 'Q_u', Ra: 'R_a' },
+    caption: 'When the curve bends down slowly, the load at the settlement s_lim counts as the ultimate load.',
+  },
+  'mechanical/C-6902': {
+    figure: 'pile-tests', title: 'Pile pulled up and pile pushed sideways',
+    labels: { U: 'U_u', H: 'H_i', Y: 'Y_i', b: 'D', h: 'h', m: 'm' },
+    caption: 'On the left the shaft friction holds the pile down. On the right the soil in front of the pile holds it back.',
+  },
+  'mechanical/C-6903': {
+    figure: 'load-test-curve', title: 'Load test and the line of Davisson',
+    labels: { Q: 'Q_i', s: 's_i', xD: 'x_D', Qf: 'Q_f', sf: 's_f', Qa: 'Q_a' },
+    caption: 'The blue line has the slope of the free pile. It starts at x_D, not at zero.',
+  },
+  'mechanical/C-6904': {
+    figure: 'blow-record', title: 'Record of a hammer blow',
+    labels: { F1: 'F_1', F2: 'F_2', V2: 'V_2', tL: 't_L', L: 'L' },
+    caption: 'The full line is the force. The dashed line is the speed times the impedance. The wave comes back from the toe after t_L.',
+  },
+  'mechanical/C-6905': {
+    figure: 'low-strain', title: 'Hammer test and its record',
+    labels: { L: 'L', x: 'x', dt: 'Δ t_x', dT: 'Δ T' },
+    caption: 'The weak place sends back a small early peak. The foot of the pile sends back the last one.',
+  },
+  'mechanical/C-7001': {
+    figure: 'cap-moment', title: 'Plan of the cap',
+    labels: { cx: 'c_x', cy: 'c_y', x: 'x_i', y: 'y_i', N: 'N_i', Mx: 'M_x', My: 'M_y' },
+    caption: 'The dashed lines are the sections with the largest moments. Each cuts the cap at one face of the column.',
+  },
+  'mechanical/C-7002': {
+    figure: 'tri-cap', title: 'Plan of the cap',
+    labels: { sa: 's_a', sb: 's_b', c1: 'c_1', c2: 'c_2', M1: 'M_1', M2: 'M_2' },
+    caption: 'The arrows show the strips from the middle of the cap to its edges, where M_1 and M_2 act.',
+  },
+  'mechanical/C-7003': {
+    figure: 'cap-cone', title: 'Column that punches',
+    labels: { F: 'F', Q: 'Q_i', a: 'a_0x', h0: 'h_0', h: 'h', hc: 'h_c' },
+    caption: 'The dashed lines show the crack from the column to the piles. A pile inside the cone takes away its load.',
+  },
+  'mechanical/C-7004': {
+    figure: 'cap-corner', title: 'Corner of the cap',
+    labels: { c1: 'c_1', c2: 'c_2', a1: 'a_1x', a2: 'a_1y', N: 'N_l' },
+    caption: 'The pile can push out the corner. The crack rises from the solid red line to the dashed line at the top.',
+  },
+  'mechanical/C-7005': {
+    figure: 'raft-punching', title: 'Raft with piles between two walls',
+    labels: { Nl: 'N_l', Ng: 'N_g', h: 'h', h0: 'h_0', a: 'a_0x', b: 'b_x' },
+    caption: 'The dashed lines show the crack when the whole group pushes the slab up.',
+  },
+  'mechanical/C-7006': {
+    figure: 'cap-cone', title: 'Shear in the cap',
+    labels: { V: 'V', a: 'a_x', h0: 'h_0' },
+    caption: 'The piles beyond the crack push up with the force V.',
+  },
+  'mechanical/C-7007': {
+    figure: 'local-pressure', title: 'Column on the cap',
+    labels: { F: 'N_c', a: 'h_c', b: 'b_c' },
+    caption: 'The load spreads into the concrete around the column. The same holds above each pile.',
+  },
+  'mechanical/C-7008': {
+    figure: 'cap-truss', title: 'Cap on two piles',
+    labels: { P: 'N_1', s: 's_a', z: 'z', h: 'h', d: 'd', c: 'h_c', T: 'A_s' },
+    caption: 'The load runs through the cap in sloping lines. The bars at the bottom take the pull.',
+  },
+  'mechanical/C-7009': {
+    figure: 'wall-on-piles', title: 'Brick wall on a beam between piles',
+    labels: { q: 'q', L: 'L', h: 'h', a0: 'a_01', p0: 'p_01' },
+    caption: 'The red areas show the pressure of the wall on the beam. It is highest at the piles and falls to zero over the length a_01.',
+  },
+  'mechanical/C-7010': {
+    figure: 'cap-edge', title: 'Edge of the cap',
+    labels: { a: 'a_e', d: 'd', e: 'e_p', h: 'h', l1: 'l_1', l2: 'l_2', dg: 'd_g' },
+    caption: 'The length l_1 starts at the inner edge of the pile. When it is too short the bars bend up.',
+  },
+  'mechanical/C-7013': {
+    figure: 'ring-cap-piles', title: 'Round cap on piles',
+    labels: { F: 'F_k', M: 'M_k', G: 'G_k', ri: 'r_i', ro: 'r_o', N: 'N_kmax' },
+    caption: 'The piles on the side of the moment carry the most. The load N_kmax is the largest one.',
+  },
+  'mechanical/C-7101': {
+    figure: 'cap-sections', title: 'Critical sections of the cap',
+    labels: { c1: 'c_1', L: 'L', B: 'B', d: 'd', b0: 'b_0', bp: 'b_p', V: 'V_x' },
+    caption: 'The dashed lines are the sections for punching of the column, punching of a corner pile and shear.',
+  },
+  'mechanical/C-7102': {
+    figure: 'cap-truss', title: 'Struts and ties',
+    labels: { N: 'N', P: 'P', s: 's_x', z: 'z_1', d: 'd_p', c: 'c_x', T: 'T_x', S: 'S', t: 'θ' },
+    caption: 'The grey struts are concrete, the red tie is steel.',
+  },
+  'mechanical/C-7103': {
+    figure: 'cap-forces', title: 'Pile cap in section',
+    labels: { R: 'R_i', d: 'd', dp: 'd_p', L: 'L', c1: 'c_1', Ts: 'A_sx', V: 'V_x' },
+    caption: 'The dashed line is the section for shear. The blue bands show how the load runs to the piles, the red line shows the bars.',
+  },
+  'mechanical/C-7104': {
+    figure: 'cap-spread', title: 'How the loads spread in the cap',
+    labels: { R: 'R_i', c1: 'c_1', h: 'h', dp: 'd_p', e: 'e_o' },
+    caption: 'The loads spread at 45° down to the middle of the cap. This gives the moment M_ox below the column.',
+  },
+  'mechanical/C-7105': {
+    figure: 'cap-truss', title: 'Struts and ties',
+    labels: { N: 'N', P: 'P', s: 's_x', z: 'z', c: 'c_x', T: 'T_x', S: 'S', t: 'θ' },
+    caption: 'The grey struts are pressed, the red tie is pulled.',
+  },
+  'mechanical/C-7201': {
+    figure: 'rock-anchors', title: 'Footing with rock anchors',
+    labels: { F: 'F_k', M: 'M_x', G: 'G_k', l: 'l', d1: 'd_1', x: 'x_i', N: 'N_t' },
+    caption: 'The anchors on one side are pulled when the moment is large. A load that lifts the footing is negative.',
+  },
+  'mechanical/C-7202': {
+    figure: 'rock-anchors', title: 'Foundation with rock anchors',
+    labels: { F: 'F_k', M: 'M_x', G: 'G_k', l: 'l', d1: 'd_1', x: 'x_i', N: 'N_t' },
+    caption: 'The anchors on one side are pulled. Grout holds the bars in the holes.',
+  },
+  'mechanical/C-7203': {
+    figure: 'stressed-anchor', title: 'Prestressed anchor',
+    labels: { P: 'P', N: 'N_t', Rl: 'R_tkl' },
+    caption: 'The nuts press the foundation on the rock. The wide end holds the anchor in the rock.',
+  },
+  'mechanical/C-7204': {
+    figure: 'float-anchors', title: 'Anchors below a basement',
+    labels: { N: 'N_t', l: 'l_a', d: 'd', q: 'f_rb', a: 's_min' },
+    caption: 'The bond between grout and ground holds the anchor.',
+  },
+  'mechanical/C-7205': {
+    figure: 'float-anchors', title: 'Block of ground of one anchor',
+    labels: { pw: 'p_w', N: 'N_t', a: 'a', Lf: 'L_f', d: 'd', hm: 'h_m', r: 'r', t: 'φ', W: 'W_w' },
+    caption: 'The dashed line marks the block of ground that hangs on one anchor: a prism with a cone at the tip.',
+  },
+  'mechanical/C-7206': {
+    figure: 'tension-pile', title: 'Anchor that is pulled',
+    labels: { N: 'N_k', d: 'D', w: 'w_max', bars: 'd', c: 'c_s' },
+    caption: 'The grout cracks across the anchor. The bars carry the whole pull there.',
+  },
+  'mechanical/C-7208': {
+    figure: 'ground-anchor', title: 'Ground anchor behind a wall',
+    labels: { T: 'T_d', Lu: 'L_u', Lb: 'L_b', zh: 'z_h', zb: 'z_b', H: 'H' },
+    caption: 'The grey part is the bond length. It must lie behind the dashed line where the soil could slide.',
+  },
+  'mechanical/C-7209': {
+    figure: 'ground-anchor', title: 'Anchor that is tested',
+    labels: { T: 'P_t', Lu: 'L_u', Lb: 'L_b' },
+    caption: 'Only the steel in the free length L_u should stretch. The bond length L_b holds in firm ground.',
+  },
+  'mechanical/C-7210': {
+    figure: 'block-anchors', title: 'Machine block on rock',
+    labels: { Tb: 'T_b', sx: 's_x', hr: 'h_r', D: 'D', c: 'c', hf: 'h_f' },
+    caption: 'Each hole holds steel bars in fine concrete. The bars reach into the block.',
+  },
+  'mechanical/C-8001': {
+    figure: 'block-layers', title: 'Block on layers of soil',
+    labels: { A: 'A', hi: 'h_i', hd: 'h_d', C1: 'C_zi' },
+    caption: 'The soil counts down to the depth h_d. Each layer has its own coefficient.',
+  },
+  'mechanical/C-8002': {
+    figure: 'machine-block', title: 'Block on springs',
+    labels: { Kz: 'K_z', Kx: 'K_x', Kr: 'K_φ', a: 'a', ht: 'h_t' },
+    caption: 'The springs stand for the soil. The depth h_t counts from the ground to the base.',
+  },
+  'mechanical/C-8003': {
+    figure: 'machine-block', title: 'Block in the ground',
+    labels: { m: 'm', ht: 'h_t' },
+    caption: 'The mass m is that of the block with its machine.',
+  },
+  'mechanical/C-8004': {
+    figure: 'pile-springs', title: 'Block on piles',
+    labels: { ks: 'C_si', kt: 'C_pz', d: 'd', x: 'x_i', li: 'l_i', K: 'K_pz' },
+    caption: 'The soil holds the pile along its shaft and at its tip.',
+  },
+  'mechanical/C-8005': {
+    figure: 'pile-springs', title: 'Machine foundation on piles',
+    labels: { li: 'l_t' },
+    caption: 'The length l_t is the part of the piles that moves with the block.',
+  },
+  'mechanical/C-8006': {
+    figure: 'machine-block', title: 'Machine foundation',
+    labels: { p: 'p', u: 'a' },
+    caption: 'The pressure p comes from the block, the soil on it and the machine. The acceleration a counts for hammers.',
+  },
+  'mechanical/C-8007': {
+    figure: 'block-parts', title: 'Boxes and point masses',
+    labels: { a: 'a', h2: 'h_2', xi: 'x_i', zi: 'z_i', mi: 'm_i', ri: 'ρ_i' },
+    caption: 'All heights start at the bottom of the base. The circle with the cross is the centre of gravity.',
+  },
+  'mechanical/C-8008': {
+    figure: 'two-orders', title: 'Vibration over time',
+    labels: { u: 'u_m' },
+    caption: 'The displacement u_m is the largest distance from the line at rest.',
+  },
+  'mechanical/C-8101': {
+    figure: 'machine-block', title: 'Block under a vertical force',
+    labels: { Fz: 'F_vz', Kz: 'K_z', m: 'm' },
+    caption: 'The force acts through the centre of gravity and moves the block up and down.',
+  },
+  'mechanical/C-8102': {
+    figure: 'block-twist', title: 'Plan of the block',
+    labels: { M: 'M_ψ', F: 'F_vx', e: 'e_y', lx: 'l_x', ly: 'l_y', ux: 'u_h' },
+    caption: 'The dashed line shows the block when it has turned. The red point is the point on top.',
+  },
+  'mechanical/C-8103': {
+    figure: 'machine-block', title: 'Block under a horizontal force',
+    labels: { Fx: 'F_vx', M: 'M_θ', h0: 'h_0', h1: 'h_1', h2: 'h_2', Kx: 'K_x', Kr: 'K_φ', u: 'u_xφ' },
+    caption: 'The dot is the centre of gravity. The force acts above it, so the block slides and rocks.',
+  },
+  'mechanical/C-8104': {
+    figure: 'two-orders', title: 'First and second order',
+    labels: { u1: 'u_1', u2: 'u_2', u: 'u' },
+    caption: 'The second order swings twice as fast. The red line is the sum.',
+  },
+  'mechanical/C-8107': {
+    figure: 'machine-block', title: 'Machine on its block',
+    labels: { Fz: 'F_v', p: 'p', m: 'm_f' },
+    caption: 'A heavy block below a small machine hardly moves.',
+  },
+  'mechanical/C-8108': {
+    figure: 'block-size', title: 'Block with frame and bolt',
+    labels: { am: 'a_m', c: 'c', a: 'a', h: 'h', la: 'l_a', cb: 'c_b', mm: 'm_m' },
+    caption: 'The block is larger than the frame on all sides. The bolts set the least height.',
+  },
+  'mechanical/C-8109': {
+    figure: 'machine-block', title: 'Machine on a concrete block',
+    labels: { Fz: 'P_z', Fx: 'P_x', M: 'M_i', h1: 'h', h2: 'L', m: 'm', Kz: 'C_u' },
+    caption: 'The dot is the centre of gravity. The springs stand for the soil.',
+  },
+  'mechanical/C-8110': {
+    figure: 'machine-block', title: 'Crusher or pump on its block',
+    labels: { Fx: 'P_o', m: 'm_f', p: 'p' },
+    caption: 'The force P_o changes its direction with every turn of the machine.',
+  },
+  'mechanical/C-8111': {
+    figure: 'machine-block', title: 'Footing on an elastic half-space',
+    labels: { Kz: 'K_v', Kx: 'K_h', Kr: 'K_r', a: 'B', m: 'm' },
+    caption: 'The theory puts the base on the surface of the soil. Soil beside the block is left out.',
+  },
+  'mechanical/C-8112': {
+    figure: 'embedded-footing', title: 'Footing and its springs',
+    labels: { B: 'B', D: 'D', d: 'd', Kz: 'K_z', Ky: 'K_y', Kr: 'K_rx', H: 'H', G: 'G' },
+    caption: 'The springs do the work of the soil. The height d is the part of the sides that touches good soil.',
+  },
+  'mechanical/C-8115': {
+    figure: 'frequency-bands', title: 'Bands of frequencies',
+    labels: { f1: 'f_1', f2: 'f_2', fb: 'f_b', fa: 'f_a', fw: 'f_w' },
+    caption: 'The machine works between f_1 and f_2. Natural frequencies should lie outside the light band.',
+  },
+  'mechanical/C-8116': {
+    figure: 'run-up-curve', title: 'Vibration against speed',
+    labels: { up: 'u_p', uh: 'u_h', np: 'n_p', n: 'n', u: 'u' },
+    caption: 'The vibration has a peak at the speed n_p. Far above it, it tends to u_h.',
+  },
+  'mechanical/C-8201': {
+    figure: 'turbine-frame', title: 'Machine on a concrete frame',
+    labels: { G: 'G_gi', Fz: 'F_zi', Fx: 'F_x', Hc: 'H_c', bc: 'b_c', hs: 'h_s', ht: 'h_t', lt: 'l_t', Ls: 'L_s' },
+    caption: 'The rotor rests on bearings. Its weight G_gi sets how heavy the frame must be.',
+  },
+  'mechanical/C-8202': {
+    figure: 'force-by-speed', title: 'Force over the speed',
+    labels: { Fg: 'F_gi', F0: 'F_01', n0: 'n_0', n: 'n' },
+    caption: 'At half the speed the force is only a quarter. The band shows 0.75 to 1.25 times the full speed.',
+  },
+  'mechanical/C-8203': {
+    figure: 'frame-two-mass', title: 'Cross frame and its model',
+    labels: { lf: 'l_f', hp: 'h_p', m1: 'm_1', m2: 'm_2', K1: 'K_1', K2: 'K_2', g1: 'm_g1', g2: 'm_g2' },
+    caption: 'The upper mass stands for the middle of the beam, the lower one for the tops of the columns.',
+  },
+  'mechanical/C-8204': {
+    figure: 'turbine-frame', title: 'Loads that stand for the vibration',
+    labels: { G: 'G_gi', Fz: 'F_zi', Fx: 'F_xj' },
+    caption: 'These loads act in both directions, one direction at a time.',
+  },
+  'mechanical/C-8206': {
+    figure: 'turbine-frame', title: 'Machine on a concrete frame',
+    labels: { G: 'M_m', Fz: 'M_v', Fx: 'M_E' },
+    caption: 'Each load bends the frame. The labels name the moment that comes from the weight of the machine, from the vibration and from an earthquake.',
+  },
+  'mechanical/C-8301': {
+    figure: 'hammer-block', title: 'Forging hammer on its block',
+    labels: { G0: 'G_0', H: 'H', G: 'G', uz: 'u_z', Kz: 'K_z', bh: 'b_h' },
+    caption: 'The weight G holds everything that moves: block, anvil, frame and the soil on the base.',
+  },
+  'mechanical/C-8302': {
+    figure: 'hammer-block', title: 'Anvil on its pad',
+    labels: { G0: 'G_0', H: 'H', Gh: 'G_h', d0: 'd_u', h1: 'h_1' },
+    caption: 'The brown layer between anvil and concrete is the pad.',
+  },
+  'mechanical/C-8303': {
+    figure: 'drop-pit', title: 'Pit for a drop weight',
+    labels: { G0: 'G_0', H: 'H', hf: 'h_f', Kz: 'K_z', uz: 'u_z' },
+    caption: 'The ball breaks the scrap. The layer of iron below spreads the blow.',
+  },
+  'mechanical/C-8304': {
+    figure: 'shock-pulse', title: 'Force and movement over time',
+    labels: { t0: 't_0', em: 'η_max', P: 'P' },
+    caption: 'The full line is the force. The dashed line is the movement, compared with the same force at rest.',
+  },
+  'mechanical/C-8305': {
+    figure: 'two-mass-hammer', title: 'Anvil and block on springs',
+    labels: { V: 'V_1', ma: 'm_a', mb: 'm_b', k1: 'k_1', k2: 'k_2', aa: 'a_a', ab: 'a_b' },
+    caption: 'The upper springs stand for the pad, the lower ones for the soil.',
+  },
+  'mechanical/C-8307': {
+    figure: 'machine-block', title: 'Press on its foundation',
+    labels: { Fz: 'F_vz', Fx: 'F_vx', M: 'M_φ', h0: 'h_0', h1: 'h_1', h2: 'h_2', m: 'm', Kz: 'K_z', Kx: 'K_x', Kr: 'K_φ' },
+    caption: 'The press pushes at the start. The ground below acts like springs.',
+  },
+  'mechanical/C-8404': {
+    figure: 'machine-tool-block', title: 'Lathe on its block',
+    labels: { Gm: 'G_m', L: 'L', h: 'h', t: 't', lb: 'l_b', p: 'p' },
+    caption: 'The block is at least as long as the machine. A joint keeps it apart from the floor.',
+  },
+  'mechanical/C-8405': {
+    figure: 'machine-block', title: 'Block of a pump or fan',
+    labels: { Fz: 'F_v', a: 'a', m: 'm_f', p: 'p' },
+    caption: 'The block spreads the load of the machine and holds it still by its mass.',
+  },
+  'mechanical/C-8501': {
+    figure: 'ground-decay', title: 'Vibration in the ground',
+    labels: { u0: 'u_0', ur: 'u_r', r: 'r', r0: 'r_0' },
+    caption: 'The waves are drawn far too large.',
+  },
+  'mechanical/C-8502': {
+    figure: 'inertia-block', title: 'Machine, block and springs',
+    labels: { F: 'F_0', m: 'm_m', mb: 'm_i', ks: 'k_s', ds: 'δ_s', A: 'A', FT: 'F_T' },
+    caption: 'The springs shorten by δ_s under the weight. Only a small part of the force reaches the floor.',
+  },
+  'mechanical/C-8603': {
+    figure: 'exchanger-piers', title: 'Pulling the tube bundle',
+    labels: { F: 'F_bk', G: 'G', L: 'L', hc: 'h_c', H: 'H', N1: 'N_f1', N2: 'N_s1' },
+    caption: 'The pull acts at the axis of the exchanger, above the piers. So it presses one pier down and lifts the other.',
+  },
+  'mechanical/C-8604': {
+    figure: 'footing-forces', title: 'Loads on the footing',
+    labels: { N: 'G_k', Q: 'V_W', M: 'M_W', b: 'b_u', h: 'd' },
+    caption: 'Wind pushes the rack from both sides. The weight changes between operation, shutdown and test.',
+  },
+  'mechanical/C-8606': {
+    figure: 'leg-on-slab', title: 'Leg on a ground slab',
+    labels: { P: 'P', a: 'd_p', h: 'h', ks: 'k_s', s: 's', m: 'm_d' },
+    caption: 'The slab bends most below the leg, with tension at the bottom.',
+  },
+  'mechanical/C-8701': {
+    figure: 'bolt-pockets', title: 'Bolt in a pocket and bolt cast in',
+    labels: { d: 'd', l: 'l_min', cp: 'c_min', tp: 't_min', ap: 'a_p', h: 'h_min' },
+    caption: 'Left: a bolt in a pocket that is filled later. Right: a bolt cast into the concrete.',
+  },
+  'mechanical/C-8703': {
+    figure: 'anchor-plate', title: 'Plate with rows of anchors',
+    labels: { N: 'N', M: 'M', Nh: 'N_h', C: 'C', y: 'y_i' },
+    caption: 'The moment adds pull on one side. On the other side the plate can press on the concrete.',
+  },
+  'mechanical/C-8704': {
+    figure: 'anchor-cone', title: 'Cone below the anchors',
+    labels: { N: 'N_g', hef: 'h_ef', s: 's_1', c: 'c_1', h: 'h' },
+    caption: 'The dashed lines are the cracks of the cone. Near an edge the cone is smaller.',
+  },
+  'mechanical/C-8705': {
+    figure: 'anchor-edge', title: 'Wedge at the edge',
+    labels: { V: 'V_g', c1: 'c_1', s2: 's_2', al: 'α_V' },
+    caption: 'Seen from above. The wedge breaks towards the edge at the distance c_1.',
+  },
+  'mechanical/C-8706': {
+    figure: 'glued-bar', title: 'Bar in its hole',
+    labels: { N: 'N_Rd', ld: 'l_req', d: 'd', D: 'D', c: 'c', h: 'h_min' },
+    caption: 'The adhesive fills the green room between bar and concrete.',
+  },
+  'mechanical/C-8707': {
+    figure: 'anchor-cone', title: 'Cone of concrete below an anchor',
+    labels: { N: 'N_h' },
+    caption: 'The steel must stretch before a cone of concrete breaks out.',
+  },
+  'mechanical/C-8708': {
+    figure: 'bolt-pockets', title: 'Grout below a base plate',
+    labels: { d: 'd', ap: 'a_p', hp: 'h_p', tg: 't_g', B: 'L', F: 'F_l', c2: 'c' },
+    caption: 'The grout is green. It fills the gap below the plate and the pockets.',
+  },
+  'mechanical/C-9002': {
+    figure: 'leg-piers', title: 'Piers below the legs of a tower',
+    labels: { N1: 'N_1', H1: 'H_1', N2: 'N_2', H2: 'H_2', h: 'h', l: 'l', t: 't', M1: 'M_1', M2: 'M_2' },
+    caption: 'The beam holds the tops of the piers together, so their feet bend less.',
+  },
+  'mechanical/C-9005': {
+    figure: 'chimney-footing', title: 'Foundation of a chimney',
+    labels: { N: 'N_k', M: 'M_k', h: 'h_min', b1: 'b_1', b2: 'b_2', r1: 'r_1', pmax: 'p_kmax' },
+    caption: 'The steps must be steep enough, since plain concrete cannot bend.',
+  },
+  'mechanical/C-9007': {
+    figure: 'turbine-base', title: 'Foundation of a wind turbine',
+    labels: { M: 'M', R: 'R', phi: 'φ', G: 'G', H: 'H' },
+    caption: 'The dashed line shows the tilt of the base, drawn much too large.',
+  },
+  'mechanical/C-9009': {
+    figure: 'crane-base', title: 'Crane on its foundation',
+    labels: { F: 'F_k', V: 'F_vk', M: 'M_k', G: 'G_k', b: 'b', h: 'h', bm: 'b_m', pmax: 'p_kmax' },
+    caption: 'The moment of the crane makes the soil press more on one side.',
+  },
+  'mechanical/C-9010': {
+    figure: 'crane-piles', title: 'Tower crane on piles',
+    labels: { F: 'F_k', V: 'F_vk', M: 'M_k', h: 'h', bm: 'b_m', G: 'G_k', N: 'N_kmax', Nt: 'N_kmin' },
+    caption: 'With the arm along the diagonal, one corner pile is pressed most and the opposite one least.',
+  },
+  'mechanical/C-9101': {
+    figure: 'shear-uplift', title: 'Belled footing in firm soil',
+    labels: { F: 'F', H: 'H', d: 'd', ht: 'h_t', Gf: 'G_f', Ve: 'V_e' },
+    caption: 'The soil breaks along the dashed curves. Its strength there holds the footing down.',
+  },
+  'mechanical/C-9106': {
+    figure: 'thrust-block', title: 'Block at the end of a pipe',
+    labels: { T: 'T', zT: 'z_T', U: 'U', L: 'L', h: 'h', d: 'd', W: 'W_c', Ea: 'E_a', Ep: 'E_p' },
+    caption: 'The thrust T pushes the block to the right. Friction below and the soil in front hold it.',
+  },
+  'mechanical/C-9201': {
+    figure: 'ground-wetting', title: 'Loess that gets wet below a footing',
+    labels: { d: 'd_b', hi: 'h_i', zs: 'z_s', ds: 'Δ_s' },
+    caption: 'Water seeps in, the grains lose their hold, and the ground sinks by Δ_s.',
+  },
+  'mechanical/C-9202': {
+    figure: 'treated-depth', title: 'Treated ground below a house',
+    labels: { tz: 't_z', af: 'a_f', zs: 'z_s', b: 'b' },
+    caption: 'The dashed block is treated. It must reach the distance a_f beyond the outer foundations.',
+  },
+  'mechanical/C-9203': {
+    figure: 'footing-depth', title: 'Footing on loess',
+    labels: { b: 'b', d: 'd', gm: 'γ_m', g: 'γ', fa: 'f_a' },
+    caption: 'Soil above the base helps to hold the soil below it.',
+  },
+  'mechanical/C-9204': {
+    figure: 'ground-wetting', title: 'Clay that swells and shrinks',
+    labels: { d: 'd', hi: 'h_i', ds: 's_c' },
+    caption: 'The ground moves down by s_c when it dries. It moves up when it takes in water.',
+  },
+  'mechanical/C-9205': {
+    figure: 'slope-footing-depth', title: 'Footing near a slope',
+    labels: { d: 'd_min', lp: 'l_p', da: 'd_a', be: 'β' },
+    caption: 'The weather changes the soil down to the dashed line at the depth d_a.',
+  },
+  'mechanical/C-9208': {
+    figure: 'fill-layers', title: 'Fill in layers',
+    labels: { lc: 'λ_c', ld: 'ρ_dc' },
+    caption: 'Every layer is rolled and tested before the next one is placed.',
+  },
+  'mechanical/C-9301': {
+    figure: 'soil-cushion', title: 'Cushion below a footing',
+    labels: { b: 'b', z: 'z', b1: 'b_1', th: 'θ', p: 'p_k', pz: 'p_z' },
+    caption: 'The load spreads at the angle θ. The cushion must be at least b_1 wide at its bottom.',
+  },
+  'mechanical/C-9302': {
+    figure: 'column-pattern', title: 'Columns in triangles',
+    labels: { s: 's', d: 'd', de: 'd_e' },
+    caption: 'The dashed circle has the same area as the soil that one column serves.',
+  },
+  'mechanical/C-9303': {
+    figure: 'treated-ground', title: 'Columns in layers of soil',
+    labels: { d: 'd', qs: 'q_si', qp: 'q_p', Lp: 'L_p' },
+    caption: 'The soil holds the column along its shaft and at its tip.',
+  },
+  'mechanical/C-9304': {
+    figure: 'treated-ground', title: 'Base on columns',
+    labels: { p: 'p_0', Lp: 'h_c' },
+    caption: 'Down to the depth h_c the soil counts as stiffer. Below it the soil is as before.',
+  },
+  'mechanical/C-9305': {
+    figure: 'treated-ground', title: 'Raft on lean concrete columns',
+    labels: { p: 'p_k', s: 's', d: 'd', qs: 'q_si', qp: 'q_p', Lp: 'L_p' },
+    caption: 'The thin cushion between raft and columns shares the load between columns and soil.',
+  },
+  'mechanical/C-9306': {
+    figure: 'treated-ground', title: 'Base on soil cement columns',
+    labels: { p: 'p_k', s: 's', d: 'd', qs: 'q_si', qp: 'q_p', Lp: 'L_p' },
+    caption: 'A thin cushion lies between the base and the columns, so the soil between them carries a share of the load.',
+  },
+  'mechanical/C-9307': {
+    figure: 'column-pattern', title: 'Columns in triangles',
+    labels: { s: 's_u', d: 'd' },
+    caption: 'Each column pushes the sand around it together. The dashed circle shows the soil that belongs to one column.',
+  },
+  'mechanical/C-9308': {
+    figure: 'column-pattern', title: 'Columns in triangles',
+    labels: { s: 's_u', d: 'd', de: 'A_e' },
+    caption: 'Each column makes the soil in its dashed circle denser.',
+  },
+  'mechanical/C-9309': {
+    figure: 'two-columns', title: 'Two kinds of columns on a grid',
+    labels: { d1: 'd_1', d2: 'd_2', s1: 's_1', s2: 's_2' },
+    caption: 'The two kinds take turns. The soil between them carries a share too.',
+  },
+  'mechanical/C-9311': {
+    figure: 'preload-fill', title: 'Bank of fill on soft clay',
+    labels: { dp: 'Δ σ_z', sf: 's_f', H: 'h_i', tau: 'τ_ft' },
+    caption: 'The thick brown lines are drains. They let the water out faster, so the bank can go sooner.',
+  },
+  'mechanical/C-9312': {
+    figure: 'drop-hammer', title: 'Falling weight on the ground',
+    labels: { M: 'M', h: 'h', D: 'D', s: 's_l', z: 'z_1' },
+    caption: 'The points of the first pass are 2.5 to 3.5 diameters apart. The next pass fills the gaps.',
+  },
+  'mechanical/C-9313': {
+    figure: 'grout-hole', title: 'Hole for lye',
+    labels: { l: 'l', r: 'r', h: 'h', V: 'V' },
+    caption: 'The liquid leaves the hole along the length l and spreads as far as r.',
+  },
+  'mechanical/C-9314': {
+    figure: 'stone-column-bulge', title: 'Stone columns in soft clay',
+    labels: { D: 'D', S: 'S', sv: 'σ_v', qs: 'q_g' },
+    caption: 'The loaded column bulges near its top. The clay around it holds it back.',
+  },
+  'mechanical/C-9401': {
+    figure: 'gravity-wall', title: 'Wall and earth pressure',
+    labels: { G: 'G_w', Ea: 'E_a', z: 'z', h: 'h', b: 'b', bt: 'b_t', x0: 'x_G', al: 'α_b', a0: 'α_0' },
+    caption: 'The wall would tip about the red dot. The base may fall towards the soil.',
+  },
+  'mechanical/C-9404': {
+    figure: 'cantilever-wall', title: 'Cantilever wall with sloping ground',
+    labels: { Hs: 'H_s', t1: 't_1', Db: 'D_b', Lt: 'L_t', Lh: 'L_h', be: 'β', Pa: 'P_a', W: 'W', H: 'H', qmax: 'q_max', qmin: 'q_min' },
+    caption: 'The soil between stem and dashed line counts as part of the wall.',
+  },
+  'mechanical/C-9405': {
+    figure: 'quake-wall', title: 'Wall in an earthquake',
+    labels: { W: 'W', Fh: 'F_h', Ed: 'E_d', zE: 'z_E', H: 'H', B: 'B', yW: 'y_W' },
+    caption: 'The force F_h comes from the mass of the wall. The force E_d comes from the soil.',
+  },
+  'mechanical/C-9407': {
+    figure: 'wall-point-load', title: 'Load behind a wall',
+    labels: { Q: 'Q_l', x: 'x_l', z: 'z', H: 'H', p: 'p_h', zh: 'z_h' },
+    caption: 'The red shape is the pressure on the wall. Its middle lies at the height z_h.',
+  },
+  'mechanical/C-9501': {
+    figure: 'growth-curve', title: 'Temperature rise over time',
+    labels: { y: 'T_t', ym: 'T_max', t: 't' },
+    caption: 'Most of the heat comes in the first days. The rise then gets close to T_max.',
+  },
+  'mechanical/C-9502': {
+    figure: 'growth-curve', title: 'Modulus over time',
+    labels: { y: 'E_t', ym: 'E_0', t: 't' },
+    caption: 'Young concrete is soft. After four weeks the modulus is close to its end value.',
+  },
+  'mechanical/C-9504': {
+    figure: 'mass-block', title: 'Temperatures in a thick block',
+    labels: { Tm: 'T_mi', Tb: 'T_bi', Td: 'T_di', L: 'L', h: 'H', Cx: 'C_x' },
+    caption: 'The red line shows the temperature over the height. The ground holds the block when it shortens.',
+  },
+  'mechanical/C-9505': {
+    figure: 'growth-curve', title: 'Strength over time',
+    labels: { y: 'f_t', ym: 'f_tk', t: 't', s: 'σ_z' },
+    caption: 'The green line is a stress. It must stay below the red curve with a margin.',
+  },
+  'mechanical/C-9506': {
+    figure: 'mass-block', title: 'Concrete below insulation',
+    labels: { h: 'h', de: 'δ' },
+    caption: 'Heat leaves through the cover on top. A thicker cover keeps the surface warm.',
+  },
+  'mechanical/C-9507': {
+    figure: 'pump-trucks', title: 'Trucks, pump and foundation',
+    labels: { V: 'V', Q: 'Q_1', L: 'L', N: 'N', Vc: 'V_c' },
+    caption: 'L is the way to the site and back. N trucks keep one pump busy.',
+  },
+  'mechanical/C-9508': {
+    figure: 'sloped-pour', title: 'Layers on a slope',
+    labels: { Q: 'Q', t: 't', H: 'H', L: 'L' },
+    caption: 'The new layer in blue must cover the old one before the old one sets.',
+  },
+  'mechanical/C-9509': {
+    figure: 'footing-pit', title: 'Foundation in its pit',
+    labels: { a: 'a_i', h: 'h_i', d: 'd', c: 'c', k: 'k', tb: 't_b', at: 'a_t', Vf: 'V_f' },
+    caption: 'The slope k is horizontal over vertical. The room V_f is filled again.',
+  },
+  'mechanical/C-9510': {
+    figure: 'benched-pit', title: 'Pit with slopes and a bench',
+    labels: { at: 'a_t', a0: 'a_0', c: 'c', H: 'H', z: 'z_i', e: 'e_i', k: 'k_i', Vf: 'V_f' },
+    caption: 'Each stage has its own depth and slope. A bench lies between two stages.',
+  },
+  'mechanical/C-9511': {
+    figure: 'pit-wells', title: 'Wells beside a pit',
+    labels: { Ha: 'H_a', sd: 's_d', l: 'l', r0: 'r_0', Q: 'Q' },
+    caption: 'The wells pull the water level down below the bottom of the pit.',
+  },
+  'mechanical/C-9512': {
+    figure: 'excavation-base', title: 'Base of an excavation',
+    labels: { h: 'h', ld: 'l_d', D: 'D', hw: 'h_w', q0: 'q_0', c: 'c' },
+    caption: 'The red line shows how the base would rise. The blue ground holds water under pressure.',
+  },
+  'mechanical/C-9601': {
+    figure: 'enlarged-footing', title: 'Footing with new strips',
+    labels: { F: 'F_k', M: 'M_k', l0: 'l_0', a1: 'a_1', a2: 'a_2', l: 'l', hc: 'h_c', pmax: 'p_kmax' },
+    caption: 'The blue strips are new. A wider strip on the pressed side makes the pressure even.',
+  },
+  'mechanical/C-9602': {
+    figure: 'settlement-layers', title: 'Layers below the footing',
+    labels: { p: 'Δ p', b: 'b', dz: 'h_i' },
+    caption: 'The added pressure gets smaller with the depth. Each layer gives its part of the settlement.',
+  },
+  'mechanical/C-9603': {
+    figure: 'pressed-pile', title: 'Pile pressed through an old footing',
+    labels: { P: 'P_p', W: 'W', Ta: 'T_a', d: 'd', ls: 'l_s', h: 'h' },
+    caption: 'The anchors hold the press down. The weight W of the building must be larger than the force P_p.',
+  },
+  'mechanical/C-9604': {
+    figure: 'needle-beam', title: 'Beam through a wall',
+    labels: { q: 'q', t: 't', a: 'a', b: 'b', R1: 'R_1', R2: 'R_2' },
+    caption: 'The beam takes the load of the wall and hands it to the two supports.',
+  },
+  'mechanical/C-9605': {
+    figure: 'tilted-building', title: 'Building that leans',
+    labels: { Hg: 'H_g', B: 'B', u0: 'u_0', sm: 's_m' },
+    caption: 'The high side goes down by s_m, or the low side goes up by the same amount.',
+  },
+  'mechanical/C-9606': {
+    figure: 'thickened-footing', title: 'New concrete on an old footing',
+    labels: { V: 'V', h0: 'h_0', d: 'd', s: 's' },
+    caption: 'The joint must carry shear, or the two parts slide on each other. Dowels hold them together.',
   },
   'mechanical/T-1001': {
     figure: 'tank-level', title: 'Levels in a storage tank',

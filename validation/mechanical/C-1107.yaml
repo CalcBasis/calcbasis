@@ -1,0 +1,493 @@
+calculation: mechanical/C-1107
+cases:
+- id: C-1107-V1
+  title: Eight load steps with a loop
+  kind: cross_check
+  source: Lines fitted with numpy through the work and the void ratios.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    effective_stress:
+      value: 100.0
+      unit: kPa
+    first_points:
+      value: 3.0
+      unit: '1'
+    last_points:
+      value: 3.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 25.0
+        unit: kPa
+      void_ratio:
+        value: 0.982390874094
+        unit: '1'
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.972796597782
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.961092437481
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.947930365742
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.843580036564
+        unit: '1'
+    - pressure:
+        value: 800.0
+        unit: kPa
+      void_ratio:
+        value: 0.738742809766
+        unit: '1'
+    - pressure:
+        value: 1600.0
+        unit: kPa
+      void_ratio:
+        value: 0.633648752958
+        unit: '1'
+    - pressure:
+        value: 3200.0
+        unit: kPa
+      void_ratio:
+        value: 0.528422711402
+        unit: '1'
+    cycle:
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.915
+        unit: '1'
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.93
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.914
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.899
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      preconsolidation_stress:
+        value: 201.324322
+        unit: kPa
+        rel_tol: 1.0e-06
+      overconsolidation_ratio:
+        value: 2.01324322
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_index:
+        value: 0.349334122
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_ratio:
+        value: 0.174667061
+        unit: '1'
+        rel_tol: 1.0e-06
+      recompression_index:
+        value: 0.0505407632
+        unit: '1'
+        rel_tol: 1.0e-06
+      recompression_ratio:
+        value: 0.0252703816
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_energy:
+        value: 238.147412
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1107-P1
+  title: Beaumont clay at 7 m
+  kind: published
+  source: 'FHWA GEC 5, Table A-19 and Figure A-60: 1,200 kPa. Strains read from the figure to about 0.3 %, so 10
+    % is allowed.'
+  inputs:
+    initial_void_ratio:
+      value: 0.814
+      unit: '1'
+    effective_stress:
+      value: 97.0
+      unit: kPa
+    first_points:
+      value: 6.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 24.0
+        unit: kPa
+      void_ratio:
+        value: 0.806744
+        unit: '1'
+    - pressure:
+        value: 48.0
+        unit: kPa
+      void_ratio:
+        value: 0.803116
+        unit: '1'
+    - pressure:
+        value: 96.0
+        unit: kPa
+      void_ratio:
+        value: 0.78679
+        unit: '1'
+    - pressure:
+        value: 192.0
+        unit: kPa
+      void_ratio:
+        value: 0.75958
+        unit: '1'
+    - pressure:
+        value: 383.0
+        unit: kPa
+      void_ratio:
+        value: 0.719672
+        unit: '1'
+    - pressure:
+        value: 766.0
+        unit: kPa
+      void_ratio:
+        value: 0.665252
+        unit: '1'
+    - pressure:
+        value: 1436.0
+        unit: kPa
+      void_ratio:
+        value: 0.592692
+        unit: '1'
+    - pressure:
+        value: 3064.0
+        unit: kPa
+      void_ratio:
+        value: 0.458456
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      preconsolidation_stress:
+        value: 1200.0
+        unit: kPa
+        rel_tol: 0.1
+      overconsolidation_ratio:
+        value: 12.4
+        unit: '1'
+        rel_tol: 0.1
+- id: C-1107-V2
+  title: Four steps by hand
+  kind: hand_calculation
+  source: Strains 0.005, 0.01, 0.05, 0.13. Work 0.125, 0.5, 6.5, 30.5 kPa. Lines 0.0075·p − 0.25 and 0.12·p − 17.5
+    cross at 17.25/0.1125.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    first_points:
+      value: 2.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.99
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.98
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.74
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      preconsolidation_stress:
+        value: 153.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_energy:
+        value: 30.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      compression_index:
+        value: 0.531508495
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1107-B1
+  title: Younger than its load
+  kind: boundary
+  source: The same test on a sample from 200 kPa.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    effective_stress:
+      value: 200.0
+      unit: kPa
+    first_points:
+      value: 2.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.99
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.98
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.74
+        unit: '1'
+  expect:
+    warnings:
+    - disturbed_or_young
+    results:
+      overconsolidation_ratio:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1107-B2
+  title: Stiff loop
+  kind: boundary
+  source: C_r = 0.01/log 4, 3 % of C_c.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    first_points:
+      value: 2.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.99
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.98
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.74
+        unit: '1'
+    cycle:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.985
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.975
+        unit: '1'
+  expect:
+    warnings:
+    - unusual_ratio
+    results:
+      recompression_index:
+        value: 0.0166096405
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1107-R1
+  title: Void ratio rises
+  kind: reject
+  source: Not a loading.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    first_points:
+      value: 2.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.99
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.98
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.985
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.74
+        unit: '1'
+  expect_error: invalid_value
+- id: C-1107-R2
+  title: No bend
+  kind: reject
+  source: The energy line gets flatter.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    first_points:
+      value: 2.0
+      unit: '1'
+    last_points:
+      value: 2.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.8
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.79
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.785
+        unit: '1'
+  expect_error: out_of_scope
+- id: C-1107-R3
+  title: Too few steps
+  kind: reject
+  source: 3 + 3 points in 4 steps.
+  inputs:
+    initial_void_ratio:
+      value: 1.0
+      unit: '1'
+    first_points:
+      value: 3.0
+      unit: '1'
+    last_points:
+      value: 3.0
+      unit: '1'
+    loading:
+    - pressure:
+        value: 50.0
+        unit: kPa
+      void_ratio:
+        value: 0.99
+        unit: '1'
+    - pressure:
+        value: 100.0
+        unit: kPa
+      void_ratio:
+        value: 0.98
+        unit: '1'
+    - pressure:
+        value: 200.0
+        unit: kPa
+      void_ratio:
+        value: 0.9
+        unit: '1'
+    - pressure:
+        value: 400.0
+        unit: kPa
+      void_ratio:
+        value: 0.74
+        unit: '1'
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Strength lines of several tests with their mean and the characteristic line. Slots: cm, ck, pm, pk. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Shear strength over pressure. Thin lines are single tests, the blue line is the mean and the red line lies lower.">
+  <Defs />
+  <path d="M70 20 V220 H412" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M70 178 L390 21.9 M70 162 L390 39.2 M70 184 L390 41.5 M70 170 L390 -0.1 M70 158 L390 22.2 M70 174 L390 57.5" fill="none" stroke="#9aa7ad" stroke-width="1.2" /><path d="M70 171 L390 30.5" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><path d="M70 184 L390 70.7" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <text x="78" y="18" text-anchor="start" font-size="13" fill="#3a4a52">shear strength</text><text x="412" y="240" text-anchor="end" font-size="13" fill="#3a4a52">pressure on the plane</text>
+  <g class="sym"><Sym s={l.cm} x={38} y={160} /><Sym s={l.pm} x={396} y={36} /></g><g class="sym load"><Sym s={l.ck} x={38} y={200} /><Sym s={l.pk} x={396} y={78} /></g>
+</svg>

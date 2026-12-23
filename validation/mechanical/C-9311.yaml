@@ -1,0 +1,174 @@
+calculation: mechanical/C-9311
+cases:
+- id: C-9311-V1
+  title: Drains and surcharge after 60 days
+  kind: cross_check
+  source: U = 1 − 8/π²·e^(−0.0244·60); time for 90 % by root finding; Δτ = 80·U·tan(16°).
+  inputs:
+    load: surcharge
+    time:
+      value: 60.0
+      unit: d
+    consolidation_rate:
+      value: 0.0244
+      unit: 1/d
+    first_strength:
+      value: 18.0
+      unit: kPa
+    stress_increase:
+      value: 80.0
+      unit: kPa
+    friction_angle:
+      value: 16.0
+      unit: deg
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      void_ratio:
+        value: 1.6
+        unit: '1'
+      void_ratio_after:
+        value: 1.35
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      void_ratio:
+        value: 1.4
+        unit: '1'
+      void_ratio_after:
+        value: 1.25
+        unit: '1'
+  expect:
+    warnings:
+    - too_early
+    results:
+      consolidation_used:
+        value: 81.2507837
+        unit: percent
+        rel_tol: 1.0e-06
+      time_needed:
+        value: 85.760937
+        unit: d
+        rel_tol: 1.0e-06
+      strength_after:
+        value: 36.6386298
+        unit: kPa
+        rel_tol: 1.0e-06
+      final_settlement:
+        value: 1063.46154
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_left:
+        value: 199.390704
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9311-V2
+  title: Flow up only, no drains
+  kind: cross_check
+  source: Terzaghi's full series for c_v = 0.01 m²/d and H = 5 m after 2000 d (T_v = 0.8); β = π²·c_v/(4·H²).
+  inputs:
+    load: surcharge
+    time:
+      value: 2000.0
+      unit: d
+    consolidation_rate:
+      value: 0.000986960440109
+      unit: 1/d
+    wanted_consolidation:
+      value: 80.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      consolidation_used:
+        value: 88.7402875
+        unit: percent
+        rel_tol: 0.0001
+- id: C-9311-V3
+  title: Vacuum with measured consolidation
+  kind: hand_calculation
+  source: 92 %; factor 1.3 on 0.2/2.5·10 m.
+  inputs:
+    load: vacuum
+    consolidation:
+      value: 92.0
+      unit: percent
+    first_strength:
+      value: 15.0
+      unit: kPa
+    stress_increase:
+      value: 85.0
+      unit: kPa
+    friction_angle:
+      value: 15.0
+      unit: deg
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      void_ratio:
+        value: 1.5
+        unit: '1'
+      void_ratio_after:
+        value: 1.3
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      final_settlement:
+        value: 1040.0
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_so_far:
+        value: 956.8
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_gain:
+        value: 20.9536268
+        unit: kPa
+        rel_tol: 1.0e-06
+      factor_used:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9311-B1
+  title: Exactly 90 %
+  kind: boundary
+  source: The load may go.
+  inputs:
+    load: surcharge
+    consolidation:
+      value: 90.0
+      unit: percent
+    experience_factor:
+      value: 1.1
+      unit: '1'
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      void_ratio:
+        value: 1.2
+        unit: '1'
+      void_ratio_after:
+        value: 1.1
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement_left:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9311-R1
+  title: Time without rate
+  kind: reject
+  source: The exponent is missing.
+  inputs:
+    load: surcharge
+    time:
+      value: 60.0
+      unit: d
+  expect_error: missing_input

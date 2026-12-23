@@ -1,0 +1,239 @@
+calculation: mechanical/C-8708
+cases:
+- id: C-8708-V1
+  title: Two plates with eight pockets
+  kind: hand_calculation
+  source: 2·0.8·0.5·0.05 m³ and 8·(0.15² − π·0.024²/4)·0.6 m³; 10 % more.
+  inputs:
+    plate_count:
+      value: 2.0
+      unit: '1'
+    plate_length:
+      value: 800.0
+      unit: mm
+    plate_width:
+      value: 500.0
+      unit: mm
+    grout_thickness:
+      value: 50.0
+      unit: mm
+    pocket_count:
+      value: 8.0
+      unit: '1'
+    pocket_size:
+      value: 150.0
+      unit: mm
+    pocket_depth:
+      value: 600.0
+      unit: mm
+    bolt_diameter:
+      value: 24.0
+      unit: mm
+    loss:
+      value: 10.0
+      unit: percent
+    grout_density:
+      value: 2.2
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      layer_volume:
+        value: 0.04
+        unit: m**3
+        rel_tol: 1.0e-06
+      pocket_volume:
+        value: 0.105828531
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_volume:
+        value: 0.145828531
+        unit: m**3
+        rel_tol: 1.0e-06
+      order_volume:
+        value: 0.160411384
+        unit: m**3
+        rel_tol: 1.0e-06
+      order_mass:
+        value: 0.352905045
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-8708-V2
+  title: Pressure on C30
+  kind: hand_calculation
+  source: 'b_r = 150 mm: β_l = √(700·600/(400·300)); ω = 0.75. Margin of 30 mm.'
+  inputs:
+    plate_length:
+      value: 400.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 60.0
+      unit: mm
+    grout_margin:
+      value: 30.0
+      unit: mm
+    edge_distance:
+      value: 150.0
+      unit: mm
+    plate_load:
+      value: 1000.0
+      unit: kN
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      layer_volume:
+        value: 0.009936
+        unit: m**3
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 8.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 2046.59305
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 48.8616924
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8708-V3
+  title: Round pockets
+  kind: hand_calculation
+  source: π/4·(0.1² − 0.02²)·0.4·4 m³.
+  inputs:
+    plate_length:
+      value: 400.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 50.0
+      unit: mm
+    pocket_shape: round
+    pocket_count:
+      value: 4.0
+      unit: '1'
+    pocket_size:
+      value: 100.0
+      unit: mm
+    pocket_depth:
+      value: 400.0
+      unit: mm
+    bolt_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pocket_volume:
+        value: 0.0120637158
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: C-8708-B1
+  title: Large foundation, even pressure
+  kind: boundary
+  source: 'The load spreads by the smaller side at most: β_l = 3 for a square.'
+  inputs:
+    plate_length:
+      value: 300.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 50.0
+      unit: mm
+    edge_distance:
+      value: 900.0
+      unit: mm
+    plate_load:
+      value: 100.0
+      unit: kN
+    concrete: C30
+    pressure: even
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 3281.85
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8708-B2
+  title: Thin layer at the edge, too much load
+  kind: boundary
+  source: 40 mm of grout, 50 mm to the edge.
+  inputs:
+    plate_length:
+      value: 300.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 50.0
+      unit: mm
+    plate_load:
+      value: 2000.0
+      unit: kN
+    concrete: C20
+  expect:
+    warnings:
+    - grout_too_thin
+    - plate_near_the_edge
+    - concrete_overloaded
+    results:
+      layer_volume:
+        value: 0.0036
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: C-8708-R1
+  title: Pockets without a depth
+  kind: reject
+  source: pocket_depth is missing.
+  inputs:
+    plate_length:
+      value: 300.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 50.0
+      unit: mm
+    pocket_count:
+      value: 4.0
+      unit: '1'
+    pocket_size:
+      value: 100.0
+      unit: mm
+    bolt_diameter:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input
+- id: C-8708-R2
+  title: Load without a grade
+  kind: reject
+  source: concrete is missing.
+  inputs:
+    plate_length:
+      value: 300.0
+      unit: mm
+    plate_width:
+      value: 300.0
+      unit: mm
+    grout_thickness:
+      value: 50.0
+      unit: mm
+    plate_load:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input

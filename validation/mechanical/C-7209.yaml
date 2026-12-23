@@ -1,0 +1,320 @@
+calculation: mechanical/C-7209
+cases:
+- id: C-7209-V1
+  title: Anchor passes
+  kind: hand_calculation
+  source: L_a = 560·195000·45/512 = 9.598 m, least 1 + 0.8·9 = 8.2 m; 0.6 mm of creep; 532/400 = 1.33.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 0.6
+      unit: mm
+    design_load:
+      value: 400.0
+      unit: kN
+    bond_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      apparent_free_length:
+        value: 9.59765625
+        unit: m
+        rel_tol: 1.0e-06
+      least_free_length:
+        value: 8.2
+        unit: m
+        rel_tol: 1.0e-06
+      length_utilization:
+        value: 85.4375254
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_free_length:
+        value: 13.0
+        unit: m
+        rel_tol: 1.0e-06
+      creep_utilization:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      passed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor_tested:
+        value: 1.33
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7209-V2
+  title: Passes after 60 minutes
+  kind: hand_calculation
+  source: 1.3 mm after 10 minutes, but 1.6 mm from 6 to 60 minutes.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 1.3
+      unit: mm
+    creep_6_60:
+      value: 1.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      creep_utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_creep:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      passed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_rate:
+        value: 1.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-7209-V3
+  title: Tendon rubs along the free length
+  kind: hand_calculation
+  source: '30 mm give 6.4 m: half of the test load.'
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 30.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 0.4
+      unit: mm
+  expect:
+    warnings:
+    - free_length_short
+    results:
+      apparent_free_length:
+        value: 6.3984375
+        unit: m
+        rel_tol: 1.0e-06
+      passed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reduced_load:
+        value: 266.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7209-V4
+  title: Creeps too much, locked off at half
+  kind: hand_calculation
+  source: 2.6 mm from 6 to 60 minutes; 420 kN hold without movement.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 1.8
+      unit: mm
+    creep_6_60:
+      value: 2.6
+      unit: mm
+    steady_load:
+      value: 420.0
+      unit: kN
+  expect:
+    warnings:
+    - creeps_too_much
+    results:
+      creep_utilization:
+        value: 130.0
+        unit: percent
+        rel_tol: 1.0e-06
+      passed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reduced_load:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7209-B1
+  title: 'Grouted again: exactly 1 mm in the hour'
+  kind: boundary
+  source: The strict limit is just met.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 0.4
+      unit: mm
+    creep_1_60:
+      value: 1.0
+      unit: mm
+    regrouted: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      creep_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_creep:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      passed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7209-R1
+  title: No creep reading
+  kind: reject
+  source: The test needs a load hold.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 20.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+  expect_error: missing_input
+- id: C-7209-R2
+  title: Alignment load above the test load
+  kind: reject
+  source: The loads are mixed up.
+  inputs:
+    test_load:
+      value: 532.0
+      unit: kN
+    alignment_load:
+      value: 600.0
+      unit: kN
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    elastic_modulus:
+      value: 195000.0
+      unit: MPa
+    elastic_movement:
+      value: 45.0
+      unit: mm
+    free_length:
+      value: 9.0
+      unit: m
+    jack_length:
+      value: 1.0
+      unit: m
+    creep_1_10:
+      value: 0.5
+      unit: mm
+  expect_error: invalid_value

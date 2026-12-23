@@ -1,0 +1,269 @@
+calculation: mechanical/C-1305
+cases:
+- id: C-1305-V1
+  title: Triangular load, edge without pressure, z = r
+  kind: published
+  source: 'GB 50007-2011, Table K.0.4: α = 0.091 for z/r = 1.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    low_pressure:
+      value: 0.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    distance:
+      value: -5.0
+      unit: m
+    depth:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 9.1
+        unit: kPa
+        rel_tol: 0.006
+- id: C-1305-V2
+  title: Triangular load, edge with full pressure, z = 5·r
+  kind: published
+  source: 'GB 50007-2011, Table K.0.4: α = 0.027 for z/r = 5.'
+  inputs:
+    diameter:
+      value: 4.0
+      unit: m
+    low_pressure:
+      value: 0.0
+      unit: kPa
+    high_pressure:
+      value: 200.0
+      unit: kPa
+    distance:
+      value: 2.0
+      unit: m
+    depth:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 5.4
+        unit: kPa
+        rel_tol: 0.02
+- id: C-1305-V3
+  title: Middle of an even load
+  kind: hand_calculation
+  source: 'Closed form: 1 − 1/(1 + 1)^1.5; mean over the depth from its integral.'
+  inputs:
+    diameter:
+      value: 8.0
+      unit: m
+    low_pressure:
+      value: 150.0
+      unit: kPa
+    high_pressure:
+      value: 150.0
+      unit: kPa
+    depth:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 96.9669914
+        unit: kPa
+        rel_tol: 1.0e-06
+      rising_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      even_mean_factor:
+        value: 0.878679656
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1305-V4
+  title: Round base with uneven pressure, point off the centre
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area in polar coordinates.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    low_pressure:
+      value: 80.0
+      unit: kPa
+    high_pressure:
+      value: 240.0
+      unit: kPa
+    distance:
+      value: 3.0
+      unit: m
+    depth:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 119.94216
+        unit: kPa
+        rel_tol: 1.0e-05
+      mean_stress:
+        value: 169.169698
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1305-V5
+  title: Ring of a chimney, below the outer edge
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area in polar coordinates.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    inner_diameter:
+      value: 8.0
+      unit: m
+    low_pressure:
+      value: 60.0
+      unit: kPa
+    high_pressure:
+      value: 260.0
+      unit: kPa
+    distance:
+      value: 10.0
+      unit: m
+    depth:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 84.0939476
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1305-V6
+  title: Point beside a ring
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area in polar coordinates.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    inner_diameter:
+      value: 8.0
+      unit: m
+    low_pressure:
+      value: 60.0
+      unit: kPa
+    high_pressure:
+      value: 260.0
+      unit: kPa
+    distance:
+      value: 14.0
+      unit: m
+    depth:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 23.8956062
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1305-B1
+  title: Far below the base
+  kind: boundary
+  source: 'Like a point load: 3·P/(2·π·z²).'
+  inputs:
+    diameter:
+      value: 1.0
+      unit: m
+    low_pressure:
+      value: 100.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    depth:
+      value: 100.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.00375
+        unit: kPa
+        rel_tol: 0.0002
+- id: C-1305-B2
+  title: Just below the base
+  kind: boundary
+  source: 'The stress is the pressure at this place: 50 + 100·0.75.'
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    low_pressure:
+      value: 50.0
+      unit: kPa
+    high_pressure:
+      value: 150.0
+      unit: kPa
+    distance:
+      value: 2.5
+      unit: m
+    depth:
+      value: 0.001
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 125.0
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1305-R1
+  title: Hole wider than the base
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    inner_diameter:
+      value: 10.0
+      unit: m
+    low_pressure:
+      value: 100.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: C-1305-R2
+  title: No load
+  kind: reject
+  source: Both pressures are 0.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    low_pressure:
+      value: 0.0
+      unit: kPa
+    high_pressure:
+      value: 0.0
+      unit: kPa
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value

@@ -1,0 +1,277 @@
+calculation: mechanical/C-5201
+cases:
+- id: C-5201-V1
+  title: Long box of 60 by 14 m
+  kind: hand_calculation
+  source: '840 m²: 70 m² of walls, 46.7 m² along the length (L/B = 4.29); H ≥ 3 m; slab ≥ 6300/14 = 450 mm.'
+  inputs:
+    length:
+      value: 60.0
+      unit: m
+    width:
+      value: 14.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    wall_area:
+      value: 80.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 50.0
+      unit: m**2
+    slab_thickness:
+      value: 500.0
+      unit: mm
+    slab_span:
+      value: 6.3
+      unit: m
+    outer_wall:
+      value: 300.0
+      unit: mm
+    inner_wall:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wall_ratio:
+        value: 9.52380952
+        unit: percent
+        rel_tol: 1.0e-06
+      longitudinal_ratio:
+        value: 5.95238095
+        unit: percent
+        rel_tol: 1.0e-06
+      least_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_wall_area:
+        value: 70.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      least_slab:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      longitudinal_utilization:
+        value: 93.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 93.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5201-V2
+  title: Compact box, too low
+  kind: hand_calculation
+  source: 80/20 = 4 m against 3.6 m.
+  inputs:
+    length:
+      value: 80.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    height:
+      value: 3.6
+      unit: m
+    wall_area:
+      value: 220.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 120.0
+      unit: m**2
+    slab_thickness:
+      value: 600.0
+      unit: mm
+    slab_span:
+      value: 7.0
+      unit: m
+    outer_wall:
+      value: 350.0
+      unit: mm
+    inner_wall:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - height_too_small
+    results:
+      least_height:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      least_slab:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5201-V3
+  title: Thin walls and slab
+  kind: hand_calculation
+  source: '5 m field: 400 mm decides over 357 mm.'
+  inputs:
+    length:
+      value: 40.0
+      unit: m
+    width:
+      value: 20.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    wall_area:
+      value: 60.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 30.0
+      unit: m**2
+    slab_thickness:
+      value: 350.0
+      unit: mm
+    slab_span:
+      value: 5.0
+      unit: m
+    outer_wall:
+      value: 200.0
+      unit: mm
+    inner_wall:
+      value: 180.0
+      unit: mm
+  expect:
+    warnings:
+    - wall_too_small
+    - slab_too_small
+    - outer_wall_too_small
+    - inner_wall_too_small
+    results:
+      least_slab:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slab_utilization:
+        value: 114.285714
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_wall_utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5201-B1
+  title: All limits met exactly
+  kind: boundary
+  source: 'L/B = 4: the rule for the longitudinal walls does not apply yet.'
+  inputs:
+    length:
+      value: 48.0
+      unit: m
+    width:
+      value: 12.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    wall_area:
+      value: 48.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 10.0
+      unit: m**2
+    slab_thickness:
+      value: 400.0
+      unit: mm
+    slab_span:
+      value: 5.6
+      unit: m
+    outer_wall:
+      value: 250.0
+      unit: mm
+    inner_wall:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5201-R1
+  title: Sides swapped
+  kind: reject
+  source: length is the longer side.
+  inputs:
+    length:
+      value: 12.0
+      unit: m
+    width:
+      value: 48.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    wall_area:
+      value: 48.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 10.0
+      unit: m**2
+    slab_thickness:
+      value: 400.0
+      unit: mm
+    slab_span:
+      value: 5.6
+      unit: m
+    outer_wall:
+      value: 250.0
+      unit: mm
+    inner_wall:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-5201-R2
+  title: More longitudinal walls than walls
+  kind: reject
+  source: 60 of 48 m².
+  inputs:
+    length:
+      value: 48.0
+      unit: m
+    width:
+      value: 12.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    wall_area:
+      value: 48.0
+      unit: m**2
+    longitudinal_wall_area:
+      value: 60.0
+      unit: m**2
+    slab_thickness:
+      value: 400.0
+      unit: mm
+    slab_span:
+      value: 5.6
+      unit: m
+    outer_wall:
+      value: 250.0
+      unit: mm
+    inner_wall:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value

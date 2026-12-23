@@ -1,0 +1,167 @@
+calculation: mechanical/C-8707
+cases:
+- id: C-8707-V1
+  title: One undercut anchor
+  kind: hand_calculation
+  source: 1.2·500/400·40 = 60 kN against 0.8·100 = 80 kN.
+  inputs:
+    mode: anchor_steel
+    anchor_type: undercut
+    steel_resistance:
+      value: 40.0
+      unit: kN
+    concrete_resistance:
+      value: 100.0
+      unit: kN
+    ultimate_strength:
+      value: 500.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      demand:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stretch_length:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overstrength:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8707-V2
+  title: Group of four
+  kind: hand_calculation
+  source: 60·50/20 = 150 kN against 0.8·160 = 128 kN.
+  inputs:
+    mode: anchor_steel
+    anchor_type: bonded_cone
+    steel_resistance:
+      value: 40.0
+      unit: kN
+    concrete_resistance:
+      value: 160.0
+      unit: kN
+    ultimate_strength:
+      value: 500.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    group_tension:
+      value: 50.0
+      unit: kN
+    highest_tension:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - not_ductile
+    results:
+      demand:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 128.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 117.1875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8707-V3
+  title: Member yields first, intensity 8
+  kind: hand_calculation
+  source: 1.2·50 = 60 kN against 0.7·100 = 70 kN in shear.
+  inputs:
+    mode: attached_member
+    anchor_type: undercut
+    direction: shear
+    member_resistance:
+      value: 50.0
+      unit: kN
+    anchor_resistance:
+      value: 100.0
+      unit: kN
+    intensity: '8'
+  expect:
+    no_warnings: true
+    results:
+      demand:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      reduction_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8707-B1
+  title: Exactly balanced with the factor of an approval
+  kind: boundary
+  source: 1.1·90 = 99 = 0.9·110.
+  inputs:
+    mode: attached_member
+    anchor_type: undercut
+    reduction:
+      value: 0.9
+      unit: '1'
+    member_resistance:
+      value: 90.0
+      unit: kN
+    anchor_resistance:
+      value: 110.0
+      unit: kN
+    intensity: '7'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8707-R1
+  title: Yielding anchors in shear
+  kind: reject
+  source: The rule covers tension.
+  inputs:
+    mode: anchor_steel
+    anchor_type: undercut
+    direction: shear
+    steel_resistance:
+      value: 40.0
+      unit: kN
+    concrete_resistance:
+      value: 100.0
+      unit: kN
+    ultimate_strength:
+      value: 500.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect_error: out_of_scope

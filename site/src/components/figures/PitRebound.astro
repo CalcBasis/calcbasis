@@ -1,0 +1,15 @@
+---
+/** Open pit whose bottom rises, and a building that presses it back. Slots: pc, sc, b, z, p, sr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A deep pit. Its bottom bulges upward because the soil above is gone. The dashed line is the first level.">
+  <Defs />
+  <path d="M10 60 H110 V170 Q220 146 330 170 V60 H430 V290 H10 Z" fill="#efe6d5" /><path d="M10 60 H110 V170 Q220 146 330 170 V60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M110 170 H330" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" />
+  {l.pc && <g><rect x="112" y="60" width="216" height="40" fill="#efe6d5" stroke="#7d6b45" stroke-width="1.2" stroke-dasharray="5 4" /><line x1="160" y1="102" x2="160" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="102" x2="280" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.p && <g><rect x="130" y="66" width="180" height="20" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><line x1="160" y1="88" x2="160" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="88" x2="280" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  {l.sc && <line x1="220" y1="196" x2="220" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.sr && <line x1="220" y1="120" x2="220" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M110 174 V226 M330 174 V226" /><line x1="112" y1="218" x2="328" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><path d="M334 170 H400 M10 288 H400" /><line x1="390" y1="172" x2="390" y2="286" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.b} x={224} y={240} /><Sym s={l.z} x={398} y={234} /></g><g class="sym load"><Sym s={l.sc} x={246} y={196} /><Sym s={l.pc} x={220} y={86} /><Sym s={l.p} x={220} y={56} /><Sym s={l.sr} x={250} y={130} /></g>
+</svg>

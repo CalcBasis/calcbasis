@@ -1,0 +1,14 @@
+---
+/** Curved strength line of broken rock with its tangent at one stress. Slots: sn, tau, ci, phi. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="The shear strength of broken rock grows with the pressure on the plane, first fast and then slowly. A straight line touches the curve at one point.">
+  <Defs />
+  <path d="M50 250 H424 M50 250 V30" stroke="#3a4a52" stroke-width="1.4" fill="none" />
+  <path d="M50.0 231.6 L56.8 225.9 L63.6 220.7 L70.4 216.0 L77.2 211.6 L84.0 207.5 L90.8 203.6 L97.6 199.8 L104.4 196.3 L111.2 192.8 L118.0 189.5 L124.8 186.3 L131.6 183.2 L138.4 180.2 L145.2 177.3 L152.0 174.4 L158.8 171.6 L165.6 168.9 L172.4 166.2 L179.2 163.6 L186.0 161.0 L192.8 158.5 L199.6 156.1 L206.4 153.6 L213.2 151.3 L220.0 148.9 L226.8 146.6 L233.6 144.3 L240.4 142.1 L247.2 139.9 L254.0 137.7 L260.8 135.6 L267.6 133.5 L274.4 131.4 L281.2 129.3 L288.0 127.3 L294.8 125.3 L301.6 123.3 L308.4 121.3 L315.2 119.4 L322.0 117.5 L328.8 115.6 L335.6 113.7 L342.4 111.8 L349.2 110.0 L356.0 108.2 L362.8 106.4 L369.6 104.6 L376.4 102.8 L383.2 101.1 L390.0 99.3 L396.8 97.6 L403.6 95.9 L410.4 94.2 L417.2 92.5" stroke="#b93a0a" stroke-width="2.6" fill="none" /><path d="M50 202.4 L417.2 86.0" stroke="#2f6f8f" stroke-width="1.8" stroke-dasharray="7 4" /><circle cx="254.0" cy="137.7" r="4.5" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.sn && <g><path d="M254.0 143.7 V280" stroke-dasharray="4 4" /><line x1="52" y1="272" x2="252.0" y2="272" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.tau && <g><path d="M254.0 137.7 H330" stroke="none" /><line x1="268.0" y1="139.7" x2="268.0" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ci && <g><line x1="38" y1="203.4" x2="38" y2="249" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.phi && <g><path d="M328.8 114.0 H410.4" /><path d="M383.2 114.0 A54 54 0 0 0 380.3 97.7" /></g>}</g>
+  <g class="sym"><Sym s={l.sn} x={150} y={292} /><Sym s={l.tau} x={290} y={200} /><Sym s={l.ci} x={18} y={231} /><Sym s={l.phi} x={384} y={133} /></g>
+</svg>

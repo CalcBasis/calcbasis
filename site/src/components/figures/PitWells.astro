@@ -1,0 +1,15 @@
+---
+/** Wells around a pit with the lowered ground water, section. Slots: Ha, sd, Ru, l, Q, r0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="Wells on both sides of a pit pump water. The water level curves down below the bottom of the pit.">
+  <Defs />
+  <path d="M4 50 H150 L166 130 H274 L290 50 H436 V300 H4 Z" fill="#efe6d5" /><path d="M4 50 H150 L166 130 H274 L290 50 H436" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="4" y="270" width="432" height="30" fill="#d8c08a" stroke="none" />
+  <path d="M4 82 Q100 88 130 156 Q220 146 310 156 Q340 88 436 82 V270 H4 Z" fill="#cfe0e8" stroke="none" opacity="0.75" /><path d="M4 82 Q100 88 130 156 Q220 146 310 156 Q340 88 436 82" stroke="#2f6f8f" stroke-width="1.8" fill="none" /><path d="M4 80 H436" stroke="#2f6f8f" stroke-width="1.2" stroke-dasharray="6 4" />
+  <rect x="124" y="40" width="12" height="230" fill="#ffffff" stroke="#3a4a52" stroke-width="1.6" /><rect x="124" y="214" width="12" height="56" fill="#cfe0ea" stroke="#2f6f8f" stroke-width="1.6" /><rect x="304" y="40" width="12" height="230" fill="#ffffff" stroke="#3a4a52" stroke-width="1.6" /><rect x="304" y="214" width="12" height="56" fill="#cfe0ea" stroke="#2f6f8f" stroke-width="1.6" />{l.Q && <g><line x1="130" y1="34" x2="130" y2="6" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="34" x2="310" y2="6" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.sd && <g><line x1="220" y1="82" x2="220" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Ha && <g><line x1="40" y1="84" x2="40" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.l && <g><path d="M320 214 H352" /><path d="M320 270 H352" stroke="none" /><line x1="342" y1="216" x2="342" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.r0 && <g><path d="M220 160 V206" stroke-dasharray="8 3 2 3" /><path d="M314 198 V206" stroke="none" /><line x1="222" y1="190" x2="302" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.sd} x={238} y={122} /><Sym s={l.Ha} x={60} y={196} /><Sym s={l.l} x={358} y={246} /><Sym s={l.r0} x={262} y={210} /></g><g class="sym load"><Sym s={l.Q} x={152} y={20} /></g>
+</svg>

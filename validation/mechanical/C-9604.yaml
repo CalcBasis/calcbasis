@@ -1,0 +1,249 @@
+calculation: mechanical/C-9604
+cases:
+- id: C-9604-V1
+  title: Unequal distances, beam with weight
+  kind: hand_calculation
+  source: '180 kN on 0.37 m, 4 kN/m of beam: sum over 400,000 strips.'
+  inputs:
+    wall_load:
+      value: 150.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 370.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    left_distance:
+      value: 1.0
+      unit: m
+    right_distance:
+      value: 1.5
+      unit: m
+    beam_weight:
+      value: 4.0
+      unit: kN/m
+    masonry_strength:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 103.042649
+        unit: kN*m
+        rel_tol: 0.0001
+      moment_place:
+        value: 1.03873125
+        unit: m
+        rel_tol: 0.001
+      left_force:
+        value: 113.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_force:
+        value: 77.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear:
+        value: 113.0
+        unit: kN
+        rel_tol: 1.0e-06
+      masonry_pressure:
+        value: 1.62162162
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.0810811
+        unit: percent
+        rel_tol: 1.0e-06
+      clear_wall_span:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9604-V2
+  title: Wall in the middle
+  kind: hand_calculation
+  source: P·L/4 − P·t/8 = 100·2/4 − 100·0.24/8 = 47 kN·m.
+  inputs:
+    wall_load:
+      value: 100.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.0
+      unit: m
+    wall_thickness:
+      value: 240.0
+      unit: mm
+    beam_width:
+      value: 250.0
+      unit: mm
+    left_distance:
+      value: 1.0
+      unit: m
+    right_distance:
+      value: 1.0
+      unit: m
+    beam_weight:
+      value: 0.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 47.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      shear:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9604-V3
+  title: 'Long, heavy beam: largest moment outside the wall'
+  kind: hand_calculation
+  source: 'A wall of 10 kN close to one support, 6 kN/m of beam: sum over 400,000 strips.'
+  inputs:
+    wall_load:
+      value: 10.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.0
+      unit: m
+    wall_thickness:
+      value: 240.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    left_distance:
+      value: 0.3
+      unit: m
+    right_distance:
+      value: 5.7
+      unit: m
+    beam_weight:
+      value: 6.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 28.5206271
+        unit: kN*m
+        rel_tol: 0.0001
+      moment_place:
+        value: 2.91666
+        unit: m
+        rel_tol: 0.001
+      right_force:
+        value: 18.5
+        unit: kN
+        rel_tol: 1.0e-06
+      left_force:
+        value: 27.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9604-B1
+  title: Supports at the faces of the wall
+  kind: boundary
+  source: 'Even load over the whole span of 0.37 m: P·t/8.'
+  inputs:
+    wall_load:
+      value: 200.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.0
+      unit: m
+    wall_thickness:
+      value: 370.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    left_distance:
+      value: 0.185
+      unit: m
+    right_distance:
+      value: 0.185
+      unit: m
+    beam_weight:
+      value: 0.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 9.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-9604-W1
+  title: Weak masonry
+  kind: boundary
+  source: '180 kN on 0.37 m by 0.2 m: 2.43 MPa on 1.5 MPa.'
+  inputs:
+    wall_load:
+      value: 150.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 370.0
+      unit: mm
+    beam_width:
+      value: 200.0
+      unit: mm
+    left_distance:
+      value: 1.0
+      unit: m
+    right_distance:
+      value: 1.0
+      unit: m
+    beam_weight:
+      value: 0.0
+      unit: kN/m
+    masonry_strength:
+      value: 1.5
+      unit: MPa
+  expect:
+    warnings:
+    - masonry_overloaded
+    results:
+      masonry_pressure:
+        value: 2.43243243
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-9604-R1
+  title: Support inside the wall
+  kind: reject
+  source: 0.1 m from the middle of a wall of 370 mm.
+  inputs:
+    wall_load:
+      value: 150.0
+      unit: kN/m
+    beam_spacing:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 370.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    left_distance:
+      value: 0.1
+      unit: m
+    right_distance:
+      value: 1.0
+      unit: m
+    beam_weight:
+      value: 0.0
+      unit: kN/m
+  expect_error: invalid_value

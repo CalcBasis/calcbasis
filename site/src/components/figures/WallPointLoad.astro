@@ -1,0 +1,14 @@
+---
+/** Wall with a load on the ground behind it and the pressure on the wall, section. Slots: Q, x, z, H, p, P, zh. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A load stands on the ground behind a wall. The pressure on the wall grows with depth and then fades.">
+  <Defs />
+  <rect x="150" y="60" width="280" height="230" fill="#efe6d5" /><rect x="10" y="290" width="420" height="30" fill="#efe6d5" /><path d="M150 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="126" y="52" width="24" height="238" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="100" y="290" width="160" height="24" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M126.0 60.0 L125.5 65.8 L124.1 71.5 L122.0 77.2 L119.2 83.0 L116.0 88.8 L112.7 94.5 L109.4 100.2 L106.4 106.0 L103.7 111.8 L101.5 117.5 L99.8 123.2 L98.6 129.0 L97.9 134.8 L97.6 140.5 L97.8 146.2 L98.2 152.0 L98.9 157.8 L99.8 163.5 L100.9 169.2 L102.1 175.0 L103.3 180.8 L104.5 186.5 L105.8 192.2 L107.0 198.0 L108.2 203.8 L109.4 209.5 L110.5 215.2 L111.5 221.0 L112.5 226.8 L113.4 232.5 L114.3 238.2 L115.1 244.0 L115.9 249.8 L116.6 255.5 L117.2 261.2 L117.9 267.0 L118.4 272.8 L118.9 278.5 L119.4 284.2 L119.9 290.0 L126 290 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.8" />
+  {l.Q && <line x1="265" y1="8" x2="265" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}<rect x="248" y="54" width="34" height="6" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.x && <g><path d="M150 48 V30" /><line x1="152" y1="38" x2="262" y2="38" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><path d="M154 128 H196" /><line x1="186" y1="62" x2="186" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M264 290 H410" stroke="none" /><line x1="400" y1="62" x2="400" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zh && <g><path d="M34 176 H92" /><line x1="28" y1="178" x2="28" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.x} x={204} y={28} /><Sym s={l.z} x={202} y={104} /><Sym s={l.H} x={376} y={186} /><Sym s={l.zh} x={44} y={240} /></g><g class="sym load"><Sym s={l.Q} x={276} y={28} /><Sym s={l.p} x={44} y={110} /></g>
+</svg>

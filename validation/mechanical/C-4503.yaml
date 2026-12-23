@@ -1,0 +1,267 @@
+calculation: mechanical/C-4503
+cases:
+- id: C-4503-V1
+  title: Four bars No. 8 beside the anchors
+  kind: hand_calculation
+  source: l_d = 3/40·60000/63.3·1 in = 71 in without credit for cover.
+  inputs:
+    tension:
+      value: 400.0
+      unit: kN
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    offset:
+      value: 100.0
+      unit: mm
+    top_cover:
+      value: 60.0
+      unit: mm
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lap_length:
+        value: 2350.30725
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_drop:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 2510.30725
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1073.53731
+        unit: mm**2
+        rel_tol: 1.0e-06
+      provided_steel:
+        value: 2026.82992
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 52.9663242
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4503-V2
+  title: Well covered bars, flat strut
+  kind: hand_calculation
+  source: The cover factor reaches its limit of 2.5; strut at 35°.
+  inputs:
+    tension:
+      value: 200.0
+      unit: kN
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    offset:
+      value: 80.0
+      unit: mm
+    top_cover:
+      value: 50.0
+      unit: mm
+    side_cover:
+      value: 60.0
+      unit: mm
+    bar_spacing:
+      value: 120.0
+      unit: mm
+    strut_angle:
+      value: 35.0
+      unit: deg
+    anchor_depth:
+      value: 600.0
+      unit: mm
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - anchor_too_short
+    results:
+      lap_length:
+        value: 564.073741
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_drop:
+        value: 56.0166031
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 670.090344
+        unit: mm
+        rel_tol: 1.0e-06
+      available_lap:
+        value: 493.983397
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_utilization:
+        value: 111.681724
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 285.629601
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4503-B1
+  title: 'Thin bars: 12 in rule'
+  kind: boundary
+  source: l_d is at least 12 in, so the lap is at least 15.6 in.
+  inputs:
+    tension:
+      value: 20.0
+      unit: kN
+    bar_diameter:
+      value: 9.525
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 41.4
+      unit: MPa
+    offset:
+      value: 50.0
+      unit: mm
+    top_cover:
+      value: 40.0
+      unit: mm
+    side_cover:
+      value: 40.0
+      unit: mm
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    yield_strength:
+      value: 276.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lap_length:
+        value: 396.24
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4503-B2
+  title: Too few bars, far away, short anchor
+  kind: boundary
+  source: All three limits are passed.
+  inputs:
+    tension:
+      value: 900.0
+      unit: kN
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    offset:
+      value: 200.0
+      unit: mm
+    top_cover:
+      value: 60.0
+      unit: mm
+    anchor_depth:
+      value: 500.0
+      unit: mm
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_few_bars
+    - wide_gap
+    - anchor_too_short
+    results:
+      available_lap:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 119.17423
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4503-R1
+  title: Cover without spacing
+  kind: reject
+  source: Both are needed for the factor.
+  inputs:
+    tension:
+      value: 200.0
+      unit: kN
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    offset:
+      value: 80.0
+      unit: mm
+    top_cover:
+      value: 50.0
+      unit: mm
+    side_cover:
+      value: 60.0
+      unit: mm
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-4503-R2
+  title: Very flat strut
+  kind: reject
+  source: 20° is outside 25 to 65°.
+  inputs:
+    tension:
+      value: 200.0
+      unit: kN
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    offset:
+      value: 80.0
+      unit: mm
+    top_cover:
+      value: 50.0
+      unit: mm
+    strut_angle:
+      value: 20.0
+      unit: deg
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect_error: out_of_scope

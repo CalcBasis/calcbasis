@@ -1,0 +1,246 @@
+calculation: mechanical/C-6709
+cases:
+- id: C-6709-V1
+  title: Frame
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: 0.002·8 m = 16 mm.'
+  inputs:
+    structure: frame
+    settlement_1:
+      value: 40.0
+      unit: mm
+    settlement_2:
+      value: 28.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      difference:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.0015
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-V2
+  title: Building of 80 m
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: 0.0025.'
+  inputs:
+    structure: building
+    settlement_1:
+      value: 60.0
+      unit: mm
+    settlement_2:
+      value: 20.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+    height:
+      value: 80.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tilt:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-V3
+  title: Chimney of 180 m
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: tilt 0.003, settlement 250 mm.'
+  inputs:
+    structure: tower
+    settlement_1:
+      value: 200.0
+      unit: mm
+    settlement_2:
+      value: 150.0
+      unit: mm
+    distance:
+      value: 25.0
+      unit: m
+    height:
+      value: 180.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_tilt:
+        value: 0.003
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_settlement:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-V4
+  title: Columns of a single-storey hall
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: 120 mm.'
+  inputs:
+    structure: single_storey_bents
+    settlement_1:
+      value: 90.0
+      unit: mm
+    settlement_2:
+      value: 70.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_settlement:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6709-V5
+  title: Rails of a crane, across
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: 0.003.'
+  inputs:
+    structure: crane_rail_across
+    settlement_1:
+      value: 10.0
+      unit: mm
+    settlement_2:
+      value: 100.0
+      unit: mm
+    distance:
+      value: 24.0
+      unit: m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      tilt:
+        value: 0.00375
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-V6
+  title: Shear wall building of 120 m
+  kind: hand_calculation
+  source: 'JGJ 94-2008, Table 5.5.4: 0.002 and 200 mm.'
+  inputs:
+    structure: simple_shear_wall_building
+    settlement_1:
+      value: 150.0
+      unit: mm
+    settlement_2:
+      value: 130.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+    height:
+      value: 120.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_tilt:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_settlement:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-B1
+  title: Building of exactly 24 m
+  kind: boundary
+  source: The first step still holds.
+  inputs:
+    structure: building
+    settlement_1:
+      value: 50.0
+      unit: mm
+    settlement_2:
+      value: 10.0
+      unit: mm
+    distance:
+      value: 10.0
+      unit: m
+    height:
+      value: 24.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_tilt:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6709-R1
+  title: Tower of 260 m
+  kind: reject
+  source: The table ends at 250 m.
+  inputs:
+    structure: tower
+    settlement_1:
+      value: 50.0
+      unit: mm
+    settlement_2:
+      value: 10.0
+      unit: mm
+    distance:
+      value: 10.0
+      unit: m
+    height:
+      value: 260.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6709-R2
+  title: No distance
+  kind: reject
+  source: A slope needs one.
+  inputs:
+    structure: frame
+    settlement_1:
+      value: 50.0
+      unit: mm
+    settlement_2:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input

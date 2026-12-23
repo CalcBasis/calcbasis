@@ -1,0 +1,451 @@
+calculation: mechanical/C-6503
+cases:
+- id: C-6503-V1
+  title: Straight pile in one layer
+  kind: hand_calculation
+  source: 0.75·60·π·0.6·15 = 1272.3 kN; weight 15·π·0.09·15.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    load:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      pile_resistance:
+        value: 1272.34502
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_weight:
+        value: 63.6172512
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 699.789764
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7400367
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6503-V2
+  title: Belled pile in three layers
+  kind: cross_check
+  source: The shaft is cut into 400000 slices. The column of the bell reaches 4 m up.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    bell_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pile_resistance:
+        value: 2927.96746
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_weight:
+        value: 285.099851
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_limit:
+        value: 1749.08358
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity:
+        value: 1749.08358
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-6503-V3
+  title: Bell with a high column across a layer boundary
+  kind: cross_check
+  source: The shaft is cut into 400000 slices. 8·0.8 = 6.4 m.
+  inputs:
+    shaft_diameter:
+      value: 0.8
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    bell_reach:
+      value: 8.0
+      unit: '1'
+    pile_unit_weight:
+      value: 14.0
+      unit: kN/m**3
+    bell_diameter:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pile_resistance:
+        value: 2817.37975
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_weight:
+        value: 237.252893
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_limit:
+        value: 1645.94277
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity:
+        value: 1645.94277
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-6503-V4
+  title: 'Dense group: the block governs'
+  kind: cross_check
+  source: The shaft is cut into 400000 slices.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    load:
+      value: 700.0
+      unit: kN
+    pile_count:
+      value: 9.0
+      unit: '1'
+    group_length:
+      value: 3.0
+      unit: m
+    group_width:
+      value: 3.0
+      unit: m
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - overloaded
+    results:
+      pile_resistance:
+        value: 1349.62854
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_weight:
+        value: 72.0995514
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_limit:
+        value: 746.913821
+        unit: kN
+        rel_tol: 1.0e-05
+      capacity:
+        value: 647.333452
+        unit: kN
+        rel_tol: 1.0e-05
+      block_resistance:
+        value: 954.666903
+        unit: kN
+        rel_tol: 1.0e-05
+      block_weight:
+        value: 170.0
+        unit: kN
+        rel_tol: 1.0e-05
+      block_limit:
+        value: 647.333452
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-6503-B1
+  title: Bell as wide as the shaft
+  kind: boundary
+  source: The same as a straight pile.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    bell_diameter:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 699.789764
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6503-B2
+  title: Column of the bell as long as the pile
+  kind: boundary
+  source: 10·1 m is more than the 6 m of the pile.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      uplift_factor:
+        value: 0.8
+        unit: '1'
+    bell_reach:
+      value: 10.0
+      unit: '1'
+    soil_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    bell_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pile_resistance:
+        value: 1507.96447
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_weight:
+        value: 212.057504
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6503-R1
+  title: Bell smaller than the shaft
+  kind: reject
+  source: 0.5 m below 0.6 m.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    bell_diameter:
+      value: 0.5
+      unit: m
+  expect_error: invalid_value
+- id: C-6503-R2
+  title: Bell without the soil weight
+  kind: reject
+  source: The bell lifts soil.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    bell_diameter:
+      value: 1.2
+      unit: m
+  expect_error: missing_input
+- id: C-6503-R3
+  title: Group without its width
+  kind: reject
+  source: All three are needed.
+  inputs:
+    shaft_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      uplift_factor:
+        value: 0.75
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 90.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    pile_count:
+      value: 9.0
+      unit: '1'
+    group_length:
+      value: 3.0
+      unit: m
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+  expect_error: missing_input

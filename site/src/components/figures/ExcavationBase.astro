@@ -1,0 +1,14 @@
+---
+/** Supported excavation with ground water below its base, section. Slots: h, ld, D, hw, q0, D1, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="An excavation between two walls with a strut. Water under pressure below the clay pushes the base up.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="210" fill="#efe6d5" /><rect x="10" y="270" width="420" height="50" fill="#cfe0e8" stroke="none" /><rect x="110" y="56" width="220" height="114" fill="#fff" /><path d="M10 60 H96 M344 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M110 170 H330" stroke="#7d6b45" stroke-width="2" /><path d="M10 270 H430" stroke="#a08a52" stroke-width="1.2" stroke-dasharray="8 5" fill="none" /><rect x="96" y="46" width="14" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="330" y="46" width="14" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="110" y="84" width="220" height="10" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.q0 && <g><line x1="30" y1="28" x2="30" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="52" y1="28" x2="52" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="74" y1="28" x2="74" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.hw && <g><line x1="150" y1="300" x2="150" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="190" y1="300" x2="190" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="230" y1="300" x2="230" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="270" y1="300" x2="270" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M368 88 H420 M386 96 H402" fill="none" stroke="#2f6f8f" stroke-width="2" /></g>}<path d="M112 170 Q220 150 328 170" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><line x1="140" y1="62" x2="140" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ld && <g><path d="M348 170 H372 M348 236 H372" stroke="none" /><line x1="318" y1="172" x2="318" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><line x1="220" y1="172" x2="220" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hw && <g><line x1="380" y1="92" x2="380" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={156} y={136} /><Sym s={l.ld} x={302} y={210} /><Sym s={l.D} x={236} y={226} /><Sym s={l.hw} x={388} y={196} /></g><g class="sym load"><Sym s={l.q0} x={30} y={20} /><Sym s={l.c} x={40} y={190} /></g>
+</svg>

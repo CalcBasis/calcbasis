@@ -1,0 +1,308 @@
+calculation: mechanical/C-9306
+cases:
+- id: C-9306-V1
+  title: Wet mixed columns in soft clay
+  kind: hand_calculation
+  source: R_s = π·0.5·(6·8 + 4·15) + 0.5·120·A; the strength 0.25·3 MPa·A = 147.3 kN governs.
+  inputs:
+    method: wet_mixing
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.1
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    soil_factor:
+      value: 0.4
+      unit: '1'
+    tip_resistance:
+      value: 120.0
+      unit: kPa
+    tip_factor:
+      value: 0.5
+      unit: '1'
+    cube_strength:
+      value: 3.0
+      unit: MPa
+    strength_factor:
+      value: 0.25
+      unit: '1'
+    depth:
+      value: 1.5
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    pressure:
+      value: 160.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      shaft_resistance:
+        value: 8.0
+        unit: kPa
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 15.0
+        unit: kPa
+  expect:
+    warnings:
+    - material_governs
+    results:
+      capacity_from_soil:
+        value: 181.426976
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_from_strength:
+        value: 147.262156
+        unit: kN
+        rel_tol: 1.0e-06
+      column_capacity:
+        value: 147.262156
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 3.696
+        unit: MPa
+        rel_tol: 1.0e-06
+      replacement_ratio:
+        value: 0.161807166
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 148.177545
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 166.177545
+        unit: kPa
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 1.85221931
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9306-V2
+  title: Jet grouted columns below a raft
+  kind: cross_check
+  source: R_m is the root of f_cu = 4·λ·R/A·[1 + γ_m·(d − 0.5)/f_spa] with f_spa from the same R.
+  inputs:
+    method: jet_grouting
+    diameter:
+      value: 0.6
+      unit: m
+    pattern: triangle
+    spacing:
+      value: 1.5
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+    soil_factor:
+      value: 0.8
+      unit: '1'
+    column_factor:
+      value: 0.9
+      unit: '1'
+    tip_resistance:
+      value: 300.0
+      unit: kPa
+    tip_factor:
+      value: 1.0
+      unit: '1'
+    cube_strength:
+      value: 5.0
+      unit: MPa
+    depth:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      shaft_resistance:
+        value: 30.0
+        unit: kPa
+  expect:
+    warnings:
+    - material_governs
+    results:
+      capacity_from_soil:
+        value: 442.964564
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_from_strength:
+        value: 355.81505
+        unit: kN
+        rel_tol: 1.0e-06
+      column_capacity:
+        value: 355.81505
+        unit: kN
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 246.43548
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 6.14997183
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-9306-V3
+  title: Strong jet grout, no depth
+  kind: hand_calculation
+  source: Without depth f_cu = 4·λ·R/A, so R_m = 20 MPa·A/4; the soil governs.
+  inputs:
+    method: jet_grouting
+    diameter:
+      value: 0.6
+      unit: m
+    pattern: rectangle
+    spacing:
+      value: 1.4
+      unit: m
+    spacing_2:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+    soil_factor:
+      value: 0.8
+      unit: '1'
+    tip_resistance:
+      value: 300.0
+      unit: kPa
+    tip_factor:
+      value: 1.0
+      unit: '1'
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      shaft_resistance:
+        value: 30.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      capacity_from_strength:
+        value: 1413.71669
+        unit: kN
+        rel_tol: 1.0e-06
+      column_capacity:
+        value: 442.964564
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 6.26666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_column:
+        value: 2.24643981
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9306-B1
+  title: Strength and soil equal
+  kind: boundary
+  source: f_cu chosen so that both give the same.
+  inputs:
+    method: dry_mixing
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.2
+      unit: m
+    soil_capacity:
+      value: 70.0
+      unit: kPa
+    soil_factor:
+      value: 0.4
+      unit: '1'
+    tip_resistance:
+      value: 100.0
+      unit: kPa
+    cube_strength:
+      value: 3.4
+      unit: MPa
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      shaft_resistance:
+        value: 10.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      capacity_from_soil:
+        value: 133.517688
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity_from_strength:
+        value: 133.517688
+        unit: kN
+        rel_tol: 1.0e-06
+      column_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9306-R1
+  title: Overlapping columns
+  kind: reject
+  source: 0.4 m apart with 0.5 m diameter.
+  inputs:
+    method: wet_mixing
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 0.4
+      unit: m
+    soil_capacity:
+      value: 70.0
+      unit: kPa
+    soil_factor:
+      value: 0.4
+      unit: '1'
+    tip_resistance:
+      value: 100.0
+      unit: kPa
+    cube_strength:
+      value: 2.0
+      unit: MPa
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      shaft_resistance:
+        value: 10.0
+        unit: kPa
+  expect_error: invalid_value

@@ -1,0 +1,467 @@
+calculation: mechanical/C-6701
+cases:
+- id: C-6701-V1
+  title: 36 bored piles below a square cap
+  kind: cross_check
+  source: The stress below the middle from 40 000 point loads (Boussinesq), summed in slices of 50 mm. C from Table
+    E.0.1-2 (s_a/d = 3, l/d = 30, L_c/B_c = 1).
+  inputs:
+    cap_length:
+      value: 9.0
+      unit: m
+    cap_width:
+      value: 9.0
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    pile_count:
+      value: 36.0
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    factor_c0:
+      value: 0.055
+      unit: '1'
+    factor_c1:
+      value: 1.542
+      unit: '1'
+    factor_c2:
+      value: 8.741
+      unit: '1'
+    tip_stress:
+      value: 160.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 18.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    warnings:
+    - too_shallow
+    results:
+      block_settlement:
+        value: 140.707933
+        unit: mm
+        rel_tol: 0.002
+      equivalent_factor:
+        value: 0.358932892
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 14.066268
+        unit: MPa
+        rel_tol: 0.001
+      experience_factor_used:
+        value: 0.956023919
+        unit: '1'
+        rel_tol: 0.001
+      settlement:
+        value: 48.2837061
+        unit: mm
+        rel_tol: 0.003
+      short_row_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_spacing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 86.58263
+        unit: kPa
+        rel_tol: 0.001
+      stress_ratio:
+        value: 33.8213398
+        unit: percent
+        rel_tol: 0.001
+- id: C-6701-V2
+  title: Driven piles below a long cap
+  kind: cross_check
+  source: The stress below the middle from 40 000 point loads (Boussinesq), summed in slices of 50 mm. The driving
+    factor is 1.5.
+  inputs:
+    cap_length:
+      value: 16.0
+      unit: m
+    cap_width:
+      value: 8.0
+      unit: m
+    net_pressure:
+      value: 250.0
+      unit: kPa
+    pile_count:
+      value: 32.0
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.6
+      unit: m
+    pile_length:
+      value: 24.0
+      unit: m
+    factor_c0:
+      value: 0.085
+      unit: '1'
+    factor_c1:
+      value: 1.667
+      unit: '1'
+    factor_c2:
+      value: 8.845
+      unit: '1'
+    tip_stress:
+      value: 250.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 8.0
+        unit: MPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 14.0
+        unit: MPa
+      unit_weight:
+        value: 9.5
+        unit: kN/m**3
+    - thickness:
+        value: 8.0
+        unit: m
+      modulus:
+        value: 25.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+    installation_factor:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 83.5617922
+        unit: mm
+        rel_tol: 0.003
+      short_row_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cap_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_factor:
+        value: 0.301669074
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6701-V3
+  title: Square piles with a regional factor
+  kind: cross_check
+  source: The stress below the middle from 40 000 point loads (Boussinesq), summed in slices of 50 mm.
+  inputs:
+    cap_length:
+      value: 12.0
+      unit: m
+    cap_width:
+      value: 6.0
+      unit: m
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    pile_count:
+      value: 20.0
+      unit: '1'
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    factor_c0:
+      value: 0.072
+      unit: '1'
+    factor_c1:
+      value: 1.746
+      unit: '1'
+    factor_c2:
+      value: 10.168
+      unit: '1'
+    tip_stress:
+      value: 200.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+    short_row:
+      value: 3.0
+      unit: '1'
+    experience_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 3.33271651
+        unit: mm
+        rel_tol: 0.003
+      equivalent_factor:
+        value: 0.218412884
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_spacing:
+        value: 4.20266701
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6701-B1
+  title: Very stiff soil
+  kind: boundary
+  source: Above 50 MPa the factor stays at 0.4.
+  inputs:
+    cap_length:
+      value: 9.0
+      unit: m
+    cap_width:
+      value: 9.0
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    pile_count:
+      value: 36.0
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    factor_c0:
+      value: 0.055
+      unit: '1'
+    factor_c1:
+      value: 1.542
+      unit: '1'
+    factor_c2:
+      value: 8.741
+      unit: '1'
+    tip_stress:
+      value: 160.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    warnings:
+    - too_shallow
+    results:
+      experience_factor_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_modulus:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6701-B2
+  title: Wide spacing and one thin layer
+  kind: boundary
+  source: s_a/d = 7.5; the depth is too small; 9 MPa gives the factor 1.2.
+  inputs:
+    cap_length:
+      value: 9.0
+      unit: m
+    cap_width:
+      value: 9.0
+      unit: m
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    pile_count:
+      value: 9.0
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    factor_c0:
+      value: 0.055
+      unit: '1'
+    factor_c1:
+      value: 1.542
+      unit: '1'
+    factor_c2:
+      value: 8.741
+      unit: '1'
+    tip_stress:
+      value: 100.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      modulus:
+        value: 9.0
+        unit: MPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+  expect:
+    warnings:
+    - wide_spacing
+    - too_shallow
+    results:
+      experience_factor_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_spacing:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6701-R1
+  title: Single row
+  kind: reject
+  source: √(5/9) is below 1.
+  inputs:
+    cap_length:
+      value: 9.0
+      unit: m
+    cap_width:
+      value: 1.0
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    pile_count:
+      value: 5.0
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    factor_c0:
+      value: 0.055
+      unit: '1'
+    factor_c1:
+      value: 1.542
+      unit: '1'
+    factor_c2:
+      value: 8.741
+      unit: '1'
+    tip_stress:
+      value: 160.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-6701-R2
+  title: Part of a pile
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    cap_length:
+      value: 9.0
+      unit: m
+    cap_width:
+      value: 9.0
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    pile_count:
+      value: 35.5
+      unit: '1'
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    factor_c0:
+      value: 0.055
+      unit: '1'
+    factor_c1:
+      value: 1.542
+      unit: '1'
+    factor_c2:
+      value: 8.741
+      unit: '1'
+    tip_stress:
+      value: 160.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect_error: out_of_scope

@@ -1,0 +1,326 @@
+calculation: mechanical/C-6201
+cases:
+- id: C-6201-V1
+  title: Example 9-2 of the manual
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-2: concrete pile of 1 ft square, 40 ft long, 62.5 pcf, 30 degrees. Shaft 80,216
+    lb; the toe is held by the limit of 10 ksf to 5 tons; together 45.1 tons.'
+  inputs:
+    pile_type: precast_concrete
+    perimeter:
+      value: 1.2192
+      unit: m
+    displaced_area:
+      value: 0.09290304
+      unit: m**2
+    toe_angle:
+      value: 30.0
+      unit: deg
+    toe_area:
+      value: 0.09290304
+      unit: m**2
+    width:
+      value: 0.3048
+      unit: m
+    layers:
+    - thickness:
+        value: 12.192
+        unit: m
+      unit_weight:
+        value: 9.81796649037
+        unit: kN/m**3
+      friction_angle:
+        value: 30.0
+        unit: deg
+  expect:
+    no_warnings: true
+    results:
+      shaft_capacity:
+        value: 356.818545
+        unit: kN
+        rel_tol: 0.035
+      toe_formula:
+        value: 166.808311
+        unit: kN
+        rel_tol: 0.005
+      toe_capacity:
+        value: 44.4822162
+        unit: kN
+        rel_tol: 0.002
+      capacity:
+        value: 401.22959
+        unit: kN
+        rel_tol: 0.03
+      friction_ratio_used:
+        value: 0.76
+        unit: '1'
+        rel_tol: 0.01
+      alpha_t:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.02
+- id: C-6201-V2
+  title: Sand layer of the pier example
+  kind: published
+  source: 'FHWA NHI-06-089, Appendix A.8-3: pipe pile of 12 in, 36 degrees, 4 to 15 ft with 1,050 psf in the middle:
+    19,225 lb.'
+  inputs:
+    pile_type: closed_pipe
+    perimeter:
+      value: 0.957557440814
+      unit: m
+    displaced_area:
+      value: 0.07296587699
+      unit: m**2
+    layers:
+    - thickness:
+        value: 1.2192
+        unit: m
+      unit_weight:
+        value: 17.3622986356
+        unit: kN/m**3
+      friction_angle:
+        value: 0.0
+        unit: deg
+    - thickness:
+        value: 3.3528
+        unit: m
+      unit_weight:
+        value: 17.3622986356
+        unit: kN/m**3
+      friction_angle:
+        value: 36.0
+        unit: deg
+  expect:
+    no_warnings: true
+    results:
+      shaft_capacity:
+        value: 85.5170606
+        unit: kN
+        rel_tol: 0.035
+      friction_ratio_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 0.02
+      toe_pressure:
+        value: 79.3804294
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-6201-V3
+  title: H-pile with δ equal to φ, two layers
+  kind: hand_calculation
+  source: '0.1 ft³/ft: K = 0.85 at 30° and 1.15 at 35°, C_F = 1; p = 45 and 130 kPa. R = (0.85·45·sin 30°·5 + 1.15·130·sin
+    35°·8)·1.2; N/(R/2).'
+  inputs:
+    pile_type: h_pile
+    perimeter:
+      value: 1.2
+      unit: m
+    displaced_area:
+      value: 0.009290304
+      unit: m**2
+    friction_ratio:
+      value: 1.0
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+    load:
+      value: 200.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      friction_angle:
+        value: 30.0
+        unit: deg
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      friction_angle:
+        value: 35.0
+        unit: deg
+  expect:
+    no_warnings: true
+    results:
+      shaft_capacity:
+        value: 937.946901
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 468.973451
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 42.6463374
+        unit: percent
+        rel_tol: 1.0e-06
+      pile_length:
+        value: 13.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6201-V4
+  title: Toe in dense sand
+  kind: hand_calculation
+  source: 'D/b = 20: α = 0.75, N''_q = 160 at 40°; p = 2·19 + 6·9.5... = 100 kPa. R_t1 = 0.75·160·0.16·100 = 1920
+    kN; q_L = 417.3 ksf gives 3196.9 kN. Shaft: K = 1.70, C_F(1) = 1.'
+  inputs:
+    pile_type: precast_concrete
+    perimeter:
+      value: 1.6
+      unit: m
+    displaced_area:
+      value: 0.009290304
+      unit: m**2
+    friction_ratio:
+      value: 1.0
+      unit: '1'
+    toe_angle:
+      value: 40.0
+      unit: deg
+    toe_area:
+      value: 0.16
+      unit: m**2
+    width:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 12.5
+        unit: kN/m**3
+      friction_angle:
+        value: 40.0
+        unit: deg
+  expect:
+    no_warnings: true
+    results:
+      toe_formula:
+        value: 1920.0
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_limit:
+        value: 3196.86913
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_capacity:
+        value: 1920.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_capacity:
+        value: 699.352919
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6201-B1
+  title: Pressure at the toe at the limit of 3 ksf
+  kind: boundary
+  source: 'A longer pile: 200 kPa in the soil, 143.6 kPa count. D/b = 50 uses the curve for 45.'
+  inputs:
+    pile_type: precast_concrete
+    perimeter:
+      value: 1.6
+      unit: m
+    displaced_area:
+      value: 0.09290304
+      unit: m**2
+    toe_angle:
+      value: 35.0
+      unit: deg
+    toe_area:
+      value: 0.16
+      unit: m**2
+    width:
+      value: 0.4
+      unit: m
+    friction_ratio:
+      value: 1.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      friction_angle:
+        value: 35.0
+        unit: deg
+  expect:
+    warnings:
+    - slender_pile
+    results:
+      toe_formula:
+        value: 973.81552
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_capacity:
+        value: 822.008286
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_capacity:
+        value: 3212.02804
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6201-R1
+  title: Friction angle too low
+  kind: reject
+  source: The curves start at 25 degrees.
+  inputs:
+    pile_type: timber
+    perimeter:
+      value: 1.0
+      unit: m
+    displaced_area:
+      value: 0.08
+      unit: m**2
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      friction_angle:
+        value: 22.0
+        unit: deg
+  expect_error: out_of_scope
+- id: C-6201-R2
+  title: Pipe that pushes little soil aside
+  kind: reject
+  source: Figure 9-7 has no value for closed pipes at 0.2 ft³/ft.
+  inputs:
+    pile_type: closed_pipe
+    perimeter:
+      value: 0.5
+      unit: m
+    displaced_area:
+      value: 0.018580608
+      unit: m**2
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      friction_angle:
+        value: 30.0
+        unit: deg
+  expect_error: out_of_scope

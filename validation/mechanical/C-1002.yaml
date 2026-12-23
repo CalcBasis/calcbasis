@@ -1,0 +1,372 @@
+calculation: mechanical/C-1002
+cases:
+- id: C-1002-V1
+  title: Frame column with floor load and wind
+  kind: hand_calculation
+  source: Floor load leads for the load, wind for the moment.
+  inputs:
+    permanent_load:
+      value: 800.0
+      unit: kN
+    permanent_moment:
+      value: 20.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 300.0
+        unit: kN
+      moment:
+        value: 30.0
+        unit: kN*m
+      combination_factor:
+        value: 0.7
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.4
+        unit: '1'
+    - load:
+        value: 50.0
+        unit: kN
+      moment:
+        value: 120.0
+        unit: kN*m
+      combination_factor:
+        value: 0.6
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      standard_load:
+        value: 1130.0
+        unit: kN
+        rel_tol: 1.0e-06
+      standard_moment:
+        value: 122.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_case_load:
+        value: 1060.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_moment:
+        value: 161.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.151886792
+        unit: m
+        rel_tol: 1.0e-06
+      settlement_load:
+        value: 920.0
+        unit: kN
+        rel_tol: 1.0e-06
+      settlement_moment:
+        value: 32.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1535.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 179.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_case_load:
+        value: 1430.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment_case_moment:
+        value: 237.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      simple_design_load:
+        value: 1525.5
+        unit: kN
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 1.35840708
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1002-V2
+  title: Floor and snow with other partial factors
+  kind: hand_calculation
+  source: Snow is the weaker action and gets 0.7.
+  inputs:
+    permanent_load:
+      value: 500.0
+      unit: kN
+    permanent_moment:
+      value: 0.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 200.0
+        unit: kN
+      moment:
+        value: 0.0
+        unit: kN*m
+      combination_factor:
+        value: 0.7
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.5
+        unit: '1'
+    - load:
+        value: 80.0
+        unit: kN
+      moment:
+        value: 0.0
+        unit: kN*m
+      combination_factor:
+        value: 0.7
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.2
+        unit: '1'
+    permanent_factor:
+      value: 1.35
+      unit: '1'
+    variable_factor:
+      value: 1.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      standard_load:
+        value: 756.0
+        unit: kN
+        rel_tol: 1.0e-06
+      settlement_load:
+        value: 616.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1033.4
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_case_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1002-V3
+  title: Wind that turns against the permanent moment
+  kind: hand_calculation
+  source: The permanent moment of −60 kN·m turns the other way; wind of +50 leaves it as the largest.
+  inputs:
+    permanent_load:
+      value: 400.0
+      unit: kN
+    permanent_moment:
+      value: -60.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 100.0
+        unit: kN
+      moment:
+        value: -20.0
+        unit: kN*m
+      combination_factor:
+        value: 0.7
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.5
+        unit: '1'
+    - load:
+        value: 0.0
+        unit: kN
+      moment:
+        value: 50.0
+        unit: kN*m
+      combination_factor:
+        value: 0.6
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      standard_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      standard_moment:
+        value: -80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_case_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_moment:
+        value: -80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.16
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-1002-B1
+  title: Wind that lifts the column
+  kind: boundary
+  source: 200 − 260 kN is below zero.
+  inputs:
+    permanent_load:
+      value: 200.0
+      unit: kN
+    permanent_moment:
+      value: 0.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: -260.0
+        unit: kN
+      moment:
+        value: 90.0
+        unit: kN*m
+      combination_factor:
+        value: 0.6
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - uplift
+    results:
+      standard_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_load:
+        value: -60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment_case_load:
+        value: -130.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1002-B2
+  title: Factors of 1
+  kind: boundary
+  source: With ψ_c = 1 all actions count in full.
+  inputs:
+    permanent_load:
+      value: 100.0
+      unit: kN
+    permanent_moment:
+      value: 0.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 50.0
+        unit: kN
+      moment:
+        value: 5.0
+        unit: kN*m
+      combination_factor:
+        value: 1.0
+        unit: '1'
+      quasi_permanent_factor:
+        value: 1.0
+        unit: '1'
+    - load:
+        value: 40.0
+        unit: kN
+      moment:
+        value: 5.0
+        unit: kN*m
+      combination_factor:
+        value: 1.0
+        unit: '1'
+      quasi_permanent_factor:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      standard_load:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      settlement_load:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_case_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-1002-B3
+  title: Columns of the table swapped
+  kind: boundary
+  source: 0.7 as quasi-permanent factor is above 0.4.
+  inputs:
+    permanent_load:
+      value: 100.0
+      unit: kN
+    permanent_moment:
+      value: 0.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 50.0
+        unit: kN
+      moment:
+        value: 0.0
+        unit: kN*m
+      combination_factor:
+        value: 0.4
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.7
+        unit: '1'
+  expect:
+    warnings:
+    - factors_swapped
+    results:
+      settlement_load:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1002-R1
+  title: Partial factor below 1
+  kind: reject
+  source: Unfavourable loads are never reduced.
+  inputs:
+    permanent_load:
+      value: 100.0
+      unit: kN
+    permanent_moment:
+      value: 0.0
+      unit: kN*m
+    variable_actions:
+    - load:
+        value: 50.0
+        unit: kN
+      moment:
+        value: 0.0
+        unit: kN*m
+      combination_factor:
+        value: 0.7
+        unit: '1'
+      quasi_permanent_factor:
+        value: 0.4
+        unit: '1'
+    permanent_factor:
+      value: 0.9
+      unit: '1'
+  expect_error: out_of_scope

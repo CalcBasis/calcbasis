@@ -1,0 +1,14 @@
+---
+/** Block of mass concrete with the temperature over its height and insulation on top, section. Slots: Tm, Tb, Td, L, h, Cx, de, hi, Ta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 338" role="img" aria-label="A thick block of concrete under insulation. The curve shows that its middle is hotter than its top and bottom.">
+  <Defs />
+  <path d="M10 270 H430 V340 H10 Z" fill="#efe6d5" /><path d="M10 270 H430" fill="none" stroke="#7d6b45" stroke-width="2" /><rect x="80" y="90" width="280" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="80" y="72" width="280" height="18" fill="#e8d9a8" stroke="#9a8a5c" stroke-width="1.5" />
+  {l.Tm && <g><path d="M196.0 90 L215.9 96 L234.4 102 L251.5 108 L267.2 114 L281.6 120 L294.6 126 L306.2 132 L316.5 138 L325.4 144 L332.9 150 L339.1 156 L343.8 162 L347.3 168 L349.3 174 L350.0 180 L349.6 186 L348.3 192 L346.2 198 L343.2 204 L339.4 210 L334.8 216 L329.3 222 L323.0 228 L315.8 234 L307.8 240 L298.9 246 L289.2 252 L278.6 258 L267.2 264 L254.9 270" fill="none" stroke="#b93a0a" stroke-width="2.5" /><circle cx="350" cy="180" r="4" fill="#b93a0a" /></g>}{l.Cx && <g><line x1="96" y1="284" x2="126" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="146" y1="284" x2="176" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="344" y1="284" x2="314" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="294" y1="284" x2="264" y2="284" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.de && <g><line x1="130" y1="68" x2="130" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="68" x2="220" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="68" x2="310" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <g><path d="M80 274 V332 M360 274 V332" /><line x1="82" y1="324" x2="358" y2="324" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M76 90 H28 M76 270 H28" /><line x1="36" y1="92" x2="36" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" />{l.de && <g><path d="M364 72 H412 M364 90 H412" /></g>}</g>
+  <g class="sym"><Sym s={l.L} x={214} y={316} /><Sym s={l.h} x={44} y={186} /></g><g class="sym load"><Sym s={l.Tm} x={298} y={186} /><Sym s={l.Tb} x={206} y={116} /><Sym s={l.Td} x={206} y={256} /><Sym s={l.Cx} x={206} y={290} /><Sym s={l.de} x={392} y={86} /></g>
+</svg>

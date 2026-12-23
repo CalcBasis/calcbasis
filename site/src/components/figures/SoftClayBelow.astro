@@ -1,0 +1,14 @@
+---
+/** Building that sinks into soft clay. Slots: b, hf, w, fak. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 318" role="img" aria-label="An earthquake shakes soft clay below a thin firm layer. The building sinks and leans.">
+  <Defs />
+  <rect x="10" y="140" width="420" height="70" fill="#efe6d5" /><rect x="10" y="210" width="420" height="100" fill="#d8cfc4" stroke="none" /><path d="M10 140 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 210 H430" stroke="#a08a52" stroke-width="1.2" stroke-dasharray="8 5" fill="none" /><g transform="rotate(4 220 160)"><rect x="160" y="30" width="120" height="120" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="140" y="150" width="160" height="18" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /></g><path d="M60 246 q9 -14 18 0 q9 14 18 0 q9 -14 18 0 q9 14 18 0" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M308 246 q9 -14 18 0 q9 14 18 0 q9 -14 18 0 q9 14 18 0" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M116 60 H84" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M116 60 H146" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><text x="112" y="46" text-anchor="middle" font-size="13" fill="#3a4a52">earthquake</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M140 172 V200 M298 184 V200" stroke="none" /><line x1="142" y1="190" x2="296" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hf && <g><path d="M304 176 H376" /><line x1="364" y1="178" x2="364" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.b} x={214} y={184} /><Sym s={l.hf} x={372} y={198} /><Sym s={l.w} x={200} y={250} /><Sym s={l.fak} x={200} y={284} /></g>
+</svg>
