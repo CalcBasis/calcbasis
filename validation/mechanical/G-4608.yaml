@@ -1,0 +1,567 @@
+calculation: mechanical/G-4608
+cases:
+- id: G-4608-V1
+  title: Column of rolled section 30K1, 6 m, C255
+  kind: published
+  source: 'hubproekt.ru, worked column: conditional slenderness 1.570 and 2.729, φ_x = 0.885, φ_y = 0.612.'
+  inputs:
+    design_resistance: 240 MPa
+    area: 11080 mm^2
+    major_inertia: 188492793 mm^4
+    minor_inertia: 62408128 mm^4
+    torsion_constant: 600000 mm^4
+    major_modulus: 1265000 mm^3
+    flange_distance: 298 mm
+    major_effective_length: 6000 mm
+    minor_effective_length: 6000 mm
+    lateral_effective_length: 6000 mm
+    axial_force: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.553383
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.338448
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 1626.36
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 2659.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 303.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 299.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.884905
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.611598
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 0.986231
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 1.57017
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 2.72881
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 6.00207
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.08017
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 1.45824
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V2
+  title: Beam 4 m, uniform load on the top flange
+  kind: hand_calculation
+  source: α and ψ = 1.60 + 0.08·α, then φ_1 below 0.85 gives φ_b = φ_1.
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 4000 mm
+    minor_effective_length: 4000 mm
+    lateral_effective_length: 4000 mm
+    major_moment: 60 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.552234
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.448833
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 505.546
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 1291.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 133.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 108.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.937962
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.391532
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 0.812758
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 1.09553
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 4.07478
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 9.11082
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.32887
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 0.812758
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V3
+  title: Beam 6 m, one lateral support at midspan, point load there
+  kind: hand_calculation
+  source: ψ = 1.75·(2.25 + 0.07·α) with l_ef = 3 m. φ_1 is above 0.85, so φ_b = 0.68 + 0.21·φ_1 ≤ 1.
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 6000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 3000 mm
+    major_moment: 100 kN*m
+    load_case: mid_point_at_middle
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.748055
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.748055
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 712.639
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 1291.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 133.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 133.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.875738
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.55192
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 1.64329
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 3.05609
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 5.12483
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 4.56529
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 2.83246
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V4
+  title: Long beam, α above 40
+  kind: hand_calculation
+  source: 'The second range of ψ: 3.3 + 0.053·α − 4.5e-5·α².'
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 12000 mm
+    minor_effective_length: 12000 mm
+    lateral_effective_length: 12000 mm
+    major_moment: 15 kN*m
+    load_case: point_compression_flange
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.394057
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.112208
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 65.6682
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 1291.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 133.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 38.0656
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.584692
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.0508583
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 0.284751
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 3.28659
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 12.2244
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 81.9974
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 7.3433
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 0.284751
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V5
+  title: Tension with bending, net area
+  kind: hand_calculation
+  source: N/(A_n·R_y·γ_c) + M/(W_x·R_y·γ_c) with γ_c = 0.9.
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 3000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 2000 mm
+    axial_force: -300 kN
+    major_moment: 30 kN*m
+    service_factor: 0.9
+    net_area: 4900 mm^2
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.532798
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.532798
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 641.375
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 1058.4
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 120.312
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 120.312
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.964928
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.55192
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.821647
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 3.05609
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 2.2777
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.78222
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 2.48793
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V6
+  title: Very slender column
+  kind: boundary
+  source: Above a slenderness of 5.8 type c is limited to 7.6/λ².
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 8000 mm
+    minor_effective_length: 8000 mm
+    lateral_effective_length: 8000 mm
+    axial_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.406082
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.0464684
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 147.753
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 1291.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 133.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 52.6654
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 0.795873
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 0.114431
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 0.393966
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 2.19106
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 8.14957
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 36.4433
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 4.51546
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 0.393966
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V7
+  title: Stocky column
+  kind: boundary
+  source: Below 0.4 both factors are 1.
+  inputs:
+    design_resistance: 240 MPa
+    area: 11080 mm^2
+    major_inertia: 188492793 mm^4
+    minor_inertia: 62408128 mm^4
+    torsion_constant: 600000 mm^4
+    major_modulus: 1265000 mm^3
+    flange_distance: 298 mm
+    major_effective_length: 900 mm
+    minor_effective_length: 700 mm
+    lateral_effective_length: 1500 mm
+    axial_force: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.752106
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.752106
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_capacity:
+        value: 2659.2
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 2659.2
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 303.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 303.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.235525
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.318361
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_parameter:
+        value: 0.375129
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.63001
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_factor:
+        value: 18.2828
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4608-V8
+  title: Compression with bending
+  kind: reject
+  source: Section 9.2 of the code is not included.
+  inputs:
+    design_resistance: 240 MPa
+    area: 11080 mm^2
+    major_inertia: 188492793 mm^4
+    minor_inertia: 62408128 mm^4
+    torsion_constant: 600000 mm^4
+    major_modulus: 1265000 mm^3
+    flange_distance: 298 mm
+    major_effective_length: 6000 mm
+    minor_effective_length: 6000 mm
+    lateral_effective_length: 6000 mm
+    axial_force: 500 kN
+    major_moment: 50 kN*m
+  expect_error: out_of_scope
+- id: G-4608-V9
+  title: Beam with a tiny unsupported length
+  kind: reject
+  source: α is below 0.1.
+  inputs:
+    design_resistance: 240 MPa
+    area: 5380 mm^2
+    major_inertia: 83560000 mm^4
+    minor_inertia: 6040000 mm^4
+    torsion_constant: 201000 mm^4
+    major_modulus: 557000 mm^3
+    flange_distance: 300 mm
+    major_effective_length: 3000 mm
+    minor_effective_length: 3000 mm
+    lateral_effective_length: 200 mm
+    major_moment: 50 kN*m
+  expect_error: out_of_scope

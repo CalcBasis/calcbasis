@@ -1,0 +1,33 @@
+"""Source and design basis shared by the calculations after AISI S100-16."""
+
+from __future__ import annotations
+
+from calcbasis import Param, Source
+
+E_STEEL = 203_000.0  # MPa, 29,500 ksi
+
+
+def s100(section: str, note: str = "") -> Source:
+    return Source(
+        title="AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+        publisher="American Iron and Steel Institute",
+        url="https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+        license_status="method_cited",
+        section=section,
+        note=("Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced. " + note).strip(),
+    )
+
+
+def basis_param() -> Param:
+    return Param(
+        "design_basis",
+        "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+        kind="choice",
+        choices=("LRFD", "ASD", "LSD"),
+    )
+
+
+def available(nominal: float, basis: str, factors: tuple[float, float, float]) -> float:
+    """Nominal strength times φ (LRFD), over Ω (ASD) or times φ (LSD); factors are given in that order."""
+    lrfd, asd, lsd = factors
+    return nominal / asd if basis == "ASD" else nominal * (lrfd if basis == "LRFD" else lsd)

@@ -1,0 +1,282 @@
+calculation: mechanical/G-9301
+cases:
+- id: G-9301-V1
+  title: Spreader of 4 m with slings at 60°
+  kind: hand_calculation
+  source: V = 100 + 0.588 kN, C = V/tan 60°, M = C·0.1 + g·L²/8; E3 of AISC 360 for L/r = 80.
+  inputs:
+    arrangement: spreader
+    load: 200 kN
+    length: 4000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+    sling_angle: 60 deg
+    sling_offset: 100 mm
+    self_mass_per_length: 30 kg/m
+  expect:
+    warnings:
+    - lateral_buckling_not_checked
+    results:
+      utilization:
+        value: 0.460716
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 6.39587
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 58.0747
+        unit: kN
+        rel_tol: 1.0e-05
+      top_sling_force:
+        value: 116.149
+        unit: kN
+        rel_tol: 1.0e-05
+      hook_load:
+        value: 201.177
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_stress:
+        value: 14.5187
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 25.5835
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_compression:
+        value: 71.9971
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending:
+        value: 115.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-9301-V2
+  title: Lifting beam of 4 m
+  kind: hand_calculation
+  source: M = W·L/4 + g·L²/8; F_b from M_cr = 150 kN·m.
+  inputs:
+    arrangement: lifting_beam
+    load: 40 kN
+    length: 4000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+    self_mass_per_length: 30 kg/m
+    critical_moment: 150 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.79591
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 40.5884
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      top_sling_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      hook_load:
+        value: 41.1768
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bending_stress:
+        value: 162.354
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_compression:
+        value: 71.9971
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending:
+        value: 90.4019
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-9301-V3
+  title: Spreader without eccentricity at 45°
+  kind: boundary
+  source: 'No bending: U = f_a/F_a, C = W/2.'
+  inputs:
+    arrangement: spreader
+    load: 200 kN
+    length: 4000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+    sling_angle: 45 deg
+  expect:
+    warnings:
+    - lateral_buckling_not_checked
+    results:
+      utilization:
+        value: 0.347236
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      axial_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      top_sling_force:
+        value: 141.421
+        unit: kN
+        rel_tol: 1.0e-05
+      hook_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      allowable_compression:
+        value: 71.9971
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending:
+        value: 115.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-9301-V4
+  title: Overloaded lifting beam
+  kind: hand_calculation
+  source: 'W = 200 kN: f_b = 800 MPa.'
+  inputs:
+    arrangement: lifting_beam
+    load: 200 kN
+    length: 4000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+  expect:
+    warnings:
+    - lateral_buckling_not_checked
+    - strength_exceeded
+    results:
+      utilization:
+        value: 6.95652
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      top_sling_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      hook_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bending_stress:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_compression:
+        value: 71.9971
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending:
+        value: 115.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-9301-V5
+  title: Spreader without sling angle
+  kind: reject
+  source: Input missing.
+  inputs:
+    arrangement: spreader
+    load: 200 kN
+    length: 4000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+  expect_error: missing_input
+- id: G-9301-V6
+  title: Slender spreader beyond elastic buckling
+  kind: reject
+  source: L/r = 400.
+  inputs:
+    arrangement: spreader
+    load: 200 kN
+    length: 20000 mm
+    area: 4000 mm^2
+    section_modulus: 250000 mm^3
+    radius_of_gyration_min: 50 mm
+    yield_strength: 345 MPa
+    design_factor: 3
+    sling_angle: 30 deg
+  expect_error: out_of_scope

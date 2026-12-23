@@ -2772,6 +2772,195 @@ PIPING = {
             "Use this to pick an open web steel joist (bar joist) for a roof or floor in the US system when the loads are not only uniform, such as rooftop units or snow drift. Enter the loads on the joist, or give a joist name to check it. The table is the KCS table of the 1994 SJI edition, so confirm the choice with the maker's current catalog. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1101": {
+        "group": "steel-sections",
+        "slug": "g-1101-us-steel-strength",
+        "guidance": (
+            "Use this to look up the yield and tensile strength of an American structural steel such as A36, A992, A572 or A500, and the weld metal that matches it. Add areas and a force to get the tension strength of a member. The values are those of table 3.1 in the welding code AWS D1.1 of the year 2000, so compare them with the current ASTM standard. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6102": {
+        "group": "steel-joints",
+        "slug": "g-6102-flange-plate-moment-connection",
+        "guidance": (
+            "Use this for a beam joined to a column by top and bottom plates that are bolted to the beam flanges and welded to the column. Enter the moment, the sections, the plates and the bolts. It checks bolts, plates, block shear, the beam at the holes, the weld, the column and the panel zone, and names the check that governs. The web plate that takes the shear is a separate check. For flanges welded straight to the column use mechanical/G-6103. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6103": {
+        "group": "steel-joints",
+        "slug": "g-6103-welded-flange-moment-connection",
+        "guidance": (
+            "Use this for a beam whose flanges are welded straight to the column flange. Enter the beam moment and both sections. It returns how far the flange, the welds, the column and the panel zone are used, and the stiffeners the column needs. Add stiffener or doubler sizes to check them. Opposite moment is positive under wind and negative under gravity load. For bolted flange plates use mechanical/G-6102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8107": {
+        "group": "steel-systems",
+        "slug": "g-8107-sensitive-equipment-floor",
+        "guidance": (
+            "Use this for a floor that carries microscopes, lithography, metrology or nano equipment. Enter velocities measured in one-third octave bands, or describe the floor and let the calculation put people walking on it. The limits are those of the Chinese standard GB 50868-2013; the maker's own limits go first. For the comfort of people use mechanical/G-8102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1301": {
+        "group": "steel-sections",
+        "slug": "g-1301-us-wide-flange-shapes",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American W or HP shape in metric units: area, mass, second moments, elastic and plastic moduli, torsion and warping constants. The values feed the member checks of AISC 360, such as bending and compression. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1307": {
+        "group": "steel-sections",
+        "slug": "g-1307-ipe-ipn-beams",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a European IPE or IPN beam: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1308": {
+        "group": "steel-sections",
+        "slug": "g-1308-hea-heb-hem-hd",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a European HEA, HEB, HEM or HD section: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. The values feed the member checks of EN 1993-1-1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1309": {
+        "group": "steel-sections",
+        "slug": "g-1309-upe-upn-channels",
+        "guidance": (
+            "Use this to get the dimensions, centroid and section properties of a European UPE or UPN channel. The sloped flanges of UPN are taken into account. For the shear centre, use the calculation for thin-walled open sections. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1310": {
+        "group": "steel-sections",
+        "slug": "g-1310-european-steel-angles",
+        "guidance": (
+            "Use this to get the dimensions, centroid, principal axes and radii of gyration of a European equal or unequal angle. The least radius of gyration is the one for buckling of a single angle. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1312": {
+        "group": "steel-sections",
+        "slug": "g-1312-ub-uc-pfc",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a British universal beam, universal column or parallel flange channel: area, mass, second moments, elastic and plastic moduli, shear area, torsion and warping constants. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1318": {
+        "group": "steel-sections",
+        "slug": "g-1318-lightest-steel-section",
+        "guidance": (
+            "Use this to pick the lightest rolled I or H shape for a beam or column: give the required section modulus, inertia, area or radius of gyration, and a limit on depth or width if there is one. The note names the shape and the next three. Check the chosen member with the design code afterwards. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1319": {
+        "group": "steel-sections",
+        "slug": "g-1319-equivalent-steel-section",
+        "guidance": (
+            "Use this when a shape is not available and you look for the nearest one of another series, such as a European section for an American W shape. The ratios show where the replacement is weaker. Check the member and the connections again with the new shape. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-2107": {
+        "group": "steel-columns",
+        "slug": "g-2107-lightest-w-column",
+        "guidance": (
+            "Use this to pick the lightest W or HP column for an axial force and its effective lengths, or to get the strength of one named shape. Give the weak-axis length when that axis is braced. The note names the shape and the next three. For a column with bending use mechanical/G-4005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-3015": {
+        "group": "steel-beams",
+        "slug": "g-3015-lightest-w-beam",
+        "guidance": (
+            "Use this to pick the lightest W beam for a moment when you know the distance between lateral braces, or to check one named shape. You can add the shear, the least inertia for deflection and the greatest depth. The note names the shape and the next three. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1108": {
+        "group": "steel-sections",
+        "slug": "g-1108-steel-grade-comparison",
+        "guidance": (
+            "Use this to find which steel of another standard is nearest to yours, for example which American grade compares with S355 or Q355. Give the thickness, because the yield strength falls with it. The note names the grades. It compares strength only, so check toughness and weldability before you replace a steel. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1316": {
+        "group": "steel-sections",
+        "slug": "g-1316-japanese-h-sections",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a Japanese H section, named by its real sizes, for example H400x200x8x13. Many Chinese and Korean H sections have the same sizes, but check the fillet. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1317": {
+        "group": "steel-sections",
+        "slug": "g-1317-australian-ub-uc-pfc",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an Australian universal beam, universal column or parallel flange channel, named as in the trade, for example 310UB40.4. For British shapes use mechanical/G-1312. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7406": {
+        "group": "steel-stainless",
+        "slug": "g-7406-continuous-strength-method",
+        "guidance": (
+            "Use this when a stocky cross-section should be allowed to go past its plastic moment or its yield force, most of all in stainless steel. You need the elastic local buckling stress of the whole section, which mechanical/G-7108 can give. Member buckling is a separate check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1302": {
+        "group": "steel-sections",
+        "slug": "g-1302-american-s-shapes",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American S shape (standard I-beam with sloped flanges), named as in the trade, for example S12X31.8. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1303": {
+        "group": "steel-sections",
+        "slug": "g-1303-american-c-channels",
+        "guidance": (
+            "Use this to get the dimensions, centroid and section properties of an American standard channel (C shape), named as in the trade, for example C10X15.3. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1304": {
+        "group": "steel-sections",
+        "slug": "g-1304-american-angles",
+        "guidance": (
+            "Use this to get the dimensions and section properties of an American angle, named as in the trade, for example L6X4X1/2, with the least radius of gyration r_z. Give the gap to get the radius of gyration of two angles back to back. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1305": {
+        "group": "steel-sections",
+        "slug": "g-1305-american-wt-tees",
+        "guidance": (
+            "Use this to get the dimensions and section properties of a structural tee cut from an American W shape, for example WT9X17.5 from W18X35, with the values needed for flexural-torsional buckling. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1313": {
+        "group": "steel-sections",
+        "slug": "g-1313-chinese-h-sections",
+        "guidance": (
+            "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled H section of the series HW, HM, HN or HT, named by its real sizes, for example HN400x200x8x13. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1314": {
+        "group": "steel-sections",
+        "slug": "g-1314-chinese-beams-channels",
+        "guidance": (
+            "Use this to get the dimensions, weight and section properties of a Chinese hot-rolled I-beam or channel with sloped flanges, for example I20a or C20a. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1321": {
+        "group": "steel-sections",
+        "slug": "g-1321-chinese-angles",
+        "guidance": (
+            "Use this to get the dimensions, weight, centroid and section properties of a Chinese equal or unequal angle, for example L100x100x10. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1315": {
+        "group": "steel-sections",
+        "slug": "g-1315-chinese-hollow-sections",
+        "guidance": (
+            "Use this to get the weight and section properties of a Chinese square or rectangular steel tube, named by depth, width and wall, for example 200x100x6. The tubes are cold formed, so the corners are rounded. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8501": {
+        "group": "steel-systems",
+        "slug": "g-8501-expected-steel-strength",
+        "guidance": (
+            "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

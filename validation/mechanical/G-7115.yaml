@@ -1,0 +1,331 @@
+calculation: mechanical/G-7115
+cases:
+- id: G-7115-V1
+  title: Stocky web, yield
+  kind: hand_calculation
+  source: 'h/t = 40: V_n = 0.6·100·2.5·345 N, φ_v = 0.95.'
+  inputs:
+    design_basis: LRFD
+    web_height: 100 mm
+    thickness: 2.5 mm
+    yield_strength: 345 MPa
+    shear_force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 49.1625
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 51.75
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.610221
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.610221
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_shear:
+        value: 51.75
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 153.086
+        unit: kN
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.581417
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V2
+  title: Middle range
+  kind: hand_calculation
+  source: 'h/t = 80: V_n = 0.815·√(V_cr·V_y), equal to 0.60·t²·√(E·k_v·F_y) of the code within 0.5 %.'
+  inputs:
+    design_basis: ASD
+    web_height: 120 mm
+    thickness: 1.5 mm
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 16.3216
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 26.1145
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      yield_shear:
+        value: 37.26
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 27.5554
+        unit: kN
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.16283
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V3
+  title: Slender web with bending
+  kind: hand_calculation
+  source: 'h/t = 133: V_n = V_cr = 0.904·E·k_v·t³/h of the code within 0.1 %. Interaction (M/M_ao)² + (V/V_a)².'
+  inputs:
+    design_basis: LRFD
+    web_height: 200 mm
+    thickness: 1.5 mm
+    yield_strength: 345 MPa
+    shear_force: 10 kN
+    bending_moment: 4 kN*m
+    nominal_moment: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 15.7066
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 16.5332
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.844984
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.636676
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.555556
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilisation:
+        value: 0.844984
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_shear:
+        value: 62.1
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 16.5332
+        unit: kN
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.93806
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V4
+  title: Web with stiffeners, a/h = 1.5
+  kind: hand_calculation
+  source: k_v = 5.34 + 4/1.5², V_n = [1 − 0.15·r^0.4]·r^0.4·V_y with r = V_cr/V_y.
+  inputs:
+    design_basis: LRFD
+    web_height: 200 mm
+    thickness: 1.2 mm
+    yield_strength: 345 MPa
+    stiffener_spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 23.9232
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 25.1823
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      yield_shear:
+        value: 49.68
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 11.2832
+        unit: kN
+        rel_tol: 1.0e-05
+      least_stiffener_inertia:
+        value: 0.0256
+        unit: cm^4
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 7.11778
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 2.09834
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V5
+  title: Stud web with a punchout
+  kind: hand_calculation
+  source: c = 150/2 − 38/2 = 56 mm, c/t = 56/1.2 = 46.7, q_s = 46.7/54.
+  inputs:
+    design_basis: LRFD
+    web_height: 150 mm
+    thickness: 1.2 mm
+    yield_strength: 345 MPa
+    hole_depth: 38 mm
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 9.26624
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 9.75394
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      yield_shear:
+        value: 37.26
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 11.2867
+        unit: kN
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 0.864198
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.81693
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V6
+  title: Two webs
+  kind: boundary
+  source: Back-to-back C-sections have twice the strength of V1.
+  inputs:
+    design_basis: LRFD
+    web_height: 100 mm
+    thickness: 2.5 mm
+    yield_strength: 345 MPa
+    web_count: 2
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 98.325
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      yield_shear:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 306.171
+        unit: kN
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.581417
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7115-V7
+  title: Stiffeners too far apart
+  kind: reject
+  source: a/h = 4 is above 3.
+  inputs:
+    design_basis: LRFD
+    web_height: 100 mm
+    thickness: 2.5 mm
+    yield_strength: 345 MPa
+    stiffener_spacing: 400 mm
+  expect_error: out_of_scope
+- id: G-7115-V8
+  title: Moment without its strength
+  kind: reject
+  source: M_no is needed.
+  inputs:
+    design_basis: LRFD
+    web_height: 100 mm
+    thickness: 2.5 mm
+    yield_strength: 345 MPa
+    bending_moment: 2 kN*m
+  expect_error: missing_input

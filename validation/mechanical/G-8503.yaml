@@ -1,0 +1,172 @@
+calculation: mechanical/G-8503
+cases:
+- id: G-8503-V1
+  title: Tube brace with KL/r = 70 at 45°
+  kind: hand_calculation
+  source: F_ye = 1.4·317 = 443.8 MPa; E3 of AISC 360 and statics by hand.
+  inputs:
+    area: 6000 mm^2
+    yield_strength: 317 MPa
+    ry: 1.4
+    slenderness: 70
+    brace_angle: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      expected_tension:
+        value: 2662.8
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_compression:
+        value: 1913.97
+        unit: kN
+        rel_tol: 1.0e-05
+      post_buckling_strength:
+        value: 574.191
+        unit: kN
+        rel_tol: 1.0e-05
+      unbalanced_vertical_force:
+        value: 1476.87
+        unit: kN
+        rel_tol: 1.0e-05
+      storey_shear_before:
+        value: 3236.27
+        unit: kN
+        rel_tol: 1.0e-05
+      storey_shear_after:
+        value: 2288.9
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_yield_stress:
+        value: 443.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 402.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_critical_stress:
+        value: 279.82
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8503-V2
+  title: Slender brace, elastic buckling
+  kind: hand_calculation
+  source: 'KL/r = 150: 1.14·0.877·F_e·A.'
+  inputs:
+    area: 5000 mm^2
+    yield_strength: 345 MPa
+    ry: 1.1
+    slenderness: 150
+  expect:
+    warnings:
+    - unusual_slenderness
+    results:
+      expected_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_compression:
+        value: 438.438
+        unit: kN
+        rel_tol: 1.0e-05
+      post_buckling_strength:
+        value: 131.532
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_yield_stress:
+        value: 379.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 87.707
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_critical_stress:
+        value: 76.919
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8503-V3
+  title: Stocky brace
+  kind: boundary
+  source: 'KL/r = 20: 1.14·F_cre is above F_ye, so both strengths are equal.'
+  inputs:
+    area: 5000 mm^2
+    yield_strength: 345 MPa
+    ry: 1.1
+    slenderness: 20
+  expect:
+    warnings:
+    - unusual_slenderness
+    results:
+      expected_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_compression:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      post_buckling_strength:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_yield_stress:
+        value: 379.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 4933.52
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_critical_stress:
+        value: 367.476
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8503-V4
+  title: Slenderness above 200
+  kind: hand_calculation
+  source: Warning only.
+  inputs:
+    area: 5000 mm^2
+    yield_strength: 345 MPa
+    ry: 1.1
+    slenderness: 220
+  expect:
+    warnings:
+    - slenderness_above_200
+    results:
+      expected_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_compression:
+        value: 203.82
+        unit: kN
+        rel_tol: 1.0e-05
+      post_buckling_strength:
+        value: 61.1459
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_yield_stress:
+        value: 379.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 40.7729
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_critical_stress:
+        value: 35.7578
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8503-V5
+  title: R_y below 1
+  kind: reject
+  source: An expected strength is never below the specified one.
+  inputs:
+    area: 5000 mm^2
+    yield_strength: 345 MPa
+    ry: 0.9
+    slenderness: 70
+  expect_error: out_of_scope
