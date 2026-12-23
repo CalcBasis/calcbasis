@@ -1,0 +1,276 @@
+calculation: mechanical/K-2309
+cases:
+- id: K-2309-V1
+  title: Girder for 22 m of span
+  kind: hand_calculation
+  source: Limit 81·2·√(121.11/90) = 187.9 for the plain web.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 90.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      span_depth:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_width:
+        value: 48.8888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_ratio:
+        value: 37.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_ratio:
+        value: 134.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_limit:
+        value: 187.926306
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_web:
+        value: 5.72564866
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 121.112127
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.4814815
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2309-V2
+  title: 'Table 30: b/c = 60 allows 625 kgf/cm²'
+  kind: published
+  source: IS 807:2006, table 30, printed values rounded to 5 kgf/cm².
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    cover_thickness:
+      value: 10.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 61.2915625
+        unit: MPa
+        rel_tol: 0.005
+      plate_ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2309-V3
+  title: 'Table 30: b/c = 40 allows 1145 kgf/cm²'
+  kind: published
+  source: IS 807:2006, table 30.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 480.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 90.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 112.286142
+        unit: MPa
+        rel_tol: 0.005
+- id: K-2309-V4
+  title: One stiffener, tension below compression
+  kind: hand_calculation
+  source: k = 80/100; 162·1.8·√(121.11/100).
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 100.0
+      unit: MPa
+    stiffeners: one
+    tension_stress:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 320.908585
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_utilization:
+        value: 82.5681144
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2309-B1
+  title: 'Low stress: the cap of 188 counts'
+  kind: boundary
+  source: At 40 MPa the formula would give 282.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 188.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2309-B2
+  title: Thin web
+  kind: boundary
+  source: 1076/5 = 215.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1076.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    compression_stress:
+      value: 90.0
+      unit: MPa
+  expect:
+    warnings:
+    - web_too_thin
+    results:
+      web_ratio:
+        value: 215.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2309-R1
+  title: Web deeper than the girder
+  kind: reject
+  source: 1200 mm in a girder of 1100 mm.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    depth:
+      value: 1100.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    cover_thickness:
+      value: 12.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    compression_stress:
+      value: 90.0
+      unit: MPa
+  expect_error: invalid_value

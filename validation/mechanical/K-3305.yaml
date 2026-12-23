@@ -1,0 +1,151 @@
+calculation: mechanical/K-3305
+cases:
+- id: K-3305-V1
+  title: Crane of 20 t, span 20 m
+  kind: hand_calculation
+  source: 'Rail: 8 + 24·0.95 = 30.8 t; two wheels: 15.4 t. Empty: 8 + 4·0.05 = 8.2 t.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    bridge_mass:
+      value: 16.0
+      unit: t
+    trolley_mass:
+      value: 4.0
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    hook_approach:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 151.02241
+        unit: kN
+        rel_tol: 1.0e-06
+      opposite_load:
+        value: 45.11059
+        unit: kN
+        rel_tol: 1.0e-06
+      least_load:
+        value: 40.207265
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_load:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 114.084028
+        unit: kN
+        rel_tol: 1.0e-06
+      rail_load:
+        value: 302.04482
+        unit: kN
+        rel_tol: 1.0e-06
+      total_weight:
+        value: 392.266
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3305-V2
+  title: With a cab of 2 t at 3 m, four wheels on a rail
+  kind: hand_calculation
+  source: Balance of moments about both rails. For the smallest load the trolley and the cab are at the far side.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    bridge_mass:
+      value: 16.0
+      unit: t
+    trolley_mass:
+      value: 4.0
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    hook_approach:
+      value: 1.0
+      unit: m
+    wheels_per_rail: 4
+    extra_mass:
+      value: 2.0
+      unit: t
+    extra_distance:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 79.6790312
+        unit: kN
+        rel_tol: 1.0e-06
+      opposite_load:
+        value: 23.2907937
+        unit: kN
+        rel_tol: 1.0e-06
+      least_load:
+        value: 20.8391312
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3305-B1
+  title: Hook stays at midspan
+  kind: boundary
+  source: 'Both rails carry the same: 20 t.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    bridge_mass:
+      value: 16.0
+      unit: t
+    trolley_mass:
+      value: 4.0
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    hook_approach:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      opposite_load:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_load:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3305-R1
+  title: Hook approach beyond midspan
+  kind: reject
+  source: 12 m of 20 m.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    bridge_mass:
+      value: 16.0
+      unit: t
+    trolley_mass:
+      value: 4.0
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    hook_approach:
+      value: 12.0
+      unit: m
+  expect_error: invalid_value

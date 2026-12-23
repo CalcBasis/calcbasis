@@ -1,0 +1,259 @@
+calculation: mechanical/K-1402
+cases:
+- id: K-1402-V1
+  title: Two box girders behind each other
+  kind: hand_calculation
+  source: 'l/b = 20, b/d = 2: C_f = 1.95. a/b = 2 with solidity 1: η = 0.20.'
+  inputs:
+    shape: box_member
+    length:
+      value: 24.0
+      unit: m
+    breadth:
+      value: 1.2
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    depth:
+      value: 0.6
+      unit: m
+    frames: 2
+    spacing:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 245.2
+        unit: Pa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      shielding_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_sum:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_force:
+        value: 13.770432
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 16.5245184
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1402-V2
+  title: Tube below and above D·v = 6 m²/s
+  kind: published
+  source: 'ISO 4302:1981, table 2: 0.90 for l/b = 20 and D·v < 6 m²/s.'
+  inputs:
+    shape: round_member
+    length:
+      value: 4.0
+      unit: m
+    breadth:
+      value: 0.2
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      flow_number:
+        value: 4.0
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 0.176544
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1402-V3
+  title: Three lattice frames of angles
+  kind: hand_calculation
+  source: 'φ = 0.3, a/b = 1: η = 0.59; 1 + 0.59 + 0.3481.'
+  inputs:
+    shape: flat_frame
+    length:
+      value: 20.0
+      unit: m
+    breadth:
+      value: 1.5
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    solidity: 0.3
+    frames: 3
+    spacing:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 9.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      shielding_factor:
+        value: 0.59
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_sum:
+        value: 1.9381
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_force:
+        value: 7.27089844
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1402-V4
+  title: Wind at 45° on an angle, between two table lines
+  kind: hand_calculation
+  source: 'l/b = 15: 1.475; sin² 45° = 0.5.'
+  inputs:
+    shape: flat_member
+    length:
+      value: 3.0
+      unit: m
+    breadth:
+      value: 0.2
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    wind_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      force_coefficient:
+        value: 1.475
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_force:
+        value: 0.108501
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1402-V5
+  title: 'Eleven frames: constant from the ninth on'
+  kind: hand_calculation
+  source: 'φ = 0.2, a/b = 1: η = 0.75; η⁸ = 0.1001 counts three times.'
+  inputs:
+    shape: round_frame
+    length:
+      value: 20.0
+      unit: m
+    breadth:
+      value: 1.5
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    solidity: 0.2
+    tube_diameter:
+      value: 0.1
+      unit: m
+    frames: 11
+    spacing:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_sum:
+        value: 3.89988708
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1402-B1
+  title: Tube exactly at D·v = 6 m²/s
+  kind: boundary
+  source: '0.3 m · 20 m/s: the second row of table 2, 0.70 at l/b = 20.'
+  inputs:
+    shape: round_member
+    length:
+      value: 6.0
+      unit: m
+    breadth:
+      value: 0.3
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      flow_number:
+        value: 6.0
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1402-B2
+  title: Each power is at least 0.10
+  kind: boundary
+  source: 'η = 0.10 for solid girders at a/b = 1: 1 + 0.1 + 0.1 + 0.1.'
+  inputs:
+    shape: flat_member
+    length:
+      value: 10.0
+      unit: m
+    breadth:
+      value: 1.0
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    frames: 4
+    spacing:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frame_sum:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1402-R1
+  title: Lattice frame without its solidity
+  kind: reject
+  source: The solid area is not known.
+  inputs:
+    shape: flat_frame
+    length:
+      value: 20.0
+      unit: m
+    breadth:
+      value: 1.5
+      unit: m
+    wind_speed:
+      value: 20.0
+      unit: m/s
+  expect_error: missing_input

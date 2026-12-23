@@ -1,0 +1,138 @@
+calculation: mechanical/K-7101
+cases:
+- id: K-7101-V1
+  title: Gantry crane with half of its wheels braked
+  kind: hand_calculation
+  source: '110 kN against 0.14·500 + 0.01·500 = 75 kN; two clamps of two jaws: 35/(4·0.25).'
+  inputs:
+    wind_force:
+      value: 100.0
+      unit: kN
+    braked_load:
+      value: 500.0
+      unit: kN
+    free_load:
+      value: 500.0
+      unit: kN
+    clamps: 2
+  expect:
+    warnings:
+    - crane_drifts
+    results:
+      wind_push:
+        value: 110.0
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_hold:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rolling_hold:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      missing_force:
+        value: 35.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_clamp_force:
+        value: 35.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 146.666667
+        unit: percent
+        rel_tol: 1.0e-06
+      free_wind_force:
+        value: 68.1818182
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-7101-V2
+  title: The same with clamps of 50 kN
+  kind: hand_calculation
+  source: 'The clamps add 50 kN: 110/125.'
+  inputs:
+    wind_force:
+      value: 100.0
+      unit: kN
+    braked_load:
+      value: 500.0
+      unit: kN
+    free_load:
+      value: 500.0
+      unit: kN
+    clamps: 2
+    clamp_force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      clamp_hold:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7101-V3
+  title: Bushed wheels
+  kind: hand_calculation
+  source: '15 kgf per tonne: 0.015·500.'
+  inputs:
+    wind_force:
+      value: 60.0
+      unit: kN
+    braked_load:
+      value: 500.0
+      unit: kN
+    free_load:
+      value: 500.0
+      unit: kN
+    bearings: bushed
+  expect:
+    no_warnings: true
+    results:
+      rolling_hold:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.1612903
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-7101-B1
+  title: Push equal to the holding force
+  kind: boundary
+  source: 75/1.1 kN of wind.
+  inputs:
+    wind_force:
+      value: 68.1818181818
+      unit: kN
+    braked_load:
+      value: 500.0
+      unit: kN
+    free_load:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7101-R1
+  title: Nothing holds the crane
+  kind: reject
+  source: No wheel loads and no clamps.
+  inputs:
+    wind_force:
+      value: 100.0
+      unit: kN
+  expect_error: invalid_value
